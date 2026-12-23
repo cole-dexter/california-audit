@@ -1002,43 +1002,57 @@ const SPA_ROUTES = [
     id: 'overview',
     path: '/',
     aliases: ['/overview'],
-    title: 'Overview | The California Public Spending Audit',
+    title: 'The California Public Spending Audit (2000–2026) — Overview',
+    description:
+      'Independent 26-year (2000–2026) primary-source audit of California public spending: 106 cases, 48 legal/FPPC cases, 27 forensic discoveries, $538.9B FY 2026–27 budget context, and 846 sources.',
     primarySection: 'overview',
   },
   {
     id: 'forensics',
     path: '/forensics',
-    title: 'Forensic Lab | The California Public Spending Audit',
+    title: 'Original Forensic Discoveries Lab | California Public Spending Audit',
+    description:
+      'Five reproducible Python forensic audits of California IRS Form 990 nonprofits, $3.63B state IT overruns, payroll overtime outliers, FPPC Form 803 overlaps, school CABs, and $92B special districts.',
     primarySection: 'discoveries',
   },
   {
     id: 'money',
     path: '/money',
-    title: 'Money & Budget | The California Public Spending Audit',
+    title: 'Money Flows & FY 2019–27 State Budget Scale | California Audit',
+    description:
+      'Interactive 4-view Sankey explorer of California’s $538.9B FY 2026–27 enacted budget, boom-bust surplus and deficit swings, Medi-Cal vs. K-12 spending, and audited risk bands.',
     primarySection: 'flows',
   },
   {
     id: 'cases',
     path: '/cases',
-    title: 'Cases & Ledger | The California Public Spending Audit',
+    title: '106 Audited Cases & Sortable Master Ledger (2000–2026) | California Audit',
+    description:
+      'Compare all 106 audited California fraud, improper payment, unverified outcome, and cost overrun cases (2000–2026) with Era/Domain filters, Log/Linear scale, and CSV export.',
     primarySection: 'cases',
   },
   {
     id: 'regions',
     path: '/regions',
-    title: 'Regions & Timeline | The California Public Spending Audit',
+    title: 'California Regional Audit Map & 2001–2026 Timeline | California Audit',
+    description:
+      'Interactive 8-region California county & municipal audit map (LA, SF, Alameda, OC, San Diego, Sacramento, Central Valley, Inland Empire) plus 65 chronological accountability milestones.',
     primarySection: 'regions',
   },
   {
     id: 'politics',
     path: '/politics',
-    title: 'Politicians & Power | The California Public Spending Audit',
+    title: 'Politicians, 48 Corruption Cases, Lobbying & Power Network | California Audit',
+    description:
+      'Explore 48 court-verified bipartisan California corruption & FPPC cases, $1.025B lobbying spend, 2026 Governor race & PACs, 12 state vendors, a 40-node relationship network, and 87 entities.',
     primarySection: 'politics',
   },
   {
     id: 'oversight',
     path: '/oversight',
-    title: 'Oversight & Sources | The California Public Spending Audit',
+    title: 'Oversight Ecosystem, Reforms & 846 Primary Sources | California Audit',
+    description:
+      'California State Auditor High-Risk list, 7 oversight agencies, structural root causes, legislative reforms tracker, and searchable archive of all 846 verified primary source URLs.',
     primarySection: 'oversight',
   },
 ];
@@ -1222,10 +1236,20 @@ function applyDeepLinkQuery(viewId, query) {
     openCorruptionSafe(query.corruption);
   } else if (query.entity) {
     openEntitySafe(query.entity);
+  } else if (query.q) {
+    window.setTimeout(() => {
+      globalSearchApi?.open?.();
+      const input = document.querySelector('#search-dialog input[type="search"], #search-dialog .search-input');
+      if (input) {
+        input.value = query.q;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }, 60);
   }
 }
 
 let router = null;
+let globalSearchApi = null;
 
 // Render Overview immediately (initial load only runs Overview + Global Search + Dossier Dialog)
 runInitializer('hero section', () =>
@@ -1242,16 +1266,7 @@ runInitializer('hero section', () =>
   })
 );
 
-router = initRouter({
-  routes: SPA_ROUTES,
-  defaultView: 'overview',
-  async onRouteChange({ viewId, query }) {
-    await ensureViewMounted(viewId);
-    applyDeepLinkQuery(viewId, query);
-  },
-});
-
-runInitializer('global search', () =>
+globalSearchApi = runInitializer('global search', () =>
   initGlobalSearch(
     document.getElementById('search-dialog'),
     document.getElementById('global-search-trigger'),
@@ -1285,6 +1300,15 @@ runInitializer('global search', () =>
     }
   )
 );
+
+router = initRouter({
+  routes: SPA_ROUTES,
+  defaultView: 'overview',
+  async onRouteChange({ viewId, query }) {
+    await ensureViewMounted(viewId);
+    applyDeepLinkQuery(viewId, query);
+  },
+});
 
 runInitializer('subnav scroll sync', () => initSubnavScrollSync());
 runInitializer('reading progress and back-to-top', () => initReadingProgressAndBackToTop());

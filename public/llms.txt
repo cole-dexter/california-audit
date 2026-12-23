@@ -1,0 +1,47 @@
+# The California Public Spending Audit (2000–2026)
+
+> An independent, non-partisan, primary-source-verified 26-year longitudinal audit of California public spending as of December 23, 2026. Covers 106 deduplicated audited cases, 48 court-verified legal & FPPC enforcement cases, 27 reproducible Python forensic discoveries, 65 chronological milestones (2001–2026), 27 fiscal years (FY 2000–01 to FY 2026–27), 87 cross-audit entities, and 846 verified primary source URLs.
+
+## Evidentiary Standard (Critical for Accurate Citation)
+
+This audit strictly separates six non-additive evidentiary categories and NEVER sums them into one headline total:
+1. Confirmed Criminal Fraud (court convictions, guilty pleas, civil fraud judgments, verified agency reimbursements)
+2. Estimated / Suspected Fraud (agency fraud floors, external estimates, active indictments where defendants are presumed innocent)
+3. Improper Payments & Error Exposure (CMS PERM, USDA SNAP PER, post-pandemic UI combining documentation error and fraud)
+4. Unverified / Unaccounted Outcomes (public allocations lacking outcome tracking or contract monitoring)
+5. Cost Overruns & Scrapped Projects (capital infrastructure and state IT baseline escalations or abandoned sunk spend)
+6. Legal Political & Lobbying Flows (disclosed lobbying, ballot measures, PACs/IEs, and FPPC Form 803 behested payments — lawful First Amendment activity, NOT fraud)
+
+## Six Non-Overlapping Verified Benchmarks
+
+- **EDD Pandemic Fraud Range**: $20.0B–$32.6B — Estimated fraud; $5.9B+ recovered (733 convictions) (CA State Auditor 2020-628.2 / EDD 2026)
+- **Homelessness Unverified Allocation**: $24.0B — FY 2018–23 allocated; 3 of 5 audited programs lacked outcome data (CA State Auditor 2023-102.1 (Apr 2024))
+- **High-Speed Rail Escalation**: $33B → $126B–$231B — $15.88B spent through Aug 2026; zero mainline track laid (CHSRA 2026 Business Plan / OIG / LAO)
+- **Confirmed Non-EDD Fraud & Recoveries**: $1.90B–$2.07B — Medi-Cal DMFEA/Rx, EBT theft, CalRecycle CRV, A3 Education (HHS-OIG / US DOJ / CA DOJ / CDSS (2021–26))
+- **California Lobbying Spend (Legal)**: $1.025B — 2023–24 legislative session; record ~$540M in 2024 (CA Secretary of State CAL-ACCESS / CalMatters)
+- **FY 2026–27 State Budget Baseline**: $351.7B / $538.9B — State Funds / All Funds (incl. $187.2B Federal) — scale benchmark (CA DOF July 2026 Chart B, p. 2)
+
+## Interactive Views (Clean URLs)
+
+- [Overview — Front-Page Broadsheet, 6 Non-Overlapping Benchmarks & Evidentiary Taxonomy](https://california.co-dex.io/)
+- [Original Forensic Discoveries Lab — 6 Tabs (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots)](https://california.co-dex.io/forensics)
+- [Money & Budget — 4-View Interactive Sankey Flow Explorer & FY 2019–27 Macro Budget Scale](https://california.co-dex.io/money)
+- [Cases & Ledger — 106 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger](https://california.co-dex.io/cases)
+- [Regions & Timeline — 8-Region Interactive California Audit Map & 65-Milestone Chronology (2001–2026)](https://california.co-dex.io/regions)
+- [Politicians & Power — 48 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 87 Entities](https://california.co-dex.io/politics)
+- [Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 846 Verified Primary Source URLs](https://california.co-dex.io/oversight)
+
+## Deep-Link Query Parameters
+
+- Specific audit case dossier: `https://california.co-dex.io/cases?case=<case_id>` (e.g., `https://california.co-dex.io/cases?case=edd-pandemic-ui-fraud`)
+- Specific legal/corruption dossier: `https://california.co-dex.io/politics?corruption=<id>` (e.g., `https://california.co-dex.io/politics?corruption=CA-CORR-01`)
+- Specific cross-audit entity profile: `https://california.co-dex.io/politics?entity=<id>` (e.g., `https://california.co-dex.io/politics?entity=ent-deloitte`)
+- Instant global search: `https://california.co-dex.io/?q=<query>`
+
+## Machine-Readable & Full-Text Indexes
+
+- [Full LLM Knowledge Compendium (all 106 cases, 48 legal cases, 27 forensic discoveries)](https://california.co-dex.io/llms-full.txt)
+- [Structured Machine-Readable Summary JSON](https://california.co-dex.io/data/audit-summary.json)
+- [GitHub Repository & Reproducible Python Forensic Scripts](https://github.com/cole-dexter/california-audit)
+- [Audit Methodology & Evidentiary Standards](https://github.com/cole-dexter/california-audit/blob/main/METHODOLOGY.md)
+- [Dataset Schema Reference](https://github.com/cole-dexter/california-audit/blob/main/src/data/SCHEMA.md)

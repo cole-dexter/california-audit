@@ -1,4 +1,28 @@
+# The California Public Spending Audit (2000–2026)
+# Public-interest civic dataset & interactive explorer — search & AI citation crawlers welcome.
+
 User-agent: *
 Allow: /
 
+# Explicitly welcome AI search and citation crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 Sitemap: https://california.co-dex.io/sitemap.xml
+# LLM Discovery Index: https://california.co-dex.io/llms.txt
+# Full LLM Compendium: https://california.co-dex.io/llms-full.txt

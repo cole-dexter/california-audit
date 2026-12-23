@@ -73,7 +73,7 @@ export function initRouter({ routes, defaultView = 'overview', onRouteChange }) 
     const hash = loc.hash ? loc.hash.replace(/^#/, '').trim() : '';
     const params = new URLSearchParams(loc.search || '');
     const query = {};
-    for (const key of ['case', 'corruption', 'entity', 'tab']) {
+    for (const key of ['case', 'corruption', 'entity', 'tab', 'q']) {
       const val = params.get(key);
       if (val !== null && val !== '') {
         query[key] = val;
@@ -139,11 +139,30 @@ export function initRouter({ routes, defaultView = 'overview', onRouteChange }) 
     return url;
   }
 
+  function setMetaContent(selector, value) {
+    if (!value) return;
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute('content', value);
+  }
+
   function updateNavAndTitle(viewId, sectionId) {
     const route = routeById.get(viewId) || routeById.get(defaultView);
     if (route?.title) {
       document.title = route.title;
+      setMetaContent('meta[property="og:title"]', route.title);
+      setMetaContent('meta[name="twitter:title"]', route.title);
     }
+
+    if (route?.description) {
+      setMetaContent('meta[name="description"]', route.description);
+      setMetaContent('meta[property="og:description"]', route.description);
+      setMetaContent('meta[name="twitter:description"]', route.description);
+    }
+
+    const canonicalUrl = `https://california.co-dex.io${route?.path === '/' ? '/' : route?.path || '/'}`;
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+    setMetaContent('meta[property="og:url"]', canonicalUrl);
 
     // Update top-level navigation links
     for (const link of document.querySelectorAll('.site-nav .nav-link[data-route]')) {
