@@ -229,32 +229,8 @@ export function initForensicLab(container, dataset, callbacks = {}) {
       <h3 class="sub-heading">${featured.length} Featured Original Discoveries</h3>
       <p class="sub-caption">Cross-module empirical findings computed directly from public IRS XML, FAC Single Audits, CDT trackers, Transparent California payroll, CSA backlogs, FPPC Form 803 filings, 27-FY DOF budgets, CDIAC school CABs, and SCO special-district filings.</p>
     </div>
-    <div class="forensic-discoveries-grid" id="forensic-featured-grid">
-      ${featured.map((fd) => {
-        const tone = discoveryTone(fd);
-        const targetTab = discoveryTabIndex(fd);
-        const srcUrl = safeHttpUrl(fd.source_url);
-        return `
-          <article class="forensic-discovery-card ${tone}">
-            <div class="forensic-card-top">
-              <p class="forensic-card-kicker">${escapeHtml(fd.kicker)}</p>
-              <p class="forensic-card-stat mono">${escapeHtml(fd.stat_display)}</p>
-              <h4 class="forensic-card-title">${escapeHtml(fd.title)}</h4>
-              <p class="forensic-card-summary">${escapeHtml(fd.summary)}</p>
-            </div>
-            <div class="forensic-card-footer">
-              <span class="badge ${tone}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(fd.ethics_tag)}</span>
-              <div class="forensic-card-actions">
-                ${srcUrl ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip" title="${escapeHtml(fd.source_label || 'Primary Source')}">Source ↗</a>` : ''}
-                <button type="button" class="btn-link-chip forensic-jump-btn" data-jump-tab="${targetTab}">
-                  Open ${escapeHtml(discoveryTabLabel(targetTab))} →
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('')}
-    </div>
+    <div class="forensic-discoveries-grid" id="forensic-featured-grid"></div>
+    <div class="disclosure-footer forensic-featured-disclosure" id="forensic-featured-disclosure"></div>
 
     <!-- 6 Accessible Single-Row ARIA Forensic Lab Tabs -->
     <div class="tabs-container forensic-tabs-wrap" id="forensic-tabs">
@@ -1384,8 +1360,77 @@ export function initForensicLab(container, dataset, callbacks = {}) {
     if (idx >= 0) activateTab(idx);
   });
 
+  // Featured Original Discoveries — Progressive Disclosure (Top 6 by default)
+  const featuredGridEl = container.querySelector('#forensic-featured-grid');
+  const featuredDisclosureEl = container.querySelector('#forensic-featured-disclosure');
+  let showAllFeatured = false;
+  const FEATURED_DEFAULT_LIMIT = 6;
+
+  function renderFeaturedDiscoveries() {
+    if (!featuredGridEl) return;
+    const needsToggle = featured.length > FEATURED_DEFAULT_LIMIT;
+    const visible = needsToggle && !showAllFeatured
+      ? featured.slice(0, FEATURED_DEFAULT_LIMIT)
+      : featured;
+
+    featuredGridEl.innerHTML = visible.map((fd) => {
+      const tone = discoveryTone(fd);
+      const targetTab = discoveryTabIndex(fd);
+      const srcUrl = safeHttpUrl(fd.source_url);
+      return `
+        <article class="forensic-discovery-card ${tone}">
+          <div class="forensic-card-top">
+            <p class="forensic-card-kicker">${escapeHtml(fd.kicker)}</p>
+            <p class="forensic-card-stat mono">${escapeHtml(fd.stat_display)}</p>
+            <h4 class="forensic-card-title">${escapeHtml(fd.title)}</h4>
+            <p class="forensic-card-summary">${escapeHtml(fd.summary)}</p>
+          </div>
+          <div class="forensic-card-footer">
+            <span class="badge ${tone}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(fd.ethics_tag)}</span>
+            <div class="forensic-card-actions">
+              ${srcUrl ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip" title="${escapeHtml(fd.source_label || 'Primary Source')}">Source ↗</a>` : ''}
+              <button type="button" class="btn-link-chip forensic-jump-btn" data-jump-tab="${targetTab}">
+                Open ${escapeHtml(discoveryTabLabel(targetTab))} →
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    if (featuredDisclosureEl) {
+      if (needsToggle) {
+        featuredDisclosureEl.hidden = false;
+        featuredDisclosureEl.innerHTML = `
+          <button
+            type="button"
+            id="forensic-featured-toggle"
+            class="btn-disclosure"
+            aria-expanded="${showAllFeatured ? 'true' : 'false'}"
+            aria-controls="forensic-featured-grid"
+          >
+            ${showAllFeatured
+              ? `Show fewer discoveries (top ${FEATURED_DEFAULT_LIMIT} of ${featured.length})`
+              : `Show all ${featured.length} forensic discoveries`}
+          </button>
+        `;
+      } else {
+        featuredDisclosureEl.innerHTML = '';
+        featuredDisclosureEl.hidden = true;
+      }
+    }
+  }
+
+  featuredDisclosureEl?.addEventListener('click', (e) => {
+    if (!e.target.closest('#forensic-featured-toggle')) return;
+    showAllFeatured = !showAllFeatured;
+    renderFeaturedDiscoveries();
+  });
+
+  renderFeaturedDiscoveries();
+
   // Featured Discovery Jump-to-Tab buttons
-  container.querySelector('#forensic-featured-grid')?.addEventListener('click', (e) => {
+  featuredGridEl?.addEventListener('click', (e) => {
     const jumpBtn = e.target.closest('[data-jump-tab]');
     if (!jumpBtn) return;
     const idx = Number(jumpBtn.dataset.jumpTab);

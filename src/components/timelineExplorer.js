@@ -40,6 +40,8 @@ export function initTimelineExplorer(container, dataset, callbacks = {}) {
 
   let activeTrack = 'all';
   let sortOrder = 'desc'; // 'desc' = Newest First, 'asc' = Chronological
+  let showAllEvents = false;
+  const DEFAULT_LIMIT = 14;
 
   container.innerHTML = `
     <div class="filter-bar timeline-toolbar">
@@ -74,12 +76,14 @@ export function initTimelineExplorer(container, dataset, callbacks = {}) {
     </div>
 
     <ol class="timeline-list" id="timeline-list" aria-label="California audit and accountability milestones"></ol>
+    <div class="disclosure-footer" id="timeline-disclosure"></div>
   `;
 
   const trackPillsEl = container.querySelector('#timeline-track-pills');
   const orderToggleEl = container.querySelector('#timeline-order-toggle');
   const countStatusEl = container.querySelector('#timeline-count-status');
   const listEl = container.querySelector('#timeline-list');
+  const disclosureEl = container.querySelector('#timeline-disclosure');
 
   function renderTimeline() {
     const filtered = events
@@ -90,17 +94,24 @@ export function initTimelineExplorer(container, dataset, callbacks = {}) {
         return sortOrder === 'desc' ? -cmp : cmp;
       });
 
-    const orderLabel = sortOrder === 'desc' ? 'Newest First (2026 → 2008)' : 'Chronological (2008 → 2026)';
+    const needsToggle = filtered.length > DEFAULT_LIMIT;
+    const visible = needsToggle && !showAllEvents ? filtered.slice(0, DEFAULT_LIMIT) : filtered;
+
+    const orderLabel = sortOrder === 'desc' ? 'Newest First (2026 → 2001)' : 'Chronological (2001 → 2026)';
     const trackMeta = TRACK_MAP.get(activeTrack);
     const trackSuffix = activeTrack === 'all' ? '' : ` · Track: ${trackMeta?.label || activeTrack}`;
-    countStatusEl.textContent = `Showing ${filtered.length} of ${events.length} verified milestones · ${orderLabel}${trackSuffix}`;
+    countStatusEl.textContent = needsToggle && !showAllEvents
+      ? `Showing ${visible.length} of ${filtered.length} verified milestones · ${orderLabel}${trackSuffix}`
+      : `Showing ${filtered.length} of ${events.length} verified milestones · ${orderLabel}${trackSuffix}`;
 
     if (filtered.length === 0) {
       listEl.innerHTML = '<li class="mono-meta">No milestones match the selected track.</li>';
+      disclosureEl.innerHTML = '';
+      disclosureEl.hidden = true;
       return;
     }
 
-    listEl.innerHTML = filtered.map((ev) => {
+    listEl.innerHTML = visible.map((ev) => {
       const trackInfo = TRACK_MAP.get(ev.track) || { label: ev.track, tone: 'tone-slate' };
       const toneClass = trackInfo.tone;
       const linkedCases = (ev.linked_case_ids || [])
@@ -156,11 +167,32 @@ export function initTimelineExplorer(container, dataset, callbacks = {}) {
         </li>
       `;
     }).join('');
+
+    if (needsToggle) {
+      disclosureEl.hidden = false;
+      disclosureEl.innerHTML = `
+        <button
+          type="button"
+          id="timeline-show-all-btn"
+          class="btn-disclosure"
+          aria-expanded="${showAllEvents ? 'true' : 'false'}"
+          aria-controls="timeline-list"
+        >
+          ${showAllEvents
+            ? `Show fewer milestones (top ${DEFAULT_LIMIT} of ${filtered.length})`
+            : `Show all ${filtered.length} milestones (2001–2026)`}
+        </button>
+      `;
+    } else {
+      disclosureEl.innerHTML = '';
+      disclosureEl.hidden = true;
+    }
   }
 
   function setTrack(trackId) {
     if (!TRACK_MAP.has(trackId)) return;
     activeTrack = trackId;
+    showAllEvents = false;
     for (const btn of trackPillsEl.querySelectorAll('[data-timeline-track]')) {
       const active = btn.dataset.timelineTrack === activeTrack;
       btn.classList.toggle('is-active', active);
@@ -188,7 +220,12 @@ export function initTimelineExplorer(container, dataset, callbacks = {}) {
         setTrack('all');
       }
     }
-    const el = listEl.querySelector(`[data-event-id="${CSS.escape(eventId)}"]`);
+    let el = listEl.querySelector(`[data-event-id="${CSS.escape(eventId)}"]`);
+    if (!el && !showAllEvents) {
+      showAllEvents = true;
+      renderTimeline();
+      el = listEl.querySelector(`[data-event-id="${CSS.escape(eventId)}"]`);
+    }
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       el.classList.add('is-highlighted');
@@ -206,6 +243,12 @@ export function initTimelineExplorer(container, dataset, callbacks = {}) {
     const btn = e.target.closest('[data-timeline-order]');
     if (!btn) return;
     setOrder(btn.dataset.timelineOrder);
+  });
+
+  disclosureEl.addEventListener('click', (e) => {
+    if (!e.target.closest('#timeline-show-all-btn')) return;
+    showAllEvents = !showAllEvents;
+    renderTimeline();
   });
 
   listEl.addEventListener('click', (e) => {

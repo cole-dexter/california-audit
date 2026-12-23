@@ -415,8 +415,12 @@ function initCasesExplorer() {
   const countEl = document.getElementById('cases-count-summary');
   const chartStage = document.getElementById('comparison-chart');
   const cardsGrid = document.getElementById('case-cards-grid');
+  const casesDisclosure = document.getElementById('cases-disclosure');
 
   let scaleMode = 'log';
+  let showAllCases = false;
+  const CASES_DEFAULT_LIMIT = 12;
+  const CASES_AUTO_EXPAND_MAX = 16;
 
   if (eraSel) {
     const eraOrder = ['2018–2026', '2010–2017', '2000–2009'];
@@ -468,10 +472,19 @@ function initCasesExplorer() {
 
     if (filtered.length === 0) {
       cardsGrid.innerHTML = '<p class="mono-meta">No audited cases match the active filters.</p>';
+      if (casesDisclosure) {
+        casesDisclosure.innerHTML = '';
+        casesDisclosure.hidden = true;
+      }
       return;
     }
 
-    cardsGrid.innerHTML = filtered.map((c) => {
+    const needsToggle = filtered.length > CASES_AUTO_EXPAND_MAX;
+    const visibleCards = needsToggle && !showAllCases
+      ? filtered.slice(0, CASES_DEFAULT_LIMIT)
+      : filtered;
+
+    cardsGrid.innerHTML = visibleCards.map((c) => {
       const tax = taxonomyMap.get(c.taxonomy_id);
       const toneClass = tax ? `tone-${tax.color_key}` : 'tone-slate';
       const topRecip = c.where_money_went?.[0];
@@ -496,13 +509,46 @@ function initCasesExplorer() {
         </article>
       `;
     }).join('');
+
+    if (casesDisclosure) {
+      if (needsToggle) {
+        casesDisclosure.hidden = false;
+        casesDisclosure.innerHTML = `
+          <button
+            type="button"
+            id="cases-show-all-btn"
+            class="btn-disclosure"
+            aria-expanded="${showAllCases ? 'true' : 'false'}"
+            aria-controls="case-cards-grid"
+          >
+            ${showAllCases
+              ? `Show fewer cases (top ${CASES_DEFAULT_LIMIT} of ${filtered.length})`
+              : `Show all ${filtered.length} matching cases`}
+          </button>
+        `;
+      } else {
+        casesDisclosure.innerHTML = '';
+        casesDisclosure.hidden = true;
+      }
+    }
   }
 
-  eraSel?.addEventListener('change', updateCasesView);
-  domainSel.addEventListener('change', updateCasesView);
-  taxSel.addEventListener('change', updateCasesView);
-  searchInput.addEventListener('input', updateCasesView);
-  excludeSubsetsCb.addEventListener('change', updateCasesView);
+  const onFilterChange = () => {
+    showAllCases = false;
+    updateCasesView();
+  };
+
+  eraSel?.addEventListener('change', onFilterChange);
+  domainSel.addEventListener('change', onFilterChange);
+  taxSel.addEventListener('change', onFilterChange);
+  searchInput.addEventListener('input', onFilterChange);
+  excludeSubsetsCb.addEventListener('change', onFilterChange);
+
+  casesDisclosure?.addEventListener('click', (e) => {
+    if (!e.target.closest('#cases-show-all-btn')) return;
+    showAllCases = !showAllCases;
+    updateCasesView();
+  });
 
   scaleButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -522,6 +568,7 @@ function initCasesExplorer() {
     taxSel.value = 'all';
     searchInput.value = '';
     excludeSubsetsCb.checked = true;
+    showAllCases = false;
     updateCasesView();
   });
 
@@ -539,6 +586,7 @@ function initCasesExplorer() {
     domainSel.value = 'all';
     taxSel.value = taxId;
     searchInput.value = '';
+    showAllCases = false;
     updateCasesView();
   };
 }
@@ -592,6 +640,73 @@ function initActiveNavObserver() {
   );
   window.addEventListener('resize', updateActiveNav, { passive: true });
   updateActiveNav();
+}
+
+// ==========================================================================
+// 8b. Reading Progress Indicator Fallback, Nav Fade Fallback & Back-to-Top
+// ==========================================================================
+function initReadingProgressAndBackToTop() {
+  const progressEl = document.getElementById('reading-progress');
+  const backToTopBtn = document.getElementById('back-to-top-fab');
+  const navScroller = document.querySelector('.site-nav-inner');
+  const supportsScrollTimeline =
+    typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('animation-timeline', 'scroll()');
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // IntersectionObserver fallback for horizontal nav fade hints when scroll-driven animations aren't supported
+  if (navScroller && !supportsScrollTimeline && 'IntersectionObserver' in window) {
+    const first = navScroller.firstElementChild;
+    const last = navScroller.lastElementChild;
+    if (first && last) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const { target, intersectionRatio } of entries) {
+            navScroller.classList.toggle(target === first ? 'more-start' : 'more-end', intersectionRatio < 1);
+          }
+        },
+        { root: navScroller, threshold: 1, rootMargin: '1px' }
+      );
+      io.observe(first);
+      io.observe(last);
+    }
+  }
+
+  let rafPending = false;
+  function syncOnScroll() {
+    rafPending = false;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+
+    if (backToTopBtn) {
+      backToTopBtn.hidden = scrollY < 900;
+    }
+
+    if (progressEl && !supportsScrollTimeline) {
+      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, scrollY / scrollable));
+      progressEl.style.transform = `scaleX(${ratio})`;
+    }
+  }
+
+  const scheduleSync = () => {
+    if (!rafPending) {
+      rafPending = true;
+      window.requestAnimationFrame(syncOnScroll);
+    }
+  };
+
+  window.addEventListener('scroll', scheduleSync, { passive: true });
+  window.addEventListener('resize', scheduleSync, { passive: true });
+  syncOnScroll();
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      });
+    });
+  }
 }
 
 // ==========================================================================
@@ -958,3 +1073,4 @@ runInitializer('global search', () =>
 );
 
 runInitializer('active nav observer', () => initActiveNavObserver());
+runInitializer('reading progress and back-to-top', () => initReadingProgressAndBackToTop());

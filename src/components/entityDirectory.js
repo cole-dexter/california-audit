@@ -21,6 +21,8 @@ const TYPE_ORDER = [
 export function renderEntityDirectory(container, entities, { onSelectEntity } = {}) {
   let activeType = 'All';
   let searchQuery = '';
+  let showAllEntities = false;
+  const DEFAULT_LIMIT = 15;
 
   const counts = new Map([['All', entities.length]]);
   for (const ent of entities) {
@@ -43,12 +45,14 @@ export function renderEntityDirectory(container, entities, { onSelectEntity } = 
     </div>
     <p class="mono-meta" id="entity-count-status" role="status" style="margin-bottom:0.85rem"></p>
     <div class="entity-grid" id="entity-cards-container"></div>
+    <div class="disclosure-footer" id="entity-disclosure"></div>
   `;
 
   const searchInput = container.querySelector('#entity-search-input');
   const pillsEl = container.querySelector('#entity-type-pills');
   const statusEl = container.querySelector('#entity-count-status');
   const gridEl = container.querySelector('#entity-cards-container');
+  const disclosureEl = container.querySelector('#entity-disclosure');
 
   function update() {
     const q = searchQuery.trim().toLowerCase();
@@ -59,14 +63,21 @@ export function renderEntityDirectory(container, entities, { onSelectEntity } = 
       return hay.includes(q);
     });
 
-    statusEl.textContent = `Showing ${filtered.length} of ${entities.length} tracked entities`;
+    const needsToggle = filtered.length > DEFAULT_LIMIT;
+    const visible = needsToggle && !showAllEntities ? filtered.slice(0, DEFAULT_LIMIT) : filtered;
+
+    statusEl.textContent = needsToggle && !showAllEntities
+      ? `Showing ${visible.length} of ${filtered.length} matching entities (${entities.length} total tracked)`
+      : `Showing ${filtered.length} of ${entities.length} tracked entities`;
 
     if (filtered.length === 0) {
       gridEl.innerHTML = `<p class="mono-meta">No entities match "${escapeHtml(searchQuery)}".</p>`;
+      disclosureEl.innerHTML = '';
+      disclosureEl.hidden = true;
       return;
     }
 
-    gridEl.innerHTML = filtered.map((ent) => {
+    gridEl.innerHTML = visible.map((ent) => {
       const tone = TYPE_TONES[ent.type] || 'tone-slate';
       const caseCount = (ent.case_ids || []).length;
       const corrCount = (ent.corruption_ids || []).length;
@@ -90,12 +101,33 @@ export function renderEntityDirectory(container, entities, { onSelectEntity } = 
         </article>
       `;
     }).join('');
+
+    if (needsToggle) {
+      disclosureEl.hidden = false;
+      disclosureEl.innerHTML = `
+        <button
+          type="button"
+          id="entities-show-all-btn"
+          class="btn-disclosure"
+          aria-expanded="${showAllEntities ? 'true' : 'false'}"
+          aria-controls="entity-cards-container"
+        >
+          ${showAllEntities
+            ? `Show fewer entities (top ${DEFAULT_LIMIT} of ${filtered.length})`
+            : `Show all ${filtered.length} matching entities`}
+        </button>
+      `;
+    } else {
+      disclosureEl.innerHTML = '';
+      disclosureEl.hidden = true;
+    }
   }
 
   pillsEl.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-entity-type]');
     if (!btn) return;
     activeType = btn.dataset.entityType;
+    showAllEntities = false;
     for (const b of pillsEl.querySelectorAll('[data-entity-type]')) {
       const active = b === btn;
       b.classList.toggle('is-active', active);
@@ -106,6 +138,13 @@ export function renderEntityDirectory(container, entities, { onSelectEntity } = 
 
   searchInput.addEventListener('input', () => {
     searchQuery = searchInput.value;
+    showAllEntities = false;
+    update();
+  });
+
+  disclosureEl.addEventListener('click', (e) => {
+    if (!e.target.closest('#entities-show-all-btn')) return;
+    showAllEntities = !showAllEntities;
     update();
   });
 
