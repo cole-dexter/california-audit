@@ -913,7 +913,7 @@ export function initForensicLab(container, dataset, callbacks = {}) {
             <div class="highlight-box">
               <div class="highlight-box-val">+${Number(histMetrics.gf_26yr_growth_pct ?? 222.0).toFixed(1)}% GF</div>
               <div class="highlight-box-label">27-FY General Fund Expansion</div>
-              <p class="highlight-box-note">$${Number(histMetrics.gf_fy2000_01_billions ?? 78.1).toFixed(1)}B (FY 00–01) → $${Number(histMetrics.gf_fy2026_27_billions ?? 251.5).toFixed(1)}B (FY 26–27; ${Number(histMetrics.gf_26yr_cagr_pct ?? 4.6).toFixed(1)}% CAGR). All Funds +${Number(histMetrics.all_funds_26yr_growth_pct ?? 268.6).toFixed(1)}% to $${Number(histMetrics.all_funds_fy2026_27_billions ?? 507.5).toFixed(1)}B.</p>
+              <p class="highlight-box-note">$${Number(histMetrics.gf_fy2000_01_billions ?? 78.1).toFixed(1)}B (FY 00–01) → $${Number(histMetrics.gf_fy2026_27_billions ?? 251.5).toFixed(1)}B (FY 26–27; ${Number(histMetrics.gf_26yr_cagr_pct ?? 4.6).toFixed(1)}% CAGR). All Funds +${Number(histMetrics.all_funds_26yr_growth_pct ?? 291.4).toFixed(1)}% to $${Number(histMetrics.all_funds_fy2026_27_billions ?? 538.9).toFixed(1)}B.</p>
             </div>
             <div class="highlight-box">
               <div class="highlight-box-val">${Number(histMetrics.yoy_gf_volatility_stdev_pct ?? 11.46).toFixed(2)}% YoY SD</div>
@@ -936,7 +936,7 @@ export function initForensicLab(container, dataset, callbacks = {}) {
             <div class="viz-frame-header">
               <div>
                 <h3 class="viz-title">27-Year California Budget Trajectory &amp; Boom-Bust Oversight Lag (FY 2000–01 to FY 2026–27)</h3>
-                <p class="viz-subtitle">DOF Chart A/B actuals bridged to enacted FY 2026–27 All Funds ($507.5B) and General Fund ($251.5B), highlighting three boom-bust cycles and subsequent audit waves.</p>
+                <p class="viz-subtitle">DOF Chart A/B actuals bridged to enacted FY 2026–27 All Funds ($538.9B) and General Fund ($251.5B), highlighting three boom-bust cycles and subsequent audit waves.</p>
               </div>
               <span class="badge tone-cobalt">27 Fiscal Years · DOF / LAO</span>
             </div>

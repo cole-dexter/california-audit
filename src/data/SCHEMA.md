@@ -38,7 +38,7 @@
 | `oversight_and_reforms.high_risk_list.items` | 8 | Active CA State Auditor High-Risk designations (Dec 2025–Oct 2026) |
 | `oversight_and_reforms.oversight_bodies` | 7 | State & federal oversight institutions |
 | `oversight_and_reforms.reforms_tracker` | 11 | Enacted, in-progress & proposed accountability reforms |
-| `all_sources` | 515 | Recursively harvested, deduplicated, verified primary source URLs (`https://`) |
+| `all_sources` | 516 | Recursively harvested, deduplicated source URLs (`https://`) |
 
 ---
 
@@ -59,7 +59,7 @@ interface AuditDataset {
   entity_directory: EntityRecord[];     // 57 cross-linked entities
   oversight_and_reforms: OversightAndReforms;
   forensic_lab: ForensicLab;            // 4 forensic modules (22 module findings, 10 featured)
-  all_sources: SourceRecord[];          // 515 unique verified primary sources
+  all_sources: SourceRecord[];          // 516 unique source URLs
 }
 ```
 
@@ -96,15 +96,16 @@ Fields: `{ id, label, value_display, sublabel, taxonomy_id, context_note, source
 3. `kpi-hsr-escalation` — `$33B → $126B–$231B` (`cost_overruns`)
 4. `kpi-confirmed-non-edd-fraud` — `$1.90B–$2.07B` (`confirmed_fraud`)
 5. `kpi-lobbying-spend` — `$1.025B` (`legal_political`)
-6. `kpi-budget-baseline` — `$351.7B / $507.5B` (`legal_political`)
+6. `kpi-budget-baseline` — `$351.7B / $538.9B` (`legal_political`)
 
 ---
 
 ## 4. `budget_context`
 
+- `enacted_2026_27_dof`: exact July 2026 Chart B/F amounts in $M, with fund totals, character matrix, and source URLs
 - `macro_context`: GDP (`$4.10T` 2024 / `$4.50T` 2025, rank #4), population (`39,234,686` July 2026), governance fragmentation (58 counties, 482 cities, 44 CoCs), per-capita & scale benchmarks
 - `historical_budgets`: 8 fiscal years (`2019-20` through `2026-27`, preserved for full backward compatibility) with `general_fund_billions`, `special_funds_billions`, `bond_funds_billions`, `total_state_funds_billions`, `federal_funds_billions`, `total_all_funds_billions`, `ending_bsa_reserve_billions`, `surplus_or_deficit_billions`
-- `historical_budget_2000_2026` (**NEW Phase 4**): 27 fiscal years (`FY 2000-01` through `FY 2026-27`) with `fiscal_years_count`, `span`, `summary_metrics` (GF `+222.0%` / `4.6%` CAGR, State Funds `+264.8%` / `5.1%` CAGR, All Funds `+268.6%`, YoY GF SD `11.46%`), `boom_bust_cycles[3]`, and `series[27]` (8/8 exact bridge match to `historical_budgets`)
+- `historical_budget_2000_2026` (**NEW Phase 4**): 27 fiscal years (`FY 2000-01` through `FY 2026-27`) with `fiscal_years_count`, `span`, `summary_metrics` (GF `+222.0%` / `4.6%` CAGR, State Funds `+264.8%` / `5.1%` CAGR, All Funds `+291.4%`, YoY GF SD `11.46%`), `boom_bust_cycles[3]`, and `series[27]` (8/8 exact bridge match to `historical_budgets`)
 - `spending_by_category_5area_general_fund`: 8 fiscal years broken into K–12, HHS, Higher Ed, CDCR, Other
 - `spending_by_agency_detailed_gf`: 15 agency categories comparing FY 2024–25 vs FY 2025–26 GF millions & share %
 - `outyear_fiscal_outlook`: LAO Nov 2026 Report 5214 (`-$2.0B` FY 27–28; `$15.0B+` structural deficits FY 28–29+)
@@ -281,7 +282,7 @@ All 4 Sankey views are **strictly acyclic and 100% flow-conserved** (`col 0 → 
 
 | View Key | Title | Nodes | Links | Total Flow (`$M`) |
 | --- | --- | ---: | ---: | ---: |
-| `overview` | California's $507.5B Budget & Audited Risk Exposure | 14 | 38 | 507,500 |
+| `overview` | California's $538.9B Enacted All-Funds Budget | 8 | 16 | 538,899.8 |
 | `fraud` | Verified Fraud & Improper Payments Architecture (2018–2026) | 11 | 15 | 27,297 |
 | `waste` | Unverified Spending, Cost Overruns & Scrapped Projects | 14 | 16 | 53,344 |
 | `politics` | Legal Political Money vs. Criminal Corruption (2018–2026) | 13 | 18 | 3,329 |
@@ -983,8 +984,8 @@ Entity types: `Corruption / Fraud Defendant` (8), `Interest Group & Utility` (11
 
 ---
 
-## 14. `all_sources` (515 Deduplicated Primary Sources)
+## 14. `all_sources` (516 Deduplicated Primary Sources)
 
 Fields: `{ id, title, publisher, date, report_id, url, category }`
-Category distribution: `Budget & Oversight` (16), `Forensic Lab` (112), `Fraud & Improper Payments` (91), `Politics & Corruption` (128), `Regional & County Audits` (55), `Waste & Cost Overruns` (113).
+Category distribution: `Budget & Oversight` (17), `Forensic Lab` (112), `Fraud & Improper Payments` (91), `Politics & Corruption` (128), `Regional & County Audits` (55), `Waste & Cost Overruns` (113).
 Recursively harvested from all Phase 1, Phase 2, Phase 3, and Phase 4 dossiers (including inline URLs); every URL is validated (`https://` or `http://`) with clean RFC 3986 encoding (zero unencoded apostrophes or spaces).

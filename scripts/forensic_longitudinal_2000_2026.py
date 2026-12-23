@@ -33,7 +33,11 @@ AS_OF_DATE = "2026-12-23"
 
 def load_existing_dataset() -> dict[str, Any]:
     with DATASET_PATH.open("r", encoding="utf-8") as fh:
-        return json.load(fh)
+        dataset = json.load(fh)
+    # Budget context is a source input, not the previous generated snapshot.
+    with (REPO_ROOT / "data" / "budget_context.json").open("r", encoding="utf-8") as fh:
+        dataset["budget_context"]["historical_budgets"] = json.load(fh)["historical_budgets"]
+    return dataset
 
 
 def build_historical_budget_2000_2026(existing_dataset: dict[str, Any]) -> dict[str, Any]:
@@ -201,7 +205,7 @@ def build_historical_budget_2000_2026(existing_dataset: dict[str, Any]) -> dict[
         series.append({
             "fiscal_year": fy,
             "start_year": start_yr,
-            "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+            "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
             "general_fund_billions": b["general_fund_billions"],
             "special_funds_billions": b["special_funds_billions"],
             "bond_funds_billions": b["bond_funds_billions"],
@@ -1493,6 +1497,8 @@ def validate_output(payload: dict[str, Any], existing_dataset: dict[str, Any]) -
         if fy in existing_by_fy:
             assert row["general_fund_billions"] == existing_by_fy[fy]["general_fund_billions"], f"GF mismatch {fy}"
             assert row["total_state_funds_billions"] == existing_by_fy[fy]["total_state_funds_billions"], f"State mismatch {fy}"
+            assert row["federal_funds_billions"] == existing_by_fy[fy]["federal_funds_billions"], f"Federal mismatch {fy}"
+            assert row["total_all_funds_billions"] == existing_by_fy[fy]["total_all_funds_billions"], f"All funds mismatch {fy}"
 
     # Verify all URLs are HTTPS and non-placeholder
     def check_urls(obj: Any) -> None:
@@ -1550,7 +1556,7 @@ def render_markdown(payload: dict[str, Any]) -> str:
         f"- **Total State Funds Expansion:** `${sm['state_funds_fy2000_01_billions']}B` → `${sm['state_funds_fy2026_27_billions']}B` (**+{sm['state_funds_26yr_growth_pct']}%**, `{sm['state_funds_26yr_cagr_pct']}%` CAGR)",
         f"- **YoY General Fund Volatility (Std. Dev.):** `{sm['yoy_gf_volatility_stdev_pct']}%` (Peak single-year surge: **+{sm['largest_single_yr_gf_jump']['yoy_pct']}%** in FY {sm['largest_single_yr_gf_jump']['fiscal_year']}; deepest drop: **{sm['largest_single_yr_gf_drop']['yoy_pct']}%** in FY {sm['largest_single_yr_gf_drop']['fiscal_year']})",
         "",
-        "> **Methodological Note:** FY 2000–01 through FY 2018–19 reflect exact DOF Chart B/A (July 2026) historical actuals; FY 2019–20 through FY 2026–27 match the enacted budget series in `src/data/audit-dataset.json` (with DOF Chart B actuals preserved in the JSON payload for full transparency).",
+        "> **Methodological Note:** FY 2000–01 through FY 2018–19 reflect exact DOF Chart B/A (July 2026) historical actuals; FY 2019–20 through FY 2026–27 match the enacted budget series in `src/data/audit-dataset.json` (with DOF Chart B comparison values preserved in the JSON payload for full transparency).",
         "",
         "| Fiscal Year | General Fund ($B) | YoY GF % | Total State Funds ($B) | All Funds incl. Fed ($B) | Cycle Phase | Key Fiscal & Audit Milestone |",
         "| --- | ---: | ---: | ---: | ---: | --- | --- |",
@@ -1636,6 +1642,20 @@ def render_markdown(payload: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def refresh_budget() -> None:
+    """Regenerate budget series and matching discovery without changing other research."""
+    existing = load_existing_dataset()
+    payload = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+    budget = build_historical_budget_2000_2026(existing)
+    payload["historical_budget_2000_2026"] = budget
+    discoveries = build_headline_discoveries(budget, payload["failure_playbooks"],
+                                            payload["local_high_risk_watchlist"], payload["new_timeline_events"])
+    payload["headline_discoveries"][0] = discoveries[0]
+    payload["metadata"]["generated_at_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+    OUT_MD.write_text(render_markdown(payload), encoding="utf-8")
+
+
 def main() -> None:
     existing = load_existing_dataset()
     budget_2000_2026 = build_historical_budget_2000_2026(existing)
@@ -1689,4 +1709,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["--budget-only"]:
+        refresh_budget()
+    else:
+        main()

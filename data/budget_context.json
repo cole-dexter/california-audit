@@ -58,15 +58,15 @@
       "fy2026_27_enacted": {
         "general_fund_per_capita_dollars": 6410,
         "total_state_funds_per_capita_dollars": 8964,
-        "all_funds_incl_federal_per_capita_dollars": 12935,
+        "all_funds_incl_federal_per_capita_dollars": 13735,
         "state_funds_pct_of_2025_gdp": 7.82,
-        "all_funds_pct_of_2025_gdp": 11.28
+        "all_funds_pct_of_2025_gdp": 11.98
       }
     },
     "scale_benchmarks": {
       "one_pct_of_fy2025_26_general_fund_billions": 2.28,
       "one_pct_of_fy2025_26_all_funds_billions": 4.87,
-      "one_pct_of_fy2026_27_all_funds_billions": 5.08,
+      "one_pct_of_fy2026_27_all_funds_billions": 5.39,
       "medi_cal_annual_all_funds_fy2026_27_billions": 220.0,
       "edd_pandemic_fraud_low_pct_of_fy2025_26_gf": 8.8,
       "edd_pandemic_fraud_high_pct_of_fy2025_26_gf": 14.3,
@@ -193,14 +193,14 @@
       "special_funds_billions": 95.1,
       "bond_funds_billions": 5.1,
       "total_state_funds_billions": 351.7,
-      "federal_funds_billions": 155.8,
-      "total_all_funds_billions": 507.5,
+      "federal_funds_billions": 187.2,
+      "total_all_funds_billions": 538.9,
       "gf_revenues_before_bsa_billions": 236.7,
       "bsa_transfer_billions": -3.6,
       "ending_bsa_reserve_billions": 14.3,
       "fiscal_position": "Deficit (-$14.6B LAO budget problem despite +$42B AI/equity revenue surge)",
       "surplus_or_deficit_billions": -14.6,
-      "notes": "AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplus Holding Account; however, LAO (Report 5197) still identified a $14.6B budget problem solved with $8.4B cost shifts & $5.3B reductions, and projects -$2B shortfall in 2027-28 and >$15B+/yr structural deficits from 2028-29 (Report 5214, Nov 2026)."
+      "notes": "AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplus Holding Account; however, LAO (Report 5197) still identified a $14.6B budget problem solved with $8.4B cost shifts & $5.3B reductions, and projects -$2B shortfall in 2027-28 and >$15B+/yr structural deficits from 2028-29 (Report 5214, Nov 2026). Fund totals use DOF July 2026 Chart B, page 2 (enacted estimate); see enacted_2026_27_dof for exact amounts."
     }
   ],
   "outyear_fiscal_outlook": {
@@ -779,6 +779,56 @@
     {"id": "lhc-298", "title": "Little Hoover Commission — Report #298: IT Project Delivery & Procurement", "url": "https://lhc.ca.gov/wp-content/uploads/LHC-Report-298-Final-Public.pdf", "date": "2026-10-01"},
     {"id": "gov-gdp-2025", "title": "Office of the Governor — California Becomes 4th Largest Economy ($4.1T 2024; >$4.5T 2025)", "url": "https://www.gov.ca.gov/2026/10/05/californias-economy-continues-to-dominate-topping-4-5-t-in-economic-output-and-remains-the-worlds-fourth-largest-economy/", "date": "2026-10-05"},
     {"id": "ballotpedia-prop2-2026", "title": "Ballotpedia — California Proposition 2 (Nov 3, 2026): BSA Cap Increase & Gann Limit Amendment (Approved)", "url": "https://ballotpedia.org/California_Proposition_2,_Budget_Stabilization_Account_Cap_Increase_and_Gann_Limit_Changes_Amendment_(2026)", "date": "2026-11-04"},
-    {"id": "fppc-2024", "title": "Fair Political Practices Commission — 2024 Annual Report", "url": "https://www.fppc.ca.gov/siteassets/documents/reports/annual/2024_Annual_Report.pdf", "date": "2025-03-01"}
-  ]
+    {"id": "fppc-2024", "title": "Fair Political Practices Commission — 2024 Annual Report", "url": "https://www.fppc.ca.gov/siteassets/documents/reports/annual/2024_Annual_Report.pdf", "date": "2025-03-01"},
+    {"title": "DOF July 2026 Chart F: Expenditures by Character (FY 2026–27, p. 9)", "publisher": "California Department of Finance", "date": "2026-07", "url": "https://dof.ca.gov/media/docs/budget/historical-budget-information/summary-schedules-and-historical-charts/CHART-F.pdf"}
+  ],
+  "enacted_2026_27_dof": {
+    "fiscal_year": "2026-27",
+    "edition": "July 2026 Budget Act",
+    "units": "millions of dollars, to one decimal place",
+    "chart_b_url": "https://dof.ca.gov/media/docs/budget/historical-budget-information/summary-schedules-and-historical-charts/CHART-B.pdf",
+    "chart_b_page": 2,
+    "chart_f_page": 9,
+    "chart_f_url": "https://dof.ca.gov/media/docs/budget/historical-budget-information/summary-schedules-and-historical-charts/CHART-F.pdf",
+    "fund_totals_millions": {
+      "general": 251477.2,
+      "special": 95129.1,
+      "bond": 5103.5,
+      "federal": 187190.0
+    },
+    "state_total_millions": 351709.8,
+    "all_funds_total_millions": 538899.8,
+    "character_totals_millions": {
+      "operations": 92834.1,
+      "assistance": 437325.4,
+      "capital": 8740.3,
+      "not_classified": 0.0
+    },
+    "fund_by_character_millions": {
+      "general": {
+        "operations": 52996.8,
+        "assistance": 198000.0,
+        "capital": 480.4,
+        "not_classified": 0.0
+      },
+      "special": {
+        "operations": 24614.3,
+        "assistance": 67289.1,
+        "capital": 3225.7,
+        "not_classified": 0.0
+      },
+      "bond": {
+        "operations": 348.3,
+        "assistance": 3936.2,
+        "capital": 819.0,
+        "not_classified": 0.0
+      },
+      "federal": {
+        "operations": 14874.7,
+        "assistance": 168100.1,
+        "capital": 4215.2,
+        "not_classified": 0.0
+      }
+    }
+  }
 }

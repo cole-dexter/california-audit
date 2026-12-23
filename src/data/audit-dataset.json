@@ -28,7 +28,7 @@
       "overtime_outliers": 14,
       "behested_overlaps": 14,
       "multi_domain_actors": 16,
-      "unique_sources": 515
+      "unique_sources": 516
     }
   },
   "taxonomy": [
@@ -130,11 +130,11 @@
     {
       "id": "kpi-budget-baseline",
       "label": "FY 2026–27 State Budget Baseline",
-      "value_display": "$351.7B / $507.5B",
-      "sublabel": "State Funds / All Funds (incl. $155.8B Federal) — scale benchmark",
+      "value_display": "$351.7B / $538.9B",
+      "sublabel": "State Funds / All Funds (incl. $187.2B Federal) — scale benchmark",
       "taxonomy_id": "legal_political",
-      "context_note": "Scale denominator for California's $4.5T economy (4th largest globally, 39.2M residents): 1% of All Funds = $5.08B; Medi-Cal alone is ~$220B/yr All Funds.",
-      "source_short": "CA DOF eBudget / LAO Report 5197 (2026)"
+      "context_note": "Scale denominator for California's $4.5T economy (4th largest globally, 39.2M residents): 1% of All Funds = $5.39B; Medi-Cal alone is ~$220B/yr All Funds.",
+      "source_short": "CA DOF July 2026 Chart B, p. 2"
     }
   ],
   "budget_context": {
@@ -149,6 +149,55 @@
         "California Legislative Analyst's Office (LAO), Annual California Spending Plan Overviews (Reports 4448, 4616, 4788, 4922, 5079, 5197) and 2027-28 Fiscal Outlook (Report 5214, Nov 2026)",
         "California State Auditor (CSA), State High-Risk Audit Program (Report 2025-601, Dec 2025), Late Financial Reporting (2025-602, Jul 2026), Dams & Levees (2025-603, Oct 2026), Medi-Cal Provider Payments (2025-605, Oct 2026), FI$Cal (2026-039, Dec 2026), Whistleblower Investigations (I2025-1, Dec 2025)"
       ]
+    },
+    "enacted_2026_27_dof": {
+      "fiscal_year": "2026-27",
+      "edition": "July 2026 Budget Act",
+      "units": "millions of dollars, to one decimal place",
+      "chart_b_url": "https://dof.ca.gov/media/docs/budget/historical-budget-information/summary-schedules-and-historical-charts/CHART-B.pdf",
+      "chart_b_page": 2,
+      "chart_f_page": 9,
+      "chart_f_url": "https://dof.ca.gov/media/docs/budget/historical-budget-information/summary-schedules-and-historical-charts/CHART-F.pdf",
+      "fund_totals_millions": {
+        "general": 251477.2,
+        "special": 95129.1,
+        "bond": 5103.5,
+        "federal": 187190.0
+      },
+      "state_total_millions": 351709.8,
+      "all_funds_total_millions": 538899.8,
+      "character_totals_millions": {
+        "operations": 92834.1,
+        "assistance": 437325.4,
+        "capital": 8740.3,
+        "not_classified": 0.0
+      },
+      "fund_by_character_millions": {
+        "general": {
+          "operations": 52996.8,
+          "assistance": 198000.0,
+          "capital": 480.4,
+          "not_classified": 0.0
+        },
+        "special": {
+          "operations": 24614.3,
+          "assistance": 67289.1,
+          "capital": 3225.7,
+          "not_classified": 0.0
+        },
+        "bond": {
+          "operations": 348.3,
+          "assistance": 3936.2,
+          "capital": 819.0,
+          "not_classified": 0.0
+        },
+        "federal": {
+          "operations": 14874.7,
+          "assistance": 168100.1,
+          "capital": 4215.2,
+          "not_classified": 0.0
+        }
+      }
     },
     "macro_context": {
       "gdp_2024_trillions": 4.1,
@@ -197,15 +246,15 @@
         "fy2026_27_enacted": {
           "general_fund_per_capita_dollars": 6410,
           "total_state_funds_per_capita_dollars": 8964,
-          "all_funds_incl_federal_per_capita_dollars": 12935,
+          "all_funds_incl_federal_per_capita_dollars": 13735,
           "state_funds_pct_of_2025_gdp": 7.82,
-          "all_funds_pct_of_2025_gdp": 11.28
+          "all_funds_pct_of_2025_gdp": 11.98
         }
       },
       "scale_benchmarks": {
         "one_pct_of_fy2025_26_general_fund_billions": 2.28,
         "one_pct_of_fy2025_26_all_funds_billions": 4.87,
-        "one_pct_of_fy2026_27_all_funds_billions": 5.08,
+        "one_pct_of_fy2026_27_all_funds_billions": 5.39,
         "medi_cal_annual_all_funds_fy2026_27_billions": 220.0,
         "edd_pandemic_fraud_low_pct_of_fy2025_26_gf": 8.8,
         "edd_pandemic_fraud_high_pct_of_fy2025_26_gf": 14.3,
@@ -332,14 +381,14 @@
         "special_funds_billions": 95.1,
         "bond_funds_billions": 5.1,
         "total_state_funds_billions": 351.7,
-        "federal_funds_billions": 155.8,
-        "total_all_funds_billions": 507.5,
+        "federal_funds_billions": 187.2,
+        "total_all_funds_billions": 538.9,
         "gf_revenues_before_bsa_billions": 236.7,
         "bsa_transfer_billions": -3.6,
         "ending_bsa_reserve_billions": 14.3,
         "fiscal_position": "Deficit (-$14.6B LAO budget problem despite +$42B AI/equity revenue surge)",
         "surplus_or_deficit_billions": -14.6,
-        "notes": "AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplus Holding Account; however, LAO (Report 5197) still identified a $14.6B budget problem solved with $8.4B cost shifts & $5.3B reductions, and projects -$2B shortfall in 2027-28 and >$15B+/yr structural deficits from 2028-29 (Report 5214, Nov 2026)."
+        "notes": "AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplus Holding Account; however, LAO (Report 5197) still identified a $14.6B budget problem solved with $8.4B cost shifts & $5.3B reductions, and projects -$2B shortfall in 2027-28 and >$15B+/yr structural deficits from 2028-29 (Report 5214, Nov 2026). Fund totals use DOF July 2026 Chart B, page 2 (enacted estimate); see enacted_2026_27_dof for exact amounts."
       }
     ],
     "historical_budget_2000_2026": {
@@ -355,8 +404,8 @@
         "state_funds_26yr_growth_pct": 264.8,
         "state_funds_26yr_cagr_pct": 5.1,
         "all_funds_fy2000_01_billions": 137.7,
-        "all_funds_fy2026_27_billions": 507.5,
-        "all_funds_26yr_growth_pct": 268.6,
+        "all_funds_fy2026_27_billions": 538.9,
+        "all_funds_26yr_growth_pct": 291.4,
         "yoy_gf_volatility_stdev_pct": 11.46,
         "largest_single_yr_gf_jump": {
           "fiscal_year": "2021-22",
@@ -805,7 +854,7 @@
         {
           "fiscal_year": "2019-20",
           "start_year": 2019,
-          "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+          "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
           "general_fund_billions": 147.8,
           "special_funds_billions": 61.1,
           "bond_funds_billions": 5.9,
@@ -828,7 +877,7 @@
         {
           "fiscal_year": "2020-21",
           "start_year": 2020,
-          "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+          "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
           "general_fund_billions": 133.9,
           "special_funds_billions": 62.1,
           "bond_funds_billions": 6.1,
@@ -851,7 +900,7 @@
         {
           "fiscal_year": "2021-22",
           "start_year": 2021,
-          "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+          "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
           "general_fund_billions": 196.4,
           "special_funds_billions": 61.2,
           "bond_funds_billions": 4.9,
@@ -874,7 +923,7 @@
         {
           "fiscal_year": "2022-23",
           "start_year": 2022,
-          "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+          "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
           "general_fund_billions": 234.4,
           "special_funds_billions": 69.1,
           "bond_funds_billions": 4.4,
@@ -897,7 +946,7 @@
         {
           "fiscal_year": "2023-24",
           "start_year": 2023,
-          "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+          "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
           "general_fund_billions": 225.9,
           "special_funds_billions": 82.0,
           "bond_funds_billions": 2.9,
@@ -920,7 +969,7 @@
         {
           "fiscal_year": "2024-25",
           "start_year": 2024,
-          "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+          "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
           "general_fund_billions": 211.5,
           "special_funds_billions": 84.0,
           "bond_funds_billions": 2.4,
@@ -943,7 +992,7 @@
         {
           "fiscal_year": "2025-26",
           "start_year": 2025,
-          "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+          "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
           "general_fund_billions": 228.4,
           "special_funds_billions": 88.8,
           "bond_funds_billions": 3.9,
@@ -966,13 +1015,13 @@
         {
           "fiscal_year": "2026-27",
           "start_year": 2026,
-          "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+          "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
           "general_fund_billions": 251.5,
           "special_funds_billions": 95.1,
           "bond_funds_billions": 5.1,
           "total_state_funds_billions": 351.7,
-          "federal_funds_billions": 155.8,
-          "total_all_funds_billions": 507.5,
+          "federal_funds_billions": 187.2,
+          "total_all_funds_billions": 538.9,
           "gf_revenues_billions": 236.7,
           "sfeu_ending_billions": 4.5,
           "ending_bsa_reserve_billions": 14.3,
@@ -981,10 +1030,10 @@
           "dof_actual_state_funds_billions": 351.7,
           "fiscal_era": "Pandemic Windfall, Whiplash & AI Surge (2019-2026)",
           "cycle_phase": "whiplash",
-          "major_event_note": "AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplus Holding Account; however, LAO (Report 5197) still identified a $14.6B budget problem solved with $8.4B cost shifts & $5.3B reductions, and projects -$2B shortfall in 2027-28 and >$15B+/yr structural deficits from 2028-29 (Report 5214, Nov 2026).",
+          "major_event_note": "AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplus Holding Account; however, LAO (Report 5197) still identified a $14.6B budget problem solved with $8.4B cost shifts & $5.3B reductions, and projects -$2B shortfall in 2027-28 and >$15B+/yr structural deficits from 2028-29 (Report 5214, Nov 2026). Fund totals use DOF July 2026 Chart B, page 2 (enacted estimate); see enacted_2026_27_dof for exact amounts.",
           "yoy_gf_pct_change": 10.11,
           "yoy_state_funds_pct_change": 9.53,
-          "yoy_all_funds_pct_change": 4.27
+          "yoy_all_funds_pct_change": 10.73
         }
       ]
     },
@@ -6224,7 +6273,7 @@
         "Placer",
         "El Dorado"
       ],
-      "population_note": "~2.4M metro population (~1.59M in Sacramento County; ~530K in City of Sacramento), serving as headquarters for California's $351.7B state-fund / $507.5B all-funds budget and $1.025B two-year lobbying industry.",
+      "population_note": "~2.4M metro population (~1.59M in Sacramento County; ~530K in City of Sacramento), serving as headquarters for California's $351.7B state-fund / $538.9B all-funds budget and $1.025B two-year lobbying industry.",
       "local_budget_note": "Sacramento County FY 2026–27 Revised Recommended Budget: $9.2B ($4.0B General Fund); City of Sacramento FY 2025–26 Approved Operating Budget (~$1.6B all funds) with $63.2M spent on 14 city homeless shelter programs in FY 2024–25 per City Auditor.",
       "headline_finding": "Headquarters for California's $1.025B legal lobbying hub, statewide IT/benefits portfolios ($3.7B CDT IT oversight risk, FI$Cal, EDDNext, DMV DXP), the Dec 10, 2026 sentencing of former Governor's Chief of Staff Dana Williamson, and June 2026 City Auditor findings on $63.2M in unclear Sacramento shelter outcomes.",
       "exposure_summary": "Non-additive regional & headquarters exposure: Local City of Sacramento Auditor evaluation (June 2026) of $63.2M spent across 14 city homeless shelter programs in FY 2024–25 plus June 2025 City Motel Program audit identifying unclear housing-transition data; Dana Williamson sentenced Dec 10, 2026 to 2 years federal prison + $729,523 restitution for stealing $225K in dormant campaign funds and $1.72M in false tax deductions; statewide Sacramento-headquartered programs including $1.025B legal 2023–24 lobbying spend (not fraud), FI$Cal (20-year rollout, $1.6B+), CSPS ($1.24B after $254M scrapped MyCalPAYS), EDDNext ($1.26B), DMV DXP ($767M, +97%), CDCR ($142K/inmate/yr), and pandemic no-bid contracts.",
@@ -6441,654 +6490,264 @@
   "sankey_views": {
     "overview": {
       "id": "overview",
-      "title": "California's $507.5B Budget & Audited Risk Exposure",
-      "subtitle": "FY 2026–27 Enacted All-Funds Budget: Funding Sources → Major Sectors → Delivery & Oversight Exposure",
-      "unit_note": "Values in $M (FY 2026–27 Enacted Budget: $251.5B GF + $95.1B Special + $5.1B Bond + $155.8B Federal = $507.5B All Funds). Audited risk bands represent annual exposure/oversight pools, NOT proven criminal losses.",
+      "title": "California's $538.9B Enacted All-Funds Budget",
+      "subtitle": "FY 2026–27: All Funds → Fund Type → Expenditure Character",
+      "unit_note": "Values in $M, displayed to rounded billions or millions. Source: California DOF July 2026 Charts B (p. 2) and F (p. 9). Budget estimates, not actual payments or traced tax receipts. The other views describe separate audit evidence, not subdivisions of this budget.",
       "columns": [
-        "Funding Sources",
-        "Major Budget Sectors",
-        "Delivery & Audit Exposure"
+        "Enacted Budget",
+        "Fund Type",
+        "Expenditure Character"
       ],
       "nodes": [
         {
-          "id": "ov_pit",
+          "id": "ov_total",
           "col": 0,
-          "label": "Personal Income Tax (GF)",
-          "sublabel": "61.5% of General Fund revenue",
-          "value_m": 145600,
-          "display_value": "$145.6B",
-          "color_key": "cobalt",
-          "description": "Highly volatile top-1% capital-gains & equity-driven revenue ($145.6B FY 2026–27).",
-          "case_ids": []
-        },
-        {
-          "id": "ov_other_gf",
-          "col": 0,
-          "label": "Corp, Sales & Other GF",
-          "sublabel": "Plus GF reserves & transfers",
-          "value_m": 105900,
-          "display_value": "$105.9B",
-          "color_key": "slate",
-          "description": "Corporation tax ($45.2B), sales & use tax ($35.6B), other GF revenues & fund transfers totaling $251.5B GF.",
-          "case_ids": []
-        },
-        {
-          "id": "ov_special_bond",
-          "col": 0,
-          "label": "Special & Bond Funds",
-          "sublabel": "Gas taxes, Cap-and-Invest, fees, bonds",
-          "value_m": 100200,
-          "display_value": "$100.2B",
+          "label": "All Funds",
+          "sublabel": "DOF July 2026",
+          "value_m": 538899.8,
+          "display_value": "$538.9B",
           "color_key": "teal",
-          "description": "$95.1B Special Funds + $5.1B Bond Funds (MCO tax, transportation taxes, GGRF, Prop 1/2/4 bonds).",
-          "case_ids": [
-            "ca-high-speed-rail-cost-overruns",
-            "ca-dmv-dxp-overruns"
-          ]
+          "description": "California FY 2026–27 enacted expenditures, DOF Chart B, p. 2.",
+          "case_ids": []
+        },
+        {
+          "id": "ov_general",
+          "col": 1,
+          "label": "General Fund",
+          "sublabel": "DOF July 2026",
+          "value_m": 251477.2,
+          "display_value": "$251.5B",
+          "color_key": "cobalt",
+          "description": "Fund total, DOF Chart B, p. 2.",
+          "case_ids": []
+        },
+        {
+          "id": "ov_special",
+          "col": 1,
+          "label": "Special Funds",
+          "sublabel": "DOF July 2026",
+          "value_m": 95129.1,
+          "display_value": "$95.1B",
+          "color_key": "teal",
+          "description": "Fund total, DOF Chart B, p. 2.",
+          "case_ids": []
+        },
+        {
+          "id": "ov_bond",
+          "col": 1,
+          "label": "Bond Funds",
+          "sublabel": "DOF July 2026",
+          "value_m": 5103.5,
+          "display_value": "$5.1B",
+          "color_key": "ochre",
+          "description": "Fund total, DOF Chart B, p. 2.",
+          "case_ids": []
         },
         {
           "id": "ov_federal",
-          "col": 0,
-          "label": "Federal Pass-Through Funds",
-          "sublabel": "Medicaid, SNAP, UI, Transit, Pell",
-          "value_m": 155800,
-          "display_value": "$155.8B",
+          "col": 1,
+          "label": "Federal Funds",
+          "sublabel": "DOF July 2026",
+          "value_m": 187190.0,
+          "display_value": "$187.2B",
           "color_key": "amber",
-          "description": "Federal matching and grant funds flowing through California's budget (~$155.8B in FY 2026–27).",
-          "case_ids": [
-            "medical-perm-improper-payments",
-            "cdss-calfresh-payment-error-rate"
-          ]
-        },
-        {
-          "id": "ov_hhs",
-          "col": 1,
-          "label": "Health & Human Services",
-          "sublabel": "Medi-Cal (~$220B), CalFresh, IHSS",
-          "value_m": 250000,
-          "display_value": "$250.0B",
-          "color_key": "crimson",
-          "description": "#1 General Fund category ($93.7B GF, $39.2B Special, $117.1B Federal); Medi-Cal covers 14M+ Californians.",
-          "case_ids": [
-            "medical-perm-improper-payments",
-            "medical-dmfea-ihss-enforcement",
-            "medical-pharmacy-fraud-randall",
-            "medical-hospice-fraud-la",
-            "cdss-ebt-skimming-theft",
-            "cdss-calfresh-payment-error-rate"
-          ]
-        },
-        {
-          "id": "ov_k12",
-          "col": 1,
-          "label": "K–12 Education (Prop 98)",
-          "sublabel": "~1,000 school districts & charters",
-          "value_m": 106000,
-          "display_value": "$106.0B",
-          "color_key": "cobalt",
-          "description": "$91.1B General Fund plus Special/Bond ($2.9B) and Federal ($12.0B) education funding.",
-          "case_ids": [
-            "a3-education-charter-fraud"
-          ]
-        },
-        {
-          "id": "ov_highered",
-          "col": 1,
-          "label": "Higher Education",
-          "sublabel": "UC, CSU, 116 Community Colleges",
-          "value_m": 39000,
-          "display_value": "$39.0B",
-          "color_key": "teal",
-          "description": "$26.7B General Fund plus Special/Bond ($5.3B) and Federal financial aid ($7.0B).",
-          "case_ids": [
-            "ccc-ghost-student-financial-aid"
-          ]
-        },
-        {
-          "id": "ov_infra",
-          "col": 1,
-          "label": "Transportation, Rail & Water",
-          "sublabel": "Caltrans, CHSRA, DWR, DMV",
-          "value_m": 40500,
-          "display_value": "$40.5B",
-          "color_key": "ochre",
-          "description": "Heavily Special/Bond & Federal financed ($27.5B Special/Bond, $10.0B Federal, $3.0B GF).",
-          "case_ids": [
-            "ca-high-speed-rail-cost-overruns",
-            "ca-water-dams-levees-and-delta-conveyance",
-            "ca-dmv-dxp-overruns"
-          ]
-        },
-        {
-          "id": "ov_corrections",
-          "col": 1,
-          "label": "Corrections & Public Safety",
-          "sublabel": "CDCR ($142K/inmate/yr)",
-          "value_m": 19500,
-          "display_value": "$19.5B",
-          "color_key": "slate",
-          "description": "$14.4B General Fund plus $4.6B Special/Realignment & $0.5B Federal across 30+ institutions.",
-          "case_ids": [
-            "ca-cdcr-prison-cost-surge"
-          ]
-        },
-        {
-          "id": "ov_housing_gov",
-          "col": 1,
-          "label": "Housing, Labor, IT & Gov Ops",
-          "sublabel": "EDD, HCD/Cal ICH, FI$Cal, CDT, Courts",
-          "value_m": 52500,
-          "display_value": "$52.5B",
-          "color_key": "amber",
-          "description": "Housing & homelessness agencies, EDD/Labor, state IT modernization, General Government & Judicial.",
-          "case_ids": [
-            "ca-homelessness-24b-state-audit",
-            "edd-pandemic-ui-fraud",
-            "edd-post-pandemic-improper-payments",
-            "ca-fiscal-accounting-overruns",
-            "ca-eddnext-modernization",
-            "ca-mycalpays-scrapped-and-csps"
-          ]
-        },
-        {
-          "id": "ov_core_delivery",
-          "col": 2,
-          "label": "Core Public Services & Delivery",
-          "sublabel": "Baseline schools, healthcare, roads, courts",
-          "value_m": 438000,
-          "display_value": "$438.0B",
-          "color_key": "teal",
-          "description": "The ~86% majority of California's annual budget funding routine public services, schools, healthcare care delivery, and operations.",
+          "description": "Fund total, DOF Chart B, p. 2.",
           "case_ids": []
         },
         {
-          "id": "ov_high_risk_benefits",
+          "id": "ov_operations",
           "col": 2,
-          "label": "High-Risk Benefits Error Exposure",
-          "sublabel": "Medi-Cal PERM, CalFresh PER, EDD UI",
-          "value_m": 36000,
-          "display_value": "$36.0B/yr pool",
-          "color_key": "amber",
-          "description": "Annual audited improper-payment & high-risk oversight exposure (Medi-Cal ~$16B PERM + $12B uninvestigated top-decile providers + CalFresh/EDD error pools; mostly documentation/eligibility error, not all fraud).",
-          "case_ids": [
-            "medical-perm-improper-payments",
-            "cdss-calfresh-payment-error-rate",
-            "edd-post-pandemic-improper-payments",
-            "ccc-ghost-student-financial-aid"
-          ]
-        },
-        {
-          "id": "ov_local_unverified",
-          "col": 2,
-          "label": "Local Pass-Through & Unverified Grants",
-          "sublabel": "58 counties, 44 CoCs, nonprofits",
-          "value_m": 15500,
-          "display_value": "$15.5B/yr pool",
-          "color_key": "slate",
-          "description": "Decentralized county, city, and nonprofit pass-through grants where State Auditor flagged missing outcome verification (e.g., $24B 5-year homelessness spend).",
-          "case_ids": [
-            "ca-homelessness-24b-state-audit",
-            "la-lahsa-oversight-breakdown",
-            "sf-homelessness-nonprofit-contract-oversight"
-          ]
-        },
-        {
-          "id": "ov_capital_overruns",
-          "col": 2,
-          "label": "Capital, IT & Fixed-Cost Overrun Pool",
-          "sublabel": "HSR, Water, FI$Cal, CSPS, DXP, CDCR",
-          "value_m": 18000,
-          "display_value": "$18.0B/yr pool",
+          "label": "State Operations",
+          "sublabel": "DOF July 2026",
+          "value_m": 92834.1,
+          "display_value": "$92.8B",
           "color_key": "cobalt",
-          "description": "Annual capital infrastructure, IT modernization, and fixed-facility prison/utility spending flagged for baseline resets and cost escalation.",
-          "case_ids": [
-            "ca-high-speed-rail-cost-overruns",
-            "ca-water-dams-levees-and-delta-conveyance",
-            "ca-fiscal-accounting-overruns",
-            "ca-mycalpays-scrapped-and-csps",
-            "ca-dmv-dxp-overruns",
-            "ca-cdcr-prison-cost-surge"
-          ]
+          "description": "Expenditure character, DOF Chart F, p. 9; not a finding of waste or fraud.",
+          "case_ids": []
+        },
+        {
+          "id": "ov_assistance",
+          "col": 2,
+          "label": "Local Assistance",
+          "sublabel": "DOF July 2026",
+          "value_m": 437325.4,
+          "display_value": "$437.3B",
+          "color_key": "teal",
+          "description": "Expenditure character, DOF Chart F, p. 9; not a finding of waste or fraud.",
+          "case_ids": []
+        },
+        {
+          "id": "ov_capital",
+          "col": 2,
+          "label": "Capital Outlay",
+          "sublabel": "DOF July 2026",
+          "value_m": 8740.3,
+          "display_value": "$8.7B",
+          "color_key": "ochre",
+          "description": "Expenditure character, DOF Chart F, p. 9; not a finding of waste or fraud.",
+          "case_ids": []
         }
       ],
       "links": [
         {
-          "source": "ov_pit",
-          "target": "ov_hhs",
-          "value_m": 54200,
-          "display_value": "$54.2B",
-          "label": "PIT → HHS",
-          "note": "57.9% GF share to Medi-Cal & social services",
-          "taxonomy_id": "legal_political",
-          "case_ids": [
-            "medical-perm-improper-payments"
-          ]
-        },
-        {
-          "source": "ov_pit",
-          "target": "ov_k12",
-          "value_m": 52700,
-          "display_value": "$52.7B",
-          "label": "PIT → K–12",
-          "note": "Prop 98 constitutional school guarantee",
+          "source": "ov_total",
+          "target": "ov_general",
+          "label": "All Funds → General Fund",
+          "value_m": 251477.2,
+          "display_value": "$251.5B",
+          "note": "Source: DOF July 2026 Chart B, p. 2.",
           "taxonomy_id": "legal_political",
           "case_ids": []
         },
         {
-          "source": "ov_pit",
-          "target": "ov_highered",
-          "value_m": 15500,
-          "display_value": "$15.5B",
-          "label": "PIT → Higher Ed",
-          "note": "UC, CSU, CCC General Fund support",
+          "source": "ov_total",
+          "target": "ov_special",
+          "label": "All Funds → Special Funds",
+          "value_m": 95129.1,
+          "display_value": "$95.1B",
+          "note": "Source: DOF July 2026 Chart B, p. 2.",
           "taxonomy_id": "legal_political",
           "case_ids": []
         },
         {
-          "source": "ov_pit",
-          "target": "ov_corrections",
-          "value_m": 8400,
-          "display_value": "$8.4B",
-          "label": "PIT → Corrections",
-          "note": "CDCR General Fund allocation",
-          "taxonomy_id": "legal_political",
-          "case_ids": [
-            "ca-cdcr-prison-cost-surge"
-          ]
-        },
-        {
-          "source": "ov_pit",
-          "target": "ov_housing_gov",
-          "value_m": 14800,
-          "display_value": "$14.8B",
-          "label": "PIT → Housing/Gov",
-          "note": "General Fund share to housing, labor, IT, courts",
-          "taxonomy_id": "legal_political",
-          "case_ids": [
-            "ca-homelessness-24b-state-audit"
-          ]
-        },
-        {
-          "source": "ov_other_gf",
-          "target": "ov_hhs",
-          "value_m": 39500,
-          "display_value": "$39.5B",
-          "label": "Other GF → HHS",
-          "note": "Remainder of $93.7B HHS General Fund",
+          "source": "ov_total",
+          "target": "ov_bond",
+          "label": "All Funds → Bond Funds",
+          "value_m": 5103.5,
+          "display_value": "$5.1B",
+          "note": "Source: DOF July 2026 Chart B, p. 2.",
           "taxonomy_id": "legal_political",
           "case_ids": []
         },
         {
-          "source": "ov_other_gf",
-          "target": "ov_k12",
-          "value_m": 38400,
-          "display_value": "$38.4B",
-          "label": "Other GF → K–12",
-          "note": "Remainder of $91.1B K–12 General Fund",
+          "source": "ov_total",
+          "target": "ov_federal",
+          "label": "All Funds → Federal Funds",
+          "value_m": 187190.0,
+          "display_value": "$187.2B",
+          "note": "Source: DOF July 2026 Chart B, p. 2.",
           "taxonomy_id": "legal_political",
           "case_ids": []
         },
         {
-          "source": "ov_other_gf",
-          "target": "ov_highered",
-          "value_m": 11200,
-          "display_value": "$11.2B",
-          "label": "Other GF → Higher Ed",
-          "note": "Remainder of $26.7B Higher Ed GF",
+          "source": "ov_general",
+          "target": "ov_operations",
+          "label": "General Fund → State Operations",
+          "value_m": 52996.8,
+          "display_value": "$53.0B",
+          "note": "Directly reported expenditure classification: DOF July 2026 Chart F, p. 9.",
           "taxonomy_id": "legal_political",
           "case_ids": []
         },
         {
-          "source": "ov_other_gf",
-          "target": "ov_infra",
-          "value_m": 3000,
-          "display_value": "$3.0B",
-          "label": "Other GF → Infra",
-          "note": "GF share for natural resources, water & transit",
-          "taxonomy_id": "legal_political",
-          "case_ids": [
-            "ca-water-dams-levees-and-delta-conveyance"
-          ]
-        },
-        {
-          "source": "ov_other_gf",
-          "target": "ov_corrections",
-          "value_m": 6000,
-          "display_value": "$6.0B",
-          "label": "Other GF → Corrections",
-          "note": "Remainder of $14.4B CDCR General Fund",
-          "taxonomy_id": "legal_political",
-          "case_ids": [
-            "ca-cdcr-prison-cost-surge"
-          ]
-        },
-        {
-          "source": "ov_other_gf",
-          "target": "ov_housing_gov",
-          "value_m": 7800,
-          "display_value": "$7.8B",
-          "label": "Other GF → Housing/Gov",
-          "note": "Remainder of $22.6B Housing/Gov GF",
+          "source": "ov_general",
+          "target": "ov_assistance",
+          "label": "General Fund → Local Assistance",
+          "value_m": 198000.0,
+          "display_value": "$198.0B",
+          "note": "Directly reported expenditure classification: DOF July 2026 Chart F, p. 9.",
           "taxonomy_id": "legal_political",
           "case_ids": []
         },
         {
-          "source": "ov_special_bond",
-          "target": "ov_hhs",
-          "value_m": 39200,
-          "display_value": "$39.2B",
-          "label": "Special/Bond → HHS",
-          "note": "MCO tax, Hospital QAF, Prop 1 behavioral health",
-          "taxonomy_id": "legal_political",
-          "case_ids": [
-            "medical-perm-improper-payments"
-          ]
-        },
-        {
-          "source": "ov_special_bond",
-          "target": "ov_k12",
-          "value_m": 2900,
-          "display_value": "$2.9B",
-          "label": "Special/Bond → K–12",
-          "note": "Lottery & Prop 2 school facilities bond funds",
+          "source": "ov_general",
+          "target": "ov_capital",
+          "label": "General Fund → Capital Outlay",
+          "value_m": 480.4,
+          "display_value": "$480.4M",
+          "note": "Directly reported expenditure classification: DOF July 2026 Chart F, p. 9.",
           "taxonomy_id": "legal_political",
           "case_ids": []
         },
         {
-          "source": "ov_special_bond",
-          "target": "ov_highered",
-          "value_m": 5300,
-          "display_value": "$5.3B",
-          "label": "Special/Bond → Higher Ed",
-          "note": "Special fees & higher-ed facility bonds",
+          "source": "ov_special",
+          "target": "ov_operations",
+          "label": "Special Funds → State Operations",
+          "value_m": 24614.3,
+          "display_value": "$24.6B",
+          "note": "Directly reported expenditure classification: DOF July 2026 Chart F, p. 9.",
           "taxonomy_id": "legal_political",
           "case_ids": []
         },
         {
-          "source": "ov_special_bond",
-          "target": "ov_infra",
-          "value_m": 27500,
-          "display_value": "$27.5B",
-          "label": "Special/Bond → Infra",
-          "note": "Gas taxes, DMV MVA, Cap-and-Invest HSR ($1B/yr), Prop 4",
-          "taxonomy_id": "cost_overruns",
-          "case_ids": [
-            "ca-high-speed-rail-cost-overruns",
-            "ca-dmv-dxp-overruns"
-          ]
-        },
-        {
-          "source": "ov_special_bond",
-          "target": "ov_corrections",
-          "value_m": 4600,
-          "display_value": "$4.6B",
-          "label": "Special/Bond → Corrections",
-          "note": "Public safety realignment & special funds",
+          "source": "ov_special",
+          "target": "ov_assistance",
+          "label": "Special Funds → Local Assistance",
+          "value_m": 67289.1,
+          "display_value": "$67.3B",
+          "note": "Directly reported expenditure classification: DOF July 2026 Chart F, p. 9.",
           "taxonomy_id": "legal_political",
-          "case_ids": [
-            "ca-cdcr-prison-cost-surge"
-          ]
+          "case_ids": []
         },
         {
-          "source": "ov_special_bond",
-          "target": "ov_housing_gov",
-          "value_m": 20700,
-          "display_value": "$20.7B",
-          "label": "Special/Bond → Housing/Gov",
-          "note": "UI/DI special funds, housing bonds, regulatory funds",
-          "taxonomy_id": "unverified_spending",
-          "case_ids": [
-            "ca-homelessness-24b-state-audit",
-            "ca-eddnext-modernization"
-          ]
+          "source": "ov_special",
+          "target": "ov_capital",
+          "label": "Special Funds → Capital Outlay",
+          "value_m": 3225.7,
+          "display_value": "$3.2B",
+          "note": "Directly reported expenditure classification: DOF July 2026 Chart F, p. 9.",
+          "taxonomy_id": "legal_political",
+          "case_ids": []
         },
         {
-          "source": "ov_federal",
-          "target": "ov_hhs",
-          "value_m": 117100,
-          "display_value": "$117.1B",
-          "label": "Federal → HHS",
-          "note": "Federal Medicaid FMAP & USDA SNAP funds",
-          "taxonomy_id": "improper_payments",
-          "case_ids": [
-            "medical-perm-improper-payments",
-            "cdss-calfresh-payment-error-rate"
-          ]
+          "source": "ov_bond",
+          "target": "ov_operations",
+          "label": "Bond Funds → State Operations",
+          "value_m": 348.3,
+          "display_value": "$348.3M",
+          "note": "Directly reported expenditure classification: DOF July 2026 Chart F, p. 9.",
+          "taxonomy_id": "legal_political",
+          "case_ids": []
         },
         {
-          "source": "ov_federal",
-          "target": "ov_k12",
-          "value_m": 12000,
-          "display_value": "$12.0B",
-          "label": "Federal → K–12",
-          "note": "Title I, IDEA, school nutrition grants",
+          "source": "ov_bond",
+          "target": "ov_assistance",
+          "label": "Bond Funds → Local Assistance",
+          "value_m": 3936.2,
+          "display_value": "$3.9B",
+          "note": "Directly reported expenditure classification: DOF July 2026 Chart F, p. 9.",
+          "taxonomy_id": "legal_political",
+          "case_ids": []
+        },
+        {
+          "source": "ov_bond",
+          "target": "ov_capital",
+          "label": "Bond Funds → Capital Outlay",
+          "value_m": 819.0,
+          "display_value": "$819.0M",
+          "note": "Directly reported expenditure classification: DOF July 2026 Chart F, p. 9.",
           "taxonomy_id": "legal_political",
           "case_ids": []
         },
         {
           "source": "ov_federal",
-          "target": "ov_highered",
-          "value_m": 7000,
-          "display_value": "$7.0B",
-          "label": "Federal → Higher Ed",
-          "note": "Federal Pell Grants & research aid",
-          "taxonomy_id": "estimated_fraud",
-          "case_ids": [
-            "ccc-ghost-student-financial-aid"
-          ]
-        },
-        {
-          "source": "ov_federal",
-          "target": "ov_infra",
-          "value_m": 10000,
-          "display_value": "$10.0B",
-          "label": "Federal → Infra",
-          "note": "FHWA/FTA highway, transit & water grants",
-          "taxonomy_id": "cost_overruns",
-          "case_ids": [
-            "ca-high-speed-rail-cost-overruns"
-          ]
-        },
-        {
-          "source": "ov_federal",
-          "target": "ov_corrections",
-          "value_m": 500,
-          "display_value": "$0.5B",
-          "label": "Federal → Corrections",
-          "note": "Federal public-safety reimbursements",
+          "target": "ov_operations",
+          "label": "Federal Funds → State Operations",
+          "value_m": 14874.7,
+          "display_value": "$14.9B",
+          "note": "Directly reported expenditure classification: DOF July 2026 Chart F, p. 9.",
           "taxonomy_id": "legal_political",
           "case_ids": []
         },
         {
           "source": "ov_federal",
-          "target": "ov_housing_gov",
-          "value_m": 9200,
-          "display_value": "$9.2B",
-          "label": "Federal → Housing/Gov",
-          "note": "HUD CoC, DOL UI administration & disaster grants",
-          "taxonomy_id": "unverified_spending",
-          "case_ids": [
-            "la-lahsa-oversight-breakdown",
-            "la-wildfire-fema-fraud-2025-2026"
-          ]
-        },
-        {
-          "source": "ov_hhs",
-          "target": "ov_core_delivery",
-          "value_m": 212500,
-          "display_value": "$212.5B",
-          "label": "HHS → Core Delivery",
-          "note": "Routine Medi-Cal care, IHSS caregivers & CalFresh benefits",
+          "target": "ov_assistance",
+          "label": "Federal Funds → Local Assistance",
+          "value_m": 168100.1,
+          "display_value": "$168.1B",
+          "note": "Directly reported expenditure classification: DOF July 2026 Chart F, p. 9.",
           "taxonomy_id": "legal_political",
           "case_ids": []
         },
         {
-          "source": "ov_hhs",
-          "target": "ov_high_risk_benefits",
-          "value_m": 32500,
-          "display_value": "$32.5B",
-          "label": "HHS → High-Risk Exposure",
-          "note": "Medi-Cal PERM (~$16B), uninvestigated top-decile providers ($12B), CalFresh PER ($1.6B+) & FWA pool",
-          "taxonomy_id": "improper_payments",
-          "case_ids": [
-            "medical-perm-improper-payments",
-            "cdss-calfresh-payment-error-rate",
-            "medical-hospice-fraud-la"
-          ]
-        },
-        {
-          "source": "ov_hhs",
-          "target": "ov_local_unverified",
-          "value_m": 5000,
-          "display_value": "$5.0B",
-          "label": "HHS → Local Pass-Through",
-          "note": "County behavioral health, CalAIM & homelessness-adjacent grants",
-          "taxonomy_id": "unverified_spending",
-          "case_ids": [
-            "ca-homelessness-24b-state-audit"
-          ]
-        },
-        {
-          "source": "ov_k12",
-          "target": "ov_core_delivery",
-          "value_m": 105500,
-          "display_value": "$105.5B",
-          "label": "K–12 → Core Schools",
-          "note": "Public school operations across ~1,000 districts",
+          "source": "ov_federal",
+          "target": "ov_capital",
+          "label": "Federal Funds → Capital Outlay",
+          "value_m": 4215.2,
+          "display_value": "$4.2B",
+          "note": "Directly reported expenditure classification: DOF July 2026 Chart F, p. 9.",
           "taxonomy_id": "legal_political",
           "case_ids": []
-        },
-        {
-          "source": "ov_k12",
-          "target": "ov_high_risk_benefits",
-          "value_m": 500,
-          "display_value": "$0.5B",
-          "label": "K–12 → Charter Oversight",
-          "note": "Historic A3 charter fraud ($400M) & attendance audit focus",
-          "taxonomy_id": "confirmed_fraud",
-          "case_ids": [
-            "a3-education-charter-fraud"
-          ]
-        },
-        {
-          "source": "ov_highered",
-          "target": "ov_core_delivery",
-          "value_m": 38500,
-          "display_value": "$38.5B",
-          "label": "Higher Ed → Core Campuses",
-          "note": "UC, CSU & CCC instruction and legitimate student aid",
-          "taxonomy_id": "legal_political",
-          "case_ids": []
-        },
-        {
-          "source": "ov_highered",
-          "target": "ov_high_risk_benefits",
-          "value_m": 500,
-          "display_value": "$0.5B",
-          "label": "Higher Ed → Aid Fraud Risk",
-          "note": "CCC ghost-student / bot Pell & state grant fraud risk pool",
-          "taxonomy_id": "estimated_fraud",
-          "case_ids": [
-            "ccc-ghost-student-financial-aid"
-          ]
-        },
-        {
-          "source": "ov_infra",
-          "target": "ov_core_delivery",
-          "value_m": 30000,
-          "display_value": "$30.0B",
-          "label": "Infra → Routine Transit/Water",
-          "note": "Highway maintenance, CHP, transit ops & water operations",
-          "taxonomy_id": "legal_political",
-          "case_ids": []
-        },
-        {
-          "source": "ov_infra",
-          "target": "ov_capital_overruns",
-          "value_m": 10500,
-          "display_value": "$10.5B",
-          "label": "Infra → Overrun/Backlog Pool",
-          "note": "HSR ($1B+/yr GGRF), Delta Tunnel, dam backlog, DMV DXP",
-          "taxonomy_id": "cost_overruns",
-          "case_ids": [
-            "ca-high-speed-rail-cost-overruns",
-            "ca-water-dams-levees-and-delta-conveyance",
-            "ca-dmv-dxp-overruns"
-          ]
-        },
-        {
-          "source": "ov_corrections",
-          "target": "ov_core_delivery",
-          "value_m": 16000,
-          "display_value": "$16.0B",
-          "label": "CDCR → Core Operations",
-          "note": "Active prison operations, rehabilitation & receivership care",
-          "taxonomy_id": "legal_political",
-          "case_ids": []
-        },
-        {
-          "source": "ov_corrections",
-          "target": "ov_capital_overruns",
-          "value_m": 3500,
-          "display_value": "$3.5B",
-          "label": "CDCR → Empty Beds & Overtime",
-          "note": "~15K empty beds, $521M/yr overtime & $2.5B deferred maintenance",
-          "taxonomy_id": "cost_overruns",
-          "case_ids": [
-            "ca-cdcr-prison-cost-surge"
-          ]
-        },
-        {
-          "source": "ov_housing_gov",
-          "target": "ov_core_delivery",
-          "value_m": 35500,
-          "display_value": "$35.5B",
-          "label": "Gov Ops → Core Services",
-          "note": "Courts, tax administration, emergency response & core agencies",
-          "taxonomy_id": "legal_political",
-          "case_ids": []
-        },
-        {
-          "source": "ov_housing_gov",
-          "target": "ov_high_risk_benefits",
-          "value_m": 2500,
-          "display_value": "$2.5B",
-          "label": "EDD → High-Risk UI Exposure",
-          "note": "Post-pandemic UI improper payments (~$1.5B/2yr) & legacy risk",
-          "taxonomy_id": "improper_payments",
-          "case_ids": [
-            "edd-post-pandemic-improper-payments",
-            "edd-pandemic-ui-fraud"
-          ]
-        },
-        {
-          "source": "ov_housing_gov",
-          "target": "ov_local_unverified",
-          "value_m": 10500,
-          "display_value": "$10.5B",
-          "label": "Housing → Unverified Grants",
-          "note": "HHAP, Homekey & local CoC/nonprofit pass-through streams",
-          "taxonomy_id": "unverified_spending",
-          "case_ids": [
-            "ca-homelessness-24b-state-audit",
-            "la-lahsa-oversight-breakdown",
-            "sf-homelessness-nonprofit-contract-oversight"
-          ]
-        },
-        {
-          "source": "ov_housing_gov",
-          "target": "ov_capital_overruns",
-          "value_m": 4000,
-          "display_value": "$4.0B",
-          "label": "IT → Modernization Portfolio",
-          "note": "FI$Cal, CSPS ($1.24B), EDDNext ($1.26B) & CDT $3.7B portfolio",
-          "taxonomy_id": "cost_overruns",
-          "case_ids": [
-            "ca-fiscal-accounting-overruns",
-            "ca-mycalpays-scrapped-and-csps",
-            "ca-eddnext-modernization",
-            "ca-state-it-oversight-cdt-portfolio"
-          ]
         }
       ]
     },
@@ -20722,7 +20381,7 @@
       "metadata": {
         "title": "California 26-Year Longitudinal Forensic Analysis (2000–2026)",
         "as_of_date": "2026-12-23",
-        "generated_at_utc": "2026-12-23T13:27:45Z",
+        "generated_at_utc": "2026-12-23T19:11:47Z",
         "generator_script": "scripts/forensic_longitudinal_2000_2026.py",
         "fiscal_years_covered": "FY 2000-01 through FY 2026-27 (27 fiscal years)",
         "counts": {
@@ -20740,7 +20399,7 @@
           "id": "disc-26yr-budget-tripling",
           "title": "26-Year Budget Scale Expansion: General Fund +222% ($78.1B -> $251.5B) Amid High Capital-Gains Volatility",
           "metric_display": "+222.0% GF / +264.8% State Funds (FY 00-01 to FY 26-27)",
-          "finding": "Across 27 fiscal years (FY 2000-01 to FY 2026-27), California's General Fund grew 222.0% (4.6% CAGR) from $78.1B to $251.5B, while Total State Funds rose 264.8% ($96.4B to $351.7B) and All Funds incl. Federal rose 268.6%. Annual General Fund spending volatility averaged a 11.46% standard deviation — swinging from -11.75% (2008-09) to +46.68% (2021-22).",
+          "finding": "Across 27 fiscal years (FY 2000-01 to FY 2026-27), California's General Fund grew 222.0% (4.6% CAGR) from $78.1B to $251.5B, while Total State Funds rose 264.8% ($96.4B to $351.7B) and All Funds incl. Federal rose 291.4%. Annual General Fund spending volatility averaged a 11.46% standard deviation — swinging from -11.75% (2008-09) to +46.68% (2021-22).",
           "source_short": "CA DOF Chart A & Chart B (July 2026) / LAO"
         },
         {
@@ -20792,8 +20451,8 @@
           "state_funds_26yr_growth_pct": 264.8,
           "state_funds_26yr_cagr_pct": 5.1,
           "all_funds_fy2000_01_billions": 137.7,
-          "all_funds_fy2026_27_billions": 507.5,
-          "all_funds_26yr_growth_pct": 268.6,
+          "all_funds_fy2026_27_billions": 538.9,
+          "all_funds_26yr_growth_pct": 291.4,
           "yoy_gf_volatility_stdev_pct": 11.46,
           "largest_single_yr_gf_jump": {
             "fiscal_year": "2021-22",
@@ -21242,7 +20901,7 @@
           {
             "fiscal_year": "2019-20",
             "start_year": 2019,
-            "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+            "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
             "general_fund_billions": 147.8,
             "special_funds_billions": 61.1,
             "bond_funds_billions": 5.9,
@@ -21265,7 +20924,7 @@
           {
             "fiscal_year": "2020-21",
             "start_year": 2020,
-            "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+            "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
             "general_fund_billions": 133.9,
             "special_funds_billions": 62.1,
             "bond_funds_billions": 6.1,
@@ -21288,7 +20947,7 @@
           {
             "fiscal_year": "2021-22",
             "start_year": 2021,
-            "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+            "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
             "general_fund_billions": 196.4,
             "special_funds_billions": 61.2,
             "bond_funds_billions": 4.9,
@@ -21311,7 +20970,7 @@
           {
             "fiscal_year": "2022-23",
             "start_year": 2022,
-            "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+            "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
             "general_fund_billions": 234.4,
             "special_funds_billions": 69.1,
             "bond_funds_billions": 4.4,
@@ -21334,7 +20993,7 @@
           {
             "fiscal_year": "2023-24",
             "start_year": 2023,
-            "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+            "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
             "general_fund_billions": 225.9,
             "special_funds_billions": 82.0,
             "bond_funds_billions": 2.9,
@@ -21357,7 +21016,7 @@
           {
             "fiscal_year": "2024-25",
             "start_year": 2024,
-            "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+            "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
             "general_fund_billions": 211.5,
             "special_funds_billions": 84.0,
             "bond_funds_billions": 2.4,
@@ -21380,7 +21039,7 @@
           {
             "fiscal_year": "2025-26",
             "start_year": 2025,
-            "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+            "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
             "general_fund_billions": 228.4,
             "special_funds_billions": 88.8,
             "bond_funds_billions": 3.9,
@@ -21403,13 +21062,13 @@
           {
             "fiscal_year": "2026-27",
             "start_year": 2026,
-            "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+            "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
             "general_fund_billions": 251.5,
             "special_funds_billions": 95.1,
             "bond_funds_billions": 5.1,
             "total_state_funds_billions": 351.7,
-            "federal_funds_billions": 155.8,
-            "total_all_funds_billions": 507.5,
+            "federal_funds_billions": 187.2,
+            "total_all_funds_billions": 538.9,
             "gf_revenues_billions": 236.7,
             "sfeu_ending_billions": 4.5,
             "ending_bsa_reserve_billions": 14.3,
@@ -21418,10 +21077,10 @@
             "dof_actual_state_funds_billions": 351.7,
             "fiscal_era": "Pandemic Windfall, Whiplash & AI Surge (2019-2026)",
             "cycle_phase": "whiplash",
-            "major_event_note": "AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplus Holding Account; however, LAO (Report 5197) still identified a $14.6B budget problem solved with $8.4B cost shifts & $5.3B reductions, and projects -$2B shortfall in 2027-28 and >$15B+/yr structural deficits from 2028-29 (Report 5214, Nov 2026).",
+            "major_event_note": "AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplus Holding Account; however, LAO (Report 5197) still identified a $14.6B budget problem solved with $8.4B cost shifts & $5.3B reductions, and projects -$2B shortfall in 2027-28 and >$15B+/yr structural deficits from 2028-29 (Report 5214, Nov 2026). Fund totals use DOF July 2026 Chart B, page 2 (enacted estimate); see enacted_2026_27_dof for exact amounts.",
             "yoy_gf_pct_change": 10.11,
             "yoy_state_funds_pct_change": 9.53,
-            "yoy_all_funds_pct_change": 4.27
+            "yoy_all_funds_pct_change": 10.73
           }
         ]
       },
@@ -22877,6 +22536,15 @@
     },
     {
       "id": "src-108",
+      "title": "DOF July 2026 Chart F: Expenditures by Character (FY 2026–27, p. 9)",
+      "publisher": "California Department of Finance",
+      "date": "2026-07",
+      "report_id": "",
+      "url": "https://dof.ca.gov/media/docs/budget/historical-budget-information/summary-schedules-and-historical-charts/CHART-F.pdf",
+      "category": "Budget & Oversight"
+    },
+    {
+      "id": "src-109",
       "title": "Our Response to Criminal Fraud (FY 2025–26 Blocked Attempted Fraud Metrics)",
       "publisher": "California Employment Development Department (EDD)",
       "date": "2026-06-30",
@@ -22885,7 +22553,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-109",
+      "id": "src-110",
       "title": "County of Alameda Announces a Balanced FY 2026–27 Final Budget of $6.7 Billion (Closing $184.8M Funding Gap)",
       "publisher": "Alameda County",
       "date": "2026-06-30",
@@ -22894,7 +22562,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-110",
+      "id": "src-111",
       "title": "California Department of Finance — 2026-27 Enacted State Budget Overview & Schedule 9",
       "publisher": "California Department of Finance",
       "date": "2026-06-29",
@@ -22903,7 +22571,7 @@
       "category": "Budget & Oversight"
     },
     {
-      "id": "src-111",
+      "id": "src-112",
       "title": "At Scale, At Risk: Homelessness Oversight in San Francisco",
       "publisher": "San Francisco Civil Grand Jury",
       "date": "2026-06-23",
@@ -22912,7 +22580,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-112",
+      "id": "src-113",
       "title": "CalMatters: California billionaire tax qualifies for November ballot",
       "publisher": "CalMatters",
       "date": "2026-06-18",
@@ -22921,7 +22589,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-113",
+      "id": "src-114",
       "title": "FY 2026–27 and FY 2027–28 Controller's Revenue Letter ($16.9B / $17.2B All Funds Budget)",
       "publisher": "San Francisco Office of the Controller",
       "date": "2026-06-09",
@@ -22930,7 +22598,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-114",
+      "id": "src-115",
       "title": "Live 2026 Election Results: California Governor Primary",
       "publisher": "KTVU FOX 2",
       "date": "2026-06-02",
@@ -22939,7 +22607,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-115",
+      "id": "src-116",
       "title": "June 2026 Primary Election Top 10 Contributors List",
       "publisher": "California Fair Political Practices Commission (FPPC)",
       "date": "2026-06-02",
@@ -22948,7 +22616,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-116",
+      "id": "src-117",
       "title": "Purple (D Line) Extension Project Section 1 Monthly Status Report (June 2026)",
       "publisher": "LA Metro",
       "date": "2026-06-01",
@@ -22957,7 +22625,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-117",
+      "id": "src-118",
       "title": "Audit of the City's Homeless Response — Evaluation of Costs and Outcomes of Sheltering Programs ($63.2M FY 2024–25)",
       "publisher": "City of Sacramento Office of the City Auditor",
       "date": "2026-06-01",
@@ -22966,7 +22634,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-118",
+      "id": "src-119",
       "title": "CHSRA 2026 Final Business Plan (June 2026) — CHSRA 2026 Final Business Plan Pushes Phase 1 Estimate to $126.1B–$231.3B",
       "publisher": "California High-Speed Rail Authority",
       "date": "2026-06-01",
@@ -22975,7 +22643,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-119",
+      "id": "src-120",
       "title": "Protecting Medi-Cal: Program Integrity & FY 2025 MFCU Statistics",
       "publisher": "California Department of Health Care Services (DHCS)",
       "date": "2026-06-01",
@@ -22984,7 +22652,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-120",
+      "id": "src-121",
       "title": "CA Gov Ad Analysis: The Most Expensive Gubernatorial Race on Record",
       "publisher": "AdImpact",
       "date": "2026-05-29",
@@ -22993,7 +22661,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-121",
+      "id": "src-122",
       "title": "Follow the money: Who's backing California's next governor — and why",
       "publisher": "CalMatters",
       "date": "2026-05-28",
@@ -23002,7 +22670,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-122",
+      "id": "src-123",
       "title": "Report 2025-120: East Bay Transit Agencies — Coordination, MTC Oversight, and Financial Conditions",
       "publisher": "California State Auditor",
       "date": "2026-05-28",
@@ -23011,7 +22679,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-123",
+      "id": "src-124",
       "title": "California Community Colleges Crack Down on Fake Students Stealing Financial Aid",
       "publisher": "CalMatters",
       "date": "2026-05-19",
@@ -23020,7 +22688,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-124",
+      "id": "src-125",
       "title": "Philanthropy.org 990 Scout: Brilliant Corners FY2025 Line-by-Line IRS Form 990 & Schedule R",
       "publisher": "Philanthropy.org 990 Scout",
       "date": "2026-05-15",
@@ -23029,7 +22697,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-125",
+      "id": "src-126",
       "title": "Philanthropy.org 990 Scout: Urban Alchemy FY2025 Line-by-Line IRS Form 990",
       "publisher": "Philanthropy.org 990 Scout",
       "date": "2026-05-14",
@@ -23038,7 +22706,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-126",
+      "id": "src-127",
       "title": "Philanthropy.org 990 Scout: The People Concern FY2025 Line-by-Line IRS Form 990",
       "publisher": "Philanthropy.org 990 Scout",
       "date": "2026-05-14",
@@ -23047,7 +22715,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-127",
+      "id": "src-128",
       "title": "Philanthropy.org 990 Scout: SSG FY2025 Line-by-Line IRS Form 990, Schedule I & FAC Single Audits",
       "publisher": "Philanthropy.org 990 Scout",
       "date": "2026-05-14",
@@ -23056,7 +22724,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-128",
+      "id": "src-129",
       "title": "Philanthropy.org 990 Scout: ECS SF FY2025 Line-by-Line IRS Form 990 & FAC Single Audits",
       "publisher": "Philanthropy.org 990 Scout",
       "date": "2026-05-14",
@@ -23065,7 +22733,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-129",
+      "id": "src-130",
       "title": "FY 2026-27 Budget Change Proposal: California State Payroll System (CSPS) Project",
       "publisher": "California Department of Finance / SCO",
       "date": "2026-05-14",
@@ -23074,7 +22742,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-130",
+      "id": "src-131",
       "title": "Philanthropy.org 990 Scout: LifeMoves FY2025 Line-by-Line IRS Form 990 & FAC Single Audits",
       "publisher": "Philanthropy.org 990 Scout",
       "date": "2026-05-13",
@@ -23083,7 +22751,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-131",
+      "id": "src-132",
       "title": "Philanthropy.org 990 Scout: PATH FY2025 Line-by-Line IRS Form 990 & Schedule R",
       "publisher": "Philanthropy.org 990 Scout",
       "date": "2026-05-08",
@@ -23092,7 +22760,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-132",
+      "id": "src-133",
       "title": "Contra Costa County Civil Grand Jury Report 2608 (BART FY 2027 $375M Structural Operating Deficit)",
       "publisher": "Contra Costa County Superior Court Civil Grand Jury",
       "date": "2026-05-01",
@@ -23101,7 +22769,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-133",
+      "id": "src-134",
       "title": "The Fraud Division Launches West Coast Strike Force to Target Health Care Fraud Schemes Across Arizona, Nevada, and Northern California",
       "publisher": "U.S. Department of Justice",
       "date": "2026-04-30",
@@ -23110,7 +22778,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-134",
+      "id": "src-135",
       "title": "Courthouse News: Disgraced LA County Assessor John Noguez Finally Sees Day in Court (2026 Jury Trial)",
       "publisher": "Courthouse News Service",
       "date": "2026-04-27",
@@ -23119,7 +22787,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-135",
+      "id": "src-136",
       "title": "High-Speed Rail Draft 2026 Business Plan Analysis",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "2026-04-27",
@@ -23128,7 +22796,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-136",
+      "id": "src-137",
       "title": "Attorney General Bonta Dismantles Los Angeles Hospice Fraud Ring Responsible for $267 Million in Fraud, 21 Charged",
       "publisher": "California Department of Justice (Office of the Attorney General)",
       "date": "2026-04-09",
@@ -23137,7 +22805,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-137",
+      "id": "src-138",
       "title": "Philanthropy.org 990 Scout: St. Joseph Center FY2025 Line-by-Line IRS Form 990",
       "publisher": "Philanthropy.org 990 Scout",
       "date": "2026-04-08",
@@ -23146,7 +22814,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-138",
+      "id": "src-139",
       "title": "Orange County Man Pleads Guilty to Orchestrating Fraud Scheme That Submitted Nearly $270 Million in Bogus Claims to Medi-Cal",
       "publisher": "U.S. Attorney's Office, Central District of California (DOJ)",
       "date": "2026-04-07",
@@ -23155,7 +22823,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-139",
+      "id": "src-140",
       "title": "PG&E, Southern California Edison (Edison Intl.) & Sempra Energy (Big-3 IOUs) — Sb 54 Natcatresiliencyreprt 4 7 6V3",
       "publisher": "California Earthquake Authority / CA Wildfire Fund",
       "date": "2026-04-07",
@@ -23164,7 +22832,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-140",
+      "id": "src-141",
       "title": "Former HRC Executive Director and Former Collective Impact Executive Director Charged With Multiple Felonies",
       "publisher": "San Francisco District Attorney's Office",
       "date": "2026-03-30",
@@ -23173,7 +22841,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-141",
+      "id": "src-142",
       "title": "CalMatters: Big Tech joins Big Oil as big CA politics spenders",
       "publisher": "CalMatters",
       "date": "2026-03-30",
@@ -23182,7 +22850,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-142",
+      "id": "src-143",
       "title": "Medicaid Fraud Control Units Annual Report: Fiscal Year 2025",
       "publisher": "U.S. HHS Office of Inspector General (OIG)",
       "date": "2026-03-20",
@@ -23191,7 +22859,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-143",
+      "id": "src-144",
       "title": "Philanthropy.org 990 Scout: Weingart Center FY2025 Line-by-Line IRS 990 & FAC Single Audits",
       "publisher": "Philanthropy.org 990 Scout",
       "date": "2026-03-16",
@@ -23200,7 +22868,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-144",
+      "id": "src-145",
       "title": "OCDA: County of Orange Entitled to More than $8.8 Million in Restitution",
       "publisher": "OCDA",
       "date": "2026-03-13",
@@ -23209,7 +22877,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-145",
+      "id": "src-146",
       "title": "FY 2026-27 Budget Change Proposal: DMV DXP Reappropriation ($32.3M)",
       "publisher": "California Department of Finance / DMV",
       "date": "2026-03-13",
@@ -23218,7 +22886,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-146",
+      "id": "src-147",
       "title": "LACAHSA FY 2026–27 Adopted Expenditure Plan & Agency Strategy",
       "publisher": "Los Angeles County Affordable Housing Solutions Agency (LACAHSA)",
       "date": "2026-03-11",
@@ -23227,7 +22895,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-147",
+      "id": "src-148",
       "title": "LAist: $3.7M has been recovered from the Andrew Do taxpayer corruption scheme",
       "publisher": "LAist",
       "date": "2026-03-09",
@@ -23236,7 +22904,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-148",
+      "id": "src-149",
       "title": "Overview of Efforts to Modernize EDD's Benefit Systems",
       "publisher": "LAO",
       "date": "2026-02-24",
@@ -23245,7 +22913,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-149",
+      "id": "src-150",
       "title": "The 2026-27 Budget: California Department of Corrections and Rehabilitation",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "2026-02-23",
@@ -23254,7 +22922,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-150",
+      "id": "src-151",
       "title": "Philanthropy.org 990 Scout: Abode Services FY2025 Line-by-Line IRS Form 990",
       "publisher": "Philanthropy.org 990 Scout",
       "date": "2026-02-17",
@@ -23263,7 +22931,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-151",
+      "id": "src-152",
       "title": "California's Response to CMS' Request for Program Integrity Action Plan",
       "publisher": "California Department of Health Care Services (DHCS)",
       "date": "2026-02-17",
@@ -23272,7 +22940,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-152",
+      "id": "src-153",
       "title": "LA Times (Feb 14 & Sep 13, 2026): Centene Named Among CA State Protocol Foundation Donors",
       "publisher": "Los Angeles Times",
       "date": "2026-02-14",
@@ -23281,7 +22949,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-153",
+      "id": "src-154",
       "title": "A Look at the Medicaid Payment Error Rate Measurement (PERM) Program and Upcoming Changes and Impacts",
       "publisher": "KFF (Kaiser Family Foundation)",
       "date": "2026-02-13",
@@ -23290,7 +22958,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-154",
+      "id": "src-155",
       "title": "CHSRA Board of Directors Resolutions (incl. #HSR 26-02 / 26-06 $537.3M CP2-3 Settlement)",
       "publisher": "California High-Speed Rail Authority (CHSRA)",
       "date": "2026-02-01",
@@ -23299,7 +22967,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-155",
+      "id": "src-156",
       "title": "In Major Step Forward for Sepulveda Transit Corridor Project, Metro Board Selects Heavy Rail as Locally Preferred Alternative ($24.2B Preliminary Estimate)",
       "publisher": "LA Metro (The Source)",
       "date": "2026-01-23",
@@ -23308,7 +22976,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-156",
+      "id": "src-157",
       "title": "DOJ USAO-CDCA: Executive Director of South L.A.-Based Charity Arrested on Federal Complaint Alleging $23 Million Swindle of Homelessness Funds",
       "publisher": "DOJ USAO-CDCA",
       "date": "2026-01-23",
@@ -23317,7 +22985,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-157",
+      "id": "src-158",
       "title": "DOJ USAO-CDCA: Alexander Soofer Guilty Plea Agreement & SSG Employee Lakiya Malone Indictment",
       "publisher": "DOJ USAO-CDCA",
       "date": "2026-01-23",
@@ -23326,7 +22994,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-158",
+      "id": "src-159",
       "title": "CalOptima Health Announces Retirement of Chief Executive Officer Michael Hunn",
       "publisher": "CalOptima Health",
       "date": "2026-01-22",
@@ -23335,7 +23003,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-159",
+      "id": "src-160",
       "title": "A Data-Driven Approach to Detecting Cash Benefit Theft ($236M CalWORKs Cash Stolen)",
       "publisher": "California Office of Data and Innovation (ODI)",
       "date": "2026-01-20",
@@ -23344,7 +23012,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-160",
+      "id": "src-161",
       "title": "Office of the Governor / CDSS Press Release (Jan 16, 2026) — CDSS Completes 4.4M Chip-and-Tap EBT Rollout, Cutting Skimming Theft 83%",
       "publisher": "Office of Governor Gavin Newsom / CDSS",
       "date": "2026-01-16",
@@ -23353,7 +23021,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-161",
+      "id": "src-162",
       "title": "Report 2025-601 State High Risk Audit Program, Audit Plan (2026–2027)",
       "publisher": "California State Auditor",
       "date": "2026-01-15",
@@ -23362,7 +23030,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-162",
+      "id": "src-163",
       "title": "Kaiser Permanente (Kaiser Foundation Health Plan, Inc.) — Kaiser Permanente Affiliates Pay 556M Resolve False Claims Act Allegations",
       "publisher": "U.S. Department of Justice (Office of Public Affairs)",
       "date": "2026-01-14",
@@ -23371,7 +23039,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-163",
+      "id": "src-164",
       "title": "FY 2026-27 Budget Change Proposal: EDDNext Modernization",
       "publisher": "California Department of Finance / EDD",
       "date": "2026-01-10",
@@ -23380,7 +23048,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-164",
+      "id": "src-165",
       "title": "2025 CalRecycle Enforcement Report (DOJ Recycle Fraud Team 2025 Arrests, Golden Empire Pleas & Interpol Extradition)",
       "publisher": "CalRecycle",
       "date": "2026-01-01",
@@ -23389,7 +23057,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-165",
+      "id": "src-166",
       "title": "California Department of Managed Health Care (DMHC) Public Plan Reports & Corrective Action Plans",
       "publisher": "California Department of Managed Health Care (DMHC)",
       "date": "2026-01-01",
@@ -23398,7 +23066,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-166",
+      "id": "src-167",
       "title": "Transparent California (San Francisco 2025) (City and County of San Francisco (Sheriff), 2025)",
       "publisher": "Transparent California (Public Payroll)",
       "date": "2025-12-31",
@@ -23407,7 +23075,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-167",
+      "id": "src-168",
       "title": "Transparent California (City of Los Angeles 2025) / LA Controller (g9h8-fvhu) (City of Los Angeles (LAFD), 2025)",
       "publisher": "Transparent California (Public Payroll)",
       "date": "2025-12-31",
@@ -23416,7 +23084,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-168",
+      "id": "src-169",
       "title": "California State Auditor — Report I2025-1: Whistleblower Investigations",
       "publisher": "California State Auditor — Report I2025-1",
       "date": "2025-12-12",
@@ -23425,7 +23093,7 @@
       "category": "Budget & Oversight"
     },
     {
-      "id": "src-169",
+      "id": "src-170",
       "title": "Report 2025-601: State High-Risk Audit Program — The California State Auditor's Updated Assessment of Issues and Agencies That Pose a High Risk to the State",
       "publisher": "California State Auditor",
       "date": "2025-12-11",
@@ -23434,7 +23102,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-170",
+      "id": "src-171",
       "title": "Citywide Nonprofit Monitoring and Capacity Building Program FY25 Annual Report",
       "publisher": "San Francisco Office of the Controller",
       "date": "2025-12-08",
@@ -23443,7 +23111,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-171",
+      "id": "src-172",
       "title": "LAist: LA nonprofit got over $100 million from taxpayers despite failing audit requirements",
       "publisher": "LAist",
       "date": "2025-11-26",
@@ -23452,7 +23120,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-172",
+      "id": "src-173",
       "title": "Unplanned spending puts California prisons over budget despite cuts",
       "publisher": "CalMatters",
       "date": "2025-11-21",
@@ -23461,7 +23129,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-173",
+      "id": "src-174",
       "title": "Transbay Downtown Rail Extension Project (The Portal) Engineering Profile ($8.25B Phase 2)",
       "publisher": "Federal Transit Administration (FTA)",
       "date": "2025-11-19",
@@ -23470,7 +23138,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-174",
+      "id": "src-175",
       "title": "Philanthropy.org 990 Scout: TNDC FY2024 Line-by-Line IRS Form 990 & FAC Single Audits",
       "publisher": "Philanthropy.org 990 Scout",
       "date": "2025-11-17",
@@ -23479,7 +23147,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-175",
+      "id": "src-176",
       "title": "Philanthropy.org 990 Scout: Community Housing Partnership FY2024 Line-by-Line IRS 990 & FAC Audits",
       "publisher": "Philanthropy.org 990 Scout",
       "date": "2025-11-14",
@@ -23488,7 +23156,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-176",
+      "id": "src-177",
       "title": "CalMatters: Newsom's former chief of staff accused of corruption, bank fraud",
       "publisher": "CalMatters",
       "date": "2025-11-12",
@@ -23497,7 +23165,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-177",
+      "id": "src-178",
       "title": "CalMatters Prop 50 Results (Nov 5, 2025) — Voters Approve Proposition 50 Redistricting Measure After $191M Campaign",
       "publisher": "CalMatters",
       "date": "2025-11-05",
@@ -23506,7 +23174,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-178",
+      "id": "src-179",
       "title": "CalMatters: The money spent on Newsom's Proposition 50 was unlike any other",
       "publisher": "CalMatters",
       "date": "2025-10-31",
@@ -23515,7 +23183,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-179",
+      "id": "src-180",
       "title": "LAO Spending Plan (FY 2025-26): CDCR $12.99B GF / $17.5B Total State Funds",
       "publisher": "LAO — The 2025-26 California Spending Plan",
       "date": "2025-10-16",
@@ -23524,7 +23192,7 @@
       "category": "Budget & Oversight"
     },
     {
-      "id": "src-180",
+      "id": "src-181",
       "title": "DOJ USAO-CDCA: Beverly Hills Man Arrested, Brentwood Man Charged in Separate Criminal Cases Linked to Fraud in Public Homelessness Funds",
       "publisher": "DOJ USAO-CDCA",
       "date": "2025-10-16",
@@ -23533,7 +23201,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-181",
+      "id": "src-182",
       "title": "Report 2025-801: Local High-Risk Program — Removing High-Risk Designation From Two Cities and Retaining for One Other",
       "publisher": "California State Auditor",
       "date": "2025-10-07",
@@ -23542,7 +23210,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-182",
+      "id": "src-183",
       "title": "CalMatters / Stocktonia: Historical CA Ballot Measure Spending Comparison",
       "publisher": "CalMatters / Stocktonia",
       "date": "2025-10-03",
@@ -23551,7 +23219,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-183",
+      "id": "src-184",
       "title": "Assembly Budget Committee Floor Report of the 2025–26 Budget (Fresno Infrastructure Accelerations & HR 1 Impacts)",
       "publisher": "California State Assembly Budget Committee",
       "date": "2025-10-01",
@@ -23560,7 +23228,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-184",
+      "id": "src-185",
       "title": "OIPA Performance Audit: SANDAG Contract Management of HNTB",
       "publisher": "SANDAG OIPA",
       "date": "2025-09-29",
@@ -23569,7 +23237,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-185",
+      "id": "src-186",
       "title": "Three Charged With FEMA Fraud During LA Wildfire Recovery",
       "publisher": "Los Angeles County District Attorney's Office",
       "date": "2025-09-29",
@@ -23578,7 +23246,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-186",
+      "id": "src-187",
       "title": "The Human Rights Commission Violated the City's Purchasing Rules and Misused Public Funds (Prop Q & Noncontract Payments Audit)",
       "publisher": "San Francisco Office of the Controller (City Services Auditor)",
       "date": "2025-09-16",
@@ -23587,7 +23255,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-187",
+      "id": "src-188",
       "title": "Audit Finds the Human Rights Commission Under Former Executive Director Violated City Rules and Misused Over $4 Million of Public Funds",
       "publisher": "San Francisco Office of the Controller & City Attorney",
       "date": "2025-09-16",
@@ -23596,7 +23264,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-188",
+      "id": "src-189",
       "title": "The San Francisco Standard: Urban Alchemy on nonprofit watchlist after city finds 'serious' concerns",
       "publisher": "The San Francisco Standard",
       "date": "2025-09-04",
@@ -23605,7 +23273,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-189",
+      "id": "src-190",
       "title": "California High-Speed Rail Authority F&A Contracts Expenditures Report (August 2025 — CP4 $847.1M / 289 Change Orders, BNSF & Caltrans Agreements)",
       "publisher": "California High-Speed Rail Authority",
       "date": "2025-08-31",
@@ -23614,7 +23282,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-190",
+      "id": "src-191",
       "title": "LAist: LA's regional homelessness agency to reassign or lay off staff (84% passed to nonprofits; Measure A)",
       "publisher": "LAist",
       "date": "2025-08-15",
@@ -23623,7 +23291,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-191",
+      "id": "src-192",
       "title": "City of San Diego Advances Plan to Transform 101 Ash St. Building into 100% Affordable Housing (Resolution R-316407)",
       "publisher": "City of San Diego (Inside San Diego)",
       "date": "2025-07-29",
@@ -23632,7 +23300,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-192",
+      "id": "src-193",
       "title": "U.S. Dept. of Transportation Press Release (July 16, 2025) — U.S. DOT / FRA Terminates $4.18B in Federal Grants for High-Speed Rail",
       "publisher": "U.S. Department of Transportation / FRA",
       "date": "2025-07-16",
@@ -23641,7 +23309,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-193",
+      "id": "src-194",
       "title": "2025 National Health Care Fraud Takedown — Case Summaries (U.S. v. Vincent Thayer, San Jose)",
       "publisher": "U.S. Department of Justice",
       "date": "2025-06-30",
@@ -23650,7 +23318,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-194",
+      "id": "src-195",
       "title": "San Mateo County / CA Legislature AB 130 & SB 131 Summary — AB 130 & SB 131 Enact Landmark CEQA Urban Infill Housing Exemptions",
       "publisher": "San Mateo County / CA Legislature AB 130 & SB 131 Summary",
       "date": "2025-06-30",
@@ -23659,7 +23327,7 @@
       "category": "Budget & Oversight"
     },
     {
-      "id": "src-195",
+      "id": "src-196",
       "title": "California Department of Finance — 2025-26 Enacted State Budget Overview & Schedule 9",
       "publisher": "California Department of Finance",
       "date": "2025-06-27",
@@ -23668,7 +23336,7 @@
       "category": "Budget & Oversight"
     },
     {
-      "id": "src-196",
+      "id": "src-197",
       "title": "Orange County Board of Supervisors Adopts FY 2025–26 Annual Budget ($10.8 Billion)",
       "publisher": "County of Orange",
       "date": "2025-06-24",
@@ -23677,7 +23345,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-197",
+      "id": "src-198",
       "title": "DOJ USAO-CDCA: Former Orange County Supervisor Sentenced to 5 Years in Prison for Bribery Scheme Involving More Than $10 Million in COVID Funds",
       "publisher": "U.S. Attorney's Office, Central District of California",
       "date": "2025-06-09",
@@ -23686,7 +23354,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-198",
+      "id": "src-199",
       "title": "California Medicaid Fraud Control Unit: 2023 Inspection",
       "publisher": "U.S. HHS Office of Inspector General (OIG)",
       "date": "2025-06-02",
@@ -23695,7 +23363,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-199",
+      "id": "src-200",
       "title": "CalMatters: Newsom vetoed bills are back in California's Capitol (CMA spending)",
       "publisher": "CalMatters",
       "date": "2025-06-02",
@@ -23704,7 +23372,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-200",
+      "id": "src-201",
       "title": "FY 2026 Program Management Annual Program Evaluation (Motion 2025-0149 Cost-Benefit Analysis & Alternative Delivery)",
       "publisher": "LA Metro",
       "date": "2025-06-01",
@@ -23713,7 +23381,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-201",
+      "id": "src-202",
       "title": "Audit of the City's Homeless Response: City Motel Program",
       "publisher": "City of Sacramento Office of the City Auditor",
       "date": "2025-06-01",
@@ -23722,7 +23390,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-202",
+      "id": "src-203",
       "title": "Digital Experience Platform (DXP) Project Tracking Record (2740-227)",
       "publisher": "California Department of Technology (CDT)",
       "date": "2025-06-01",
@@ -23731,7 +23399,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-203",
+      "id": "src-204",
       "title": "The California High-Speed Rail Megaproject: CP1, CP2-3 & CP4 Change-Order Analysis",
       "publisher": "Aphex Megaprojects Analysis",
       "date": "2025-06-01",
@@ -23740,7 +23408,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-204",
+      "id": "src-205",
       "title": "CalMatters: What the implosion of LA homeless agency reveals about CA crisis",
       "publisher": "CalMatters",
       "date": "2025-05-20",
@@ -23749,7 +23417,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-205",
+      "id": "src-206",
       "title": "FY 2025-26 Budget Change Proposal: DMV Digital eXperience Platform (DXP) Project",
       "publisher": "California Department of Finance / DMV",
       "date": "2025-05-14",
@@ -23758,7 +23426,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-206",
+      "id": "src-207",
       "title": "California State Payroll System Project (CSPS) Project Tracking Details ($1,240,698,857)",
       "publisher": "California Department of Technology (CDT)",
       "date": "2025-05-01",
@@ -23767,7 +23435,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-207",
+      "id": "src-208",
       "title": "5 Defendants Arrested on Complaints Alleging They Submitted Fraudulent Claims Seeking FEMA Funds for Wildfire Disaster Relief (and 2 Guilty Pleas)",
       "publisher": "U.S. Attorney's Office, Central District of California (DOJ)",
       "date": "2025-04-25",
@@ -23776,7 +23444,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-208",
+      "id": "src-209",
       "title": "CalMatters: Lobbying California officials topped half a billion dollars in 2024",
       "publisher": "CalMatters",
       "date": "2025-04-21",
@@ -23785,7 +23453,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-209",
+      "id": "src-210",
       "title": "Workday sues state after losing out on payroll system contract (awarded to CGI)",
       "publisher": "Pleasanton Weekly",
       "date": "2025-04-15",
@@ -23794,7 +23462,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-210",
+      "id": "src-211",
       "title": "Measure A Resource Hub & Ordinance Overview",
       "publisher": "Los Angeles County Homeless Initiative",
       "date": "2025-04-01",
@@ -23803,7 +23471,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-211",
+      "id": "src-212",
       "title": "LAist: Ex-Anaheim mayor convicted in corruption scandal sentenced to two months in federal prison",
       "publisher": "LAist",
       "date": "2025-03-28",
@@ -23812,7 +23480,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-212",
+      "id": "src-213",
       "title": "Controller's Office Releases Additional Information About Contracts and Grants Related to HRC and Dream Keeper Initiative",
       "publisher": "San Francisco Office of the Controller",
       "date": "2025-03-11",
@@ -23821,7 +23489,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-213",
+      "id": "src-214",
       "title": "LAist Coverage of Alvarez & Marsal Audit (Mar 7, 2025) — Court-Ordered Alvarez & Marsal Audit Exposes LAHSA Financial Control Collapse",
       "publisher": "LAist",
       "date": "2025-03-07",
@@ -23830,7 +23498,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-214",
+      "id": "src-215",
       "title": "The 2025-26 Budget: California State Payroll System ($1.24B Stage 4)",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "2025-03-07",
@@ -23839,7 +23507,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-215",
+      "id": "src-216",
       "title": "Energy Affordability: Wildfire Spending Oversight Hearing Background",
       "publisher": "California State Assembly Committee on Utilities and Energy",
       "date": "2025-03-05",
@@ -23848,7 +23516,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-216",
+      "id": "src-217",
       "title": "The 2025-26 Budget: CWS-CARES (Historical 2013 $411M Baseline to $1.711B)",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "2025-03-05",
@@ -23857,7 +23525,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-217",
+      "id": "src-218",
       "title": "Fair Political Practices Commission — 2024 Annual Report",
       "publisher": "Fair Political Practices Commission (FPPC)",
       "date": "2025-03-01",
@@ -23866,7 +23534,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-218",
+      "id": "src-219",
       "title": "Fiscal Year 2024-2025 Annual Performance Measures Report (Custody Overtime Totals)",
       "publisher": "California Department of Corrections and Rehabilitation (CDCR)",
       "date": "2025-03-01",
@@ -23875,7 +23543,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-219",
+      "id": "src-220",
       "title": "LAO Report 4992 (Feb 2025): Medi-Cal Managed Care Organization Tax & Proposition 35",
       "publisher": "LAO",
       "date": "2025-02-26",
@@ -23884,7 +23552,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-220",
+      "id": "src-221",
       "title": "The 2025-26 Budget: EDDNext",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "2025-02-25",
@@ -23893,7 +23561,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-221",
+      "id": "src-222",
       "title": "The 2025-26 Budget: Food Assistance Programs",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "2025-02-19",
@@ -23902,7 +23570,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-222",
+      "id": "src-223",
       "title": "CalMatters 2024 Voter Guide: Proposition 34 Funders (SOS update Feb 13, 2025)",
       "publisher": "CalMatters 2024 Voter Guide",
       "date": "2025-02-13",
@@ -23911,7 +23579,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-223",
+      "id": "src-224",
       "title": "Defendants Convicted of EDD Fraud (Cedric Daniels & Allison Illahi — $533,282 Inmate Scheme)",
       "publisher": "Sacramento County District Attorney's Office",
       "date": "2025-02-10",
@@ -23920,7 +23588,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-224",
+      "id": "src-225",
       "title": "CalMatters: Regulators allege Evan Low repeatedly broke CA campaign law (Common Cause critique)",
       "publisher": "CalMatters",
       "date": "2025-02-07",
@@ -23929,7 +23597,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-225",
+      "id": "src-226",
       "title": "DOJ USAO-NDCA: Former Oakland Mayor Sheng Thao, Thao's Longtime Partner, and Two Local Businessmen Charged With Bribery Offenses",
       "publisher": "DOJ USAO-NDCA",
       "date": "2025-01-17",
@@ -23938,7 +23606,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-226",
+      "id": "src-227",
       "title": "California Secretary of State Lobbying Directory (Registered Employers & Firms)",
       "publisher": "California Secretary of State",
       "date": "2025-01-01",
@@ -23947,7 +23615,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-227",
+      "id": "src-228",
       "title": "Transparent California / CA State Controller (State of California 2024) (State of California (California Highway Patrol), 2024)",
       "publisher": "Transparent California (Public Payroll)",
       "date": "2024-12-31",
@@ -23956,7 +23624,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-228",
+      "id": "src-229",
       "title": "Transparent California / CA State Controller (State of California 2024) (State of California (California Highway Patrol), 2024)",
       "publisher": "Transparent California (Public Payroll)",
       "date": "2024-12-31",
@@ -23965,7 +23633,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-229",
+      "id": "src-230",
       "title": "Transparent California (City of Los Angeles 2024) (City of Los Angeles (LADWP), 2024)",
       "publisher": "Transparent California (Public Payroll)",
       "date": "2024-12-31",
@@ -23974,7 +23642,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-230",
+      "id": "src-231",
       "title": "Report 2024-801: Local High Risk Program — Removing High-Risk Designation From Four Cities and Retaining for Three Others",
       "publisher": "California State Auditor",
       "date": "2024-12-19",
@@ -23983,7 +23651,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-231",
+      "id": "src-232",
       "title": "CalSAWS JPA Board Deck: M&E Base Contract ($432M, 2025–2032)",
       "publisher": "CalSAWS JPA Board Deck",
       "date": "2024-12-14",
@@ -23992,7 +23660,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-232",
+      "id": "src-233",
       "title": "LAHSA Finance, Contracts, Risk Management, and Grants Management Review (Board Agenda Item 4)",
       "publisher": "Los Angeles County Auditor-Controller",
       "date": "2024-11-19",
@@ -24001,7 +23669,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-233",
+      "id": "src-234",
       "title": "Measure A Resource Hub & Ordinance Facts (April 1, 2025 Effective Date)",
       "publisher": "Los Angeles County Homeless Initiative",
       "date": "2024-11-14",
@@ -24010,7 +23678,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-234",
+      "id": "src-235",
       "title": "Los Angeles Times: Newsom fined $13,000 for failing to report behested payments on time",
       "publisher": "Los Angeles Times",
       "date": "2024-11-08",
@@ -24019,7 +23687,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-235",
+      "id": "src-236",
       "title": "FPPC Staff Memo: Summary of Data and Trends for Donor Advised Fund, Proceeding, and Relationship Disclosures (Nov 8, 2024)",
       "publisher": "Fair Political Practices Commission (FPPC)",
       "date": "2024-11-08",
@@ -24028,7 +23696,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-236",
+      "id": "src-237",
       "title": "The Coast News Coverage of SANDAG OIPA October 25, 2024 SR-125 & Deloitte Sole-Source Audits",
       "publisher": "The Coast News",
       "date": "2024-11-07",
@@ -24037,7 +23705,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-237",
+      "id": "src-238",
       "title": "CGI Technologies and Solutions Inc. PAC — California Campaign Contribution Filing",
       "publisher": "Transparency USA",
       "date": "2024-11-05",
@@ -24046,7 +23714,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-238",
+      "id": "src-239",
       "title": "CalMatters: California voters give Medi-Cal doctors a raise by passing Prop. 35",
       "publisher": "CalMatters",
       "date": "2024-11-05",
@@ -24055,7 +23723,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-239",
+      "id": "src-240",
       "title": "CalMatters 2024 Ballot Spending Analysis — 2024 Ballot Measures (Props 33, 34, 35, 36) Draw $316M+ Legal Political Spend",
       "publisher": "CalMatters",
       "date": "2024-11-05",
@@ -24064,7 +23732,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-240",
+      "id": "src-241",
       "title": "Ballotpedia: California Proposition 36 (2024)",
       "publisher": "Ballotpedia",
       "date": "2024-11-05",
@@ -24073,7 +23741,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-241",
+      "id": "src-242",
       "title": "Ballotpedia: California Proposition 2 (2024) & Proposition 4 (2024)",
       "publisher": "Ballotpedia",
       "date": "2024-11-05",
@@ -24082,7 +23750,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-242",
+      "id": "src-243",
       "title": "Report 2023-102.1 Recommendation Responses (AB 799 Implementation Status)",
       "publisher": "California State Auditor",
       "date": "2024-11-01",
@@ -24091,7 +23759,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-243",
+      "id": "src-244",
       "title": "DOJ USAO-CDCA: Former Los Angeles Deputy Mayor Sentenced to 12 Years in Prison for Racketeering Conspiracy",
       "publisher": "DOJ USAO-CDCA",
       "date": "2024-10-04",
@@ -24100,7 +23768,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-244",
+      "id": "src-245",
       "title": "The 2024-25 California Spending Plan: Human Services",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "2024-10-02",
@@ -24109,7 +23777,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-245",
+      "id": "src-246",
       "title": "CA Dept. of Housing & Community Development (Sept 2024) — AB 799 Signed Mandating Homelessness Accountability & Grant Reallocation",
       "publisher": "CA Dept. of Housing & Community Development (Sept 2024)",
       "date": "2024-09-20",
@@ -24118,7 +23786,7 @@
       "category": "Budget & Oversight"
     },
     {
-      "id": "src-246",
+      "id": "src-247",
       "title": "EBT Theft: When Will Cards with Security Chips Arrive? ($242M Cash + $119M Food Stolen)",
       "publisher": "CalMatters",
       "date": "2024-09-16",
@@ -24127,7 +23795,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-247",
+      "id": "src-248",
       "title": "CA Legislative Analyst's Office (LAO): Annual California Spending Plans",
       "publisher": "LAO — The 2024-25 California Spending Plan",
       "date": "2024-09-12",
@@ -24136,7 +23804,7 @@
       "category": "Budget & Oversight"
     },
     {
-      "id": "src-248",
+      "id": "src-249",
       "title": "Review of Delta Conveyance Project Benefit-Cost Analysis",
       "publisher": "University of the Pacific Center for Business and Policy Research",
       "date": "2024-06-24",
@@ -24145,7 +23813,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-249",
+      "id": "src-250",
       "title": "KQED: Special Interest Groups Spent Over $114 Million Lobbying California Officials in Q1 2024",
       "publisher": "KQED",
       "date": "2024-05-22",
@@ -24154,7 +23822,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-250",
+      "id": "src-251",
       "title": "FY 2024 TransNet Triennial Performance Audit Report",
       "publisher": "SANDAG Independent Taxpayer Oversight Committee (ITOC)",
       "date": "2024-05-17",
@@ -24163,7 +23831,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-251",
+      "id": "src-252",
       "title": "Total Project Cost Summary Memorandum — Delta Conveyance Project ($20.12B)",
       "publisher": "Delta Conveyance Design & Construction Authority (DCA)",
       "date": "2024-05-14",
@@ -24172,7 +23840,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-252",
+      "id": "src-253",
       "title": "SFUSD Continues Serious Budget Corrective Actions (Transition to New ERP & FCMAT Response)",
       "publisher": "San Francisco Unified School District",
       "date": "2024-05-03",
@@ -24181,7 +23849,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-253",
+      "id": "src-254",
       "title": "Report 2022-112 All Recommendation Responses & 1-Year State Auditor Assessments ($526.2M Surplus Provider-Rate Commitment)",
       "publisher": "California State Auditor",
       "date": "2024-05-02",
@@ -24190,7 +23858,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-254",
+      "id": "src-255",
       "title": "CHSRA 2024 Final Business Plan (May 1, 2024) — CHSRA 2024 Final Business Plan Raises Phase 1 Cost to $88.5B–$127.9B",
       "publisher": "CHSRA 2024 Final Business Plan (May 1, 2024)",
       "date": "2024-05-01",
@@ -24199,7 +23867,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-255",
+      "id": "src-256",
       "title": "Report 2022-114 Recommendation Follow-Up Status",
       "publisher": "California State Auditor",
       "date": "2024-05-01",
@@ -24208,7 +23876,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-256",
+      "id": "src-257",
       "title": "SANDAG Board of Directors Agenda Packet (April 12, 2024 — Management Responses to SR-125 Audit Recommendations)",
       "publisher": "San Diego Association of Governments (SANDAG)",
       "date": "2024-04-12",
@@ -24217,7 +23885,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-257",
+      "id": "src-258",
       "title": "Audit: California fails to track its homelessness spending, outcomes",
       "publisher": "CalMatters",
       "date": "2024-04-09",
@@ -24226,7 +23894,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-258",
+      "id": "src-259",
       "title": "Report 2023-102.2: Homelessness in California — San José and San Diego Must Do More to Plan and Evaluate Their Efforts to Reduce Homelessness",
       "publisher": "California State Auditor",
       "date": "2024-04-09",
@@ -24235,7 +23903,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-259",
+      "id": "src-260",
       "title": "California State Auditor Report 2023-102.1 — State Auditor Report 2023-102.1 Finds $24B Homelessness Spending Untracked",
       "publisher": "California State Auditor",
       "date": "2024-04-09",
@@ -24244,7 +23912,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-260",
+      "id": "src-261",
       "title": "Seven Charged in Theft of California Benefits for Low-Income Families (>$181M Stolen)",
       "publisher": "U.S. Attorney's Office, Southern District of California (DOJ)",
       "date": "2024-04-04",
@@ -24253,7 +23921,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-261",
+      "id": "src-262",
       "title": "IBM Lobbying Disclosure Shareholder Filing (citing $1,083,050 CA lobbying, 2010–2023)",
       "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
       "date": "2024-04-03",
@@ -24262,7 +23930,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-262",
+      "id": "src-263",
       "title": "The San Francisco Standard: HomeRise SF Controller Financial Mismanagement Audit",
       "publisher": "The San Francisco Standard",
       "date": "2024-04-02",
@@ -24271,7 +23939,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-263",
+      "id": "src-264",
       "title": "Audit Finds One of City's Providers of Housing for Unhoused Residents (HomeRise) Had Serious Financial Shortfalls Compounded by Wasteful Spending",
       "publisher": "San Francisco Office of the Controller (City Services Auditor)",
       "date": "2024-04-02",
@@ -24280,7 +23948,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-264",
+      "id": "src-265",
       "title": "Financial Aid Fraud Persists at California's Community Colleges",
       "publisher": "CalMatters",
       "date": "2024-04-01",
@@ -24289,7 +23957,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-265",
+      "id": "src-266",
       "title": "Report 2021-123 Recommendation Responses & AB 2673 Legislative Action",
       "publisher": "California State Auditor",
       "date": "2024-03-29",
@@ -24298,7 +23966,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-266",
+      "id": "src-267",
       "title": "OIPA Investigation Report: SANDAG SR 125 Tolling Operations",
       "publisher": "SANDAG OIPA",
       "date": "2024-03-25",
@@ -24307,7 +23975,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-267",
+      "id": "src-268",
       "title": "DOJ USAO-NDCA: Former San Francisco PUC Chief Sentenced to Four Years in Prison",
       "publisher": "DOJ USAO-NDCA",
       "date": "2024-03-19",
@@ -24316,7 +23984,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-268",
+      "id": "src-269",
       "title": "CalMatters: California election result: Proposition 1 mental health bond passes",
       "publisher": "CalMatters",
       "date": "2024-03-05",
@@ -24325,7 +23993,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-269",
+      "id": "src-270",
       "title": "Press Release #2024-02: Recycling Fraud Convicts Ordered to Pay California $140 Million for Bottle and Can Smuggling Scheme",
       "publisher": "CalRecycle",
       "date": "2024-02-20",
@@ -24334,7 +24002,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-270",
+      "id": "src-271",
       "title": "CalMatters: California lobbying: A record year in state government (2023)",
       "publisher": "CalMatters",
       "date": "2024-02-12",
@@ -24343,7 +24011,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-271",
+      "id": "src-272",
       "title": "CalMatters: CA election: Newsom allies back Prop. 1 (Building Trades $1M contribution)",
       "publisher": "CalMatters",
       "date": "2024-01-29",
@@ -24352,7 +24020,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-272",
+      "id": "src-273",
       "title": "SANDAG Board Fires Toll Vendors ($12.9M Spent + $31.7M Replacement)",
       "publisher": "North County Pipeline",
       "date": "2024-01-26",
@@ -24361,7 +24029,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-273",
+      "id": "src-274",
       "title": "Los Angeles Times: Former L.A. Councilman Jose Huizar gets 13 years in prison",
       "publisher": "Los Angeles Times",
       "date": "2024-01-26",
@@ -24370,7 +24038,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-274",
+      "id": "src-275",
       "title": "DOJ USAO-CDCA: Former Los Angeles Politician José Huizar Sentenced to 13 Years in Federal Prison for Racketeering Conspiracy and Tax Evasion",
       "publisher": "DOJ USAO-CDCA",
       "date": "2024-01-26",
@@ -24379,7 +24047,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-275",
+      "id": "src-276",
       "title": "SANDAG Board of Directors Agenda Packet (January 12, 2024 — SR-125 Toll Action Plan & $28.7M Deloitte/A-to-Be Replacement Fiscal Impact)",
       "publisher": "San Diego Association of Governments (SANDAG)",
       "date": "2024-01-12",
@@ -24388,7 +24056,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-276",
+      "id": "src-277",
       "title": "How California's COVID Unemployment System Failed Its Residents",
       "publisher": "CalMatters",
       "date": "2023-11-07",
@@ -24397,7 +24065,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-277",
+      "id": "src-278",
       "title": "CalMatters: How California EDD failed to stop fraud and help the unemployed",
       "publisher": "CalMatters",
       "date": "2023-11-07",
@@ -24406,7 +24074,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-278",
+      "id": "src-279",
       "title": "California's billion-dollar bet on EDDNext unemployment reform (Deloitte EDD record)",
       "publisher": "CalMatters",
       "date": "2023-11-07",
@@ -24415,7 +24083,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-279",
+      "id": "src-280",
       "title": "DMHC & Kaiser Permanente Reach Settlement Agreement ($50M Fine + $150M Investment)",
       "publisher": "California Department of Managed Health Care (DMHC)",
       "date": "2023-10-12",
@@ -24424,7 +24092,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-280",
+      "id": "src-281",
       "title": "DOJ USAO-CDCA: Mark Ridley-Thomas Sentenced to 3½ Years in Prison for Corruptly Securing Benefits for Son From School Via Bribery and Fraud Scheme",
       "publisher": "DOJ USAO-CDCA",
       "date": "2023-08-28",
@@ -24433,7 +24101,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-281",
+      "id": "src-282",
       "title": "DOJ USAO-CDCA: Former Mayor of Anaheim Agrees to Plead Guilty to Federal Charges Stemming From Attempted Sale of Angel Stadium",
       "publisher": "U.S. Attorney's Office, Central District of California",
       "date": "2023-08-16",
@@ -24442,7 +24110,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-282",
+      "id": "src-283",
       "title": "Press Release #23-06: Family Charged in $7.6 Million Bottle-and-Can Recycling Scheme",
       "publisher": "CalRecycle",
       "date": "2023-07-25",
@@ -24451,7 +24119,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-283",
+      "id": "src-284",
       "title": "Attorney General Bonta and CalRecycle Announce Charges and Seizures in $7.6 Million Riverside County Recycling Fraud Scheme",
       "publisher": "California Department of Justice (Office of the Attorney General)",
       "date": "2023-07-25",
@@ -24460,7 +24128,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-284",
+      "id": "src-285",
       "title": "DOJ USAO-CDCA: O.C. Surgeon Sentenced to Over 2 Years in Prison (Confirming 24 Convictions & Drobot 63-Month Sentence)",
       "publisher": "U.S. Department of Justice (USAO-CDCA)",
       "date": "2023-07-14",
@@ -24469,7 +24137,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-285",
+      "id": "src-286",
       "title": "2022–2023 Civil Grand Jury Report Press Release: SFUSD Teacher Staffing 'Not Making the Grade' & Superintendent Response",
       "publisher": "San Francisco Civil Grand Jury / SF.gov",
       "date": "2023-06-16",
@@ -24478,7 +24146,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-286",
+      "id": "src-287",
       "title": "DOJ USAO-NDCA: Former San Francisco Garbage Company Executive Pleads Guilty to Honest Services Fraud",
       "publisher": "DOJ USAO-NDCA",
       "date": "2023-05-03",
@@ -24487,7 +24155,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-287",
+      "id": "src-288",
       "title": "CalOptima Health Announces Implementation of State Audit Recommendations",
       "publisher": "CalOptima Health",
       "date": "2023-05-02",
@@ -24496,7 +24164,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-288",
+      "id": "src-289",
       "title": "Report 2022-112: CalOptima Health — It Has Accumulated Excessive Surplus Funds and Made Questionable Hiring Decisions",
       "publisher": "California State Auditor",
       "date": "2023-05-02",
@@ -24505,7 +24173,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-289",
+      "id": "src-290",
       "title": "Report 2022-114: California Department of Technology — Weaknesses in Strategic Planning, Information Security, and Project Oversight",
       "publisher": "California State Auditor",
       "date": "2023-04-20",
@@ -24514,7 +24182,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-290",
+      "id": "src-291",
       "title": "DA Files Criminal Charge in 101 Ash St. Case (Jason Hughes Misdemeanor Gov. Code §1090 Plea & $9.4M Restitution)",
       "publisher": "San Diego County District Attorney's Office",
       "date": "2023-03-23",
@@ -24523,7 +24191,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-291",
+      "id": "src-292",
       "title": "Tutor Perini Corporation (Tutor Perini / Zachry / Parsons JV) — 56139 Board Oks B Cost Increase For California High Speed Rail Project",
       "publisher": "Engineering News-Record (ENR)",
       "date": "2023-03-22",
@@ -24532,7 +24200,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-292",
+      "id": "src-293",
       "title": "Franchise Tax Board FY 2023–24 Budget Change Proposal: IBM Mainframe Enterprise Licensing Agreement Escalation",
       "publisher": "California Franchise Tax Board (FTB)",
       "date": "2023-03-01",
@@ -24541,7 +24209,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-293",
+      "id": "src-294",
       "title": "Report 2022-120: Orange County Power Authority — Increased Board Oversight and Transparency Are Needed",
       "publisher": "California State Auditor",
       "date": "2023-02-28",
@@ -24550,7 +24218,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-294",
+      "id": "src-295",
       "title": "Centene Corporation / Health Net of California — Centene Investigation California 15 Million Dollar Settlement Alleged Medicaid Overbilling",
       "publisher": "KFF Health News",
       "date": "2023-02-08",
@@ -24559,7 +24227,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-295",
+      "id": "src-296",
       "title": "Los Angeles Times: Corruption Case Turns Chaotic After Judge's Change of Heart on Salari $9M Plea Deal",
       "publisher": "Los Angeles Times",
       "date": "2023-01-13",
@@ -24568,7 +24236,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-296",
+      "id": "src-297",
       "title": "California's Resolve Questioned After It Grants Medi-Cal Contract Concessions to Centene / Health Net",
       "publisher": "California Healthline",
       "date": "2023-01-11",
@@ -24577,7 +24245,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-297",
+      "id": "src-298",
       "title": "California revises Medicaid contract awards, adding 2 insurers (Molina $3.9B/yr Medi-Cal revenue)",
       "publisher": "Healthcare Dive",
       "date": "2023-01-04",
@@ -24586,7 +24254,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-298",
+      "id": "src-299",
       "title": "DOJ USAO-CDCA: Surgeon Sentenced to 5 Years in Prison for Accepting $3.3 Million in Illicit Payments at Pacific Hospital",
       "publisher": "U.S. Department of Justice (USAO-CDCA)",
       "date": "2022-12-09",
@@ -24595,7 +24263,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-299",
+      "id": "src-300",
       "title": "SF Board of Education Approves Expanded Services to Expedite Stabilization of SFUSD Payroll System (Alvarez & Marsal / Infosys)",
       "publisher": "San Francisco Unified School District",
       "date": "2022-12-08",
@@ -24604,7 +24272,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-300",
+      "id": "src-301",
       "title": "Report 2021-806: City of Richmond — Anticipated Deficits, High Pension Debt, and Mismanagement of Its Housing Authority",
       "publisher": "California State Auditor",
       "date": "2022-11-10",
@@ -24613,7 +24281,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-301",
+      "id": "src-302",
       "title": "Ballotpedia: California Proposition 26 (2022) & Proposition 27 (2022)",
       "publisher": "Ballotpedia",
       "date": "2022-11-08",
@@ -24622,7 +24290,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-302",
+      "id": "src-303",
       "title": "SFUSD Superintendent Declares Payroll State of Emergency Over EMPowerSF Issues",
       "publisher": "San Francisco Unified School District",
       "date": "2022-11-07",
@@ -24631,7 +24299,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-303",
+      "id": "src-304",
       "title": "Report 2021-805: City of Calexico — Past Overspending and Ongoing Administrative Deficiencies Limit Its Ability to Serve the Public",
       "publisher": "California State Auditor",
       "date": "2022-10-20",
@@ -24640,7 +24308,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-304",
+      "id": "src-305",
       "title": "Pandemic-Related Fraud Totaled Billions. California Is Trying to Get Some of It Back",
       "publisher": "KQED / NPR",
       "date": "2022-10-19",
@@ -24649,7 +24317,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-305",
+      "id": "src-306",
       "title": "Los Angeles Times: A guide to L.A. City Hall scandal, bribes, kickbacks, leaks",
       "publisher": "Los Angeles Times",
       "date": "2022-10-14",
@@ -24658,7 +24326,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-306",
+      "id": "src-307",
       "title": "Report 2021-802: City of Compton — Financial Mismanagement and a Lack of Leadership Threaten Compton's Ability to Serve the Public",
       "publisher": "California State Auditor",
       "date": "2022-10-13",
@@ -24667,7 +24335,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-307",
+      "id": "src-308",
       "title": "EDD News Release No. 22-34 (Oct 7, 2022) — EDD Confirms $20B+ Likely Pandemic Fraud Floor & Recovery Effort",
       "publisher": "California Employment Development Department (EDD)",
       "date": "2022-10-07",
@@ -24676,7 +24344,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-308",
+      "id": "src-309",
       "title": "Office of the Governor Legislative Update (Sept 29, 2022) — AB 2673 Signed Extending Hospice Licensure Moratorium & Screening",
       "publisher": "Office of the Governor Legislative Update (Sept 29, 2022)",
       "date": "2022-09-29",
@@ -24685,7 +24353,7 @@
       "category": "Budget & Oversight"
     },
     {
-      "id": "src-309",
+      "id": "src-310",
       "title": "InsuranceNewsNet / San Bernardino Sun: Complete Legal History of Colonies $102M Settlement, Postmus 2011 Guilty Plea, 2017 Acquittals & 2020 $69M Malicious-Prosecution Payout",
       "publisher": "InsuranceNewsNet (syndicating San Bernardino Sun)",
       "date": "2022-09-15",
@@ -24694,7 +24362,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-310",
+      "id": "src-311",
       "title": "DOJ USAO-NDCA Press Release (Aug 25, 2022) — Former SF Public Works Director Mohammed Nuru Sentenced to 7 Years",
       "publisher": "DOJ USAO-NDCA",
       "date": "2022-08-25",
@@ -24703,7 +24371,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-311",
+      "id": "src-312",
       "title": "Did LA's Supportive Housing Bond Fail?",
       "publisher": "Shelterforce",
       "date": "2022-08-02",
@@ -24712,7 +24380,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-312",
+      "id": "src-313",
       "title": "City Council Approves Legal Settlement on 101 Ash Street, Civic Center Plaza ($132M Buyout)",
       "publisher": "Office of the Mayor, City of San Diego",
       "date": "2022-07-26",
@@ -24721,7 +24389,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-313",
+      "id": "src-314",
       "title": "EDD Recovers $1.1 Billion in Unemployment Insurance Funds, with More Investigations and Recoveries to Come",
       "publisher": "Office of Governor Gavin Newsom",
       "date": "2022-06-21",
@@ -24730,7 +24398,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-314",
+      "id": "src-315",
       "title": "City Attorney Report RC-2022-2: Proposed Settlement Agreement Regarding 101 Ash Street and Civic Center Plaza",
       "publisher": "San Diego City Attorney's Office",
       "date": "2022-06-20",
@@ -24739,7 +24407,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-315",
+      "id": "src-316",
       "title": "In One of the Largest Charter School Scams in History, No One Will Serve Jail Time",
       "publisher": "Voice of San Diego",
       "date": "2022-06-13",
@@ -24748,7 +24416,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-316",
+      "id": "src-317",
       "title": "Attorney General Bonta and CalRecycle Announce Felony Arrests in $10M Recycling Fraud Scheme",
       "publisher": "California Department of Justice (Office of the Attorney General)",
       "date": "2022-05-25",
@@ -24757,7 +24425,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-317",
+      "id": "src-318",
       "title": "California will close its central COVID-19 lab, cancel $1.7 billion contract with PerkinElmer",
       "publisher": "CapRadio",
       "date": "2022-04-20",
@@ -24766,7 +24434,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-318",
+      "id": "src-319",
       "title": "Report 2021-123: California Hospice Licensure and Oversight — The State's Weak Oversight of Hospice Agencies Has Created Opportunities for Large-Scale Fraud and Abuse",
       "publisher": "California State Auditor",
       "date": "2022-03-29",
@@ -24775,7 +24443,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-319",
+      "id": "src-320",
       "title": "Los Angeles Housing Department (LAHD) Response to the LA City Controller's Third Annual Proposition HHH Audit",
       "publisher": "Los Angeles Housing Department",
       "date": "2022-03-01",
@@ -24784,7 +24452,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-320",
+      "id": "src-321",
       "title": "The Problems and Progress of Prop. HHH",
       "publisher": "Office of the Los Angeles City Controller",
       "date": "2022-02-23",
@@ -24793,7 +24461,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-321",
+      "id": "src-322",
       "title": "Two Bills Aim to Tackle No-Bid Contracts in California Government (CalVax $6.9M to $173.2M)",
       "publisher": "GovReport",
       "date": "2022-02-17",
@@ -24802,7 +24470,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-322",
+      "id": "src-323",
       "title": "KFF Health News (Feb 3, 2022): Kaiser Permanente No-Bid Medi-Cal Contract & Newsom",
       "publisher": "KFF Health News",
       "date": "2022-02-03",
@@ -24811,7 +24479,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-323",
+      "id": "src-324",
       "title": "California DMV DXP (Salesforce & Deloitte SI)",
       "publisher": "GovReport",
       "date": "2022-01-31",
@@ -24820,7 +24488,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-324",
+      "id": "src-325",
       "title": "2021-039 FI$Cal Annual Monitoring Report",
       "publisher": "California State Auditor",
       "date": "2022-01-04",
@@ -24829,7 +24497,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-325",
+      "id": "src-326",
       "title": "DOJ USAO-NDCA: Former San Francisco Public Works Director Admits to String of Briberies and Corruption",
       "publisher": "DOJ USAO-NDCA",
       "date": "2021-12-17",
@@ -24838,7 +24506,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-326",
+      "id": "src-327",
       "title": "Report 2021-807: City of Montebello — Although It Is Making Positive Changes, It Remains at High Risk",
       "publisher": "California State Auditor",
       "date": "2021-10-14",
@@ -24847,7 +24515,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-327",
+      "id": "src-328",
       "title": "SEC Charges Sweetwater Union High School District and Former CFO with Misleading Municipal Bond Investors (Release 2021-178 / Order 33-10981)",
       "publisher": "U.S. Securities and Exchange Commission (SEC)",
       "date": "2021-09-16",
@@ -24856,7 +24524,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-328",
+      "id": "src-329",
       "title": "Former CEO Ordered to Pay $37 Million in Fines in Charter School Fraud Case",
       "publisher": "San Diego County District Attorney's Office",
       "date": "2021-09-10",
@@ -24865,7 +24533,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-329",
+      "id": "src-330",
       "title": "DOJ USAO-NDCA: Three San Francisco Garbage Companies Admit Bribery and Pay $36 Million to Resolve Federal Investigation",
       "publisher": "DOJ USAO-NDCA",
       "date": "2021-09-09",
@@ -24874,7 +24542,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-330",
+      "id": "src-331",
       "title": "Report 2020-804: City of Lindsay — It Must Take Substantial Action to Address Its Financial Problems",
       "publisher": "California State Auditor",
       "date": "2021-08-26",
@@ -24883,7 +24551,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-331",
+      "id": "src-332",
       "title": "Performance Audit of the City's Major Building Acquisition Process (Report OCA-22-002)",
       "publisher": "City of San Diego Office of the City Auditor",
       "date": "2021-07-01",
@@ -24892,7 +24560,7 @@
       "category": "Regional & County Audits"
     },
     {
-      "id": "src-332",
+      "id": "src-333",
       "title": "California Department of Finance — 2021-22 & 2020-21 Enacted State Budget Overviews",
       "publisher": "California Department of Finance",
       "date": "2021-06-28",
@@ -24901,7 +24569,7 @@
       "category": "Budget & Oversight"
     },
     {
-      "id": "src-333",
+      "id": "src-334",
       "title": "OptumServe criticized for COVID vaccination problems ($1B in no-bid contracts)",
       "publisher": "CalMatters",
       "date": "2021-05-25",
@@ -24910,7 +24578,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-334",
+      "id": "src-335",
       "title": "Behested Payments Through Donor-Advised Funds (Kaiser Permanente $25M Homelessness Housing Gift)",
       "publisher": "Los Angeles Times",
       "date": "2021-04-30",
@@ -24919,7 +24587,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-335",
+      "id": "src-336",
       "title": "Report 2020-805: City of San Gabriel — Poor Financial Management Has Eroded Its Financial Condition",
       "publisher": "California State Auditor",
       "date": "2021-04-29",
@@ -24928,7 +24596,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-336",
+      "id": "src-337",
       "title": "Powerful companies donate millions on Newsom's behalf (McKinsey $250K behested & $19M no-bid contracts)",
       "publisher": "Los Angeles Times",
       "date": "2021-04-27",
@@ -24937,7 +24605,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-337",
+      "id": "src-338",
       "title": "LAO Report 4418 (Proposition 2 Overview) — Voters Overwhelmingly Pass Proposition 2 Creating Modern Rainy Day Fund (BSA)",
       "publisher": "LAO Report 4418 (Proposition 2 Overview)",
       "date": "2021-04-26",
@@ -24946,7 +24614,7 @@
       "category": "Budget & Oversight"
     },
     {
-      "id": "src-338",
+      "id": "src-339",
       "title": "Report 2020-612: COVID-19 Testing and Contact Tracing Programs",
       "publisher": "California State Auditor",
       "date": "2021-04-01",
@@ -24955,7 +24623,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-339",
+      "id": "src-340",
       "title": "Los Angeles Times: Contractor warns of more delays for California bullet train (Dragados/Tutor Perini change orders)",
       "publisher": "Los Angeles Times",
       "date": "2021-03-29",
@@ -24964,7 +24632,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-340",
+      "id": "src-341",
       "title": "WhatMatters: McKinsey $13M No-Bid Vaccine Consulting Contract & State Pandemic Spending",
       "publisher": "CalMatters",
       "date": "2021-03-22",
@@ -24973,7 +24641,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-341",
+      "id": "src-342",
       "title": "Report 2020-803: City of El Cerrito — Excessive Spending and Insufficient Efforts Jeopardize Ongoing Fiscal Viability",
       "publisher": "California State Auditor",
       "date": "2021-03-16",
@@ -24982,7 +24650,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-342",
+      "id": "src-343",
       "title": "Deloitte Consulting LLP — Cost Of Deloittes Edd Phone Center Balloons To 55M As Millions Of Calls Go Unanswered",
       "publisher": "CapRadio",
       "date": "2021-03-11",
@@ -24991,7 +24659,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-343",
+      "id": "src-344",
       "title": "KQED: Under Nuru's Oversight, Garbage Company Recology Overcharged Ratepayers $95 Million",
       "publisher": "KQED",
       "date": "2021-03-04",
@@ -25000,7 +24668,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-344",
+      "id": "src-345",
       "title": "Guilty Pleas in A3 Charter School Case Leads to Return of Over $240 Million",
       "publisher": "San Diego County District Attorney's Office",
       "date": "2021-02-26",
@@ -25009,7 +24677,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-345",
+      "id": "src-346",
       "title": "McKinsey & Company — Attorney General Becerra Announces 573 Million Nationwide Settlement Mckinsey",
       "publisher": "California Department of Justice (OAG)",
       "date": "2021-02-04",
@@ -25018,7 +24686,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-346",
+      "id": "src-347",
       "title": "The 2021-22 Budget: California State Payroll System ($750M Stage 2)",
       "publisher": "LAO",
       "date": "2021-02-02",
@@ -25027,7 +24695,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-347",
+      "id": "src-348",
       "title": "Report 2020-628.2: Employment Development Department: Significant Weaknesses in EDD's Approach to Fraud Prevention Have Led to Billions of Dollars in Improper Benefit Payments",
       "publisher": "California State Auditor",
       "date": "2021-01-28",
@@ -25036,7 +24704,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-348",
+      "id": "src-349",
       "title": "Report 2020-628.2 Audit Results: EDD's Fraud Prevention Approach During the Pandemic Was Marked by Significant Missteps and Inaction",
       "publisher": "California State Auditor",
       "date": "2021-01-28",
@@ -25045,7 +24713,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-349",
+      "id": "src-350",
       "title": "Fact Sheet: Report 2020-628.2 — Employment Development Department Fraud Prevention",
       "publisher": "California State Auditor",
       "date": "2021-01-28",
@@ -25054,7 +24722,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-350",
+      "id": "src-351",
       "title": "DOJ USAO-CDCA: Former L.A. City Councilman Mitch Englander Ordered to Serve 14 Months in Federal Prison for Scheming to Obstruct Corruption Probe",
       "publisher": "DOJ USAO-CDCA",
       "date": "2021-01-25",
@@ -25063,7 +24731,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-351",
+      "id": "src-352",
       "title": "U.S. Department of Justice Pardon Record: Executive Grant of Clemency Confirming Conviction, 100-Month Sentence, $1,804,031.50 Restitution & $1,851,508 Forfeiture (05CR2137-LAB)",
       "publisher": "U.S. Department of Justice (Office of the Pardon Attorney)",
       "date": "2021-01-20",
@@ -25072,7 +24740,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-352",
+      "id": "src-353",
       "title": "Report 2020-806: City of West Covina — Its Deteriorating Financial Situation Threatens Its Fiscal Stability",
       "publisher": "California State Auditor",
       "date": "2020-12-01",
@@ -25081,7 +24749,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-353",
+      "id": "src-354",
       "title": "Ballotpedia: California Proposition 22 (2020)",
       "publisher": "Ballotpedia",
       "date": "2020-11-03",
@@ -25090,7 +24758,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-354",
+      "id": "src-355",
       "title": "League of California Cities: Ten Years After the Bell Scandal — Timeline of SCO $5.6M Illegal Tax Audit & Criminal Indictments",
       "publisher": "League of California Cities",
       "date": "2020-10-01",
@@ -25099,7 +24767,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-355",
+      "id": "src-356",
       "title": "Los Angeles Times: L.A. County DA Refiles Public Corruption Charges Against Former Assessor John Noguez & Co-Defendants",
       "publisher": "Los Angeles Times",
       "date": "2020-07-28",
@@ -25108,7 +24776,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-356",
+      "id": "src-357",
       "title": "Sweetwater Union High School District AB 139 Extraordinary Audit Report (Report 1281)",
       "publisher": "Fiscal Crisis & Management Assistance Team (FCMAT)",
       "date": "2020-06-17",
@@ -25117,7 +24785,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-357",
+      "id": "src-358",
       "title": "Newsom Administration Defends Actions on Mask Deals ($1B BYD, $247M Refund, $800M & $457M Canceled Deals)",
       "publisher": "KQED",
       "date": "2020-05-11",
@@ -25126,7 +24794,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-358",
+      "id": "src-359",
       "title": "California Bullet Train Officials Reveal Ethics Probe & WSP USA Consultant Oversight",
       "publisher": "Los Angeles Times",
       "date": "2020-04-21",
@@ -25135,7 +24803,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-359",
+      "id": "src-360",
       "title": "Report 2016-130 Recommendation 41 Follow-Up ($10.9M Indirect Reallocations & AB 97)",
       "publisher": "California State Auditor",
       "date": "2020-04-01",
@@ -25144,7 +24812,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-360",
+      "id": "src-361",
       "title": "Report 2016-130 Recommendation 14 Follow-Up (Regents Oversight & 8% Salary Range Adjustment)",
       "publisher": "California State Auditor",
       "date": "2020-04-01",
@@ -25153,7 +24821,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-361",
+      "id": "src-362",
       "title": "FEMA Reverses Itself, OKs Funds for Oroville Dam Repairs ($170M+ Appeal)",
       "publisher": "Los Angeles Times",
       "date": "2020-02-21",
@@ -25162,7 +24830,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-362",
+      "id": "src-363",
       "title": "FI$Cal IT Project Update — Special Project Report 8",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "2020-01-08",
@@ -25171,7 +24839,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-363",
+      "id": "src-364",
       "title": "Fact Sheet: Salesforce Transit Center ($2.2B Phase 1)",
       "publisher": "Transbay Joint Powers Authority (TJPA)",
       "date": "2019-10-01",
@@ -25180,7 +24848,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-364",
+      "id": "src-365",
       "title": "California SB 506 (Chaptered 2019): Energy Crisis Litigation & AG Ratepayer Recovery Authority",
       "publisher": "California Legislature / LegiScan",
       "date": "2019-09-06",
@@ -25189,7 +24857,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-365",
+      "id": "src-366",
       "title": "CBS News: Whistleblowers Expose Billion-Dollar Back Surgery Scam ($950M+ Cumulative DOJ Estimate)",
       "publisher": "CBS News",
       "date": "2019-06-22",
@@ -25198,7 +24866,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-366",
+      "id": "src-367",
       "title": "Monterey County Civil Grand Jury Report: Post-Bell Public Employee Salary Disclosure Laws (SCO GCC Portal)",
       "publisher": "Superior Court of California, County of Monterey",
       "date": "2019-06-01",
@@ -25207,7 +24875,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-367",
+      "id": "src-368",
       "title": "APTA: San Francisco's Transbay Authority Has Internal Management and Project Delivery Flaws",
       "publisher": "Construction Dive",
       "date": "2019-05-15",
@@ -25216,7 +24884,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-368",
+      "id": "src-369",
       "title": "WSP USA Inc. (formerly Parsons Brinckerhoff) — La Me California High Speed Rail Consultants 19 4 6 Story",
       "publisher": "Los Angeles Times",
       "date": "2019-04-26",
@@ -25225,7 +24893,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-369",
+      "id": "src-370",
       "title": "Commission on State Mandates Decision 17-TC-02: Central Basin Municipal Water District Governance Reform (AB 1794)",
       "publisher": "California Commission on State Mandates",
       "date": "2019-03-22",
@@ -25234,7 +24902,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-370",
+      "id": "src-371",
       "title": "MTC Launches Expert Study of Salesforce Transit Center's Cracked Beams",
       "publisher": "Metropolitan Transportation Commission (MTC)",
       "date": "2018-12-13",
@@ -25243,7 +24911,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-371",
+      "id": "src-372",
       "title": "City of Montebello (CSA 2018-802, 2021-807 & 2024-801) — Secondary Follow-Up / Reference",
       "publisher": "California State Auditor",
       "date": "2018-12-11",
@@ -25252,7 +24920,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-372",
+      "id": "src-373",
       "title": "San Bernardino County Sentinel: Bill Postmus Sentenced to 3 Years in State Prison",
       "publisher": "San Bernardino County Sentinel",
       "date": "2018-11-19",
@@ -25261,7 +24929,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-373",
+      "id": "src-374",
       "title": "Updated Cost for Oroville Dam Spillway Disaster: $1.1 Billion",
       "publisher": "KQED News",
       "date": "2018-09-05",
@@ -25270,7 +24938,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-374",
+      "id": "src-375",
       "title": "CA State Auditor Report 2018-104 — San Francisco–Oakland Bay Bridge East Span Opens at $6.5B After Multi-Billion Overruns",
       "publisher": "CA State Auditor Report 2018-104",
       "date": "2018-08-28",
@@ -25279,7 +24947,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-375",
+      "id": "src-376",
       "title": "DOJ USAO-CDCA: 9 New Defendants Charged in Operation 'Spinal Cap' National Healthcare Fraud Sweep",
       "publisher": "U.S. Department of Justice (USAO-CDCA)",
       "date": "2018-06-28",
@@ -25288,7 +24956,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-376",
+      "id": "src-377",
       "title": "Settlement Reached Over Bay Bridge Claims ($34M ABFJV Settlement)",
       "publisher": "Bridge Design & Engineering",
       "date": "2018-06-22",
@@ -25297,7 +24965,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-377",
+      "id": "src-378",
       "title": "DOJ USAO-CDCA: Additional Doctors Charged in Massive Kickback Scheme ($500M+ in Final Five Years)",
       "publisher": "U.S. Department of Justice (USAO-CDCA)",
       "date": "2018-06-14",
@@ -25306,7 +24974,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-378",
+      "id": "src-379",
       "title": "California Governor's Race Campaign Contributions Tracker (incl. Tutor Perini)",
       "publisher": "Los Angeles Times",
       "date": "2018-06-01",
@@ -25315,7 +24983,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-379",
+      "id": "src-380",
       "title": "2017 February Oroville Spillway Incident After Action Report (SB 92)",
       "publisher": "California Governor's Office of Emergency Services (Cal OES)",
       "date": "2018-04-01",
@@ -25324,7 +24992,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-380",
+      "id": "src-381",
       "title": "Oroville Dam Service Spillway (P-2100) Oversight & Forensic Findings",
       "publisher": "Federal Energy Regulatory Commission (FERC)",
       "date": "2018-01-31",
@@ -25333,7 +25001,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-381",
+      "id": "src-382",
       "title": "Report 2017-039 FI$Cal Annual Status Letter (Accenture LLP $298M SI)",
       "publisher": "CA State Auditor",
       "date": "2018-01-09",
@@ -25342,7 +25010,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-382",
+      "id": "src-383",
       "title": "Independent Forensic Team Report: Oroville Dam Spillway Incident (Final Report, Jan 5, 2018)",
       "publisher": "Independent Forensic Team (ASDSO / USSD / FERC)",
       "date": "2018-01-05",
@@ -25351,7 +25019,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-383",
+      "id": "src-384",
       "title": "ASDSO / Independent Forensic Team Report (2018) — Oroville Dam Spillway Failure Forces 188,000-Person Evacuation & $1.1B Emergency Rebuild",
       "publisher": "ASDSO / Independent Forensic Team Report (2018)",
       "date": "2018-01-05",
@@ -25360,7 +25028,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-384",
+      "id": "src-385",
       "title": "Los Angeles Times: Former Beaumont City Officials Plead Guilty to Felony Charges ($36.6M TUMF, $6.2M Beaumont Electric, SCO Audit)",
       "publisher": "Los Angeles Times",
       "date": "2017-12-19",
@@ -25369,7 +25037,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-385",
+      "id": "src-386",
       "title": "Los Angeles Times: Bell Scandal Appellate Update on Angela Spaccia Release & Restitution",
       "publisher": "Los Angeles Times",
       "date": "2017-10-23",
@@ -25378,7 +25046,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-386",
+      "id": "src-387",
       "title": "San Bernardino County Sentinel: Three of Four Co-Defendants in Colonies Trial Acquitted on All Charges",
       "publisher": "San Bernardino County Sentinel",
       "date": "2017-09-03",
@@ -25387,7 +25055,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-387",
+      "id": "src-388",
       "title": "SEC Press Release 2017-148: Muni Bond Issuer (Beaumont Financing Authority) and Underwriter Charged With Disclosure Failures",
       "publisher": "U.S. Securities and Exchange Commission (SEC)",
       "date": "2017-08-23",
@@ -25396,7 +25064,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-388",
+      "id": "src-389",
       "title": "SEC Litigation Release LR-23920: Alan Charles Kapanicas ($37,500 Penalty & Permanent Municipal Bond Bar)",
       "publisher": "U.S. Securities and Exchange Commission (SEC)",
       "date": "2017-08-23",
@@ -25405,7 +25073,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-389",
+      "id": "src-390",
       "title": "Courthouse News: City of Beaumont Files Malpractice Suit Over $43M SoCal Corruption Scandal & $60M WRCOG Exposure",
       "publisher": "Courthouse News Service",
       "date": "2017-07-05",
@@ -25414,7 +25082,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-390",
+      "id": "src-391",
       "title": "Report 2016-130: The University of California Office of the President — It Failed to Disclose Tens of Millions in Surplus Funds, and Its Budget Practices Are Misleading",
       "publisher": "California State Auditor",
       "date": "2017-04-25",
@@ -25423,7 +25091,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-391",
+      "id": "src-392",
       "title": "Report 2016-130 Full Index & Highlights (April 25, 2017)",
       "publisher": "California State Auditor",
       "date": "2017-04-25",
@@ -25432,7 +25100,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-392",
+      "id": "src-393",
       "title": "LA School District Refocuses Tech Program After Feds Drop Probe Into Botched iPad Program",
       "publisher": "EdScoop",
       "date": "2017-02-28",
@@ -25441,7 +25109,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-393",
+      "id": "src-394",
       "title": "The 2017-18 Budget: Department of Consumer Affairs",
       "publisher": "LAO",
       "date": "2017-02-17",
@@ -25450,7 +25118,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-394",
+      "id": "src-395",
       "title": "DOJ USAO-CDCA: Former State Senator Ronald Calderon Sentenced to 42 Months in Federal Prison for Receiving Over $150,000 in Bribes",
       "publisher": "U.S. Department of Justice (USAO-CDCA)",
       "date": "2016-10-22",
@@ -25459,7 +25127,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-395",
+      "id": "src-396",
       "title": "DOJ USAO-CDCA: Former State Assemblyman Tom Calderon Sentenced to Federal Prison for Laundering Bribe Payments",
       "publisher": "U.S. Department of Justice (USAO-CDCA)",
       "date": "2016-09-13",
@@ -25468,7 +25136,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-396",
+      "id": "src-397",
       "title": "SB 953 (Enrolled, Aug. 26, 2016): Central Basin Municipal Water District Governance & 2/3 Vote Mandate",
       "publisher": "California Legislative Information",
       "date": "2016-08-26",
@@ -25477,7 +25145,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-397",
+      "id": "src-398",
       "title": "DOJ USAO-NDCA: Former CalPERS CEO Sentenced to 54 Months' Imprisonment for Role in Corruption Conspiracy",
       "publisher": "U.S. Department of Justice (USAO-NDCA)",
       "date": "2016-05-31",
@@ -25486,7 +25154,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-398",
+      "id": "src-399",
       "title": "Los Angeles Times / Riverside County DA (2016) — Riverside DA Charges 7 Former City of Beaumont Officials in $43M Public Funds Embezzlement",
       "publisher": "Los Angeles Times / Riverside County DA (2016)",
       "date": "2016-05-17",
@@ -25495,7 +25163,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-399",
+      "id": "src-400",
       "title": "CBS Los Angeles: 7 Former Beaumont City Officials Charged in $43 Million Corruption Case",
       "publisher": "CBS News Los Angeles",
       "date": "2016-05-17",
@@ -25504,7 +25172,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-400",
+      "id": "src-401",
       "title": "Child Welfare Digital Services (CWDS) Project Management Plan (CWS/Web 2003 & CWS-NS Agile Pivot)",
       "publisher": "California Health and Human Services / CWDS",
       "date": "2016-03-01",
@@ -25513,7 +25181,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-401",
+      "id": "src-402",
       "title": "U.S. DOJ (USAO-NDCA & USAO-CDCA, 2016) — Former State Senators Leland Yee & Ron Calderon Sentenced in Federal Corruption Cases",
       "publisher": "U.S. Department of Justice (USAO-NDCA)",
       "date": "2016-02-24",
@@ -25522,7 +25190,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-402",
+      "id": "src-403",
       "title": "California Court of Appeal: Sweetwater Union School Dist. v. Gilbane Building Co. (D067383)",
       "publisher": "California Courts of Appeal (via Justia)",
       "date": "2016-02-24",
@@ -25531,7 +25199,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-403",
+      "id": "src-404",
       "title": "Report 2014-116 All Recommendation Responses (DCA & CDT)",
       "publisher": "California State Auditor",
       "date": "2016-02-01",
@@ -25540,7 +25208,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-404",
+      "id": "src-405",
       "title": "Los Angeles Times: State Audit (Controller Betty Yee) Berates City of Industry Accounting Controls ($12.3M Zerep, $14.7M IMC)",
       "publisher": "Los Angeles Times",
       "date": "2016-01-28",
@@ -25549,7 +25217,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-405",
+      "id": "src-406",
       "title": "Report 2015-102 Full Chapters: Financial Sustainability, Credit Downgrades, Insurance Loss & FPPC Fines",
       "publisher": "California State Auditor",
       "date": "2015-12-03",
@@ -25558,7 +25226,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-406",
+      "id": "src-407",
       "title": "Report 2015-102 Agency Response: Central Basin Municipal Water District",
       "publisher": "California State Auditor",
       "date": "2015-12-03",
@@ -25567,7 +25235,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-407",
+      "id": "src-408",
       "title": "Central Basin Municipal Water District (CSA 2000-115 & 2015-102) — Secondary Follow-Up / Reference",
       "publisher": "California State Auditor",
       "date": "2015-12-03",
@@ -25576,7 +25244,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-408",
+      "id": "src-409",
       "title": "CA State Auditor Report 2015-102 — State Auditor Report 2015-102 Exposes Secret $2.75M Trust & Governance Failure at Central Basin MWD",
       "publisher": "California State Auditor",
       "date": "2015-12-03",
@@ -25585,7 +25253,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-409",
+      "id": "src-410",
       "title": "KQED: 'Behested Payments' Let Private Groups Curry Favor with Politicians (Historical Top Raisers)",
       "publisher": "KQED",
       "date": "2015-10-16",
@@ -25594,7 +25262,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-410",
+      "id": "src-411",
       "title": "LAUSD, Pearson Finalize $6.45 Million Settlement",
       "publisher": "LA School Report",
       "date": "2015-10-14",
@@ -25603,7 +25271,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-411",
+      "id": "src-412",
       "title": "DOJ USAO-NDCA: Former State Senator Leland Yee and Three Others Plead Guilty to Racketeering Conspiracy",
       "publisher": "U.S. Department of Justice (USAO-NDCA)",
       "date": "2015-07-01",
@@ -25612,7 +25280,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-412",
+      "id": "src-413",
       "title": "Los Angeles Times: City of Industry Sues Former Mayor Alleging Extensive Public Corruption ($133K vs $20K/mo)",
       "publisher": "Los Angeles Times",
       "date": "2015-05-29",
@@ -25621,7 +25289,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-413",
+      "id": "src-414",
       "title": "CBS Los Angeles: State Controller Betty Yee Launches Probe of City of Industry Finances",
       "publisher": "CBS News Los Angeles",
       "date": "2015-05-07",
@@ -25630,7 +25298,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-414",
+      "id": "src-415",
       "title": "Los Angeles Times: Companies Tied to City of Industry Ex-Mayor Racked Up Fortune ($326M KPMG Audit)",
       "publisher": "Los Angeles Times",
       "date": "2015-04-27",
@@ -25639,7 +25307,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-415",
+      "id": "src-416",
       "title": "The Pulitzer Prizes (2015 Local Reporting): Daily Breeze Investigation of Centinela Valley ($663K Pay, $910K Loan, TELACU)",
       "publisher": "The Pulitzer Prizes",
       "date": "2015-04-20",
@@ -25648,7 +25316,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-416",
+      "id": "src-417",
       "title": "Report 2014-116: California Department of Consumer Affairs' BreEZe System — Inadequate Planning and Oversight Led to Implementation at Far Fewer Regulatory Entities at a Significantly Higher Cost",
       "publisher": "California State Auditor",
       "date": "2015-02-24",
@@ -25657,7 +25325,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-417",
+      "id": "src-418",
       "title": "FBI Seizes LAUSD Records Related to Troubled iPad Program",
       "publisher": "Los Angeles Times",
       "date": "2014-12-02",
@@ -25666,7 +25334,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-418",
+      "id": "src-419",
       "title": "After Months of Turmoil, LA Schools Superintendent Deasy Resigns",
       "publisher": "The Hechinger Report",
       "date": "2014-10-17",
@@ -25675,7 +25343,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-419",
+      "id": "src-420",
       "title": "L.A. School iPad Deal With Apple, Pearson Critiqued in Board Report",
       "publisher": "Education Week",
       "date": "2014-08-29",
@@ -25684,7 +25352,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-420",
+      "id": "src-421",
       "title": "Caltrans Muzzled Bay Bridge Critics, Report Says",
       "publisher": "SFGATE / San Francisco Chronicle",
       "date": "2014-07-31",
@@ -25693,7 +25361,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-421",
+      "id": "src-422",
       "title": "LAist: Superintendent of Tiny Centinela Valley District Fired Over $663,000 Pay Controversy",
       "publisher": "LAist (KPCC)",
       "date": "2014-07-08",
@@ -25702,7 +25370,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-422",
+      "id": "src-423",
       "title": "KPBS: Former Sweetwater Superintendent Jesus Gandara Sentenced to 220 Days in Jail in 'Pay-To-Play' Corruption Probe",
       "publisher": "KPBS Public Media",
       "date": "2014-06-27",
@@ -25711,7 +25379,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-423",
+      "id": "src-424",
       "title": "Times of San Diego: Former Sweetwater Trustee Pearl Quinones Sentenced to 90 Days Custody",
       "publisher": "Times of San Diego",
       "date": "2014-04-28",
@@ -25720,7 +25388,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-424",
+      "id": "src-425",
       "title": "Los Angeles Times: Bell's Robert Rizzo Sentenced to 12 Years in Prison and Ordered to Pay Nearly $9M Restitution",
       "publisher": "Los Angeles Times",
       "date": "2014-04-16",
@@ -25729,7 +25397,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-425",
+      "id": "src-426",
       "title": "Los Angeles Times: Former Bell Assistant City Manager Angela Spaccia Gets 11 Years, 8 Months in Prison",
       "publisher": "Los Angeles Times",
       "date": "2014-04-10",
@@ -25738,7 +25406,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-426",
+      "id": "src-427",
       "title": "LA County District Attorney Press Release — LA County DA Charges 8 City of Bell Officials in Municipal Salary & Pension Fraud Scandal",
       "publisher": "LA County District Attorney Press Release",
       "date": "2014-04-10",
@@ -25747,7 +25415,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-427",
+      "id": "src-428",
       "title": "KPBS: Former Sweetwater Superintendent and Board Member Greg Sandoval Plead Guilty to Felony Conspiracy",
       "publisher": "KPBS Public Media",
       "date": "2014-04-04",
@@ -25756,7 +25424,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-428",
+      "id": "src-429",
       "title": "Senate Budget Subcommittee No. 4 Agenda (CalPERS PSR Error Backlog)",
       "publisher": "CA State Senate",
       "date": "2014-04-03",
@@ -25765,7 +25433,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-429",
+      "id": "src-430",
       "title": "DOJ USAO-CDCA: California State Senator Ronald Calderon Charged With Taking Bribes in Exchange for Official Acts",
       "publisher": "U.S. Department of Justice (USAO-CDCA)",
       "date": "2014-02-21",
@@ -25774,7 +25442,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-430",
+      "id": "src-431",
       "title": "Bay Bridge East Span Oversight Background Paper (Jan 24, 2014)",
       "publisher": "California Senate Transportation and Housing Committee",
       "date": "2014-01-24",
@@ -25783,7 +25451,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-431",
+      "id": "src-432",
       "title": "San Francisco-Oakland Bay Bridge: Permanent Fix for Broken Rods Now in Place",
       "publisher": "Metropolitan Transportation Commission (MTC)",
       "date": "2013-12-18",
@@ -25792,7 +25460,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-432",
+      "id": "src-433",
       "title": "EDD Continued Claims Redesign Contractor (Deloitte) Rollout Issues",
       "publisher": "ABC10 KXTV Sacramento",
       "date": "2013-09-24",
@@ -25801,7 +25469,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-433",
+      "id": "src-434",
       "title": "Report 2012-121.2: Department of Parks and Recreation — Flaws in Its Budget Allocation Processes Hinder Its Ability to Effectively Manage the Park System",
       "publisher": "California State Auditor",
       "date": "2013-09-10",
@@ -25810,7 +25478,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-434",
+      "id": "src-435",
       "title": "CalPERS seeks outside review of computer system ($279M to $586M, Accenture)",
       "publisher": "Calpensions",
       "date": "2013-09-09",
@@ -25819,7 +25487,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-435",
+      "id": "src-436",
       "title": "A Timeline of the San Francisco-Oakland Bay Bridge East Span Seismic Safety Project",
       "publisher": "Metropolitan Transportation Commission (MTC)",
       "date": "2013-09-01",
@@ -25828,7 +25496,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-436",
+      "id": "src-437",
       "title": "CA Senate Office of Oversight & Outcomes (2013) — Senate Oversight Report Dissects $254M MyCalPAYS Payroll Project Collapse",
       "publisher": "California Senate Office of Oversight and Outcomes",
       "date": "2013-08-12",
@@ -25837,7 +25505,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-437",
+      "id": "src-438",
       "title": "Los Angeles Times: New Corruption Charges Filed Against Noguez ($185,000 Alleged Bribes)",
       "publisher": "Los Angeles Times",
       "date": "2013-04-23",
@@ -25846,7 +25514,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-438",
+      "id": "src-439",
       "title": "Report 2012-121.1: Department of Parks and Recreation — Weak Procedures Have Led to Inconsistent Reporting and Unjustified Park Closure Selections",
       "publisher": "California State Auditor",
       "date": "2013-02-26",
@@ -25855,7 +25523,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-439",
+      "id": "src-440",
       "title": "Gov. Jerry Brown Approves Two-Year Moratorium on State Park Closures (AB 1478)",
       "publisher": "Los Angeles Times",
       "date": "2012-09-25",
@@ -25864,7 +25532,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-440",
+      "id": "src-441",
       "title": "LAO Local Government Bankruptcy Report (2012) — AB 506 Enacts Mandatory Neutral Evaluation Before California Municipal Chapter 9 Filings",
       "publisher": "LAO Local Government Bankruptcy Report (2012)",
       "date": "2012-08-07",
@@ -25873,7 +25541,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-441",
+      "id": "src-442",
       "title": "State Parks Chief Resigns — Department Found Sitting on $54 Million Surplus",
       "publisher": "KQED News",
       "date": "2012-07-20",
@@ -25882,7 +25550,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-442",
+      "id": "src-443",
       "title": "Report 2011-131: City of Vernon — Although Reform Is Ongoing, Past Poor Decision Making Threatens Its Financial Stability",
       "publisher": "California State Auditor",
       "date": "2012-06-21",
@@ -25891,7 +25559,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-443",
+      "id": "src-444",
       "title": "City of Vernon (CSA 2011-131) — Secondary Follow-Up / Reference",
       "publisher": "California State Auditor",
       "date": "2012-06-21",
@@ -25900,7 +25568,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-444",
+      "id": "src-445",
       "title": "SEC Press Release 2012-73: SEC Charges Former CalPERS CEO and Friend With Falsifying Letters in $20 Million Placement Agent Fee Scheme",
       "publisher": "U.S. Securities and Exchange Commission (SEC)",
       "date": "2012-04-23",
@@ -25909,7 +25577,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-445",
+      "id": "src-446",
       "title": "Judicial Council Scraps Shaky $2B CCMS Project",
       "publisher": "Daily Journal",
       "date": "2012-04-13",
@@ -25918,7 +25586,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-446",
+      "id": "src-447",
       "title": "ZDNet / Judicial Council (2012) — Judicial Council Terminates $500M California Court Case Management System (CCMS)",
       "publisher": "ZDNET",
       "date": "2012-04-02",
@@ -25927,7 +25595,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-447",
+      "id": "src-448",
       "title": "San Diego County News Center: Charges in $644M Proposition O Sweetwater Corruption Case",
       "publisher": "County of San Diego Communications Office",
       "date": "2012-01-13",
@@ -25936,7 +25604,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-448",
+      "id": "src-449",
       "title": "CGI takes on $399M California Franchise Tax Board EDR project",
       "publisher": "Washington Technology",
       "date": "2011-04-26",
@@ -25945,7 +25613,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-449",
+      "id": "src-450",
       "title": "Joint Oversight Hearing Presentation on Report 2010-102",
       "publisher": "CA State Auditor",
       "date": "2011-02-15",
@@ -25954,7 +25622,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-450",
+      "id": "src-451",
       "title": "Administrative Office of the Courts: The Statewide Case Management Project Faces Significant Challenges Due to Poor Project Management",
       "publisher": "California State Auditor",
       "date": "2011-02-08",
@@ -25963,7 +25631,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-451",
+      "id": "src-452",
       "title": "Report 2010-102: Administrative Office of the Courts (CCMS)",
       "publisher": "CA State Auditor",
       "date": "2011-02-08",
@@ -25972,7 +25640,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-452",
+      "id": "src-453",
       "title": "Former San Diego Officials Agree to Pay Financial Penalties in Municipal Bond Fraud Case",
       "publisher": "U.S. Securities and Exchange Commission (SEC)",
       "date": "2010-10-27",
@@ -25981,7 +25649,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-453",
+      "id": "src-454",
       "title": "AB 1743 (Hernandez, Chapter 668, Statutes of 2010): Placement Agent Lobbyist Registration & Contingent-Fee Ban",
       "publisher": "California Legislative Information",
       "date": "2010-08-31",
@@ -25990,7 +25658,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-454",
+      "id": "src-455",
       "title": "CA Attorney General Law Enforcement Release: Brown Investigation of City of Bell Salaries ($787,637 Rizzo, $457K Adams, $376K Spaccia)",
       "publisher": "California Office of the Attorney General",
       "date": "2010-08-01",
@@ -25999,7 +25667,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-455",
+      "id": "src-456",
       "title": "IBM, CGI team up with ACS on $1.6B California Medicaid Management System (CA-MMIS)",
       "publisher": "CivSource",
       "date": "2010-05-04",
@@ -26008,7 +25676,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-456",
+      "id": "src-457",
       "title": "Transportation Secretary LaHood Announces $171 Million for Transbay Transit Center ($1.189B Phase 1 Baseline)",
       "publisher": "U.S. Department of Transportation / FHWA",
       "date": "2010-01-26",
@@ -26017,7 +25685,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-457",
+      "id": "src-458",
       "title": "CHSRA 2008 Business Plan — Voters Approve Proposition 1A ($9.95B Bond) for $33B High-Speed Rail Baseline",
       "publisher": "CHSRA 2008 Business Plan",
       "date": "2008-11-04",
@@ -26026,7 +25694,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-458",
+      "id": "src-459",
       "title": "SEC Charges Five Former San Diego Officials with Securities Fraud",
       "publisher": "U.S. Securities and Exchange Commission (SEC)",
       "date": "2008-04-07",
@@ -26035,7 +25703,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-459",
+      "id": "src-460",
       "title": "SEC Files Civil Complaint in San Diego Pension Case",
       "publisher": "KPBS Public Media",
       "date": "2008-04-07",
@@ -26044,7 +25712,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-460",
+      "id": "src-461",
       "title": "Washington Post: Defense Contractor Brent Wilkes Found Guilty on All Counts in Cunningham Bribery Case",
       "publisher": "The Washington Post",
       "date": "2007-11-06",
@@ -26053,7 +25721,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-461",
+      "id": "src-462",
       "title": "SEC Sanctions the City of San Diego for Fraudulent Municipal Bond Offerings and Orders the City to Retain an Independent Consultant",
       "publisher": "U.S. Securities and Exchange Commission (SEC)",
       "date": "2006-11-14",
@@ -26062,7 +25730,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-462",
+      "id": "src-463",
       "title": "Accenture Wins $199M CalPERS Pension System Modernization Pact",
       "publisher": "Nextgov/FCW",
       "date": "2006-10-20",
@@ -26071,7 +25739,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-463",
+      "id": "src-464",
       "title": "CA State Auditor (SB 1452 Mandate) — SB 1452 Mandates 60-Day, 6-Month & 1-Year State Auditor Recommendation Tracking",
       "publisher": "CA State Auditor (SB 1452 Mandate)",
       "date": "2006-09-25",
@@ -26080,7 +25748,7 @@
       "category": "Budget & Oversight"
     },
     {
-      "id": "src-464",
+      "id": "src-465",
       "title": "City Fell Prey to Enron-like Mismanagement, Report Finds (Kroll Report)",
       "publisher": "Voice of San Diego",
       "date": "2006-08-08",
@@ -26089,7 +25757,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-465",
+      "id": "src-466",
       "title": "CNN: Former GOP Congressman Randy 'Duke' Cunningham Sentenced to 8 Years, 4 Months for $2.4M Bribery Scheme",
       "publisher": "CNN",
       "date": "2006-03-03",
@@ -26098,7 +25766,7 @@
       "category": "Politics & Corruption"
     },
     {
-      "id": "src-466",
+      "id": "src-467",
       "title": "Attorney General Lockyer Announces $460 Million Settlement with Reliant ($5.29B Across 11 Settlements)",
       "publisher": "California Office of the Attorney General",
       "date": "2005-08-15",
@@ -26107,7 +25775,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-467",
+      "id": "src-468",
       "title": "California State Auditor 2005 Implementation Report Appendix B (Oracle ELA $8.12M/yr Savings)",
       "publisher": "California State Auditor",
       "date": "2005-02-01",
@@ -26116,7 +25784,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-468",
+      "id": "src-469",
       "title": "Hard Decisions Before the Legislature: Toll Bridge Seismic Retrofit",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "2005-01-24",
@@ -26125,7 +25793,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-469",
+      "id": "src-470",
       "title": "Report 2004-406 Follow-Up on Report 2001-128 (Enterprise Licensing Agreement)",
       "publisher": "California State Auditor",
       "date": "2004-04-01",
@@ -26134,7 +25802,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-470",
+      "id": "src-471",
       "title": "LAO Proposition 57 Analysis — Voters Approve Propositions 57 & 58 ($15B Deficit Refinancing & Balanced Budget Act)",
       "publisher": "LAO Proposition 57 Analysis",
       "date": "2004-03-02",
@@ -26143,7 +25811,7 @@
       "category": "Budget & Oversight"
     },
     {
-      "id": "src-471",
+      "id": "src-472",
       "title": "Attorney General Lockyer Announces $15.5 Million Settlement with El Paso Electric Over Enron Market Collusion",
       "publisher": "California Office of the Attorney General",
       "date": "2003-02-13",
@@ -26152,7 +25820,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-472",
+      "id": "src-473",
       "title": "2000-2001 Energy Crisis Cost California $45 Billion, Institute (PPIC) Says",
       "publisher": "Natural Gas Intelligence (reporting PPIC Jan. 2003 study)",
       "date": "2003-01-20",
@@ -26161,7 +25829,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-473",
+      "id": "src-474",
       "title": "Attorney General Bill Lockyer Announces Rescission of $95 Million Oracle Enterprise Licensing Agreement",
       "publisher": "California Office of the Attorney General",
       "date": "2002-07-23",
@@ -26170,7 +25838,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-474",
+      "id": "src-475",
       "title": "Examining Enron: Developments Regarding Electricity Market Manipulation in California (Senate Hearing 107-84039)",
       "publisher": "U.S. Government Publishing Office (GovInfo)",
       "date": "2002-05-15",
@@ -26179,7 +25847,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-475",
+      "id": "src-476",
       "title": "Report 2001-128: Enterprise Licensing Agreement — The State Failed to Exercise Due Diligence When Contracting With Oracle, Potentially Costing Taxpayers Millions of Dollars",
       "publisher": "California State Auditor (Bureau of State Audits)",
       "date": "2002-04-16",
@@ -26188,7 +25856,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-476",
+      "id": "src-477",
       "title": "2002 Budget Analysis: Condition of Transportation Funds (Toll Bridge Seismic Retrofit)",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "2002-02-20",
@@ -26197,7 +25865,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-477",
+      "id": "src-478",
       "title": "CA State Auditor Report 2001-009 — State Auditor Report 2001-009 Flags Risks in DWR's $42.6B Energy Crisis Power Contracts",
       "publisher": "California State Auditor",
       "date": "2001-12-20",
@@ -26206,7 +25874,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-478",
+      "id": "src-479",
       "title": "Form 803 Bipartisan Context (Former Assemblymember Brian Maienschein (R, switched to D in 2019))",
       "publisher": "Voice of San Diego",
       "date": "",
@@ -26215,7 +25883,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-479",
+      "id": "src-480",
       "title": "U.S. EIA: California Annual Retail Gasoline ($4.642) & Diesel ($4.931) Prices (2024)",
       "publisher": "U.S. EIA",
       "date": "",
@@ -26224,7 +25892,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-480",
+      "id": "src-481",
       "title": "U.S. Census Bureau QuickFacts: California (2020–2024 Households, 55.9% Owner Rate & $2,036 Median Gross Rent)",
       "publisher": "U.S. Census Bureau QuickFacts",
       "date": "",
@@ -26233,7 +25901,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-481",
+      "id": "src-482",
       "title": "U.S. Census Bureau ACS 5-Year Table B25003: Housing Tenure (California)",
       "publisher": "U.S. Census Bureau ACS 5-Year Table B25003",
       "date": "",
@@ -26242,7 +25910,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-482",
+      "id": "src-483",
       "title": "SCOCAblog (Oct/Dec 2026): Proposition 40 — A Measured Look at the Billionaire Tax",
       "publisher": "SCOCAblog (Oct/Dec 2026)",
       "date": "",
@@ -26251,7 +25919,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-483",
+      "id": "src-484",
       "title": "San Francisco Standard (Aug 7, 2025): Asm. Matt Haney Behested Payments (Salesforce, PG&E, Uber)",
       "publisher": "San Francisco Standard (Aug 7, 2025)",
       "date": "",
@@ -26260,7 +25928,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-484",
+      "id": "src-485",
       "title": "Public Overtime Benchmark: City & County of San Francisco (SFPD, Sheriff, SFMTA Muni)",
       "publisher": "Mission Local",
       "date": "",
@@ -26269,7 +25937,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-485",
+      "id": "src-486",
       "title": "Public Overtime Benchmark: Los Angeles County Sheriff's Department (LASD) & Fire",
       "publisher": "Los Angeles Times",
       "date": "",
@@ -26278,7 +25946,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-486",
+      "id": "src-487",
       "title": "Public Overtime Benchmark: City of Los Angeles (LADWP, LAPD, LAFD)",
       "publisher": "Los Angeles Times",
       "date": "",
@@ -26287,7 +25955,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-487",
+      "id": "src-488",
       "title": "Form 803 Bipartisan Context (Assembly Republican Leader Heath Flora (R))",
       "publisher": "Lodi411",
       "date": "",
@@ -26296,7 +25964,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-488",
+      "id": "src-489",
       "title": "LAO Report 5208/4 (Oct 8, 2026): 2026-27 Spending Plan — $33.9B IHSS All Funds",
       "publisher": "LAO Report 5208/4 (Oct 8, 2026)",
       "date": "",
@@ -26305,7 +25973,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-489",
+      "id": "src-490",
       "title": "LAO Report 4888 (Mar 21, 2024): State Employee Compensation ($3.2B/mo Payroll)",
       "publisher": "LAO Report 4888 (Mar 21, 2024)",
       "date": "",
@@ -26314,7 +25982,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-490",
+      "id": "src-491",
       "title": "LAist / CalMatters (Jun 17, 2025): California Forward Donors incl. AT&T, SCE, SoCalGas",
       "publisher": "LAist / CalMatters (Jun 17, 2025)",
       "date": "",
@@ -26323,7 +25991,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-491",
+      "id": "src-492",
       "title": "LA Times (Mar 22, 2007): AT&T Gives $500,000 to Schwarzenegger's After-School All-Stars",
       "publisher": "LA Times (Mar 22, 2007)",
       "date": "",
@@ -26332,7 +26000,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-492",
+      "id": "src-493",
       "title": "OptumServe (UnitedHealth) & Blue Shield of California (Blue Shield Spent Years Cultivating A Relationship With Newsom It Got The State Vaccine Contract)",
       "publisher": "KFF Health News",
       "date": "",
@@ -26341,7 +26009,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-493",
+      "id": "src-494",
       "title": "Public Overtime Benchmark: City of San Jose (SJPD & SJFD)",
       "publisher": "Firehouse",
       "date": "",
@@ -26350,7 +26018,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-494",
+      "id": "src-495",
       "title": "Public Overtime Benchmark: California Department of Forestry and Fire Protection (CAL FIRE)",
       "publisher": "Firehouse",
       "date": "",
@@ -26359,7 +26027,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-495",
+      "id": "src-496",
       "title": "CPUC 2026 SB 695 Report (Oct 2026): Electric Cost Drivers & $37B Wildfire Revenue",
       "publisher": "CPUC 2026 SB 695 Report (Oct 2026)",
       "date": "",
@@ -26368,7 +26036,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-496",
+      "id": "src-497",
       "title": "Bank of America (Federal Regulators Fine Bank Of America 5 Million Over Botched Disbursement Of State Unemployment Benefits At Height Of )",
       "publisher": "Consumer Financial Protection Bureau (CFPB)",
       "date": "",
@@ -26377,7 +26045,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-497",
+      "id": "src-498",
       "title": "CDTFA/CEC Joint Report (May 2024): $8.8B State & Local Gasoline Tax Revenue",
       "publisher": "CDTFA/CEC Joint Report (May 2024)",
       "date": "",
@@ -26386,7 +26054,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-498",
+      "id": "src-499",
       "title": "Recology SF Subsidiaries & Mohammed Nuru Ring (These Donors Gave Nearly 8 Million At Gavin Newsoms Request He Gave Them Access At His Inaugural Events)",
       "publisher": "CapRadio",
       "date": "",
@@ -26395,7 +26063,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-499",
+      "id": "src-500",
       "title": "CalMatters Digital Democracy & CAL-ACCESS: CTA Political & Ballot Filings",
       "publisher": "CalMatters Digital Democracy & CAL-ACCESS",
       "date": "",
@@ -26404,7 +26072,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-500",
+      "id": "src-501",
       "title": "CalMatters Digital Democracy: Gavin Newsom Form 803 Behests ($200K CTA Issues PAC)",
       "publisher": "CalMatters Digital Democracy",
       "date": "",
@@ -26413,7 +26081,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-501",
+      "id": "src-502",
       "title": "CalMatters (Mar 27, 2026): Tech giants spend $39M+ to shape California politics",
       "publisher": "CalMatters (Mar 27, 2026)",
       "date": "",
@@ -26422,7 +26090,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-502",
+      "id": "src-503",
       "title": "Form 803 Bipartisan Context (Former Gov. Jerry Brown (D), AG Rob Bonta (D), Former Asm. Chris Holden (D) & Evan Low (D))",
       "publisher": "CalMatters",
       "date": "",
@@ -26431,7 +26099,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-503",
+      "id": "src-504",
       "title": "CA State Auditor Local High-Risk Dashboard & 26-Yr Playbook Synthesis: Six Repeat Failure Playbooks Explain 26 Years of Audits — While 60% of Local High-Risk Cities Remediated",
       "publisher": "California State Auditor",
       "date": "",
@@ -26440,7 +26108,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-504",
+      "id": "src-505",
       "title": "CA Assembly Budget Subcommittee Hearing (Mar 17, 2025): MCO Tax & Prop 35",
       "publisher": "California State Assembly Budget Committee",
       "date": "",
@@ -26449,7 +26117,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-505",
+      "id": "src-506",
       "title": "Public Overtime Benchmark: California Highway Patrol (CHP)",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "",
@@ -26458,7 +26126,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-506",
+      "id": "src-507",
       "title": "California Energy Commission: Gasoline Data (13.4B Gallons Sold in 2024)",
       "publisher": "California Energy Commission",
       "date": "",
@@ -26467,7 +26135,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-507",
+      "id": "src-508",
       "title": "California Energy Commission: Diesel Fuel Data (3.5B Gallons Sold in 2024)",
       "publisher": "California Energy Commission",
       "date": "",
@@ -26476,7 +26144,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-508",
+      "id": "src-509",
       "title": "California Wildfire Fund 2026 Annual Report ($21B AB 1054 + $18B SB 254 Account)",
       "publisher": "California Earthquake Authority / CA Wildfire Fund",
       "date": "",
@@ -26485,7 +26153,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-509",
+      "id": "src-510",
       "title": "Oversight Capacity & ROI (California State Auditor Org 8855)",
       "publisher": "California Department of Finance",
       "date": "",
@@ -26494,7 +26162,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-510",
+      "id": "src-511",
       "title": "CA DOF Historical Budget Charts (FY 2000–27) & CSA Audits: California's Budget Tripled Over 26 Years — And Every Windfall Triggered a 1–3 Year Oversight Lag",
       "publisher": "California Department of Finance",
       "date": "",
@@ -26503,7 +26171,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-511",
+      "id": "src-512",
       "title": "CA Secretary of State Official Voter Guide: Prop 40 Arguments & $100B Estimate",
       "publisher": "CA Secretary of State Official Voter Guide",
       "date": "",
@@ -26512,7 +26180,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-512",
+      "id": "src-513",
       "title": "CA Secretary of State CAL-ACCESS: 2024 Proposition Campaign Disclosures",
       "publisher": "CA Secretary of State CAL-ACCESS",
       "date": "",
@@ -26521,7 +26189,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-513",
+      "id": "src-514",
       "title": "CA Secretary of State CAL-ACCESS: 2023–2024 Lobbying Activity Reports",
       "publisher": "CA Secretary of State CAL-ACCESS",
       "date": "",
@@ -26530,7 +26198,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-514",
+      "id": "src-515",
       "title": "CA Legislative Analyst's Office (LAO): 2024 Ballot Proposition Analyses",
       "publisher": "CA Legislative Analyst's Office (LAO)",
       "date": "",
@@ -26539,7 +26207,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-515",
+      "id": "src-516",
       "title": "Ballotpedia: California Proposition 35 (2024) Campaign Finance & Provisions",
       "publisher": "Ballotpedia",
       "date": "",

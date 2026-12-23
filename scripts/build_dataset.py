@@ -25,6 +25,7 @@ Produces:
 from __future__ import annotations
 
 import copy
+from decimal import Decimal
 import json
 import math
 import re
@@ -342,7 +343,11 @@ def build_taxonomy() -> list[dict[str, str]]:
     ]
 
 
-def build_headline_metrics() -> list[dict[str, str]]:
+def build_headline_metrics(budget_data: dict[str, Any]) -> list[dict[str, str]]:
+    official = budget_data["enacted_2026_27_dof"]
+    state = official["state_total_millions"] / 1000
+    total = official["all_funds_total_millions"] / 1000
+    federal = official["fund_totals_millions"]["federal"] / 1000
     return [
         {
             "id": "kpi-edd-pandemic-fraud",
@@ -392,11 +397,11 @@ def build_headline_metrics() -> list[dict[str, str]]:
         {
             "id": "kpi-budget-baseline",
             "label": "FY 2026–27 State Budget Baseline",
-            "value_display": "$351.7B / $507.5B",
-            "sublabel": "State Funds / All Funds (incl. $155.8B Federal) — scale benchmark",
+            "value_display": f"${state:.1f}B / ${total:.1f}B",
+            "sublabel": f"State Funds / All Funds (incl. ${federal:.1f}B Federal) — scale benchmark",
             "taxonomy_id": "legal_political",
-            "context_note": "Scale denominator for California's $4.5T economy (4th largest globally, 39.2M residents): 1% of All Funds = $5.08B; Medi-Cal alone is ~$220B/yr All Funds.",
-            "source_short": "CA DOF eBudget / LAO Report 5197 (2026)",
+            "context_note": f"Scale denominator for California's $4.5T economy (4th largest globally, 39.2M residents): 1% of All Funds = ${total / 100:.2f}B; Medi-Cal alone is ~$220B/yr All Funds.",
+            "source_short": "CA DOF July 2026 Chart B, p. 2",
         },
     ]
 
@@ -1153,10 +1158,10 @@ def build_regions(county_data: dict[str, Any]) -> list[dict[str, Any]]:
     return regions
 
 
-def build_sankey_views() -> dict[str, Any]:
+def build_sankey_views(budget_data: dict[str, Any]) -> dict[str, Any]:
     """
     Constructs 4 mathematically clean, flow-conserved 3-column Sankey views:
-    - overview: FY 2026-27 $507.5B All-Funds State Budget -> Sectors -> Delivery & Audit Exposure
+    - overview: FY 2026-27 enacted budget -> fund -> expenditure character (DOF Chart B/F)
     - fraud: Verified Fraud & Improper Payments ($27.3B baseline floor) -> Classification -> Recovery/Destination
     - waste: Unverified Spending, Overruns & Scrapped Projects ($53.3B cash/baseline) -> Audit Finding -> Recipients
     - politics: Legal Political Money vs. Criminal Corruption ($3.33B) -> Channel -> Policy/Budget Arena
@@ -1165,257 +1170,66 @@ def build_sankey_views() -> dict[str, Any]:
     Every col 1 node's value_m == sum(incoming links) == sum(outgoing links).
     Every col 2 node's value_m == sum(incoming links).
     """
+    # Chart B/F are expenditure classifications, not a trace of particular taxes,
+    # recipients, or audited risk pools. Keep those separate from this budget denominator.
+    source = budget_data["enacted_2026_27_dof"]
+    matrix = source["fund_by_character_millions"]
+    fund_totals = source["fund_totals_millions"]
+    character_totals = source["character_totals_millions"]
+    exact = lambda values: sum(Decimal(str(v)) for v in values)
+    assert exact(fund_totals.values()) == Decimal(str(source["all_funds_total_millions"]))
+    assert exact(fund_totals[f] for f in ("general", "special", "bond")) == Decimal(str(source["state_total_millions"]))
+    for fund, row in matrix.items():
+        assert exact(row.values()) == Decimal(str(fund_totals[fund]))
+    for character, total in character_totals.items():
+        assert exact(row[character] for row in matrix.values()) == Decimal(str(total))
+
+    funds = {"general": ("General Fund", "cobalt"), "special": ("Special Funds", "teal"),
+             "bond": ("Bond Funds", "ochre"), "federal": ("Federal Funds", "amber")}
+    characters = {"operations": ("State Operations", "cobalt"),
+                  "assistance": ("Local Assistance", "teal"), "capital": ("Capital Outlay", "ochre"),
+                  "not_classified": ("Not Classified", "slate")}
+    def display(value):
+        return f"${value / 1000:,.1f}B" if value >= 1000 else f"${value:,.1f}M"
+
+    def node(id_, col, label, value, color, description):
+        return {"id": id_, "col": col, "label": label, "sublabel": "DOF July 2026",
+                "value_m": value, "display_value": display(value), "color_key": color,
+                "description": description, "case_ids": []}
+
+    def link(src, dst, label, value, note):
+        return {"source": src, "target": dst, "label": label, "value_m": value,
+                "display_value": display(value), "note": note, "taxonomy_id": "legal_political",
+                "case_ids": []}
+
+    total = source["all_funds_total_millions"]
+    nodes = [node("ov_total", 0, "All Funds", total, "teal",
+                  "California FY 2026–27 enacted expenditures, DOF Chart B, p. 2.")]
+    links = []
+    for fund, (label, color) in funds.items():
+        value = fund_totals[fund]
+        nodes.append(node("ov_" + fund, 1, label, value, color, "Fund total, DOF Chart B, p. 2."))
+        links.append(link("ov_total", "ov_" + fund, "All Funds → " + label, value,
+                          "Source: DOF July 2026 Chart B, p. 2."))
+    for character, (label, color) in characters.items():
+        value = character_totals[character]
+        if not value:
+            continue
+        nodes.append(node("ov_" + character, 2, label, value, color,
+                          "Expenditure character, DOF Chart F, p. 9; not a finding of waste or fraud."))
+    for fund, row in matrix.items():
+        for character, value in row.items():
+            if value:
+                links.append(link("ov_" + fund, "ov_" + character,
+                                  funds[fund][0] + " → " + characters[character][0], value,
+                                  "Directly reported expenditure classification: DOF July 2026 Chart F, p. 9."))
     overview = {
         "id": "overview",
-        "title": "California's $507.5B Budget & Audited Risk Exposure",
-        "subtitle": "FY 2026–27 Enacted All-Funds Budget: Funding Sources → Major Sectors → Delivery & Oversight Exposure",
-        "unit_note": "Values in $M (FY 2026–27 Enacted Budget: $251.5B GF + $95.1B Special + $5.1B Bond + $155.8B Federal = $507.5B All Funds). Audited risk bands represent annual exposure/oversight pools, NOT proven criminal losses.",
-        "columns": ["Funding Sources", "Major Budget Sectors", "Delivery & Audit Exposure"],
-        "nodes": [
-            # Col 0 (Total = 507,500)
-            {
-                "id": "ov_pit",
-                "col": 0,
-                "label": "Personal Income Tax (GF)",
-                "sublabel": "61.5% of General Fund revenue",
-                "value_m": 145600,
-                "display_value": "$145.6B",
-                "color_key": "cobalt",
-                "description": "Highly volatile top-1% capital-gains & equity-driven revenue ($145.6B FY 2026–27).",
-                "case_ids": [],
-            },
-            {
-                "id": "ov_other_gf",
-                "col": 0,
-                "label": "Corp, Sales & Other GF",
-                "sublabel": "Plus GF reserves & transfers",
-                "value_m": 105900,
-                "display_value": "$105.9B",
-                "color_key": "slate",
-                "description": "Corporation tax ($45.2B), sales & use tax ($35.6B), other GF revenues & fund transfers totaling $251.5B GF.",
-                "case_ids": [],
-            },
-            {
-                "id": "ov_special_bond",
-                "col": 0,
-                "label": "Special & Bond Funds",
-                "sublabel": "Gas taxes, Cap-and-Invest, fees, bonds",
-                "value_m": 100200,
-                "display_value": "$100.2B",
-                "color_key": "teal",
-                "description": "$95.1B Special Funds + $5.1B Bond Funds (MCO tax, transportation taxes, GGRF, Prop 1/2/4 bonds).",
-                "case_ids": ["ca-high-speed-rail-cost-overruns", "ca-dmv-dxp-overruns"],
-            },
-            {
-                "id": "ov_federal",
-                "col": 0,
-                "label": "Federal Pass-Through Funds",
-                "sublabel": "Medicaid, SNAP, UI, Transit, Pell",
-                "value_m": 155800,
-                "display_value": "$155.8B",
-                "color_key": "amber",
-                "description": "Federal matching and grant funds flowing through California's budget (~$155.8B in FY 2026–27).",
-                "case_ids": ["medical-perm-improper-payments", "cdss-calfresh-payment-error-rate"],
-            },
-            # Col 1 (Total = 507,500)
-            {
-                "id": "ov_hhs",
-                "col": 1,
-                "label": "Health & Human Services",
-                "sublabel": "Medi-Cal (~$220B), CalFresh, IHSS",
-                "value_m": 250000,
-                "display_value": "$250.0B",
-                "color_key": "crimson",
-                "description": "#1 General Fund category ($93.7B GF, $39.2B Special, $117.1B Federal); Medi-Cal covers 14M+ Californians.",
-                "case_ids": [
-                    "medical-perm-improper-payments",
-                    "medical-dmfea-ihss-enforcement",
-                    "medical-pharmacy-fraud-randall",
-                    "medical-hospice-fraud-la",
-                    "cdss-ebt-skimming-theft",
-                    "cdss-calfresh-payment-error-rate",
-                ],
-            },
-            {
-                "id": "ov_k12",
-                "col": 1,
-                "label": "K–12 Education (Prop 98)",
-                "sublabel": "~1,000 school districts & charters",
-                "value_m": 106000,
-                "display_value": "$106.0B",
-                "color_key": "cobalt",
-                "description": "$91.1B General Fund plus Special/Bond ($2.9B) and Federal ($12.0B) education funding.",
-                "case_ids": ["a3-education-charter-fraud"],
-            },
-            {
-                "id": "ov_highered",
-                "col": 1,
-                "label": "Higher Education",
-                "sublabel": "UC, CSU, 116 Community Colleges",
-                "value_m": 39000,
-                "display_value": "$39.0B",
-                "color_key": "teal",
-                "description": "$26.7B General Fund plus Special/Bond ($5.3B) and Federal financial aid ($7.0B).",
-                "case_ids": ["ccc-ghost-student-financial-aid"],
-            },
-            {
-                "id": "ov_infra",
-                "col": 1,
-                "label": "Transportation, Rail & Water",
-                "sublabel": "Caltrans, CHSRA, DWR, DMV",
-                "value_m": 40500,
-                "display_value": "$40.5B",
-                "color_key": "ochre",
-                "description": "Heavily Special/Bond & Federal financed ($27.5B Special/Bond, $10.0B Federal, $3.0B GF).",
-                "case_ids": [
-                    "ca-high-speed-rail-cost-overruns",
-                    "ca-water-dams-levees-and-delta-conveyance",
-                    "ca-dmv-dxp-overruns",
-                ],
-            },
-            {
-                "id": "ov_corrections",
-                "col": 1,
-                "label": "Corrections & Public Safety",
-                "sublabel": "CDCR ($142K/inmate/yr)",
-                "value_m": 19500,
-                "display_value": "$19.5B",
-                "color_key": "slate",
-                "description": "$14.4B General Fund plus $4.6B Special/Realignment & $0.5B Federal across 30+ institutions.",
-                "case_ids": ["ca-cdcr-prison-cost-surge"],
-            },
-            {
-                "id": "ov_housing_gov",
-                "col": 1,
-                "label": "Housing, Labor, IT & Gov Ops",
-                "sublabel": "EDD, HCD/Cal ICH, FI$Cal, CDT, Courts",
-                "value_m": 52500,
-                "display_value": "$52.5B",
-                "color_key": "amber",
-                "description": "Housing & homelessness agencies, EDD/Labor, state IT modernization, General Government & Judicial.",
-                "case_ids": [
-                    "ca-homelessness-24b-state-audit",
-                    "edd-pandemic-ui-fraud",
-                    "edd-post-pandemic-improper-payments",
-                    "ca-fiscal-accounting-overruns",
-                    "ca-eddnext-modernization",
-                    "ca-mycalpays-scrapped-and-csps",
-                ],
-            },
-            # Col 2 (Total = 507,500)
-            {
-                "id": "ov_core_delivery",
-                "col": 2,
-                "label": "Core Public Services & Delivery",
-                "sublabel": "Baseline schools, healthcare, roads, courts",
-                "value_m": 438000,
-                "display_value": "$438.0B",
-                "color_key": "teal",
-                "description": "The ~86% majority of California's annual budget funding routine public services, schools, healthcare care delivery, and operations.",
-                "case_ids": [],
-            },
-            {
-                "id": "ov_high_risk_benefits",
-                "col": 2,
-                "label": "High-Risk Benefits Error Exposure",
-                "sublabel": "Medi-Cal PERM, CalFresh PER, EDD UI",
-                "value_m": 36000,
-                "display_value": "$36.0B/yr pool",
-                "color_key": "amber",
-                "description": "Annual audited improper-payment & high-risk oversight exposure (Medi-Cal ~$16B PERM + $12B uninvestigated top-decile providers + CalFresh/EDD error pools; mostly documentation/eligibility error, not all fraud).",
-                "case_ids": [
-                    "medical-perm-improper-payments",
-                    "cdss-calfresh-payment-error-rate",
-                    "edd-post-pandemic-improper-payments",
-                    "ccc-ghost-student-financial-aid",
-                ],
-            },
-            {
-                "id": "ov_local_unverified",
-                "col": 2,
-                "label": "Local Pass-Through & Unverified Grants",
-                "sublabel": "58 counties, 44 CoCs, nonprofits",
-                "value_m": 15500,
-                "display_value": "$15.5B/yr pool",
-                "color_key": "slate",
-                "description": "Decentralized county, city, and nonprofit pass-through grants where State Auditor flagged missing outcome verification (e.g., $24B 5-year homelessness spend).",
-                "case_ids": [
-                    "ca-homelessness-24b-state-audit",
-                    "la-lahsa-oversight-breakdown",
-                    "sf-homelessness-nonprofit-contract-oversight",
-                ],
-            },
-            {
-                "id": "ov_capital_overruns",
-                "col": 2,
-                "label": "Capital, IT & Fixed-Cost Overrun Pool",
-                "sublabel": "HSR, Water, FI$Cal, CSPS, DXP, CDCR",
-                "value_m": 18000,
-                "display_value": "$18.0B/yr pool",
-                "color_key": "cobalt",
-                "description": "Annual capital infrastructure, IT modernization, and fixed-facility prison/utility spending flagged for baseline resets and cost escalation.",
-                "case_ids": [
-                    "ca-high-speed-rail-cost-overruns",
-                    "ca-water-dams-levees-and-delta-conveyance",
-                    "ca-fiscal-accounting-overruns",
-                    "ca-mycalpays-scrapped-and-csps",
-                    "ca-dmv-dxp-overruns",
-                    "ca-cdcr-prison-cost-surge",
-                ],
-            },
-        ],
-        "links": [
-            # Col 0 -> Col 1 (exact sum to each Col 0 and Col 1 node)
-            # ov_pit (145,600)
-            {"source": "ov_pit", "target": "ov_hhs", "value_m": 54200, "display_value": "$54.2B", "label": "PIT → HHS", "note": "57.9% GF share to Medi-Cal & social services", "taxonomy_id": "legal_political", "case_ids": ["medical-perm-improper-payments"]},
-            {"source": "ov_pit", "target": "ov_k12", "value_m": 52700, "display_value": "$52.7B", "label": "PIT → K–12", "note": "Prop 98 constitutional school guarantee", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_pit", "target": "ov_highered", "value_m": 15500, "display_value": "$15.5B", "label": "PIT → Higher Ed", "note": "UC, CSU, CCC General Fund support", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_pit", "target": "ov_corrections", "value_m": 8400, "display_value": "$8.4B", "label": "PIT → Corrections", "note": "CDCR General Fund allocation", "taxonomy_id": "legal_political", "case_ids": ["ca-cdcr-prison-cost-surge"]},
-            {"source": "ov_pit", "target": "ov_housing_gov", "value_m": 14800, "display_value": "$14.8B", "label": "PIT → Housing/Gov", "note": "General Fund share to housing, labor, IT, courts", "taxonomy_id": "legal_political", "case_ids": ["ca-homelessness-24b-state-audit"]},
-            # ov_other_gf (105,900)
-            {"source": "ov_other_gf", "target": "ov_hhs", "value_m": 39500, "display_value": "$39.5B", "label": "Other GF → HHS", "note": "Remainder of $93.7B HHS General Fund", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_other_gf", "target": "ov_k12", "value_m": 38400, "display_value": "$38.4B", "label": "Other GF → K–12", "note": "Remainder of $91.1B K–12 General Fund", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_other_gf", "target": "ov_highered", "value_m": 11200, "display_value": "$11.2B", "label": "Other GF → Higher Ed", "note": "Remainder of $26.7B Higher Ed GF", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_other_gf", "target": "ov_infra", "value_m": 3000, "display_value": "$3.0B", "label": "Other GF → Infra", "note": "GF share for natural resources, water & transit", "taxonomy_id": "legal_political", "case_ids": ["ca-water-dams-levees-and-delta-conveyance"]},
-            {"source": "ov_other_gf", "target": "ov_corrections", "value_m": 6000, "display_value": "$6.0B", "label": "Other GF → Corrections", "note": "Remainder of $14.4B CDCR General Fund", "taxonomy_id": "legal_political", "case_ids": ["ca-cdcr-prison-cost-surge"]},
-            {"source": "ov_other_gf", "target": "ov_housing_gov", "value_m": 7800, "display_value": "$7.8B", "label": "Other GF → Housing/Gov", "note": "Remainder of $22.6B Housing/Gov GF", "taxonomy_id": "legal_political", "case_ids": []},
-            # ov_special_bond (100,200)
-            {"source": "ov_special_bond", "target": "ov_hhs", "value_m": 39200, "display_value": "$39.2B", "label": "Special/Bond → HHS", "note": "MCO tax, Hospital QAF, Prop 1 behavioral health", "taxonomy_id": "legal_political", "case_ids": ["medical-perm-improper-payments"]},
-            {"source": "ov_special_bond", "target": "ov_k12", "value_m": 2900, "display_value": "$2.9B", "label": "Special/Bond → K–12", "note": "Lottery & Prop 2 school facilities bond funds", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_special_bond", "target": "ov_highered", "value_m": 5300, "display_value": "$5.3B", "label": "Special/Bond → Higher Ed", "note": "Special fees & higher-ed facility bonds", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_special_bond", "target": "ov_infra", "value_m": 27500, "display_value": "$27.5B", "label": "Special/Bond → Infra", "note": "Gas taxes, DMV MVA, Cap-and-Invest HSR ($1B/yr), Prop 4", "taxonomy_id": "cost_overruns", "case_ids": ["ca-high-speed-rail-cost-overruns", "ca-dmv-dxp-overruns"]},
-            {"source": "ov_special_bond", "target": "ov_corrections", "value_m": 4600, "display_value": "$4.6B", "label": "Special/Bond → Corrections", "note": "Public safety realignment & special funds", "taxonomy_id": "legal_political", "case_ids": ["ca-cdcr-prison-cost-surge"]},
-            {"source": "ov_special_bond", "target": "ov_housing_gov", "value_m": 20700, "display_value": "$20.7B", "label": "Special/Bond → Housing/Gov", "note": "UI/DI special funds, housing bonds, regulatory funds", "taxonomy_id": "unverified_spending", "case_ids": ["ca-homelessness-24b-state-audit", "ca-eddnext-modernization"]},
-            # ov_federal (155,800)
-            {"source": "ov_federal", "target": "ov_hhs", "value_m": 117100, "display_value": "$117.1B", "label": "Federal → HHS", "note": "Federal Medicaid FMAP & USDA SNAP funds", "taxonomy_id": "improper_payments", "case_ids": ["medical-perm-improper-payments", "cdss-calfresh-payment-error-rate"]},
-            {"source": "ov_federal", "target": "ov_k12", "value_m": 12000, "display_value": "$12.0B", "label": "Federal → K–12", "note": "Title I, IDEA, school nutrition grants", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_federal", "target": "ov_highered", "value_m": 7000, "display_value": "$7.0B", "label": "Federal → Higher Ed", "note": "Federal Pell Grants & research aid", "taxonomy_id": "estimated_fraud", "case_ids": ["ccc-ghost-student-financial-aid"]},
-            {"source": "ov_federal", "target": "ov_infra", "value_m": 10000, "display_value": "$10.0B", "label": "Federal → Infra", "note": "FHWA/FTA highway, transit & water grants", "taxonomy_id": "cost_overruns", "case_ids": ["ca-high-speed-rail-cost-overruns"]},
-            {"source": "ov_federal", "target": "ov_corrections", "value_m": 500, "display_value": "$0.5B", "label": "Federal → Corrections", "note": "Federal public-safety reimbursements", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_federal", "target": "ov_housing_gov", "value_m": 9200, "display_value": "$9.2B", "label": "Federal → Housing/Gov", "note": "HUD CoC, DOL UI administration & disaster grants", "taxonomy_id": "unverified_spending", "case_ids": ["la-lahsa-oversight-breakdown", "la-wildfire-fema-fraud-2025-2026"]},
-            # Col 1 -> Col 2 (exact sum to each Col 1 and Col 2 node)
-            # ov_hhs (250,000)
-            {"source": "ov_hhs", "target": "ov_core_delivery", "value_m": 212500, "display_value": "$212.5B", "label": "HHS → Core Delivery", "note": "Routine Medi-Cal care, IHSS caregivers & CalFresh benefits", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_hhs", "target": "ov_high_risk_benefits", "value_m": 32500, "display_value": "$32.5B", "label": "HHS → High-Risk Exposure", "note": "Medi-Cal PERM (~$16B), uninvestigated top-decile providers ($12B), CalFresh PER ($1.6B+) & FWA pool", "taxonomy_id": "improper_payments", "case_ids": ["medical-perm-improper-payments", "cdss-calfresh-payment-error-rate", "medical-hospice-fraud-la"]},
-            {"source": "ov_hhs", "target": "ov_local_unverified", "value_m": 5000, "display_value": "$5.0B", "label": "HHS → Local Pass-Through", "note": "County behavioral health, CalAIM & homelessness-adjacent grants", "taxonomy_id": "unverified_spending", "case_ids": ["ca-homelessness-24b-state-audit"]},
-            # ov_k12 (106,000)
-            {"source": "ov_k12", "target": "ov_core_delivery", "value_m": 105500, "display_value": "$105.5B", "label": "K–12 → Core Schools", "note": "Public school operations across ~1,000 districts", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_k12", "target": "ov_high_risk_benefits", "value_m": 500, "display_value": "$0.5B", "label": "K–12 → Charter Oversight", "note": "Historic A3 charter fraud ($400M) & attendance audit focus", "taxonomy_id": "confirmed_fraud", "case_ids": ["a3-education-charter-fraud"]},
-            # ov_highered (39,000)
-            {"source": "ov_highered", "target": "ov_core_delivery", "value_m": 38500, "display_value": "$38.5B", "label": "Higher Ed → Core Campuses", "note": "UC, CSU & CCC instruction and legitimate student aid", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_highered", "target": "ov_high_risk_benefits", "value_m": 500, "display_value": "$0.5B", "label": "Higher Ed → Aid Fraud Risk", "note": "CCC ghost-student / bot Pell & state grant fraud risk pool", "taxonomy_id": "estimated_fraud", "case_ids": ["ccc-ghost-student-financial-aid"]},
-            # ov_infra (40,500)
-            {"source": "ov_infra", "target": "ov_core_delivery", "value_m": 30000, "display_value": "$30.0B", "label": "Infra → Routine Transit/Water", "note": "Highway maintenance, CHP, transit ops & water operations", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_infra", "target": "ov_capital_overruns", "value_m": 10500, "display_value": "$10.5B", "label": "Infra → Overrun/Backlog Pool", "note": "HSR ($1B+/yr GGRF), Delta Tunnel, dam backlog, DMV DXP", "taxonomy_id": "cost_overruns", "case_ids": ["ca-high-speed-rail-cost-overruns", "ca-water-dams-levees-and-delta-conveyance", "ca-dmv-dxp-overruns"]},
-            # ov_corrections (19,500)
-            {"source": "ov_corrections", "target": "ov_core_delivery", "value_m": 16000, "display_value": "$16.0B", "label": "CDCR → Core Operations", "note": "Active prison operations, rehabilitation & receivership care", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_corrections", "target": "ov_capital_overruns", "value_m": 3500, "display_value": "$3.5B", "label": "CDCR → Empty Beds & Overtime", "note": "~15K empty beds, $521M/yr overtime & $2.5B deferred maintenance", "taxonomy_id": "cost_overruns", "case_ids": ["ca-cdcr-prison-cost-surge"]},
-            # ov_housing_gov (52,500)
-            {"source": "ov_housing_gov", "target": "ov_core_delivery", "value_m": 35500, "display_value": "$35.5B", "label": "Gov Ops → Core Services", "note": "Courts, tax administration, emergency response & core agencies", "taxonomy_id": "legal_political", "case_ids": []},
-            {"source": "ov_housing_gov", "target": "ov_high_risk_benefits", "value_m": 2500, "display_value": "$2.5B", "label": "EDD → High-Risk UI Exposure", "note": "Post-pandemic UI improper payments (~$1.5B/2yr) & legacy risk", "taxonomy_id": "improper_payments", "case_ids": ["edd-post-pandemic-improper-payments", "edd-pandemic-ui-fraud"]},
-            {"source": "ov_housing_gov", "target": "ov_local_unverified", "value_m": 10500, "display_value": "$10.5B", "label": "Housing → Unverified Grants", "note": "HHAP, Homekey & local CoC/nonprofit pass-through streams", "taxonomy_id": "unverified_spending", "case_ids": ["ca-homelessness-24b-state-audit", "la-lahsa-oversight-breakdown", "sf-homelessness-nonprofit-contract-oversight"]},
-            {"source": "ov_housing_gov", "target": "ov_capital_overruns", "value_m": 4000, "display_value": "$4.0B", "label": "IT → Modernization Portfolio", "note": "FI$Cal, CSPS ($1.24B), EDDNext ($1.26B) & CDT $3.7B portfolio", "taxonomy_id": "cost_overruns", "case_ids": ["ca-fiscal-accounting-overruns", "ca-mycalpays-scrapped-and-csps", "ca-eddnext-modernization", "ca-state-it-oversight-cdt-portfolio"]},
-        ],
+        "title": f"California's {display(total)} Enacted All-Funds Budget",
+        "subtitle": "FY 2026–27: All Funds → Fund Type → Expenditure Character",
+        "unit_note": "Values in $M, displayed to rounded billions or millions. Source: California DOF July 2026 Charts B (p. 2) and F (p. 9). Budget estimates, not actual payments or traced tax receipts. The other views describe separate audit evidence, not subdivisions of this budget.",
+        "columns": ["Enacted Budget", "Fund Type", "Expenditure Character"],
+        "nodes": nodes, "links": links,
     }
 
     fraud = {
@@ -5325,7 +5139,22 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
     assert len(bc["historical_budgets"]) == 8
     assert "historical_budget_2000_2026" in bc
     assert len(bc["historical_budget_2000_2026"]["series"]) == 27
+    latest = bc["historical_budgets"][-1]
+    official = bc["enacted_2026_27_dof"]
+    assert latest["fiscal_year"] == official["fiscal_year"]
+    for field, value in (
+        ("general_fund_billions", official["fund_totals_millions"]["general"]),
+        ("special_funds_billions", official["fund_totals_millions"]["special"]),
+        ("bond_funds_billions", official["fund_totals_millions"]["bond"]),
+        ("federal_funds_billions", official["fund_totals_millions"]["federal"]),
+        ("total_state_funds_billions", official["state_total_millions"]),
+        ("total_all_funds_billions", official["all_funds_total_millions"]),
+    ):
+        assert latest[field] == round(value / 1000, 1), f"DOF Chart B mismatch: {field}"
+        assert bc["historical_budget_2000_2026"]["series"][-1][field] == latest[field], f"Longitudinal mismatch: {field}"
 
+    assert dataset["sankey_views"]["overview"] == build_sankey_views(bc)["overview"], "Overview does not match DOF fund/character data"
+    assert dataset["headline_metrics"][-1] == build_headline_metrics(bc)[-1], "Budget KPI does not match DOF"
     # 4. Validate Sankey views (no cycles, col 0->1 / 1->2 only, value_m > 0, exact flow conservation)
     assert set(dataset["sankey_views"].keys()) == {"overview", "fraud", "waste", "politics"}
     for vid, view in dataset["sankey_views"].items():
@@ -5339,8 +5168,8 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
                 assert cid in case_ids, f"Unknown case_id {cid} in Sankey node {n['id']}"
             node_map[n["id"]] = n
 
-        in_sum = {nid: 0 for nid in node_map}
-        out_sum = {nid: 0 for nid in node_map}
+        in_sum = {nid: Decimal(0) for nid in node_map}
+        out_sum = {nid: Decimal(0) for nid in node_map}
         for lk in view["links"]:
             assert lk["source"] in node_map, f"Unknown link source {lk['source']} in {vid}"
             assert lk["target"] in node_map, f"Unknown link target {lk['target']} in {vid}"
@@ -5351,17 +5180,17 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
             assert lk["taxonomy_id"] in VALID_TAXONOMY_IDS
             for cid in lk["case_ids"]:
                 assert cid in case_ids, f"Unknown case_id {cid} in Sankey link {lk['label']}"
-            out_sum[lk["source"]] += lk["value_m"]
-            in_sum[lk["target"]] += lk["value_m"]
+            out_sum[lk["source"]] += Decimal(str(lk["value_m"]))
+            in_sum[lk["target"]] += Decimal(str(lk["value_m"]))
 
         for nid, n in node_map.items():
             if n["col"] == 0:
-                assert out_sum[nid] == n["value_m"], f"{vid} col0 {nid}: out={out_sum[nid]} != val={n['value_m']}"
+                assert out_sum[nid] == Decimal(str(n["value_m"])), f"{vid} col0 {nid}: out={out_sum[nid]} != val={n['value_m']}"
             elif n["col"] == 1:
-                assert in_sum[nid] == n["value_m"], f"{vid} col1 {nid}: in={in_sum[nid]} != val={n['value_m']}"
-                assert out_sum[nid] == n["value_m"], f"{vid} col1 {nid}: out={out_sum[nid]} != val={n['value_m']}"
+                assert in_sum[nid] == Decimal(str(n["value_m"])), f"{vid} col1 {nid}: in={in_sum[nid]} != val={n['value_m']}"
+                assert out_sum[nid] == Decimal(str(n["value_m"])), f"{vid} col1 {nid}: out={out_sum[nid]} != val={n['value_m']}"
             elif n["col"] == 2:
-                assert in_sum[nid] == n["value_m"], f"{vid} col2 {nid}: in={in_sum[nid]} != val={n['value_m']}"
+                assert in_sum[nid] == Decimal(str(n["value_m"])), f"{vid} col2 {nid}: in={in_sum[nid]} != val={n['value_m']}"
 
     # 5. Validate politics & corruption (Phase 1 + Phase 2 + Phase 4)
     pol = dataset["politics"]
@@ -5701,7 +5530,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         f"| `oversight_and_reforms.high_risk_list.items` | {stats['high_risk_areas']} | Active CA State Auditor High-Risk designations (Dec 2025–Oct 2026) |",
         f"| `oversight_and_reforms.oversight_bodies` | {len(dataset['oversight_and_reforms']['oversight_bodies'])} | State & federal oversight institutions |",
         f"| `oversight_and_reforms.reforms_tracker` | {stats['reforms']} | Enacted, in-progress & proposed accountability reforms |",
-        f"| `all_sources` | {stats['unique_sources']} | Recursively harvested, deduplicated, verified primary source URLs (`https://`) |",
+        f"| `all_sources` | {stats['unique_sources']} | Recursively harvested, deduplicated source URLs (`https://`) |",
         "",
         "---",
         "",
@@ -5722,7 +5551,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         f"  entity_directory: EntityRecord[];     // {len(dataset['entity_directory'])} cross-linked entities",
         "  oversight_and_reforms: OversightAndReforms;",
         f"  forensic_lab: ForensicLab;            // 4 forensic modules ({stats['forensic_discoveries']} module findings, {len(fl['featured_discoveries'])} featured)",
-        f"  all_sources: SourceRecord[];          // {stats['unique_sources']} unique verified primary sources",
+        f"  all_sources: SourceRecord[];          // {stats['unique_sources']} unique source URLs",
         "}",
         "```",
         "",
@@ -5760,15 +5589,16 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "3. `kpi-hsr-escalation` — `$33B → $126B–$231B` (`cost_overruns`)",
         "4. `kpi-confirmed-non-edd-fraud` — `$1.90B–$2.07B` (`confirmed_fraud`)",
         "5. `kpi-lobbying-spend` — `$1.025B` (`legal_political`)",
-        "6. `kpi-budget-baseline` — `$351.7B / $507.5B` (`legal_political`)",
+        "6. `kpi-budget-baseline` — `$351.7B / $538.9B` (`legal_political`)",
         "",
         "---",
         "",
         "## 4. `budget_context`",
         "",
+        "- `enacted_2026_27_dof`: exact July 2026 Chart B/F amounts in $M, with fund totals, character matrix, and source URLs",
         "- `macro_context`: GDP (`$4.10T` 2024 / `$4.50T` 2025, rank #4), population (`39,234,686` July 2026), governance fragmentation (58 counties, 482 cities, 44 CoCs), per-capita & scale benchmarks",
         "- `historical_budgets`: 8 fiscal years (`2019-20` through `2026-27`, preserved for full backward compatibility) with `general_fund_billions`, `special_funds_billions`, `bond_funds_billions`, `total_state_funds_billions`, `federal_funds_billions`, `total_all_funds_billions`, `ending_bsa_reserve_billions`, `surplus_or_deficit_billions`",
-        "- `historical_budget_2000_2026` (**NEW Phase 4**): 27 fiscal years (`FY 2000-01` through `FY 2026-27`) with `fiscal_years_count`, `span`, `summary_metrics` (GF `+222.0%` / `4.6%` CAGR, State Funds `+264.8%` / `5.1%` CAGR, All Funds `+268.6%`, YoY GF SD `11.46%`), `boom_bust_cycles[3]`, and `series[27]` (8/8 exact bridge match to `historical_budgets`)",
+        "- `historical_budget_2000_2026` (**NEW Phase 4**): 27 fiscal years (`FY 2000-01` through `FY 2026-27`) with `fiscal_years_count`, `span`, `summary_metrics` (GF `+222.0%` / `4.6%` CAGR, State Funds `+264.8%` / `5.1%` CAGR, All Funds `+291.4%`, YoY GF SD `11.46%`), `boom_bust_cycles[3]`, and `series[27]` (8/8 exact bridge match to `historical_budgets`)",
         "- `spending_by_category_5area_general_fund`: 8 fiscal years broken into K–12, HHS, Higher Ed, CDCR, Other",
         "- `spending_by_agency_detailed_gf`: 15 agency categories comparing FY 2024–25 vs FY 2025–26 GF millions & share %",
         "- `outyear_fiscal_outlook`: LAO Nov 2026 Report 5214 (`-$2.0B` FY 27–28; `$15.0B+` structural deficits FY 28–29+)",
@@ -6124,10 +5954,10 @@ def main() -> None:
     budget_data = load_json(BUDGET_PATH)
 
     taxonomy = build_taxonomy()
-    headline_metrics = build_headline_metrics()
+    headline_metrics = build_headline_metrics(budget_data)
     cases = build_cases(fraud_data, waste_data, county_data, hist_fraud_data, hist_waste_data)
     regions = build_regions(county_data)
-    sankey_views = build_sankey_views()
+    sankey_views = build_sankey_views(budget_data)
     politics = build_politics(pol_data, campaigns_data, hist_fraud_data)
     timeline_events = build_timeline_events(campaigns_data, f12_data)
     network_graph = build_network_graph()
@@ -6149,6 +5979,7 @@ def main() -> None:
 
     budget_context = {
         "metadata": budget_data["metadata"],
+        "enacted_2026_27_dof": budget_data["enacted_2026_27_dof"],
         "macro_context": budget_data["macro_context"],
         "historical_budgets": budget_data["historical_budgets"],
         "historical_budget_2000_2026": copy.deepcopy(f12_data["historical_budget_2000_2026"]),

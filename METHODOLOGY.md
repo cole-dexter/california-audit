@@ -23,6 +23,7 @@ We strictly separate six fundamentally different categories of public-spending r
 
 - **Nested Subsets Flagged (`is_subset: true`):** The EDD prison-inmate claims audit (`$400M–$810M`, `CSA 2020-628.2`) is explicitly flagged as a subset of the broader EDD pandemic UI fraud case and excluded from default case-comparison sums.
 - **Private-Insurer Exclusions (`private_insurer_excluded: true`):** Private-insurer healthcare cases (such as the `$1.6B` EKRA private-insurer portion of the Oct. 2026 DOJ LA Healthcare Takedown) are excluded from public-fund totals.
+- **Budget provenance (FY 2026–27):** California DOF [July 2026 Chart B, p. 2](https://dof.ca.gov/media/docs/budget/historical-budget-information/summary-schedules-and-historical-charts/CHART-B.pdf#page=2) provides $351,709.8M state funds and $187,190.0M federal funds ($538,899.8M combined). [Chart F, p. 9](https://dof.ca.gov/media/docs/budget/historical-budget-information/summary-schedules-and-historical-charts/CHART-F.pdf#page=9) supplies every fund-to-character allocation in the overview. These are enacted estimates, not actual payments, source-of-tax tracing, or subdivisions into audit-risk pools. Earlier series entries retain their stated data basis; comparisons across years use the displayed rounded series. The other three flow diagrams are separate audit-evidence views, not partitions of the annual budget.
 - **Flow Conservation:** All four Sankey diagrams (`overview`, `fraud`, `waste`, `politics`) are mathematically validated for strict acyclic flow conservation (`col 0 → col 1 → col 2`).
 
 ---
@@ -33,7 +34,7 @@ We strictly separate six fundamentally different categories of public-spending r
 - **Bipartisan Coverage:** Both court-verified corruption prosecutions and legal political spending span Democrats, Republicans, nonpartisan officials, public-sector unions, corporations, utilities, healthcare plans, and real-estate/tech coalitions.
 - **Structural Context & Agency Responses:** Every audited case includes the agency's or officials' documented response alongside structural drivers (federal PUA rules, inflation, CEQA/right-of-way litigation, staffing vacancies, housing costs, and enacted reforms).
 - **No Subjective "Corruption Scores":** The Multi-Domain Repeat Actors matrix uses strictly factual, verifiable public-record boolean flags rather than arbitrary scores.
-- **Primary Sources Only:** All `515` verified citations use direct primary records (`auditor.ca.gov`, `lao.ca.gov`, `dof.ca.gov`, `justice.gov`, `sec.gov`, `fppc.ca.gov`, `hud.gov`, `census.gov`, IRS Form 990 / ProPublica Nonprofit Explorer, Federal Audit Clearinghouse, Transparent California) and non-partisan journalism (`calmatters.org`, `latimes.com`, `laist.com`, `sfchronicle.com`, `kpbs.org`). Partisan attack blogs are excluded.
+- **Sources:** The `516` unique source URLs include direct primary records (`auditor.ca.gov`, `lao.ca.gov`, `dof.ca.gov`, `justice.gov`, `sec.gov`, `fppc.ca.gov`, `hud.gov`, `census.gov`, IRS Form 990 / ProPublica Nonprofit Explorer, Federal Audit Clearinghouse, Transparent California) and non-partisan journalism (`calmatters.org`, `latimes.com`, `laist.com`, `sfchronicle.com`, `kpbs.org`). Partisan attack blogs are excluded.
 
 ---
 

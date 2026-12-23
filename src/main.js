@@ -2,6 +2,7 @@
  * California Public Spending Audit — Main Application Entry Point
  */
 import dataset from './data/audit-dataset.json';
+import { formatBillions } from './charts/helpers.js';
 import { renderSankeyChart } from './charts/sankeyChart.js';
 import { renderBudgetTrajectoryChart, renderBudgetBreakdownChart } from './charts/budgetChart.js';
 import { renderComparisonChart } from './charts/comparisonChart.js';
@@ -90,13 +91,13 @@ function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
   if (asofEl) asofEl.textContent = `As of ${meta.as_of_date}`;
   const footerAsof = document.getElementById('footer-asof');
   if (footerAsof) {
-    footerAsof.textContent = `Dataset verified as of ${meta.as_of_date} · ${meta.stats.unique_sources} verified primary sources · ${forensicCount} original forensic discoveries.`;
+    footerAsof.textContent = `Dataset verified as of ${meta.as_of_date} · ${meta.stats.unique_sources} source URLs · ${forensicCount} original forensic discoveries.`;
   }
   const oversightLead = document.getElementById('oversight-lead');
   if (oversightLead) {
     oversightLead.textContent =
       `Active California State Auditor High-Risk designations, institutional blind spots, systemic root causes, ` +
-      `legislative reform progress, and all ${meta.stats.unique_sources} verified primary source citations.`;
+      `legislative reform progress, and all ${meta.stats.unique_sources} source citations.`;
   }
 
   const heroDeck = document.getElementById('hero-deck');
@@ -106,7 +107,7 @@ function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
       `${meta.stats.regions} California regions, ${forensicCount} original forensic data discoveries, ` +
       `${meta.stats.corruption_cases} criminal corruption and FPPC enforcement cases, ` +
       `${meta.stats.timeline_events} accountability milestones (2001–2026), ${dataset.entity_directory.length} cross-audit entities, ` +
-      `${fyCount} fiscal years (FY 2000–01 to FY 2026–27) culminating in a $507.5 billion All-Funds state budget, and ${meta.stats.unique_sources} verified primary sources as of ${meta.as_of_date}.`;
+      `${fyCount} fiscal years (FY 2000–01 to FY 2026–27) culminating in a ${formatBillions(dataset.budget_context.historical_budgets.at(-1).total_all_funds_billions)} All-Funds state budget, and ${meta.stats.unique_sources} source URLs as of ${meta.as_of_date}.`;
   }
 
   const statStrip = document.getElementById('hero-stat-strip');
@@ -266,8 +267,19 @@ function initSankeyExplorer() {
     titleEl.textContent = view.title;
     subtitleEl.textContent = view.subtitle;
     unitEl.textContent = view.unit_note;
+    if (viewKey === 'overview') {
+      const official = dataset.budget_context.enacted_2026_27_dof;
+      for (const [url, label] of [[official.chart_b_url + '#page=' + official.chart_b_page, 'Chart B (p. 2)'], [official.chart_f_url + '#page=' + official.chart_f_page, 'Chart F (p. 9)']]) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = label;
+        unitEl.append(' · ', a);
+      }
+    }
 
-    detailStrip.innerHTML = `<span class="detail-strip-placeholder">Hover or focus any node or ribbon to trace connected flows; click any element to inspect linked audit dossiers.</span>`;
+    detailStrip.innerHTML = `<span class="detail-strip-placeholder">Hover or focus any node or ribbon to trace connected flows; click any element to inspect details and any linked audit dossiers.</span>`;
 
     renderSankeyChart(stageEl, view, {
       onSelectNode(node) {

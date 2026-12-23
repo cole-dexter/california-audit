@@ -91,7 +91,7 @@ export function formatCurrencyShort(usd, { signed = false } = {}) {
 }
 
 /**
- * Format a dollar value already expressed in billions ($507.5B, +$97.5B, −$46.8B).
+ * Format a dollar value already expressed in billions ($538.9B, +$97.5B, −$46.8B).
  * @param {number} billions
  * @param {{ signed?: boolean, decimals?: number }} [opts]
  * @returns {string}

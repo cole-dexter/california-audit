@@ -10,7 +10,7 @@
 
 ### 1. 26-Year Budget Scale Expansion: General Fund +222% ($78.1B -> $251.5B) Amid High Capital-Gains Volatility
 - **Headline Metric:** `+222.0% GF / +264.8% State Funds (FY 00-01 to FY 26-27)`
-- **Finding:** Across 27 fiscal years (FY 2000-01 to FY 2026-27), California's General Fund grew 222.0% (4.6% CAGR) from $78.1B to $251.5B, while Total State Funds rose 264.8% ($96.4B to $351.7B) and All Funds incl. Federal rose 268.6%. Annual General Fund spending volatility averaged a 11.46% standard deviation — swinging from -11.75% (2008-09) to +46.68% (2021-22).
+- **Finding:** Across 27 fiscal years (FY 2000-01 to FY 2026-27), California's General Fund grew 222.0% (4.6% CAGR) from $78.1B to $251.5B, while Total State Funds rose 264.8% ($96.4B to $351.7B) and All Funds incl. Federal rose 291.4%. Annual General Fund spending volatility averaged a 11.46% standard deviation — swinging from -11.75% (2008-09) to +46.68% (2021-22).
 - **Primary Basis:** CA DOF Chart A & Chart B (July 2026) / LAO
 
 ### 2. The 'Boom-Time Oversight Lag': Every Revenue Windfall or Crisis Surge Preceded Major Audit Scandals by 1-3 Years
@@ -46,7 +46,7 @@
 - **Total State Funds Expansion:** `$96.4B` → `$351.7B` (**+264.8%**, `5.1%` CAGR)
 - **YoY General Fund Volatility (Std. Dev.):** `11.46%` (Peak single-year surge: **+46.68%** in FY 2021-22; deepest drop: **-11.75%** in FY 2008-09)
 
-> **Methodological Note:** FY 2000–01 through FY 2018–19 reflect exact DOF Chart B/A (July 2026) historical actuals; FY 2019–20 through FY 2026–27 match the enacted budget series in `src/data/audit-dataset.json` (with DOF Chart B actuals preserved in the JSON payload for full transparency).
+> **Methodological Note:** FY 2000–01 through FY 2018–19 reflect exact DOF Chart B/A (July 2026) historical actuals; FY 2019–20 through FY 2026–27 match the enacted budget series in `src/data/audit-dataset.json` (with DOF Chart B comparison values preserved in the JSON payload for full transparency).
 
 | Fiscal Year | General Fund ($B) | YoY GF % | Total State Funds ($B) | All Funds incl. Fed ($B) | Cycle Phase | Key Fiscal & Audit Milestone |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
@@ -76,7 +76,7 @@
 | 2023-24 | $225.9B | -3.6% | $310.8B | $454.7B | `bust` | Abrupt swing to deficit as capital gains fell from 11.6% to 5.2% of personal income; solved via $13B spending  |
 | 2024-25 | $211.5B | -6.4% | $297.9B | $451.1B | `bust` | Two-year budget deal enacted $71B in combined April/June solutions (only ~8% ongoing per SRFO); withdrew $4.9B |
 | 2025-26 | $228.4B | +8.0% | $321.1B | $486.7B | `bust` | GF spending rose +$16.9B over 2024-25 enacted (+22% in HHS alone) driven by Medi-Cal expansion overruns; close |
-| 2026-27 | $251.5B | +10.1% | $351.7B | $507.5B | `whiplash` | AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplu |
+| 2026-27 | $251.5B | +10.1% | $351.7B | $538.9B | `whiplash` | AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplu |
 
 ### Quantifying the 'Boom-Time Oversight Lag' Across 3 Historic Cycles
 
