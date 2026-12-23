@@ -2,7 +2,7 @@
   "metadata": {
     "title": "California 26-Year Longitudinal Forensic Analysis (2000–2026)",
     "as_of_date": "2026-12-23",
-    "generated_at_utc": "2026-12-23T13:27:45Z",
+    "generated_at_utc": "2026-12-23T19:11:47Z",
     "generator_script": "scripts/forensic_longitudinal_2000_2026.py",
     "fiscal_years_covered": "FY 2000-01 through FY 2026-27 (27 fiscal years)",
     "counts": {
@@ -20,7 +20,7 @@
       "id": "disc-26yr-budget-tripling",
       "title": "26-Year Budget Scale Expansion: General Fund +222% ($78.1B -> $251.5B) Amid High Capital-Gains Volatility",
       "metric_display": "+222.0% GF / +264.8% State Funds (FY 00-01 to FY 26-27)",
-      "finding": "Across 27 fiscal years (FY 2000-01 to FY 2026-27), California's General Fund grew 222.0% (4.6% CAGR) from $78.1B to $251.5B, while Total State Funds rose 264.8% ($96.4B to $351.7B) and All Funds incl. Federal rose 268.6%. Annual General Fund spending volatility averaged a 11.46% standard deviation — swinging from -11.75% (2008-09) to +46.68% (2021-22).",
+      "finding": "Across 27 fiscal years (FY 2000-01 to FY 2026-27), California's General Fund grew 222.0% (4.6% CAGR) from $78.1B to $251.5B, while Total State Funds rose 264.8% ($96.4B to $351.7B) and All Funds incl. Federal rose 291.4%. Annual General Fund spending volatility averaged a 11.46% standard deviation — swinging from -11.75% (2008-09) to +46.68% (2021-22).",
       "source_short": "CA DOF Chart A & Chart B (July 2026) / LAO"
     },
     {
@@ -72,8 +72,8 @@
       "state_funds_26yr_growth_pct": 264.8,
       "state_funds_26yr_cagr_pct": 5.1,
       "all_funds_fy2000_01_billions": 137.7,
-      "all_funds_fy2026_27_billions": 507.5,
-      "all_funds_26yr_growth_pct": 268.6,
+      "all_funds_fy2026_27_billions": 538.9,
+      "all_funds_26yr_growth_pct": 291.4,
       "yoy_gf_volatility_stdev_pct": 11.46,
       "largest_single_yr_gf_jump": {
         "fiscal_year": "2021-22",
@@ -522,7 +522,7 @@
       {
         "fiscal_year": "2019-20",
         "start_year": 2019,
-        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
         "general_fund_billions": 147.8,
         "special_funds_billions": 61.1,
         "bond_funds_billions": 5.9,
@@ -545,7 +545,7 @@
       {
         "fiscal_year": "2020-21",
         "start_year": 2020,
-        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
         "general_fund_billions": 133.9,
         "special_funds_billions": 62.1,
         "bond_funds_billions": 6.1,
@@ -568,7 +568,7 @@
       {
         "fiscal_year": "2021-22",
         "start_year": 2021,
-        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
         "general_fund_billions": 196.4,
         "special_funds_billions": 61.2,
         "bond_funds_billions": 4.9,
@@ -591,7 +591,7 @@
       {
         "fiscal_year": "2022-23",
         "start_year": 2022,
-        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
         "general_fund_billions": 234.4,
         "special_funds_billions": 69.1,
         "bond_funds_billions": 4.4,
@@ -614,7 +614,7 @@
       {
         "fiscal_year": "2023-24",
         "start_year": 2023,
-        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
         "general_fund_billions": 225.9,
         "special_funds_billions": 82.0,
         "bond_funds_billions": 2.9,
@@ -637,7 +637,7 @@
       {
         "fiscal_year": "2024-25",
         "start_year": 2024,
-        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
         "general_fund_billions": 211.5,
         "special_funds_billions": 84.0,
         "bond_funds_billions": 2.4,
@@ -660,7 +660,7 @@
       {
         "fiscal_year": "2025-26",
         "start_year": 2025,
-        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
         "general_fund_billions": 228.4,
         "special_funds_billions": 88.8,
         "bond_funds_billions": 3.9,
@@ -683,13 +683,13 @@
       {
         "fiscal_year": "2026-27",
         "start_year": 2026,
-        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "data_basis": "Enacted/revised budget (data/budget_context.json) + DOF Chart B July 2026 comparison",
         "general_fund_billions": 251.5,
         "special_funds_billions": 95.1,
         "bond_funds_billions": 5.1,
         "total_state_funds_billions": 351.7,
-        "federal_funds_billions": 155.8,
-        "total_all_funds_billions": 507.5,
+        "federal_funds_billions": 187.2,
+        "total_all_funds_billions": 538.9,
         "gf_revenues_billions": 236.7,
         "sfeu_ending_billions": 4.5,
         "ending_bsa_reserve_billions": 14.3,
@@ -698,10 +698,10 @@
         "dof_actual_state_funds_billions": 351.7,
         "fiscal_era": "Pandemic Windfall, Whiplash & AI Surge (2019-2026)",
         "cycle_phase": "whiplash",
-        "major_event_note": "AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplus Holding Account; however, LAO (Report 5197) still identified a $14.6B budget problem solved with $8.4B cost shifts & $5.3B reductions, and projects -$2B shortfall in 2027-28 and >$15B+/yr structural deficits from 2028-29 (Report 5214, Nov 2026).",
+        "major_event_note": "AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplus Holding Account; however, LAO (Report 5197) still identified a $14.6B budget problem solved with $8.4B cost shifts & $5.3B reductions, and projects -$2B shortfall in 2027-28 and >$15B+/yr structural deficits from 2028-29 (Report 5214, Nov 2026). Fund totals use DOF July 2026 Chart B, page 2 (enacted estimate); see enacted_2026_27_dof for exact amounts.",
         "yoy_gf_pct_change": 10.11,
         "yoy_state_funds_pct_change": 9.53,
-        "yoy_all_funds_pct_change": 4.27
+        "yoy_all_funds_pct_change": 10.73
       }
     ]
   },

@@ -96,7 +96,7 @@ export function renderBudgetTrajectoryChart(container, budgetContext) {
 
   function renderComposition() {
     subtitle.textContent =
-      'Stacked General Fund, Special & Bond Funds, and Federal Pass-Through Funds ($ Billions) with BSA Rainy Day Reserve line.';
+      'Stacked General Fund, Special & Bond Funds, and Federal Funds ($ Billions) with BSA Rainy Day Reserve line.';
 
     legendEl.innerHTML = `
       <span class="ca-legend-item"><span class="ca-legend-swatch" style="background:${getColorVar('cobalt')}"></span>General Fund</span>
@@ -110,7 +110,7 @@ export function renderBudgetTrajectoryChart(container, budgetContext) {
     const M = { top: 34, right: 24, bottom: 48, left: 58 };
     const plotW = W - M.left - M.right;
     const plotH = H - M.top - M.bottom;
-    const maxY = 560; // Clean headroom above $507.5B
+    const maxY = Math.ceil(Math.max(...history.map(r => r.total_all_funds_billions)) / 100) * 100;
 
     const yScale = (val) => M.top + plotH - (val / maxY) * plotH;
     const slotW = plotW / history.length;
@@ -121,7 +121,7 @@ export function renderBudgetTrajectoryChart(container, budgetContext) {
       viewBox: `0 0 ${W} ${H}`,
       role: 'img',
       'aria-label':
-        'Stacked bar chart of California enacted budgets from FY 2019-20 ($363.8B) to FY 2026-27 ($507.5B), segmented by General Fund, Special and Bond Funds, and Federal Funds.',
+        `Stacked bar chart of California enacted and revised budgets from FY ${history[0].fiscal_year} (${formatBillions(history[0].total_all_funds_billions)}) to FY ${history.at(-1).fiscal_year} (${formatBillions(history.at(-1).total_all_funds_billions)}), segmented by General Fund, Special and Bond Funds, and Federal Funds.`,
     });
     svg.appendChild(
       svgEl(
@@ -132,7 +132,7 @@ export function renderBudgetTrajectoryChart(container, budgetContext) {
     );
 
     // Horizontal gridlines ($0 to $500B)
-    const ticks = [0, 100, 200, 300, 400, 500];
+    const ticks = Array.from({length: maxY / 100 + 1}, (_, i) => i * 100);
     for (const t of ticks) {
       const y = yScale(t);
       svg.appendChild(
@@ -704,7 +704,7 @@ export function renderBudgetTrajectoryChart(container, budgetContext) {
 /**
  * Render General Fund spending breakdown (5-area FY 2026–27 with HHS > K-12 shift
  * + toggle to 15 detailed agencies FY 2025–26) AND interactive scale comparison
- * placing audited totals next to California's $351.7B State / $507.5B All-Funds budget.
+ * placing audited totals next to California's $351.7B State / $538.9B All-Funds budget.
  *
  * @param {HTMLElement} container
  * @param {any} budgetContext
@@ -1190,11 +1190,11 @@ export function renderBudgetBreakdownChart(container, budgetContext) {
   btn15.addEventListener('click', () => setBreakdownMode('detailed'));
   setBreakdownMode('five');
 
-  // Interactive Visual Scale Comparison Box (Audited figures vs $351.7B State / $507.5B All-Funds)
+  // Interactive Visual Scale Comparison Box (Audited figures vs $351.7B State / $538.9B All-Funds)
   const scaleBox = document.createElement('div');
   scaleBox.className = 'ca-scale-box';
 
-  const allFundsB = Number(latestBudget.total_all_funds_billions) || 507.5;
+  const allFundsB = Number(latestBudget.total_all_funds_billions) || 538.9;
   const stateFundsB = Number(latestBudget.total_state_funds_billions) || 351.7;
   const gfB = Number(latestBudget.general_fund_billions) || 251.5;
   const mediCalB = Number(macro?.scale_benchmarks?.medi_cal_annual_all_funds_fy2026_27_billions) || 220;
@@ -1221,7 +1221,7 @@ export function renderBudgetBreakdownChart(container, budgetContext) {
       high: stateFundsB,
       display: `$${stateFundsB.toFixed(1)}B`,
       color: getColorVar('cobalt'),
-      note: `${((stateFundsB / allFundsB) * 100).toFixed(1)}% of All-Funds budget (excludes federal pass-through).`,
+      note: `${((stateFundsB / allFundsB) * 100).toFixed(1)}% of All-Funds budget (excludes federal funds).`,
     },
     {
       label: 'FY 26–27 General Fund (1 yr)',
@@ -1245,7 +1245,7 @@ export function renderBudgetBreakdownChart(container, budgetContext) {
       high: 32.6,
       display: '$20.0B–$32.6B',
       color: getColorVar('amber'),
-      note: 'Estimated fraud out of ~$177B paid over 18 months (3.9%–6.4% of one year’s All-Funds budget; ~$5.9B recovered).',
+      note: `Estimated fraud out of ~$177B paid over 18 months (${(20 / allFundsB * 100).toFixed(1)}%–${(32.6 / allFundsB * 100).toFixed(1)}% of one year’s All-Funds budget; ~$5.9B recovered).`,
     },
     {
       label: 'Homelessness Unverified (5 yrs)',
@@ -1285,10 +1285,10 @@ export function renderBudgetBreakdownChart(container, budgetContext) {
     viewBox: `0 0 ${SW} ${SH}`,
     role: 'img',
     'aria-label':
-      'Proportional visual scale comparison placing audited fraud, unverified homelessness spending, and lobbying totals alongside California’s $507.5B All-Funds and $351.7B State Funds annual budgets.',
+      `Proportional visual scale comparison placing audited fraud, unverified homelessness spending, and lobbying totals alongside California’s ${formatBillions(allFundsB)} All-Funds and ${formatBillions(stateFundsB)} State Funds annual budgets.`,
   });
   scaleSvg.appendChild(
-    svgEl('title', {}, 'Visual Scale Comparison Against California’s $507.5B Annual Budget')
+    svgEl('title', {}, `Visual Scale Comparison Against California’s ${formatBillions(allFundsB)} Annual Budget`)
   );
 
   for (const t of [0, 100, 200, 300, 400, 500]) {
@@ -1360,7 +1360,7 @@ export function renderBudgetBreakdownChart(container, budgetContext) {
       )
     );
 
-    // Solid low bar (min 3px so $1B remains clearly visible on $507.5B scale)
+    // Solid low bar (min 3px so $1B remains clearly visible on $538.9B scale)
     g.appendChild(
       svgEl('rect', {
         x: SM.left,
@@ -1450,8 +1450,8 @@ export function renderBudgetBreakdownChart(container, budgetContext) {
   macroStrip.innerHTML = `
     <span>GDP (2025): <strong>$${Number(gdp25).toFixed(2)}T</strong> (#${escapeHtml(macro?.global_economy_rank ?? 4)} globally)</span>
     <span>Population (Jul 2026): <strong>${(Number(pop26) / 1e6).toFixed(2)}M</strong></span>
-    <span>FY 26–27 All-Funds / Capita: <strong>$${Number(perCap?.all_funds_incl_federal_per_capita_dollars ?? 12935).toLocaleString('en-US')}</strong></span>
-    <span>All-Funds Share of GDP: <strong>${Number(perCap?.all_funds_pct_of_2025_gdp ?? 11.28).toFixed(1)}%</strong></span>
+    <span>FY 26–27 All-Funds / Capita: <strong>$${Number(perCap?.all_funds_incl_federal_per_capita_dollars ?? 13735).toLocaleString('en-US')}</strong></span>
+    <span>All-Funds Share of GDP: <strong>${Number(perCap?.all_funds_pct_of_2025_gdp ?? 11.98).toFixed(1)}%</strong></span>
   `;
   scaleBox.appendChild(macroStrip);
 

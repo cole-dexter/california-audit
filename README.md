@@ -2,7 +2,7 @@
 
 [![Live Explorer](https://img.shields.io/badge/Live%20Site-california.co--dex.io-1a365d?style=flat-square)](https://california.co-dex.io/)
 [![Coverage](https://img.shields.io/badge/Coverage-2000%E2%80%932026%20(26%20Years)-0f6b74?style=flat-square)](#dataset-coverage-srcdataaudit-datasetjson)
-[![Primary Sources](https://img.shields.io/badge/Primary%20Sources-515%20Verified-1f6f4a?style=flat-square)](./METHODOLOGY.md)
+[![Source URLs](https://img.shields.io/badge/Source%20URLs-516-1f6f4a?style=flat-square)](./METHODOLOGY.md)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-475467?style=flat-square)](./LICENSE)
 
 **Live Interactive Explorer:** [https://california.co-dex.io](https://california.co-dex.io/)
@@ -44,7 +44,7 @@ This project strictly separates **six non-additive evidentiary categories** and 
   - **6** public-budget-to-politics recipient ecosystems & FPPC Form 803 behested payment analysis
 - **57** cross-audit entity profiles (agencies, contractors, interest groups, utilities, political committees, defendants)
 - **8** active California State Auditor High-Risk designations, **7** oversight bodies, **5** structural root causes, and **11** accountability reforms
-- **515** unique verified primary source URLs (California State Auditor, LAO, DOJ, IRS Form 990 / ProPublica, FAC Single Audits, Transparent California, HUD, CMS, FPPC, CAL-ACCESS, county/city auditors, CalMatters, LAist, etc.)
+- **516** unique source URLs (California State Auditor, LAO, DOJ, IRS Form 990 / ProPublica, FAC Single Audits, Transparent California, HUD, CMS, FPPC, CAL-ACCESS, county/city auditors, CalMatters, LAist, etc.)
 
 ## Project Structure
 
@@ -98,7 +98,7 @@ california-audit/
         ├── timelineExplorer.js          # 50-milestone chronological timeline (2001–2026)
         ├── globalSearch.js              # ⌘K instant audit search across all dataset & forensic records
         ├── entityDirectory.js           # 57 cross-linked entity profiles
-        └── oversightTracker.js          # High-Risk list, reforms & 515-source archive
+        └── oversightTracker.js          # High-Risk list, reforms & 516-source archive
 ```
 
 ## Local Development
@@ -128,3 +128,16 @@ python3 scripts/build_dataset.py
 - **Security & Urgent Legal Corrections:** [`SECURITY.md`](./SECURITY.md)
 - **License:** Source code is released under the [MIT License](./LICENSE); original research dossiers and structured datasets (`research/`, `data/`, `src/data/`) are additionally licensed under **CC BY 4.0** with attribution to underlying public records.
 
+
+### Refreshing the FY 2026–27 budget correction
+
+For a budget-only update without rerunning unrelated forensic dossiers:
+
+```sh
+python3 scripts/forensic_longitudinal_2000_2026.py --budget-only
+python3 scripts/build_dataset.py
+python3 -m unittest discover -s tests -v
+npm run build
+```
+
+The regression suite verifies the published July 2026 Chart B and F totals and all fund/character cells, the generated budget diagrams, and the longitudinal and scale benchmarks. See [methodology](METHODOLOGY.md) for source links and scope.
