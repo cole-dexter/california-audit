@@ -1,0 +1,812 @@
+{
+  "metadata": {
+    "investigator": "transit-ports-audit",
+    "scope": "California Transit, Caltrans, Ports, Airports & Housing-Bond Infrastructure (2000–2026)",
+    "as_of_date": "2026-12-23",
+    "non_additive_note": "Dollar figures across the 6 taxonomy buckets (confirmed_fraud, estimated_fraud, improper_payments, unverified_spending, cost_overruns, legal_political) are strictly non-additive. Cost overruns and audit oversight findings do not imply criminal fraud."
+  },
+  "new_cases": [
+    {
+      "id": "sfmta-central-subway-overruns",
+      "title": "SFMTA Central Subway (T Third Street Phase 2) Cost Overruns ($1.578B → $1.95B), 1,450+ Change Orders & Four-Year Delay",
+      "short_title": "SFMTA Central Subway Overruns",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Cost Overruns",
+      "agency": "San Francisco Municipal Transportation Agency (SFMTA) / Federal Transit Administration (FTA)",
+      "amount_low_usd": 313000000,
+      "amount_high_usd": 372000000,
+      "amount_display": "+$313M – $372M overrun ($1.578B FFGA baseline → $1.95B final; $1.15B/mile; 4+ yrs late)",
+      "amount_basis": "FTA 2012 Full Funding Grant Agreement (FFGA) baseline of $1.578B (with $942.2M federal New Starts grant) vs. SFMTA estimate-at-completion escalations ($1.891B, +$313M) through ~$1.95B final capital cost (+$372M / +23.6%), including $303.6M in cumulative Tutor Perini contract increases ($146.6M March 2021 settlement).",
+      "original_estimate_usd": 1578000000,
+      "recovered_usd": null,
+      "timeframe": "2010 – 2025 (originally slated to open late 2018; full revenue service began Jan. 7, 2023; 2025 water-leak shutdown)",
+      "era": "2010–2025",
+      "region": "San Francisco City & County",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Funded by FTA New Starts ($942.2M), State of California, MTC, SFCTA, and City/County of San Francisco; distinct from Transbay / Salesforce Transit Center Phase 1 (sf-transbay-salesforce-transit-center-overruns).",
+      "source_dossier": "transit_ports_discoveries",
+      "summary": "San Francisco's 1.7-mile Central Subway extension of Muni's T Third Street light rail line from SoMa to Chinatown was baselined at $1.578 billion under an October 2012 Federal Transit Administration (FTA) Full Funding Grant Agreement providing $942.2 million in federal New Starts funds, with revenue service originally scheduled for late 2018. Plagued by adversarial contractor disputes with prime station/systems builder Tutor Perini Corporation, utility conflicts, and schedule slips, the project accumulated more than 1,450 SFMTA change orders—pushing Tutor Perini's contract up by approximately $303.6 million to over $1.1 billion and driving total project costs to ~$1.95 billion (+$372 million, or ~$1.15 billion per mile). Major disputes included Tutor Perini and its subcontractor installing roughly 17,000 linear feet (3.2 miles) of standard-strength steel rail rather than contract-specified high-strength steel, a September 2019 SEC-disclosed $31.2 million delay change order, and a March 2, 2021 SFMTA Board settlement approving $146.6 million in contract modifications ($93.6M + $53.0M) to close out claims. After opening more than four years late—weekend shuttle service Nov. 19, 2022 and full T Third service Jan. 7, 2023—the line recorded modest initial ridership (averaging 2,966 daily boardings across its three underground stations in Feb. 2023), remained structurally constrained by two-car-only station platforms, and underwent a 16-day closure from Feb. 26 to March 14, 2025 for water-leakage mitigation at Chinatown station.",
+      "where_money_went": [
+        {
+          "entity": "Tutor Perini Corporation & Subcontractors",
+          "role": "Prime contractor for Central Subway stations, trackwork, and systems (Contract 1300)",
+          "amount_note": "Contract escalated ~$303.6M above original award to >$1.1B across 1,450+ SFMTA change orders, including $31.2M Sept. 2019 delay change order and $146.6M March 2021 SFMTA Board claims settlement",
+          "entity_type": "Private Contractor"
+        },
+        {
+          "entity": "SFMTA Project Management, Tunneling & Municipal Engineering",
+          "role": "Twin-bore tunneling, utility relocation, FTA compliance, and post-opening water-leakage remediation",
+          "amount_note": "Total capital program grew from $1.578B (2012 FFGA) to ~$1.95B (~$1.15B/mile across 1.7 miles)",
+          "entity_type": "Municipal Transit Agency"
+        }
+      ],
+      "oversight_findings": [
+        "Federal FTA Project Management Oversight Contractor (PMOC) reviews cited the adversarial SFMTA–Tutor Perini contractor relationship as a primary driver of Central Subway schedule delays and escalating claims.",
+        "Tutor Perini SEC filings and Construction Dive reporting documented 1,450+ SFMTA change orders adding ~$303.6M to the station/systems contract, culminating in SFMTA Board approval of $146.6M in modifications on March 2, 2021.",
+        "SFMTA alleged Tutor Perini and rail subcontractor Con-Quest installed 17,000 linear feet (3.2 miles) of standard-strength steel rail instead of contract-specified high-strength rail, fueling replacement disputes and schedule slippage.",
+        "Value-engineered two-car station platforms limit future train-length expansion, and water infiltration forced a 16-day shutdown of the subway from Feb. 26 to March 14, 2025."
+      ],
+      "agency_response": "SFMTA officials stated that the March 2021 $146.6M settlement resolved all outstanding contractor claims and avoided protracted litigation, noted that pandemic labor shortages and dense urban utility relocations compounded construction complexity, and emphasized that the line delivers direct rail connectivity to transit-dependent Chinatown residents.",
+      "reforms_status": "Completed and in revenue service since January 2023; post-opening water-leakage remediation performed in February–March 2025. SFMTA and SFCTA continue to face a $700M+ regional Bay Area transit operating shortfall across BART, Caltrain, and SFMTA beginning FY 2026–27.",
+      "sources": [
+        {
+          "title": "Tutor Perini Provides Update on Recent Settlement Related to the SFMTA Central Subway Project ($146.6M SFMTA Board Modifications)",
+          "publisher": "Tutor Perini Corporation (NYSE Investor Release / Business Wire)",
+          "date": "2021-03-09",
+          "report_id": "",
+          "url": "https://investors.tutorperini.com/press-releases/press-release-details/2021/Tutor-Perini-Provides-Update-on-Recent-Settlement-Related-to-the-SFMTA-Central-Subway-Project/default.aspx"
+        },
+        {
+          "title": "San Francisco transit agency approves $147M in change orders for Tutor Perini Central Subway contract",
+          "publisher": "Construction Dive",
+          "date": "2021-03-10",
+          "report_id": "",
+          "url": "https://www.constructiondive.com/news/tutor-perini-reports-2020-revenue-up-20-to-53b/595706/"
+        },
+        {
+          "title": "Tutor Perini lands $31M in change orders for San Francisco subway project (SEC Filing & Steel Rail Dispute)",
+          "publisher": "Construction Dive",
+          "date": "2019-09-26",
+          "report_id": "",
+          "url": "https://www.constructiondive.com/news/tutor-perini-lands-31m-in-change-orders-for-san-francisco-subway-project/563753/"
+        },
+        {
+          "title": "Federal monitor cites contractor relationship as major cause of San Francisco Central Subway issues",
+          "publisher": "Construction Dive",
+          "date": "2019-07-24",
+          "report_id": "",
+          "url": "https://www.constructiondive.com/news/federal-monitor-cites-contractor-relationship-as-major-cause-of-san-francis/559398/"
+        },
+        {
+          "title": "The Central Subway has been shut down. Will anyone notice? ($1.95B Cost & 2025 Water-Leakage Closure)",
+          "publisher": "Mission Local",
+          "date": "2025-03-03",
+          "report_id": "",
+          "url": "https://missionlocal.org/2025/03/sf-central-subway-closed/"
+        }
+      ]
+    },
+    {
+      "id": "octa-oc-streetcar-overruns-grand-jury",
+      "title": "Orange County Streetcar (OCTA) Cost Escalation ($297.9M → $649M), Six-Year Delay & 2025 Orange County Grand Jury Audit",
+      "short_title": "OC Streetcar Overruns & Grand Jury",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Cost Overruns",
+      "agency": "Orange County Transportation Authority (OCTA) / Federal Transit Administration (FTA)",
+      "amount_low_usd": 241000000,
+      "amount_high_usd": 351000000,
+      "amount_display": "+$241M – $351M overrun ($297.9M 2016 / $407.8M 2018 award → $649M; $156M/mi; 6 yrs late)",
+      "amount_basis": "Documented escalation from $407.76M at Sept. 2018 construction contract award (+$241.2M / +59.2%) and $297.9M in OCTA's Aug. 2016 state-grant announcement (+$351.1M / +117.9%) to $649M reported by OCTA and the Orange County Grand Jury in May–June 2025.",
+      "original_estimate_usd": 407760000,
+      "recovered_usd": null,
+      "timeframe": "2015 – 2027 (originally slated to open 2021; delayed to March 2027)",
+      "era": "2015–2027",
+      "region": "Orange County",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Funded by Measure M2 (OC Go) half-cent sales tax, State Cap-and-Trade grants, and FTA New Starts ($217M+); distinct from Los Angeles and San Diego county transit projects.",
+      "source_dossier": "transit_ports_discoveries",
+      "summary": "Orange County's first modern streetcar—a 4.15-mile line connecting the Santa Ana Regional Transportation Center through downtown Santa Ana to Garden Grove—was estimated by OCTA at $297.9 million in August 2016 and $407.76 million when OCTA awarded a $220.5 million construction contract to Walsh Construction Company in September 2018 for a 2021 opening. By May 2025, OCTA confirmed total capital costs had surged to $649 million (+$241M / +59% over the 2018 award and +$351M / +118% over 2016, or ~$156 million per mile), while revenue service slipped repeatedly from 2021 to August 2025, March 2026, and March 2027 (six years behind schedule). In June 2025, the 2024–2025 Orange County Grand Jury issued a critical oversight report ('OCTA: It Takes a Lot to Keep Us Moving') documenting Walsh Construction's unusual civil lawsuit filed against OCTA during active construction—and OCTA's cross-complaint—over plans, specifications, and utility/site delays, as well as severe 'hopscotch' street closures along Santa Ana's 4th Street commercial corridor. The Grand Jury noted that unlike LA Metro, OCTA lacked a Business Interruption Fund to compensate displaced small businesses (leaving the City of Santa Ana to spend $1.5M in 2022) and questioned the $649 million expenditure for a line projected to serve fewer than 0.25% of Orange County's 3.2 million residents.",
+      "where_money_went": [
+        {
+          "entity": "Walsh Construction Company",
+          "role": "Prime civil and trackwork construction contractor (initial $220.5M Sept. 2018 award)",
+          "amount_note": "Contract subject to March 2022 active-construction civil litigation, OCTA cross-complaint, utility-relocation disputes, and multi-year schedule extensions",
+          "entity_type": "Private Contractor"
+        },
+        {
+          "entity": "Siemens Mobility & Herzog Transit Services",
+          "role": "Supplier of 8 Siemens S700 streetcar vehicles (assembled in Sacramento) and operations contractor",
+          "amount_note": "Vehicles delivered and entered street testing in late 2025–2026 ahead of revised March 2027 revenue service target within $649M total budget",
+          "entity_type": "Private Contractor"
+        }
+      ],
+      "oversight_findings": [
+        "The 2024–2025 Orange County Grand Jury (June 2025) documented cost escalation to $649M (~$156M/mile) and repeated schedule slips while active litigation between Walsh Construction and OCTA remained unresolved.",
+        "Grand Jury investigators found OCTA's 'hopscotch' construction closures severely disrupted downtown Santa Ana merchants while OCTA declined to establish a Business Interruption Fund (citing legal restrictions), forcing Santa Ana to allocate $1.5M in local relief.",
+        "OCTA's revenue service target slipped six years from the 2021 groundbreaking projection to August 2025, March 2026, and May 2026's further revision to March 2027.",
+        "Projected daily ridership of 6,000–7,300 boardings serves less than one-quarter of 1% of Orange County's 3.2 million residents, per the Grand Jury's fiscal review."
+      ],
+      "agency_response": "OCTA officials attribute cost growth and schedule delays to unforeseen underground utility conflicts, pandemic supply-chain disruptions, archaeological/human-remains discoveries in September 2020, and contractor performance disputes, while maintaining that the zero-emission streetcar will revitalize downtown Santa Ana and connect regional Metrolink riders using Measure M2, state, and federal funds.",
+      "reforms_status": "Streetcar vehicle testing began on Pacific Electric right-of-way in October 2025 and on Santa Ana Boulevard in February 2026; passenger service targeted for March 2027. OCTA responded to the 2025 Grand Jury recommendations regarding project transparency and local business outreach.",
+      "sources": [
+        {
+          "title": "OCTA: It Takes a Lot to Keep Us Moving (2024–2025 Grand Jury Report)",
+          "publisher": "Orange County Grand Jury",
+          "date": "2025-06-01",
+          "report_id": "2024-2025 OC Grand Jury",
+          "url": "https://www.ocgrandjury.org/sites/jury/files/2025-06/OCTA_It_Takes_a_Lot_to-Keep_Us_Moving_0.pdf"
+        },
+        {
+          "title": "First OC Streetcar Vehicle Unveiled in Santa Ana ($649 Million Project Update)",
+          "publisher": "Orange County Transportation Authority (OCTA)",
+          "date": "2025-05-07",
+          "report_id": "",
+          "url": "https://www.octa.net/news/news-releases/first-oc-streetcar-vehicle-unveiled-in-santa-ana/"
+        },
+        {
+          "title": "OCTA Awards OC Streetcar Construction Contract ($407M Total Estimate / $220.5M Walsh Award)",
+          "publisher": "Orange County Transportation Authority (OCTA)",
+          "date": "2018-09-24",
+          "report_id": "",
+          "url": "https://www.octa.net/news/news-releases/octa-awards-oc-streetcar-construction-contract"
+        },
+        {
+          "title": "OC Streetcar Receives $28 Million Boost From State ($297.9M Project Estimate)",
+          "publisher": "Orange County Transportation Authority (OCTA)",
+          "date": "2016-08-16",
+          "report_id": "",
+          "url": "https://www.octa.net/news/news-releases/oc-streetcar-receives-28-million-boost-from-state"
+        },
+        {
+          "title": "OCTA Advances Streetcar, Coastal Rail Protection, and Transit Modernization in 2026 (2027 Opening)",
+          "publisher": "Metro Magazine",
+          "date": "2026-12-08",
+          "report_id": "",
+          "url": "https://www.metro-magazine.com/news/octa-advances-streetcar-coastal-rail-protection-and-transit-modernization-in-2026"
+        }
+      ]
+    },
+    {
+      "id": "ca-airport-revenue-diversion-dot-oig",
+      "title": "California Major Airport Revenue Diversion & FAA Grant Compliance Audits (SFO $12.5M Diversion & LAX $49M Reporting Discrepancies, USDOT OIG)",
+      "short_title": "SFO & LAX USDOT OIG Revenue Audits",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "improper_payments",
+      "severity_label": "Improper Payments",
+      "agency": "San Francisco International Airport (SFO) / Los Angeles World Airports (LAWA) / Federal Aviation Administration (FAA)",
+      "amount_low_usd": 14600000,
+      "amount_high_usd": 64350000,
+      "amount_display": "$14.6M SFO revenue/grant improprieties ($809.6K repaid) + $49M LAX/LAWA FAA reporting discrepancies",
+      "amount_basis": "Sum of USDOT OIG-documented SFO revenue diversion ($12.5M in FY 1998–2002, SC2004038) and improperly billed FAA/ARRA grant costs ($2.1M audit + $809,554 repaid Jan. 2015), plus USDOT OIG's April 2014 LAX/LAWA audit flagging $49M in FAA vs. internal financial reporting discrepancies, $192,000 in unauthorized LAPD airport charges, and $558,000+ in foregone lease revenue.",
+      "original_estimate_usd": null,
+      "recovered_usd": 809554,
+      "timeframe": "2004 – 2015 (covering FY 1998–2014 airport revenues and FAA grants)",
+      "era": "2004–2015",
+      "region": "San Francisco & Los Angeles Counties",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Concerns federal FAA Airport Improvement Program grants and federally restricted municipal airport revenues; distinct from LAX Automated People Mover construction overruns (lax-automated-people-mover-overruns).",
+      "source_dossier": "transit_ports_discoveries",
+      "summary": "Federal law prohibits municipal airport sponsors receiving FAA grants from diverting airport-generated revenues to general city coffers or billing out-of-scope municipal expenses to federal aviation grants. Across multiple U.S. Department of Transportation Office of Inspector General (USDOT OIG) audits and investigations, California's two largest commercial airports—San Francisco International Airport (SFO) and Los Angeles International Airport (LAX/LAWA)—were cited for recurring revenue-diversion, grant-billing, and financial-reporting compliance failures. In Report SC2004038 (April 2, 2004), USDOT OIG found that eight City and County of San Francisco departments diverted approximately $12.5 million in SFO airport revenues during FY 1998–2002 by charging the airport for indirect costs already covered under an annual service agreement, unsupported charges, and inconsistent direct-service allocations. A subsequent USDOT OIG audit of SFO's traditional and ARRA-funded FAA Airport Improvement Program grants questioned $2.1 million in improperly billed costs, and on January 9, 2015 SFO repaid the FAA $809,554 after an OIG investigation confirmed out-of-scope billings for lab materials, electrical maintenance, survey equipment, and flight services. At LAX (which generated $822 million in airport revenue and $45 million in FAA grants in 2012), USDOT OIG's April 9, 2014 audit and companion investigative letter found FAA oversight inadequate: LAWA spent approximately $192,000 in airport revenue on unauthorized LAPD personnel, maintained below-fair-market non-aeronautical land leases costing up to $558,000 on a single reviewed lease, and exhibited roughly $49 million in financial reporting discrepancies between statutorily required FAA annual financial reports and LAWA's internal financial statements.",
+      "where_money_went": [
+        {
+          "entity": "City & County of San Francisco Municipal Departments (8 Departments)",
+          "role": "Municipal recipients of SFO interdepartmental cost allocations and indirect charges",
+          "amount_note": "~$12.5M in FY 1998–2002 SFO airport revenue diverted via duplicate indirect charges, unsupported costs, and inconsistent allocations (DOT OIG SC2004038)",
+          "entity_type": "Municipal Government"
+        },
+        {
+          "entity": "San Francisco International Airport (SFO) FAA Grant Billings",
+          "role": "Recipient of FAA Airport Improvement Program (AIP) and ARRA grants",
+          "amount_note": "$2.1M questioned in prior OIG grant audit; $809,554 repaid to FAA on Jan. 9, 2015 for out-of-scope lab, electrical, survey, and flight charges",
+          "entity_type": "Municipal Enterprise"
+        },
+        {
+          "entity": "Los Angeles World Airports (LAWA) & Los Angeles Police Department (LAPD)",
+          "role": "LAX airport sponsor and municipal policing partner",
+          "amount_note": "$49M in FAA vs. internal financial reporting discrepancies; ~$192,000 spent on unauthorized LAPD personnel; up to $558,000 missed rental income on below-market land leases (DOT OIG 2014)",
+          "entity_type": "Municipal Enterprise"
+        }
+      ],
+      "oversight_findings": [
+        "USDOT OIG Report SC2004038 (April 2, 2004) found eight San Francisco city departments diverted ~$12.5M in SFO airport revenue (FY 1998–2002) and recommended FAA seek full recovery.",
+        "USDOT OIG (Jan. 9, 2015) documented $2.1M in improperly billed SFO AIP/ARRA grant costs in a prior audit and secured $809,554 in direct SFO repayment to the FAA for out-of-scope equipment and operating expenses.",
+        "USDOT OIG (April 9, 2014) found FAA oversight of LAX revenue use inadequate, identifying ~$49M in LAWA financial reporting discrepancies due in part to data integrity issues, ~$192,000 in unauthorized LAPD airport revenue charges, and below-market non-aeronautical leases.",
+        "In a companion April 9, 2014 letter, USDOT OIG noted FAA found instances of LAPD off-airport duties billed to LAX revenue, but LAWA's lack of detailed records prevented FAA from quantifying the full extent of revenue diversion."
+      ],
+      "agency_response": "SFO agreed to reimburse the FAA $809,554 after OIG presented questioned grant costs. LAWA attributed the $49M FAA reporting discrepancies in part to data-integrity issues, while FAA concurred with five of OIG's six 2014 LAX oversight recommendations and partially concurred with one, committing to strengthened revenue-use verification.",
+      "reforms_status": "SFO repaid $809,554 in Jan. 2015; FAA adopted corrective action plans for LAX revenue-use monitoring. Nationally, USDOT OIG Report AV2024010 (Dec. 2023) warned FAA still lacked a comprehensive testing plan to verify compliance with amended airport revenue-use rules.",
+      "sources": [
+        {
+          "title": "Revenue Diversions at San Francisco International Airport: $12.5 Million (Report SC2004038)",
+          "publisher": "U.S. Department of Transportation Office of Inspector General (USDOT OIG)",
+          "date": "2004-04-02",
+          "report_id": "SC2004038",
+          "url": "https://www.oig.dot.gov/library-item/30158"
+        },
+        {
+          "title": "San Francisco Airport Reimburses FAA for Improper Grant Costs ($809,554 Repaid / $2.1M Prior Audit)",
+          "publisher": "U.S. Department of Transportation Office of Inspector General (USDOT OIG)",
+          "date": "2015-01-09",
+          "report_id": "",
+          "url": "https://www.oig.dot.gov/library-item/32757"
+        },
+        {
+          "title": "FAA Oversight Is Inadequate To Ensure Proper Use of Los Angeles International Airport Revenue for Police Services and Maximization of Resources",
+          "publisher": "U.S. Department of Transportation Office of Inspector General (USDOT OIG)",
+          "date": "2014-04-09",
+          "report_id": "AV-2014-039",
+          "url": "https://www.oig.dot.gov/library-item/28688"
+        },
+        {
+          "title": "Letter Responding to Allegations of Revenue Diversion Concerning Los Angeles Police Department Personnel at Los Angeles World Airports",
+          "publisher": "U.S. Department of Transportation Office of Inspector General (USDOT OIG)",
+          "date": "2014-04-09",
+          "report_id": "",
+          "url": "https://www.oig.dot.gov/library-item/28687"
+        }
+      ]
+    },
+    {
+      "id": "hcd-housing-bond-monitoring-csa-2018-037",
+      "title": "HCD Proposition 46 & Proposition 1C Housing Bond Oversight Breakdown ($1.69B Unmonitored Grants & Statutory Admin-Cap Overages, CSA 2012-037 & 2018-037)",
+      "short_title": "HCD Prop 46/1C Bond Oversight Gaps",
+      "domain": "Housing & Homelessness",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Unverified Outcomes",
+      "agency": "California Department of Housing and Community Development (HCD)",
+      "amount_low_usd": 6500000,
+      "amount_high_usd": 1691538700,
+      "amount_display": "$1.69B in inadequately monitored housing-bond grant programs & ~$6.5M projected admin-cap overage",
+      "amount_basis": "California State Auditor Report 2018-037 Table 2: $1.692B across four inadequately monitored Prop 46/1C grant programs ($790.0M IIG, $505.5M CalHome, $290.0M Farmworker Housing, $106.1M BEGIN) out of $3.404B audited (within $4.4B total bond funds), plus ~$6.5M in projected overages above the 5% statutory administrative cap across ~$630M in BEGIN, CalHome, and Code Enforcement programs.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2007 – 2022 (five consecutive CSA housing-bond audits: 2007-037, 2009-037, 2012-037, 2014-037, 2018-037)",
+      "era": "2007–2022",
+      "region": "Statewide (Sacramento HQ / Local Recipients)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Covers Proposition 46 (2002) and Proposition 1C (2006) general-obligation housing bond compliance audits (CSA 2012-037 & 2018-037); distinct from LIHTC per-unit cost escalation and CDLAC Report 2020-108 (ca-lihtc-affordable-housing-cost-escalation).",
+      "source_dossier": "transit_ports_discoveries",
+      "summary": "Between 2007 and 2018, the California State Auditor issued five consecutive statutory audits (Reports 2007-037, 2009-037, 2012-037, 2014-037, and 2018-037) of the Department of Housing and Community Development's (HCD) stewardship of nearly $4.4 billion in voter-approved Proposition 46 (2002) and Proposition 1C (2006) housing bonds. In Report 2018-037 (Sept. 20, 2018), auditors examined eight programs totaling $3.404 billion and uncovered a stark oversight split: while HCD adequately monitored its four loan-based multifamily housing programs ($1.713 billion; 97.5% report compliance and 100% risk-based site visits), it failed to adequately monitor four grant-based housing bond programs totaling $1.692 billion. Specifically, the $790 million Infill Incentive Grant (IIG) program lacked any formal monitoring procedures to verify 55-year affordability covenants; the $505.5 million CalHome and $106.1 million BEGIN programs collected only 32 of 61 required reports (52.5%) from 2014 through March 2018 and conducted zero risk assessments or on-site visits—with HCD disbursing more than $850,000 to the City of Pico Rivera despite 16 of 18 missing reports in violation of its own policy; and the $290 million Joe Serna, Jr. Farmworker Housing program's single-family homeownership grants achieved only a 33% response rate to 650 self-certification letters with no proof verification. Auditors also found HCD's central CAPES housing-bond IT database remained incomplete after 13 years of development, and that HCD had already exceeded the statutory 5% administrative spending limit on BEGIN and the Code Enforcement Incentive Program—projecting 6% administrative spending (~$6.5 million over the statutory cap across ~$630 million in three programs) while using CalHome funds to pay BEGIN monitoring costs without identifying legal authority.",
+      "where_money_went": [
+        {
+          "entity": "HCD Grant-Based Housing Bond Recipients (Cities, Counties & Nonprofits)",
+          "role": "Local recipients of IIG ($790M), CalHome ($505.5M), Farmworker Housing ($290M), and BEGIN ($106.1M) housing bond grants",
+          "amount_note": "$1.692B in Prop 46/1C grant programs lacked consistent HCD monitoring, report verification, or on-site compliance visits (2014–2018)",
+          "entity_type": "Local Governments & Nonprofits"
+        },
+        {
+          "entity": "HCD Program Administration & CAPES IT Database",
+          "role": "State housing-bond administration, compliance monitoring, and database maintenance",
+          "amount_note": "Exceeded statutory 5% admin cap on BEGIN & Code Enforcement; projected ~$6.5M total admin-cap overage across ~$630M; double-retained 5% admin set-asides on cancelled/re-awarded grants",
+          "entity_type": "Public Agency"
+        }
+      ],
+      "oversight_findings": [
+        "CSA Report 2018-037 (Sept. 20, 2018) found HCD failed to adequately monitor 4 of 8 reviewed Prop 46/1C bond programs totaling $1.692B (49.7% of audited funds) despite identical audit warnings in 2009, 2012, and 2014.",
+        "HCD collected only 32 of 61 required reports (52.5%) for CalHome and BEGIN (2014–March 2018), performed zero CalHome risk assessments or site visits, violated its own hold policy by disbursing >$850,000 to Pico Rivera with 16 missing reports, and improperly extended an unused Coachella Valley grant for two extra years before cancelling it.",
+        "HCD exceeded the statutory 5% administrative spending cap on BEGIN and Code Enforcement, projected 6% (~$6.5M overage) across ~$630M in three programs, used CalHome funds to monitor BEGIN without citing legal authority, and double-retained 5% admin fees when re-awarding undisbursed grants.",
+        "After 13 years and millions spent since 2007, HCD's CAPES bond database remained partially unused by grant divisions; legislative oversight bill AB 795 (2021) was amended to remove mandatory annual monitoring reports and died in the Assembly in 2022."
+      ],
+      "agency_response": "HCD acknowledged staff turnover and resource prioritization toward multifamily loan programs, completed CalHome risk assessments in August 2018, implemented delinquent-report tracking notices and monthly CAPES reconciliations (verified as implemented by CSA by Nov. 2021), while CSA rated HCD's plan for addressing statutory administrative-cap overages as only 'Partially Implemented.'",
+      "reforms_status": "Partially remediated: CSA verified implementation of report-collection tracking and IIG monitoring spreadsheets by 2021, but administrative-cap overage planning remained partially implemented and AB 795 died in 2022—leaving long-term bond-monitoring governance relevant as voters approved $11.25B in new Prop 1 housing bonds in November 2026.",
+      "sources": [
+        {
+          "title": "California Department of Housing and Community Development: Its Oversight of Housing Bond Funds Remains Inconsistent (Report 2018-037)",
+          "publisher": "California State Auditor",
+          "date": "2018-09-20",
+          "report_id": "2018-037",
+          "url": "https://information.auditor.ca.gov/reports/2018-037/sections.html"
+        },
+        {
+          "title": "Report 2018-037 All Recommendation Responses & Annual Follow-Up Status",
+          "publisher": "California State Auditor",
+          "date": "2022-01-15",
+          "report_id": "2018-037",
+          "url": "https://information.auditor.ca.gov/reports/responses/2018-037/all"
+        },
+        {
+          "title": "Department of Housing and Community Development: Proposition 46 and Proposition 1C Bond Funds (Report 2012-037)",
+          "publisher": "California State Auditor",
+          "date": "2012-10-23",
+          "report_id": "2012-037",
+          "url": "https://information.auditor.ca.gov/pdfs/reports/2012-037.pdf"
+        }
+      ]
+    },
+    {
+      "id": "caltrans-district10-clint-gregory-fraud",
+      "title": "Caltrans District 10 (Stockton) Senior Engineer Bribery, Straw-Bidder Rigging & Phantom-Invoice Fraud ($1.2M+ Loss, U.S. v. Clint Gregory)",
+      "short_title": "Caltrans District 10 Bid-Rigging Fraud",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Fraud",
+      "agency": "California Department of Transportation (Caltrans District 10, Stockton)",
+      "amount_low_usd": 1200000,
+      "amount_high_usd": 1200000,
+      "amount_display": "$1.2M+ confirmed Caltrans loss (6.5-year federal prison sentence)",
+      "amount_basis": "DOJ USAO-EDCA June 2, 2016 sentencing release confirming Caltrans incurred a loss of more than $1.2 million from rigged contracts and fraudulent phantom-work invoices approved by Senior Transportation Engineer Supervisor Clint Gregory.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2008 – 2016 (guilty plea Aug. 2010; sentenced June 2, 2016 to 6.5 years federal prison)",
+      "era": "2008–2016",
+      "region": "Central Valley Corridor (San Joaquin County / Stockton)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Completely distinct criminal conspiracy from the later 2015–2019 Caltrans District 3/Sacramento highway maintenance bid-rigging case involving Choon Foo 'Keith' Yong (caltrans-federal-bid-rigging-bribery-conspiracy).",
+      "source_dossier": "transit_ports_discoveries",
+      "summary": "Following a joint investigation by the FBI and the San Joaquin County District Attorney's Office (with Caltrans assistance), former Caltrans District 10 Senior Transportation Engineer Supervisor Clint Gregory of Sacramento pleaded guilty to federal bribery, bid-rigging, and contracting fraud and was sentenced on June 2, 2016 in the U.S. District Court for the Eastern District of California to 6.5 years (78 months) in federal prison. Court records established that Gregory conspired with Oakland-based software and communications contractor Infotek Associates (operated by Walnut Creek co-defendants Siavash 'Mike' Poursartip and Sara Shirazi) and straw-bidder companies—which performed zero work and received undisclosed commissions—to rig Caltrans contracts and bill the state for work never performed, causing more than $1.2 million in direct losses to Caltrans. Gregory used his supervisory authority at Caltrans District 10 in Stockton to approve fraudulent invoices, solicited a fictitious invoice from the primary contractor to conceal an unlawful purchase of parts for his personal airplane, and received an obstruction-of-justice finding at sentencing after making false statements to law enforcement about purported bribe payments routed to shell-company accounts he controlled.",
+      "where_money_went": [
+        {
+          "entity": "Infotek Associates & Straw-Bidder Shell Companies",
+          "role": "Primary Caltrans contractor and non-performing straw-bidder firms",
+          "amount_note": "Received >$1.2M in Caltrans payments for work never performed; straw firms collected undisclosed commissions",
+          "entity_type": "Private Contractor"
+        },
+        {
+          "entity": "Clint Gregory (Shell Accounts & Personal Airplane Parts)",
+          "role": "Former Caltrans District 10 Senior Transportation Engineer Supervisor",
+          "amount_note": "Received bribes routed to shell accounts plus personal airplane parts concealed via fictitious contractor invoice; sentenced to 6.5 years federal prison",
+          "entity_type": "Corruption / Fraud Defendant"
+        }
+      ],
+      "oversight_findings": [
+        "DOJ USAO-EDCA confirmed on June 2, 2016 that Clint Gregory's bid-rigging and phantom-invoice approval scheme caused Caltrans a loss exceeding $1.2 million.",
+        "The sentencing court found Gregory obstructed justice by lying to federal investigators regarding bribe payments deposited into shell-company accounts he established.",
+        "Alongside the later 2015–2019 Keith Yong Caltrans bid-rigging ring, the District 10 prosecution demonstrated recurring vulnerability of decentralized Caltrans district-level contract managers to single-approver invoice and straw-bidder fraud."
+      ],
+      "agency_response": "Caltrans assisted the FBI and San Joaquin County District Attorney's Office during the criminal investigation and subsequently instituted enhanced district procurement and invoice-verification controls (later reinforced by SB 1's creation of the Caltrans Inspector General in 2017).",
+      "reforms_status": "Criminal conviction finalized with 6.5-year federal prison sentence (June 2, 2016) and court-ordered restitution proceedings. Demonstrates recurring insider-procurement risk at Caltrans district offices.",
+      "sources": [
+        {
+          "title": "Former Caltrans Employee Sentenced to 6.5 Years in Prison for Bid Rigging and Contracting Fraud",
+          "publisher": "U.S. Department of Justice (USAO-EDCA)",
+          "date": "2016-06-02",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-edca/pr/former-caltrans-employee-sentenced-65-years-prison-bid-rigging-and-contracting-fraud"
+        },
+        {
+          "title": "Caltrans Bribery Case Appears to Grow More Challenging for Walnut Creek Defendants (Clint Gregory Plea & Infotek Indictment)",
+          "publisher": "Walnut Creek Patch (citing USAO-EDCA & FBI announcement)",
+          "date": "2010-08-31",
+          "report_id": "",
+          "url": "https://patch.com/california/walnutcreek/caltrans-bribery-case-appears-to-grow-more-challengin5ee5eb4e3d"
+        }
+      ]
+    },
+    {
+      "id": "caltrans-sb1-deferred-maintenance-oversight",
+      "title": "Caltrans $50B Deferred Highway Maintenance Backlog, SB 1 Performance Baseline Gaps & IOAI Efficiency Audits (2017–2026)",
+      "short_title": "Caltrans SB 1 & $50B Backlog Oversight",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Unverified Outcomes",
+      "agency": "California Department of Transportation (Caltrans) / Caltrans Independent Office of Audits and Investigations (IOAI) / California Transportation Commission (CTC)",
+      "amount_low_usd": 3700000,
+      "amount_high_usd": 50000000000,
+      "amount_display": "$50B deferred highway backlog ($54B SB 1 10-yr package; $3.7M unsupported in FY18–19 IOAI efficiency sample)",
+      "amount_basis": "LAO February 2019 reported $50B in deferred state highway maintenance (addressed by SB 1's $54B 10-year revenue package), CSA Report 2019-601 high-risk designation over SB 1 performance-tracking complexity, and Caltrans IOAI Audit P3010-0666 (Jan. 2021) verifying $90.7M of $94.4M tested ($3.7M unsupported) out of $233M in FY 2018–19 reported SB 1 efficiencies.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2017 – 2026 (SB 1 10-year performance targets run through 2027)",
+      "era": "2017–2026",
+      "region": "Statewide",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Concerns statewide Caltrans highway/culvert maintenance and SB 1 performance accountability; distinct from Caltrans bid-rigging prosecutions and SR-710 surplus homes (caltrans-sr710-surplus-homes-mismanagement).",
+      "source_dossier": "transit_ports_discoveries",
+      "summary": "After more than two decades without a state gas-tax increase, the Legislative Analyst's Office (LAO) reported in February 2019 that California's state highway system had accumulated $50 billion in deferred maintenance. To address the backlog, the Legislature enacted Senate Bill 1 (the Road Repair and Accountability Act of 2017), generating an estimated $54 billion over 10 years for state and local roads and transit, setting five statutory 2027 asset-condition targets (including 90% of culverts in good or fair condition), and establishing an independent Caltrans Inspector General heading the Independent Office of Audits and Investigations (IOAI). In Report 2019-601 (January 30, 2020), the California State Auditor kept deteriorating transportation infrastructure on the State High-Risk list, finding that while Caltrans and the California Transportation Commission (CTC) had laid oversight groundwork, Caltrans's concurrent rollout of new federal reporting rules and internal process changes increased the complexity of tracking progress toward SB 1 outcomes. Subsequent Caltrans IOAI performance audits scrutinized SB 1 baseline inventories for pavement and culverts as well as Caltrans's statutory $100M/year efficiency mandate: in Audit P3010-0666 (January 11, 2021), IOAI tested a $94.4 million sample of Caltrans's $233 million in reported FY 2018–19 SB 1 efficiencies, confirming $90.7 million as supported and available for highway reinvestment while flagging $3.7 million in that sample as unsupported.",
+      "where_money_went": [
+        {
+          "entity": "Caltrans State Highway Operation and Protection Program (SHOPP) & Maintenance Division",
+          "role": "Primary administrator of SB 1 highway rehabilitation, bridge, pavement, and culvert repairs",
+          "amount_note": "Administers state share of $54B 10-year SB 1 package against $50B LAO-reported deferred maintenance backlog",
+          "entity_type": "Public Agency"
+        },
+        {
+          "entity": "Local Cities, Counties & Regional Transit Agencies",
+          "role": "Recipients of SB 1 Local Streets and Roads and transit formula/competitive grants",
+          "amount_note": "Audited by Caltrans IOAI for statutory compliance and project delivery under SB 1 accountability mandates",
+          "entity_type": "Local Governments"
+        }
+      ],
+      "oversight_findings": [
+        "LAO (Feb. 2019) documented $50 billion in deferred state highway maintenance prior to full SB 1 ramp-up.",
+        "California State Auditor Report 2019-601 (Jan. 30, 2020) maintained deteriorating transportation infrastructure as a State High-Risk issue, noting tracking complexity and multi-year delivery lags delayed verification of SB 1 benefits.",
+        "Caltrans IOAI Audit P3010-0639 (2018) and subsequent Culvert Baseline audits identified gaps in Caltrans's baseline inventory and re-inspection processes needed to verify SB 1's 2027 pavement and 90%-good/fair culvert mandates.",
+        "Caltrans IOAI Audit P3010-0666 (Jan. 2021) verified $90.7M of $94.4M sampled from Caltrans's $233M FY 2018–19 SB 1 efficiencies report, leaving $3.7M in the tested sample unsupported."
+      ],
+      "agency_response": "Caltrans and the CTC emphasized that SB 1 enabled measurable reductions in deferred highway maintenance, noted IOAI confirmed 96% ($90.7M of $94.4M) of the tested FY 2018–19 efficiency savings as valid and available for reinvestment, and committed to ongoing IOAI baseline and DBE oversight audits through 2027.",
+      "reforms_status": "Under active statutory monitoring by Caltrans IOAI (Inspector General) and CTC through the 2027 SB 1 performance-outcome deadline; IOAI continues issuing annual SB 1 efficiency, pavement, culvert, and DBE compliance audits through 2026.",
+      "sources": [
+        {
+          "title": "State High Risk: The Transportation Commission and Caltrans Have Made Progress, But High-Risk Monitoring Remains Necessary (Report 2019-601)",
+          "publisher": "California State Auditor",
+          "date": "2020-01-30",
+          "report_id": "2019-601",
+          "url": "https://information.auditor.ca.gov/reports/2019-601/chapters.html"
+        },
+        {
+          "title": "Caltrans SB 1 2018–19 Efficiencies Audit (Report P3010-0666)",
+          "publisher": "Caltrans Independent Office of Audits and Investigations (Inspector General)",
+          "date": "2021-01-11",
+          "report_id": "P3010-0666",
+          "url": "https://ig.dot.ca.gov/-/media/ig-media/documents/performance/2021/p3010-0666_sb1_efficiencies_ada.pdf"
+        },
+        {
+          "title": "Caltrans Baseline for Senate Bill 1 Performance Outcomes – Pavement (Report P3010-0639)",
+          "publisher": "Caltrans Independent Office of Audits and Investigations (Inspector General)",
+          "date": "2018-08-01",
+          "report_id": "P3010-0639",
+          "url": "https://ig.dot.ca.gov/-/media/ig-media/documents/performance/2018/p3010-0639-calitrans-baseline-sb1-performance-outcomes.pdf"
+        },
+        {
+          "title": "Overview of the 2017 Transportation Funding Package (SB 1)",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2017-06-08",
+          "report_id": "3688",
+          "url": "https://www.lao.ca.gov/Publications/Report/3688"
+        }
+      ]
+    },
+    {
+      "id": "bart-retail-and-port-contractor-federal-fraud",
+      "title": "Transit & Seaport Contractor/Concession Federal Fraud Enforcement: Terry Goggin BART Laundering ($685K), Gerald Desmond Bridge Contractor Bank Fraud & BART FCA Settlement",
+      "short_title": "BART & Port Contractor Federal Fraud",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Fraud",
+      "agency": "Bay Area Rapid Transit (BART) / Port of Long Beach (FHWA-Funded Bridge Prime Contractor)",
+      "amount_low_usd": 935000,
+      "amount_high_usd": 935000,
+      "amount_display": "$935K+ confirmed federal restitution & FCA settlement ($685K Goggin BART fraud + $250K BART FCA + Shimmick bank fraud)",
+      "amount_basis": "DOJ USAO-NDCA court-ordered $685,000 restitution in U.S. v. Terrence Patrick Goggin (Feb. 10, 2021) plus $250,000 federal False Claims Act settlement over unapproved BART network equipment (May 13, 2024), alongside USDOT OIG's July 21, 2022 five-count bank-fraud guilty plea by a Shimmick Construction equipment employee on the FHWA-funded Port of Long Beach Gerald Desmond Bridge Replacement Project.",
+      "original_estimate_usd": null,
+      "recovered_usd": 935000,
+      "timeframe": "2013 – 2024",
+      "era": "2013–2024",
+      "region": "Alameda County & East Bay / Los Angeles County (Long Beach)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Documents criminal/FCA enforcement involving transit concessions, BART equipment vendors, and bridge-contractor insiders; distinct from Gerald Desmond Bridge capital cost overruns (polb-gerald-desmond-bridge-overrun) and Port of LA Police Chief Ronald Boyd (ca-seaport-executive-corruption-and-oversight).",
+      "source_dossier": "transit_ports_discoveries",
+      "summary": "Federal prosecutors and USDOT OIG investigators have secured multiple fraud convictions and False Claims Act recoveries targeting private concessions, equipment suppliers, and contractor insiders operating around California's rail and seaport infrastructure. In the Northern District of California, former California State Assemblyman Terrence Patrick 'Terry' Goggin (D, 1974–1985), founder and CEO of Metropolitan Coffee and Concession Company LLC (MC2), pleaded guilty in December 2019 to federal money laundering and was sentenced on February 10, 2021 to one year and one day in federal prison and $685,000 in restitution. Goggin admitted soliciting $585,000 from four private equity investors and $100,000 from an individual investor in September 2013 to build Peet's Coffee retail centers at San Francisco's Civic Center and Balboa Park BART stations—misrepresenting MC2's relationship with BART—while immediately diverting nearly all $685,000 to unrelated accounts including his Delaware entity Aegis Atlantic LLC. In a separate BART procurement enforcement action on May 13, 2024, USAO-NDCA announced a $250,000 False Claims Act settlement with a Hayward vendor accused of supplying unapproved network communications equipment for BART. Meanwhile, on the FHWA-funded Port of Long Beach Gerald Desmond Bridge Replacement Project, USDOT OIG and U.S. Secret Service investigators secured a July 21, 2022 guilty plea from Daniel Maquindang, a former equipment-department employee of prime contractor Shimmick Construction Co. Inc., to five counts of federal bank fraud for using company credit cards to route fictitious charges through sham companies and Square point-of-sale accounts into his personal bank account.",
+      "where_money_went": [
+        {
+          "entity": "Terrence Patrick 'Terry' Goggin / Metropolitan Coffee and Concession Co. (MC2) & Aegis Atlantic LLC",
+          "role": "Former CA State Assemblyman and BART station retail concession developer",
+          "amount_note": "Diverted $685,000 solicited for Civic Center & Balboa Park BART Peet's Coffee build-outs; sentenced to 1 yr + 1 day federal prison & $685,000 restitution",
+          "entity_type": "Corruption / Fraud Defendant"
+        },
+        {
+          "entity": "Hayward Network Equipment Vendor (BART Supplier)",
+          "role": "Transit network communications equipment supplier",
+          "amount_note": "Paid $250,000 to settle federal False Claims Act allegations over unapproved equipment supplied to BART (May 2024)",
+          "entity_type": "Private Contractor"
+        },
+        {
+          "entity": "Daniel Maquindang (Former Shimmick Construction Employee)",
+          "role": "Equipment-department employee on FHWA-funded Port of Long Beach Gerald Desmond Bridge Replacement Project",
+          "amount_note": "Pleaded guilty July 21, 2022 to 5 counts of federal bank fraud via sham companies and Square accounts charged to contractor credit cards",
+          "entity_type": "Corruption / Fraud Defendant"
+        }
+      ],
+      "oversight_findings": [
+        "DOJ USAO-NDCA (Feb. 10, 2021) secured a federal prison sentence and $685,000 restitution order against former Assemblyman Terry Goggin for laundering investor funds solicited for BART station retail concessions.",
+        "USDOT OIG (July 21, 2022) documented insider credit-card and sham-vendor embezzlement within a prime contractor on the federally funded Port of Long Beach Gerald Desmond Bridge Replacement Project.",
+        "DOJ USAO-NDCA (May 13, 2024) recovered $250,000 under the False Claims Act after a Bay Area vendor provided unapproved network communications equipment for BART."
+      ],
+      "agency_response": "BART was not charged with wrongdoing in either the Goggin investor-fraud prosecution or the 2024 vendor FCA settlement, and Shimmick Construction was the defrauded employer in the Maquindang bank-fraud case; all three actions underscore the necessity of independent OIG and federal False Claims Act policing across transit and seaport supply chains.",
+      "reforms_status": "All three federal enforcement actions resulted in guilty pleas or civil FCA monetary recovery ($685K restitution ordered; $250K FCA settlement paid; 5-count bank fraud conviction entered).",
+      "sources": [
+        {
+          "title": "Former California State Assemblyman Sentenced To Prison For Money Laundering In Fraud Scheme Involving BART Coffee Shops",
+          "publisher": "U.S. Department of Justice (USAO-NDCA)",
+          "date": "2021-02-10",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/former-california-state-assemblyman-sentenced-prison-money-laundering-fraud-scheme"
+        },
+        {
+          "title": "Former California State Assemblyman Pleads Guilty To Money Laundering In Fraud Scheme Involving BART Coffee Shops",
+          "publisher": "U.S. Department of Justice (USAO-NDCA)",
+          "date": "2019-12-05",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/former-california-state-assemblyman-pleads-guilty-money-laundering-fraud-scheme"
+        },
+        {
+          "title": "Hayward Company To Pay $250,000 To Settle False Claims Act Allegations That It Provided Unapproved Network Communications Equipment For BART",
+          "publisher": "U.S. Department of Justice (USAO-NDCA)",
+          "date": "2024-05-13",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/hayward-company-pay-250000-settle-false-claims-act-allegations-it-provided-unapproved"
+        },
+        {
+          "title": "Former Employee of Gerald Desmond Bridge Replacement Project Contractor Pleaded Guilty to Bank Fraud (Daniel Maquindang)",
+          "publisher": "U.S. Department of Transportation Office of Inspector General (USDOT OIG)",
+          "date": "2022-07-21",
+          "report_id": "",
+          "url": "https://www.oig.dot.gov/library-item/39077"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [
+    {
+      "id": "CA-CORR-TRANS-01",
+      "name": "Clint Gregory (Caltrans District 10 Senior Transportation Engineer Supervisor)",
+      "role": "Former Senior Transportation Engineer Supervisor, Caltrans District 10 (Stockton)",
+      "party": "Nonpartisan / Civil Service",
+      "jurisdiction": "San Joaquin County / Federal (U.S. District Court, Eastern District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted (Guilty plea Aug. 2010 to federal bribery, bid-rigging & contracting fraud; sentenced June 2, 2016 to 6.5 years / 78 months federal prison with obstruction-of-justice finding)",
+      "amount_usd": 1200000,
+      "amount_display": "$1.2M+ confirmed Caltrans loss (phantom invoices, straw bidders & personal airplane parts)",
+      "date": "2016-06-02",
+      "era": "2010–2017",
+      "summary": "Former Caltrans District 10 Senior Transportation Engineer Supervisor Clint Gregory was sentenced on June 2, 2016 to 6.5 years in federal prison after pleading guilty to bribery, bid-rigging, and contracting fraud that cost Caltrans more than $1.2 million. Gregory used his supervisory authority in Stockton to approve fraudulent invoices submitted by primary contractor Infotek Associates and non-performing straw-bidder companies (paid undisclosed commissions), solicited a fictitious invoice to conceal an unlawful purchase of parts for his personal airplane, and obstructed justice by lying to investigators about bribe payments routed to shell-company accounts.",
+      "money_flow": "Caltrans District 10 Contracts -> >$1.2M Fraudulent Invoices Approved by Clint Gregory -> Primary Contractor (Infotek Associates) & Non-Performing Straw-Bidder Firms -> Undisclosed Commissions, Shell-Company Bribe Accounts & Fictitious Invoice for Gregory's Personal Airplane Parts.",
+      "sources": [
+        {
+          "title": "Former Caltrans Employee Sentenced to 6.5 Years in Prison for Bid Rigging and Contracting Fraud",
+          "publisher": "U.S. Department of Justice (USAO-EDCA)",
+          "date": "2016-06-02",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-edca/pr/former-caltrans-employee-sentenced-65-years-prison-bid-rigging-and-contracting-fraud"
+        },
+        {
+          "title": "Caltrans Bribery Case Appears to Grow More Challenging for Walnut Creek Defendants",
+          "publisher": "Walnut Creek Patch",
+          "date": "2010-08-31",
+          "report_id": "",
+          "url": "https://patch.com/california/walnutcreek/caltrans-bribery-case-appears-to-grow-more-challengin5ee5eb4e3d"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-TRANS-02",
+      "name": "Terrence Patrick 'Terry' Goggin (Former California State Assemblyman)",
+      "role": "Former California State Assemblyman (1974–1985) & CEO, Metropolitan Coffee and Concession Co. LLC (MC2)",
+      "party": "Democrat (Former)",
+      "jurisdiction": "San Francisco / Alameda County / Federal (U.S. District Court, Northern District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted (Guilty plea Dec. 4, 2019 to federal money laundering, 18 U.S.C. § 1957; sentenced Feb. 10, 2021 to 1 year and 1 day federal prison, 3 years supervised release & $685,000 restitution)",
+      "amount_usd": 685000,
+      "amount_display": "$685,000 defrauded investor funds & court-ordered restitution (BART station retail scheme)",
+      "date": "2021-02-10",
+      "era": "2018–2026",
+      "summary": "Former California State Assemblyman Terrence Patrick 'Terry' Goggin pleaded guilty to federal money laundering and was sentenced on February 10, 2021 to one year and one day in federal prison and $685,000 in restitution. As founder and CEO of Metropolitan Coffee and Concession Company LLC (MC2), Goggin solicited $585,000 from four private equity investors and $100,000 from an individual investor in September 2013 to build Peet's Coffee retail centers at Civic Center and Balboa Park BART stations—failing to accurately disclose MC2's finances and relationship with BART—while immediately diverting nearly all $685,000 to unrelated accounts including his Delaware entity Aegis Atlantic LLC.",
+      "money_flow": "Private Equity ($585K) & Individual Investor ($100K) for BART Civic Center / Balboa Park Retail Centers -> MC2 Bank Account -> Immediate Diversion by Terry Goggin to Unrelated Business Accounts (incl. Aegis Atlantic LLC) -> $685,000 Federal Restitution.",
+      "sources": [
+        {
+          "title": "Former California State Assemblyman Sentenced To Prison For Money Laundering In Fraud Scheme Involving BART Coffee Shops",
+          "publisher": "U.S. Department of Justice (USAO-NDCA)",
+          "date": "2021-02-10",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/former-california-state-assemblyman-sentenced-prison-money-laundering-fraud-scheme"
+        },
+        {
+          "title": "Former California State Assemblyman Pleads Guilty To Money Laundering In Fraud Scheme Involving BART Coffee Shops",
+          "publisher": "U.S. Department of Justice (USAO-NDCA)",
+          "date": "2019-12-05",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/former-california-state-assemblyman-pleads-guilty-money-laundering-fraud-scheme"
+        }
+      ]
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "ent-sfmta",
+      "name": "San Francisco Municipal Transportation Agency (SFMTA / Muni)",
+      "type": "Public Agency",
+      "role": "Municipal transit and streets authority operating Muni Metro, bus lines, and Central Subway",
+      "exposure_spend_note": "Central Subway (1.7 mi) escalated from $1.578B (2012 FTA FFGA) to ~$1.95B (+$372M, $1.15B/mi, 4+ yrs late) with 1,450+ Tutor Perini change orders and a $146.6M March 2021 settlement.",
+      "political_activity_note": null,
+      "case_ids": [
+        "sfmta-central-subway-overruns"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-octa",
+      "name": "Orange County Transportation Authority (OCTA)",
+      "type": "Public Agency",
+      "role": "County transportation planning, Measure M2 sales-tax administrator, and OC Streetcar builder",
+      "exposure_spend_note": "4.15-mile OC Streetcar escalated from $297.9M (2016) / $407.8M (2018 award) to $649M (+59%–118%, $156M/mi) and slipped 6 years to March 2027 amid Walsh Construction litigation and a June 2025 Orange County Grand Jury audit.",
+      "political_activity_note": null,
+      "case_ids": [
+        "octa-oc-streetcar-overruns-grand-jury"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-sfo-airport",
+      "name": "San Francisco International Airport (SFO)",
+      "type": "Public Agency",
+      "role": "Enterprise department of the City & County of San Francisco operating Northern California's largest commercial airport",
+      "exposure_spend_note": "USDOT OIG Report SC2004038 flagged ~$12.5M in FY 1998–2002 airport revenue diverted to 8 SF city departments; subsequent OIG audits questioned $2.1M in AIP/ARRA grant billings and recovered $809,554 repaid to FAA in Jan. 2015.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-airport-revenue-diversion-dot-oig"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-walsh-construction",
+      "name": "Walsh Construction Company",
+      "type": "Private Contractor",
+      "role": "Prime civil and rail construction contractor for OCTA's OC Streetcar project",
+      "exposure_spend_note": "Awarded $220.5M OC Streetcar construction contract in Sept. 2018; filed active-construction civil lawsuit against OCTA in March 2022 (prompting OCTA cross-complaint) as overall project budget rose to $649M.",
+      "political_activity_note": null,
+      "case_ids": [
+        "octa-oc-streetcar-overruns-grand-jury"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-clint-gregory",
+      "name": "Clint Gregory",
+      "type": "Corruption / Fraud Defendant",
+      "role": "Former Senior Transportation Engineer Supervisor, Caltrans District 10 (Stockton)",
+      "exposure_spend_note": "Sentenced June 2, 2016 to 6.5 years federal prison (USAO-EDCA) for bribery, straw-bidder rigging, and phantom-invoice fraud causing >$1.2M loss to Caltrans.",
+      "political_activity_note": null,
+      "case_ids": [
+        "caltrans-district10-clint-gregory-fraud"
+      ],
+      "corruption_ids": [
+        "CA-CORR-TRANS-01"
+      ]
+    },
+    {
+      "id": "ent-terry-goggin",
+      "name": "Terrence Patrick 'Terry' Goggin",
+      "type": "Corruption / Fraud Defendant",
+      "role": "Former California State Assemblyman (1974–1985) & CEO of Metropolitan Coffee and Concession Co. LLC (MC2)",
+      "exposure_spend_note": "Sentenced Feb. 10, 2021 to 1 year and 1 day federal prison and $685,000 restitution (USAO-NDCA) for laundering investor funds solicited for BART station coffee-shop concessions.",
+      "political_activity_note": "Former Democratic California State Assemblyman (1974–1985).",
+      "case_ids": [
+        "bart-retail-and-port-contractor-federal-fraud"
+      ],
+      "corruption_ids": [
+        "CA-CORR-TRANS-02"
+      ]
+    }
+  ],
+  "new_timeline_events": [
+    {
+      "id": "tl-2004-04-02-sfo-revenue-diversion",
+      "date": "2004-04-02",
+      "year": 2004,
+      "track": "waste",
+      "title": "USDOT OIG Report SC2004038 Flags $12.5M Airport Revenue Diversion at SFO",
+      "amount_display": "$12.5M diverted airport revenue (FY 1998–2002)",
+      "summary": "USDOT OIG finds eight City and County of San Francisco departments diverted ~$12.5M in San Francisco International Airport revenues through duplicate indirect charges, unsupported costs, and inconsistent direct-service allocations.",
+      "linked_case_ids": [
+        "ca-airport-revenue-diversion-dot-oig"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.oig.dot.gov/library-item/30158",
+      "source_label": "USDOT OIG Report SC2004038 (Apr 2, 2004)"
+    },
+    {
+      "id": "tl-2014-04-09-lax-dot-oig-audit",
+      "date": "2014-04-09",
+      "year": 2014,
+      "track": "waste",
+      "title": "USDOT OIG Flags $49M LAX/LAWA Financial Reporting Discrepancies & Unauthorized LAPD Airport Charges",
+      "amount_display": "$49M FAA reporting discrepancies & $192K unauthorized LAPD charges",
+      "summary": "USDOT OIG finds FAA oversight of LAX revenue use inadequate, documenting ~$49M in discrepancies between LAWA's statutory FAA financial filings and internal books, $192K spent on unauthorized LAPD personnel, and below-market land leases.",
+      "linked_case_ids": [
+        "ca-airport-revenue-diversion-dot-oig"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.oig.dot.gov/library-item/28688",
+      "source_label": "USDOT OIG Report AV-2014-039 (Apr 9, 2014)"
+    },
+    {
+      "id": "tl-2016-06-02-caltrans-clint-gregory",
+      "date": "2016-06-02",
+      "year": 2016,
+      "track": "fraud",
+      "title": "Former Caltrans District 10 Senior Engineer Clint Gregory Sentenced to 6.5 Years in $1.2M+ Bid-Rigging Fraud",
+      "amount_display": "$1.2M+ confirmed Caltrans loss (78 months federal prison)",
+      "summary": "Federal court sentences former Caltrans Stockton Senior Transportation Engineer Supervisor Clint Gregory to 6.5 years in prison for rigging contracts with Infotek Associates and straw bidders, approving phantom invoices, and concealing personal airplane-parts purchases.",
+      "linked_case_ids": [
+        "caltrans-district10-clint-gregory-fraud"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-TRANS-01"
+      ],
+      "source_url": "https://www.justice.gov/usao-edca/pr/former-caltrans-employee-sentenced-65-years-prison-bid-rigging-and-contracting-fraud",
+      "source_label": "DOJ USAO-EDCA Press Release (Jun 2, 2016)"
+    },
+    {
+      "id": "tl-2018-09-20-hcd-csa-2018-037",
+      "date": "2018-09-20",
+      "year": 2018,
+      "track": "waste",
+      "title": "State Auditor Report 2018-037 Flags $1.69B in Unmonitored HCD Housing Bond Grants & Statutory Admin-Cap Overages",
+      "amount_display": "$1.69B inadequately monitored bond grants & ~$6.5M projected admin-cap overage",
+      "summary": "In its fifth consecutive housing-bond audit, the State Auditor finds HCD left four grant-based Prop 46/1C bond programs ($1.69B across IIG, CalHome, Farmworker Housing, and BEGIN) unmonitored or at 52.5% report compliance while exceeding the 5% statutory administrative cap.",
+      "linked_case_ids": [
+        "hcd-housing-bond-monitoring-csa-2018-037"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://information.auditor.ca.gov/reports/2018-037/sections.html",
+      "source_label": "CA State Auditor Report 2018-037 (Sep 20, 2018)"
+    },
+    {
+      "id": "tl-2021-03-02-sfmta-central-subway-settlement",
+      "date": "2021-03-02",
+      "year": 2021,
+      "track": "waste",
+      "title": "SFMTA Approves $146.6M Tutor Perini Settlement as Central Subway Climbs Toward $1.95B",
+      "amount_display": "$146.6M settlement ($303.6M cumulative Tutor Perini increases; $1.95B total)",
+      "summary": "SFMTA Board approves $146.6M in contract modifications ($93.6M + $53M) to resolve 1,450+ change orders with Tutor Perini on the 1.7-mile Central Subway, which opened in 2022–2023 at ~$1.95B (+$372M over its 2012 FTA baseline).",
+      "linked_case_ids": [
+        "sfmta-central-subway-overruns"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://investors.tutorperini.com/press-releases/press-release-details/2021/Tutor-Perini-Provides-Update-on-Recent-Settlement-Related-to-the-SFMTA-Central-Subway-Project/default.aspx",
+      "source_label": "Tutor Perini / SFMTA Settlement Release (Mar 9, 2021)"
+    },
+    {
+      "id": "tl-2025-06-01-oc-grand-jury-streetcar",
+      "date": "2025-06-01",
+      "year": 2025,
+      "track": "waste",
+      "title": "Orange County Grand Jury Audits $649M OC Streetcar Overrun & Six-Year Delay",
+      "amount_display": "$649M total cost (+$241M over 2018 award; $156M/mile; 6 yrs late)",
+      "summary": "Orange County Grand Jury report documents OC Streetcar's surge from $407.8M (2018 award) to $649M, active litigation with Walsh Construction, unmitigated downtown Santa Ana merchant disruptions, and schedule slips to March 2027.",
+      "linked_case_ids": [
+        "octa-oc-streetcar-overruns-grand-jury"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.ocgrandjury.org/sites/jury/files/2025-06/OCTA_It_Takes_a_Lot_to-Keep_Us_Moving_0.pdf",
+      "source_label": "Orange County Grand Jury Report (Jun 2025)"
+    }
+  ],
+  "new_forensic_discoveries": [
+    {
+      "id": "fd-ca-urban-rail-cost-per-mile",
+      "module": "longitudinal_26yr",
+      "kicker": "California Urban Rail Cost-Per-Mile Benchmark • 7 Major Projects",
+      "stat_display": "+$19.32B Overrun (+85.3%) • $1.08B–$4.13B/Mi Underground",
+      "title": "California's 7 Major Urban Rail Projects Escalated +$19.32B (+85.3%) Over Baseline — With Underground Lines Reaching $1.08B–$4.13B Per Mile",
+      "summary": "Cross-project benchmarking across 7 primary-source-verified California urban rail builds—BART Silicon Valley Phase II (6.0 mi: $4.70B → $15.70B, $2.62B/mi), Transbay Phase 2 / The Portal (2.0 mi alignment: $3.90B → $8.25B, $4.13B/mi), LA Metro D Line (9.0 mi: $8.20B → $9.70B, $1.08B/mi), LAX Automated People Mover (2.25 mi: $1.90B → $3.30B, $1.47B/mi), SFMTA Central Subway (1.7 mi: $1.578B → $1.95B, $1.15B/mi), OCTA OC Streetcar (4.15 mi: $0.408B → $0.649B, $156.4M/mi), and Caltrain Electrification PCEP (51.0 mi: $1.98B → $2.44B, $47.8M/mi)—shows combined costs jumped from $22.67B at baseline to $41.99B (+$19.32B, +85.3%). Grade-separated/tunneled California builds now average $1.08B–$4.13B per mile versus $47.8M/mi for existing-corridor electrification, driven by bespoke deep-bore stations, utility-relocation disputes, and multi-hundred-million-dollar contractor claim settlements.",
+      "ethics_tag": "Capital Cost Escalation Benchmark (Not Fraud — Distinct From Criminal Corruption)",
+      "source_url": "https://www.enr.com/articles/64419-california-funds-750m-for-825b-san-francisco-rail-extension",
+      "source_label": "FTA FFGA, VTA, TJPA/ENR, LA Metro, LAWA, SFMTA, OCTA & Caltrain Records (2012–2026)"
+    },
+    {
+      "id": "fd-hcd-housing-bond-oversight-split",
+      "module": "hidden_blindspots",
+      "kicker": "Housing Bond Monitoring Bifurcation • CSA 2018-037 ($3.40B Audited)",
+      "stat_display": "97.5% Loan Compliance vs. 52.5% / 0% Grant Monitoring",
+      "title": "HCD Monitored 97.5% of Loan-Based Housing Bonds ($1.71B) — While Leaving $1.69B in Grant-Based Bond Programs Unmonitored or at 52.5% Compliance",
+      "summary": "Quantitative audit extraction from California State Auditor Report 2018-037 Table 2 ($3.404B audited across 8 Prop 46 and Prop 1C housing-bond programs) reveals a sharp structural oversight divide: HCD collected 115 of 118 required reports (97.5%) and performed 100% risk-based site visits across its 4 loan-based multifamily programs ($1.713B, 50.3% of audited funds), but left 4 grant-based programs ($1.692B, 49.7%) severely under-monitored—with zero formal monitoring procedures for $790M Infill Incentive Grants and single-family Farmworker grants ($290M total program), and only 32 of 61 required reports (52.5%) and zero site visits (2014–2018) for $505.5M CalHome and $106.1M BEGIN. Simultaneously, HCD projected exceeding the 5% statutory admin cap by ~$6.5M (6% across ~$630M)—a structural governance gap as California scales into $11.25B in newly approved November 2026 Prop 1 housing bonds.",
+      "ethics_tag": "Structural Oversight Gap (Audit Compliance Deficiency, Not Criminal Fraud)",
+      "source_url": "https://information.auditor.ca.gov/reports/2018-037/sections.html",
+      "source_label": "California State Auditor Report 2018-037 (Table 2, Sep 20, 2018)"
+    }
+  ]
+}

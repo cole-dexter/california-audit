@@ -12,20 +12,20 @@
 | `taxonomy` | 6 | Strictly separated classification buckets |
 | `headline_metrics` | 6 | Non-overlapping editorial KPI cards |
 | `budget_context.historical_budget_2000_2026` | 27 | 27 fiscal years (`FY 2000-01` → `FY 2026-27`) + 8-yr detailed `historical_budgets` |
-| `cases` | 106 | Deduplicated audit cases (31 Phase 1 + 6 Phase 2 local + 17 Phase 4 historical + 18 Phase 5 + 12 Phase 6 + 22 Phase 7; every case carries `era`) |
+| `cases` | 134 | Deduplicated audit cases (31 Phase 1 + 6 Phase 2 local + 17 Phase 4 historical + 18 Phase 5 + 12 Phase 6 + 22 Phase 7; every case carries `era`) |
 | `regions` | 8 | California county & regional audit profiles with computed `case_count` & `corruption_count` |
 | `sankey_views` | 4 | Flow-conserved 3-column diagrams (`overview`, `fraud`, `waste`, `politics`) |
-| `politics.corruption_cases` | 48 | Bipartisan & nonpartisan convictions, guilty pleas, pending indictments & FPPC fines (13 Phase 1 + 8 Phase 4 + 7 Phase 5 + 7 Phase 6 + 13 Phase 7; every case carries `era`) |
+| `politics.corruption_cases` | 59 | Bipartisan & nonpartisan convictions, guilty pleas, pending indictments & FPPC fines (13 Phase 1 + 8 Phase 4 + 7 Phase 5 + 7 Phase 6 + 13 Phase 7; every case carries `era`) |
 | `politics.top_lobbying_spenders` | 16 | 1 statewide aggregate (`is_aggregate: true`) + 15 entities/groups |
 | `politics.ballot_measure_spending` | 11 | Major California propositions (2020–2026) |
 | `politics.recipient_ecosystems` | 6 | Public-contract & legal political feedback ecosystems |
 | `politics.election_2026_money` | 8 / 7 | 8 gubernatorial candidates, 7 major gubernatorial IE committees, CDP vs. CAGOP, $1B+ ballot spend |
 | `politics.top_pacs_ies` | 12 | Top California PACs & Independent Expenditure coalitions (`legal_political`) |
 | `politics.vendor_political_matrix` | 12 | Major state contractors cross-referenced with contracts, audits & legal political footprint |
-| `timeline_events` | 65 | Chronological audit/politics/reform milestones (`2001-12-20` → `2026-12-22`) |
+| `timeline_events` | 94 | Chronological audit/politics/reform milestones (`2001-12-20` → `2026-12-22`) |
 | `network_graph` | 40 / 68 | Verified relationship explorer graph (40 nodes across 5 groups, 68 edges across 4 types) |
-| `forensic_lab.featured_discoveries` | 12 | Curated cross-module top discoveries (`nonprofit_990`, `payroll_it`, `political_nexus`, `longitudinal_26yr`, `hidden_blindspots`) |
-| `forensic_lab` (all module discoveries) | 27 | 6 Nonprofit 990 + 5 Payroll/IT/Backlog + 5 Political Nexus + 6 Longitudinal 26-Yr + 5 Hidden Blind Spots headline discoveries |
+| `forensic_lab.featured_discoveries` | 20 | Curated cross-module top discoveries (`nonprofit_990`, `payroll_it`, `political_nexus`, `longitudinal_26yr`, `hidden_blindspots`) |
+| `forensic_lab` (all module discoveries) | 35 | 6 Nonprofit 990 + 5 Payroll/IT/Backlog + 5 Political Nexus + 6 Longitudinal 26-Yr + 5 Hidden Blind Spots headline discoveries |
 | `forensic_lab.nonprofit_990.organizations` | 16 | 14 major CA homelessness nonprofits + 2 DOJ-verified criminal fraud comparators |
 | `forensic_lab.payroll_and_it.it_overrun_portfolio` | 12 | 12 major CA IT projects (+$3.63B overruns, 55 yrs slip) + 7 vendor-concentration rows |
 | `forensic_lab.payroll_and_it.overtime_outliers` | 14 | 14 verified 2024–2025 public payroll OT outliers + 7 agency benchmarks + 148 CSA open recs |
@@ -36,11 +36,11 @@
 | `forensic_lab.longitudinal_26yr.local_high_risk_watchlist` | 12 | 12 under-reported CSA Local High-Risk cities, enclaves & special districts (3 cross-linked to `cases[]`) |
 | `forensic_lab.hidden_blindspots.cab_bond_multiples.districts` | 8 | 8 pre-AB 182 CA school CAB districts ($146.56M → $1.405B; 9.59x weighted multiple) + charter authorizer outliers |
 | `forensic_lab.hidden_blindspots.healthcare_fraud_waves.waves` | 5 | 5 chronological CA healthcare fraud migration waves (2006–2026) + DHCS -57% staffing dilution |
-| `entity_directory` | 87 | Cross-linked agencies, contractors, interest groups & defendants (incl. 8 Phase 4 + 10 Phase 5 + 10 Phase 6 + 10 Phase 7 actors) |
+| `entity_directory` | 112 | Cross-linked agencies, contractors, interest groups & defendants (incl. 8 Phase 4 + 10 Phase 5 + 10 Phase 6 + 10 Phase 7 actors) |
 | `oversight_and_reforms.high_risk_list.items` | 8 | Active CA State Auditor High-Risk designations (Dec 2025–Oct 2026) |
 | `oversight_and_reforms.oversight_bodies` | 7 | State & federal oversight institutions |
 | `oversight_and_reforms.reforms_tracker` | 11 | Enacted, in-progress & proposed accountability reforms |
-| `all_sources` | 846 | Recursively harvested, deduplicated source URLs (`https://`) |
+| `all_sources` | 961 | Recursively harvested, deduplicated source URLs (`https://`) |
 
 ---
 
@@ -52,16 +52,16 @@ interface AuditDataset {
   taxonomy: TaxonomyItem[];             // 6 items
   headline_metrics: HeadlineMetric[];   // 6 non-overlapping KPI cards
   budget_context: BudgetContext;        // 8-yr detailed historical_budgets + 27-yr historical_budget_2000_2026
-  cases: AuditCase[];                   // 106 deduplicated cases (28 keys incl. era)
+  cases: AuditCase[];                   // 134 deduplicated cases (28 keys incl. era)
   regions: RegionProfile[];             // 8 California regions
   sankey_views: Record<'overview' | 'fraud' | 'waste' | 'politics', SankeyView>;
-  politics: PoliticsSection;            // 48 corruption cases (incl. era) + lobbying/ballots/2026/PACs/vendors
-  timeline_events: TimelineEvent[];     // 65 chronological milestones (2001-12-20..2026-12-22)
+  politics: PoliticsSection;            // 59 corruption cases (incl. era) + lobbying/ballots/2026/PACs/vendors
+  timeline_events: TimelineEvent[];     // 94 chronological milestones (2001-12-20..2026-12-22)
   network_graph: NetworkGraph;          // 40 nodes, 68 typed edges
-  entity_directory: EntityRecord[];     // 87 cross-linked entities
+  entity_directory: EntityRecord[];     // 112 cross-linked entities
   oversight_and_reforms: OversightAndReforms;
-  forensic_lab: ForensicLab;            // 5 forensic modules (27 module findings, 12 featured)
-  all_sources: SourceRecord[];          // 846 unique source URLs
+  forensic_lab: ForensicLab;            // 5 forensic modules (35 module findings, 20 featured)
+  all_sources: SourceRecord[];          // 961 unique source URLs
 }
 ```
 
@@ -80,11 +80,11 @@ interface AuditDataset {
 
 | `id` | `label` | `color_key` | `badge_tone` | Cases in `cases[]` |
 | --- | --- | --- | --- | ---: |
-| `confirmed_fraud` | Confirmed Criminal Fraud | `crimson` | `danger` | 36 |
+| `confirmed_fraud` | Confirmed Criminal Fraud | `crimson` | `danger` | 45 |
 | `estimated_fraud` | Estimated / Suspected Fraud | `amber` | `warning` | 7 |
-| `improper_payments` | Improper Payments & Error Exposure | `ochre` | `caution` | 11 |
-| `unverified_spending` | Unverified / Unaccounted Outcomes | `slate` | `neutral` | 23 |
-| `cost_overruns` | Cost Overruns & Scrapped Projects | `cobalt` | `info` | 29 |
+| `improper_payments` | Improper Payments & Error Exposure | `ochre` | `caution` | 15 |
+| `unverified_spending` | Unverified / Unaccounted Outcomes | `slate` | `neutral` | 31 |
+| `cost_overruns` | Cost Overruns & Scrapped Projects | `cobalt` | `info` | 36 |
 | `legal_political` | Legal Political & Lobbying Flows | `teal` | `accent` | 0 (in `politics`) |
 
 ---
@@ -115,7 +115,7 @@ Fields: `{ id, label, value_display, sublabel, taxonomy_id, context_note, source
 
 ---
 
-## 5. `cases` (106 Deduplicated Audit Cases)
+## 5. `cases` (134 Deduplicated Audit Cases)
 
 Includes 31 Phase 1 cases, 6 Phase 2 regional/local cases (`04_county_regional_audits.json`), 17 Phase 4 historical 2000–2017 cases (`10` & `11`), 18 Phase 5 hidden scandals (`13`, `14`, `15`), 12 Phase 6 climate/wildfire/cannabis & local/housing/transit scandals (`17` & `18`), and 22 Phase 7 ports/airports/transit/tax, UC/CSU/State Bar/CalVet, foster/childcare/DSH/WIC-SNAP, and municipal/sheriff/Chapter 9 bankruptcy dossiers (`19`–`22`). Every case carries all **28 standard keys**, including the normalized `era` field (`"2000–2009"` | `"2010–2017"` | `"2018–2026"`).
 
@@ -123,20 +123,20 @@ Includes 31 Phase 1 cases, 6 Phase 2 regional/local cases (`04_county_regional_a
 
 | `era` | `cases[]` | `politics.corruption_cases[]` |
 | --- | ---: | ---: |
-| `2000–2009` | 8 | 5 |
-| `2010–2017` | 31 | 11 |
-| `2018–2026` | 67 | 32 |
+| `2000–2009` | 9 | 5 |
+| `2010–2017` | 42 | 17 |
+| `2018–2026` | 83 | 37 |
 
 ### Domain Distribution
 
 | `domain` | Count |
 | --- | ---: |
-| `Corrections & Utilities` | 11 |
-| `Fraud & Improper Payments` | 40 |
+| `Corrections & Utilities` | 20 |
+| `Fraud & Improper Payments` | 49 |
 | `Healthcare & Public Benefits` | 13 |
-| `Homelessness & Housing` | 7 |
-| `IT & Procurement` | 16 |
-| `Infrastructure & Transit` | 19 |
+| `Homelessness & Housing` | 8 |
+| `IT & Procurement` | 18 |
+| `Infrastructure & Transit` | 26 |
 
 ### Integrity Flags on `cases[]`
 - `era`: normalized string (`"2000–2009"` | `"2010–2017"` | `"2018–2026"`) on every case and corruption case.
@@ -203,14 +203,14 @@ Includes 31 Phase 1 cases, 6 Phase 2 regional/local cases (`04_county_regional_a
 
 | `id` | `short_name` | `top_taxonomy_id` | `case_count` | `corruption_count` |
 | --- | --- | --- | ---: | ---: |
-| `los-angeles` | Los Angeles | `unverified_spending` | 40 | 20 |
-| `san-francisco` | San Francisco | `unverified_spending` | 16 | 7 |
-| `alameda-east-bay` | Alameda / East Bay | `confirmed_fraud` | 14 | 2 |
-| `orange-county` | Orange County | `confirmed_fraud` | 12 | 4 |
-| `san-diego` | San Diego | `cost_overruns` | 14 | 3 |
-| `sacramento-capitol` | Sacramento / Capitol | `cost_overruns` | 31 | 8 |
-| `central-valley` | Central Valley | `cost_overruns` | 11 | 4 |
-| `inland-empire-statewide` | Inland Empire & Rural | `confirmed_fraud` | 31 | 5 |
+| `los-angeles` | Los Angeles | `unverified_spending` | 51 | 23 |
+| `san-francisco` | San Francisco | `unverified_spending` | 20 | 10 |
+| `alameda-east-bay` | Alameda / East Bay | `confirmed_fraud` | 18 | 5 |
+| `orange-county` | Orange County | `confirmed_fraud` | 14 | 4 |
+| `san-diego` | San Diego | `cost_overruns` | 15 | 4 |
+| `sacramento-capitol` | Sacramento / Capitol | `cost_overruns` | 39 | 9 |
+| `central-valley` | Central Valley | `cost_overruns` | 14 | 6 |
+| `inland-empire-statewide` | Inland Empire & Rural | `confirmed_fraud` | 42 | 5 |
 
 ### Sample Region Record
 
@@ -267,7 +267,18 @@ Includes 31 Phase 1 cases, 6 Phase 2 regional/local cases (`04_county_regional_a
     "state-bar-ca-girardi-regulatory-failure",
     "calvet-veterans-homes-and-west-la-va-land-use",
     "ca-foster-care-strtp-dcfs-contracting-audits",
-    "ca-wic-snap-retailer-nutrition-fraud"
+    "ca-wic-snap-retailer-nutrition-fraud",
+    "montebello-usd-governance-bond-shredding-audit",
+    "ca-k12-state-emergency-bailout-receiverships",
+    "socalgas-aliso-canyon-methane-blowout-oversight",
+    "calgem-orphan-idle-oil-well-bonding-deficit",
+    "ca-airport-revenue-diversion-dot-oig",
+    "bart-retail-and-port-contractor-federal-fraud",
+    "la-city-county-liability-settlement-surge",
+    "la-county-ab218-4-8b-juvenile-settlement-fraud-probe",
+    "lasd-baca-tanaka-federal-jail-obstruction",
+    "city-of-vernon-malkenhorst-pension-spiking-audit",
+    "pasadena-underground-utility-fund-embezzlement"
   ],
   "linked_corruption_ids": [
     "CA-CORR-02",
@@ -289,10 +300,13 @@ Includes 31 Phase 1 cases, 6 Phase 2 regional/local cases (`04_county_regional_a
     "CA-CORR-LOC-04",
     "CA-CORR-PORT-01",
     "CA-CORR-BAR-01",
-    "CA-CORR-EDU-04"
+    "CA-CORR-EDU-04",
+    "CA-CORR-JUST-01",
+    "CA-CORR-JUST-03",
+    "CA-CORR-JUST-05"
   ],
-  "case_count": 40,
-  "corruption_count": 20,
+  "case_count": 51,
+  "corruption_count": 23,
   "key_entities": [
     "Los Angeles County Board of Supervisors & CEO",
     "City of Los Angeles & LA City Controller",
@@ -366,7 +380,7 @@ All 4 Sankey views are **strictly acyclic and 100% flow-conserved** (`col 0 → 
 
 ## 8. `politics` (Phase 1 + Phase 2 Additions)
 
-- `corruption_cases` (48 items): status buckets — `Convicted / Sentenced`: 43, `FPPC Civil Fine`: 1, `Guilty Plea`: 3, `Pending Indictment`: 1
+- `corruption_cases` (59 items): status buckets — `Convicted / Sentenced`: 54, `FPPC Civil Fine`: 1, `Guilty Plea`: 3, `Pending Indictment`: 1
 - `top_lobbying_spenders` (16 items): **NOTE:** Filter `!item.is_aggregate` before plotting individual spender bars (`is_aggregate: true` marks the `$1.025B` statewide total; `is_collective: true` marks Local & Regional Governments' `$55M+` collective figure).
 - `ballot_measure_spending` (11 items): sorted descending by `total_spent_usd`; includes `outcome_bucket` (`"Passed"` | `"Defeated"`).
 - `behested_payments`: `{ category, taxonomy_id, overview, verified_totals, notable_examples, watchdog_critique, official_defense, sources }`
@@ -512,9 +526,9 @@ All 4 Sankey views are **strictly acyclic and 100% flow-conserved** (`col 0 → 
 
 ---
 
-## 9. `timeline_events` (65 Chronological Milestones)
+## 9. `timeline_events` (94 Chronological Milestones)
 
-Strictly sorted chronologically (`2001-12-20` → `2026-12-22`). Tracks: `fraud` (13), `politics` (12), `reforms` (14), `waste` (26).
+Strictly sorted chronologically (`2001-12-20` → `2026-12-22`). Tracks: `fraud` (23), `politics` (14), `reforms` (15), `waste` (42).
 
 ```json
 {
@@ -591,7 +605,7 @@ Merges five reproducible Python forensic analyses (`scripts/forensic_990_audit.p
 ### Top-Level `forensic_lab` Shape
 
 - `summary`: `{ title, subtitle, scripts[5], ethics_notice }`
-- `featured_discoveries` (12 curated items): `{ id, module ('nonprofit_990'|'payroll_it'|'political_nexus'|'longitudinal_26yr'|'hidden_blindspots'), kicker, stat_display, title, summary, ethics_tag, source_url, source_label }`
+- `featured_discoveries` (20 curated items): `{ id, module ('nonprofit_990'|'payroll_it'|'political_nexus'|'longitudinal_26yr'|'hidden_blindspots'), kicker, stat_display, title, summary, ethics_tag, source_url, source_label }`
 - `nonprofit_990`: `{ metadata, headline_metrics, headline_discoveries[6], fraud_vs_legitimate_forensic_matrix, rankings, organizations[16], methodology_and_ethics_disclaimer }`
 - `payroll_and_it`: `{ metadata, headline_discoveries[5], overtime_summary_stats, overtime_outliers[14], agency_overtime_benchmarks[7], it_portfolio_summary_stats, it_overrun_portfolio[12], vendor_concentration_summary[7], unimplemented_audits, methodology_and_ethics_disclaimer }`
 - `political_nexus`: `{ metadata, headline_discoveries[5], scale_leverage_comparisons[10], behested_overlaps (summary_metrics + fppc_systemic_disclosure_audit + bipartisan_and_additional_verified_context + records[14]), multi_domain_summary, multi_domain_actors[16], methodology_and_ethics_disclaimer }`
@@ -1037,9 +1051,9 @@ Exact fields on each org: `id`, `name`, `ein`, `city`, `region`, `cohort`, `acco
 
 ---
 
-## 12. `entity_directory` (87 Cross-Audit Entities)
+## 12. `entity_directory` (112 Cross-Audit Entities)
 
-Entity types: `Corruption / Fraud Defendant` (14), `Interest Group & Utility` (11), `Private Contractor` (20), `Public Agency` (42)
+Entity types: `Corruption / Fraud Defendant` (23), `Interest Group & Utility` (11), `Private Contractor` (22), `Public Agency` (56)
 
 ```json
 {
@@ -1072,8 +1086,8 @@ Entity types: `Corruption / Fraud Defendant` (14), `Interest Group & Utility` (1
 
 ---
 
-## 14. `all_sources` (846 Deduplicated Primary Sources)
+## 14. `all_sources` (961 Deduplicated Primary Sources)
 
 Fields: `{ id, title, publisher, date, report_id, url, category }`
-Category distribution: `Budget & Oversight` (19), `Forensic Lab` (121), `Fraud & Improper Payments` (266), `Politics & Corruption` (147), `Regional & County Audits` (54), `Waste & Cost Overruns` (239).
+Category distribution: `Budget & Oversight` (19), `Forensic Lab` (121), `Fraud & Improper Payments` (318), `Politics & Corruption` (149), `Regional & County Audits` (54), `Waste & Cost Overruns` (300).
 Recursively harvested from all Phase 1–7 dossiers (including inline URLs); every URL is validated (`https://` or `http://`) with clean RFC 3986 encoding (zero unencoded apostrophes or spaces, zero `file://`).

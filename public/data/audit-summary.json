@@ -7,10 +7,10 @@
   "license": "CC-BY-4.0 (data) / MIT (code)",
   "non_additive_warning": "DO NOT sum dollar figures across categories, eras, regions, or cases into a single headline total. Specifically: (1) EDD prison-inmate claims ($400M–$810M) are a subset of EDD pandemic UI fraud ($20.0B–$32.6B); (2) Private-insurer fraud schemes (e.g., $1.6B EKRA portion of the Oct 2026 LA healthcare takedown; private/employer-insured workers' comp lien rings) are explicitly separated from California public-program totals; (3) High-Speed Rail ($126.1B–$231.3B), Delta Conveyance ($20.1B), and pre-AB 182 school CAB repayment schedules ($1.405B) are multi-decade capital/debt figures rather than single-year stolen funds; (4) Regional & local audits (LAHSA, SF HSH, CalOptima, Sacramento/San Diego homelessness) include state/federal pass-through grants counted in statewide portfolios; (5) Improper payment rates (CMS PERM, CalFresh PER) and unverified outcomes are not equivalent to proven criminal theft; and (6) Historical 2000–2017 cases are reported in nominal dollars of their respective eras alongside 2018–2026 audits.",
   "stats": {
-    "total_cases": 106,
+    "total_cases": 134,
     "regions": 8,
-    "timeline_events": 65,
-    "corruption_cases": 48,
+    "timeline_events": 94,
+    "corruption_cases": 59,
     "fiscal_years_tracked": 27,
     "failure_playbooks": 6,
     "local_high_risk_entities": 12,
@@ -22,7 +22,7 @@
     "network_edges": 68,
     "high_risk_areas": 8,
     "reforms": 11,
-    "forensic_discoveries": 27,
+    "forensic_discoveries": 35,
     "cab_districts_analyzed": 8,
     "healthcare_fraud_waves": 5,
     "nonprofit_990_orgs": 16,
@@ -30,7 +30,7 @@
     "overtime_outliers": 14,
     "behested_overlaps": 14,
     "multi_domain_actors": 16,
-    "unique_sources": 846
+    "unique_sources": 961
   },
   "headline_metrics": [
     {
@@ -145,7 +145,7 @@
     },
     {
       "url": "https://california.co-dex.io/forensics",
-      "description": "Original Forensic Discoveries Lab — 6 Tabs (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots)"
+      "description": "Original Forensic Discoveries Lab — 35 Discoveries Across 6 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots & Wave 8 Cross-Sector)"
     },
     {
       "url": "https://california.co-dex.io/money",
@@ -153,19 +153,19 @@
     },
     {
       "url": "https://california.co-dex.io/cases",
-      "description": "Cases & Ledger — 106 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
+      "description": "Cases & Ledger — 134 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
     },
     {
       "url": "https://california.co-dex.io/regions",
-      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 65-Milestone Chronology (2001–2026)"
+      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 94-Milestone Chronology (2001–2026)"
     },
     {
       "url": "https://california.co-dex.io/politics",
-      "description": "Politicians & Power — 48 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 87 Entities"
+      "description": "Politicians & Power — 59 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 112 Entities"
     },
     {
       "url": "https://california.co-dex.io/oversight",
-      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 846 Verified Primary Source URLs"
+      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 961 Verified Primary Source URLs"
     }
   ],
   "cases_index": [
@@ -1546,6 +1546,370 @@
       "amount_high_usd": 3570793,
       "is_subset": false,
       "url": "https://california.co-dex.io/cases?case=slo-county-hill-dayspring-cannabis-bribery"
+    },
+    {
+      "id": "ca-ucpath-payroll-it-overrun",
+      "title": "University of California UCPath Systemwide Payroll & HR IT Overrun ($170M/$306M → $942M+, CSA 2016-125.2)",
+      "era": "2010–2017",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "cost_overruns",
+      "agency": "University of California Office of the President (UCOP) / UC Board of Regents",
+      "amount_display": "+$334M to +$636M cost overrun ($306M all-in estimate → $942M+ full cost; $753M promised savings unrealized)",
+      "amount_low_usd": 334000000,
+      "amount_high_usd": 636000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-ucpath-payroll-it-overrun"
+    },
+    {
+      "id": "ca-lcff-supplemental-concentration-oversight-gap",
+      "title": "K–12 Local Control Funding Formula (LCFF) Supplemental & Concentration Grant Oversight Breakdown (CSA 2019-101)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California Department of Education (CDE) / State Board of Education / Local School Districts",
+      "amount_display": "$320.6M misclassified in 3 audited districts; ~$9.0B/yr statewide supplemental & concentration funds without mandatory expenditure tracking",
+      "amount_low_usd": 320600000,
+      "amount_high_usd": 9000000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-lcff-supplemental-concentration-oversight-gap"
+    },
+    {
+      "id": "ca-calbright-college-startup-outcomes-audit",
+      "title": "Calbright College (California Online Community College) $175M Start-Up Spending Without Strategy & Early Completion Deficit (CSA 2020-104 & LAO)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Calbright College / California Community Colleges Board of Governors",
+      "amount_display": "$28M spent by Jan. 2021 yielding 12 Year-1 graduates ($2.33M/grad); $175M 7-year state allocation without a detailed spending plan",
+      "amount_low_usd": 28000000,
+      "amount_high_usd": 175000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-calbright-college-startup-outcomes-audit"
+    },
+    {
+      "id": "ca-k12-inc-cava-virtual-charter-settlement",
+      "title": "K12 Inc. (Stride) & California Virtual Academies (CAVA) $168.5M False Claims Act & Attorney General Settlement (2016)",
+      "era": "2010–2017",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "California Attorney General (Bureau of Children's Justice) / California Department of Education / 14 CAVA Nonprofit Charters",
+      "amount_display": "$168.5M civil settlement ($160M debt relief to 14 nonprofit CAVA charters + $8.5M cash payment)",
+      "amount_low_usd": 8500000,
+      "amount_high_usd": 168500000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-k12-inc-cava-virtual-charter-settlement"
+    },
+    {
+      "id": "smcccd-galatolo-nunez-corruption-and-settlement",
+      "title": "San Mateo County Community College District (SMCCCD) Executive Perjury/Tax-Fraud Convictions, Political Misuse Pleas & $20M Contractor Settlement (2018–2026)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "San Mateo County Community College District (SMCCCD) / San Mateo County District Attorney",
+      "amount_display": "$20.0M civil recovery from 4 construction firms (June 2026) + 8 felony convictions (Galatolo) & 2 felony pleas (Nuñez)",
+      "amount_low_usd": 2300000,
+      "amount_high_usd": 20000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=smcccd-galatolo-nunez-corruption-and-settlement"
+    },
+    {
+      "id": "ca-k12-state-emergency-bailout-receiverships",
+      "title": "California K–12 School District State Emergency Bailout Loans & Multi-Decade Receiverships (Oakland, Vallejo, Inglewood & Plumas USD, 2000–2026)",
+      "era": "2000–2009",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "agency": "California Department of Education (CDE) / FCMAT / Oakland USD / Vallejo City USD / Inglewood USD / Plumas USD",
+      "amount_display": "$213.1M drawn post-2000 ($268.9M total 1990–2026 across 10 districts; +$62.9M interest/refi surcharge on 8 retired loans)",
+      "amount_low_usd": 213100000,
+      "amount_high_usd": 268876259,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-k12-state-emergency-bailout-receiverships"
+    },
+    {
+      "id": "montebello-usd-governance-bond-shredding-audit",
+      "title": "Montebello Unified School District (MUSD) Fiscal Distress, $100M+ Bond Oversight Breakdown & Audit Document Shredding (CSA 2017-104)",
+      "era": "2010–2017",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Montebello Unified School District / Los Angeles County Office of Education (LACOE)",
+      "amount_display": "$100M+ in unmonitored school bond funds; $33.4M fiscal stabilization cuts; verified document shredding during state audit",
+      "amount_low_usd": 33400000,
+      "amount_high_usd": 100000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=montebello-usd-governance-bond-shredding-audit"
+    },
+    {
+      "id": "cpuc-energy-efficiency-portfolio-oversight-2025",
+      "title": "CPUC Ratepayer-Funded Energy Efficiency Portfolios: $7.41B Spent With Rarely Cost-Effective Results & $387M Single-Year Overcollection Gap (CSA 2023-127, 2012–2025)",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California Public Utilities Commission (CPUC) / Big-4 IOUs (PG&E, SCE, SDG&E, SoCalGas)",
+      "amount_display": "$7.41B spent (2012–2022) + ~$1.0B CalSHAPE ($387M unspent/overcollected in 2022; TRC as low as 0.22)",
+      "amount_low_usd": 7414000000,
+      "amount_high_usd": 8414000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=cpuc-energy-efficiency-portfolio-oversight-2025"
+    },
+    {
+      "id": "pge-san-bruno-pipeline-felonies-cpuc-penalty",
+      "title": "PG&E San Bruno Gas Pipeline Explosion, Six Federal Felony Convictions, $1.6B CPUC Penalty & Ex Parte Backchannel Fines (2010–2018)",
+      "era": "2010–2017",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Public Utilities Commission (CPUC) / DOJ USAO-NDCA / Pacific Gas and Electric Company (PG&E)",
+      "amount_display": "$1.70B+ regulatory & criminal penalties ($1.6B CPUC D.15-04-024 + $97.5M ex parte fine + $3M federal felony fine)",
+      "amount_low_usd": 1600000000,
+      "amount_high_usd": 1700500000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=pge-san-bruno-pipeline-felonies-cpuc-penalty"
+    },
+    {
+      "id": "songs-san-onofre-ex-parte-settlement-scandal",
+      "title": "San Onofre Nuclear Generating Station (SONGS) $4.7B Closure, Warsaw Ex Parte Scandal, $16.7M Fine & $775M Ratepayer Settlement Revision (2012–2018)",
+      "era": "2010–2017",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "improper_payments",
+      "agency": "California Public Utilities Commission (CPUC) / Southern California Edison (SCE) & San Diego Gas & Electric (SDG&E)",
+      "amount_display": "$3.3B initial ratepayer allocation ($4.7B total closure; $775M trimmed in 2018 revision + $16.7M SCE ex parte fine)",
+      "amount_low_usd": 791700000,
+      "amount_high_usd": 3300000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=songs-san-onofre-ex-parte-settlement-scandal"
+    },
+    {
+      "id": "socalgas-aliso-canyon-methane-blowout-oversight",
+      "title": "Aliso Canyon Natural Gas Storage Blowout: 97,100-Tonne Methane Leak, 63 Uninvestigated Prior Casing Leaks & $190.5M Government/CPUC Settlements (2015–2024)",
+      "era": "2010–2017",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "cost_overruns",
+      "agency": "California Public Utilities Commission (CPUC) / CalGEM (former DOGGR) / CARB / Southern California Gas Company (SoCalGas)",
+      "amount_display": "$190.5M government & CPUC settlements ($119.5M AG/CARB/LA + $71M CPUC D.23-09-002; 97,100 metric tons CH4 released)",
+      "amount_low_usd": 190500000,
+      "amount_high_usd": 190500000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=socalgas-aliso-canyon-methane-blowout-oversight"
+    },
+    {
+      "id": "calgem-orphan-idle-oil-well-bonding-deficit",
+      "title": "CalGEM Orphan & Idle Oil/Gas Well Bonding Deficit: 5,300+ Orphaned Wells, $500M Immediate Net State Liability & $9B Statewide Plugging Exposure (2018–2026)",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "cost_overruns",
+      "agency": "California Geologic Energy Management Division (CalGEM, Department of Conservation)",
+      "amount_display": "$500M immediate net state orphan-well liability ($5B–$9B worst-case statewide plugging liability; $100M CA GF + $25M+ federal IIJA grants)",
+      "amount_low_usd": 500000000,
+      "amount_high_usd": 9000000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=calgem-orphan-idle-oil-well-bonding-deficit"
+    },
+    {
+      "id": "oeis-cpuc-wildfire-grid-safety-certifications-audit",
+      "title": "OEIS & CPUC Wildfire Safety Certifications, 40,000 Bare High-Risk Line Miles & $3.1M–$4.0M/Mile Undergrounding Oversight (CSA 2021-117 & D.23-11-069, 2019–2026)",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Office of Energy Infrastructure Safety (OEIS) / California Public Utilities Commission (CPUC) / Big-3 Electric IOUs",
+      "amount_display": "$2.6B/yr+ PG&E wildfire spend & $13.5B 2023 GRC base rev. req. (1,230 mi undergrounding at ~$3.1M–$4.0M/mi; only 1,540 of 40,000 bare HFTD miles hardened in 2020)",
+      "amount_low_usd": 2600000000,
+      "amount_high_usd": 13521000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=oeis-cpuc-wildfire-grid-safety-certifications-audit"
+    },
+    {
+      "id": "dc-solar-billion-dollar-clean-energy-ponzi",
+      "title": "DC Solar $1.0 Billion Mobile Solar Generator & Clean-Energy Tax-Credit Ponzi Scheme (Benicia, CA — DOJ USAO-EDCA, 2011–2026)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "U.S. Department of Justice (USAO-EDCA) / FBI / IRS-CI / FDIC-OIG",
+      "amount_display": "$1.0B clean-energy tax-credit Ponzi scheme ($790.6M restitution ordered; $54M+ forfeited; 8 defendants sentenced through April 2026)",
+      "amount_low_usd": 790600000,
+      "amount_high_usd": 1000000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=dc-solar-billion-dollar-clean-energy-ponzi"
+    },
+    {
+      "id": "sfmta-central-subway-overruns",
+      "title": "SFMTA Central Subway (T Third Street Phase 2) Cost Overruns ($1.578B → $1.95B), 1,450+ Change Orders & Four-Year Delay",
+      "era": "2018–2026",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "agency": "San Francisco Municipal Transportation Agency (SFMTA) / Federal Transit Administration (FTA)",
+      "amount_display": "+$313M – $372M overrun ($1.578B FFGA baseline → $1.95B final; $1.15B/mile; 4+ yrs late)",
+      "amount_low_usd": 313000000,
+      "amount_high_usd": 372000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=sfmta-central-subway-overruns"
+    },
+    {
+      "id": "octa-oc-streetcar-overruns-grand-jury",
+      "title": "Orange County Streetcar (OCTA) Cost Escalation ($297.9M → $649M), Six-Year Delay & 2025 Orange County Grand Jury Audit",
+      "era": "2018–2026",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "agency": "Orange County Transportation Authority (OCTA) / Federal Transit Administration (FTA)",
+      "amount_display": "+$241M – $351M overrun ($297.9M 2016 / $407.8M 2018 award → $649M; $156M/mi; 6 yrs late)",
+      "amount_low_usd": 241000000,
+      "amount_high_usd": 351000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=octa-oc-streetcar-overruns-grand-jury"
+    },
+    {
+      "id": "ca-airport-revenue-diversion-dot-oig",
+      "title": "California Major Airport Revenue Diversion & FAA Grant Compliance Audits (SFO $12.5M Diversion & LAX $49M Reporting Discrepancies, USDOT OIG)",
+      "era": "2010–2017",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "improper_payments",
+      "agency": "San Francisco International Airport (SFO) / Los Angeles World Airports (LAWA) / Federal Aviation Administration (FAA)",
+      "amount_display": "$14.6M SFO revenue/grant improprieties ($809.6K repaid) + $49M LAX/LAWA FAA reporting discrepancies",
+      "amount_low_usd": 14600000,
+      "amount_high_usd": 64350000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-airport-revenue-diversion-dot-oig"
+    },
+    {
+      "id": "hcd-housing-bond-monitoring-csa-2018-037",
+      "title": "HCD Proposition 46 & Proposition 1C Housing Bond Oversight Breakdown ($1.69B Unmonitored Grants & Statutory Admin-Cap Overages, CSA 2012-037 & 2018-037)",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California Department of Housing and Community Development (HCD)",
+      "amount_display": "$1.69B in inadequately monitored housing-bond grant programs & ~$6.5M projected admin-cap overage",
+      "amount_low_usd": 6500000,
+      "amount_high_usd": 1691538700,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=hcd-housing-bond-monitoring-csa-2018-037"
+    },
+    {
+      "id": "caltrans-district10-clint-gregory-fraud",
+      "title": "Caltrans District 10 (Stockton) Senior Engineer Bribery, Straw-Bidder Rigging & Phantom-Invoice Fraud ($1.2M+ Loss, U.S. v. Clint Gregory)",
+      "era": "2010–2017",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Department of Transportation (Caltrans District 10, Stockton)",
+      "amount_display": "$1.2M+ confirmed Caltrans loss (6.5-year federal prison sentence)",
+      "amount_low_usd": 1200000,
+      "amount_high_usd": 1200000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=caltrans-district10-clint-gregory-fraud"
+    },
+    {
+      "id": "caltrans-sb1-deferred-maintenance-oversight",
+      "title": "Caltrans $50B Deferred Highway Maintenance Backlog, SB 1 Performance Baseline Gaps & IOAI Efficiency Audits (2017–2026)",
+      "era": "2018–2026",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California Department of Transportation (Caltrans) / Caltrans Independent Office of Audits and Investigations (IOAI) / California Transportation Commission (CTC)",
+      "amount_display": "$50B deferred highway backlog ($54B SB 1 10-yr package; $3.7M unsupported in FY18–19 IOAI efficiency sample)",
+      "amount_low_usd": 3700000,
+      "amount_high_usd": 50000000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=caltrans-sb1-deferred-maintenance-oversight"
+    },
+    {
+      "id": "bart-retail-and-port-contractor-federal-fraud",
+      "title": "Transit & Seaport Contractor/Concession Federal Fraud Enforcement: Terry Goggin BART Laundering ($685K), Gerald Desmond Bridge Contractor Bank Fraud & BART FCA Settlement",
+      "era": "2018–2026",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "Bay Area Rapid Transit (BART) / Port of Long Beach (FHWA-Funded Bridge Prime Contractor)",
+      "amount_display": "$935K+ confirmed federal restitution & FCA settlement ($685K Goggin BART fraud + $250K BART FCA + Shimmick bank fraud)",
+      "amount_low_usd": 935000,
+      "amount_high_usd": 935000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=bart-retail-and-port-contractor-federal-fraud"
+    },
+    {
+      "id": "la-city-county-liability-settlement-surge",
+      "title": "Los Angeles City ($1.03B) & LA County ($560M+/2-Yr) Civil Liability & Law-Enforcement Settlement Surges (FY 2020–2026)",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "cost_overruns",
+      "agency": "City of Los Angeles (LAPD / City Attorney / CAO) & County of Los Angeles (LASD / County Counsel)",
+      "amount_display": "$1.03B LA City payouts (FY 2020–25; $394M over budget; FY25 $282.5M vs. $107.4M budgeted) + $560.6M LA County litigation expenses (FY23–24; LASD $112M in FY25)",
+      "amount_low_usd": 1030000000,
+      "amount_high_usd": 1590600000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=la-city-county-liability-settlement-surge"
+    },
+    {
+      "id": "la-county-ab218-4-8b-juvenile-settlement-fraud-probe",
+      "title": "Los Angeles County $4.83B AB 218 Juvenile Hall & Foster-Care Sexual Abuse Settlements & 2025–2026 DA Fraud-Intervention Probe",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Los Angeles County Board of Supervisors, Probation Department, DCFS & District Attorney's Office",
+      "amount_display": "$4.828B combined settlements ($4.0B Apr. 2025 + $828M Oct. 2025; ~2,500 additional claims pending; DA alleges potential widespread claim fraud)",
+      "amount_low_usd": 4000000000,
+      "amount_high_usd": 4828000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=la-county-ab218-4-8b-juvenile-settlement-fraud-probe"
+    },
+    {
+      "id": "lasd-baca-tanaka-federal-jail-obstruction",
+      "title": "Los Angeles County Sheriff's Department (LASD) Federal Jail-Obstruction Conspiracy: Sheriff Lee Baca, Undersheriff Paul Tanaka & 21 Federal Convictions (2011–2020)",
+      "era": "2010–2017",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "Los Angeles County Sheriff's Department (LASD — Men's Central Jail)",
+      "amount_display": "21 federal LASD convictions (Sheriff Lee Baca 36 mos / $7,500 fine; Undersheriff Paul Tanaka 60 mos / $7,500 fine; 10 obstruction + 11 inmate-abuse/cover-up convictions)",
+      "amount_low_usd": 15000,
+      "amount_high_usd": 15000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=lasd-baca-tanaka-federal-jail-obstruction"
+    },
+    {
+      "id": "antioch-pittsburg-police-wire-fraud-civil-rights-ring",
+      "title": "Antioch & Pittsburg Police Departments Federal Education-Incentive Pay Wire-Fraud & Civil-Rights Conspiracy (10 Officers Convicted, 2023–2026)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "City of Antioch Police Department & City of Pittsburg Police Department (Contra Costa County)",
+      "amount_display": "10 current/former officers & employees convicted (21+ combined prison years); 6 convicted of taxpayer-funded degree/pay-raise wire fraud (Amiri ordered $10,526 to City of Antioch + $3,180 to victim)",
+      "amount_low_usd": 13706,
+      "amount_high_usd": 100000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=antioch-pittsburg-police-wire-fraud-civil-rights-ring"
+    },
+    {
+      "id": "city-of-vernon-malkenhorst-pension-spiking-audit",
+      "title": "City of Vernon Governance & CalPERS Pension-Spiking Scandal: Bruce Malkenhorst $3.5M Clawback ($551K → $116K Rollback) & CSA 2011-131 Swap/Contracting Audit",
+      "era": "2010–2017",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "improper_payments",
+      "agency": "City of Vernon & California Public Employees' Retirement System (CalPERS)",
+      "amount_display": "$3.4M–$3.5M CalPERS pension overpayment clawback (pension slashed 79% from $551,688/yr to $115,848/yr) + $60K misappropriation conviction + $80.4M speculative swap costs/liabilities (CSA 2011-131)",
+      "amount_low_usd": 3460000,
+      "amount_high_usd": 83960000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=city-of-vernon-malkenhorst-pension-spiking-audit"
+    },
+    {
+      "id": "tulare-inyo-healthcare-district-hcca-corruption",
+      "title": "Tulare & Southern Inyo Local Healthcare Districts Special-District Corruption & Bankruptcy (Dr. Yorai 'Benny' Benzeevi & HCCA, 2014–2026)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "Tulare Local Healthcare District (TLHD) & Southern Inyo Healthcare District",
+      "amount_display": "$5.55M confirmed restitution & civil settlements ($2.4M Benzeevi restitution paid + $150K Germany restitution + $3.0M Greene law-firm civil settlement; hospital forced into 2017 bankruptcy)",
+      "amount_low_usd": 5550000,
+      "amount_high_usd": 5550000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=tulare-inyo-healthcare-district-hcca-corruption"
+    },
+    {
+      "id": "pasadena-underground-utility-fund-embezzlement",
+      "title": "City of Pasadena $6.4M Underground Utility Fund Embezzlement & Internal-Controls Collapse (Danny Wooten & Tyrone Collins, 2004–2021)",
+      "era": "2010–2017",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "City of Pasadena Department of Public Works (Underground Utilities Fund)",
+      "amount_display": "$6.4M audited questionable payouts across 296 invoices ($3.5M proven at criminal trial; $4.60M court-ordered restitution; 14-yr & 7-yr state prison terms)",
+      "amount_low_usd": 3500000,
+      "amount_high_usd": 6400000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=pasadena-underground-utility-fund-embezzlement"
     }
   ],
   "corruption_cases_index": [
@@ -1980,6 +2344,105 @@
       "status_bucket": "Convicted / Sentenced",
       "amount_display": "$3,470,793 ($32,000 bribes paid to late SLO Supervisor Adam Hill + $3,438,793 IRS tax loss; plus $100,000 attempted bribe in Grover Beach)",
       "url": "https://california.co-dex.io/politics?corruption=CA-CORR-MUNI-06"
+    },
+    {
+      "id": "CA-CORR-EDU-05",
+      "name": "Ron Galatolo & Jose Nuñez (San Mateo County Community College District)",
+      "party": "Nonpartisan / Community College Executives",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$20.0M civil settlement with 4 construction firms; 8 felony convictions (Galatolo) & 2 felony pleas (Nuñez)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-EDU-05"
+    },
+    {
+      "id": "CA-CORR-EDU-06",
+      "name": "Manuel Paul (Former Superintendent, San Ysidro School District)",
+      "party": "Nonpartisan / K–12 School District Executive",
+      "era": "2010–2017",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$2,500 cash extorted ($3,600 demanded) from school construction contractor + $10,000 combined DOJ/FPPC fines",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-EDU-06"
+    },
+    {
+      "id": "CA-CORR-EN-01",
+      "name": "Jeff Carpoff, Paulette Carpoff, Kurt Lauer & DC Solar Co-Conspirators",
+      "party": "Nonpartisan / Private",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$1.0B clean-energy tax-credit Ponzi ($790.6M restitution; >$54M forfeited)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-EN-01"
+    },
+    {
+      "id": "CA-CORR-EN-02",
+      "name": "Pacific Gas and Electric Company (PG&E) — San Bruno Federal Felony Convictions",
+      "party": "Nonpartisan / Corporate",
+      "era": "2010–2017",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$1.6B CPUC penalty + $97.5M ex parte fine + $3.0M federal felony fine",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-EN-02"
+    },
+    {
+      "id": "CA-CORR-TRANS-01",
+      "name": "Clint Gregory (Caltrans District 10 Senior Transportation Engineer Supervisor)",
+      "party": "Nonpartisan / Civil Service",
+      "era": "2010–2017",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$1.2M+ confirmed Caltrans loss (phantom invoices, straw bidders & personal airplane parts)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-TRANS-01"
+    },
+    {
+      "id": "CA-CORR-TRANS-02",
+      "name": "Terrence Patrick 'Terry' Goggin (Former California State Assemblyman)",
+      "party": "Democrat (Former)",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$685,000 defrauded investor funds & court-ordered restitution (BART station retail scheme)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-TRANS-02"
+    },
+    {
+      "id": "CA-CORR-JUST-01",
+      "name": "Leroy 'Lee' Baca & Paul Tanaka (LASD Federal Jail-Obstruction Conspiracy)",
+      "party": "Nonpartisan / Elected County Sheriff",
+      "era": "2010–2017",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$15,000 federal criminal fines ($7,500 Baca + $7,500 Tanaka) across 21 federal LASD convictions",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-JUST-01"
+    },
+    {
+      "id": "CA-CORR-JUST-02",
+      "name": "Morteza Amiri, Devon Wenger, Eric Rombough & Patrick Berhan (Antioch & Pittsburg PD Ring)",
+      "party": "Public Employee",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$13,706 court-ordered restitution for Amiri ($10,526 to City of Antioch + $3,180 to victim) across 6-officer degree-fraud & 10-officer federal corruption ring",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-JUST-02"
+    },
+    {
+      "id": "CA-CORR-JUST-03",
+      "name": "Bruce Malkenhorst Sr. (City of Vernon Misappropriation & CalPERS Pension Spiking)",
+      "party": "Public Employee",
+      "era": "2010–2017",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$3.56M ($3.4M–$3.5M CalPERS improper pension overpayments + $60,000 criminal public-funds misappropriation)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-JUST-03"
+    },
+    {
+      "id": "CA-CORR-JUST-04",
+      "name": "Yorai 'Benny' Benzeevi & Alan Germany (Tulare & Southern Inyo Healthcare Districts / HCCA)",
+      "party": "Private Contractor",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$5.55M ($2.4M Benzeevi restitution + $150K Germany restitution + $3.0M Greene law-firm civil settlement)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-JUST-04"
+    },
+    {
+      "id": "CA-CORR-JUST-05",
+      "name": "Danny Wooten & Tyrone Collins (City of Pasadena Underground Utility Fund Embezzlement)",
+      "party": "Public Employee",
+      "era": "2010–2017",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$6.4M audited questionable payouts ($3.5M proven at trial; $4,595,891 court-ordered restitution)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-JUST-05"
     }
   ]
 }

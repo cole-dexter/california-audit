@@ -1,0 +1,451 @@
+{
+  "metadata": {
+    "title": "Wave 8 Cross-Sector Forensic Discoveries (K–12, Energy/CPUC, Urban Rail, Housing Bonds & Municipal Justice)",
+    "as_of_date": "2026-12-23",
+    "generated_at_utc": "2026-12-23T23:33:32Z",
+    "generator_script": "scripts/forensic_wave8_discoveries.py",
+    "counts": {
+      "headline_discoveries": 8,
+      "k12_bailout_districts": 10,
+      "urban_rail_projects": 7,
+      "municipal_restitution_cases": 5
+    },
+    "ethics_disclaimer": "Non-partisan primary-source forensic analysis. Budget appropriations, cost overruns, ratepayer cost-effectiveness tests, civil liability payouts, and statutory audit compliance findings are NOT criminal fraud unless separately established by court conviction. Unadjudicated allegations remain allegations and defendants are presumed innocent."
+  },
+  "headline_discoveries": [
+    {
+      "id": "fd-k12-emergency-loan-debt-trap",
+      "module": "longitudinal_26yr",
+      "kicker": "K–12 State Receiverships • 10 CDE Emergency Loan Districts (1990–2026)",
+      "stat_display": "$268.9M Drawn • +27.2% Debt Surcharge • 15.5-Yr Avg Oversight",
+      "title": "K–12 State Bailout Loans Imposed a +27.2% Debt-Service Surcharge and 15.5-Year Post-2000 Receiverships",
+      "summary": "Cross-tabulating CDE's official 1990–2026 emergency loan ledger shows 10 insolvent California school districts drew $268.88M ($213.10M across 7 post-2000 districts). Across the 8 retired loans ($231.38M principal), districts repaid $294.26M—a $62.88M (+27.18%) interest and I-Bank refinancing surcharge paid out of distressed classroom budgets, alongside an average 15.5 years of state administrator/trustee oversight across the 6 multi-year post-2000 receiverships (peaking at 22.0 years in Oakland and 21.0 years in Vallejo). Plumas USD's August 2025 $8.5M draw carries a 6.411% rate (3.6x Oakland's 1.778%), projecting $20.14M in scheduled payments through 2055 (2.37x principal).",
+      "ethics_tag": "Verified CDE Ledger Computation (Fiscal Distress, Not Criminal Fraud)",
+      "source_url": "https://www.cde.ca.gov/fg/fi/ir/loanlist.asp",
+      "source_label": "CDE California State Emergency Loan Recipients (Sept. 2026) & LAO Report 3914"
+    },
+    {
+      "id": "fd-higher-ed-it-virtual-cost-per-outcome",
+      "module": "payroll_it",
+      "kicker": "Education Tech & Virtual-School Economics • CSA & CA DOJ Cross-Case Audit",
+      "stat_display": "3.08x UCPath Overrun • $2.33M/Yr-1 Calbright Grad • 42-Pt CAVA Gap",
+      "title": "Higher-Ed IT & Virtual-School Blind Spots: UCPath Tripled to $942M While Calbright Spent $2.33M Per Early Graduate",
+      "summary": "Synthesizing three primary-source education technology audits and settlements reveals steep cost-to-outcome divergence: UC's UCPath payroll system escalated 3.08x from its $306M all-in business case to $942M+ while $753M in promised savings vanished (a $1.39B combined adverse swing, CSA 2016-125.2); Calbright College spent $28M by Jan. 2021 against a $175M allocation while producing 12 Year-1 graduates out of ~470 enrollees (2.55% completion, $2.33M spent per early graduate, CSA 2020-104); and K12 Inc.'s 14 CAVA virtual charters settled for $168.5M over inflated ADA claims while posting a 36% graduation rate vs. 78% statewide (-42 points, CA DOJ 2016).",
+      "ethics_tag": "Verified Cross-Audit Comparison (Distinguishes IT Overruns & Civil Settlements From Criminal Fraud)",
+      "source_url": "https://information.auditor.ca.gov/reports/2016-125.2/summary.html",
+      "source_label": "CA State Auditor Reports 2016-125.2 & 2020-104; CA DOJ K12 Settlement (2016)"
+    },
+    {
+      "id": "fd-ggrf-cost-per-ton-backfill-squeeze",
+      "module": "hidden_blindspots",
+      "kicker": "Cap-and-Invest Cross-Program Economics • CARB & LAO 2025–2026",
+      "stat_display": "76.1% to Backfill & Rail / >10x $/Ton Spread",
+      "title": "76.1% of FY 2026–27 GGRF Auction Revenue Goes to CAL FIRE Backfill & Unfinished Rail While Quantified Programs Span <$10 to $110+/Ton",
+      "summary": "Cross-matching CARB's 2025 California Climate Investments (CCI) Annual Report against LAO's FY 2026–27 Cap-and-Invest budget analysis (Reports 5114 & 5207) reveals a stark divergence between statutory GGRF allocation and verified emissions abatement. In FY 2026–27, $2.15B—76.1% of the state's $2.824B estimated Cap-and-Invest auction revenue—is absorbed by just two uses that report zero operational GHG reductions in CARB's CCI ledger: $1.15B backfilling General Fund CAL FIRE operations (with $600M more planned for FY 2027–28) and $1.0B for High-Speed Rail (which has received $7.067B cumulatively yet is explicitly excluded from CARB's implemented GHG totals). Across the $12.8B in implemented non-HSR CCI programs (116.1M MTCO2e projected, averaging $110.25/MTCO2e), cost-effectiveness varies by more than 10x: CDFA Dairy Digesters (<$10/MTCO2e; ~1.8% of funds generating 20% of reductions), SALCP ($10/MTCO2e), and CEC's Food Production Investment Program ($41/MTCO2e across $137M / 3.35M MTCO2e) outperform portfolio averages by 2.7x to >11x.",
+      "ethics_tag": "Quantitative Cross-Program Policy Audit (Lawful Budget Appropriations — Not Fraud)",
+      "source_url": "https://lao.ca.gov/Publications/Report/5207",
+      "source_label": "LAO Report 5207 (Oct 2026), CARB 2025 CCI Annual Report & CEC FPIP Data"
+    },
+    {
+      "id": "fd-cpuc-efficiency-overcollection-trc-paradox",
+      "module": "hidden_blindspots",
+      "kicker": "Utility Ratepayer Surcharge Forensics • CSA 2023-127 & CPUC 2025",
+      "stat_display": "52.3% Spent / 0.22 Floor TRC / 18% Wildfire Share",
+      "title": "Utilities Collected $812M for Energy Efficiency in 2022, Spent Only 52.3%, and Delivered as Little as $0.22 in Utility Benefit per Dollar",
+      "summary": "Synthesizing CA State Auditor Report 2023-127 (March 2025) with CPUC's February 2025 EO N-5-24 report and PG&E's 2025 CPUC safety briefing exposes compounding ratepayer cost-effectiveness gaps across California's electric bills. In 2022, PG&E, SCE, SDG&E, and SoCalGas collected $812M in efficiency surcharges yet spent only $425M (52.3% execution; $92M committed, $295M uncommitted), while electric portfolios met just 45%–60% of savings goals and SCE's 2021 portfolio hit a 0.22 Total Resource Cost (TRC)—meaning ~$65M (78%) of $83M spent produced no net utility benefit under CPUC's test. CPUC simultaneously collected $29M/yr for EM&V studies with zero implementation tracking. Alongside efficiency underperformance, Public Advocates Office pegged the rooftop-solar NEM 1/2/NBT cost shift at $8.5B/yr (2024), while wildfire expenses climbed to 18% of PG&E's total system costs by 2025—driven by undergrounding unit costs of $3.1M/mi (2023–24 avg., down from >$4.0M/mi in 2019) across 1,230 authorized miles.",
+      "ethics_tag": "Ratepayer Cost-Effectiveness & Oversight Analysis (Audit Finding — Not Fraud)",
+      "source_url": "https://www.auditor.ca.gov/reports/2023-127/",
+      "source_label": "CA State Auditor Report 2023-127 (March 2025) & CPUC EO N-5-24 Report (Feb 2025)"
+    },
+    {
+      "id": "fd-ca-urban-rail-cost-per-mile",
+      "module": "longitudinal_26yr",
+      "kicker": "California Urban Rail Cost-Per-Mile Benchmark • 7 Major Projects",
+      "stat_display": "+$19.32B Overrun (+85.3%) • $1.08B–$4.13B/Mi Underground",
+      "title": "California's 7 Major Urban Rail Projects Escalated +$19.32B (+85.3%) Over Baseline — With Underground Lines Reaching $1.08B–$4.13B Per Mile",
+      "summary": "Cross-project benchmarking across 7 primary-source-verified California urban rail builds—BART Silicon Valley Phase II (6.0 mi: $4.70B → $15.70B, $2.62B/mi), Transbay Phase 2 / The Portal (2.0 mi alignment: $3.90B → $8.25B, $4.13B/mi), LA Metro D Line (9.0 mi: $8.20B → $9.70B, $1.08B/mi), LAX Automated People Mover (2.25 mi: $1.90B → $3.30B, $1.47B/mi), SFMTA Central Subway (1.7 mi: $1.578B → $1.95B, $1.15B/mi), OCTA OC Streetcar (4.15 mi: $0.408B → $0.649B, $156.4M/mi), and Caltrain Electrification PCEP (51.0 mi: $1.98B → $2.44B, $47.8M/mi)—shows combined costs jumped from $22.67B at baseline to $41.99B (+$19.32B, +85.3%). Grade-separated/tunneled California builds now average $1.08B–$4.13B per mile versus $47.8M/mi for existing-corridor electrification, driven by bespoke deep-bore stations, utility-relocation disputes, and multi-hundred-million-dollar contractor claim settlements.",
+      "ethics_tag": "Capital Cost Escalation Benchmark (Not Fraud — Distinct From Criminal Corruption)",
+      "source_url": "https://www.enr.com/articles/64419-california-funds-750m-for-825b-san-francisco-rail-extension",
+      "source_label": "FTA FFGA, VTA, TJPA/ENR, LA Metro, LAWA, SFMTA, OCTA & Caltrain Records (2012–2026)"
+    },
+    {
+      "id": "fd-hcd-housing-bond-oversight-split",
+      "module": "hidden_blindspots",
+      "kicker": "Housing Bond Monitoring Bifurcation • CSA 2018-037 ($3.40B Audited)",
+      "stat_display": "97.5% Loan Compliance vs. 52.5% / 0% Grant Monitoring",
+      "title": "HCD Monitored 97.5% of Loan-Based Housing Bonds ($1.71B) — While Leaving $1.69B in Grant-Based Bond Programs Unmonitored or at 52.5% Compliance",
+      "summary": "Quantitative audit extraction from California State Auditor Report 2018-037 Table 2 ($3.404B audited across 8 Prop 46 and Prop 1C housing-bond programs) reveals a sharp structural oversight divide: HCD collected 115 of 118 required reports (97.5%) and performed 100% risk-based site visits across its 4 loan-based multifamily programs ($1.713B, 50.3% of audited funds), but left 4 grant-based programs ($1.692B, 49.7%) severely under-monitored—with zero formal monitoring procedures for $790M Infill Incentive Grants and single-family Farmworker grants ($290M total program), and only 32 of 61 required reports (52.5%) and zero site visits (2014–2018) for $505.5M CalHome and $106.1M BEGIN. Simultaneously, HCD projected exceeding the 5% statutory admin cap by ~$6.5M (6% across ~$630M)—a structural governance gap as California scales into $11.25B in newly approved November 2026 Prop 1 housing bonds.",
+      "ethics_tag": "Structural Oversight Gap (Audit Compliance Deficiency, Not Criminal Fraud)",
+      "source_url": "https://information.auditor.ca.gov/reports/2018-037/sections.html",
+      "source_label": "California State Auditor Report 2018-037 (Table 2, Sep 20, 2018)"
+    },
+    {
+      "id": "fd-municipal-liability-power-law-surge",
+      "module": "hidden_blindspots",
+      "kicker": "Local Civil Liability Power Law • LA City, LA County, Oakland & CAJPA",
+      "stat_display": "<1% of Claims = ~70% of $1.27B • LA +163% Over FY25 Budget",
+      "title": "California's Municipal Liability Power-Law Surge: <1% of Claims Drive ~70% of $1.27B Payouts While LA Overran Its Claims Budget by $394M",
+      "summary": "Cross-auditing the Oct. 2026 LA City Controller Performance Audit, LA County Counsel FY23–25 Litigation Reports, Oakland City Attorney FY23–24 filings, and Aug. 2026 Pepperdine/Beacon Economics CAJPA data exposes an extreme tail-risk shock across local budgets: statewide closed public-entity claims reached $1.27B in FY25 with >$1M cases (<1% of incidents) driving ~70% of dollar exposure (up from 37%) and reinsurance premiums up >4x over a decade. Los Angeles paid $1.03B across FY20–25 (+114.8% from $131.5M to $282.5M), overshooting its budget by $394M cumulatively and +163.0% in FY25 ($282.5M vs. $107.4M); LA County's LASD alone rose +12% to $112M in FY25 (89% of County law-enforcement litigation costs); and 69% of Oakland's $18.74M FY24 payouts stemmed from just 2 cases.",
+      "ethics_tag": "Structural Municipal Risk & Budget-Control Finding (Includes Legitimate Injury & Civil-Rights Redress)",
+      "source_url": "https://firebasestorage.googleapis.com/v0/b/lacontroller-2b7de.appspot.com/o/Performance%20Audit%20of%20Citywide%20Risk%20Management%20-%20FINAL%20-%2010292026.pdf?alt=media&token=1e4bf8f6-7c3c-4a53-b1aa-860d3e797882",
+      "source_label": "LA City Controller Audit (Oct. 2026), LA County Counsel (FY24–25) & Pepperdine/Beacon (Aug. 2026)"
+    },
+    {
+      "id": "fd-local-corruption-restitution-gap",
+      "module": "longitudinal_26yr",
+      "kicker": "Municipal Treasury Restitution Gap • 5 Flagship Local Corruption Cases",
+      "stat_display": "21.9% Combined Recovery ($35.57M / $162.71M) • 9.1% Ex-Beaumont",
+      "title": "Municipal Treasury Corruption Recovers Only 21.9% of Documented Losses — Dropping to 9.1% Without Civil & Insurance Clawbacks",
+      "summary": "Aggregating audited/adjudicated losses against confirmed recoveries and court-ordered restitution across five major California municipal treasury-looting and collusive-payout cases—City of Bell ($8.85M loss / $3.00M recovered), City of Beaumont ($42.96M / $24.70M recovered), Southeast LA South Gate–Lynwood–Cudahy ($37.50M / $1.45M ordered), LADWP Collusive Settlement ($67.00M / $1.83M criminal restitution/fines), and City of Pasadena Underground Utility Fund ($6.40M audited / $4.60M ordered)—yields just $35.57M recovered or ordered out of $162.71M in documented losses (21.9%). Excluding Beaumont's aggressive $24.70M civil/insurer clawback campaign, the remaining four jurisdictions recovered or ordered only $10.87M of $119.75M (9.1%), demonstrating that criminal sentencing alone rarely makes local taxpayers whole without parallel civil, insurer, and pension clawbacks.",
+      "ethics_tag": "Empirical Restitution & Civil-Recovery Ratio (Primary Court & Audit Records Only)",
+      "source_url": "https://da.lacounty.gov/sites/default/files/press/011119_ExPasadena_City_Official_Contractor_Sentenced_For_3_Million_Embezzlement_Scheme.pdf",
+      "source_label": "LA County DA, DOJ USAO-CDCA, Riverside DA & City Audit Records (2000–2026)"
+    }
+  ],
+  "k12_bailout_surcharge": {
+    "total_districts": 10,
+    "total_principal_drawn_m": 268.88,
+    "post_2000_districts": 7,
+    "post_2000_principal_drawn_m": 213.1,
+    "retired_loans_count": 8,
+    "retired_principal_m": 231.38,
+    "retired_repaid_m": 294.26,
+    "debt_service_surcharge_m": 62.88,
+    "debt_service_surcharge_pct": 27.18,
+    "avg_post_2000_receivership_yrs": 15.5,
+    "plumas_2025_interest_rate_pct": 6.411,
+    "plumas_vs_oakland_rate_ratio": 3.61,
+    "plumas_scheduled_repayment_multiple": 2.37,
+    "retired_loans": [
+      {
+        "district": "Richmond / West Contra Costa USD",
+        "year": 1990,
+        "principal_m": 28.525,
+        "repaid_m": 44.3,
+        "oversight_yrs": 21.0,
+        "post_2000": false
+      },
+      {
+        "district": "Coachella Valley USD",
+        "year": 1992,
+        "principal_m": 7.3,
+        "repaid_m": 10.6,
+        "oversight_yrs": 10.0,
+        "post_2000": false
+      },
+      {
+        "district": "Compton USD",
+        "year": 1993,
+        "principal_m": 19.951,
+        "repaid_m": 24.48,
+        "oversight_yrs": 9.0,
+        "post_2000": false
+      },
+      {
+        "district": "Emery USD",
+        "year": 2001,
+        "principal_m": 1.3,
+        "repaid_m": 1.98,
+        "oversight_yrs": 11.0,
+        "post_2000": true
+      },
+      {
+        "district": "West Fresno ESD",
+        "year": 2003,
+        "principal_m": 1.3,
+        "repaid_m": 3.1,
+        "oversight_yrs": 9.0,
+        "post_2000": true
+      },
+      {
+        "district": "Oakland USD",
+        "year": 2003,
+        "principal_m": 100.0,
+        "repaid_m": 119.7,
+        "oversight_yrs": 22.0,
+        "post_2000": true
+      },
+      {
+        "district": "Vallejo City USD",
+        "year": 2004,
+        "principal_m": 60.0,
+        "repaid_m": 69.2,
+        "oversight_yrs": 21.0,
+        "post_2000": true
+      },
+      {
+        "district": "South Monterey County JUHSD",
+        "year": 2009,
+        "principal_m": 13.0,
+        "repaid_m": 20.9,
+        "oversight_yrs": 16.0,
+        "post_2000": true
+      }
+    ],
+    "active_loans": [
+      {
+        "district": "Inglewood USD",
+        "year": 2012,
+        "principal_m": 29.0,
+        "authorized_m": 55.0,
+        "outstanding_m": 15.39,
+        "oversight_yrs": 14.0,
+        "post_2000": true
+      },
+      {
+        "district": "Plumas USD",
+        "year": 2025,
+        "principal_m": 8.5,
+        "authorized_m": 20.0,
+        "outstanding_m": 8.5,
+        "interest_rate_pct": 6.411,
+        "scheduled_total_m": 20.14,
+        "post_2000": true
+      }
+    ]
+  },
+  "edtech_cost_outcome_divergence": {
+    "ucpath": {
+      "baseline_all_in_m": 306.0,
+      "actual_full_cost_m": 942.0,
+      "overrun_m": 636.0,
+      "cost_multiple": 3.08,
+      "unrealized_savings_m": 753.0,
+      "combined_adverse_swing_m": 1389.0
+    },
+    "calbright": {
+      "spent_by_jan_2021_m": 28.0,
+      "seven_year_allocation_m": 175.0,
+      "year1_graduates": 12,
+      "year1_enrollees": 470,
+      "year1_completion_pct": 2.55,
+      "spent_per_yr1_graduate_m": 2.33
+    },
+    "k12_inc_cava": {
+      "civil_settlement_m": 168.5,
+      "debt_relief_m": 160.0,
+      "cash_settlement_m": 8.5,
+      "cava_grad_rate_pct": 36.0,
+      "statewide_grad_rate_pct": 78.0,
+      "graduation_gap_pts": -42.0
+    }
+  },
+  "ggrf_backfill_squeeze": {
+    "fy2026_27_auction_revenue_b": 2.824,
+    "calfire_backfill_b": 1.15,
+    "hsr_allocation_b": 1.0,
+    "combined_zero_operational_ghg_b": 2.15,
+    "combined_share_pct": 76.1,
+    "cci_implemented_non_hsr_b": 12.8,
+    "cci_projected_mtco2e_m": 116.1,
+    "cci_portfolio_avg_usd_per_mtco2e": 110.25,
+    "benchmarks_usd_per_mtco2e": {
+      "cdfa_dairy_digesters": "<$10/MTCO2e",
+      "salcp": 10.0,
+      "cec_fpip": 40.9,
+      "cci_portfolio_avg": 110.25
+    }
+  },
+  "cpuc_efficiency_paradox": {
+    "cumulative_2012_2022_spend_m": 7414,
+    "peak_to_2022_decline_pct": 48.3,
+    "collections_2022_by_iou_m": {
+      "SCE": 329,
+      "PGE": 325,
+      "SoCalGas": 104,
+      "SDGE": 54
+    },
+    "total_2022_collected_m": 812,
+    "spent_2022_m": 425,
+    "committed_2022_m": 92,
+    "unspent_2022_m": 387,
+    "uncommitted_2022_m": 295,
+    "spend_execution_pct": 52.3,
+    "sce_2021_floor_trc": 0.22,
+    "sce_2021_no_net_benefit_m": 64.74,
+    "emv_untracked_annual_m": 29.0,
+    "nem_annual_cost_shift_b": 8.5,
+    "pge_2025_wildfire_system_cost_share_pct": 18.0
+  },
+  "urban_rail_benchmark": {
+    "project_count": 7,
+    "total_baseline_b": 22.67,
+    "total_current_b": 41.99,
+    "total_overrun_b": 19.32,
+    "total_overrun_pct": 85.3,
+    "underground_cost_per_mile_range_b": [
+      1.08,
+      4.13
+    ],
+    "electrification_cost_per_mile_m": 47.8,
+    "projects": [
+      {
+        "project": "BART Silicon Valley Phase II",
+        "miles": 6.0,
+        "baseline_b": 4.7,
+        "current_b": 15.7,
+        "mode": "Deep-bore tunnel",
+        "overrun_b": 11.0,
+        "overrun_pct": 234.0,
+        "cost_per_mile_m": 2616.7
+      },
+      {
+        "project": "Transbay Phase 2 / The Portal",
+        "miles": 2.0,
+        "baseline_b": 3.9,
+        "current_b": 8.25,
+        "mode": "Downtown tunnel",
+        "overrun_b": 4.35,
+        "overrun_pct": 111.5,
+        "cost_per_mile_m": 4125.0
+      },
+      {
+        "project": "LA Metro D Line (Purple) Extension",
+        "miles": 9.0,
+        "baseline_b": 8.2,
+        "current_b": 9.7,
+        "mode": "Subway",
+        "overrun_b": 1.5,
+        "overrun_pct": 18.3,
+        "cost_per_mile_m": 1077.8
+      },
+      {
+        "project": "LAX Automated People Mover",
+        "miles": 2.25,
+        "baseline_b": 1.9,
+        "current_b": 3.3,
+        "mode": "Elevated guideway",
+        "overrun_b": 1.4,
+        "overrun_pct": 73.7,
+        "cost_per_mile_m": 1466.7
+      },
+      {
+        "project": "SFMTA Central Subway",
+        "miles": 1.7,
+        "baseline_b": 1.578,
+        "current_b": 1.95,
+        "mode": "Subway",
+        "overrun_b": 0.372,
+        "overrun_pct": 23.6,
+        "cost_per_mile_m": 1147.1
+      },
+      {
+        "project": "OCTA OC Streetcar",
+        "miles": 4.15,
+        "baseline_b": 0.408,
+        "current_b": 0.649,
+        "mode": "At-grade streetcar",
+        "overrun_b": 0.241,
+        "overrun_pct": 59.1,
+        "cost_per_mile_m": 156.4
+      },
+      {
+        "project": "Caltrain Electrification (PCEP)",
+        "miles": 51.0,
+        "baseline_b": 1.98,
+        "current_b": 2.44,
+        "mode": "Corridor electrification",
+        "overrun_b": 0.46,
+        "overrun_pct": 23.2,
+        "cost_per_mile_m": 47.8
+      }
+    ]
+  },
+  "hcd_bond_bifurcation": {
+    "audited_total_m": 3404.04,
+    "loan_programs_m": 1712.5,
+    "loan_share_pct": 50.3,
+    "loan_report_compliance_pct": 97.5,
+    "loan_site_visit_compliance_pct": 100.0,
+    "grant_programs_m": 1691.54,
+    "grant_share_pct": 49.7,
+    "grant_report_compliance_pct": 52.5,
+    "grant_site_visit_compliance_pct": 0.0,
+    "projected_admin_cap_overage_m": 6.5,
+    "grant_programs": [
+      {
+        "program": "Infill Incentive Grant (IIG)",
+        "amount_m": 790.0,
+        "monitoring": "Zero formal monitoring procedures"
+      },
+      {
+        "program": "CalHome",
+        "amount_m": 505.5,
+        "monitoring": "52.5% report collection (w/ BEGIN), 0 site visits"
+      },
+      {
+        "program": "Joe Serna, Jr. Farmworker Housing",
+        "amount_m": 290.0,
+        "monitoring": "33% self-certification response, no verification"
+      },
+      {
+        "program": "BEGIN",
+        "amount_m": 106.0387,
+        "monitoring": "52.5% report collection (w/ CalHome), 0 site visits"
+      }
+    ]
+  },
+  "municipal_liability_surge": {
+    "cajpa_fy25_closed_claims_b": 1.27,
+    "over_1m_claims_incident_share_pct_lt": 1.0,
+    "over_1m_claims_dollar_share_pct": 70.0,
+    "la_city_fy20_fy25_total_m": 1030.0,
+    "la_city_6yr_budget_overrun_m": 394.0,
+    "la_city_fy20_to_fy25_growth_pct": 114.8,
+    "la_city_fy25_actual_m": 282.5,
+    "la_city_fy25_budget_m": 107.4,
+    "la_city_fy25_overrun_m": 175.1,
+    "la_city_fy25_overrun_pct": 163.0,
+    "lasd_fy25_litigation_m": 112.0,
+    "lasd_law_enforcement_share_pct": 89.0,
+    "lasd_auto_liability_share_pct": 75.8,
+    "oakland_fy24_payouts_m": 18.74,
+    "oakland_top_2_cases_share_pct": 69.0
+  },
+  "municipal_restitution_gap": {
+    "case_count": 5,
+    "total_documented_loss_m": 162.71,
+    "total_recovered_or_ordered_m": 35.57,
+    "combined_recovery_pct": 21.9,
+    "ex_beaumont_loss_m": 119.75,
+    "ex_beaumont_recovered_or_ordered_m": 10.87,
+    "ex_beaumont_recovery_pct": 9.1,
+    "cases": [
+      {
+        "jurisdiction": "City of Bell",
+        "documented_loss_m": 8.85,
+        "recovered_or_ordered_m": 3.0,
+        "recovery_pct": 33.9
+      },
+      {
+        "jurisdiction": "City of Beaumont",
+        "documented_loss_m": 42.96,
+        "recovered_or_ordered_m": 24.7,
+        "recovery_pct": 57.5
+      },
+      {
+        "jurisdiction": "Southeast LA (South Gate / Lynwood / Cudahy)",
+        "documented_loss_m": 37.5,
+        "recovered_or_ordered_m": 1.45,
+        "recovery_pct": 3.9
+      },
+      {
+        "jurisdiction": "LADWP Collusive Settlement",
+        "documented_loss_m": 67.0,
+        "recovered_or_ordered_m": 1.825,
+        "recovery_pct": 2.7
+      },
+      {
+        "jurisdiction": "City of Pasadena Underground Utility Fund",
+        "documented_loss_m": 6.4,
+        "recovered_or_ordered_m": 4.595,
+        "recovery_pct": 71.8
+      }
+    ]
+  },
+  "methodology_and_ethics_disclaimer": {
+    "methodology": "All 8 Wave 8 cross-audit metrics are deterministically computed and assertion-verified in `scripts/forensic_wave8_discoveries.py` from official primary records: CDE Sept 2026 emergency loan ledger, CSA Reports 2016-125.2, 2018-037, 2020-104, and 2023-127, LAO Reports 5114 & 5207, CARB 2025 CCI Annual Report, CPUC EO N-5-24 report, FTA/agency rail baselines, LA City Controller Oct 2026 Risk Management Audit, LA County Counsel FY23–25 Litigation Reports, CAJPA / Pepperdine claims data, and federal/county criminal restitution orders.",
+    "non_additive_and_scope_note": "Metrics across education debt, energy ratepayer surcharges, capital rail builds, civil tort settlements, and criminal treasury embezzlement are strictly non-additive and must never be summed into a single headline waste or fraud figure.",
+    "ethics_and_non_partisan_notice": "Lawful legislative appropriations (such as GGRF CAL FIRE backfill), pre-AB 1200/AB 1200 district insolvency loans, civil tort redress for injured plaintiffs, and audit oversight deficiencies are explicitly distinguished from court-proven criminal fraud."
+  }
+}

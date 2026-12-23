@@ -74,7 +74,7 @@ const dossierDialog = createDossierDialog(dialogEl, dataset, lookups);
 // ==========================================================================
 function renderHeroSection(actions) {
   const { meta, headline_metrics, taxonomy, cases } = dataset;
-  const forensicCount = meta.stats.forensic_discoveries ?? 27;
+  const forensicCount = meta.stats.forensic_discoveries ?? 35;
   const fyCount = meta.stats.fiscal_years_tracked ?? 27;
   const latestBudgetVal = dataset.budget_context.historical_budgets.at(-1).total_all_funds_billions;
   const latestBudgetDisplay = formatBillions(latestBudgetVal);
@@ -230,7 +230,7 @@ function renderHeroSection(actions) {
         title: 'Cases & Ledger',
         metric: `${meta.stats.total_cases} Audited Programs`,
         tone: 'tone-crimson',
-        desc: 'Compare all 106 statewide and regional programs (2000–2026) on logarithmic or linear scales, filter by era, domain, or taxonomy, and export the sortable Master Audit Ledger.',
+        desc: `Compare all ${meta.stats.total_cases} statewide and regional programs (2000–2026) on logarithmic or linear scales, filter by era, domain, or taxonomy, and export the sortable Master Audit Ledger.`,
       },
       {
         route: 'regions',
@@ -248,7 +248,7 @@ function renderHeroSection(actions) {
         title: 'Politicians & Power',
         metric: `${meta.stats.corruption_cases} Legal/FPPC · ${dataset.entity_directory.length} Entities`,
         tone: 'tone-teal',
-        desc: 'Strict legal-vs-illegal separation across criminal prosecutions, lobbying, 2026 election money, vendor political footprints, a 40-node Relationship Network, and 87 cross-audit entities.',
+        desc: `Strict legal-vs-illegal separation across criminal prosecutions, lobbying, 2026 election money, vendor political footprints, a 40-node Relationship Network, and ${dataset.entity_directory.length} cross-audit entities.`,
       },
       {
         route: 'oversight',
@@ -1004,7 +1004,7 @@ const SPA_ROUTES = [
     aliases: ['/overview'],
     title: 'The California Public Spending Audit (2000–2026) — Overview',
     description:
-      'Independent 26-year (2000–2026) primary-source audit of California public spending: 106 cases, 48 legal/FPPC cases, 27 forensic discoveries, $538.9B FY 2026–27 budget context, and 846 sources.',
+      'Independent 26-year (2000–2026) primary-source audit of California public spending: 134 cases, 59 legal/FPPC cases, 35 forensic discoveries, $538.9B FY 2026–27 budget context, and 961 sources.',
     primarySection: 'overview',
   },
   {
@@ -1012,7 +1012,7 @@ const SPA_ROUTES = [
     path: '/forensics',
     title: 'Original Forensic Discoveries Lab | California Public Spending Audit',
     description:
-      'Five reproducible Python forensic audits of California IRS Form 990 nonprofits, $3.63B state IT overruns, payroll overtime outliers, FPPC Form 803 overlaps, school CABs, and $92B special districts.',
+      'Six reproducible Python forensic audits (35 discoveries) of California IRS Form 990 nonprofits, $3.63B state IT overruns, payroll overtime, FPPC Form 803 overlaps, school CABs, $92B special districts, GGRF/CPUC efficiency, urban rail $/mile, and municipal liability.',
     primarySection: 'discoveries',
   },
   {
@@ -1026,9 +1026,9 @@ const SPA_ROUTES = [
   {
     id: 'cases',
     path: '/cases',
-    title: '106 Audited Cases & Sortable Master Ledger (2000–2026) | California Audit',
+    title: '134 Audited Cases & Sortable Master Ledger (2000–2026) | California Audit',
     description:
-      'Compare all 106 audited California fraud, improper payment, unverified outcome, and cost overrun cases (2000–2026) with Era/Domain filters, Log/Linear scale, and CSV export.',
+      'Compare all 134 audited California fraud, improper payment, unverified outcome, and cost overrun cases (2000–2026) with Era/Domain filters, Log/Linear scale, and CSV export.',
     primarySection: 'cases',
   },
   {
@@ -1036,23 +1036,23 @@ const SPA_ROUTES = [
     path: '/regions',
     title: 'California Regional Audit Map & 2001–2026 Timeline | California Audit',
     description:
-      'Interactive 8-region California county & municipal audit map (LA, SF, Alameda, OC, San Diego, Sacramento, Central Valley, Inland Empire) plus 65 chronological accountability milestones.',
+      'Interactive 8-region California county & municipal audit map (LA, SF, Alameda, OC, San Diego, Sacramento, Central Valley, Inland Empire) plus 94 chronological accountability milestones.',
     primarySection: 'regions',
   },
   {
     id: 'politics',
     path: '/politics',
-    title: 'Politicians, 48 Corruption Cases, Lobbying & Power Network | California Audit',
+    title: 'Politicians, 59 Corruption Cases, Lobbying & Power Network | California Audit',
     description:
-      'Explore 48 court-verified bipartisan California corruption & FPPC cases, $1.025B lobbying spend, 2026 Governor race & PACs, 12 state vendors, a 40-node relationship network, and 87 entities.',
+      'Explore 59 court-verified bipartisan California corruption & FPPC cases, $1.025B lobbying spend, 2026 Governor race & PACs, 12 state vendors, a 40-node relationship network, and 112 entities.',
     primarySection: 'politics',
   },
   {
     id: 'oversight',
     path: '/oversight',
-    title: 'Oversight Ecosystem, Reforms & 846 Primary Sources | California Audit',
+    title: 'Oversight Ecosystem, Reforms & 961 Primary Sources | California Audit',
     description:
-      'California State Auditor High-Risk list, 7 oversight agencies, structural root causes, legislative reforms tracker, and searchable archive of all 846 verified primary source URLs.',
+      'California State Auditor High-Risk list, 7 oversight agencies, structural root causes, legislative reforms tracker, and searchable archive of all 961 verified primary source URLs.',
     primarySection: 'oversight',
   },
 ];
