@@ -12,6 +12,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 7.5rem;
   font-size: 100%;
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -2411,7 +2412,7 @@ th[aria-sort="descending"] .sort-icon::before {
    ========================================================================== */
 
 .dossier-dialog {
-  width: min(920px, 94vw);
+  width: min(1080px, 92dvw);
   max-height: calc(100dvh - 2.25rem);
   margin: auto;
   padding: 0;
@@ -3498,8 +3499,8 @@ dialog::backdrop {
    ========================================================================== */
 
 .search-dialog {
-  width: min(760px, calc(100vw - 1.5rem));
-  max-height: min(720px, calc(100dvh - 2rem));
+  width: min(860px, calc(100dvw - 1.5rem));
+  max-height: min(760px, calc(100dvh - 2rem));
   margin: auto;
   padding: 0;
   border: 1px solid var(--rule-strong);
@@ -5300,6 +5301,154 @@ dialog::backdrop {
   .view-subnav-label {
     width: 100%;
     margin-right: 0;
+  }
+
+  .dossier-dialog,
+  .search-dialog {
+    width: calc(100dvw - 0.75rem);
+    max-height: calc(100dvh - 0.75rem);
+  }
+}
+
+/* ==========================================================================
+   Full-Spectrum & Ultrawide Monitor Scaling (320px Mobile -> 5120px 32:9)
+   ========================================================================== */
+
+/* Prevent SVG charts from over-magnifying typography on ultrawide displays */
+.chart-stage .ca-chart-svg {
+  max-width: var(--chart-max-w);
+  margin-inline: auto;
+}
+
+.chart-stage-sankey .ca-chart-svg,
+.chart-stage-network .ca-chart-svg {
+  max-width: var(--chart-wide-max-w);
+  margin-inline: auto;
+}
+
+.regional-map-stage .ca-chart-svg {
+  max-width: 680px;
+  max-height: min(74dvh, 780px);
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Balanced wrapping for compact pill/link rows (graceful fallback to wrap) */
+.view-subnav-inner,
+.taxonomy-list,
+.hero-cta-row,
+.footer-chapter-links {
+  flex-wrap: wrap;
+  flex-wrap: balance;
+}
+
+/* Container-driven responsiveness for cards & visualization plates */
+.hero-ledger-plate,
+.viz-frame {
+  container-type: inline-size;
+}
+
+@container (inline-size >= 620px) {
+  .hero-ledger-plate .hero-stat-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Large Desktop & 16:9 QHD (1536px+) */
+@media (min-width: 1536px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.98fr);
+    gap: clamp(2.25rem, 3.2dvw, 4rem);
+  }
+
+  .hero-title {
+    max-width: 24ch;
+  }
+
+  .regional-layout {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.32fr);
+    gap: 1.75rem;
+  }
+
+  .regional-facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .budget-charts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .budget-context-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .chapter-cards-grid {
+    gap: 1.25rem;
+  }
+}
+
+/* QHD 2560px / 21:9 Ultrawide (1840px+) */
+@media (min-width: 1840px) {
+  .kpi-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .kpi-card {
+    padding: 1.55rem 1.45rem;
+  }
+
+  .chapter-cards-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .chapter-card {
+    padding: 1.35rem 1.35rem;
+  }
+
+  .methodology-callout {
+    padding: 1.45rem 1.85rem;
+  }
+
+  .methodology-callout p {
+    max-width: var(--measure-prose);
+  }
+
+  .section-intro,
+  .hero-deck {
+    max-width: var(--measure-prose);
+  }
+
+  .regional-layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: 2rem;
+  }
+}
+
+/* 3440px 21:9 Ultrawide, 3840px 4K & 5120px 32:9 Super-Ultrawide (2400px+) */
+@media (min-width: 2400px) {
+  .audit-section {
+    padding-block: clamp(3.25rem, 4.5dvh, 4.75rem);
+  }
+
+  .hero-grid {
+    gap: 4.5rem;
+  }
+
+  .chapter-cards-grid {
+    gap: 1.4rem;
+  }
+
+  .viz-frame {
+    padding: 1.75rem 2rem;
+  }
+
+  .viz-frame-header {
+    margin: -1.75rem -2rem 1.5rem;
+    padding: 1.2rem 2rem;
   }
 }
 
