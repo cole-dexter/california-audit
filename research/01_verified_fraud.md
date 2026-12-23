@@ -3,7 +3,7 @@
 **Audit Date:** December 23, 2026  
 **Coverage Period:** 2018 – December 2026  
 **Scope:** Documented criminal fraud, estimated/suspected fraud, and compliance-measured improper payments across California state and locally administered public programs (federal-state joint programs noted explicitly).  
-**Structured Dataset:** [`01_verified_fraud.json`](file:///home/antigravity/cole-dexter/california-audit/research/01_verified_fraud.json)
+**Structured Dataset:** [`01_verified_fraud.json`](./01_verified_fraud.json)
 
 ---
 

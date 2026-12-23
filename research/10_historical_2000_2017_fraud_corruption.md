@@ -1,7 +1,7 @@
 # California Historical Public Fraud, Self-Dealing & Political Corruption Audit (2000–2017)
 
 **Dossier ID:** `10_historical_2000_2017_fraud_corruption`  
-**Structured Data:** [10_historical_2000_2017_fraud_corruption.json](file:///home/antigravity/cole-dexter/california-audit/research/10_historical_2000_2017_fraud_corruption.json)  
+**Structured Data:** [10_historical_2000_2017_fraud_corruption.json](./10_historical_2000_2017_fraud_corruption.json)  
 **As-of Date:** December 23, 2026  
 
 ## Executive Summary & Evidentiary Standards
@@ -46,4 +46,4 @@ This historical audit extends California's 2018–2026 accountability record bac
 
 ## Primary Sources Summary
 
-All 56 unique primary `https://` citations—including DOJ USAO-NDCA/CDCA press releases, SEC press/litigation releases (`2012-73`, `2017-148`, `LR-23920`), California State Auditor reports (`2001-009`, `2015-102`), California Attorney General releases, California Legislature bills (`AB 1743`, `SB 953`, `SB 506`), California Commission on State Mandates (`17-TC-02`), California Courts of Appeal (`D067383`), Pulitzer Prize archives, and Los Angeles Times / KPBS / Courthouse News court reporting—are embedded in structured format in [10_historical_2000_2017_fraud_corruption.json](file:///home/antigravity/cole-dexter/california-audit/research/10_historical_2000_2017_fraud_corruption.json).
+All 56 unique primary `https://` citations—including DOJ USAO-NDCA/CDCA press releases, SEC press/litigation releases (`2012-73`, `2017-148`, `LR-23920`), California State Auditor reports (`2001-009`, `2015-102`), California Attorney General releases, California Legislature bills (`AB 1743`, `SB 953`, `SB 506`), California Commission on State Mandates (`17-TC-02`), California Courts of Appeal (`D067383`), Pulitzer Prize archives, and Los Angeles Times / KPBS / Courthouse News court reporting—are embedded in structured format in [10_historical_2000_2017_fraud_corruption.json](./10_historical_2000_2017_fraud_corruption.json).

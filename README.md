@@ -1,6 +1,15 @@
 # The California Public Spending Audit (2000–2026 | 26-Year Audit)
 
+[![Live Explorer](https://img.shields.io/badge/Live%20Site-california.co--dex.io-1a365d?style=flat-square)](https://california.co-dex.io/)
+[![Coverage](https://img.shields.io/badge/Coverage-2000%E2%80%932026%20(26%20Years)-0f6b74?style=flat-square)](#dataset-coverage-srcdataaudit-datasetjson)
+[![Primary Sources](https://img.shields.io/badge/Primary%20Sources-515%20Verified-1f6f4a?style=flat-square)](./METHODOLOGY.md)
+[![License](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-475467?style=flat-square)](./LICENSE)
+
+**Live Interactive Explorer:** [https://california.co-dex.io](https://california.co-dex.io/)
+
 An independent, non-partisan, primary-source-verified **26-year longitudinal investigative audit (`2000–2026`)** and interactive visualization platform examining **fraud, improper payments, unaccounted spending, cost overruns, and political money flows** across California state and local government (as of December 23, 2026).
+
+> **Public-Interest & Evidentiary Standards:** Read [`METHODOLOGY.md`](./METHODOLOGY.md) for our non-additive taxonomy, presumption-of-innocence standards, and reproducibility instructions. To report a factual correction, legal status update, or new audited case, see [`CONTRIBUTING.md`](./CONTRIBUTING.md) or open an issue.
 
 ## Evidentiary Methodology
 
@@ -110,3 +119,12 @@ python3 scripts/forensic_political_nexus.py
 python3 scripts/forensic_longitudinal_2000_2026.py
 python3 scripts/build_dataset.py
 ```
+
+## Governance, Corrections & License
+
+- **Methodology & Standards:** [`METHODOLOGY.md`](./METHODOLOGY.md)
+- **Dataset Schema Reference:** [`src/data/SCHEMA.md`](./src/data/SCHEMA.md)
+- **Contributing & Primary-Source Rules:** [`CONTRIBUTING.md`](./CONTRIBUTING.md)
+- **Security & Urgent Legal Corrections:** [`SECURITY.md`](./SECURITY.md)
+- **License:** Source code is released under the [MIT License](./LICENSE); original research dossiers and structured datasets (`research/`, `data/`, `src/data/`) are additionally licensed under **CC BY 4.0** with attribution to underlying public records.
+

@@ -1,0 +1,26 @@
+name: Correction or Citation Update
+description: Report a factual correction, legal status update, or broken primary source link.
+title: "[Correction]: "
+labels: ["data-correction"]
+body:
+  - type: input
+    id: record_id
+    attributes:
+      label: Case, Entity, or Record ID
+      placeholder: "e.g., edd-pandemic-ui-fraud, CA-CORR-01, or section name"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What needs to be corrected or updated?
+      description: Describe the exact figure, date, legal disposition, or broken link.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary Source URL(s)
+      description: Provide direct links to official audit reports, court filings, FPPC disclosures, or non-partisan journalism.
+    validations:
+      required: true

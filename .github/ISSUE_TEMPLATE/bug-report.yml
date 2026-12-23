@@ -1,0 +1,19 @@
+name: UI / Accessibility Bug Report
+description: Report a chart overlap, broken interaction, mobile layout issue, or accessibility bug.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: Describe what happened and which section or chart is affected.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser & Viewport
+      placeholder: "e.g., Safari 18 on iOS 390px, Chrome Desktop 1440px, Dark Mode"
+    validations:
+      required: false

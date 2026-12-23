@@ -1,0 +1,39 @@
+name: Propose New Audited Case
+description: Suggest a primary-source-verified California fraud, waste, cost overrun, or corruption case.
+title: "[New Case]: "
+labels: ["new-case"]
+body:
+  - type: input
+    id: case_title
+    attributes:
+      label: Case / Program Title
+      placeholder: "e.g., City / Agency / Program Name (Year)"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Evidentiary Category
+      options:
+        - Confirmed Criminal Fraud
+        - Estimated / Suspected Fraud
+        - Improper Payments & Error Exposure
+        - Unverified / Unaccounted Outcomes
+        - Cost Overruns & Scrapped Projects
+        - Legal Political & Lobbying Flows
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary, Dollar Figures & Legal/Audit Status
+      description: Include audited amounts, agency/official response, and any enacted reforms.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary Source URLs (Required)
+      description: Link directly to CSA/LAO/DOJ/SEC/FPPC/controller reports or court filings.
+    validations:
+      required: true
