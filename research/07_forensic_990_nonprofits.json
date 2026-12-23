@@ -1,0 +1,2797 @@
+{
+  "metadata": {
+    "title": "California Homelessness Nonprofit Ecosystem \u2014 Original IRS Form 990 & Federal Single Audit Forensic Discovery Audit",
+    "generated_date": "2026-12-23",
+    "script_path": "scripts/forensic_990_audit.py",
+    "scope": "16 California 501(c)(3) organizations (14 major homelessness/housing service providers & intermediaries across Los Angeles, San Francisco Bay Area, Silicon Valley, San Diego, and Sacramento + 2 DOJ-verified criminal fraud comparators), audited across FY2018\u2013FY2025 IRS Form 990 filings and Federal Audit Clearinghouse (FAC) Single Audit records.",
+    "primary_sources": [
+      "IRS Form 990 e-file returns via ProPublica Nonprofit Explorer (updated Nov 23, 2026)",
+      "IRS Form 990 exact line-by-line XML parses & Federal Audit Clearinghouse (FAC) Single Audit records via Philanthropy.org 990 Scout",
+      "U.S. Department of Justice (USAO-CDCA) criminal complaints, plea agreements & sentencing releases (2025\u20132026)",
+      "San Francisco Controller's Office City Services Auditor reports & corrective-action watchlist notices (2024\u20132025)",
+      "LAist investigative review of Weingart Center Single Audits & HCD/State Controller oversight gap (Nov 26, 2025)",
+      "Father Joe's Villages FY2025 Form 990 Public Disclosure Copy (Dec 2026)"
+    ]
+  },
+  "headline_metrics": {
+    "organizations_audited_total": 16,
+    "major_providers_count": 14,
+    "fraud_comparators_count": 2,
+    "major_14_latest_standalone_revenue_usd": 1343595691,
+    "major_14_latest_revenue_incl_shine_bcla_usd": 1612495691,
+    "major_14_latest_standalone_expenses_usd": 1259524560,
+    "major_14_latest_total_assets_usd": 1759604929,
+    "major_14_latest_net_assets_usd": 942392676,
+    "major_14_cumulative_revenue_fy2018_latest_usd": 8336925219,
+    "major_13_fy2018_baseline_revenue_usd": 564024464,
+    "major_13_latest_revenue_usd": 1242200104,
+    "major_13_revenue_multiple": 2.2,
+    "major_13_revenue_growth_pct": 120.2,
+    "major_12_excl_brilliant_corners_fy2018_rev_usd": 406028063,
+    "major_12_excl_brilliant_corners_latest_rev_usd": 1151083873,
+    "major_12_excl_brilliant_corners_multiple": 2.83,
+    "major_12_excl_brilliant_corners_growth_pct": 183.5,
+    "major_13_fy2018_net_assets_usd": 264439404,
+    "major_13_latest_net_assets_usd": 934230938,
+    "major_13_net_assets_multiple": 3.53,
+    "major_13_net_assets_growth_pct": 253.3,
+    "major_12_exact_line1e_govt_grants_usd": 1040694414,
+    "major_12_exact_line1e_total_rev_usd": 1251187562,
+    "major_12_exact_line1e_govt_share_pct": 83.18,
+    "major_12_govt_plus_public_housing_fees_usd": 1100586837,
+    "major_12_govt_plus_public_housing_fees_pct": 87.96,
+    "major_median_rev_multiple": 2.27,
+    "major_median_program_pct": 87.62,
+    "major_median_top_exec_comp_usd": 360376,
+    "direct_service_11_non_exec_wage_min_pct": 29.7,
+    "direct_service_11_non_exec_wage_max_pct": 57.18,
+    "major_providers_with_fac_single_audit_flags_count": 5,
+    "major_providers_with_fac_single_audit_flags": [
+      "Weingart Center Association",
+      "Episcopal Community Services of San Francisco (ECS)",
+      "LifeMoves",
+      "St. Vincent de Paul Village, Inc. (d/b/a Father Joe's Villages)",
+      "Community Housing Partnership (d/b/a HomeRise)"
+    ],
+    "major_providers_with_any_audit_watchlist_or_conduit_flag_count": 7,
+    "major_providers_with_any_flag": [
+      "Special Service for Groups, Inc. (SSG)",
+      "Urban Alchemy",
+      "Weingart Center Association",
+      "Episcopal Community Services of San Francisco (ECS)",
+      "LifeMoves",
+      "St. Vincent de Paul Village, Inc. (d/b/a Father Joe's Villages)",
+      "Community Housing Partnership (d/b/a HomeRise)"
+    ],
+    "fraud_comparators_cumulative_990_revenue_usd": 10489949,
+    "fraud_comparators_doj_documented_public_funds_usd": 33000000,
+    "fraud_comparators_unreported_gap_usd": 22510051
+  },
+  "headline_discoveries": [
+    {
+      "id": "DISC-990-01",
+      "title": "A $1.34B/Year ($1.61B With Affiliates) Taxpayer-Funded Nonprofit Sector Scaled 2.83x\u201310.01x Post-2018",
+      "category": "Public-Funding Concentration & Scale",
+      "summary": "Across 14 major California homelessness/housing nonprofits, latest standalone annual revenue reached $1.34B ($1.61B including Brilliant Corners' Schedule R affiliate Shine BC-LA at $268.90M) and cumulative FY2018\u2013FY2025 reported revenue totaled $8.34B. Excluding Brilliant Corners' standalone-to-affiliate shift, the 12 established providers with FY2018 baselines expanded 2.83x (+183.5%, from $406.03M to $1.15B), while startup Urban Alchemy surged 10.01x from FY2020 ($10.13M to $101.40M). Across the 12 major providers with exact IRS Part VIII Line 1e disclosures, 83.18% of revenue ($1.04B of $1.25B) came directly from government grants \u2014 rising to 87.96% ($1.10B) when adding Brilliant Corners' ($50.63M) and HomeRise's ($9.27M) government housing service contracts."
+    },
+    {
+      "id": "DISC-990-02",
+      "title": "5 of 14 Major Providers Had Recent Federal Single Audit Control Weaknesses \u2014 Yet Public Grants Kept Flowing",
+      "category": "Federal Single Audit & State Oversight Gap",
+      "summary": "Federal Audit Clearinghouse (FAC) records expose persistent internal-control deficiencies at five major providers: Father Joe's Villages (6 consecutive years FY2019\u2013FY2024, including 5 straight years of Material Weakness + Significant Deficiency), Weingart Center Association (4 straight years FY2021\u2013FY2024, 22 findings FY2022\u2013FY2024, ~18-month late audits, omitting >$50M in HCD Homekey federal grants), Episcopal Community Services of SF (3 of 4 years FY2022/FY2024/FY2025, 10 findings in FY2025), HomeRise (FY2023 Material Noncompliance/Material Weakness + FY2024 3 findings, corroborating SF Controller's $4.5M mismanagement audit), and LifeMoves (FY2025 Significant Deficiency on $43.5M federal spend). Crucially, LAist (Nov 2025) revealed CA HCD assumed the State Controller reviews nonprofit Single Audits while the State Controller confirmed it receives ZERO nonprofit Single Audits."
+    },
+    {
+      "id": "DISC-990-03",
+      "title": "Cross-Schedule IRS 990 Smoking Gun & $22.5M+ 'Shadow Reporting Gap' at Proven Fraud Nonprofits",
+      "category": "Verified Criminal Fraud Detection",
+      "summary": "Comparing DOJ-documented public funds (> $33.0M combined) against IRS Form 990 filings exposes a $22.51M cumulative reporting black hole across both fraud comparators ($10.49M reported vs. $33.0M+ awarded). Most strikingly, Special Service for Groups' own 2022 Form 990 Schedule I reported paying $4,366,619 to 'Abundant Blessings from Above Inc', yet Abundant Blessings' FY2022 Form 990 reported only $452,602 in total revenue ($3.91M single-year discrepancy) after reporting $0 on its FY2021 990-EZ. Viet America Society similarly reported only $3.90M across FY2020\u2013FY2022 vs. >$10M steered by convicted OC Supervisor Andrew Do, stopped filing after FY2022, and had its IRS exemption auto-revoked May 15, 2026. Both fraud shells filed ZERO Federal Single Audits."
+    },
+    {
+      "id": "DISC-990-04",
+      "title": "Why Self-Reported 'Program %' Fails as a Fraud Screen \u2014 And the 4 Form 990 Metrics That Actually Catch Shells",
+      "category": "Forensic Detection Fingerprint",
+      "summary": "Viet America Society self-reported 96.27% program spending on its FY2022 Form 990 \u2014 higher than EVERY legitimate direct-service nonprofit in California. Four objective Form 990 structural indicators cleanly separated fraud shells from real providers: (1) Non-executive staff payroll share (Part IX Line 7 / Total Expenses): 29.7%\u201357.2% at legitimate direct-service nonprofits vs. 4.13% (VAS; 0.0% FY20\u2013FY21) and 5.46% (Abundant Blessings); (2) Independent board governance (Part VI Line 1b): 87.5%\u2013100% independent boards at all major providers vs. 0% (0/3) at VAS and a DOJ-proven fabricated board at Abundant Blessings; (3) Liabilities-to-assets ratio: 14.1%\u201371.8% at real operators vs. 0.0% ($0 liabilities) at both fraud shells; and (4) Presence of annual Federal Single Audits (14/14 major providers vs. 0/2 fraud comparators)."
+    },
+    {
+      "id": "DISC-990-05",
+      "title": "Massive Balance-Sheet Restatements (-$51.8M Weingart, +$19.7M HomeRise), Affiliate Opacity & Liquidity Bifurcation",
+      "category": "Accounting & Liquidity Risk",
+      "summary": "Across the 13 established major providers with FY2018 baselines, net assets grew 3.53x ($264.44M to $934.23M, +$669.79M; $942.39M across all 14 major providers). Two audit-troubled providers recorded huge Part XI Line 8 prior-period restatements: Weingart Center Association (-$51,808,717 in FY2025 plus $99.30M deferred revenue across 25 Schedule R entities) and HomeRise (+$19,709,121 in FY2024). Meanwhile, Brilliant Corners' standalone drop ($415.4M FY21 -> $91.1M FY25) masks $268.9M in FY2025 revenue at Schedule R affiliate Shine BC-LA ($360.0M group). Cash reserves are starkly bifurcated: real-estate/capital holders sit on 5.6\u201312.7 months cash (Weingart 12.7 mo, Brilliant Corners 12.1 mo, LifeMoves 5.6 mo), while high-volume direct-service operators operate on <1 month cash due to public reimbursement lags (The People Concern 0.1 mo, Urban Alchemy 0.6 mo, SSG 0.7 mo, PATH 0.7 mo)."
+    },
+    {
+      "id": "DISC-990-06",
+      "title": "Executive Pay Escalation, Overhead Drift & Public-to-Nonprofit Revolving Doors",
+      "category": "Governance & Compensation Patterns",
+      "summary": "Median top-executive total compensation across the 14 major providers reached $360,376, led by SSG ED Herbert Hatanaka ($529,689), Weingart CEO & former State Sen. Kevin Murray ($505,189, 93rd percentile \u2014 while also serving on Mayor Bass's ~$1B/yr Measure A LACAHSA board), PATH CEO Jennifer Hark Dietz ($451,055 incl. $98,190 from related entities), ECS SF ED Mary Stokes ($409,441, reportable pay +100.8% since FY2019 during 3 straight deficits), and Urban Alchemy CEO Lena Miller ($382,956, reportable pay up 11.4x since FY2020 as management overhead nearly tripled from 5.7% to 15.91%). LifeMoves paid 6 Philanthropy executives $150K\u2013$371K each, pushing combined overhead to 23.24%. Part VII filings also document direct public-nonprofit revolving doors: former SF HSH Director Jeff Kositsky ($198,000 at Urban Alchemy FY2024) and former St. Joseph Center CEO Va Lecia Adams Kellum ($386,333 FY2023), who departed to lead LAHSA."
+    }
+  ],
+  "fraud_vs_legitimate_forensic_matrix": {
+    "description": "Objective Form 990 & FAC Single Audit structural comparison separating legitimate direct-service providers, pass-through/capital intermediaries, and DOJ-verified fraud comparators.",
+    "rows": [
+      {
+        "indicator": "Non-Executive Staff Payroll Share (Part IX Line 7 / Total Expenses)",
+        "legitimate_direct_service_11": "29.70% \u2013 57.18% (median 38.55%)",
+        "intermediary_or_capital_3": "13.67% \u2013 21.53% (Sacramento Steps Forward 13.67%, Weingart 16.34%, Brilliant Corners 21.53%)",
+        "fraud_comparators_2": "4.13% (Viet America Society FY2022; 0.0% FY2020\u2013FY2021) & 5.46% (Abundant Blessings FY2024)"
+      },
+      {
+        "indicator": "Cumulative Form 990 Revenue vs. Documented Public Awards",
+        "legitimate_direct_service_11": "Reconciles with audited financials & Single Audits",
+        "intermediary_or_capital_3": "Reconciles across Schedule I/R (except Weingart -$51.8M restatement & FY2023 Homekey omission)",
+        "fraud_comparators_2": "$22.5M+ reporting black hole ($10.49M reported across all 990s vs. >$33.0M DOJ-documented awards; $3.91M SSG Schedule I vs. Abundant Blessings FY2022 mismatch)"
+      },
+      {
+        "indicator": "Federal Single Audit Filing Compliance (>$750K/yr Federal Spend)",
+        "legitimate_direct_service_11": "11 of 11 file FAC Single Audits (4 had recent control flags)",
+        "intermediary_or_capital_3": "3 of 3 file FAC Single Audits (1 had 4 consecutive years of flags)",
+        "fraud_comparators_2": "0 of 2 (ZERO Federal Single Audits filed by either fraud comparator)"
+      },
+      {
+        "indicator": "Independent Voting Board (Part VI Line 1b / Line 1a)",
+        "legitimate_direct_service_11": "87.5% \u2013 100.0% independent (8 to 23 voting members)",
+        "intermediary_or_capital_3": "100.0% independent (8 to 13 voting members)",
+        "fraud_comparators_2": "0.0% independent (0 of 3 at VAS; DOJ-proven fabricated board at Abundant Blessings)"
+      },
+      {
+        "indicator": "Balance-Sheet Liabilities / Total Assets (Part X)",
+        "legitimate_direct_service_11": "14.13% \u2013 71.80%",
+        "intermediary_or_capital_3": "22.11% \u2013 68.76%",
+        "fraud_comparators_2": "0.00% ($0 liabilities at both Abundant Blessings FY2024 and VAS FY2022)"
+      },
+      {
+        "indicator": "Self-Reported Program Expense Share (Part IX Line 25 Col B)",
+        "legitimate_direct_service_11": "76.76% \u2013 92.78%",
+        "intermediary_or_capital_3": "86.43% \u2013 99.40%",
+        "fraud_comparators_2": "96.27% claimed by Viet America Society \u2014 proving program % alone CANNOT screen out fraud"
+      }
+    ]
+  },
+  "rankings": {
+    "top_by_latest_revenue": [
+      {
+        "id": "ssg",
+        "name": "Special Service for Groups, Inc. (SSG)",
+        "latest_fy": "FY2025",
+        "latest_revenue_usd": 264215489
+      },
+      {
+        "id": "path",
+        "name": "People Assisting The Homeless (PATH)",
+        "latest_fy": "FY2025",
+        "latest_revenue_usd": 175138803
+      },
+      {
+        "id": "abode-services",
+        "name": "Abode Services",
+        "latest_fy": "FY2025",
+        "latest_revenue_usd": 158389185
+      },
+      {
+        "id": "the-people-concern",
+        "name": "The People Concern",
+        "latest_fy": "FY2025",
+        "latest_revenue_usd": 117216713
+      },
+      {
+        "id": "urban-alchemy",
+        "name": "Urban Alchemy",
+        "latest_fy": "FY2025",
+        "latest_revenue_usd": 101395587
+      },
+      {
+        "id": "brilliant-corners",
+        "name": "Brilliant Corners",
+        "latest_fy": "FY2025",
+        "latest_revenue_usd": 91116231
+      },
+      {
+        "id": "weingart-center",
+        "name": "Weingart Center Association",
+        "latest_fy": "FY2025",
+        "latest_revenue_usd": 89670812
+      },
+      {
+        "id": "ecs-sf",
+        "name": "Episcopal Community Services of San Francisco (ECS)",
+        "latest_fy": "FY2025",
+        "latest_revenue_usd": 68752135
+      },
+      {
+        "id": "lifemoves",
+        "name": "LifeMoves",
+        "latest_fy": "FY2025",
+        "latest_revenue_usd": 68721768
+      },
+      {
+        "id": "father-joes-villages",
+        "name": "St. Vincent de Paul Village, Inc. (d/b/a Father Joe's Villages)",
+        "latest_fy": "FY2024",
+        "latest_revenue_usd": 68146405
+      },
+      {
+        "id": "st-joseph-center",
+        "name": "St. Joseph Center",
+        "latest_fy": "FY2025",
+        "latest_revenue_usd": 60600163
+      },
+      {
+        "id": "tndc",
+        "name": "Tenderloin Neighborhood Development Corporation (TNDC)",
+        "latest_fy": "FY2024",
+        "latest_revenue_usd": 36950134
+      },
+      {
+        "id": "sacramento-steps-forward",
+        "name": "Sacramento Steps Forward",
+        "latest_fy": "FY2024",
+        "latest_revenue_usd": 24261724
+      },
+      {
+        "id": "homerise-chp",
+        "name": "Community Housing Partnership (d/b/a HomeRise)",
+        "latest_fy": "FY2024",
+        "latest_revenue_usd": 19020542
+      }
+    ],
+    "top_by_revenue_multiple": [
+      {
+        "id": "urban-alchemy",
+        "name": "Urban Alchemy",
+        "earliest_fy": "FY2020",
+        "latest_fy": "FY2025",
+        "rev_multiple": 10.01,
+        "rev_growth_pct": 901.1
+      },
+      {
+        "id": "the-people-concern",
+        "name": "The People Concern",
+        "earliest_fy": "FY2018",
+        "latest_fy": "FY2025",
+        "rev_multiple": 5.89,
+        "rev_growth_pct": 489.1
+      },
+      {
+        "id": "weingart-center",
+        "name": "Weingart Center Association",
+        "earliest_fy": "FY2018",
+        "latest_fy": "FY2025",
+        "rev_multiple": 4.12,
+        "rev_growth_pct": 311.5
+      },
+      {
+        "id": "abode-services",
+        "name": "Abode Services",
+        "earliest_fy": "FY2018",
+        "latest_fy": "FY2025",
+        "rev_multiple": 3.9,
+        "rev_growth_pct": 290.1
+      },
+      {
+        "id": "path",
+        "name": "People Assisting The Homeless (PATH)",
+        "earliest_fy": "FY2018",
+        "latest_fy": "FY2025",
+        "rev_multiple": 3.67,
+        "rev_growth_pct": 267.4
+      },
+      {
+        "id": "ssg",
+        "name": "Special Service for Groups, Inc. (SSG)",
+        "earliest_fy": "FY2018",
+        "latest_fy": "FY2025",
+        "rev_multiple": 3.06,
+        "rev_growth_pct": 206.1
+      },
+      {
+        "id": "st-joseph-center",
+        "name": "St. Joseph Center",
+        "earliest_fy": "FY2018",
+        "latest_fy": "FY2025",
+        "rev_multiple": 2.44,
+        "rev_growth_pct": 143.7
+      },
+      {
+        "id": "ecs-sf",
+        "name": "Episcopal Community Services of San Francisco (ECS)",
+        "earliest_fy": "FY2018",
+        "latest_fy": "FY2025",
+        "rev_multiple": 2.11,
+        "rev_growth_pct": 111.2
+      },
+      {
+        "id": "lifemoves",
+        "name": "LifeMoves",
+        "earliest_fy": "FY2018",
+        "latest_fy": "FY2025",
+        "rev_multiple": 2.0,
+        "rev_growth_pct": 99.8
+      },
+      {
+        "id": "father-joes-villages",
+        "name": "St. Vincent de Paul Village, Inc. (d/b/a Father Joe's Villages)",
+        "earliest_fy": "FY2018",
+        "latest_fy": "FY2024",
+        "rev_multiple": 1.99,
+        "rev_growth_pct": 99.5
+      },
+      {
+        "id": "sacramento-steps-forward",
+        "name": "Sacramento Steps Forward",
+        "earliest_fy": "FY2018",
+        "latest_fy": "FY2024",
+        "rev_multiple": 1.77,
+        "rev_growth_pct": 76.6
+      },
+      {
+        "id": "tndc",
+        "name": "Tenderloin Neighborhood Development Corporation (TNDC)",
+        "earliest_fy": "FY2018",
+        "latest_fy": "FY2024",
+        "rev_multiple": 1.35,
+        "rev_growth_pct": 35.5
+      },
+      {
+        "id": "homerise-chp",
+        "name": "Community Housing Partnership (d/b/a HomeRise)",
+        "earliest_fy": "FY2018",
+        "latest_fy": "FY2024",
+        "rev_multiple": 0.84,
+        "rev_growth_pct": -16.4
+      },
+      {
+        "id": "brilliant-corners",
+        "name": "Brilliant Corners",
+        "earliest_fy": "FY2018",
+        "latest_fy": "FY2025",
+        "rev_multiple": 0.58,
+        "rev_growth_pct": -42.3
+      }
+    ],
+    "top_by_net_assets": [
+      {
+        "id": "brilliant-corners",
+        "name": "Brilliant Corners",
+        "latest_fy": "FY2025",
+        "net_assets_latest_usd": 290588771,
+        "months_cash_on_hand": 12.1
+      },
+      {
+        "id": "lifemoves",
+        "name": "LifeMoves",
+        "latest_fy": "FY2025",
+        "net_assets_latest_usd": 159669838,
+        "months_cash_on_hand": 5.6
+      },
+      {
+        "id": "tndc",
+        "name": "Tenderloin Neighborhood Development Corporation (TNDC)",
+        "latest_fy": "FY2024",
+        "net_assets_latest_usd": 80593850,
+        "months_cash_on_hand": 4.6
+      },
+      {
+        "id": "weingart-center",
+        "name": "Weingart Center Association",
+        "latest_fy": "FY2025",
+        "net_assets_latest_usd": 73457050,
+        "months_cash_on_hand": 12.7
+      },
+      {
+        "id": "father-joes-villages",
+        "name": "St. Vincent de Paul Village, Inc. (d/b/a Father Joe's Villages)",
+        "latest_fy": "FY2024",
+        "net_assets_latest_usd": 55041893,
+        "months_cash_on_hand": null
+      },
+      {
+        "id": "the-people-concern",
+        "name": "The People Concern",
+        "latest_fy": "FY2025",
+        "net_assets_latest_usd": 54560061,
+        "months_cash_on_hand": 0.1
+      },
+      {
+        "id": "ssg",
+        "name": "Special Service for Groups, Inc. (SSG)",
+        "latest_fy": "FY2025",
+        "net_assets_latest_usd": 49020050,
+        "months_cash_on_hand": 0.7
+      },
+      {
+        "id": "homerise-chp",
+        "name": "Community Housing Partnership (d/b/a HomeRise)",
+        "latest_fy": "FY2024",
+        "net_assets_latest_usd": 42789126,
+        "months_cash_on_hand": 1.6
+      },
+      {
+        "id": "abode-services",
+        "name": "Abode Services",
+        "latest_fy": "FY2025",
+        "net_assets_latest_usd": 34828590,
+        "months_cash_on_hand": 0.9
+      },
+      {
+        "id": "ecs-sf",
+        "name": "Episcopal Community Services of San Francisco (ECS)",
+        "latest_fy": "FY2025",
+        "net_assets_latest_usd": 31125862,
+        "months_cash_on_hand": 1.4
+      },
+      {
+        "id": "path",
+        "name": "People Assisting The Homeless (PATH)",
+        "latest_fy": "FY2025",
+        "net_assets_latest_usd": 22133239,
+        "months_cash_on_hand": 0.7
+      },
+      {
+        "id": "st-joseph-center",
+        "name": "St. Joseph Center",
+        "latest_fy": "FY2025",
+        "net_assets_latest_usd": 21366879,
+        "months_cash_on_hand": 1.1
+      },
+      {
+        "id": "sacramento-steps-forward",
+        "name": "Sacramento Steps Forward",
+        "latest_fy": "FY2024",
+        "net_assets_latest_usd": 19055729,
+        "months_cash_on_hand": null
+      },
+      {
+        "id": "urban-alchemy",
+        "name": "Urban Alchemy",
+        "latest_fy": "FY2025",
+        "net_assets_latest_usd": 8161738,
+        "months_cash_on_hand": 0.6
+      }
+    ],
+    "top_by_exec_comp": [
+      {
+        "id": "ssg",
+        "name": "Special Service for Groups, Inc. (SSG)",
+        "top_exec_name": "Herbert Hatanaka",
+        "top_exec_comp_usd": 529689
+      },
+      {
+        "id": "weingart-center",
+        "name": "Weingart Center Association",
+        "top_exec_name": "Kevin Murray (former CA State Senator)",
+        "top_exec_comp_usd": 505189
+      },
+      {
+        "id": "path",
+        "name": "People Assisting The Homeless (PATH)",
+        "top_exec_name": "Jennifer Hark Dietz",
+        "top_exec_comp_usd": 451055
+      },
+      {
+        "id": "ecs-sf",
+        "name": "Episcopal Community Services of San Francisco (ECS)",
+        "top_exec_name": "Mary E. Stokes",
+        "top_exec_comp_usd": 409441
+      },
+      {
+        "id": "urban-alchemy",
+        "name": "Urban Alchemy",
+        "top_exec_name": "Lena Miller",
+        "top_exec_comp_usd": 382956
+      },
+      {
+        "id": "lifemoves",
+        "name": "LifeMoves",
+        "top_exec_name": "Shannon Petrello (CPO) / Aubrey Merriman (CEO)",
+        "top_exec_comp_usd": 379691
+      },
+      {
+        "id": "brilliant-corners",
+        "name": "Brilliant Corners",
+        "top_exec_name": "William F. Pickel",
+        "top_exec_comp_usd": 373474
+      },
+      {
+        "id": "abode-services",
+        "name": "Abode Services",
+        "top_exec_name": "Vivian Wan",
+        "top_exec_comp_usd": 347279
+      },
+      {
+        "id": "father-joes-villages",
+        "name": "St. Vincent de Paul Village, Inc. (d/b/a Father Joe's Villages)",
+        "top_exec_name": "Deacon Jimmy Vargas",
+        "top_exec_comp_usd": 340074
+      },
+      {
+        "id": "tndc",
+        "name": "Tenderloin Neighborhood Development Corporation (TNDC)",
+        "top_exec_name": "Roxanne Huey (CFO & Interim Co-CEO)",
+        "top_exec_comp_usd": 313488
+      },
+      {
+        "id": "the-people-concern",
+        "name": "The People Concern",
+        "top_exec_name": "Sara Choe Hyoun (Medical Dir.) / John J. Maceri (CEO)",
+        "top_exec_comp_usd": 311343
+      },
+      {
+        "id": "st-joseph-center",
+        "name": "St. Joseph Center",
+        "top_exec_name": "Dr. Ryan J. Smith",
+        "top_exec_comp_usd": 290115
+      },
+      {
+        "id": "homerise-chp",
+        "name": "Community Housing Partnership (d/b/a HomeRise)",
+        "top_exec_name": "Janea Jackson",
+        "top_exec_comp_usd": 278744
+      },
+      {
+        "id": "sacramento-steps-forward",
+        "name": "Sacramento Steps Forward",
+        "top_exec_name": "Lisa R. Bates",
+        "top_exec_comp_usd": 222227
+      }
+    ]
+  },
+  "organizations": [
+    {
+      "id": "ssg",
+      "name": "Special Service for Groups, Inc. (SSG)",
+      "ein": "95-1716914",
+      "city": "Los Angeles",
+      "region": "Los Angeles County",
+      "cohort": "major_provider",
+      "accountability_tier": "Clean FAC Single Audits; Pass-Through Conduit Exposure (Uncharged)",
+      "operating_model": "Multi-service direct operator & major LAHSA fiscal pass-through intermediary (HOPICS)",
+      "tax_status": "501(c)(3) Active (exempt May 1952)",
+      "fiscal_year_end": "June",
+      "latest_fy": "FY2025",
+      "latest_filing_date": "2026-05-14",
+      "employees_w2_latest": 1708,
+      "board_voting_total": 8,
+      "board_voting_independent": 7,
+      "schedule_r_related_entities": 0,
+      "schedule_r_group_revenue_usd": null,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2018",
+          "total_revenue_usd": 86327441,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": 7456614
+        },
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 100357890,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 133163751,
+          "total_expenses_usd": 130600000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 8300000
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 152736646,
+          "total_expenses_usd": 141300000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 22900000
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 149115836,
+          "total_expenses_usd": 147000000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 23500000
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 169925930,
+          "total_expenses_usd": 167800000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 25800000
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 223200666,
+          "total_expenses_usd": 211544066,
+          "gov_grants_usd": null,
+          "net_assets_usd": 39494383
+        },
+        {
+          "tax_year": "FY2025",
+          "total_revenue_usd": 264215489,
+          "total_expenses_usd": 256367088,
+          "gov_grants_usd": 259877933,
+          "net_assets_usd": 49020050
+        }
+      ],
+      "exact_series_note": "FY2018-FY2025 total_revenue_usd and FY2018/FY2024-FY2025 net_assets_usd are exact from IRS Form 990 via ProPublica/Philanthropy.org; FY2020-FY2023 expenses & net assets reflect $0.1M filing-history summary lines; FY2018-FY2019 unextracted fields left null.",
+      "total_assets_latest_usd": 137641471,
+      "total_liabilities_latest_usd": 88621421,
+      "cash_and_savings_latest_usd": 14975849,
+      "months_cash_on_hand": 0.7,
+      "contributions_latest_usd": 264051230,
+      "program_service_revenue_latest_usd": 164259,
+      "program_expenses_latest_usd": 231790498,
+      "mgmt_general_expenses_latest_usd": 24576590,
+      "fundraising_expenses_latest_usd": 0,
+      "exec_comp_part9_line5_usd": 3643417,
+      "other_salaries_wages_line7_usd": 109075121,
+      "grants_paid_part9_lines1_2_usd": 42874575,
+      "prior_period_adjustment_part11_line8_usd": null,
+      "top_exec_name": "Herbert Hatanaka",
+      "top_exec_title": "Executive Director / Secretary",
+      "top_exec_reportable_usd": 459793,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 69896,
+      "top_exec_comp_usd": 529689,
+      "top_exec_baseline_fy": "FY2018",
+      "top_exec_baseline_reportable_usd": 253977,
+      "has_fac_control_flags_2019_2025": false,
+      "has_municipal_or_doj_flag": true,
+      "fac_single_audit_status": "Clean Federal Single Audits (FY2022-FY2025; $27.0M federal spend in FY2025)",
+      "audit_risk_flags": [
+        "Pass-through intermediary exposure: DOJ documented $17M+ routed through SSG to South LA subcontractor Abundant Blessings (2018-2025), whose Executive Director Alexander Soofer agreed to plead guilty to wire fraud and money laundering (Sept 16, 2026).",
+        "Cross-schedule IRS 990 mismatch: SSG's own 2022 Schedule I reported paying $4,366,619 to 'Abundant Blessings from Above Inc', whereas Abundant Blessings' FY2022 Form 990 reported only $452,602 total revenue ($3.91M single-year gap).",
+        "DOJ Sept 16, 2026 indictment charged SSG employee Lakiya Malone on 21 federal counts for allegedly accepting $180,000+ in kickbacks to refer 'ghost' participants (Malone is presumed innocent pending trial; SSG itself has not been criminally charged).",
+        "Thin cash cushion: 0.7 months cash ($14.98M) against $43.40M in pledges/grants receivable."
+      ],
+      "context_note": "SSG is a 74-year-old human-services agency with 1,708 W-2 staff, 90.41% program spending, and clean FY2022-FY2025 Federal Single Audits. Its growth reflects LA County's reliance on large fiscal intermediaries (like SSG/HOPICS) to subcontract funds to smaller neighborhood nonprofits \u2014 demonstrating how subcontractor fraud can bypass a prime intermediary's own clean Single Audit.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/951716914",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Special Service for Groups Inc (EIN 95-1716914)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/951716914",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: SSG FY2025 Line-by-Line IRS Form 990, Schedule I & FAC Single Audits",
+          "url": "https://philanthropy.org/990/report/951716914/special-service-for-groups-inc",
+          "date": "2026-05-14"
+        },
+        {
+          "title": "DOJ USAO-CDCA: Alexander Soofer Guilty Plea Agreement & SSG Employee Lakiya Malone Indictment",
+          "url": "https://www.justice.gov/usao-cdca/pr/executive-director-south-la-based-charity-arrested-federal-complaint-alleging-23-million",
+          "date": "2026-01-23"
+        }
+      ],
+      "earliest_fy": "FY2018",
+      "earliest_revenue_usd": 86327441,
+      "latest_revenue_usd": 264215489,
+      "latest_expenses_usd": 256367088,
+      "net_income_latest_usd": 7848401,
+      "cumulative_reported_revenue_usd": 1279043649,
+      "rev_growth_pct": 206.1,
+      "rev_multiple": 3.06,
+      "gov_grant_share_pct": 98.36,
+      "contributions_share_pct": 99.94,
+      "net_assets_earliest_usd": 7456614,
+      "net_assets_latest_usd": 49020050,
+      "net_assets_change_usd": 41563436,
+      "net_assets_growth_pct": 557.4,
+      "net_assets_multiple": 6.57,
+      "program_pct": 90.41,
+      "mgmt_pct": 9.59,
+      "fundraising_pct": 0.0,
+      "combined_overhead_pct": 9.59,
+      "exec_comp_pct_expenses": 1.42,
+      "non_exec_wages_pct_expenses": 42.55,
+      "liabilities_pct_assets": 64.39,
+      "board_independence_pct": 87.5
+    },
+    {
+      "id": "path",
+      "name": "People Assisting The Homeless (PATH)",
+      "ein": "95-3950196",
+      "city": "Los Angeles",
+      "region": "Statewide (LA HQ; 150+ CA cities)",
+      "cohort": "major_provider",
+      "accountability_tier": "Clean FAC Single Audits (No Audit/Watchlist Flags)",
+      "operating_model": "Statewide direct service operator (interim housing, rapid re-housing, PSH, veterans)",
+      "tax_status": "501(c)(3) Active (exempt Feb 1985)",
+      "fiscal_year_end": "June",
+      "latest_fy": "FY2025",
+      "latest_filing_date": "2026-05-08",
+      "employees_w2_latest": 1552,
+      "board_voting_total": 23,
+      "board_voting_independent": 23,
+      "schedule_r_related_entities": 4,
+      "schedule_r_group_revenue_usd": 187200000,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2018",
+          "total_revenue_usd": 47670914,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": 12456585
+        },
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 61645520,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 88488022,
+          "total_expenses_usd": 86300000,
+          "gov_grants_usd": 66000000,
+          "net_assets_usd": 15200000
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 114301875,
+          "total_expenses_usd": 113100000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 16400000
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 131582680,
+          "total_expenses_usd": 130500000,
+          "gov_grants_usd": 102900000,
+          "net_assets_usd": 17400000
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 159500353,
+          "total_expenses_usd": 155300000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 21600000
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 181139863,
+          "total_expenses_usd": 185685991,
+          "gov_grants_usd": null,
+          "net_assets_usd": 17067261
+        },
+        {
+          "tax_year": "FY2025",
+          "total_revenue_usd": 175138803,
+          "total_expenses_usd": 170072825,
+          "gov_grants_usd": 157424509,
+          "net_assets_usd": 22133239
+        }
+      ],
+      "exact_series_note": "FY2018-FY2025 revenue and FY2018/FY2024-FY2025 net assets are exact; FY2020-FY2023 expenses/net assets & FY2020/FY2022 gov_grants reflect $0.1M summary lines from Philanthropy.org; FY2018-FY2019 unextracted fields left null.",
+      "total_assets_latest_usd": 66376077,
+      "total_liabilities_latest_usd": 44242838,
+      "cash_and_savings_latest_usd": 10473639,
+      "months_cash_on_hand": 0.7,
+      "contributions_latest_usd": 171115186,
+      "program_service_revenue_latest_usd": 3538732,
+      "program_expenses_latest_usd": 153499926,
+      "mgmt_general_expenses_latest_usd": 14699346,
+      "fundraising_expenses_latest_usd": 1873553,
+      "exec_comp_part9_line5_usd": 1736624,
+      "other_salaries_wages_line7_usd": 69259960,
+      "grants_paid_part9_lines1_2_usd": 5893006,
+      "prior_period_adjustment_part11_line8_usd": null,
+      "top_exec_name": "Jennifer Hark Dietz",
+      "top_exec_title": "Chief Executive Officer",
+      "top_exec_reportable_usd": 311188,
+      "top_exec_related_usd": 98190,
+      "top_exec_other_usd": 41677,
+      "top_exec_comp_usd": 451055,
+      "top_exec_baseline_fy": "FY2018",
+      "top_exec_baseline_reportable_usd": 259496,
+      "has_fac_control_flags_2019_2025": false,
+      "has_municipal_or_doj_flag": false,
+      "fac_single_audit_status": "Clean Federal Single Audits (FY2022-FY2025; $24.9M federal spend in FY2025)",
+      "audit_risk_flags": [
+        "No Federal Single Audit control findings or regulatory sanctions; flagged solely for structural public-reimbursement liquidity stress (0.7 months cash vs. $41.45M in grants receivable; liabilities 66.7% of assets).",
+        "Schedule R multi-entity pay: CEO Jennifer Hark Dietz received $98,190 from related affiliate (PATH Ventures) on top of $311,188 standalone reportable pay + $41,677 benefits ($451,055 total)."
+      ],
+      "context_note": "PATH illustrates a large, cleanly audited statewide service provider operating on razor-thin margins (average ~1% surplus) and low cash reserves (0.7 months) while awaiting $41.45M in government reimbursements across 150+ California cities. 23/23 board members are independent and 90.26% of spending goes to programs.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/953950196",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: People Assisting The Homeless (EIN 95-3950196)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/953950196",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: PATH FY2025 Line-by-Line IRS Form 990 & Schedule R",
+          "url": "https://philanthropy.org/990/report/953950196/people-assisting-the-homeless",
+          "date": "2026-05-08"
+        }
+      ],
+      "earliest_fy": "FY2018",
+      "earliest_revenue_usd": 47670914,
+      "latest_revenue_usd": 175138803,
+      "latest_expenses_usd": 170072825,
+      "net_income_latest_usd": 5065978,
+      "cumulative_reported_revenue_usd": 959468030,
+      "rev_growth_pct": 267.4,
+      "rev_multiple": 3.67,
+      "gov_grant_share_pct": 89.89,
+      "contributions_share_pct": 97.7,
+      "net_assets_earliest_usd": 12456585,
+      "net_assets_latest_usd": 22133239,
+      "net_assets_change_usd": 9676654,
+      "net_assets_growth_pct": 77.7,
+      "net_assets_multiple": 1.78,
+      "program_pct": 90.26,
+      "mgmt_pct": 8.64,
+      "fundraising_pct": 1.1,
+      "combined_overhead_pct": 9.74,
+      "exec_comp_pct_expenses": 1.02,
+      "non_exec_wages_pct_expenses": 40.72,
+      "liabilities_pct_assets": 66.65,
+      "board_independence_pct": 100.0
+    },
+    {
+      "id": "abode-services",
+      "name": "Abode Services",
+      "ein": "94-3087060",
+      "city": "Fremont",
+      "region": "Bay Area (Alameda, Santa Clara, San Mateo, Santa Cruz, Napa, Solano)",
+      "cohort": "major_provider",
+      "accountability_tier": "Clean FAC Single Audits (No Audit/Watchlist Flags)",
+      "operating_model": "Direct scattered-site rental subsidy & supportive housing operator (1,300+ Bay Area landlords)",
+      "tax_status": "501(c)(3) Active (exempt Nov 1989)",
+      "fiscal_year_end": "June",
+      "latest_fy": "FY2025",
+      "latest_filing_date": "2026-02-17",
+      "employees_w2_latest": 845,
+      "board_voting_total": 12,
+      "board_voting_independent": 12,
+      "schedule_r_related_entities": 1,
+      "schedule_r_group_revenue_usd": null,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2018",
+          "total_revenue_usd": 40599583,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": 24365225
+        },
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 50666927,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 68582373,
+          "total_expenses_usd": 65400000,
+          "gov_grants_usd": 62500000,
+          "net_assets_usd": 29100000
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 93180756,
+          "total_expenses_usd": 91600000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 30900000
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 113605302,
+          "total_expenses_usd": 115400000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 22600000
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 126402195,
+          "total_expenses_usd": 124500000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 24500000
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 135717743,
+          "total_expenses_usd": 133712717,
+          "gov_grants_usd": null,
+          "net_assets_usd": 26658382
+        },
+        {
+          "tax_year": "FY2025",
+          "total_revenue_usd": 158389185,
+          "total_expenses_usd": 150365574,
+          "gov_grants_usd": 143479650,
+          "net_assets_usd": 34828590
+        }
+      ],
+      "exact_series_note": "FY2018-FY2025 revenue and FY2018/FY2024-FY2025 net assets are exact; FY2020-FY2023 expenses/net assets & FY2020 gov_grants reflect $0.1M summary lines from Philanthropy.org; FY2018-FY2019 unextracted fields left null.",
+      "total_assets_latest_usd": 74106426,
+      "total_liabilities_latest_usd": 39277836,
+      "cash_and_savings_latest_usd": 10745331,
+      "months_cash_on_hand": 0.9,
+      "contributions_latest_usd": 155860777,
+      "program_service_revenue_latest_usd": 2010569,
+      "program_expenses_latest_usd": 135009786,
+      "mgmt_general_expenses_latest_usd": 14471800,
+      "fundraising_expenses_latest_usd": 883988,
+      "exec_comp_part9_line5_usd": 879251,
+      "other_salaries_wages_line7_usd": 44651086,
+      "grants_paid_part9_lines1_2_usd": 76051763,
+      "prior_period_adjustment_part11_line8_usd": null,
+      "top_exec_name": "Vivian Wan",
+      "top_exec_title": "Chief Executive Officer",
+      "top_exec_reportable_usd": 323238,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 24041,
+      "top_exec_comp_usd": 347279,
+      "top_exec_baseline_fy": "FY2018",
+      "top_exec_baseline_reportable_usd": 225853,
+      "has_fac_control_flags_2019_2025": false,
+      "has_municipal_or_doj_flag": false,
+      "fac_single_audit_status": "Clean Federal Single Audits (FY2022-FY2025; $46.7M federal spend in FY2025)",
+      "audit_risk_flags": [
+        "No Federal Single Audit findings or regulatory sanctions. High concentration of public revenue (90.59% Line 1e government grants) with 0.9 months liquid cash (plus $13.84M investments) against $33.57M in grants receivable."
+      ],
+      "context_note": "Abode Services serves as a clean-audit benchmark for high-growth California homelessness operators: 3.90x revenue growth since FY2018, 50.48% of expenses ($75.90M) going directly to individual rental subsidies (Part IX Line 2), 0.58% officer pay share, 12/12 independent board, and four straight clean Single Audits covering $40M-$50M/year in federal HUD/ARPA awards.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/943087060",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Abode Services (EIN 94-3087060)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/943087060",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: Abode Services FY2025 Line-by-Line IRS Form 990",
+          "url": "https://philanthropy.org/990/report/943087060/abode-services",
+          "date": "2026-02-17"
+        }
+      ],
+      "earliest_fy": "FY2018",
+      "earliest_revenue_usd": 40599583,
+      "latest_revenue_usd": 158389185,
+      "latest_expenses_usd": 150365574,
+      "net_income_latest_usd": 8023611,
+      "cumulative_reported_revenue_usd": 787144064,
+      "rev_growth_pct": 290.1,
+      "rev_multiple": 3.9,
+      "gov_grant_share_pct": 90.59,
+      "contributions_share_pct": 98.4,
+      "net_assets_earliest_usd": 24365225,
+      "net_assets_latest_usd": 34828590,
+      "net_assets_change_usd": 10463365,
+      "net_assets_growth_pct": 42.9,
+      "net_assets_multiple": 1.43,
+      "program_pct": 89.79,
+      "mgmt_pct": 9.62,
+      "fundraising_pct": 0.59,
+      "combined_overhead_pct": 10.21,
+      "exec_comp_pct_expenses": 0.58,
+      "non_exec_wages_pct_expenses": 29.7,
+      "liabilities_pct_assets": 53.0,
+      "board_independence_pct": 100.0
+    },
+    {
+      "id": "the-people-concern",
+      "name": "The People Concern",
+      "ein": "95-6143865",
+      "city": "Los Angeles",
+      "region": "Los Angeles County (Skid Row / SPA 4 / Santa Monica)",
+      "cohort": "major_provider",
+      "accountability_tier": "Clean FAC Single Audits (Liquidity Stress Only)",
+      "operating_model": "Direct service operator (700 interim beds, PSH, 23 outreach teams, mental health clinic)",
+      "tax_status": "501(c)(3) Active (exempt Dec 1966)",
+      "fiscal_year_end": "June",
+      "latest_fy": "FY2025",
+      "latest_filing_date": "2026-05-14",
+      "employees_w2_latest": 1273,
+      "board_voting_total": 18,
+      "board_voting_independent": 18,
+      "schedule_r_related_entities": 2,
+      "schedule_r_group_revenue_usd": 117200000,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2018",
+          "total_revenue_usd": 19896778,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": 19675274
+        },
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 50656044,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 68148283,
+          "total_expenses_usd": 56800000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 31100000
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 73219312,
+          "total_expenses_usd": 69800000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 35200000
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 85100646,
+          "total_expenses_usd": 74600000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 45000000
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 83315915,
+          "total_expenses_usd": 87300000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 41200000
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 102206455,
+          "total_expenses_usd": 95019118,
+          "gov_grants_usd": null,
+          "net_assets_usd": 48853363
+        },
+        {
+          "tax_year": "FY2025",
+          "total_revenue_usd": 117216713,
+          "total_expenses_usd": 110880600,
+          "gov_grants_usd": 106191805,
+          "net_assets_usd": 54560061
+        }
+      ],
+      "exact_series_note": "FY2018-FY2025 revenue and FY2018/FY2024-FY2025 net assets are exact; FY2020-FY2023 expenses & net assets reflect $0.1M summary lines from Philanthropy.org; FY2018-FY2019 unextracted fields left null.",
+      "total_assets_latest_usd": 124005400,
+      "total_liabilities_latest_usd": 69445339,
+      "cash_and_savings_latest_usd": 890349,
+      "months_cash_on_hand": 0.1,
+      "contributions_latest_usd": 113839109,
+      "program_service_revenue_latest_usd": 10819,
+      "program_expenses_latest_usd": 102872682,
+      "mgmt_general_expenses_latest_usd": 5728190,
+      "fundraising_expenses_latest_usd": 2279728,
+      "exec_comp_part9_line5_usd": 837447,
+      "other_salaries_wages_line7_usd": 59282053,
+      "grants_paid_part9_lines1_2_usd": 12014583,
+      "prior_period_adjustment_part11_line8_usd": null,
+      "top_exec_name": "Sara Choe Hyoun (Medical Dir.) / John J. Maceri (CEO)",
+      "top_exec_title": "Medical Director ($311,343 total) / CEO ($301,551 total)",
+      "top_exec_reportable_usd": 301497,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 9846,
+      "top_exec_comp_usd": 311343,
+      "ceo_comp_total_usd": 301551,
+      "top_exec_baseline_fy": "FY2018",
+      "top_exec_baseline_reportable_usd": 156906,
+      "has_fac_control_flags_2019_2025": false,
+      "has_municipal_or_doj_flag": false,
+      "fac_single_audit_status": "Clean Federal Single Audits (FY2022-FY2025; $3.5M federal spend in FY2025)",
+      "audit_risk_flags": [
+        "No Federal Single Audit findings or regulatory sanctions; flagged strictly for acute working-capital liquidity squeeze \u2014 ended FY2025 with only $890,349 cash/savings (0.1 months / ~3 days of expenses) against $16.71M in government grants receivable."
+      ],
+      "context_note": "The People Concern achieved the highest direct program efficiency in this cohort (92.78% program spending; just 5.17% management & general; 53.46% frontline staff payroll across 1,273 employees) and modest executive pay (29th percentile), with clean Single Audits. Its 0.1-month cash balance reflects heavy capital tied up in shelter/housing real estate ($73.71M net PP&E) and LA reimbursement delays.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/956143865",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: The People Concern (EIN 95-6143865)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/956143865",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: The People Concern FY2025 Line-by-Line IRS Form 990",
+          "url": "https://philanthropy.org/990/report/956143865/the-people-concern",
+          "date": "2026-05-14"
+        }
+      ],
+      "earliest_fy": "FY2018",
+      "earliest_revenue_usd": 19896778,
+      "latest_revenue_usd": 117216713,
+      "latest_expenses_usd": 110880600,
+      "net_income_latest_usd": 6336113,
+      "cumulative_reported_revenue_usd": 599760146,
+      "rev_growth_pct": 489.1,
+      "rev_multiple": 5.89,
+      "gov_grant_share_pct": 90.59,
+      "contributions_share_pct": 97.12,
+      "net_assets_earliest_usd": 19675274,
+      "net_assets_latest_usd": 54560061,
+      "net_assets_change_usd": 34884787,
+      "net_assets_growth_pct": 177.3,
+      "net_assets_multiple": 2.77,
+      "program_pct": 92.78,
+      "mgmt_pct": 5.17,
+      "fundraising_pct": 2.06,
+      "combined_overhead_pct": 7.23,
+      "exec_comp_pct_expenses": 0.76,
+      "non_exec_wages_pct_expenses": 53.46,
+      "liabilities_pct_assets": 56.0,
+      "board_independence_pct": 100.0
+    },
+    {
+      "id": "urban-alchemy",
+      "name": "Urban Alchemy",
+      "ein": "82-5408579",
+      "city": "San Francisco",
+      "region": "San Francisco, Los Angeles (+ Austin, Portland)",
+      "cohort": "major_provider",
+      "accountability_tier": "Municipal Fiscal Watchlist (SF Controller Sept 2025)",
+      "operating_model": "Street safety ambassadors, public restroom/BART monitoring, safe sleeping & shelter operations",
+      "tax_status": "501(c)(3) Active (exempt Aug 2019; founded 2018)",
+      "fiscal_year_end": "June",
+      "latest_fy": "FY2025",
+      "latest_filing_date": "2026-05-14",
+      "employees_w2_latest": 2010,
+      "board_voting_total": 8,
+      "board_voting_independent": 8,
+      "schedule_r_related_entities": 0,
+      "schedule_r_group_revenue_usd": null,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 35929,
+          "total_expenses_usd": 3000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 33000
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 10127988,
+          "total_expenses_usd": 9200000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 1000000
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 27848369,
+          "total_expenses_usd": 26200000,
+          "gov_grants_usd": 14700000,
+          "net_assets_usd": 2200000
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 51197051,
+          "total_expenses_usd": 48600000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 5200000
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 70277723,
+          "total_expenses_usd": 69600000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 5800000
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 84895787,
+          "total_expenses_usd": 82262391,
+          "gov_grants_usd": null,
+          "net_assets_usd": 8440071
+        },
+        {
+          "tax_year": "FY2025",
+          "total_revenue_usd": 101395587,
+          "total_expenses_usd": 101673920,
+          "gov_grants_usd": 98691476,
+          "net_assets_usd": 8161738
+        }
+      ],
+      "exact_series_note": "FY2020 used as operational growth baseline (FY2019 was startup partial year at $35,929). FY2019-FY2023 expenses & net assets reflect Philanthropy.org filing-history summaries; FY2024-FY2025 are exact to the dollar.",
+      "growth_baseline_override_fy": "FY2020",
+      "total_assets_latest_usd": 28943184,
+      "total_liabilities_latest_usd": 20781446,
+      "cash_and_savings_latest_usd": 5127892,
+      "months_cash_on_hand": 0.6,
+      "contributions_latest_usd": 100188905,
+      "program_service_revenue_latest_usd": 0,
+      "program_expenses_latest_usd": 84667958,
+      "mgmt_general_expenses_latest_usd": 16172615,
+      "fundraising_expenses_latest_usd": 833347,
+      "exec_comp_part9_line5_usd": 1689158,
+      "other_salaries_wages_line7_usd": 58132273,
+      "grants_paid_part9_lines1_2_usd": 0,
+      "prior_period_adjustment_part11_line8_usd": null,
+      "top_exec_name": "Lena Miller",
+      "top_exec_title": "Chief Executive Officer",
+      "top_exec_reportable_usd": 346632,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 36324,
+      "top_exec_comp_usd": 382956,
+      "top_exec_baseline_fy": "FY2020",
+      "top_exec_baseline_reportable_usd": 30519,
+      "has_fac_control_flags_2019_2025": false,
+      "has_municipal_or_doj_flag": true,
+      "fac_single_audit_status": "Clean FY2025 FAC Single Audit ($969K federal spend via Birmingham, AL); placed on SF Controller corrective-action watchlist Sept 2025",
+      "audit_risk_flags": [
+        "San Francisco Controller Watchlist (Aug 21 / Sept 4, 2025): placed on corrective-action watchlist for 'serious fiscal or programmatic' concerns \u2014 2 consecutive years of inadequate employee time/output tracking across city programs, cash-flow problems, and contract overspending.",
+        "Management & general overhead nearly tripled as a share of expenses \u2014 rising from 5.7% in FY2021 to 15.91% ($16.17M) in FY2025 \u2014 while program ratio fell from 94% to 83.27%.",
+        "Balance-sheet strain: swung to -$278K operating deficit in FY2025, secured debt jumped 80% ($5.0M -> $9.0M), liabilities reached 71.8% of total assets, insurance hit $7.70M, and cash sits at 0.6 months ($5.13M) for 2,010 W-2 workers.",
+        "Revolving-door tie in Part VII: former SF HSH founding director Jeff Kositsky earned $197,200 (FY2023) and $198,000 (FY2024) on Urban Alchemy's payroll."
+      ],
+      "context_note": "Urban Alchemy scaled faster than any other nonprofit in this audit (10.01x from FY2020; 97.33% Line 1e government grants) while hiring 2,010 predominantly formerly incarcerated workers (57.18% of expenses go to non-executive payroll). Its watchlist placement reflects administrative, timekeeping, and cash-flow controls lagging hyper-growth \u2014 not criminal fraud \u2014 and Urban Alchemy stated it is implementing corrective accounting fixes.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/825408579",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Urban Alchemy (EIN 82-5408579)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/825408579",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: Urban Alchemy FY2025 Line-by-Line IRS Form 990",
+          "url": "https://philanthropy.org/990/report/825408579/urban-alchemy",
+          "date": "2026-05-14"
+        },
+        {
+          "title": "The San Francisco Standard: Urban Alchemy on nonprofit watchlist after city finds 'serious' concerns",
+          "url": "https://sfstandard.com/2025/09/04/san-francisco-nonprofit-audit-urban-alchemy-controller/",
+          "date": "2025-09-04"
+        }
+      ],
+      "earliest_fy": "FY2020",
+      "earliest_revenue_usd": 10127988,
+      "latest_revenue_usd": 101395587,
+      "latest_expenses_usd": 101673920,
+      "net_income_latest_usd": -278333,
+      "cumulative_reported_revenue_usd": 345778434,
+      "rev_growth_pct": 901.1,
+      "rev_multiple": 10.01,
+      "gov_grant_share_pct": 97.33,
+      "contributions_share_pct": 98.81,
+      "net_assets_earliest_usd": 1000000,
+      "net_assets_latest_usd": 8161738,
+      "net_assets_change_usd": 7161738,
+      "net_assets_growth_pct": 716.2,
+      "net_assets_multiple": 8.16,
+      "program_pct": 83.27,
+      "mgmt_pct": 15.91,
+      "fundraising_pct": 0.82,
+      "combined_overhead_pct": 16.73,
+      "exec_comp_pct_expenses": 1.66,
+      "non_exec_wages_pct_expenses": 57.18,
+      "liabilities_pct_assets": 71.8,
+      "board_independence_pct": 100.0
+    },
+    {
+      "id": "brilliant-corners",
+      "name": "Brilliant Corners",
+      "ein": "56-2379862",
+      "city": "San Francisco",
+      "region": "Statewide (SF HQ; major LA County DHS FHSP fiscal intermediary)",
+      "cohort": "major_provider",
+      "accountability_tier": "Clean FAC Single Audits; Schedule R Affiliate Restructuring & Schedule L Disclosures",
+      "operating_model": "Flexible Housing Subsidy Pool intermediary & supportive housing real-estate owner/manager (285+ homes)",
+      "tax_status": "501(c)(3) Active (exempt Mar 2004)",
+      "fiscal_year_end": "June",
+      "latest_fy": "FY2025",
+      "latest_filing_date": "2026-05-15",
+      "employees_w2_latest": 638,
+      "board_voting_total": 8,
+      "board_voting_independent": 8,
+      "schedule_r_related_entities": 11,
+      "schedule_r_group_revenue_usd": 360000000,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2018",
+          "total_revenue_usd": 157996401,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": 102825806
+        },
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 259217408,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 312512894,
+          "total_expenses_usd": 289800000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 142100000
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 415356137,
+          "total_expenses_usd": 387900000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 168400000
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 319290186,
+          "total_expenses_usd": 295100000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 192600000
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 73862403,
+          "total_expenses_usd": 59600000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 208800000
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 116329428,
+          "total_expenses_usd": 60939475,
+          "gov_grants_usd": null,
+          "net_assets_usd": 264161594
+        },
+        {
+          "tax_year": "FY2025",
+          "total_revenue_usd": 91116231,
+          "total_expenses_usd": 64689155,
+          "gov_grants_usd": 39295325,
+          "net_assets_usd": 290588771
+        }
+      ],
+      "exact_series_note": "FY2018-FY2025 revenue and FY2018/FY2024-FY2025 net assets are exact; FY2020-FY2023 expenses & net assets reflect $0.1M summary lines; FY2018-FY2019 unextracted fields left null. Standalone revenue shifted to Schedule R affiliate 'Shine BC-LA' ($268.9M FY2025 rev; $360.0M group).",
+      "total_assets_latest_usd": 491387969,
+      "total_liabilities_latest_usd": 200799198,
+      "cash_and_savings_latest_usd": 65479051,
+      "months_cash_on_hand": 12.1,
+      "contributions_latest_usd": 39970831,
+      "program_service_revenue_latest_usd": 50626683,
+      "program_expenses_latest_usd": 58139158,
+      "mgmt_general_expenses_latest_usd": 5256111,
+      "fundraising_expenses_latest_usd": 1293886,
+      "exec_comp_part9_line5_usd": 2021613,
+      "other_salaries_wages_line7_usd": 13928719,
+      "grants_paid_part9_lines1_2_usd": 0,
+      "prior_period_adjustment_part11_line8_usd": 101,
+      "top_exec_name": "William F. Pickel",
+      "top_exec_title": "Chief Executive Officer",
+      "top_exec_reportable_usd": 350552,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 22922,
+      "top_exec_comp_usd": 373474,
+      "top_exec_baseline_fy": "FY2018",
+      "top_exec_baseline_reportable_usd": 250164,
+      "has_fac_control_flags_2019_2025": false,
+      "has_municipal_or_doj_flag": false,
+      "fac_single_audit_status": "Clean Federal Single Audits (FY2022-FY2025; $11.4M federal spend in FY2025)",
+      "audit_risk_flags": [
+        "Schedule R affiliate opacity: standalone revenue dropped from $415.36M (FY2021) to $91.12M (FY2025), but Schedule R discloses 11 related entities including affiliate 'Shine BC-LA' reporting $268.9M in FY2025 revenue ($360.0M combined group).",
+        "Recurring IRS Schedule L (Transactions with Interested Persons / conflict-of-interest) filings in five of the prior six years (FY2019, FY2021, FY2022, FY2023, FY2024; not FY2025).",
+        "High capital surplus accumulation: +$26.43M surplus in FY2025 (+29% margin) and +$55.39M in FY2024, pushing net assets to $290.59M ($408.13M real estate + $65.48M cash = 12.1 months liquidity)."
+      ],
+      "context_note": "Brilliant Corners has clean Federal Single Audits, 89.87% program spending, and an 8/8 independent board. Its massive net assets ($290.59M) largely reflect deed-restricted residential care homes acquired and renovated for Californians with developmental disabilities and homelessness histories under California DDS and LA County DHS contracts, while affiliate Shine BC-LA handles the LA Flexible Housing Subsidy Pool.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/562379862",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Brilliant Corners (EIN 56-2379862)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/562379862",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: Brilliant Corners FY2025 Line-by-Line IRS Form 990 & Schedule R",
+          "url": "https://philanthropy.org/990/report/562379862/brilliant-corners",
+          "date": "2026-05-15"
+        }
+      ],
+      "earliest_fy": "FY2018",
+      "earliest_revenue_usd": 157996401,
+      "latest_revenue_usd": 91116231,
+      "latest_expenses_usd": 64689155,
+      "net_income_latest_usd": 26427076,
+      "cumulative_reported_revenue_usd": 1745681088,
+      "rev_growth_pct": -42.3,
+      "rev_multiple": 0.58,
+      "gov_grant_share_pct": 43.13,
+      "contributions_share_pct": 43.87,
+      "net_assets_earliest_usd": 102825806,
+      "net_assets_latest_usd": 290588771,
+      "net_assets_change_usd": 187762965,
+      "net_assets_growth_pct": 182.6,
+      "net_assets_multiple": 2.83,
+      "program_pct": 89.87,
+      "mgmt_pct": 8.13,
+      "fundraising_pct": 2.0,
+      "combined_overhead_pct": 10.13,
+      "exec_comp_pct_expenses": 3.13,
+      "non_exec_wages_pct_expenses": 21.53,
+      "liabilities_pct_assets": 40.86,
+      "board_independence_pct": 100.0
+    },
+    {
+      "id": "weingart-center",
+      "name": "Weingart Center Association",
+      "ein": "95-6054617",
+      "city": "Los Angeles",
+      "region": "Los Angeles County (Skid Row / Downtown LA)",
+      "cohort": "major_provider",
+      "accountability_tier": "Severe FAC Single Audit Failures (4 Straight Years) & Homekey Federal Probe",
+      "operating_model": "Skid Row interim housing (700+ beds) & Project Homekey / PSH real-estate developer (25 Schedule R entities)",
+      "tax_status": "501(c)(3) Active (exempt Feb 1992)",
+      "fiscal_year_end": "April",
+      "latest_fy": "FY2025",
+      "latest_filing_date": "2026-03-16",
+      "employees_w2_latest": 241,
+      "board_voting_total": 13,
+      "board_voting_independent": 13,
+      "schedule_r_related_entities": 25,
+      "schedule_r_group_revenue_usd": 89700000,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2018",
+          "total_revenue_usd": 21789843,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": 17096244
+        },
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 13815548,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 14685426,
+          "total_expenses_usd": 14900000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 23400000
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 18828416,
+          "total_expenses_usd": 18600000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 24400000
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 29873923,
+          "total_expenses_usd": 24600000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 29600000
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 30222002,
+          "total_expenses_usd": 28500000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 31500000
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 101904234,
+          "total_expenses_usd": 45339561,
+          "gov_grants_usd": null,
+          "net_assets_usd": 90185924
+        },
+        {
+          "tax_year": "FY2025",
+          "total_revenue_usd": 89670812,
+          "total_expenses_usd": 54983569,
+          "gov_grants_usd": 78329744,
+          "net_assets_usd": 73457050
+        }
+      ],
+      "exact_series_note": "FY2023 reflects Weingart's amended Form 990 filed Oct 2, 2025 (slashing original FY2023 revenue of $107.01M to $30.22M). FY2025 Part XI Line 8 recorded an additional -$51,808,717 prior-period adjustment. FY2018-FY2019 unextracted fields left null.",
+      "total_assets_latest_usd": 235132171,
+      "total_liabilities_latest_usd": 161675121,
+      "cash_and_savings_latest_usd": 58258633,
+      "months_cash_on_hand": 12.7,
+      "contributions_latest_usd": 82815840,
+      "program_service_revenue_latest_usd": 821278,
+      "program_expenses_latest_usd": 47522044,
+      "mgmt_general_expenses_latest_usd": 7133540,
+      "fundraising_expenses_latest_usd": 327985,
+      "exec_comp_part9_line5_usd": 489626,
+      "other_salaries_wages_line7_usd": 8984299,
+      "grants_paid_part9_lines1_2_usd": 7892678,
+      "prior_period_adjustment_part11_line8_usd": -51808717,
+      "top_exec_name": "Kevin Murray (former CA State Senator)",
+      "top_exec_title": "President & CEO (placed on leave Nov 2025 per LA Times/LAist)",
+      "top_exec_reportable_usd": 481271,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 23918,
+      "top_exec_comp_usd": 505189,
+      "top_exec_baseline_fy": "FY2018",
+      "top_exec_baseline_reportable_usd": 311910,
+      "has_fac_control_flags_2019_2025": true,
+      "has_municipal_or_doj_flag": true,
+      "fac_single_audit_status": "4 CONSECUTIVE YEARS FLAGGED (FY2021 material weakness; FY2022 6 findings; FY2023 8 findings/material noncompliance/material weakness; FY2024 8 findings/material noncompliance); FY2025 audit clean",
+      "audit_risk_flags": [
+        "Four consecutive years of Federal Single Audit deficiencies/noncompliance (FY2021-FY2024; 22 audit findings across FY2022-FY2024), continuously out of compliance with federal deadlines since early 2022 (FY2022 & FY2023 audits finished ~18 months late; FY2023 audit omitted >$50M in HCD Homekey federal grants).",
+        "MASSIVE -$51,808,717 prior-period accounting restatement on FY2025 Form 990 (Part XI, Line 8) + amended FY2023 Form 990 slashing revenue from $107.01M to $30.22M, alongside $99.30M deferred revenue and 25 Schedule R LLC/LP affiliates.",
+        "Federal investigation into Weingart's $27M taxpayer-funded Shelby Drive Cheviot Hills Homekey property flip (referenced in Oct 2025 criminal indictment of seller); canceled Torrance Homekey hotel deal ($30M Weingart contract vs. $10M city appraisal).",
+        "CEO Kevin Murray ($505,189 total comp \u2014 93rd percentile, highest CEO reportable salary in this cohort) and Real Estate VP Ben Rosen were placed on leave while Weingart's board commissioned an outside property-valuation review; Murray had simultaneously been appointed by Mayor Bass to LA County's ~$1B/yr Measure A LACAHSA spending board.",
+        "Spent $14,518,753 on private security contractors (Part IX, Line 11g) in FY2025 \u2014 26.4% of total expenses and 1.62x its entire non-executive staff payroll ($8.98M) \u2014 while holding $212.52M in cash ($58.26M) and investments ($154.26M)."
+      ],
+      "context_note": "Weingart Center's case exposes California's deepest state-level grant oversight gap: LAist (Nov 26, 2025) revealed that CA HCD awarded tens of millions in Homekey funds assuming the State Controller reviews nonprofit Single Audits, while the State Controller confirmed it receives ZERO Single Audits from nonprofits. Neither Murray nor Weingart Center has been criminally charged; the board hired an outside law firm to review project valuations and Weingart's FY2025 Single Audit reported no findings.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/956054617",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Weingart Center Association (EIN 95-6054617)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/956054617",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: Weingart Center FY2025 Line-by-Line IRS 990 & FAC Single Audits",
+          "url": "https://philanthropy.org/990/report/956054617/weingart-center-association",
+          "date": "2026-03-16"
+        },
+        {
+          "title": "LAist: LA nonprofit got over $100 million from taxpayers despite failing audit requirements",
+          "url": "https://laist.com/news/housing-homelessness/la-homelessness-nonprofit-got-over-100-million-from-taxpayers-despite-failing-audit-requirements",
+          "date": "2025-11-26"
+        }
+      ],
+      "earliest_fy": "FY2018",
+      "earliest_revenue_usd": 21789843,
+      "latest_revenue_usd": 89670812,
+      "latest_expenses_usd": 54983569,
+      "net_income_latest_usd": 34687243,
+      "cumulative_reported_revenue_usd": 320790204,
+      "rev_growth_pct": 311.5,
+      "rev_multiple": 4.12,
+      "gov_grant_share_pct": 87.35,
+      "contributions_share_pct": 92.36,
+      "net_assets_earliest_usd": 17096244,
+      "net_assets_latest_usd": 73457050,
+      "net_assets_change_usd": 56360806,
+      "net_assets_growth_pct": 329.7,
+      "net_assets_multiple": 4.3,
+      "program_pct": 86.43,
+      "mgmt_pct": 12.97,
+      "fundraising_pct": 0.6,
+      "combined_overhead_pct": 13.57,
+      "exec_comp_pct_expenses": 0.89,
+      "non_exec_wages_pct_expenses": 16.34,
+      "liabilities_pct_assets": 68.76,
+      "board_independence_pct": 100.0
+    },
+    {
+      "id": "ecs-sf",
+      "name": "Episcopal Community Services of San Francisco (ECS)",
+      "ein": "94-3096716",
+      "city": "San Francisco",
+      "region": "San Francisco / Marin / San Mateo",
+      "cohort": "major_provider",
+      "accountability_tier": "Recurring FAC Single Audit Control Weaknesses (3 of 4 Years) & Multi-Year Deficits",
+      "operating_model": "Permanent supportive housing (23 sites, 2,000+ residents), shelters, SF Adult Coordinated Entry lead",
+      "tax_status": "501(c)(3) Active (exempt Jan 1990)",
+      "fiscal_year_end": "June",
+      "latest_fy": "FY2025",
+      "latest_filing_date": "2026-05-14",
+      "employees_w2_latest": 500,
+      "board_voting_total": 17,
+      "board_voting_independent": 16,
+      "schedule_r_related_entities": 16,
+      "schedule_r_group_revenue_usd": 75900000,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2018",
+          "total_revenue_usd": 32555740,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": 3766670
+        },
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 39136038,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 45239130,
+          "total_expenses_usd": 43300000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 6000000
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 63527215,
+          "total_expenses_usd": 60900000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 8600000
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 73591009,
+          "total_expenses_usd": 59600000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 22600000
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 61588691,
+          "total_expenses_usd": 64300000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 40500000
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 67718850,
+          "total_expenses_usd": 71047475,
+          "gov_grants_usd": null,
+          "net_assets_usd": 37141730
+        },
+        {
+          "tax_year": "FY2025",
+          "total_revenue_usd": 68752135,
+          "total_expenses_usd": 74768003,
+          "gov_grants_usd": 60030291,
+          "net_assets_usd": 31125862
+        }
+      ],
+      "exact_series_note": "FY2018-FY2025 revenue and FY2018/FY2024-FY2025 net assets are exact; FY2020-FY2023 expenses & net assets reflect $0.1M summary lines; FY2018-FY2019 unextracted fields left null.",
+      "total_assets_latest_usd": 101946506,
+      "total_liabilities_latest_usd": 70820644,
+      "cash_and_savings_latest_usd": 8515362,
+      "months_cash_on_hand": 1.4,
+      "contributions_latest_usd": 64205206,
+      "program_service_revenue_latest_usd": 4108695,
+      "program_expenses_latest_usd": 62649140,
+      "mgmt_general_expenses_latest_usd": 10899121,
+      "fundraising_expenses_latest_usd": 1219742,
+      "exec_comp_part9_line5_usd": 1183738,
+      "other_salaries_wages_line7_usd": 31334313,
+      "grants_paid_part9_lines1_2_usd": 193994,
+      "prior_period_adjustment_part11_line8_usd": null,
+      "top_exec_name": "Mary E. Stokes",
+      "top_exec_title": "Executive Director",
+      "top_exec_reportable_usd": 367885,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 41556,
+      "top_exec_comp_usd": 409441,
+      "top_exec_baseline_fy": "FY2019",
+      "top_exec_baseline_reportable_usd": 183231,
+      "has_fac_control_flags_2019_2025": true,
+      "has_municipal_or_doj_flag": false,
+      "fac_single_audit_status": "3 OF 4 RECENT YEARS FLAGGED (FY2022 significant deficiency; FY2024 material weakness; FY2025 10 findings / control weakness)",
+      "audit_risk_flags": [
+        "Federal Single Audit internal control flags in 3 of 4 recent years: FY2022 (significant deficiency), FY2024 (material weakness), and FY2025 (10 audit findings / weakness in money controls on $6.2M HUD/HHS federal spend).",
+        "Three straight operating deficits totaling -$12.03M (FY2023 -$2.71M, FY2024 -$3.33M, FY2025 -$6.02M) as total liabilities jumped from $48.97M to $70.82M (69.5% of assets).",
+        "Executive Director Mary E. Stokes' reportable pay doubled (+100.8%) from $183,231 (FY2019) to $367,885 + $41,556 ($409,441 total, 86th percentile) during multi-year operating losses while management overhead reached 14.58%."
+      ],
+      "context_note": "ECS is San Francisco's primary Adult Coordinated Entry System lead (serving 8,387 people and placing 958 into supportive housing in FY2025) and runs 23 PSH sites across 16 Schedule R real-estate affiliates ($89.9M group net assets). Its deficits reflect rising San Francisco master-lease, staffing, and insurance costs alongside expiring COVID-era funding, while its recurring Single Audit findings signal urgent internal-control remediation needs.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/943096716",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Episcopal Community Services of SF (EIN 94-3096716)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/943096716",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: ECS SF FY2025 Line-by-Line IRS Form 990 & FAC Single Audits",
+          "url": "https://philanthropy.org/990/report/943096716/episcopal-community-services-of-san-francisco",
+          "date": "2026-05-14"
+        }
+      ],
+      "earliest_fy": "FY2018",
+      "earliest_revenue_usd": 32555740,
+      "latest_revenue_usd": 68752135,
+      "latest_expenses_usd": 74768003,
+      "net_income_latest_usd": -6015868,
+      "cumulative_reported_revenue_usd": 452108808,
+      "rev_growth_pct": 111.2,
+      "rev_multiple": 2.11,
+      "gov_grant_share_pct": 87.31,
+      "contributions_share_pct": 93.39,
+      "net_assets_earliest_usd": 3766670,
+      "net_assets_latest_usd": 31125862,
+      "net_assets_change_usd": 27359192,
+      "net_assets_growth_pct": 726.3,
+      "net_assets_multiple": 8.26,
+      "program_pct": 83.79,
+      "mgmt_pct": 14.58,
+      "fundraising_pct": 1.63,
+      "combined_overhead_pct": 16.21,
+      "exec_comp_pct_expenses": 1.58,
+      "non_exec_wages_pct_expenses": 41.91,
+      "liabilities_pct_assets": 69.47,
+      "board_independence_pct": 94.12
+    },
+    {
+      "id": "lifemoves",
+      "name": "LifeMoves",
+      "ein": "77-0160469",
+      "city": "Santa Clara / Menlo Park",
+      "region": "Silicon Valley (Santa Clara & San Mateo Counties)",
+      "cohort": "major_provider",
+      "accountability_tier": "FY2025 FAC Single Audit Deficiency & High Overhead Outlier",
+      "operating_model": "Silicon Valley interim housing & modular Homekey shelters (26 sites, 1,578+ nightly residents); hybrid public + philanthropy",
+      "tax_status": "501(c)(3) Active (exempt May 1992)",
+      "fiscal_year_end": "June",
+      "latest_fy": "FY2025",
+      "latest_filing_date": "2026-05-13",
+      "employees_w2_latest": 577,
+      "board_voting_total": 16,
+      "board_voting_independent": 16,
+      "schedule_r_related_entities": 4,
+      "schedule_r_group_revenue_usd": null,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2018",
+          "total_revenue_usd": 34395575,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": 20442560
+        },
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 34886764,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 38889401,
+          "total_expenses_usd": 35000000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 26200000
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 64319194,
+          "total_expenses_usd": 45600000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 45100000
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 63434517,
+          "total_expenses_usd": 49700000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 56500000
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 117033679,
+          "total_expenses_usd": 60800000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 115400000
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 108645840,
+          "total_expenses_usd": 65978635,
+          "gov_grants_usd": 42229254,
+          "net_assets_usd": 159143081
+        },
+        {
+          "tax_year": "FY2025",
+          "total_revenue_usd": 68721768,
+          "total_expenses_usd": 69803995,
+          "gov_grants_usd": 37082099,
+          "net_assets_usd": 159669838
+        }
+      ],
+      "exact_series_note": "FY2018-FY2025 revenue and FY2018/FY2024-FY2025 net assets (plus FY2024-FY2025 Line 1e) are exact; FY2020-FY2023 expenses & net assets reflect $0.1M summary lines; FY2018-FY2019 unextracted fields left null.",
+      "total_assets_latest_usd": 185946187,
+      "total_liabilities_latest_usd": 26276349,
+      "cash_and_savings_latest_usd": 32633674,
+      "months_cash_on_hand": 5.6,
+      "contributions_latest_usd": 66121117,
+      "program_service_revenue_latest_usd": 214294,
+      "program_expenses_latest_usd": 53584627,
+      "mgmt_general_expenses_latest_usd": 10224878,
+      "fundraising_expenses_latest_usd": 5994490,
+      "exec_comp_part9_line5_usd": 2616206,
+      "other_salaries_wages_line7_usd": 24661194,
+      "grants_paid_part9_lines1_2_usd": 10660159,
+      "prior_period_adjustment_part11_line8_usd": null,
+      "top_exec_name": "Shannon Petrello (CPO) / Aubrey Merriman (CEO)",
+      "top_exec_title": "Chief Philanthropy Officer thru 11/22/24 ($379,691 total) / CEO ($360,153 total)",
+      "top_exec_reportable_usd": 371450,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 8241,
+      "top_exec_comp_usd": 379691,
+      "ceo_comp_total_usd": 360153,
+      "top_exec_baseline_fy": "FY2018",
+      "top_exec_baseline_reportable_usd": 249763,
+      "has_fac_control_flags_2019_2025": true,
+      "has_municipal_or_doj_flag": false,
+      "fac_single_audit_status": "FY2025 Federal Single Audit flagged for Significant Deficiency in internal controls ($43.5M federal spend); FY2022-FY2024 were clean",
+      "audit_risk_flags": [
+        "FY2025 Federal Single Audit: Significant deficiency in internal controls as federal spend climbed 3.45x from $12.6M (FY2022) to $43.5M (FY2025, incl. $34.4M ARPA SLFRF via City of San Jose).",
+        "Lowest program-expense share (76.76%) and highest combined overhead (14.65% management & general + 8.59% fundraising = 23.24%) among all direct-service homelessness operators in this audit.",
+        "Executive/key staff compensation (Part IX Line 5) jumped 5.8x from $451K (FY2018) to $2.62M (FY2025), including SIX Philanthropy executives paid $150K-$371K each and $1.99M in management legal fees."
+      ],
+      "context_note": "LifeMoves operates a distinct Silicon Valley hybrid capital model \u2014 raising $79.4M from 179 philanthropic foundations (2019-2025) alongside state/federal Homekey & ARPA capital grants to build modular interim housing ($115.37M net PP&E, $159.67M net assets, 543,633 shelter nights and 1,900+ permanent placements in FY2025). That fundraising-heavy model explains its higher fundraising overhead (8.59%), though its FY2025 Single Audit control deficiency warrants monitoring.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/770160469",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: LifeMoves (EIN 77-0160469)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/770160469",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: LifeMoves FY2025 Line-by-Line IRS Form 990 & FAC Single Audits",
+          "url": "https://philanthropy.org/990/report/770160469/lifemoves",
+          "date": "2026-05-13"
+        }
+      ],
+      "earliest_fy": "FY2018",
+      "earliest_revenue_usd": 34395575,
+      "latest_revenue_usd": 68721768,
+      "latest_expenses_usd": 69803995,
+      "net_income_latest_usd": -1082227,
+      "cumulative_reported_revenue_usd": 530326738,
+      "rev_growth_pct": 99.8,
+      "rev_multiple": 2.0,
+      "gov_grant_share_pct": 53.96,
+      "contributions_share_pct": 96.22,
+      "net_assets_earliest_usd": 20442560,
+      "net_assets_latest_usd": 159669838,
+      "net_assets_change_usd": 139227278,
+      "net_assets_growth_pct": 681.1,
+      "net_assets_multiple": 7.81,
+      "program_pct": 76.76,
+      "mgmt_pct": 14.65,
+      "fundraising_pct": 8.59,
+      "combined_overhead_pct": 23.24,
+      "exec_comp_pct_expenses": 3.75,
+      "non_exec_wages_pct_expenses": 35.33,
+      "liabilities_pct_assets": 14.13,
+      "board_independence_pct": 100.0
+    },
+    {
+      "id": "father-joes-villages",
+      "name": "St. Vincent de Paul Village, Inc. (d/b/a Father Joe's Villages)",
+      "ein": "33-0492302",
+      "city": "San Diego",
+      "region": "San Diego County",
+      "cohort": "major_provider",
+      "accountability_tier": "Chronic FAC Single Audit Control Failures (6 Straight Years FY2019\u2013FY2024)",
+      "operating_model": "San Diego's largest homeless shelter, FQHC health/dental clinic & supportive housing campus",
+      "tax_status": "501(c)(3) Active (exempt Feb 1994)",
+      "fiscal_year_end": "December",
+      "latest_fy": "FY2024",
+      "latest_filing_date": "2025-11-17",
+      "employees_w2_latest": 454,
+      "board_voting_total": null,
+      "board_voting_independent": null,
+      "schedule_r_related_entities": null,
+      "schedule_r_group_revenue_usd": null,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2018",
+          "total_revenue_usd": 34161950,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": -4790616
+        },
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 42155260,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 51627679,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 60152162,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 65524711,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 74345478,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 68146405,
+          "total_expenses_usd": 65304411,
+          "gov_grants_usd": null,
+          "net_assets_usd": 55041893
+        }
+      ],
+      "fy2025_public_disclosure_note": "FY2025 Form 990 Public Disclosure Copy (published Dec 2026 on my.neighbor.org): Revenue $64,004,348; Contributions $52,476,476; Expenses $62,533,525; Net Income $1,470,823; Assets $95,236,568; Liabilities $38,702,998; Net Assets $56,533,570; 454 employees. FY2024 digitized ProPublica return used for cross-cohort comparability.",
+      "total_assets_latest_usd": 70531051,
+      "total_liabilities_latest_usd": 15489158,
+      "cash_and_savings_latest_usd": null,
+      "months_cash_on_hand": null,
+      "contributions_latest_usd": 58269753,
+      "program_service_revenue_latest_usd": 6978323,
+      "program_expenses_latest_usd": null,
+      "mgmt_general_expenses_latest_usd": null,
+      "fundraising_expenses_latest_usd": null,
+      "exec_comp_part9_line5_usd": 921049,
+      "other_salaries_wages_line7_usd": 20171952,
+      "grants_paid_part9_lines1_2_usd": null,
+      "prior_period_adjustment_part11_line8_usd": null,
+      "top_exec_name": "Deacon Jimmy Vargas",
+      "top_exec_title": "President & CEO",
+      "top_exec_reportable_usd": 340074,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 0,
+      "top_exec_comp_usd": 340074,
+      "top_exec_baseline_fy": "FY2022",
+      "top_exec_baseline_reportable_usd": 285027,
+      "has_fac_control_flags_2019_2025": true,
+      "has_municipal_or_doj_flag": false,
+      "fac_single_audit_status": "SIX CONSECUTIVE YEARS FLAGGED (FY2019 significant deficiency; FY2020-FY2024 FIVE STRAIGHT YEARS of Material Weakness + Significant Deficiency); FY2025 Single Audit PDF filed with no FAC weakness banner",
+      "audit_risk_flags": [
+        "Longest unresolved Federal Single Audit control-failure streak in this 16-organization audit: SIX consecutive years (FY2019-FY2024), including FIVE straight years of BOTH a Material Weakness and a Significant Deficiency in internal controls (FY2020-FY2024).",
+        "Despite six straight years of federal internal-control weaknesses, revenue doubled from $34.16M (FY2018) to $74.35M peak (FY2023) / $68.15M (FY2024) while net assets swung by +$59.83M from -$4.79M insolvency (FY2018) to +$55.04M (FY2024) and +$56.53M (FY2025 public-disclosure 990).",
+        "Exact Part VIII Line 1e government grants not digitized in ProPublica summary; 85.51% ($58.27M) of FY2024 revenue came from contributions & government grants combined (+ $6.98M FQHC clinic service revenue)."
+      ],
+      "context_note": "Father Joe's Villages operates San Diego's flagship homelessness campus and a Federally Qualified Health Center (36,208 patient visits in 2025), and no fraud or criminal misconduct is alleged. Its six-year streak of Federal Single Audit material weaknesses while doubling in revenue illustrates how local and federal grantmakers routinely renew major contracts without conditioning disbursements on clearing repeat audit findings (its FY2025 Single Audit PDF now shows no FAC weakness banner).",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/330492302",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: St Vincent De Paul Village Inc / Father Joe's Villages (EIN 33-0492302)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/330492302",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Father Joe's Villages: FY2025 Form 990 Public Disclosure Copy",
+          "url": "https://my.neighbor.org/wp-content/uploads/2026/12/2025-Form-990-Villages-Public-Disclosure.pdf?x97962",
+          "date": "2026-12-01"
+        }
+      ],
+      "earliest_fy": "FY2018",
+      "earliest_revenue_usd": 34161950,
+      "latest_revenue_usd": 68146405,
+      "latest_expenses_usd": 65304411,
+      "net_income_latest_usd": 2841994,
+      "cumulative_reported_revenue_usd": 396113645,
+      "rev_growth_pct": 99.5,
+      "rev_multiple": 1.99,
+      "gov_grant_share_pct": null,
+      "contributions_share_pct": 85.51,
+      "net_assets_earliest_usd": -4790616,
+      "net_assets_latest_usd": 55041893,
+      "net_assets_change_usd": 59832509,
+      "net_assets_growth_pct": null,
+      "net_assets_multiple": null,
+      "program_pct": null,
+      "mgmt_pct": null,
+      "fundraising_pct": null,
+      "combined_overhead_pct": null,
+      "exec_comp_pct_expenses": 1.41,
+      "non_exec_wages_pct_expenses": 30.89,
+      "liabilities_pct_assets": 21.96,
+      "board_independence_pct": null
+    },
+    {
+      "id": "st-joseph-center",
+      "name": "St. Joseph Center",
+      "ein": "95-3874381",
+      "city": "Venice / Los Angeles",
+      "region": "Los Angeles County (Westside / Venice / South LA)",
+      "cohort": "major_provider",
+      "accountability_tier": "Clean FAC Single Audits (No Audit/Watchlist Flags)",
+      "operating_model": "Direct service operator (housing navigation, PSH case management, outreach, mental health, food pantry)",
+      "tax_status": "501(c)(3) Active (exempt Oct 1987)",
+      "fiscal_year_end": "June",
+      "latest_fy": "FY2025",
+      "latest_filing_date": "2026-04-08",
+      "employees_w2_latest": 464,
+      "board_voting_total": 19,
+      "board_voting_independent": 19,
+      "schedule_r_related_entities": 0,
+      "schedule_r_group_revenue_usd": null,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2018",
+          "total_revenue_usd": 24869784,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": 10075639
+        },
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 32724520,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 39675274,
+          "total_expenses_usd": 33800000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 18900000
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 42897154,
+          "total_expenses_usd": 41400000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 20400000
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 51841226,
+          "total_expenses_usd": 48300000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 23900000
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 49108857,
+          "total_expenses_usd": 49900000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 23000000
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 50427256,
+          "total_expenses_usd": 52088180,
+          "gov_grants_usd": null,
+          "net_assets_usd": 20850588
+        },
+        {
+          "tax_year": "FY2025",
+          "total_revenue_usd": 60600163,
+          "total_expenses_usd": 60007028,
+          "gov_grants_usd": 52375878,
+          "net_assets_usd": 21366879
+        }
+      ],
+      "exact_series_note": "FY2018-FY2025 revenue and FY2018/FY2024-FY2025 net assets are exact; FY2020-FY2023 expenses & net assets reflect $0.1M summary lines; FY2018-FY2019 unextracted fields left null.",
+      "total_assets_latest_usd": 36164369,
+      "total_liabilities_latest_usd": 14797490,
+      "cash_and_savings_latest_usd": 5644730,
+      "months_cash_on_hand": 1.1,
+      "contributions_latest_usd": 60355360,
+      "program_service_revenue_latest_usd": 102712,
+      "program_expenses_latest_usd": 50423218,
+      "mgmt_general_expenses_latest_usd": 8085295,
+      "fundraising_expenses_latest_usd": 1498515,
+      "exec_comp_part9_line5_usd": 1406447,
+      "other_salaries_wages_line7_usd": 23135362,
+      "grants_paid_part9_lines1_2_usd": 17398921,
+      "prior_period_adjustment_part11_line8_usd": null,
+      "top_exec_name": "Dr. Ryan J. Smith",
+      "top_exec_title": "President & CEO",
+      "top_exec_reportable_usd": 269172,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 20943,
+      "top_exec_comp_usd": 290115,
+      "top_exec_baseline_fy": "FY2018",
+      "top_exec_baseline_reportable_usd": 241939,
+      "has_fac_control_flags_2019_2025": false,
+      "has_municipal_or_doj_flag": false,
+      "fac_single_audit_status": "Clean Federal Single Audits (FY2022-FY2025; $4.9M federal spend in FY2025)",
+      "audit_risk_flags": [
+        "No Federal Single Audit findings or regulatory sanctions. Noted for LA public-nonprofit revolving-door context: former CEO Va Lecia Adams Kellum ($386,333 total comp in FY2023 at St. Joseph Center) moved directly to become CEO of LAHSA.",
+        "Management & general overhead (13.47%, $8.09M) places its 84.03% program ratio at the lower edge of human-services peers."
+      ],
+      "context_note": "St. Joseph Center maintains clean Federal Single Audits, a 19/19 independent board, and directed $17.40M (29.0% of FY2025 expenses) directly as individual housing/client grants, placing 1,144 newly housed individuals into permanent housing with a 92.64% retention rate.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/953874381",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: St. Joseph Center (EIN 95-3874381)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/953874381",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: St. Joseph Center FY2025 Line-by-Line IRS Form 990",
+          "url": "https://philanthropy.org/990/report/953874381/st-joseph-center",
+          "date": "2026-04-08"
+        }
+      ],
+      "earliest_fy": "FY2018",
+      "earliest_revenue_usd": 24869784,
+      "latest_revenue_usd": 60600163,
+      "latest_expenses_usd": 60007028,
+      "net_income_latest_usd": 593135,
+      "cumulative_reported_revenue_usd": 352144234,
+      "rev_growth_pct": 143.7,
+      "rev_multiple": 2.44,
+      "gov_grant_share_pct": 86.43,
+      "contributions_share_pct": 99.6,
+      "net_assets_earliest_usd": 10075639,
+      "net_assets_latest_usd": 21366879,
+      "net_assets_change_usd": 11291240,
+      "net_assets_growth_pct": 112.1,
+      "net_assets_multiple": 2.12,
+      "program_pct": 84.03,
+      "mgmt_pct": 13.47,
+      "fundraising_pct": 2.5,
+      "combined_overhead_pct": 15.97,
+      "exec_comp_pct_expenses": 2.34,
+      "non_exec_wages_pct_expenses": 38.55,
+      "liabilities_pct_assets": 40.92,
+      "board_independence_pct": 100.0
+    },
+    {
+      "id": "tndc",
+      "name": "Tenderloin Neighborhood Development Corporation (TNDC)",
+      "ein": "94-2761808",
+      "city": "San Francisco",
+      "region": "San Francisco (Tenderloin & citywide)",
+      "cohort": "major_provider",
+      "accountability_tier": "Clean FAC Single Audits (No Audit/Watchlist Flags)",
+      "operating_model": "Supportive & affordable housing developer / property manager (44 buildings, 4,300+ units, 6,100+ residents)",
+      "tax_status": "501(c)(3) Active (exempt Feb 1982)",
+      "fiscal_year_end": "December",
+      "latest_fy": "FY2024",
+      "latest_filing_date": "2025-11-18",
+      "employees_w2_latest": 609,
+      "board_voting_total": 15,
+      "board_voting_independent": 15,
+      "schedule_r_related_entities": null,
+      "schedule_r_group_revenue_usd": null,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2018",
+          "total_revenue_usd": 27274903,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": 41709655
+        },
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 25090239,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 36824707,
+          "total_expenses_usd": 26100000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 56300000
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 42280090,
+          "total_expenses_usd": 29300000,
+          "gov_grants_usd": 7600000,
+          "net_assets_usd": 69300000
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 27581250,
+          "total_expenses_usd": 23500000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 73400000
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 29590908,
+          "total_expenses_usd": 28521920,
+          "gov_grants_usd": null,
+          "net_assets_usd": 74460867
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 36950134,
+          "total_expenses_usd": 30817151,
+          "gov_grants_usd": 2385525,
+          "net_assets_usd": 80593850
+        }
+      ],
+      "exact_series_note": "FY2018-FY2024 revenue and FY2018/FY2023-FY2024 net assets are exact; FY2020-FY2022 expenses/net assets & FY2021 gov_grants reflect $0.1M summary lines; FY2018-FY2019 unextracted fields left null.",
+      "total_assets_latest_usd": 114333645,
+      "total_liabilities_latest_usd": 33739795,
+      "cash_and_savings_latest_usd": 11858259,
+      "months_cash_on_hand": 4.6,
+      "contributions_latest_usd": 23518047,
+      "program_service_revenue_latest_usd": 13431861,
+      "program_expenses_latest_usd": 23799614,
+      "mgmt_general_expenses_latest_usd": 5881893,
+      "fundraising_expenses_latest_usd": 1135644,
+      "exec_comp_part9_line5_usd": 969541,
+      "other_salaries_wages_line7_usd": 10563019,
+      "grants_paid_part9_lines1_2_usd": 8293623,
+      "prior_period_adjustment_part11_line8_usd": null,
+      "top_exec_name": "Roxanne Huey (CFO & Interim Co-CEO)",
+      "top_exec_title": "CFO & Interim Co-CEO ($313,488 total; departing CEO Maurilio Leon paid $170,360 partial FY2024)",
+      "top_exec_reportable_usd": 285918,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 27570,
+      "top_exec_comp_usd": 313488,
+      "top_exec_baseline_fy": "FY2018",
+      "top_exec_baseline_reportable_usd": 304794,
+      "has_fac_control_flags_2019_2025": false,
+      "has_municipal_or_doj_flag": false,
+      "fac_single_audit_status": "Clean Federal Single Audits (FY2022-FY2025; $17.2M FY2024 / $21.4M FY2025 HUD CDBG/CoC/HOME spend)",
+      "audit_risk_flags": [
+        "No Federal Single Audit findings or regulatory sanctions. Management & general overhead (19.09%, $5.88M) is elevated relative to direct-service nonprofits due to centralized property-development overhead across 44+ affiliate real-estate partnerships."
+      ],
+      "context_note": "TNDC serves as a structural contrast with pure government-grant service contractors: only 6.46% ($2.39M) of parent-entity revenue is direct Line 1e government grants because it develops and manages affordable housing via LIHTC partnerships, developer/management fees ($13.43M), and affiliated supporting funds ($10.80M), while cleanly administering $17.2M-$21.4M/year in passed-through HUD funds with 4.6 months cash reserves.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/942761808",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: TNDC (EIN 94-2761808)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/942761808",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: TNDC FY2024 Line-by-Line IRS Form 990 & FAC Single Audits",
+          "url": "https://philanthropy.org/990/report/942761808/tenderloin-neighborhood-development-corporation",
+          "date": "2025-11-17"
+        }
+      ],
+      "earliest_fy": "FY2018",
+      "earliest_revenue_usd": 27274903,
+      "latest_revenue_usd": 36950134,
+      "latest_expenses_usd": 30817151,
+      "net_income_latest_usd": 6132983,
+      "cumulative_reported_revenue_usd": 225592231,
+      "rev_growth_pct": 35.5,
+      "rev_multiple": 1.35,
+      "gov_grant_share_pct": 6.46,
+      "contributions_share_pct": 63.65,
+      "net_assets_earliest_usd": 41709655,
+      "net_assets_latest_usd": 80593850,
+      "net_assets_change_usd": 38884195,
+      "net_assets_growth_pct": 93.2,
+      "net_assets_multiple": 1.93,
+      "program_pct": 77.23,
+      "mgmt_pct": 19.09,
+      "fundraising_pct": 3.69,
+      "combined_overhead_pct": 22.78,
+      "exec_comp_pct_expenses": 3.15,
+      "non_exec_wages_pct_expenses": 34.28,
+      "liabilities_pct_assets": 29.51,
+      "board_independence_pct": 100.0
+    },
+    {
+      "id": "sacramento-steps-forward",
+      "name": "Sacramento Steps Forward",
+      "ein": "27-4907397",
+      "city": "Sacramento",
+      "region": "Sacramento County",
+      "cohort": "major_provider",
+      "accountability_tier": "Clean FAC Single Audits (No Audit/Watchlist Flags)",
+      "operating_model": "Regional Continuum of Care (CoC) lead agency & state HHAP/HUD pass-through fiscal intermediary",
+      "tax_status": "501(c)(3) Active (exempt May 2011)",
+      "fiscal_year_end": "December",
+      "latest_fy": "FY2024",
+      "latest_filing_date": "2025-11-18",
+      "employees_w2_latest": null,
+      "board_voting_total": null,
+      "board_voting_independent": null,
+      "schedule_r_related_entities": 0,
+      "schedule_r_group_revenue_usd": null,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2018",
+          "total_revenue_usd": 13735976,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": 1020470
+        },
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 26322040,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 22291647,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 24231781,
+          "total_expenses_usd": 18071589,
+          "gov_grants_usd": null,
+          "net_assets_usd": 13369607
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 20331274,
+          "total_expenses_usd": 20000000,
+          "gov_grants_usd": 19600000,
+          "net_assets_usd": 13100000
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 38108824,
+          "total_expenses_usd": 26169820,
+          "gov_grants_usd": null,
+          "net_assets_usd": 25369631
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 24261724,
+          "total_expenses_usd": 30157356,
+          "gov_grants_usd": null,
+          "net_assets_usd": 19055729
+        }
+      ],
+      "exact_series_note": "FY2018-FY2024 revenue and FY2021/FY2023-FY2024 expenses & net assets are exact from ProPublica; FY2022 full line-item filing verified 96.4% government grants ($19.6M of $20.33M) and 99.4% program / 0.6% management split; unextracted FY2018-FY2020 fields left null.",
+      "total_assets_latest_usd": 24466304,
+      "total_liabilities_latest_usd": 5410575,
+      "cash_and_savings_latest_usd": null,
+      "months_cash_on_hand": null,
+      "contributions_latest_usd": 23593137,
+      "program_service_revenue_latest_usd": 0,
+      "program_expenses_latest_usd": null,
+      "mgmt_general_expenses_latest_usd": null,
+      "fundraising_expenses_latest_usd": null,
+      "exec_comp_part9_line5_usd": 688393,
+      "other_salaries_wages_line7_usd": 4123346,
+      "grants_paid_part9_lines1_2_usd": null,
+      "prior_period_adjustment_part11_line8_usd": null,
+      "top_exec_name": "Lisa R. Bates",
+      "top_exec_title": "Chief Executive Officer",
+      "top_exec_reportable_usd": 211327,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 10900,
+      "top_exec_comp_usd": 222227,
+      "top_exec_baseline_fy": "FY2019",
+      "top_exec_baseline_reportable_usd": 151947,
+      "has_fac_control_flags_2019_2025": false,
+      "has_municipal_or_doj_flag": false,
+      "fac_single_audit_status": "Clean Federal Single Audits (FY2018-FY2024)",
+      "audit_risk_flags": [
+        "No Federal Single Audit findings or regulatory sanctions. Noted for pass-through grant timing volatility (+$11.94M FY2023 HHAP/HUD inflow surplus followed by -$5.90M FY2024 subgrant disbursement draw-down) and a 2x jump in Part IX Line 5 officer/key staff comp ($345,610 FY2023 -> $688,393 FY2024)."
+      ],
+      "context_note": "Sacramento Steps Forward acts as Sacramento's Continuum of Care lead agency, subgranting $14.47M+ in FY2024 to local providers (Shelter Inc $4.67M, Lutheran Social Services $4.41M, SAEHC $4.29M). Its low non-executive staff payroll share (13.67%) and 18.67x net-asset surge ($1.02M -> $19.06M) reflect pass-through grant timing rather than direct service staffing, and CEO Lisa Bates ($222,227 total) is the lowest-paid CEO among all 14 major providers.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/274907397",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Sacramento Steps Forward (EIN 27-4907397)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/274907397",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: Sacramento Steps Forward FY2022 Line-Item & Schedule I Subgrants",
+          "url": "https://philanthropy.org/990/report/274907397/sacramento-steps-forward/2022",
+          "date": "2026-09-23"
+        }
+      ],
+      "earliest_fy": "FY2018",
+      "earliest_revenue_usd": 13735976,
+      "latest_revenue_usd": 24261724,
+      "latest_expenses_usd": 30157356,
+      "net_income_latest_usd": -5895632,
+      "cumulative_reported_revenue_usd": 169283266,
+      "rev_growth_pct": 76.6,
+      "rev_multiple": 1.77,
+      "gov_grant_share_pct": null,
+      "contributions_share_pct": 97.24,
+      "net_assets_earliest_usd": 1020470,
+      "net_assets_latest_usd": 19055729,
+      "net_assets_change_usd": 18035259,
+      "net_assets_growth_pct": 1767.3,
+      "net_assets_multiple": 18.67,
+      "program_pct": null,
+      "mgmt_pct": null,
+      "fundraising_pct": null,
+      "combined_overhead_pct": null,
+      "exec_comp_pct_expenses": 2.28,
+      "non_exec_wages_pct_expenses": 13.67,
+      "liabilities_pct_assets": 22.11,
+      "board_independence_pct": null
+    },
+    {
+      "id": "homerise-chp",
+      "name": "Community Housing Partnership (d/b/a HomeRise)",
+      "ein": "94-3112338",
+      "city": "San Francisco",
+      "region": "San Francisco",
+      "cohort": "major_provider",
+      "accountability_tier": "FAC Single Audit Material Noncompliance + SF Controller Gross Mismanagement Audit",
+      "operating_model": "Permanent supportive housing operator (19 SF buildings, 1,500+ formerly homeless residents)",
+      "tax_status": "501(c)(3) Active (exempt Oct 1994)",
+      "fiscal_year_end": "December",
+      "latest_fy": "FY2024",
+      "latest_filing_date": "2025-11-14",
+      "employees_w2_latest": 300,
+      "board_voting_total": 15,
+      "board_voting_independent": 15,
+      "schedule_r_related_entities": null,
+      "schedule_r_group_revenue_usd": null,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2018",
+          "total_revenue_usd": 22749576,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": 8339278
+        },
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 25008777,
+          "total_expenses_usd": null,
+          "gov_grants_usd": null,
+          "net_assets_usd": null
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 23859401,
+          "total_expenses_usd": 23200000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 9900000
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 28820522,
+          "total_expenses_usd": 23300000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 15400000
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 23134077,
+          "total_expenses_usd": 22600000,
+          "gov_grants_usd": null,
+          "net_assets_usd": 15900000
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 31097787,
+          "total_expenses_usd": 23343170,
+          "gov_grants_usd": null,
+          "net_assets_usd": 23693348
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 19020542,
+          "total_expenses_usd": 19633885,
+          "gov_grants_usd": 5530179,
+          "net_assets_usd": 42789126
+        }
+      ],
+      "exact_series_note": "FY2018-FY2024 revenue and FY2018/FY2023-FY2024 net assets are exact; FY2020-FY2022 expenses & net assets reflect $0.1M summary lines; FY2018-FY2019 unextracted fields left null. FY2024 Part XI Line 8 recorded a +$19,709,121 prior-period adjustment.",
+      "total_assets_latest_usd": 68624169,
+      "total_liabilities_latest_usd": 25835043,
+      "cash_and_savings_latest_usd": 2548884,
+      "months_cash_on_hand": 1.6,
+      "contributions_latest_usd": 9563939,
+      "program_service_revenue_latest_usd": 9265740,
+      "program_expenses_latest_usd": 17434909,
+      "mgmt_general_expenses_latest_usd": 2020550,
+      "fundraising_expenses_latest_usd": 178426,
+      "exec_comp_part9_line5_usd": 537727,
+      "other_salaries_wages_line7_usd": 6465462,
+      "grants_paid_part9_lines1_2_usd": 0,
+      "prior_period_adjustment_part11_line8_usd": 19709121,
+      "top_exec_name": "Janea Jackson",
+      "top_exec_title": "Chief Executive Officer (appointed 2023 post-audit crisis)",
+      "top_exec_reportable_usd": 252803,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 25941,
+      "top_exec_comp_usd": 278744,
+      "top_exec_baseline_fy": "FY2018",
+      "top_exec_baseline_reportable_usd": 227462,
+      "has_fac_control_flags_2019_2025": true,
+      "has_municipal_or_doj_flag": true,
+      "fac_single_audit_status": "TWO CONSECUTIVE YEARS FLAGGED (FY2023 Material Noncompliance + Material Weakness on $10.5M HUD spend; FY2024 3 findings / Significant Deficiency on $8.7M HUD spend)",
+      "audit_risk_flags": [
+        "SF Controller City Services Auditor Report (Apr 2, 2024): documented gross financial mismanagement \u2014 improperly moving $2.0M from restricted accounts, borrowing $2.5M from property operating accounts ($2.1M unpaid as of Aug 2023), and charging >$200K in unbudgeted staff bonuses.",
+        "Federal Single Audits independently corroborate control breakdowns: FY2023 flagged Material Noncompliance + Material Weakness ($10.5M HUD spend) and FY2024 flagged 3 findings / Significant Deficiency ($8.7M HUD spend).",
+        "Revenue plunged 38.8% in FY2024 ($31.10M -> $19.02M) and cash fell 43% ($4.48M -> $2.55M), while a +$19,709,121 prior-period adjustment (Part XI, Line 8) nearly doubled reported net assets despite a -$613K operating loss."
+      ],
+      "context_note": "HomeRise replaced its prior leadership in 2023 (appointing CEO Janea Jackson) and is working under SF HSH corrective-action oversight while maintaining 19 permanent supportive housing buildings serving 1,500+ formerly homeless San Franciscans. Because HomeRise owns properties through layered real-estate partnerships, SF faces high switching costs in replacing an operator even after severe audit findings.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/943112338",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Community Housing Partnership / HomeRise (EIN 94-3112338)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/943112338",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: Community Housing Partnership FY2024 Line-by-Line IRS 990 & FAC Audits",
+          "url": "https://philanthropy.org/990/report/943112338/community-housing-partnership",
+          "date": "2025-11-14"
+        },
+        {
+          "title": "The San Francisco Standard: HomeRise SF Controller Financial Mismanagement Audit",
+          "url": "https://sfstandard.com/2024/04/02/san-francisco-homeless-nonprofit-homerise-report/",
+          "date": "2024-04-02"
+        }
+      ],
+      "earliest_fy": "FY2018",
+      "earliest_revenue_usd": 22749576,
+      "latest_revenue_usd": 19020542,
+      "latest_expenses_usd": 19633885,
+      "net_income_latest_usd": -613343,
+      "cumulative_reported_revenue_usd": 173690682,
+      "rev_growth_pct": -16.4,
+      "rev_multiple": 0.84,
+      "gov_grant_share_pct": 29.07,
+      "contributions_share_pct": 50.28,
+      "net_assets_earliest_usd": 8339278,
+      "net_assets_latest_usd": 42789126,
+      "net_assets_change_usd": 34449848,
+      "net_assets_growth_pct": 413.1,
+      "net_assets_multiple": 5.13,
+      "program_pct": 88.8,
+      "mgmt_pct": 10.29,
+      "fundraising_pct": 0.91,
+      "combined_overhead_pct": 11.2,
+      "exec_comp_pct_expenses": 2.74,
+      "non_exec_wages_pct_expenses": 32.93,
+      "liabilities_pct_assets": 37.65,
+      "board_independence_pct": 100.0
+    },
+    {
+      "id": "abundant-blessings",
+      "name": "Abundant Blessings Inc.",
+      "ein": "32-0595986",
+      "city": "Los Angeles",
+      "region": "Los Angeles County (South LA)",
+      "cohort": "fraud_comparator",
+      "accountability_tier": "Verified Criminal Fraud Comparator (DOJ Guilty Plea Agreement Sept 16, 2026)",
+      "operating_model": "LAHSA & SSG homelessness housing subcontractor \u2014 DOJ $23M fraud case (Executive Director Alexander Soofer)",
+      "tax_status": "501(c)(3) (exempt May 2019; Executive Director agreed to plead guilty to federal wire fraud & money laundering Sept 16, 2026)",
+      "fiscal_year_end": "December",
+      "latest_fy": "FY2024",
+      "latest_filing_date": "2025-11-18",
+      "employees_w2_latest": null,
+      "board_voting_total": null,
+      "board_voting_independent": null,
+      "schedule_r_related_entities": 0,
+      "schedule_r_group_revenue_usd": null,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2019",
+          "total_revenue_usd": 0,
+          "total_expenses_usd": 0,
+          "gov_grants_usd": null,
+          "net_assets_usd": 0
+        },
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 0,
+          "total_expenses_usd": 0,
+          "gov_grants_usd": null,
+          "net_assets_usd": 0
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 0,
+          "total_expenses_usd": 0,
+          "gov_grants_usd": null,
+          "net_assets_usd": 0
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 452602,
+          "total_expenses_usd": 423726,
+          "gov_grants_usd": null,
+          "net_assets_usd": 28876
+        },
+        {
+          "tax_year": "FY2023",
+          "total_revenue_usd": 2961759,
+          "total_expenses_usd": 2776385,
+          "gov_grants_usd": null,
+          "net_assets_usd": 214250
+        },
+        {
+          "tax_year": "FY2024",
+          "total_revenue_usd": 3178428,
+          "total_expenses_usd": 3106148,
+          "gov_grants_usd": null,
+          "net_assets_usd": 286671
+        }
+      ],
+      "exact_series_note": "FY2019 & FY2020 filed Form 990-N e-Postcards claiming gross receipts <$50,000; FY2021 filed Form 990-EZ reporting $0 revenue/$0 expenses/$0 assets (filed late Aug 11, 2023); FY2022-FY2024 are exact from ProPublica IRS Form 990 filings.",
+      "growth_baseline_override_fy": "FY2022",
+      "total_assets_latest_usd": 286671,
+      "total_liabilities_latest_usd": 0,
+      "cash_and_savings_latest_usd": null,
+      "months_cash_on_hand": null,
+      "contributions_latest_usd": 3178428,
+      "program_service_revenue_latest_usd": 0,
+      "program_expenses_latest_usd": null,
+      "mgmt_general_expenses_latest_usd": null,
+      "fundraising_expenses_latest_usd": null,
+      "exec_comp_part9_line5_usd": 275000,
+      "other_salaries_wages_line7_usd": 169486,
+      "grants_paid_part9_lines1_2_usd": null,
+      "prior_period_adjustment_part11_line8_usd": null,
+      "top_exec_name": "Alexander Soofer (+ wife Ashley Aframian)",
+      "top_exec_title": "Executive Director ($145,500) + Director Ashley Aframian ($129,500)",
+      "top_exec_reportable_usd": 145500,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 0,
+      "top_exec_comp_usd": 145500,
+      "combined_insider_comp_usd": 275000,
+      "top_exec_baseline_fy": "FY2022",
+      "top_exec_baseline_reportable_usd": 5000,
+      "has_fac_control_flags_2019_2025": false,
+      "has_municipal_or_doj_flag": true,
+      "fac_single_audit_status": "ZERO FEDERAL SINGLE AUDITS FILED despite >$23M in LAHSA/SSG public homelessness contracts (2018-2025)",
+      "audit_risk_flags": [
+        "$16.4M+ IRS REPORTING BLACK HOLE: Cumulative revenue reported across ALL Form 990s (FY2019-FY2024) totaled only $6,592,789 vs. >$23,000,000 in documented LAHSA ($5M+) and SSG ($17M+) public funds (2018-2025).",
+        "CROSS-SCHEDULE SMOKING GUN: SSG's 2022 Schedule I reported paying $4,366,619 to 'Abundant Blessings from Above Inc', yet Abundant Blessings' FY2022 Form 990 reported only $452,602 total revenue ($3.91M single-year discrepancy).",
+        "Inverted payroll forensic signature: non-executive wages were just $169,486 (5.46% of FY2024 expenses) vs. 29.7%-57.2% at legitimate service operators, while two insiders took $275,000 (8.85% \u2014 1.62x all other staff wages).",
+        "Shell & fabrication red flags: ZERO Federal Single Audits, $0 reported liabilities on $3.18M revenue, DOJ-proven fabricated board of directors, and Part III program expenses divided into three near-identical thirds ($989,550 / $989,549 / $989,549)."
+      ],
+      "context_note": "Included strictly as a DOJ-verified criminal fraud benchmark (Soofer agreed to plead guilty Sept 16, 2026 to wire fraud and money laundering after diverting $10M+ to a $7M Westwood home, Greek property, and luxury spending). Comparing Abundant Blessings' Form 990s against legitimate California providers reveals concrete quantitative red flags (5.5% staff payroll, $0 liabilities, missing Single Audits, cross-schedule revenue gaps) that automated state oversight could have flagged years earlier.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/320595986",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Abundant Blessings Inc (EIN 32-0595986)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/320595986",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: SSG Schedule I ($4,366,619 grant to Abundant Blessings)",
+          "url": "https://philanthropy.org/990/report/951716914/special-service-for-groups-inc",
+          "date": "2026-05-14"
+        },
+        {
+          "title": "DOJ USAO-CDCA: Executive Director Arrested on Federal Complaint Alleging $23 Million Swindle",
+          "url": "https://www.justice.gov/usao-cdca/pr/executive-director-south-la-based-charity-arrested-federal-complaint-alleging-23-million",
+          "date": "2026-01-23"
+        }
+      ],
+      "earliest_fy": "FY2022",
+      "earliest_revenue_usd": 452602,
+      "latest_revenue_usd": 3178428,
+      "latest_expenses_usd": 3106148,
+      "net_income_latest_usd": 72280,
+      "cumulative_reported_revenue_usd": 6592789,
+      "rev_growth_pct": 602.3,
+      "rev_multiple": 7.02,
+      "gov_grant_share_pct": null,
+      "contributions_share_pct": 100.0,
+      "net_assets_earliest_usd": 28876,
+      "net_assets_latest_usd": 286671,
+      "net_assets_change_usd": 257795,
+      "net_assets_growth_pct": 892.8,
+      "net_assets_multiple": 9.93,
+      "program_pct": null,
+      "mgmt_pct": null,
+      "fundraising_pct": null,
+      "combined_overhead_pct": null,
+      "exec_comp_pct_expenses": 8.85,
+      "non_exec_wages_pct_expenses": 5.46,
+      "liabilities_pct_assets": 0.0,
+      "board_independence_pct": null
+    },
+    {
+      "id": "viet-america-society",
+      "name": "Viet America Society (VAS)",
+      "ein": "85-1492798",
+      "city": "Huntington Beach",
+      "region": "Orange County",
+      "cohort": "fraud_comparator",
+      "accountability_tier": "Verified Criminal Fraud Comparator (Andrew Do Federal Bribery Conviction; IRS Revoked May 15, 2026)",
+      "operating_model": "Orange County COVID-19 meal-program nonprofit \u2014 >$10M steered by convicted OC Supervisor Andrew Do",
+      "tax_status": "REVOKED by IRS on May 15, 2026 (IRS Auto-Revocation List; originally exempt May 2021)",
+      "fiscal_year_end": "December",
+      "latest_fy": "FY2022",
+      "latest_filing_date": "2024-03-19",
+      "employees_w2_latest": 50,
+      "board_voting_total": 3,
+      "board_voting_independent": 0,
+      "schedule_r_related_entities": 0,
+      "schedule_r_group_revenue_usd": null,
+      "multi_year_series": [
+        {
+          "tax_year": "FY2020",
+          "total_revenue_usd": 626667,
+          "total_expenses_usd": 393415,
+          "gov_grants_usd": null,
+          "net_assets_usd": 233252
+        },
+        {
+          "tax_year": "FY2021",
+          "total_revenue_usd": 1447371,
+          "total_expenses_usd": 1170726,
+          "gov_grants_usd": null,
+          "net_assets_usd": 509897
+        },
+        {
+          "tax_year": "FY2022",
+          "total_revenue_usd": 1823122,
+          "total_expenses_usd": 1876774,
+          "gov_grants_usd": 1823122,
+          "net_assets_usd": 456245
+        }
+      ],
+      "exact_series_note": "Exact to the dollar from ProPublica/Philanthropy.org IRS Form 990 filings. Stopped filing Form 990 after FY2022 (missing FY2023-FY2025), triggering IRS automatic revocation on May 15, 2026.",
+      "growth_baseline_override_fy": "FY2020",
+      "total_assets_latest_usd": 456245,
+      "total_liabilities_latest_usd": 0,
+      "cash_and_savings_latest_usd": 476000,
+      "months_cash_on_hand": 3.0,
+      "contributions_latest_usd": 1823122,
+      "program_service_revenue_latest_usd": 0,
+      "program_expenses_latest_usd": 1806774,
+      "mgmt_general_expenses_latest_usd": 70000,
+      "fundraising_expenses_latest_usd": 0,
+      "exec_comp_part9_line5_usd": 0,
+      "other_salaries_wages_line7_usd": 77481,
+      "grants_paid_part9_lines1_2_usd": 0,
+      "prior_period_adjustment_part11_line8_usd": null,
+      "top_exec_name": "Peter Pham (President) & Rhiannon Do (VP)",
+      "top_exec_title": "President ($40,000) & Vice President ($18,000, daughter of convicted OC Supervisor Andrew Do)",
+      "top_exec_reportable_usd": 40000,
+      "top_exec_related_usd": 0,
+      "top_exec_other_usd": 0,
+      "top_exec_comp_usd": 40000,
+      "top_exec_baseline_fy": "FY2020",
+      "top_exec_baseline_reportable_usd": 30000,
+      "has_fac_control_flags_2019_2025": false,
+      "has_municipal_or_doj_flag": true,
+      "fac_single_audit_status": "ZERO FEDERAL SINGLE AUDITS FILED despite >$10M in federal ARPA/COVID-19 funds; IRS tax-exempt status REVOKED May 15, 2026",
+      "audit_risk_flags": [
+        "$6.1M+ IRS REPORTING GAP: Cumulative Form 990 revenue across all 3 returns ever filed (FY2020-FY2022) totaled only $3,897,160 \u2014 under 40% of the >$10M in federal COVID-19 funds Supervisor Andrew Do admitted steering to VAS (DOJ determined >$8.8M restitution owed).",
+        "Governance red flags visible directly on the face of its FY2022 Form 990 BEFORE indictment: 0 of 3 voting board members independent (Part VI, Line 1b = 0), Part VII openly listed Supervisor Do's daughter Rhiannon Do as VP, $0 liabilities, and duplicated Part III program blocks.",
+        "Implausible payroll-to-program signature: claimed 96.27% program spending and 50 employees in FY2022 while reporting only $77,481 (4.13% of expenses) in non-executive wages (~$1,550/employee/year) and $0 non-exec wages in FY2020-FY2021.",
+        "Filed ZERO Federal Single Audits and ceased filing Form 990s after FY2022, triggering IRS automatic revocation on May 15, 2026."
+      ],
+      "context_note": "Included strictly as a DOJ-verified criminal bribery comparator (former OC Supervisor Andrew Do pleaded guilty Oct 2024 and was sentenced June 9, 2025 to 5 years federal prison). VAS proves that self-reported 'program %' (96.27%) is easily gamed by fraud shells \u2014 whereas board independence (0/3), payroll share (4.13%), $0 liabilities, and missing Single Audits immediately flag high-risk pass-through abuse.",
+      "propublica_url": "https://projects.propublica.org/nonprofits/organizations/851492798",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Viet America Society (EIN 85-1492798)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/851492798",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Philanthropy.org 990 Scout: Viet America Society (IRS Revocation May 15, 2026 & Part VI Governance)",
+          "url": "https://philanthropy.org/990/report/851492798/viet-america-society",
+          "date": "2026-09-25"
+        },
+        {
+          "title": "DOJ USAO-CDCA: Former Orange County Supervisor Andrew Do Sentenced to 5 Years in Prison",
+          "url": "https://www.justice.gov/usao-cdca/pr/former-orange-county-supervisor-sentenced-5-years-prison-bribery-scheme-involving-more",
+          "date": "2025-06-09"
+        }
+      ],
+      "earliest_fy": "FY2020",
+      "earliest_revenue_usd": 626667,
+      "latest_revenue_usd": 1823122,
+      "latest_expenses_usd": 1876774,
+      "net_income_latest_usd": -53652,
+      "cumulative_reported_revenue_usd": 3897160,
+      "rev_growth_pct": 190.9,
+      "rev_multiple": 2.91,
+      "gov_grant_share_pct": 100.0,
+      "contributions_share_pct": 100.0,
+      "net_assets_earliest_usd": 233252,
+      "net_assets_latest_usd": 456245,
+      "net_assets_change_usd": 222993,
+      "net_assets_growth_pct": 95.6,
+      "net_assets_multiple": 1.96,
+      "program_pct": 96.27,
+      "mgmt_pct": 3.73,
+      "fundraising_pct": 0.0,
+      "combined_overhead_pct": 3.73,
+      "exec_comp_pct_expenses": 0.0,
+      "non_exec_wages_pct_expenses": 4.13,
+      "liabilities_pct_assets": 0.0,
+      "board_independence_pct": 0.0
+    }
+  ],
+  "methodology_and_ethics_disclaimer": {
+    "non_partisan_standard": "This forensic audit applies uniform accounting, governance, and federal Single Audit standards across California's largest taxpayer-funded homelessness nonprofits regardless of region, political leadership, or service model. No subjective 'corruption score' or partisan ranking is assigned.",
+    "fraud_vs_oversight_distinction": "Only Abundant Blessings Inc. (DOJ guilty plea agreement Sept 16, 2026) and Viet America Society (federal bribery conviction of former OC Supervisor Andrew Do, June 9, 2025) represent court-verified criminal fraud. Clean-audit high-growth nonprofits (PATH, Abode Services, The People Concern, St. Joseph Center, Brilliant Corners, TNDC, Sacramento Steps Forward) are NEVER accused of wrongdoing; rapid revenue expansion, government-grant concentration, executive pay growth, or even FAC Single Audit internal-control findings are documented strictly as public-funding concentration, governance, and fiscal-control patterns.",
+    "structural_context": "High revenue growth across 2018\u20132025 reflects billions in voter-approved and legislative homelessness funding (State HHAP, Project Homekey, federal ARPA/ESG, LA Measure H/A, SF Prop C). Thin cash cushions (<1 month) at large direct-service nonprofits frequently stem from slow government contract reimbursement cycles rather than mismanagement, while large net assets at real-estate developers (Brilliant Corners, LifeMoves, TNDC) reflect deed-restricted supportive housing properties rather than liquid cash windfalls.",
+    "accounting_notes": "Fiscal year-ends vary (June 30, April 30, December 31): 9 major providers have digitized FY2025 Form 990s while 5 December-year-end major providers have digitized FY2024 Form 990s. Top-executive compensation reflects Part VII Total Compensation (Reportable + Related Org + Other/Benefits) so Schedule R multi-entity pay is never hidden."
+  }
+}

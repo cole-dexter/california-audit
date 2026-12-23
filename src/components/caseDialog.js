@@ -848,6 +848,224 @@ export function createDossierDialog(dialogEl, dataset, lookups) {
     showModalWithContent(kickerHtml, edgeTitle, bodyHtml);
   }
 
+  function formatExactUsd(val) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return '—';
+    const n = Number(val);
+    const sign = n < 0 ? '-' : '';
+    return `${sign}$${Math.abs(Math.round(n)).toLocaleString('en-US')}`;
+  }
+
+  function openNonprofit990Dossier(org) {
+    if (!org) return;
+    const isFraud = org.cohort === 'fraud_comparator';
+    const hasFacFlag = Boolean(org.has_fac_control_flags_2019_2025);
+    const hasWatchlist = Boolean(org.has_municipal_or_doj_flag);
+
+    const statusBadge = isFraud
+      ? '<span class="badge tone-crimson"><span class="badge-dot" aria-hidden="true"></span>DOJ-Verified Fraud Comparator</span>'
+      : hasFacFlag
+        ? '<span class="badge tone-amber"><span class="badge-dot" aria-hidden="true"></span>Major CA Provider · FAC Audit Flags</span>'
+        : hasWatchlist
+          ? '<span class="badge tone-ochre"><span class="badge-dot" aria-hidden="true"></span>Major CA Provider · Watchlist / Conduit Exposure</span>'
+          : '<span class="badge tone-sage"><span class="badge-dot" aria-hidden="true"></span>Major CA Provider · Clean FAC Single Audits</span>';
+
+    const kickerHtml = `
+      ${statusBadge}
+      <span class="badge badge-neutral mono">EIN ${escapeHtml(org.ein || '—')}</span>
+      <span class="badge badge-neutral">${escapeHtml(org.city || org.region || 'California')}</span>
+      <span class="badge badge-neutral mono">${escapeHtml(org.latest_fy || '')}</span>
+    `;
+
+    const noticeHtml = isFraud
+      ? `
+        <div class="presumption-notice">
+          <strong>DOJ-Verified Criminal Fraud Comparator:</strong> ${escapeHtml(org.accountability_tier)}.
+          Included strictly as a documented forensic baseline to contrast fraudulent shells against lawful California homelessness nonprofits.
+        </div>
+      `
+      : `
+        <div class="framing-banner ${hasFacFlag ? 'tone-amber' : hasWatchlist ? 'tone-ochre' : 'tone-slate'}" style="margin-bottom:0">
+          <strong>Accountability Tier:</strong> ${escapeHtml(org.accountability_tier)}.
+          Rapid revenue growth, government-grant concentration, or Federal Single Audit internal-control findings do <em>not</em> constitute criminal fraud.
+        </div>
+      `;
+
+    const restatement = org.prior_period_adjustment_part11_line8_usd;
+    const hasMaterialRestatement = restatement !== null && restatement !== undefined && Math.abs(Number(restatement)) >= 100000;
+
+    const restatementHtml = hasMaterialRestatement
+      ? `
+        <div class="framing-banner tone-amber" style="margin-bottom:0">
+          <strong>Part XI Line 8 Prior-Period Restatement:</strong>
+          <span class="mono">${escapeHtml(formatExactUsd(restatement))}</span> (${escapeHtml(formatUsdCompact(restatement))}) recorded on ${escapeHtml(org.latest_fy)} Form 990.
+        </div>
+      `
+      : '';
+
+    const series = Array.isArray(org.multi_year_series) ? org.multi_year_series : [];
+    const safeProPublica = typeof org.propublica_url === 'string' && /^https?:\/\//i.test(org.propublica_url)
+      ? org.propublica_url
+      : null;
+
+    const revGrowthStr = org.rev_multiple != null
+      ? `${Number(org.rev_multiple).toFixed(2)}× (${org.rev_growth_pct >= 0 ? '+' : ''}${Number(org.rev_growth_pct).toFixed(1)}% since ${org.earliest_fy || 'baseline'})`
+      : '—';
+
+    const boardStr = org.board_independence_pct != null
+      ? `${Number(org.board_independence_pct).toFixed(1)}% (${org.board_voting_independent ?? '—'}/${org.board_voting_total ?? '—'} independent)`
+      : (isFraud ? '0% / Fabricated (DOJ)' : 'Not itemized');
+
+    const govShareStr = org.gov_grant_share_pct != null
+      ? `${Number(org.gov_grant_share_pct).toFixed(1)}%`
+      : 'Not itemized on Line 1e';
+
+    const payrollStr = org.non_exec_wages_pct_expenses != null
+      ? `${Number(org.non_exec_wages_pct_expenses).toFixed(2)}%`
+      : '—';
+
+    const progStr = org.program_pct != null
+      ? `${Number(org.program_pct).toFixed(2)}%`
+      : '—';
+
+    const overheadStr = org.combined_overhead_pct != null
+      ? `${Number(org.combined_overhead_pct).toFixed(2)}%`
+      : '—';
+
+    const liabStr = org.liabilities_pct_assets != null
+      ? `${Number(org.liabilities_pct_assets).toFixed(1)}%`
+      : '—';
+
+    const cashStr = org.months_cash_on_hand != null
+      ? `${Number(org.months_cash_on_hand).toFixed(1)} mo`
+      : '—';
+
+    const bodyHtml = `
+      ${noticeHtml}
+      ${restatementHtml}
+
+      <div class="dossier-facts-grid">
+        <div>
+          <div class="dossier-fact-label">Latest Revenue (${escapeHtml(org.latest_fy || 'Latest')})</div>
+          <div class="dossier-fact-value mono">${escapeHtml(formatUsdCompact(org.latest_revenue_usd))}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Multi-Year Growth</div>
+          <div class="dossier-fact-value mono">${escapeHtml(revGrowthStr)}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Part VIII Line 1e Gov Grants</div>
+          <div class="dossier-fact-value mono">${escapeHtml(govShareStr)}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Part IX Non-Exec Payroll %</div>
+          <div class="dossier-fact-value mono">${escapeHtml(payrollStr)}${org.employees_w2_latest != null ? ` (${Number(org.employees_w2_latest).toLocaleString('en-US')} W-2)` : ''}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Self-Reported Program / Overhead</div>
+          <div class="dossier-fact-value mono">${escapeHtml(progStr)} / ${escapeHtml(overheadStr)}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Board Independence (Part VI)</div>
+          <div class="dossier-fact-value mono">${escapeHtml(boardStr)}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Liabilities / Assets &amp; Cash</div>
+          <div class="dossier-fact-value mono">${escapeHtml(liabStr)} · ${escapeHtml(cashStr)} cash</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Cumulative Reported Revenue</div>
+          <div class="dossier-fact-value mono">${escapeHtml(formatUsdCompact(org.cumulative_reported_revenue_usd))}</div>
+        </div>
+      </div>
+
+      <div class="dossier-crosslinks">
+        ${safeProPublica ? `<a href="${escapeHtml(safeProPublica)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:36px;font-size:var(--text-xs);text-decoration:none;display:inline-flex;align-items:center">Inspect ProPublica Form 990 Filings ↗</a>` : ''}
+        <span class="badge badge-neutral">${escapeHtml(org.tax_status || '501(c)(3)')}</span>
+        ${org.fiscal_year_end ? `<span class="badge badge-neutral">FY End: ${escapeHtml(org.fiscal_year_end)}</span>` : ''}
+        ${org.latest_filing_date ? `<span class="badge badge-neutral mono">Filed ${escapeHtml(org.latest_filing_date)}</span>` : ''}
+        ${org.schedule_r_related_entities ? `<span class="badge badge-neutral mono">${org.schedule_r_related_entities} Schedule R Entities${org.schedule_r_group_revenue_usd ? ` (${escapeHtml(formatUsdCompact(org.schedule_r_group_revenue_usd))} group rev)` : ''}</span>` : ''}
+      </div>
+
+      <section class="dossier-section">
+        <h3>Executive Compensation (Form 990 Part VII &amp; Part IX Line 5)</h3>
+        <div class="dossier-recipient">
+          <div class="dossier-recipient-head">
+            <span class="dossier-recipient-name">${escapeHtml(org.top_exec_name || 'Not reported')}</span>
+            <span class="dossier-recipient-amount mono">${escapeHtml(formatExactUsd(org.top_exec_comp_usd))} total comp</span>
+          </div>
+          <p>${escapeHtml(org.top_exec_title || '')}</p>
+          <p class="mono-meta" style="margin-top:0.35rem">
+            Reportable: ${escapeHtml(formatExactUsd(org.top_exec_reportable_usd))}
+            ${org.top_exec_related_usd ? ` · Related Org: ${escapeHtml(formatExactUsd(org.top_exec_related_usd))}` : ''}
+            ${org.top_exec_other_usd ? ` · Other/Benefits: ${escapeHtml(formatExactUsd(org.top_exec_other_usd))}` : ''}
+            ${org.top_exec_baseline_fy && org.top_exec_baseline_reportable_usd != null ? ` · ${escapeHtml(org.top_exec_baseline_fy)} Baseline: ${escapeHtml(formatExactUsd(org.top_exec_baseline_reportable_usd))}` : ''}
+          </p>
+          ${org.exec_comp_part9_line5_usd != null ? `
+            <p class="mono-meta" style="margin-top:0.2rem">
+              All Officers &amp; Key Employees (Part IX Line 5): ${escapeHtml(formatExactUsd(org.exec_comp_part9_line5_usd))}
+              ${org.exec_comp_pct_expenses != null ? ` (${Number(org.exec_comp_pct_expenses).toFixed(2)}% of total expenses)` : ''}
+              ${org.grants_paid_part9_lines1_2_usd ? ` · Pass-Through Grants Paid (Lines 1–2): ${escapeHtml(formatUsdCompact(org.grants_paid_part9_lines1_2_usd))}` : ''}
+            </p>
+          ` : ''}
+        </div>
+      </section>
+
+      ${series.length > 0 ? `
+        <section class="dossier-section">
+          <h3>Multi-Year IRS Form 990 Financial Trajectory (${escapeHtml(series[0].tax_year)} – ${escapeHtml(series[series.length - 1].tax_year)})</h3>
+          <div class="table-wrapper dossier-990-table-wrap" tabindex="0" role="region" aria-label="Multi-year IRS Form 990 financial trajectory">
+            <table class="dossier-990-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tax Year</th>
+                  <th scope="col">Total Revenue</th>
+                  <th scope="col">Total Expenses</th>
+                  <th scope="col">Gov Grants (Line 1e)</th>
+                  <th scope="col">Net Assets</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${series.map((row) => `
+                  <tr>
+                    <th scope="row" class="mono">${escapeHtml(row.tax_year)}</th>
+                    <td class="mono">${escapeHtml(formatExactUsd(row.total_revenue_usd))}</td>
+                    <td class="mono">${escapeHtml(formatExactUsd(row.total_expenses_usd))}</td>
+                    <td class="mono">${escapeHtml(formatExactUsd(row.gov_grants_usd))}</td>
+                    <td class="mono">${escapeHtml(formatExactUsd(row.net_assets_usd))}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          ${org.exact_series_note ? `<p class="mono-meta" style="margin-top:0.45rem">${escapeHtml(org.exact_series_note)}</p>` : ''}
+        </section>
+      ` : ''}
+
+      <section class="dossier-section">
+        <h3>Federal Single Audit (FAC) Status &amp; Forensic Flags</h3>
+        <p><strong>FAC Single Audit Record:</strong> ${escapeHtml(org.fac_single_audit_status || 'Not reported')}</p>
+        ${Array.isArray(org.audit_risk_flags) && org.audit_risk_flags.length > 0 ? `
+          <ul class="editorial-list">
+            ${org.audit_risk_flags.map((flag) => `<li>${escapeHtml(flag)}</li>`).join('')}
+          </ul>
+        ` : '<p class="mono-meta">No adverse FAC or municipal audit flags recorded.</p>'}
+      </section>
+
+      <section class="dossier-section">
+        <h3>Operating Model &amp; Structural Context</h3>
+        ${org.operating_model ? `<p><strong>Operating Model:</strong> ${escapeHtml(org.operating_model)}</p>` : ''}
+        <p>${escapeHtml(org.context_note || '')}</p>
+      </section>
+
+      <section class="dossier-section">
+        <h3>Verified Primary Sources (${org.sources?.length ?? 0})</h3>
+        ${renderSourcesList(org.sources)}
+      </section>
+    `;
+
+    showModalWithContent(kickerHtml, org.name, bodyHtml);
+  }
+
   return {
     openCase,
     openCorruptionCase,
@@ -856,5 +1074,6 @@ export function createDossierDialog(dialogEl, dataset, lookups) {
     openSpender,
     openMeasure,
     openNetworkDetail,
+    openNonprofit990Dossier,
   };
 }

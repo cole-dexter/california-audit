@@ -6,14 +6,16 @@
 import { escapeHtml, formatRangeShort } from './caseDialog.js';
 
 const QUICK_SUGGESTIONS = [
+  'Urban Alchemy',
+  'Form 803',
   'Deloitte',
   'LAHSA',
   'High-Speed Rail',
   '2026 Governor',
   'Hospice',
   'Andrew Do',
+  'CWS-CARES',
   'Dream Keeper',
-  'McKinsey',
 ];
 
 const TRACK_LABELS = {
@@ -239,7 +241,131 @@ function buildSearchIndex(dataset) {
     };
   });
 
+  const lab = dataset.forensic_lab || {};
+  const npOrgs = lab.nonprofit_990?.organizations || [];
+  const itProjects = lab.payroll_and_it?.it_overrun_portfolio || [];
+  const otOutliers = lab.payroll_and_it?.overtime_outliers || [];
+  const behestedDonors = lab.political_nexus?.behested_overlaps?.records || [];
+
+  const org990Entries = npOrgs.map((org) => {
+    const isFraud = org.cohort === 'fraud_comparator';
+    const mult = org.rev_multiple != null ? `${Number(org.rev_multiple).toFixed(2)}×` : '';
+    const subtitle = `EIN ${org.ein} · ${org.city} · ${org.latest_fy} Rev ${org.latest_revenue_usd != null ? `$${Math.round(org.latest_revenue_usd / 1e6)}M` : '—'}${mult ? ` (${mult})` : ''} · ${org.accountability_tier}`;
+    return {
+      key: `org990:${org.id}`,
+      category: 'forensic_lab',
+      subkind: 'org990',
+      forensicTab: 0,
+      title: org.name,
+      subtitle,
+      badge: isFraud ? '990 Fraud Comparator' : 'IRS Form 990 Org',
+      tone: isFraud ? 'tone-crimson' : org.has_fac_control_flags_2019_2025 ? 'tone-amber' : 'tone-cobalt',
+      titleLower: `${org.name} ${org.ein} ${org.city}`.toLowerCase(),
+      subtitleLower: subtitle.toLowerCase(),
+      haystack: `form 990 single audit nonprofit ${org.id} ${org.name} ${org.ein} ${org.city} ${org.region} ${org.cohort} ${org.accountability_tier} ${org.top_exec_name || ''} ${org.fac_single_audit_status || ''} ${(org.audit_risk_flags || []).join(' ')} ${org.context_note || ''}`.toLowerCase(),
+      item: org,
+    };
+  });
+
+  const itProjectEntries = itProjects.map((proj) => {
+    const subtitle = `${proj.agency} · ${proj.vendor_group} · +$${Number(proj.overrun_usd_m || 0).toFixed(1)}M (+${Number(proj.overrun_pct || 0).toFixed(1)}%, ${proj.schedule_slip_years}y slip)`;
+    return {
+      key: `itproj:${proj.id}`,
+      category: 'forensic_lab',
+      subkind: 'it_project',
+      forensicTab: 1,
+      title: proj.project_name,
+      subtitle,
+      badge: 'IT Overrun · Forensic',
+      tone: proj.vendor_group === 'Deloitte' ? 'tone-crimson' : proj.vendor_group === 'Accenture' ? 'tone-amber' : 'tone-cobalt',
+      titleLower: `${proj.project_name} ${proj.project_code || ''} ${proj.vendor_group}`.toLowerCase(),
+      subtitleLower: subtitle.toLowerCase(),
+      haystack: `it project overrun ${proj.id} ${proj.project_name} ${proj.agency} ${proj.project_code || ''} ${proj.status} ${proj.primary_systems_integrator} ${proj.vendor_group} ${proj.notes || ''}`.toLowerCase(),
+      item: proj,
+    };
+  });
+
+  const behestedEntries = behestedDonors.map((rec) => {
+    const officials = (rec.soliciting_officials || []).map((o) => o.name).join(', ');
+    const subtitle = `Form 803 · ${rec.verified_form803_display} · ${officials} · ${rec.sector}`;
+    return {
+      key: `form803:${rec.id}`,
+      category: 'forensic_lab',
+      subkind: 'behested',
+      forensicTab: 3,
+      title: `${rec.donor} — Form 803 Behested Donor`,
+      subtitle,
+      badge: 'Form 803 · Legal',
+      tone: 'tone-teal',
+      titleLower: `${rec.donor} form 803 behested ${rec.sector}`.toLowerCase(),
+      subtitleLower: subtitle.toLowerCase(),
+      haystack: `fppc form 803 behested payment ${rec.id} ${rec.donor} ${rec.sector} ${rec.years} ${officials} ${(rec.recipient_nonprofits || []).join(' ')} ${rec.simultaneous_state_nexus?.nexus_summary || ''}`.toLowerCase(),
+      item: rec,
+    };
+  });
+
+  const otEntries = otOutliers.map((ot, i) => {
+    const subtitle = `${ot.job_title} · ${ot.agency} (${ot.year}) · $${Math.round(ot.overtime_pay_usd || 0).toLocaleString('en-US')} OT (${Number(ot.overtime_to_base_multiple || 0).toFixed(2)}× base)`;
+    return {
+      key: `overtime:${i}`,
+      category: 'forensic_lab',
+      subkind: 'overtime',
+      forensicTab: 2,
+      title: `${ot.name} — Public Payroll Overtime Outlier`,
+      subtitle,
+      badge: 'Payroll OT · Lawful',
+      tone: 'tone-cobalt',
+      titleLower: `${ot.name} ${ot.job_title} ${ot.agency} overtime`.toLowerCase(),
+      subtitleLower: subtitle.toLowerCase(),
+      haystack: `payroll overtime outlier ${ot.name} ${ot.agency} ${ot.sector} ${ot.job_title} ${ot.year} ${ot.structural_context || ''}`.toLowerCase(),
+      item: ot,
+    };
+  });
+
+  const moduleDiscoveries = [
+    ...(lab.nonprofit_990?.headline_discoveries || []).map((d) => ({ ...d, forensicTab: 0, moduleLabel: '990 Discovery' })),
+    ...(lab.payroll_and_it?.headline_discoveries || []).map((d) => ({
+      ...d,
+      forensicTab: String(d.id || '').includes('01') || String(d.title || '').toLowerCase().includes('overtime') ? 2 : 1,
+      moduleLabel: 'Payroll / IT Discovery',
+    })),
+    ...(lab.political_nexus?.headline_discoveries || []).map((d) => ({ ...d, forensicTab: 3, moduleLabel: 'Political Nexus Discovery' })),
+  ];
+
+  const discoveryEntries = moduleDiscoveries.map((disc, i) => {
+    const subtitle = `${disc.category || disc.moduleLabel} · ${disc.summary || ''}`;
+    return {
+      key: `fdisc:${disc.id || i}`,
+      category: 'forensic_lab',
+      subkind: 'discovery',
+      forensicTab: disc.forensicTab,
+      title: disc.title,
+      subtitle,
+      badge: disc.moduleLabel,
+      tone: disc.forensicTab === 3 ? 'tone-teal' : disc.forensicTab === 0 ? 'tone-amber' : 'tone-cobalt',
+      titleLower: `${disc.title} ${disc.id || ''}`.toLowerCase(),
+      subtitleLower: subtitle.toLowerCase(),
+      haystack: `forensic discovery form 803 single audit smoking gun vacancy trap ${disc.id || ''} ${disc.title} ${disc.category || ''} ${disc.summary || ''}`.toLowerCase(),
+      item: disc,
+    };
+  });
+
+  const forensicEntries = [
+    ...org990Entries,
+    ...discoveryEntries,
+    ...itProjectEntries,
+    ...behestedEntries,
+    ...otEntries,
+  ];
+
   return [
+    {
+      id: 'forensic_lab',
+      label: 'Original Forensic Lab (990s, IT, Payroll, Form 803)',
+      total: forensicEntries.length,
+      limit: 7,
+      entries: forensicEntries,
+    },
     {
       id: 'cases',
       label: 'Audited Cases',
@@ -452,6 +578,18 @@ export function initGlobalSearch(dialogEl, triggerBtn, dataset, callbacks = {}) 
 
     close();
 
+    if (entry.category === 'forensic_lab') {
+      if (entry.subkind === 'org990' && callbacks.onOpenOrg990) {
+        callbacks.onOpenOrg990(entry.item);
+        return;
+      }
+      if (callbacks.onJumpSection) {
+        callbacks.onJumpSection('#discoveries', { forensicTab: entry.forensicTab ?? 0 });
+      } else {
+        document.getElementById('discoveries')?.scrollIntoView({ behavior: 'smooth' });
+      }
+      return;
+    }
     if (entry.category === 'cases') {
       callbacks.onOpenCase?.(entry.item);
       return;
@@ -495,7 +633,7 @@ export function initGlobalSearch(dialogEl, triggerBtn, dataset, callbacks = {}) 
     renderedEntries = [];
     activeIndex = -1;
     clearBtn.hidden = true;
-    statusEl.textContent = `Search across 7 collections (${groups.map((g) => `${g.total} ${g.label.toLowerCase()}`).slice(0, 4).join(', ')} & more)`;
+    statusEl.textContent = `Search across ${groups.length} collections (${groups.map((g) => `${g.total} ${g.label.toLowerCase()}`).slice(0, 3).join(', ')} & more)`;
 
     resultsEl.innerHTML = `
       <div class="search-empty-state">

@@ -14,6 +14,7 @@ import { initGlobalSearch } from './components/globalSearch.js';
 import { renderEntityDirectory } from './components/entityDirectory.js';
 import { renderMasterLedger } from './components/masterLedger.js';
 import { renderOversightTracker } from './components/oversightTracker.js';
+import { initForensicLab } from './components/forensicLab.js';
 
 // ==========================================================================
 // 1. Two-State Dark Mode Toggle (Modern Web Guidance `dark-mode-toggle`)
@@ -67,8 +68,9 @@ const taxonomyMap = new Map(dataset.taxonomy.map((t) => [t.id, t]));
 const casesById = new Map(dataset.cases.map((c) => [c.id, c]));
 const corruptionById = new Map(dataset.politics.corruption_cases.map((c) => [c.id, c]));
 const entitiesById = new Map(dataset.entity_directory.map((e) => [e.id, e]));
+const orgs990ById = new Map((dataset.forensic_lab?.nonprofit_990?.organizations || []).map((o) => [o.id, o]));
 
-const lookups = { taxonomyMap, casesById, corruptionById, entitiesById };
+const lookups = { taxonomyMap, casesById, corruptionById, entitiesById, orgs990ById };
 
 // ==========================================================================
 // 3. Dossier Modal Dialog
@@ -81,17 +83,27 @@ const dossierDialog = createDossierDialog(dialogEl, dataset, lookups);
 // ==========================================================================
 function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
   const { meta, headline_metrics, taxonomy, cases } = dataset;
+  const forensicCount = meta.stats.forensic_discoveries ?? 16;
 
   const asofEl = document.getElementById('masthead-asof');
   if (asofEl) asofEl.textContent = `As of ${meta.as_of_date}`;
   const footerAsof = document.getElementById('footer-asof');
-  if (footerAsof) footerAsof.textContent = `Dataset verified as of ${meta.as_of_date}.`;
+  if (footerAsof) {
+    footerAsof.textContent = `Dataset verified as of ${meta.as_of_date} · ${meta.stats.unique_sources} verified primary sources · ${forensicCount} original forensic discoveries.`;
+  }
+  const oversightLead = document.getElementById('oversight-lead');
+  if (oversightLead) {
+    oversightLead.textContent =
+      `Active California State Auditor High-Risk designations, institutional blind spots, systemic root causes, ` +
+      `legislative reform progress, and all ${meta.stats.unique_sources} verified primary source citations.`;
+  }
 
   const heroDeck = document.getElementById('hero-deck');
   if (heroDeck) {
     heroDeck.textContent =
       `A source-verified examination of ${meta.stats.total_cases} statewide and regional public spending audits across ` +
-      `${meta.stats.regions} California regions, ${meta.stats.corruption_cases} criminal corruption and FPPC enforcement cases, ` +
+      `${meta.stats.regions} California regions, ${forensicCount} original forensic data discoveries, ` +
+      `${meta.stats.corruption_cases} criminal corruption and FPPC enforcement cases, ` +
       `${meta.stats.timeline_events} accountability milestones, ${dataset.entity_directory.length} cross-audit entities, ` +
       `a $507.5 billion FY 2026–27 All-Funds state budget, and ${meta.stats.unique_sources} verified primary sources as of ${meta.as_of_date}.`;
   }
@@ -100,10 +112,10 @@ function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
   if (statStrip) {
     const items = [
       { num: String(meta.stats.total_cases), label: 'Audited Cases' },
+      { num: String(forensicCount), label: 'Forensic Discoveries' },
       { num: String(meta.stats.regions), label: 'CA Regions' },
       { num: String(meta.stats.corruption_cases), label: 'Legal / FPPC Cases' },
       { num: String(dataset.entity_directory.length), label: 'Cross-Audit Entities' },
-      { num: String(meta.stats.timeline_events), label: 'Timeline Milestones' },
       { num: String(meta.stats.unique_sources), label: 'Verified Primary Sources' },
     ];
     statStrip.innerHTML = items
@@ -768,6 +780,23 @@ const openEntitySafe = (entOrId) => {
   if (target) dossierDialog.openEntity(target);
 };
 
+const openOrg990Safe = (orgOrId) => {
+  const target = typeof orgOrId === 'string' ? orgs990ById.get(orgOrId) : orgOrId;
+  if (target) dossierDialog.openNonprofit990Dossier(target);
+};
+
+const forensicApi = runInitializer(
+  'forensic lab',
+  () =>
+    initForensicLab(document.getElementById('forensic-lab'), dataset, {
+      onOpenEntity: openEntitySafe,
+      onOpenCase: openCaseSafe,
+      onOpenCorruption: openCorruptionSafe,
+      onOpenOrg990: openOrg990Safe,
+    }),
+  { activateTab() {} }
+);
+
 const politicsApi = runInitializer(
   'politics explorer',
   () =>
@@ -867,6 +896,7 @@ runInitializer('global search', () =>
       onOpenCase: openCaseSafe,
       onOpenCorruption: openCorruptionSafe,
       onOpenEntity: openEntitySafe,
+      onOpenOrg990: openOrg990Safe,
       onSelectRegion: (regionOrId) => {
         const regionId = typeof regionOrId === 'string' ? regionOrId : regionOrId?.id;
         document.getElementById('regions')?.scrollIntoView({ behavior: 'smooth' });
@@ -881,6 +911,9 @@ runInitializer('global search', () =>
       onJumpSection: (sectionOrSelector, options = {}) => {
         if (!sectionOrSelector) return;
         const sel = String(sectionOrSelector).startsWith('#') ? sectionOrSelector : `#${sectionOrSelector}`;
+        if (typeof options.forensicTab === 'number') {
+          forensicApi?.activateTab?.(options.forensicTab);
+        }
         if (typeof options.politicsTab === 'number') {
           politicsApi?.activateTab?.(options.politicsTab);
         }

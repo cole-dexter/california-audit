@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_dataset.py — Repeatable Data Synthesis & Integrity Pipeline
-for the California Public Spending Audit interactive website (Phase 1 + Phase 2).
+for the California Public Spending Audit interactive website (Phase 1 + Phase 2 + Phase 3).
 
 Reads:
   - research/01_verified_fraud.json
@@ -9,6 +9,9 @@ Reads:
   - research/03_money_and_politics.json
   - research/04_county_regional_audits.json
   - research/05_campaigns_vendors_network.json
+  - research/07_forensic_990_nonprofits.json
+  - research/08_forensic_contracts_overtime.json
+  - research/09_forensic_political_nexus.json
   - data/budget_context.json
 
 Produces:
@@ -36,6 +39,9 @@ WASTE_PATH = RESEARCH_DIR / "02_waste_and_overruns.json"
 POLITICS_PATH = RESEARCH_DIR / "03_money_and_politics.json"
 COUNTY_PATH = RESEARCH_DIR / "04_county_regional_audits.json"
 CAMPAIGNS_PATH = RESEARCH_DIR / "05_campaigns_vendors_network.json"
+FORENSIC_990_PATH = RESEARCH_DIR / "07_forensic_990_nonprofits.json"
+FORENSIC_OT_IT_PATH = RESEARCH_DIR / "08_forensic_contracts_overtime.json"
+FORENSIC_NEXUS_PATH = RESEARCH_DIR / "09_forensic_political_nexus.json"
 BUDGET_PATH = DATA_DIR / "budget_context.json"
 
 OUT_JSON = OUT_DIR / "audit-dataset.json"
@@ -205,6 +211,34 @@ def infer_publisher_from_source(src: dict[str, Any]) -> str:
         "offsite.aphex.co": "Aphex Megaprojects Analysis",
         "abgt.assembly.ca.gov": "California State Assembly Budget Committee",
         "d3n9y02raazwpg.cloudfront.net": "San Diego Association of Governments (SANDAG)",
+        "projects.propublica.org": "ProPublica Nonprofit Explorer (IRS Form 990)",
+        "philanthropy.org": "Philanthropy.org 990 Scout (IRS Form 990 / FAC)",
+        "my.neighbor.org": "Father Joe's Villages (Public Form 990 Disclosure)",
+        "sfstandard.com": "The San Francisco Standard",
+        "transparentcalifornia.com": "Transparent California (Public Payroll)",
+        "projecttracking.technology.ca.gov": "California Department of Technology (CDT Project Tracker)",
+        "dev.projecttracking.technology.ca.gov": "California Department of Technology (CDT Project Tracker)",
+        "sbud.senate.ca.gov": "California State Senate Budget Committee",
+        "sooo.senate.ca.gov": "California State Senate Office of Oversight and Outcomes",
+        "autl.assembly.ca.gov": "California State Assembly Utilities & Energy Committee",
+        "firehouse.com": "Firehouse",
+        "missionlocal.org": "Mission Local",
+        "pleasantonweekly.com": "Pleasanton Weekly",
+        "calpensions.com": "CalPensions",
+        "govreport.net": "GovReport",
+        "ncpipeline.substack.com": "North Coast Pipeline",
+        "scocablog.com": "SCOCAblog",
+        "abc10.com": "ABC10 Sacramento",
+        "cal-access.sos.ca.gov": "California Secretary of State (CAL-ACCESS)",
+        "voterguide.sos.ca.gov": "California Secretary of State (Voter Guide)",
+        "census.gov": "U.S. Census Bureau",
+        "data.census.gov": "U.S. Census Bureau",
+        "consumerfinance.gov": "Consumer Financial Protection Bureau (CFPB)",
+        "eia.gov": "U.S. Energy Information Administration (EIA)",
+        "energy.ca.gov": "California Energy Commission (CEC)",
+        "webproda.cpuc.ca.gov": "California Public Utilities Commission (CPUC)",
+        "voiceofsandiego.org": "Voice of San Diego",
+        "lodi411.com": "Lodi411",
     }
     return host_map.get(host, host or "Primary Source")
 
@@ -4141,6 +4175,293 @@ def fallback_title_from_url(url: str) -> str:
     return parsed.netloc.replace("www.", "")
 
 
+def _sanitize_sources_list(sources: list[dict[str, Any]]) -> list[dict[str, str]]:
+    out = []
+    for raw in sources:
+        norm = normalize_source(raw)
+        if not norm["title"]:
+            if norm["report_id"]:
+                norm["title"] = f"{norm['publisher']} Report {norm['report_id']}"
+            else:
+                norm["title"] = fallback_title_from_url(norm["url"])
+        out.append(norm)
+    return dedup_sources(out)
+
+
+def _sanitize_urls_deep(obj: Any) -> Any:
+    if isinstance(obj, str) and (obj.startswith("https://") or obj.startswith("http://")):
+        return sanitize_url(obj)
+    if isinstance(obj, list):
+        return [_sanitize_urls_deep(v) for v in obj]
+    if isinstance(obj, dict):
+        return {k: _sanitize_urls_deep(v) for k, v in obj.items()}
+    return obj
+
+
+def build_forensic_lab(
+    f990_data: dict[str, Any],
+    fot_it_data: dict[str, Any],
+    fnexus_data: dict[str, Any],
+) -> dict[str, Any]:
+    """Normalize and assemble Phase 3 Original Forensic Data Discoveries Lab."""
+    # --- 1. Nonprofit 990 & Single Audit Forensics (07) ---
+    orgs_990 = []
+    for raw_org in f990_data["organizations"]:
+        org = copy.deepcopy(raw_org)
+        if org.get("propublica_url"):
+            org["propublica_url"] = sanitize_url(org["propublica_url"])
+        org["sources"] = _sanitize_sources_list(org.get("sources", []))
+        orgs_990.append(org)
+
+    nonprofit_990 = {
+        "metadata": copy.deepcopy(f990_data["metadata"]),
+        "headline_metrics": copy.deepcopy(f990_data["headline_metrics"]),
+        "headline_discoveries": copy.deepcopy(f990_data["headline_discoveries"]),
+        "fraud_vs_legitimate_forensic_matrix": copy.deepcopy(
+            f990_data["fraud_vs_legitimate_forensic_matrix"]
+        ),
+        "rankings": copy.deepcopy(f990_data["rankings"]),
+        "organizations": orgs_990,
+        "methodology_and_ethics_disclaimer": copy.deepcopy(
+            f990_data["methodology_and_ethics_disclaimer"]
+        ),
+    }
+
+    # --- 2. Payroll Overtime, IT Overruns & Audit Backlog Forensics (08) ---
+    overtime_outliers = []
+    for raw_ot in fot_it_data["overtime_outliers"]:
+        ot = copy.deepcopy(raw_ot)
+        ot["source_url"] = sanitize_url(ot["source_url"])
+        overtime_outliers.append(ot)
+
+    agency_ot_benchmarks = []
+    for raw_ab in fot_it_data["agency_overtime_benchmarks"]:
+        ab = copy.deepcopy(raw_ab)
+        ab["source_url"] = sanitize_url(ab["source_url"])
+        agency_ot_benchmarks.append(ab)
+
+    it_portfolio = []
+    for raw_it in fot_it_data["it_overrun_portfolio"]:
+        it = copy.deepcopy(raw_it)
+        it["sources"] = _sanitize_sources_list(it.get("sources", []))
+        it_portfolio.append(it)
+
+    unimpl = _sanitize_urls_deep(copy.deepcopy(fot_it_data["unimplemented_audits"]))
+    if "state_high_risk_program_2025_2026" in unimpl and "sources" in unimpl["state_high_risk_program_2025_2026"]:
+        unimpl["state_high_risk_program_2025_2026"]["sources"] = _sanitize_sources_list(
+            unimpl["state_high_risk_program_2025_2026"]["sources"]
+        )
+
+    payroll_and_it = {
+        "metadata": copy.deepcopy(fot_it_data["metadata"]),
+        "headline_discoveries": copy.deepcopy(fot_it_data["headline_discoveries"]),
+        "overtime_summary_stats": copy.deepcopy(fot_it_data["overtime_summary_stats"]),
+        "overtime_outliers": overtime_outliers,
+        "agency_overtime_benchmarks": agency_ot_benchmarks,
+        "it_portfolio_summary_stats": copy.deepcopy(fot_it_data["it_portfolio_summary_stats"]),
+        "it_overrun_portfolio": it_portfolio,
+        "vendor_concentration_summary": copy.deepcopy(fot_it_data["vendor_concentration_summary"]),
+        "unimplemented_audits": unimpl,
+        "methodology_and_ethics_disclaimer": copy.deepcopy(
+            fot_it_data["methodology_and_ethics_disclaimer"]
+        ),
+    }
+
+    # --- 3. Political Nexus, Scale Leverage & Form 803 Forensics (09) ---
+    scale_comparisons = []
+    for raw_sc in fnexus_data["scale_leverage_comparisons"]:
+        sc = copy.deepcopy(raw_sc)
+        sc["sources"] = _sanitize_sources_list(sc.get("sources", []))
+        scale_comparisons.append(sc)
+
+    behested = _sanitize_urls_deep(copy.deepcopy(fnexus_data["behested_overlaps"]))
+    for rec in behested.get("records", []):
+        rec["sources"] = _sanitize_sources_list(rec.get("sources", []))
+
+    multi_domain_summary = copy.deepcopy(fnexus_data["multi_domain_actors"]["matrix_summary"])
+    multi_domain_actors = []
+    for raw_act in fnexus_data["multi_domain_actors"]["actors"]:
+        act = copy.deepcopy(raw_act)
+        act["additional_sources"] = [sanitize_url(u) for u in act.get("additional_sources", [])]
+        multi_domain_actors.append(act)
+
+    political_nexus = {
+        "metadata": copy.deepcopy(fnexus_data["metadata"]),
+        "headline_discoveries": copy.deepcopy(fnexus_data["headline_discoveries"]),
+        "scale_leverage_comparisons": scale_comparisons,
+        "behested_overlaps": behested,
+        "multi_domain_summary": multi_domain_summary,
+        "multi_domain_actors": multi_domain_actors,
+        "methodology_and_ethics_disclaimer": copy.deepcopy(
+            fnexus_data["methodology_and_ethics_disclaimer"]
+        ),
+    }
+
+    # --- 4. Curated Top 8 Cross-Module Featured Discoveries ---
+    featured_discoveries = [
+        {
+            "id": "fd-990-smoking-gun",
+            "module": "nonprofit_990",
+            "kicker": "IRS Schedule I Cross-Match • Criminal Fraud Comparator",
+            "stat_display": "$3.91M Gap / $22.5M Black Hole",
+            "title": "SSG Schedule I vs. Abundant Blessings 990 Exposes $3.91M Single-Year Mismatch",
+            "summary": (
+                "Special Service for Groups reported paying $4,366,619 to Abundant Blessings on its 2022 IRS Schedule I, "
+                "yet Abundant Blessings reported only $452,602 total revenue ($3.91M single-year gap). Across both DOJ-verified "
+                "fraud comparators (Abundant Blessings & Viet America Society), $22.51M+ in public awards went unreported on "
+                "Form 990s with zero Federal Single Audits filed."
+            ),
+            "ethics_tag": "Confirmed Fraud Comparator (DOJ Criminal Cases)",
+            "source_url": sanitize_url(
+                "https://www.justice.gov/usao-cdca/pr/executive-director-south-la-based-charity-arrested-federal-complaint-alleging-23-million"
+            ),
+            "source_label": "DOJ USAO-CDCA & IRS Form 990 Schedule I Cross-Match",
+        },
+        {
+            "id": "fd-990-fraud-fingerprint",
+            "module": "nonprofit_990",
+            "kicker": "Form 990 Structural Forensics • 16 CA Nonprofits",
+            "stat_display": "96.3% 'Program %' vs. 4.1% Payroll",
+            "title": "Why Self-Reported 'Program %' Fails — And 4 Form 990 Ratios That Catch Shells",
+            "summary": (
+                "Convicted fraud shell Viet America Society self-reported 96.27% program spending — higher than every legitimate "
+                "California homelessness nonprofit. Four objective ratios cleanly separated fraud shells from real providers: "
+                "non-exec staff payroll share (29.7%–57.2% vs. 4.1%–5.5%), independent board (87.5%–100% vs. 0%), "
+                "liabilities-to-assets (14.1%–71.8% vs. 0%), and Federal Single Audits (14/14 vs. 0/2)."
+            ),
+            "ethics_tag": "Forensic Detection Fingerprint (Fraud Shells vs. Lawful Providers)",
+            "source_url": sanitize_url(
+                "https://projects.propublica.org/nonprofits/organizations/851492798"
+            ),
+            "source_label": "ProPublica Nonprofit Explorer / IRS Form 990 XML Cohort",
+        },
+        {
+            "id": "fd-990-single-audit-gap",
+            "module": "nonprofit_990",
+            "kicker": "FAC Single Audits • $1.34B/yr Nonprofit Sector",
+            "stat_display": "5 of 14 Flagged • 0 Reviewed by SCO",
+            "title": "5 of 14 Major Homelessness Nonprofits Had FAC Audit Flags While State Review Fell Through the Cracks",
+            "summary": (
+                "Five major providers (Father Joe's Villages 6 yrs, Weingart Center 4 yrs/22 findings, ECS SF 3 yrs, HomeRise, "
+                "LifeMoves) logged recent Federal Single Audit control weaknesses as the 14-org cohort reached $1.34B/yr "
+                "($1.61B w/ affiliates; 83%–88% government-funded). LAist revealed CA HCD assumed the State Controller reviews "
+                "nonprofit Single Audits — while SCO confirmed it receives zero."
+            ),
+            "ethics_tag": "Internal-Control & Oversight Gap (Not Criminal Fraud)",
+            "source_url": sanitize_url(
+                "https://laist.com/news/housing-homelessness/la-homelessness-nonprofit-got-over-100-million-from-taxpayers-despite-failing-audit-requirements"
+            ),
+            "source_label": "FAC Single Audits & LAist Oversight Investigation (Nov 2025)",
+        },
+        {
+            "id": "fd-it-overruns-concentration",
+            "module": "payroll_it",
+            "kicker": "State & Local IT Portfolio • 12 Major Projects",
+            "stat_display": "+$3.63B (+86.8%) • 79.5% Big-2 Share",
+            "title": "12 California IT Projects Overran +$3.63B & 55 Years; Deloitte & Accenture Hold 79.5% of Overruns",
+            "summary": (
+                "Across 12 verified California IT projects, baselines of $4.19B escalated to $7.82B (103.7% median overrun) "
+                "with 4 projects completely scrapped after $801.4M direct sunk spend — yet CDT suspended zero troubled IT "
+                "projects since 2016. Deloitte (56.9% of overruns) and Accenture (22.6%) account for 63.5% of tracked IT spend "
+                "and 79.5% of total dollar overruns."
+            ),
+            "ethics_tag": "Cost Overruns & Vendor Concentration (Not Criminal Fraud)",
+            "source_url": sanitize_url("https://lao.ca.gov/Publications/Report/5006"),
+            "source_label": "LAO, CDT Project Tracker & State Auditor IT Reports",
+        },
+        {
+            "id": "fd-overtime-vacancy-trap",
+            "module": "payroll_it",
+            "kicker": "Public Payroll Forensics • 14 Verified Outliers",
+            "stat_display": "$653K Peak OT • 1.76x Benefit Wedge",
+            "title": "1.76x Benefit Add-Ons Create a 'Vacancy-Overtime Trap' Driving $400K–$653K Individual OT",
+            "summary": (
+                "Across 14 verified 2024–2025 public payroll outliers, overtime averaged 2.2x base pay (peaking at $653,485 at "
+                "LAFD and 2.8x base at SF Sheriff), while LA City hit $1.1B and CDCR hit ~$589M in annual overtime. Per LAO "
+                "Report 4920, 76% benefit add-ons make non-pensionable 1.50x overtime cheaper in current-year budgets than "
+                "hiring — driving acute fatigue hazards."
+            ),
+            "ethics_tag": "Lawful Payroll Earnings & Structural Budget Incentive (Not Fraud)",
+            "source_url": sanitize_url("https://lao.ca.gov/Publications/Report/4920"),
+            "source_label": "LAO Report 4920 & Transparent California 2024–2025 Payroll",
+        },
+        {
+            "id": "fd-audit-backlog-roi",
+            "module": "payroll_it",
+            "kicker": "CSA Backlog & Oversight ROI • Aug–Oct 2026",
+            "stat_display": "148 Open Recs • $8.60:$1 Fraud ROI",
+            "title": "148 Audit Recs Sit Unimplemented >1 Year While Medi-Cal Fraud Investigator Density Fell 57%",
+            "summary": (
+                "CSA's August 2026 statutory report tracks 148 unimplemented recommendations >1 year old across 38 entities while "
+                "DHCS and CDT sit on the High-Risk list for 19 consecutive years. DHCS Audits & Investigations saves $8.60 per "
+                "$1 spent ($835M/yr), yet investigators per $1B of Medi-Cal dropped 57% (0.73/$1B), leaving 26,000 top-risk "
+                "providers ($12B billing) unexamined."
+            ),
+            "ethics_tag": "Oversight Staffing & Implementation Gap",
+            "source_url": sanitize_url("https://www.auditor.ca.gov/reports/2025-605/"),
+            "source_label": "CA State Auditor Report 2025-605 & Aug 2026 Backlog Report",
+        },
+        {
+            "id": "fd-fppc-form803-gap",
+            "module": "political_nexus",
+            "kicker": "FPPC Form 803 Audit • 2,029 State Filings",
+            "stat_display": "0.89% Disclosed vs. 100% State Nexus",
+            "title": "Only 0.89% of State Form 803 Filings Disclosed an Active Proceeding — Yet 14/14 Top Donors Held State Nexus",
+            "summary": (
+                "FPPC's Nov 2024 audit of 2,029 state Form 803 reports ($62.52M) found only 18 filings (0.89%) disclosed an "
+                "active agency proceeding. Cross-matching 14 top verified corporate/union Form 803 donors ($107.78M) reveals "
+                "14/14 held active state contracts, Medi-Cal/CPUC jurisdiction, or Sacramento lobbying — a bipartisan practice "
+                "spanning Gov. Schwarzenegger ($13.4M+), Asm. Flora ($1.16M), and Gov. Newsom (>$300M)."
+            ),
+            "ethics_tag": "Legal Form 803 Activity & Statutory Disclosure Gap (Not Bribery)",
+            "source_url": sanitize_url(
+                "https://www.fppc.ca.gov/siteassets/documents/agendadocuments/general-items/2024/november/21-bp-staff-memo.pdf"
+            ),
+            "source_label": "FPPC Nov 8, 2024 Staff Memo & CAL-ACCESS Cross-Match",
+        },
+        {
+            "id": "fd-scale-leverage-actors",
+            "module": "political_nexus",
+            "kicker": "Scale Leverage & Repeat-Actor Matrix • 16 Actors",
+            "stat_display": "636:1 Median Stakes Ratio • 7 Four-Domain Actors",
+            "title": "Public Stakes Outscale Lawful Political Spend 636:1; 7 Organizations Span All 4 Audit Dimensions",
+            "summary": (
+                "Across 9 major California policy arenas, budget or ratepayer stakes dwarf lawful political spend by a median "
+                "636.4:1 (ranging from 244:1 on Prop 40 to 1,840:1 on SEIU vs. IHSS/civil-service payroll; 884:1 for $1.025B "
+                "lobbying vs. $905.8B two-year budget). Joining all 37 audit cases, 49 entities, and 14 Form 803 donors identifies "
+                "7 actors across all 4 factual dimensions (only Recology SF involves a criminal DPA)."
+            ),
+            "ethics_tag": "Legal First Amendment Activity & Factual Overlap (Not Quid Pro Quo)",
+            "source_url": sanitize_url("https://lao.ca.gov/Publications/Report/4992"),
+            "source_label": "LAO, CPUC, CAL-ACCESS & Multi-Domain Audit Join",
+        },
+    ]
+
+    return {
+        "summary": {
+            "title": "Original Forensic Data Discoveries Lab",
+            "subtitle": (
+                "Reproducible Python analyses across IRS Form 990s, Federal Single Audits, public payroll, "
+                "state IT portfolios, CSA recommendation backlogs, and FPPC Form 803 filings."
+            ),
+            "scripts": [
+                "scripts/forensic_990_audit.py",
+                "scripts/forensic_contracts_payroll.py",
+                "scripts/forensic_political_nexus.py",
+            ],
+            "ethics_notice": (
+                "Statistical anomalies, high revenue growth, lawful overtime earnings, and legal political/behested "
+                "activity are NOT criminal allegations unless court-proven. Fraud comparators (Abundant Blessings, "
+                "Viet America Society, Recology SF) are explicitly separated."
+            ),
+        },
+        "featured_discoveries": featured_discoveries,
+        "nonprofit_990": nonprofit_990,
+        "payroll_and_it": payroll_and_it,
+        "political_nexus": political_nexus,
+    }
+
+
 def build_all_sources(
     cases: list[dict[str, Any]],
     regions: list[dict[str, Any]],
@@ -4148,6 +4469,7 @@ def build_all_sources(
     timeline_events: list[dict[str, Any]],
     budget_data: dict[str, Any],
     campaigns_data: dict[str, Any],
+    forensic_lab: dict[str, Any],
 ) -> list[dict[str, str]]:
     by_url: dict[str, dict[str, Any]] = {}
 
@@ -4268,7 +4590,137 @@ def build_all_sources(
     for s in budget_data.get("sources", []):
         register(s, "Budget & Oversight")
 
-    # 7. Final safety-net recursive harvest over every string URL across all collections (caveat #1)
+    # 7. Phase 3 Forensic Lab structured sources (07, 08, 09)
+    for org in forensic_lab["nonprofit_990"]["organizations"]:
+        if org.get("propublica_url"):
+            register(
+                {
+                    "title": f"ProPublica Nonprofit Explorer: {org['name']} (EIN {org['ein']})",
+                    "date": org.get("latest_filing_date") or "",
+                    "url": org["propublica_url"],
+                },
+                "Forensic Lab",
+            )
+        for s in org.get("sources", []):
+            register(s, "Forensic Lab")
+
+    for ot in forensic_lab["payroll_and_it"]["overtime_outliers"]:
+        register(
+            {
+                "title": f"{ot['source_label']} ({ot['agency']}, {ot['year']})",
+                "publisher": infer_publisher_from_source({"url": ot["source_url"]}),
+                "date": f"{ot['year']}-12-31",
+                "url": ot["source_url"],
+            },
+            "Forensic Lab",
+        )
+
+    for ab in forensic_lab["payroll_and_it"]["agency_overtime_benchmarks"]:
+        register(
+            {
+                "title": f"Public Overtime Benchmark: {ab['agency']}",
+                "publisher": infer_publisher_from_source({"url": ab["source_url"]}),
+                "date": "",
+                "url": ab["source_url"],
+            },
+            "Forensic Lab",
+        )
+
+    for it_proj in forensic_lab["payroll_and_it"]["it_overrun_portfolio"]:
+        for s in it_proj.get("sources", []):
+            register(s, "Forensic Lab")
+
+    unimpl = forensic_lab["payroll_and_it"]["unimplemented_audits"]
+    csa_u = unimpl.get("csa_unimplemented_after_one_year_aug_2026", {})
+    if csa_u.get("source_url"):
+        register(
+            {
+                "title": f"CA State Auditor: {csa_u.get('report_title', 'Unimplemented Recommendations')}",
+                "publisher": "California State Auditor",
+                "date": csa_u.get("published_date", ""),
+                "url": csa_u["source_url"],
+            },
+            "Forensic Lab",
+        )
+    for s in unimpl.get("state_high_risk_program_2025_2026", {}).get("sources", []):
+        register(s, "Forensic Lab")
+    for roi_key, roi_obj in unimpl.get("oversight_staffing_and_roi", {}).items():
+        if isinstance(roi_obj, dict) and roi_obj.get("source_url"):
+            register(
+                {
+                    "title": f"Oversight Capacity & ROI ({roi_key.replace('_', ' ').title()})",
+                    "publisher": infer_publisher_from_source({"url": roi_obj["source_url"]}),
+                    "date": "",
+                    "url": roi_obj["source_url"],
+                },
+                "Forensic Lab",
+            )
+
+    for sc in forensic_lab["political_nexus"]["scale_leverage_comparisons"]:
+        for s in sc.get("sources", []):
+            register(s, "Forensic Lab")
+
+    beh = forensic_lab["political_nexus"]["behested_overlaps"]
+    fppc_memo = beh.get("fppc_systemic_disclosure_audit", {})
+    if fppc_memo.get("source_url"):
+        register(
+            {
+                "title": fppc_memo.get("report_title", "FPPC Form 803 Staff Memo"),
+                "publisher": "Fair Political Practices Commission (FPPC)",
+                "date": "2024-11-08",
+                "url": fppc_memo["source_url"],
+            },
+            "Forensic Lab",
+        )
+    bipart = beh.get("bipartisan_and_additional_verified_context", {})
+    for b_list_key in ("republican_and_bipartisan_benchmarks", "additional_utility_and_democratic_benchmarks"):
+        for row in bipart.get(b_list_key, []):
+            if row.get("source_url"):
+                register(
+                    {
+                        "title": f"Form 803 Bipartisan Context ({row['official']})",
+                        "publisher": infer_publisher_from_source({"url": row["source_url"]}),
+                        "date": "",
+                        "url": row["source_url"],
+                    },
+                    "Forensic Lab",
+                )
+    for rec in beh.get("records", []):
+        for s in rec.get("sources", []):
+            register(s, "Forensic Lab")
+
+    for act in forensic_lab["political_nexus"]["multi_domain_actors"]:
+        for raw_u in act.get("additional_sources", []):
+            clean_u = sanitize_url(raw_u)
+            key = clean_u.rstrip("/")
+            meta_hint = INLINE_SOURCE_METADATA.get(key)
+            if meta_hint:
+                register({**meta_hint, "url": clean_u}, "Forensic Lab")
+            else:
+                register(
+                    {
+                        "title": f"{act['organization']} ({fallback_title_from_url(clean_u)})",
+                        "publisher": infer_publisher_from_source({"url": clean_u}),
+                        "date": "",
+                        "url": clean_u,
+                    },
+                    "Forensic Lab",
+                )
+
+    for fd in forensic_lab["featured_discoveries"]:
+        key = sanitize_url(fd["source_url"]).rstrip("/")
+        if key not in by_url:
+            register(
+                {
+                    "title": f"{fd['source_label']}: {fd['title']}",
+                    "publisher": infer_publisher_from_source({"url": fd["source_url"]}),
+                    "date": "",
+                    "url": fd["source_url"],
+                },
+                "Forensic Lab",
+            )
+
+    # 8. Final safety-net recursive harvest over every string URL across all collections (caveat #1)
     def harvest_recursive(obj: Any, default_category: str) -> None:
         if isinstance(obj, str) and (obj.startswith("https://") or obj.startswith("http://")):
             clean_u = sanitize_url(obj)
@@ -4291,6 +4743,7 @@ def build_all_sources(
     harvest_recursive(politics, "Politics & Corruption")
     harvest_recursive(timeline_events, "Politics & Corruption")
     harvest_recursive(budget_data, "Budget & Oversight")
+    harvest_recursive(forensic_lab, "Forensic Lab")
 
     sorted_items = sorted(
         by_url.values(),
@@ -4315,7 +4768,7 @@ def build_all_sources(
 
 
 def validate_dataset(dataset: dict[str, Any]) -> None:
-    """Strict integrity assertions: schema keys, URLs, finite numbers, cross-references, Sankey flow conservation, and Phase 2 graph/timeline checks."""
+    """Strict integrity assertions: schema keys, URLs, finite numbers, cross-references, Sankey flow conservation, and Phase 2+3 checks."""
     required_top = [
         "meta",
         "taxonomy",
@@ -4329,6 +4782,7 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
         "network_graph",
         "entity_directory",
         "oversight_and_reforms",
+        "forensic_lab",
         "all_sources",
     ]
     for k in required_top:
@@ -4347,7 +4801,7 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
             url_count += 1
             seen_dataset_urls.add(obj.rstrip("/"))
         elif isinstance(obj, dict):
-            for url_key in ("url", "source_url"):
+            for url_key in ("url", "source_url", "propublica_url"):
                 if url_key in obj and obj[url_key] is not None:
                     u = obj[url_key]
                     assert isinstance(u, str) and (u.startswith("https://") or u.startswith("http://")), (
@@ -4589,7 +5043,64 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
         for cid in hr["related_case_ids"]:
             assert cid in case_ids, f"High-Risk item {hr['id']} references unknown case_id {cid}"
 
-    # 11. Validate meta.stats consistency
+    # 11. Validate Phase 3 forensic_lab
+    fl = dataset["forensic_lab"]
+    assert set(fl.keys()) == {
+        "summary",
+        "featured_discoveries",
+        "nonprofit_990",
+        "payroll_and_it",
+        "political_nexus",
+    }
+    assert len(fl["summary"]["scripts"]) == 3
+    assert 6 <= len(fl["featured_discoveries"]) <= 8
+    valid_fl_modules = {"nonprofit_990", "payroll_it", "political_nexus"}
+    fd_ids = set()
+    for fd in fl["featured_discoveries"]:
+        assert fd["id"] not in fd_ids
+        fd_ids.add(fd["id"])
+        assert fd["module"] in valid_fl_modules, f"Bad featured_discovery module: {fd['module']}"
+        for fk in ("id", "module", "kicker", "stat_display", "title", "summary", "ethics_tag", "source_url", "source_label"):
+            assert fk in fd and fd[fk], f"Missing {fk} in featured_discovery {fd.get('id')}"
+
+    f990 = fl["nonprofit_990"]
+    assert len(f990["headline_discoveries"]) == 6
+    assert len(f990["organizations"]) == 16
+    org_ids = set()
+    org_eins = set()
+    for o in f990["organizations"]:
+        assert o["id"] not in org_ids
+        assert o["ein"] not in org_eins
+        org_ids.add(o["id"])
+        org_eins.add(o["ein"])
+        assert o["cohort"] in {"major_provider", "fraud_comparator"}
+        assert len(o["sources"]) >= 1
+
+    fpit = fl["payroll_and_it"]
+    assert len(fpit["headline_discoveries"]) == 5
+    assert len(fpit["overtime_outliers"]) == 14
+    assert len(fpit["agency_overtime_benchmarks"]) == 7
+    assert len(fpit["it_overrun_portfolio"]) == 12
+    assert len(fpit["vendor_concentration_summary"]) == 7
+    assert fpit["unimplemented_audits"]["csa_unimplemented_after_one_year_aug_2026"]["total_unimplemented_over_1yr"] == 148
+
+    fnex = fl["political_nexus"]
+    assert len(fnex["headline_discoveries"]) == 5
+    assert len(fnex["scale_leverage_comparisons"]) == 10
+    assert len(fnex["behested_overlaps"]["records"]) == 14
+    assert len(fnex["multi_domain_actors"]) == 16
+    for rec in fnex["behested_overlaps"]["records"]:
+        if rec.get("linked_entity_id") is not None:
+            assert rec["linked_entity_id"] in ent_ids, f"Form 803 {rec['id']} bad linked_entity_id {rec['linked_entity_id']}"
+    for act in fnex["multi_domain_actors"]:
+        if act.get("linked_entity_id") is not None:
+            assert act["linked_entity_id"] in ent_ids, f"Multi-domain actor {act['organization']} bad linked_entity_id"
+        for cid in act.get("linked_case_ids", []):
+            assert cid in case_ids, f"Multi-domain actor {act['organization']} bad linked_case_id {cid}"
+        for corid in act.get("linked_corruption_ids", []):
+            assert corid in corr_ids, f"Multi-domain actor {act['organization']} bad linked_corruption_id {corid}"
+
+    # 12. Validate meta.stats consistency
     st = dataset["meta"]["stats"]
     assert st["total_cases"] == len(dataset["cases"]) == 37
     assert st["regions"] == len(dataset["regions"]) == 8
@@ -4598,12 +5109,23 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
     assert st["vendor_matrix"] == len(pol["vendor_political_matrix"]) == 12
     assert st["network_nodes"] == len(ng["nodes"])
     assert st["network_edges"] == len(ng["edges"])
+    assert st["forensic_discoveries"] == (
+        len(f990["headline_discoveries"])
+        + len(fpit["headline_discoveries"])
+        + len(fnex["headline_discoveries"])
+    ) == 16
+    assert st["nonprofit_990_orgs"] == len(f990["organizations"]) == 16
+    assert st["it_projects_analyzed"] == len(fpit["it_overrun_portfolio"]) == 12
+    assert st["overtime_outliers"] == len(fpit["overtime_outliers"]) == 14
+    assert st["behested_overlaps"] == len(fnex["behested_overlaps"]["records"]) == 14
+    assert st["multi_domain_actors"] == len(fnex["multi_domain_actors"]) == 16
     assert st["unique_sources"] == len(dataset["all_sources"])
 
-    # 12. Validate JSON round-trip with strict allow_nan=False
+    # 13. Validate JSON round-trip with strict allow_nan=False
     serialized = json.dumps(dataset, allow_nan=False)
     parsed = json.loads(serialized)
     assert len(parsed["cases"]) == len(dataset["cases"])
+    assert len(parsed["forensic_lab"]["nonprofit_990"]["organizations"]) == 16
 
 
 def generate_schema_md(dataset: dict[str, Any]) -> str:
@@ -4638,6 +5160,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
     for s in dataset["all_sources"]:
         source_cat_counts[s["category"]] = source_cat_counts.get(s["category"], 0) + 1
 
+    fl = dataset["forensic_lab"]
     sample_case = dataset["cases"][0]
     sample_region = dataset["regions"][0]
     sample_corr = dataset["politics"]["corruption_cases"][0]
@@ -4650,8 +5173,16 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
     sample_ng_node = ng["nodes"][0]
     sample_ng_edge = ng["edges"][0]
 
+    sample_fd = fl["featured_discoveries"][0]
+    sample_990_org = fl["nonprofit_990"]["organizations"][0]
+    sample_it_proj = fl["payroll_and_it"]["it_overrun_portfolio"][0]
+    sample_ot_out = fl["payroll_and_it"]["overtime_outliers"][0]
+    sample_scale = fl["political_nexus"]["scale_leverage_comparisons"][0]
+    sample_behested_rec = fl["political_nexus"]["behested_overlaps"]["records"][0]
+    sample_actor = fl["political_nexus"]["multi_domain_actors"][0]
+
     lines = [
-        "# California Public Spending Audit — Dataset Schema Reference (Phase 2)",
+        "# California Public Spending Audit — Dataset Schema Reference (Phase 3)",
         "",
         f"**File:** `src/data/audit-dataset.json`  ",
         f"**Generated by:** `scripts/build_dataset.py`  ",
@@ -4675,6 +5206,14 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         f"| `politics.vendor_political_matrix` | {stats['vendor_matrix']} | Major state contractors cross-referenced with contracts, audits & legal political footprint |",
         f"| `timeline_events` | {stats['timeline_events']} | Chronological audit/politics/reform milestones (`2008-11-04` → `2026-12-22`) |",
         f"| `network_graph` | {stats['network_nodes']} / {stats['network_edges']} | Verified relationship explorer graph ({stats['network_nodes']} nodes across 5 groups, {stats['network_edges']} edges across 4 types) |",
+        f"| `forensic_lab.featured_discoveries` | {len(fl['featured_discoveries'])} | Curated cross-module top discoveries (`nonprofit_990`, `payroll_it`, `political_nexus`) |",
+        f"| `forensic_lab` (all module discoveries) | {stats['forensic_discoveries']} | 6 Nonprofit 990 + 5 Payroll/IT/Backlog + 5 Political Nexus headline discoveries |",
+        f"| `forensic_lab.nonprofit_990.organizations` | {stats['nonprofit_990_orgs']} | 14 major CA homelessness nonprofits + 2 DOJ-verified criminal fraud comparators |",
+        f"| `forensic_lab.payroll_and_it.it_overrun_portfolio` | {stats['it_projects_analyzed']} | 12 major CA IT projects (+$3.63B overruns, 55 yrs slip) + 7 vendor-concentration rows |",
+        f"| `forensic_lab.payroll_and_it.overtime_outliers` | {stats['overtime_outliers']} | 14 verified 2024–2025 public payroll OT outliers + 7 agency benchmarks + 148 CSA open recs |",
+        f"| `forensic_lab.political_nexus.scale_leverage_comparisons` | {len(fl['political_nexus']['scale_leverage_comparisons'])} | 10 legal political-spend vs. public-budget/ratepayer scale arenas |",
+        f"| `forensic_lab.political_nexus.behested_overlaps.records` | {stats['behested_overlaps']} | 14 verified Form 803 donors ($107.78M) + FPPC Nov 2024 0.89% audit + bipartisan benchmarks |",
+        f"| `forensic_lab.political_nexus.multi_domain_actors` | {stats['multi_domain_actors']} | 16 cross-joined organizations across 3–4 objective accountability dimensions |",
         f"| `entity_directory` | {len(dataset['entity_directory'])} | Cross-linked agencies, contractors, interest groups & defendants |",
         f"| `oversight_and_reforms.high_risk_list.items` | {stats['high_risk_areas']} | Active CA State Auditor High-Risk designations (Dec 2025–Oct 2026) |",
         f"| `oversight_and_reforms.oversight_bodies` | {len(dataset['oversight_and_reforms']['oversight_bodies'])} | State & federal oversight institutions |",
@@ -4699,6 +5238,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         f"  network_graph: NetworkGraph;          // {stats['network_nodes']} nodes, {stats['network_edges']} typed edges",
         f"  entity_directory: EntityRecord[];     // {len(dataset['entity_directory'])} cross-linked entities",
         "  oversight_and_reforms: OversightAndReforms;",
+        f"  forensic_lab: ForensicLab;            // Phase 3 Original Forensic Discoveries ({stats['forensic_discoveries']} module findings)",
         f"  all_sources: SourceRecord[];          // {stats['unique_sources']} unique verified primary sources",
         "}",
         "```",
@@ -4710,7 +5250,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "- `title`, `subtitle`, `as_of_date` (`\"December 23, 2026\"`)",
         "- `methodology_note`: Strict evidentiary separation policy",
         "- `non_additive_warning`: Explicit warning against summing incompatible buckets",
-        "- `stats`: `{ total_cases, regions, timeline_events, corruption_cases, lobbying_entities, ballot_measures, pacs_ies, vendor_matrix, network_nodes, network_edges, high_risk_areas, reforms, unique_sources }`",
+        "- `stats`: `{ total_cases, regions, timeline_events, corruption_cases, lobbying_entities, ballot_measures, pacs_ies, vendor_matrix, network_nodes, network_edges, high_risk_areas, reforms, forensic_discoveries, nonprofit_990_orgs, it_projects_analyzed, overtime_outliers, behested_overlaps, multi_domain_actors, unique_sources }`",
         "",
         "---",
         "",
@@ -4792,7 +5332,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        f"## 6. `regions` ({stats['regions']} California County & Regional Audit Profiles) — NEW",
+        f"## 6. `regions` ({stats['regions']} California County & Regional Audit Profiles)",
         "",
         "| `id` | `short_name` | `top_taxonomy_id` | `case_count` | `corruption_count` |",
         "| --- | --- | --- | ---: | ---: |",
@@ -4850,9 +5390,9 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         f"- `ballot_measure_spending` ({len(dataset['politics']['ballot_measure_spending'])} items): sorted descending by `total_spent_usd`; includes `outcome_bucket` (`\"Passed\"` | `\"Defeated\"`).",
         "- `behested_payments`: `{ category, taxonomy_id, overview, verified_totals, notable_examples, watchdog_critique, official_defense, sources }`",
         f"- `recipient_ecosystems` ({len(dataset['politics']['recipient_ecosystems'])} items): `{{ id, sector, category, taxonomy_id, key_entities, public_budget_scale, legal_political_footprint, feedback_loop_mechanism, sources }}`",
-        "- `election_2026_money` (**NEW**): `{ taxonomy_id, classification_label, non_fraud_disclaimer, cycle_headline_metrics, governor_race: { primary_date, general_election_date, certification_date, inauguration_date, primary_candidate_count, incumbent_status, outcome_summary, general_election_certified_results[2], historical_ad_spend_comparison[4], candidates[8], top_gubernatorial_ie_committees[7] }, statewide_and_party_spending: { party_comparison_2025_2026[2], legislative_and_ballot_highlights_2026[5] } }`",
-        f"- `top_pacs_ies` (**NEW**, {stats['pacs_ies']} items): Top California PACs & IE committees strictly tagged `legal_political` / `Legal Political Activity (Not Fraud)` with `verified_spend_usd`, `policy_priorities`, `public_budget_nexus`, `linked_entity_id`, and `source_url`.",
-        f"- `vendor_political_matrix` (**NEW**, {stats['vendor_matrix']} items): Major state & local contractors cross-linked to `entity_directory` and `cases[]` (incl. `vend-deloitte → sandag-transnet-toll-road-audit` and `vend-tutor-perini → la-measure-a-metro-capital-overruns`), separating `public_contract_funding`, `audited_overruns_or_findings`, and `legal_political_footprint` (with explicit `quid_pro_quo_note`).",
+        "- `election_2026_money`: `{ taxonomy_id, classification_label, non_fraud_disclaimer, cycle_headline_metrics, governor_race: { primary_date, general_election_date, certification_date, inauguration_date, primary_candidate_count, incumbent_status, outcome_summary, general_election_certified_results[2], historical_ad_spend_comparison[4], candidates[8], top_gubernatorial_ie_committees[7] }, statewide_and_party_spending: { party_comparison_2025_2026[2], legislative_and_ballot_highlights_2026[5] } }`",
+        f"- `top_pacs_ies` ({stats['pacs_ies']} items): Top California PACs & IE committees strictly tagged `legal_political` / `Legal Political Activity (Not Fraud)` with `verified_spend_usd`, `policy_priorities`, `public_budget_nexus`, `linked_entity_id`, and `source_url`.",
+        f"- `vendor_political_matrix` ({stats['vendor_matrix']} items): Major state & local contractors cross-linked to `entity_directory` and `cases[]` (incl. `vend-deloitte → sandag-transnet-toll-road-audit` and `vend-tutor-perini → la-measure-a-metro-capital-overruns`), separating `public_contract_funding`, `audited_overruns_or_findings`, and `legal_political_footprint` (with explicit `quid_pro_quo_note`).",
         "",
         "### Sample Corruption Case",
         "",
@@ -4896,7 +5436,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        f"## 9. `timeline_events` ({stats['timeline_events']} Chronological Milestones) — NEW",
+        f"## 9. `timeline_events` ({stats['timeline_events']} Chronological Milestones)",
         "",
         "Strictly sorted chronologically (`2008-11-04` → `2026-12-22`). Tracks: "
         + ", ".join(f"`{k}` ({v})" for k, v in sorted(tl_tracks.items()))
@@ -4908,7 +5448,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        f"## 10. `network_graph` ({stats['network_nodes']} Nodes, {stats['network_edges']} Edges) — NEW",
+        f"## 10. `network_graph` ({stats['network_nodes']} Nodes, {stats['network_edges']} Edges)",
         "",
         "Powers the interactive **Follow the Money** Relationship Network Explorer. Strictly separates 4 non-equivalent edge types (`public_contract`, `audit_finding`, `legal_political`, `criminal_case`). Every `source` and `target` exists in `nodes[]`, with 0 self-loops and 0 orphan nodes.",
         "",
@@ -4923,7 +5463,109 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        f"## 11. `entity_directory` ({len(dataset['entity_directory'])} Cross-Audit Entities)",
+        "## 11. `forensic_lab` — NEW (Phase 3 Original Forensic Data Discoveries)",
+        "",
+        "Merges three reproducible Python forensic analyses (`scripts/forensic_990_audit.py`, `scripts/forensic_contracts_payroll.py`, `scripts/forensic_political_nexus.py`) into one unified top-level section with strict non-criminal/fraud separation.",
+        "",
+        "### Top-Level `forensic_lab` Shape",
+        "",
+        "- `summary`: `{ title, subtitle, scripts[3], ethics_notice }`",
+        f"- `featured_discoveries` ({len(fl['featured_discoveries'])} curated items): `{{ id, module ('nonprofit_990'|'payroll_it'|'political_nexus'), kicker, stat_display, title, summary, ethics_tag, source_url, source_label }}`",
+        f"- `nonprofit_990`: `{{ metadata, headline_metrics, headline_discoveries[6], fraud_vs_legitimate_forensic_matrix, rankings, organizations[{stats['nonprofit_990_orgs']}], methodology_and_ethics_disclaimer }}`",
+        f"- `payroll_and_it`: `{{ metadata, headline_discoveries[5], overtime_summary_stats, overtime_outliers[{stats['overtime_outliers']}], agency_overtime_benchmarks[7], it_portfolio_summary_stats, it_overrun_portfolio[{stats['it_projects_analyzed']}], vendor_concentration_summary[7], unimplemented_audits, methodology_and_ethics_disclaimer }}`",
+        f"- `political_nexus`: `{{ metadata, headline_discoveries[5], scale_leverage_comparisons[10], behested_overlaps (summary_metrics + fppc_systemic_disclosure_audit + bipartisan_and_additional_verified_context + records[{stats['behested_overlaps']}]), multi_domain_summary, multi_domain_actors[{stats['multi_domain_actors']}], methodology_and_ethics_disclaimer }}`",
+        "",
+        "### Sample `forensic_lab.featured_discoveries[]` Item",
+        "",
+        "```json",
+        json.dumps(sample_fd, indent=2, ensure_ascii=False),
+        "```",
+        "",
+        "### 11a. `forensic_lab.nonprofit_990.organizations[]` (16 Orgs: 14 `major_provider` + 2 `fraud_comparator`)",
+        "",
+        "Exact fields on each org: `id`, `name`, `ein`, `city`, `region`, `cohort`, `accountability_tier`, `operating_model`, `tax_status`, `fiscal_year_end`, `latest_fy`, `latest_filing_date`, `employees_w2_latest`, `board_voting_total`, `board_voting_independent`, `schedule_r_related_entities`, `schedule_r_group_revenue_usd`, `multi_year_series[]` (`{ tax_year, total_revenue_usd, total_expenses_usd, gov_grants_usd, net_assets_usd }`), `exact_series_note`, `total_assets_latest_usd`, `total_liabilities_latest_usd`, `cash_and_savings_latest_usd`, `months_cash_on_hand`, `contributions_latest_usd`, `program_service_revenue_latest_usd`, `program_expenses_latest_usd`, `mgmt_general_expenses_latest_usd`, `fundraising_expenses_latest_usd`, `exec_comp_part9_line5_usd`, `other_salaries_wages_line7_usd`, `grants_paid_part9_lines1_2_usd`, `prior_period_adjustment_part11_line8_usd`, `top_exec_name`, `top_exec_title`, `top_exec_reportable_usd`, `top_exec_related_usd`, `top_exec_other_usd`, `top_exec_comp_usd`, `top_exec_baseline_fy`, `top_exec_baseline_reportable_usd`, `has_fac_control_flags_2019_2025`, `has_municipal_or_doj_flag`, `fac_single_audit_status`, `audit_risk_flags[]`, `context_note`, `propublica_url`, `sources[]`, `earliest_fy`, `earliest_revenue_usd`, `latest_revenue_usd`, `latest_expenses_usd`, `net_income_latest_usd`, `cumulative_reported_revenue_usd`, `rev_growth_pct`, `rev_multiple`, `gov_grant_share_pct`, `contributions_share_pct`, `net_assets_earliest_usd`, `net_assets_latest_usd`, `net_assets_change_usd`, `net_assets_growth_pct`, `net_assets_multiple`, `program_pct`, `mgmt_pct`, `fundraising_pct`, `combined_overhead_pct`, `exec_comp_pct_expenses`, `non_exec_wages_pct_expenses`, `liabilities_pct_assets`, `board_independence_pct`.",
+        "",
+        "```json",
+        json.dumps(
+            {
+                **sample_990_org,
+                "multi_year_series": sample_990_org["multi_year_series"][-2:],
+                "audit_risk_flags": sample_990_org["audit_risk_flags"][:2],
+                "sources": sample_990_org["sources"][:1],
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        "```",
+        "",
+        "### 11b. `forensic_lab.payroll_and_it.it_overrun_portfolio[]` (12 Projects) & `vendor_concentration_summary[]` (7 Vendors)",
+        "",
+        "- `it_portfolio_summary_stats`: `{ project_count, total_original_baseline_usd_m, total_current_or_final_cost_usd_m, total_cost_overrun_usd_m, weighted_overrun_pct, mean_overrun_pct, median_overrun_pct, total_schedule_slip_years, mean_schedule_slip_years, median_schedule_slip_years, scrapped_projects_count, scrapped_direct_sunk_spend_usd_m, big2_deloitte_accenture_spend_usd_m, big2_deloitte_accenture_spend_share_pct, big2_deloitte_accenture_overrun_usd_m, big2_deloitte_accenture_overrun_share_pct, cdt_projects_suspended_or_terminated_since_2016 }`",
+        "- `vendor_concentration_summary[]`: `{ vendor, project_count, projects[], total_baseline_usd_m, total_current_or_final_usd_m, total_overrun_usd_m, total_schedule_slip_years, portfolio_spend_share_pct, portfolio_overrun_share_pct, weighted_overrun_pct }`",
+        "- `unimplemented_audits`: `{ csa_unimplemented_after_one_year_aug_2026 (148 open recs; 21 state + 17 nonstate backlogs), state_high_risk_program_2025_2026 (8 active designations, 19-yr max tenure), oversight_staffing_and_roi (dhcs_audits_and_investigations, california_state_auditor_org_8855, local_implementation_gap_sandag_oipa) }`",
+        "",
+        "```json",
+        json.dumps(
+            {
+                **sample_it_proj,
+                "sources": sample_it_proj["sources"][:1],
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        "```",
+        "",
+        "### 11c. `forensic_lab.payroll_and_it.overtime_outliers[]` (14 Outliers) & `agency_overtime_benchmarks[]` (7 Agencies)",
+        "",
+        "- `overtime_summary_stats`: `{ verified_outlier_count, mean_overtime_to_base_multiple_all_14, median_overtime_to_base_multiple_all_14, median_overtime_to_base_multiple_13_safety_utility, max_overtime_usd, max_overtime_employee, max_overtime_multiple, max_overtime_multiple_employee, statewide_benchmarks }`",
+        "- `agency_overtime_benchmarks[]`: `{ agency, jurisdiction, annual_overtime_usd_m, payroll_or_budget_context, key_metric, source_url }`",
+        "",
+        "```json",
+        json.dumps(sample_ot_out, indent=2, ensure_ascii=False),
+        "```",
+        "",
+        "### 11d. `forensic_lab.political_nexus.scale_leverage_comparisons[]` (10 Legal Scale Arenas)",
+        "",
+        "```json",
+        json.dumps(
+            {
+                **sample_scale,
+                "sources": sample_scale["sources"][:1],
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        "```",
+        "",
+        "### 11e. `forensic_lab.political_nexus.behested_overlaps` (FPPC Audit + Bipartisan Benchmarks + 14 `records[]`)",
+        "",
+        "- Top-level keys: `summary_metrics`, `fppc_systemic_disclosure_audit` (`2,029` filings, `18` active-proceeding disclosures = `0.89%`), `bipartisan_and_additional_verified_context` (`republican_and_bipartisan_benchmarks[4]`, `additional_utility_and_democratic_benchmarks[3]`), `records[14]`.",
+        "",
+        "```json",
+        json.dumps(
+            {
+                "summary_metrics": fl["political_nexus"]["behested_overlaps"]["summary_metrics"],
+                "sample_record": {
+                    **sample_behested_rec,
+                    "sources": sample_behested_rec["sources"][:1],
+                },
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        "```",
+        "",
+        "### 11f. `forensic_lab.political_nexus.multi_domain_actors[]` (16 Repeat Actors) & `multi_domain_summary`",
+        "",
+        "- `multi_domain_summary`: `{ total_cross_joined_actors (16), actors_across_all_4_dimensions (7), actors_across_3_dimensions (9), four_dimension_organizations[7], highest_linked_audit_case_count_actor, universe_joined, no_corruption_score_note }`",
+        "",
+        "```json",
+        json.dumps(sample_actor, indent=2, ensure_ascii=False),
+        "```",
+        "",
+        "---",
+        "",
+        f"## 12. `entity_directory` ({len(dataset['entity_directory'])} Cross-Audit Entities)",
         "",
         "Entity types: " + ", ".join(f"`{k}` ({v})" for k, v in sorted(ent_types.items())),
         "",
@@ -4933,7 +5575,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        "## 12. `oversight_and_reforms`",
+        "## 13. `oversight_and_reforms`",
         "",
         f"- `high_risk_list`: `{len(dataset['oversight_and_reforms']['high_risk_list']['items'])}` active High-Risk designations (with `years_on_list` & `related_case_ids`) + `other_area_monitored_not_yet_designated` (Cal ICH)",
         f"- `oversight_bodies`: `{len(dataset['oversight_and_reforms']['oversight_bodies'])}` agencies (CSA, LAO, SCO, LHC, FPPC, CDCR/HSR OIGs, Federal OIGs)",
@@ -4942,11 +5584,11 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        f"## 13. `all_sources` ({stats['unique_sources']} Deduplicated Primary Sources)",
+        f"## 14. `all_sources` ({stats['unique_sources']} Deduplicated Primary Sources)",
         "",
         "Fields: `{ id, title, publisher, date, report_id, url, category }`",
         "Category distribution: " + ", ".join(f"`{k}` ({v})" for k, v in sorted(source_cat_counts.items())) + ".",
-        "Recursively harvested from all Phase 1 and Phase 2 dossiers (including inline URLs); every URL is validated (`https://` or `http://`) with clean RFC 3986 encoding (zero unencoded apostrophes or spaces).",
+        "Recursively harvested from all Phase 1, Phase 2, and Phase 3 dossiers (including inline URLs); every URL is validated (`https://` or `http://`) with clean RFC 3986 encoding (zero unencoded apostrophes or spaces).",
         "",
     ]
     return "\n".join(lines)
@@ -4958,6 +5600,9 @@ def main() -> None:
     pol_data = load_json(POLITICS_PATH)
     county_data = load_json(COUNTY_PATH)
     campaigns_data = load_json(CAMPAIGNS_PATH)
+    f990_data = load_json(FORENSIC_990_PATH)
+    fot_it_data = load_json(FORENSIC_OT_IT_PATH)
+    fnexus_data = load_json(FORENSIC_NEXUS_PATH)
     budget_data = load_json(BUDGET_PATH)
 
     taxonomy = build_taxonomy()
@@ -4970,7 +5615,16 @@ def main() -> None:
     network_graph = build_network_graph()
     entity_directory = build_entity_directory()
     oversight_and_reforms = build_oversight_and_reforms(budget_data)
-    all_sources = build_all_sources(cases, regions, politics, timeline_events, budget_data, campaigns_data)
+    forensic_lab = build_forensic_lab(f990_data, fot_it_data, fnexus_data)
+    all_sources = build_all_sources(
+        cases,
+        regions,
+        politics,
+        timeline_events,
+        budget_data,
+        campaigns_data,
+        forensic_lab,
+    )
 
     budget_context = {
         "metadata": budget_data["metadata"],
@@ -4983,10 +5637,15 @@ def main() -> None:
     }
 
     lobbying_entity_count = sum(1 for x in politics["top_lobbying_spenders"] if not x["is_aggregate"])
+    forensic_discoveries_count = (
+        len(forensic_lab["nonprofit_990"]["headline_discoveries"])
+        + len(forensic_lab["payroll_and_it"]["headline_discoveries"])
+        + len(forensic_lab["political_nexus"]["headline_discoveries"])
+    )
 
     meta = {
         "title": "California Public Spending Audit",
-        "subtitle": "An Independent, Source-Verified Accounting of Fraud, Unaccounted Outcomes, Cost Overruns, Regional Audits, and Political Money Flows (2018–2026)",
+        "subtitle": "An Independent, Source-Verified Accounting of Fraud, Unaccounted Outcomes, Cost Overruns, Regional Audits, Political Money Flows, and Original Forensic Data Discoveries (2018–2026)",
         "as_of_date": "December 23, 2026",
         "methodology_note": (
             "Strictly separates six non-interchangeable categories: (1) Confirmed Criminal Fraud (convictions, guilty pleas, "
@@ -5019,6 +5678,12 @@ def main() -> None:
             "network_edges": len(network_graph["edges"]),
             "high_risk_areas": len(oversight_and_reforms["high_risk_list"]["items"]),
             "reforms": len(oversight_and_reforms["reforms_tracker"]),
+            "forensic_discoveries": forensic_discoveries_count,
+            "nonprofit_990_orgs": len(forensic_lab["nonprofit_990"]["organizations"]),
+            "it_projects_analyzed": len(forensic_lab["payroll_and_it"]["it_overrun_portfolio"]),
+            "overtime_outliers": len(forensic_lab["payroll_and_it"]["overtime_outliers"]),
+            "behested_overlaps": len(forensic_lab["political_nexus"]["behested_overlaps"]["records"]),
+            "multi_domain_actors": len(forensic_lab["political_nexus"]["multi_domain_actors"]),
             "unique_sources": len(all_sources),
         },
     }
@@ -5036,6 +5701,7 @@ def main() -> None:
         "network_graph": network_graph,
         "entity_directory": entity_directory,
         "oversight_and_reforms": oversight_and_reforms,
+        "forensic_lab": forensic_lab,
         "all_sources": all_sources,
     }
 
@@ -5050,7 +5716,7 @@ def main() -> None:
     with OUT_SCHEMA.open("w", encoding="utf-8") as f:
         f.write(schema_md)
 
-    print("SUCCESS: Built and validated California Public Spending Audit dataset (Phase 2).")
+    print("SUCCESS: Built and validated California Public Spending Audit dataset (Phase 3).")
     print(f"  Output JSON  : {OUT_JSON} ({OUT_JSON.stat().st_size:,} bytes)")
     print(f"  Output Schema: {OUT_SCHEMA} ({OUT_SCHEMA.stat().st_size:,} bytes)")
     print("  Stats:")
@@ -5065,4 +5731,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 

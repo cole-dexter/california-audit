@@ -543,6 +543,25 @@ select {
   color: var(--ink-secondary);
 }
 
+.forensic-discovery-card .badge,
+.dossier-dialog .badge,
+.forensic-org-card .badge,
+.nonprofit-990-card .badge,
+.smoking-gun-callout .badge,
+.forensic-repro-banner .badge,
+.roi-metric-card .badge,
+.np-cohort-header .badge {
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.35;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+.forensic-card-footer > .badge {
+  align-self: flex-start;
+}
+
 /* ==========================================================================
    6 Non-Overlapping Headline KPI Cards
    ========================================================================== */
@@ -3485,6 +3504,782 @@ dialog::backdrop {
 
 .search-group-more {
   margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   Phase 3: Original Forensic Data Discoveries Lab (#discoveries)
+   ========================================================================== */
+
+.section-forensic {
+  background: var(--surface-well);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.forensic-repro-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.25rem;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.5rem;
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--tone-cobalt);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.forensic-repro-main {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.forensic-repro-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.forensic-scripts-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.forensic-script-pill {
+  display: inline-block;
+  padding: 0.18rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.forensic-ethics-copy {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.forensic-repro-actions {
+  flex: none;
+}
+
+.forensic-csv-btn {
+  min-height: 40px;
+  font-size: var(--text-xs);
+  white-space: normal;
+  text-align: center;
+}
+
+/* 8 Featured Original Discovery Cards */
+.forensic-discoveries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.forensic-discovery-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.05rem 1.1rem;
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--tone, var(--accent));
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.forensic-card-kicker {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.forensic-card-stat {
+  margin: 0 0 0.4rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--tone, var(--accent));
+  overflow-wrap: anywhere;
+}
+
+.forensic-card-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.forensic-card-summary {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.forensic-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule);
+}
+
+.forensic-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.forensic-tabs-wrap {
+  padding-top: 0.25rem;
+}
+
+.forensic-subblock {
+  margin-top: 1.75rem;
+}
+
+/* Cross-Schedule IRS 990 Smoking Gun Callout */
+.smoking-gun-callout {
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+  background: var(--tint-crimson);
+  border: 1px solid var(--tone-crimson);
+  border-left: 4px solid var(--tone-crimson);
+  border-radius: var(--radius-sm);
+}
+
+.smoking-gun-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.smoking-gun-title {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.smoking-gun-figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.smoking-gun-fig {
+  padding: 0.45rem 0.65rem;
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+
+.smoking-gun-fig.is-gap {
+  border-color: var(--tone-crimson);
+}
+
+.smoking-gun-val {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.smoking-gun-fig.is-gap .smoking-gun-val {
+  color: var(--tone-crimson);
+}
+
+.smoking-gun-vs {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.smoking-gun-body {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* Shared Forensic Lab Responsive Semantic Tables (Modern Web Guidance @container) */
+.forensic-table-wrap {
+  max-block-size: min(760px, 82vh);
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+
+.forensic-table {
+  width: 100%;
+  min-inline-size: 760px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-xs);
+}
+
+.forensic-table caption {
+  text-align: left;
+  padding: 0.75rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface-well);
+}
+
+.forensic-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.forensic-table thead th {
+  background: var(--surface-well);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 2px solid var(--rule-strong);
+}
+
+.forensic-table tbody tr {
+  background: var(--surface-card);
+}
+
+.forensic-table tbody tr:hover {
+  background: var(--surface-well);
+}
+
+.forensic-table tbody tr.forensic-row-highlight {
+  background: var(--tint-amber);
+}
+
+.forensic-table tbody th,
+.forensic-table tbody td {
+  padding: 0.8rem 0.85rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  text-align: left;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.forensic-table tbody th {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.forensic-cell-fraud {
+  background: var(--tint-crimson);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.forensic-matrix-table {
+  --flabel-2: "Legitimate Direct Service (11)";
+  --flabel-3: "Intermediary / Capital (3)";
+  --flabel-4: "DOJ Fraud Comparators (2)";
+}
+
+.forensic-vendor-table {
+  --flabel-2: "Projects";
+  --flabel-3: "Baseline → Current";
+  --flabel-4: "Total Overrun";
+  --flabel-5: "Overrun Share";
+  --flabel-6: "Weighted Overrun";
+  --flabel-7: "Schedule Slip";
+}
+
+.forensic-behested-table {
+  --flabel-2: "Verified Form 803";
+  --flabel-3: "Official(s) & Recipients";
+  --flabel-4: "Simultaneous State Nexus";
+}
+
+.forensic-actors-table {
+  --flabel-2: "Public Contracts";
+  --flabel-3: "Audit Findings";
+  --flabel-4: "Civil / Reg Settlements";
+  --flabel-5: "Legal Lobbying / PAC / 803";
+}
+
+@container (width < 760px) {
+  .forensic-table {
+    min-inline-size: 0;
+  }
+
+  .forensic-table,
+  .forensic-table thead,
+  .forensic-table tbody,
+  .forensic-table tr,
+  .forensic-table th,
+  .forensic-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .forensic-table thead {
+    display: none;
+  }
+
+  .forensic-table tbody tr {
+    margin: 0.65rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .forensic-table tbody th {
+    background: var(--surface-well);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .forensic-table tbody td::before {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+
+  .forensic-table tbody td:nth-child(2)::before { content: var(--flabel-2); }
+  .forensic-table tbody td:nth-child(3)::before { content: var(--flabel-3); }
+  .forensic-table tbody td:nth-child(4)::before { content: var(--flabel-4); }
+  .forensic-table tbody td:nth-child(5)::before { content: var(--flabel-5); }
+  .forensic-table tbody td:nth-child(6)::before { content: var(--flabel-6); }
+  .forensic-table tbody td:nth-child(7)::before { content: var(--flabel-7); }
+}
+
+/* Tab 1: 16 Nonprofit 990 Cards (Strictly Separating 14 Providers vs. 2 Fraud Comparators) */
+.np-cohort-band {
+  margin-bottom: 1.5rem;
+}
+
+.np-comparator-band {
+  padding: 1rem 1.05rem;
+  background: var(--tint-crimson);
+  border: 1px solid var(--tone-crimson);
+  border-radius: var(--radius-sm);
+}
+
+.np-cohort-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.np-cohort-header h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.nonprofit-990-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 0.9rem;
+}
+
+.nonprofit-990-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.95rem 1rem;
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--tone, var(--accent));
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.np-card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.np-card-tier {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.np-metrics-mini {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+  padding: 0.55rem 0.65rem;
+  background: var(--bg-paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+
+.np-mini-val {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.np-card-sub {
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Tab 2: Audit Backlogs & Oversight ROI */
+.audit-backlog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 1rem;
+}
+
+.backlog-bars,
+.high-risk-tenure-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.backlog-bar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.22rem;
+  font-size: var(--text-xs);
+}
+
+.backlog-entity {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.backlog-count {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.roi-callout-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.roi-metric-card {
+  padding: 0.8rem 0.9rem;
+  background: var(--tone-tint, var(--bg-paper));
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--tone, var(--accent));
+  border-radius: var(--radius-sm);
+}
+
+.roi-metric-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.roi-big-val {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tone, var(--ink));
+}
+
+.roi-metric-card p {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.high-risk-tenure-item {
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.high-risk-tenure-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* Tab 3: Overtime Vacancy-Trap & 7 Agency Benchmarks */
+.vacancy-trap-panel {
+  margin-bottom: 1.5rem;
+}
+
+.vacancy-compare-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 0.75rem;
+}
+
+.vacancy-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--bg-paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+
+.vacancy-num {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.overtime-benchmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 0.9rem;
+}
+
+.ot-benchmark-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.95rem 1rem;
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--tone-cobalt);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.ot-bench-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ot-bench-val {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--tone-amber);
+}
+
+.ot-bench-agency {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.ot-bench-context,
+.ot-bench-metric {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+/* Tab 4: FPPC Form 803 Blind Spot, Bipartisan Benchmarks & Repeat Actors Flags */
+.fppc-takeaway-copy {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--tone-teal);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: 1.58;
+  color: var(--ink);
+}
+
+.nexus-flags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.flag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.48rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.flag-pill.is-true {
+  background: var(--tint-cobalt);
+  color: var(--tone-cobalt);
+  border-color: var(--tone-cobalt);
+}
+
+.flag-pill.is-amber {
+  background: var(--tint-amber);
+  color: var(--tone-amber);
+  border-color: var(--tone-amber);
+}
+
+.flag-pill.is-ochre {
+  background: var(--tint-ochre);
+  color: var(--tone-ochre);
+  border-color: var(--tone-ochre);
+}
+
+.flag-pill.is-crimson {
+  background: var(--tint-crimson);
+  color: var(--tone-crimson);
+  border-color: var(--tone-crimson);
+}
+
+.flag-pill.is-teal,
+.flag-pill.is-accent {
+  background: var(--tint-teal);
+  color: var(--tone-teal);
+  border-color: var(--tone-teal);
+}
+
+.flag-pill.is-false {
+  background: var(--surface-well);
+  color: var(--ink-muted);
+  border-color: var(--rule);
+}
+
+.actor-cell-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.bipartisan-panel {
+  margin-top: 1.25rem;
+}
+
+.bipartisan-heading {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bipartisan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1rem;
+}
+
+.inline-source-link {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+/* Nonprofit 990 Dossier Modal Multi-Year Table */
+.dossier-990-table-wrap {
+  max-block-size: 360px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+
+.dossier-990-table {
+  width: 100%;
+  min-inline-size: 460px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-xs);
+}
+
+.dossier-990-table th,
+.dossier-990-table td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dossier-990-table th:first-child,
+.dossier-990-table td:first-child {
+  text-align: left;
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--surface-card);
+}
+
+.dossier-990-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--surface-well);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  border-bottom: 2px solid var(--rule-strong);
+}
+
+.dossier-990-table thead th:first-child {
+  z-index: 2;
+  background: var(--surface-well);
 }
 
 /* ==========================================================================
