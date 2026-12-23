@@ -1,7 +1,8 @@
 /**
- * Politicians, Interest Groups & Power Map — 3-Tab Accessible Explorer
+ * Politicians, Interest Groups & Power Map — 5-Tab Accessible Explorer
  * Strictly follows Modern Web Guidance for accessible tabs:
- * - ARIA role="tablist" with keyboard ArrowLeft / ArrowRight / Home / End
+ * - Single-row horizontally scrollable ARIA role="tablist" with edge fades & scroll-snap
+ * - Keyboard ArrowLeft / ArrowRight / Home / End + scrollIntoView({ container: 'nearest' })
  * - aria-selected="true" with ::after border indicator (no color-only state)
  * - role="tabpanel" with hidden="until-found" + beforematch sync
  * - Styling on inner .tab-panel-body wrapper (never padding/borders on panel itself)
@@ -11,6 +12,22 @@ import { renderLobbyingChart, renderBallotChart } from '../charts/politicsCharts
 
 const PARTY_FILTERS = ['All', 'Democrat', 'Republican', 'Nonpartisan / Private'];
 const STATUS_FILTERS = ['All', 'Convicted / Sentenced', 'Guilty Plea', 'Pending Indictment', 'FPPC Civil Fine'];
+
+const VENDOR_SECTOR_GROUPS = [
+  { id: 'all', label: 'All Contractor Sectors' },
+  { id: 'it', label: 'IT Systems & Consulting' },
+  { id: 'health', label: 'Healthcare & Medi-Cal Plans' },
+  { id: 'infra', label: 'Transit, Rail & Engineering' },
+  { id: 'utilities', label: 'Regulated Utilities (IOUs)' },
+];
+
+function classifyVendorGroup(sector) {
+  const s = String(sector || '').toLowerCase();
+  if (s.includes('utility') || s.includes('utilities')) return 'utilities';
+  if (s.includes('health') || s.includes('medi-cal') || s.includes('insurer')) return 'health';
+  if (s.includes('rail') || s.includes('civil') || s.includes('transportation') || s.includes('engineering')) return 'infra';
+  return 'it';
+}
 
 function matchesParty(partyStr, filter) {
   if (filter === 'All') return true;
@@ -44,10 +61,305 @@ function formatHistoricalLabel(key) {
     .replaceAll('_', ' ');
 }
 
+function formatDomainFromUrl(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return 'Primary Source';
+  }
+}
+
+function renderElection2026Html(election, topPacs) {
+  if (!election) {
+    return '<p class="mono-meta">2026 election finance records unavailable.</p>';
+  }
+  const metrics = election.cycle_headline_metrics || {};
+  const gov = election.governor_race || {};
+  const sw = election.statewide_and_party_spending || {};
+  const certResults = gov.general_election_certified_results || [];
+  const histSpend = gov.historical_ad_spend_comparison || [];
+  const maxHistSpend = Math.max(...histSpend.map((h) => Number(h.ad_spend_usd || 0)), 1);
+  const candidates = gov.candidates || [];
+  const ies = gov.top_gubernatorial_ie_committees || [];
+  const parties = sw.party_comparison_2025_2026 || [];
+  const highlights = sw.legislative_and_ballot_highlights_2026 || [];
+  const pacSectors = [...new Set((topPacs || []).map((p) => p.sector).filter(Boolean))].sort();
+
+  const headlineCards = [
+    {
+      val: formatUsdCompact(metrics.gubernatorial_primary_ad_spend_usd),
+      label: '2026 Gov. Primary Ad Spend',
+      note: metrics.gubernatorial_primary_ad_spend_display,
+    },
+    {
+      val: formatUsdCompact(metrics.gubernatorial_primary_outside_ie_usd),
+      label: 'Primary Outside IE Spending',
+      note: metrics.gubernatorial_primary_outside_ie_display,
+    },
+    {
+      val: `${formatUsdCompact(metrics.steyer_self_funding_usd)}+`,
+      label: 'Tom Steyer Primary Self-Funding',
+      note: metrics.steyer_self_funding_display,
+    },
+    {
+      val: `${formatUsdCompact(metrics.nov_2026_ballot_measure_spend_usd)}+`,
+      label: 'Nov 2026 Ballot Prop Donations',
+      note: metrics.nov_2026_ballot_measure_spend_display,
+    },
+    {
+      val: `~${formatUsdCompact(metrics.calmatters_classified_cycle_contributions_usd)}`,
+      label: '2025–26 Itemized Cycle Total',
+      note: metrics.calmatters_classified_cycle_contributions_display,
+    },
+  ];
+
+  return `
+    <div class="framing-banner tone-teal">
+      <div class="framing-banner-top">
+        <span class="badge tone-teal"><span class="badge-dot" aria-hidden="true"></span>Legal Political Activity — Not Fraud</span>
+        <span class="mono-meta">2025–2026 Election Cycle · Certified Dec 11, 2026</span>
+      </div>
+      <p style="margin:0.45rem 0 0">${escapeHtml(election.non_fraud_disclaimer)}</p>
+    </div>
+
+    <!-- Certified Nov 3, 2026 Governor's Race Result -->
+    <section class="election-cert-panel" aria-labelledby="gov-cert-heading">
+      <div class="oversight-block-header" style="margin-bottom:0.85rem">
+        <div>
+          <h3 id="gov-cert-heading" class="oversight-block-title">2026 California Governor's Race — Certified General Election</h3>
+          <p class="mono-meta" style="margin-top:0.2rem">
+            Primary: ${escapeHtml(gov.primary_date || '2026-06-02')} (${escapeHtml(gov.primary_candidate_count || 32)} candidates) ·
+            General: ${escapeHtml(gov.general_election_date || '2026-11-03')} ·
+            Certified: ${escapeHtml(gov.certification_date || '2026-12-11')} ·
+            Inauguration: ${escapeHtml(gov.inauguration_date || '2027-01-04')}
+          </p>
+        </div>
+        <span class="badge tone-teal">Legal Political Activity — Not Fraud</span>
+      </div>
+
+      <p class="election-summary-copy">${escapeHtml(gov.outcome_summary)}</p>
+
+      <div class="cert-results-grid">
+        ${certResults.map((r) => {
+          const isWinner = String(r.result || '').toLowerCase().includes('elected');
+          const tone = isWinner ? 'tone-cobalt' : 'tone-slate';
+          return `
+            <div class="cert-result-card ${tone}">
+              <div class="cert-result-top">
+                <div>
+                  <span class="cert-candidate-name">${escapeHtml(r.candidate)}</span>
+                  <span class="badge badge-neutral">${escapeHtml(r.party)}</span>
+                </div>
+                <span class="badge ${isWinner ? 'tone-sage' : 'badge-neutral'}">${escapeHtml(r.result)}</span>
+              </div>
+              <div class="cert-vote-row">
+                <span class="cert-vote-pct mono">${Number(r.vote_pct).toFixed(2)}%</span>
+                <span class="mono-meta">${Number(r.votes).toLocaleString('en-US')} certified votes</span>
+              </div>
+              <div class="revenue-track" aria-hidden="true">
+                <div class="revenue-fill" style="width:${Math.min(100, Number(r.vote_pct))}%;background:${isWinner ? 'var(--tone-cobalt)' : 'var(--tone-slate)'}"></div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </section>
+
+    <!-- Cycle Headline Metrics -->
+    <div class="highlights-strip election-kpis-strip">
+      ${headlineCards.map((c) => `
+        <div class="highlight-box">
+          <div class="highlight-box-val">${escapeHtml(c.val)}</div>
+          <div class="highlight-box-label">${escapeHtml(c.label)}</div>
+          <p class="highlight-box-note">${escapeHtml(c.note)}</p>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- Historical Ad Spend Escalation -->
+    ${histSpend.length > 0 ? `
+      <section class="editorial-panel" style="margin-bottom:1.5rem" aria-labelledby="hist-ad-heading">
+        <div class="oversight-block-header" style="margin-bottom:0.75rem">
+          <h3 id="hist-ad-heading" class="oversight-block-title" style="font-size:1.15rem">Gubernatorial TV &amp; Digital Ad Spend Surge (2018–2026)</h3>
+          <span class="mono-meta">Source: AdImpact</span>
+        </div>
+        <div class="ad-spend-bars">
+          ${histSpend.map((h, i) => {
+            const pct = Math.max(4, Math.round((Number(h.ad_spend_usd || 0) / maxHistSpend) * 100));
+            const isRecord = i === histSpend.length - 1;
+            return `
+              <div class="ad-spend-row">
+                <span class="ad-spend-cycle">${escapeHtml(h.cycle)}</span>
+                <div class="revenue-track" aria-hidden="true">
+                  <div class="revenue-fill" style="width:${pct}%;background:${isRecord ? 'var(--tone-teal)' : 'var(--ink-muted)'}"></div>
+                </div>
+                <span class="mono ad-spend-val">${escapeHtml(formatUsdCompact(h.ad_spend_usd))}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </section>
+    ` : ''}
+
+    <!-- 8 Gubernatorial Candidate Spending Cards -->
+    <section class="election-subblock" aria-labelledby="gov-candidates-heading">
+      <div class="oversight-block-header">
+        <h3 id="gov-candidates-heading" class="oversight-block-title">2026 Gubernatorial Candidate Fundraising &amp; IE Spending (${candidates.length})</h3>
+        <span class="badge tone-teal">Legal Political Activity — Not Fraud</span>
+      </div>
+      <div class="candidates-grid">
+        ${candidates.map((cand) => {
+          const isWon = String(cand.outcome || '').toLowerCase().includes('won');
+          const isGeneral = String(cand.outcome || '').toLowerCase().includes('general');
+          const outcomeTone = isWon ? 'tone-sage' : isGeneral ? 'tone-cobalt' : 'badge-neutral';
+          return `
+            <article class="candidate-card">
+              <div class="candidate-card-head">
+                <div>
+                  <h4 class="candidate-name">${escapeHtml(cand.name)}</h4>
+                  <p class="candidate-role">${escapeHtml(cand.role_background)}</p>
+                </div>
+                <span class="badge ${outcomeTone}">${escapeHtml(cand.outcome)}</span>
+              </div>
+              <div class="case-card-badges" style="margin-bottom:0">
+                <span class="badge badge-neutral">${escapeHtml(cand.party)}</span>
+                ${cand.primary_pct != null ? `<span class="badge badge-neutral mono">Primary: ${cand.primary_pct}%${cand.primary_votes ? ` (${Number(cand.primary_votes).toLocaleString('en-US')})` : ''}</span>` : ''}
+                ${cand.general_pct != null ? `<span class="badge tone-cobalt mono">General: ${cand.general_pct}%</span>` : ''}
+              </div>
+              <div class="candidate-money-grid">
+                <div>
+                  <span class="dossier-fact-label">Committee Raised / Self</span>
+                  <span class="mono candidate-money-val">${escapeHtml(formatUsdCompact(cand.committee_raised_usd))}</span>
+                </div>
+                <div>
+                  <span class="dossier-fact-label">IE Support</span>
+                  <span class="mono candidate-money-val">${cand.ie_support_usd ? escapeHtml(formatUsdCompact(cand.ie_support_usd)) : '$0'}</span>
+                </div>
+                <div>
+                  <span class="dossier-fact-label">IE Oppose</span>
+                  <span class="mono candidate-money-val">${cand.ie_oppose_usd ? escapeHtml(formatUsdCompact(cand.ie_oppose_usd)) : '$0'}</span>
+                </div>
+              </div>
+              <p class="candidate-detail-note"><strong>Reported Total:</strong> ${escapeHtml(cand.committee_raised_display)}</p>
+              <p class="candidate-detail-note"><strong>Donor Profile:</strong> ${escapeHtml(cand.donor_profile)}</p>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    </section>
+
+    <!-- 7 Major Gubernatorial IE Committees -->
+    <section class="election-subblock" aria-labelledby="gov-ies-heading">
+      <div class="oversight-block-header">
+        <h3 id="gov-ies-heading" class="oversight-block-title">Top Gubernatorial Independent Expenditure (IE) Committees (${ies.length})</h3>
+        <span class="badge tone-teal">Legal Political Activity — Not Fraud</span>
+      </div>
+      <div class="ie-committees-grid">
+        ${ies.map((ie) => {
+          const isOppose = String(ie.position || '').toLowerCase() === 'oppose';
+          return `
+            <article class="ie-card">
+              <div class="ie-card-top">
+                <span class="badge ${isOppose ? 'tone-amber' : 'tone-teal'}">${escapeHtml(ie.position)} · ${escapeHtml(ie.target_candidate)}</span>
+                <span class="mono ie-amount">${escapeHtml(formatUsdCompact(ie.amount_spent_usd))}</span>
+              </div>
+              <h4 class="ie-name">${escapeHtml(ie.committee_name)}</h4>
+              <p class="ie-note">${escapeHtml(ie.amount_display)}</p>
+              <p class="ie-funders"><strong>Major Funders:</strong> ${escapeHtml(ie.major_funders)}</p>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    </section>
+
+    <!-- CDP vs. CAGOP & $1B+ Ballot / Legislative Highlights -->
+    <section class="election-subblock" aria-labelledby="party-comp-heading">
+      <div class="oversight-block-header">
+        <h3 id="party-comp-heading" class="oversight-block-title">State Party Committees (CDP vs. CAGOP) &amp; $1B+ Nov 2026 Ballot Totals</h3>
+        <span class="badge tone-teal">Legal Political Activity — Not Fraud</span>
+      </div>
+      <div class="party-comparison-grid">
+        ${parties.map((p) => `
+          <article class="editorial-panel party-card">
+            <div class="ie-card-top" style="margin-bottom:0.45rem">
+              <span class="badge ${p.party === 'Democratic' ? 'tone-cobalt' : 'tone-crimson'}">${escapeHtml(p.party)} Party Committee</span>
+              <span class="badge tone-teal">Legal Political</span>
+            </div>
+            <h4 class="party-card-title">${escapeHtml(p.party_committee)}</h4>
+            <div class="candidate-money-grid" style="margin-block:0.65rem">
+              <div>
+                <span class="dossier-fact-label">2025–26 Raised</span>
+                <span class="mono candidate-money-val">${escapeHtml(formatUsdCompact(p.cycle_2025_2026_contributions_usd))}</span>
+              </div>
+              <div>
+                <span class="dossier-fact-label">2025–26 Spent</span>
+                <span class="mono candidate-money-val">${escapeHtml(formatUsdCompact(p.cycle_2025_2026_expenditures_usd))}</span>
+              </div>
+              <div>
+                <span class="dossier-fact-label">Cash on Hand</span>
+                <span class="mono candidate-money-val">${escapeHtml(formatUsdCompact(p.cash_on_hand_usd))}</span>
+              </div>
+            </div>
+            <p class="candidate-detail-note">${escapeHtml(p.notable_2026_deployments)}</p>
+            ${p.source_url ? `
+              <div style="margin-top:0.65rem">
+                <a href="${escapeHtml(p.source_url)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip">CAL-ACCESS / Transparency USA ↗</a>
+              </div>
+            ` : ''}
+          </article>
+        `).join('')}
+      </div>
+
+      ${highlights.length > 0 ? `
+        <div class="editorial-panel" style="margin-top:1rem">
+          <h4 style="margin:0 0 0.5rem;font-family:var(--font-serif);font-size:1.08rem">2026 Statewide Ballot ($1B+) &amp; Legislative Spending Highlights</h4>
+          <ul class="editorial-list">
+            ${highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+          </ul>
+        </div>
+      ` : ''}
+    </section>
+
+    <!-- Searchable / Sector-Filterable Grid of Top 12 California PACs & IE Coalitions -->
+    <section class="election-subblock" aria-labelledby="top-pacs-heading">
+      <div class="oversight-block-header">
+        <h3 id="top-pacs-heading" class="oversight-block-title">Top California PACs &amp; Independent Expenditure Coalitions (${(topPacs || []).length})</h3>
+        <span class="badge tone-teal"><span class="badge-dot" aria-hidden="true"></span>Legal Political Activity — Not Fraud</span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-field">
+          <label for="pac-sector-filter">Sector</label>
+          <select id="pac-sector-filter">
+            <option value="all">All Sectors (${(topPacs || []).length})</option>
+            ${pacSectors.map((sec) => `<option value="${escapeHtml(sec)}">${escapeHtml(sec)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="filter-field filter-field-grow">
+          <label for="pac-search-input">Search PACs, priorities, or budget nexus</label>
+          <input type="search" id="pac-search-input" placeholder="e.g., Prop 40, CTA, SEIU, CalChamber, Tech, Real Estate…">
+        </div>
+        <button type="button" id="pac-reset-btn" class="btn-secondary">Reset</button>
+      </div>
+
+      <p class="mono-meta" id="pac-count-status" role="status" style="margin-bottom:0.85rem"></p>
+      <div class="pacs-grid" id="pacs-cards-grid"></div>
+    </section>
+  `;
+}
+
 export function renderPoliticsExplorer(
   container,
   politics,
-  { onSelectCorruption, onSelectSpender, onSelectMeasure } = {}
+  {
+    onSelectCorruption,
+    onSelectSpender,
+    onSelectMeasure,
+    onOpenCase,
+    onOpenEntity,
+    casesById,
+    entitiesById,
+  } = {}
 ) {
   let partyFilter = 'All';
   let statusFilter = 'All';
@@ -57,18 +369,26 @@ export function renderPoliticsExplorer(
   const prop3 = politics.ballot_measure_spending.find((m) => m.proposition.includes('Proposition 3'));
   const aggLobby = politics.top_lobbying_spenders.find((s) => s.is_aggregate);
   const beh = politics.behested_payments;
+  const topPacs = politics.top_pacs_ies || [];
+  const vendorMatrix = politics.vendor_political_matrix || [];
 
   container.innerHTML = `
     <div class="tabs-container" id="politics-tabs">
-      <div class="tablist" role="tablist" aria-label="Political money and corruption views">
+      <div class="tablist tablist-scroll" role="tablist" aria-label="Political money, elections, vendors, and corruption views">
         <button type="button" role="tab" id="tab-corruption" aria-selected="true" tabindex="0">
           Verified Corruption &amp; Bribery (${politics.corruption_cases.length})
         </button>
         <button type="button" role="tab" id="tab-lobbying" aria-selected="false" tabindex="-1">
-          Legal Lobbying &amp; Ballot Measures
+          Legal Lobbying &amp; Ballots
+        </button>
+        <button type="button" role="tab" id="tab-election-2026" aria-selected="false" tabindex="-1">
+          2026 Election &amp; Top PACs
+        </button>
+        <button type="button" role="tab" id="tab-vendor-matrix" aria-selected="false" tabindex="-1">
+          Vendors vs. Political Footprint (${vendorMatrix.length})
         </button>
         <button type="button" role="tab" id="tab-nexus" aria-selected="false" tabindex="-1">
-          Public-Budget Nexus &amp; Behested Payments
+          Budget Nexus &amp; Behested Payments
         </button>
       </div>
 
@@ -160,7 +480,65 @@ export function renderPoliticsExplorer(
         </div>
       </div>
 
-      <!-- TAB 3: PUBLIC-BUDGET NEXUS & BEHESTED PAYMENTS -->
+      <!-- TAB 3: 2026 ELECTION & TOP PACS -->
+      <div role="tabpanel" id="panel-election-2026" aria-labelledby="tab-election-2026" hidden="until-found">
+        <div class="tab-panel-body">
+          ${renderElection2026Html(politics.election_2026_money, topPacs)}
+        </div>
+      </div>
+
+      <!-- TAB 4: VENDORS VS. POLITICAL FOOTPRINT (12) -->
+      <div role="tabpanel" id="panel-vendor-matrix" aria-labelledby="tab-vendor-matrix" hidden="until-found">
+        <div class="tab-panel-body">
+          <div class="framing-banner tone-teal">
+            <div class="framing-banner-top">
+              <span class="badge tone-teal"><span class="badge-dot" aria-hidden="true"></span>Strict Separation · No Quid Pro Quo Implied</span>
+              <span class="mono-meta">${vendorMatrix.length} Major California State &amp; Local Contractors</span>
+            </div>
+            <p style="margin:0.45rem 0 0">
+              Cross-references California's largest IT integrators, Medi-Cal managed care insurers, heavy-civil rail builders, and regulated
+              utilities across three strictly separated columns: <strong>Public Contracts Received</strong>, <strong>Audited Overruns / Settlements</strong>,
+              and <strong>Legal Political Footprint</strong>. Documented Sacramento lobbying and PAC giving are constitutionally protected and do
+              not establish any illegal quid pro quo.
+            </p>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-field">
+              <label for="vendor-sector-filter">Contractor Sector</label>
+              <select id="vendor-sector-filter">
+                ${VENDOR_SECTOR_GROUPS.map((g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="filter-field filter-field-grow">
+              <label for="vendor-search-input">Search vendor, agency, overrun finding, or PAC</label>
+              <input type="search" id="vendor-search-input" placeholder="e.g., Deloitte, Centene, Tutor Perini, PG&amp;E, EDD, HSR…">
+            </div>
+            <button type="button" id="vendor-reset-btn" class="btn-secondary">Reset</button>
+          </div>
+
+          <p class="mono-meta" id="vendor-count-status" role="status" style="margin-bottom:0.85rem"></p>
+
+          <div tabindex="0" role="region" aria-labelledby="vendor-matrix-caption" class="table-wrapper vendor-matrix-wrapper">
+            <table class="vendor-matrix-table">
+              <caption id="vendor-matrix-caption">
+                Major California Public Contractors: Public Contract Scale vs. Audited Overruns/Settlements vs. Lawful Political Activity (12 Vendors)
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Contractor &amp; Agencies</th>
+                  <th scope="col">Public Contracts Received</th>
+                  <th scope="col">Audited Overruns &amp; Settlements</th>
+                  <th scope="col">Legal Political Footprint (Not Fraud)</th>
+                </tr>
+              </thead>
+              <tbody id="vendor-matrix-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: PUBLIC-BUDGET NEXUS & BEHESTED PAYMENTS -->
       <div role="tabpanel" id="panel-nexus" aria-labelledby="tab-nexus" hidden="until-found">
         <div class="tab-panel-body">
           <div class="framing-banner tone-teal">
@@ -270,8 +648,27 @@ export function renderPoliticsExplorer(
   `;
 
   const tabsContainer = container.querySelector('#politics-tabs');
+  const tablistEl = tabsContainer.querySelector('[role="tablist"]');
   const tabButtons = [...tabsContainer.querySelectorAll('[role="tab"]')];
   const tabPanels = [...tabsContainer.querySelectorAll('[role="tabpanel"]')];
+
+  // Fallback for scrollability edge fades when animation-timeline: scroll() is unsupported
+  if (tablistEl && typeof CSS !== 'undefined' && !CSS.supports('animation-timeline', 'scroll()')) {
+    const first = tablistEl.firstElementChild;
+    const last = tablistEl.lastElementChild;
+    if (first && last && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          for (const { target, intersectionRatio } of entries) {
+            tablistEl.classList.toggle(target === first ? 'more-start' : 'more-end', intersectionRatio < 1);
+          }
+        },
+        { root: tablistEl, threshold: 1, rootMargin: '1px' }
+      );
+      obs.observe(first);
+      obs.observe(last);
+    }
+  }
 
   function ensureLobbyingCharts() {
     if (chartsMounted) return;
@@ -287,6 +684,7 @@ export function renderPoliticsExplorer(
   }
 
   function selectTab(index, { focusTab = false } = {}) {
+    if (index < 0 || index >= tabButtons.length) return;
     tabButtons.forEach((btn, i) => {
       const selected = i === index;
       btn.setAttribute('aria-selected', String(selected));
@@ -298,6 +696,13 @@ export function renderPoliticsExplorer(
         panel.hidden = 'until-found';
       }
     });
+
+    // Keep selected tab visible within single-row horizontal scroller without scrolling page
+    try {
+      tabButtons[index].scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+    } catch {
+      tabButtons[index].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
 
     if (index === 1) {
       ensureLobbyingCharts();
@@ -333,7 +738,9 @@ export function renderPoliticsExplorer(
     if (idx >= 0) selectTab(idx);
   });
 
-  // Tab 1 Filtering & Rendering
+  // =========================================================================
+  // Tab 1 Filtering & Rendering (Corruption & Bribery)
+  // =========================================================================
   const partyPills = container.querySelector('#corr-party-pills');
   const statusPills = container.querySelector('#corr-status-pills');
   const corrStatusEl = container.querySelector('#corr-count-status');
@@ -431,6 +838,188 @@ export function renderPoliticsExplorer(
   });
 
   renderCorruptionCards();
+
+  // =========================================================================
+  // Tab 3 Filtering & Rendering (Top 12 California PACs & IE Coalitions)
+  // =========================================================================
+  const pacSectorSel = container.querySelector('#pac-sector-filter');
+  const pacSearchInput = container.querySelector('#pac-search-input');
+  const pacResetBtn = container.querySelector('#pac-reset-btn');
+  const pacStatusEl = container.querySelector('#pac-count-status');
+  const pacGridEl = container.querySelector('#pacs-cards-grid');
+
+  function renderPacsGrid() {
+    if (!pacGridEl) return;
+    const sectorVal = pacSectorSel?.value || 'all';
+    const q = (pacSearchInput?.value || '').trim().toLowerCase();
+
+    const filtered = topPacs.filter((p) => {
+      if (sectorVal !== 'all' && p.sector !== sectorVal) return false;
+      if (q) {
+        const hay = `${p.name} ${p.sector} ${p.political_orientation} ${p.policy_priorities} ${p.public_budget_nexus} ${p.verified_spend_display}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (pacStatusEl) {
+      pacStatusEl.textContent = `Showing ${filtered.length} of ${topPacs.length} major California PACs & IE coalitions (All legal political activity)`;
+    }
+
+    if (filtered.length === 0) {
+      pacGridEl.innerHTML = '<p class="mono-meta">No PACs match the active search or sector filter.</p>';
+      return;
+    }
+
+    pacGridEl.innerHTML = filtered.map((p) => {
+      const linkedEnt = p.linked_entity_id && entitiesById ? entitiesById.get(p.linked_entity_id) : null;
+      return `
+        <article class="pac-card">
+          <div>
+            <div class="case-card-badges">
+              <span class="badge tone-teal"><span class="badge-dot" aria-hidden="true"></span>Legal Political Activity — Not Fraud</span>
+              <span class="badge badge-neutral">${escapeHtml(p.sector)}</span>
+            </div>
+            <h4 class="pac-card-name">${escapeHtml(p.name)}</h4>
+            <p class="pac-card-spend mono">${escapeHtml(formatUsdCompact(p.verified_spend_usd))} · ${escapeHtml(p.documented_period)}</p>
+            <p class="pac-card-meta">${escapeHtml(p.political_orientation)}</p>
+            <p class="pac-card-detail"><strong>Verified Spend:</strong> ${escapeHtml(p.verified_spend_display)}</p>
+            <p class="pac-card-detail"><strong>Policy Priorities:</strong> ${escapeHtml(p.policy_priorities)}</p>
+            <p class="pac-card-detail"><strong>Public-Budget Nexus:</strong> ${escapeHtml(p.public_budget_nexus)}</p>
+          </div>
+          <div class="case-card-footer">
+            <div class="dossier-crosslinks">
+              ${linkedEnt ? `<button type="button" class="btn-link-chip" data-pol-entity="${escapeHtml(linkedEnt.id)}">Entity Profile →</button>` : ''}
+              ${p.source_url ? `<a href="${escapeHtml(p.source_url)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip">${escapeHtml(p.source_label || 'Primary Source')} ↗</a>` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  pacSectorSel?.addEventListener('change', renderPacsGrid);
+  pacSearchInput?.addEventListener('input', renderPacsGrid);
+  pacResetBtn?.addEventListener('click', () => {
+    if (pacSectorSel) pacSectorSel.value = 'all';
+    if (pacSearchInput) pacSearchInput.value = '';
+    renderPacsGrid();
+  });
+  pacGridEl?.addEventListener('click', (e) => {
+    const entBtn = e.target.closest('[data-pol-entity]');
+    if (!entBtn || !onOpenEntity || !entitiesById) return;
+    const ent = entitiesById.get(entBtn.dataset.polEntity);
+    if (ent) onOpenEntity(ent);
+  });
+
+  renderPacsGrid();
+
+  // =========================================================================
+  // Tab 4 Filtering & Rendering (Vendors vs. Political Footprint Matrix)
+  // =========================================================================
+  const vendorSectorSel = container.querySelector('#vendor-sector-filter');
+  const vendorSearchInput = container.querySelector('#vendor-search-input');
+  const vendorResetBtn = container.querySelector('#vendor-reset-btn');
+  const vendorStatusEl = container.querySelector('#vendor-count-status');
+  const vendorTbody = container.querySelector('#vendor-matrix-tbody');
+
+  function renderVendorMatrix() {
+    if (!vendorTbody) return;
+    const grpVal = vendorSectorSel?.value || 'all';
+    const q = (vendorSearchInput?.value || '').trim().toLowerCase();
+
+    const filtered = vendorMatrix.filter((v) => {
+      if (grpVal !== 'all' && classifyVendorGroup(v.sector) !== grpVal) return false;
+      if (q) {
+        const agencies = (v.public_contract_funding?.primary_agencies || []).join(' ');
+        const hay = `${v.vendor_name} ${v.sector} ${agencies} ${v.public_contract_funding?.verified_scale_display || ''} ${v.audited_overruns_or_findings || ''} ${v.legal_political_footprint?.summary || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (vendorStatusEl) {
+      vendorStatusEl.textContent = `Showing ${filtered.length} of ${vendorMatrix.length} major California public contractors`;
+    }
+
+    if (filtered.length === 0) {
+      vendorTbody.innerHTML = '<tr><td colspan="4" class="mono-meta" style="padding:1rem">No state contractors match the active filters.</td></tr>';
+      return;
+    }
+
+    vendorTbody.innerHTML = filtered.map((v) => {
+      const linkedEnt = v.linked_entity_id && entitiesById ? entitiesById.get(v.linked_entity_id) : null;
+      const linkedCases = (v.linked_case_ids || [])
+        .map((id) => (casesById ? casesById.get(id) : null))
+        .filter(Boolean);
+      const agencies = v.public_contract_funding?.primary_agencies || [];
+      const sources = Array.isArray(v.sources) ? v.sources : [];
+
+      return `
+        <tr>
+          <th scope="row">
+            <div class="vendor-row-head">
+              <span class="vendor-name">${escapeHtml(v.vendor_name)}</span>
+              <span class="vendor-sector">${escapeHtml(v.sector)}</span>
+              <div class="entity-tags" style="margin-top:0.4rem">
+                ${agencies.map((a) => `<span class="entity-tag">${escapeHtml(a)}</span>`).join('')}
+              </div>
+              <div class="dossier-crosslinks" style="margin-top:0.55rem">
+                ${linkedEnt ? `<button type="button" class="btn-link-chip" data-vendor-entity="${escapeHtml(linkedEnt.id)}">Entity Profile →</button>` : ''}
+                ${linkedCases.map((c) => `<button type="button" class="btn-link-chip" data-vendor-case="${escapeHtml(c.id)}">${escapeHtml(c.short_title)} →</button>`).join('')}
+              </div>
+            </div>
+          </th>
+          <td class="vendor-col-contracts">
+            <p class="vendor-cell-copy">${escapeHtml(v.public_contract_funding?.verified_scale_display || '')}</p>
+          </td>
+          <td class="vendor-col-overruns">
+            <p class="vendor-cell-copy">${escapeHtml(v.audited_overruns_or_findings || '')}</p>
+          </td>
+          <td class="vendor-col-political">
+            <span class="badge tone-teal" style="margin-bottom:0.4rem"><span class="badge-dot" aria-hidden="true"></span>Legal Political Activity — Not Fraud</span>
+            <p class="vendor-cell-copy">${escapeHtml(v.legal_political_footprint?.summary || '')}</p>
+            ${v.legal_political_footprint?.quid_pro_quo_note ? `
+              <p class="vendor-qpq-note">${escapeHtml(v.legal_political_footprint.quid_pro_quo_note)}</p>
+            ` : ''}
+            ${sources.length > 0 ? `
+              <div class="dossier-crosslinks" style="margin-top:0.5rem">
+                ${sources.slice(0, 3).map((src) => {
+                  const url = typeof src === 'string' ? src : src?.url;
+                  const label = typeof src === 'string' ? formatDomainFromUrl(src) : (src?.publisher || 'Source');
+                  return url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip">${escapeHtml(label)} ↗</a>` : '';
+                }).join('')}
+              </div>
+            ` : ''}
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  vendorSectorSel?.addEventListener('change', renderVendorMatrix);
+  vendorSearchInput?.addEventListener('input', renderVendorMatrix);
+  vendorResetBtn?.addEventListener('click', () => {
+    if (vendorSectorSel) vendorSectorSel.value = 'all';
+    if (vendorSearchInput) vendorSearchInput.value = '';
+    renderVendorMatrix();
+  });
+
+  vendorTbody?.addEventListener('click', (e) => {
+    const caseBtn = e.target.closest('[data-vendor-case]');
+    if (caseBtn && onOpenCase && casesById) {
+      const c = casesById.get(caseBtn.dataset.vendorCase);
+      if (c) onOpenCase(c);
+      return;
+    }
+    const entBtn = e.target.closest('[data-vendor-entity]');
+    if (entBtn && onOpenEntity && entitiesById) {
+      const ent = entitiesById.get(entBtn.dataset.vendorEntity);
+      if (ent) onOpenEntity(ent);
+    }
+  });
+
+  renderVendorMatrix();
 
   return {
     activateTab(index) {

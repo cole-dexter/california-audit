@@ -5,8 +5,12 @@ import dataset from './data/audit-dataset.json';
 import { renderSankeyChart } from './charts/sankeyChart.js';
 import { renderBudgetTrajectoryChart, renderBudgetBreakdownChart } from './charts/budgetChart.js';
 import { renderComparisonChart } from './charts/comparisonChart.js';
+import { renderNetworkGraph } from './charts/networkGraph.js';
 import { createDossierDialog, escapeHtml, formatRangeShort } from './components/caseDialog.js';
 import { renderPoliticsExplorer } from './components/politicsExplorer.js';
+import { initRegionalExplorer } from './components/regionalExplorer.js';
+import { initTimelineExplorer } from './components/timelineExplorer.js';
+import { initGlobalSearch } from './components/globalSearch.js';
 import { renderEntityDirectory } from './components/entityDirectory.js';
 import { renderMasterLedger } from './components/masterLedger.js';
 import { renderOversightTracker } from './components/oversightTracker.js';
@@ -83,15 +87,24 @@ function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
   const footerAsof = document.getElementById('footer-asof');
   if (footerAsof) footerAsof.textContent = `Dataset verified as of ${meta.as_of_date}.`;
 
+  const heroDeck = document.getElementById('hero-deck');
+  if (heroDeck) {
+    heroDeck.textContent =
+      `A source-verified examination of ${meta.stats.total_cases} statewide and regional public spending audits across ` +
+      `${meta.stats.regions} California regions, ${meta.stats.corruption_cases} criminal corruption and FPPC enforcement cases, ` +
+      `${meta.stats.timeline_events} accountability milestones, ${dataset.entity_directory.length} cross-audit entities, ` +
+      `a $507.5 billion FY 2026–27 All-Funds state budget, and ${meta.stats.unique_sources} verified primary sources as of ${meta.as_of_date}.`;
+  }
+
   const statStrip = document.getElementById('hero-stat-strip');
   if (statStrip) {
     const items = [
       { num: String(meta.stats.total_cases), label: 'Audited Cases' },
-      { num: String(meta.stats.corruption_cases), label: 'Verified Legal / FPPC Cases' },
-      { num: '$507.5B', label: 'FY 2026–27 All-Funds Baseline' },
-      { num: String(meta.stats.high_risk_areas), label: 'Active High-Risk Areas' },
+      { num: String(meta.stats.regions), label: 'CA Regions' },
+      { num: String(meta.stats.corruption_cases), label: 'Legal / FPPC Cases' },
       { num: String(dataset.entity_directory.length), label: 'Cross-Audit Entities' },
-      { num: String(meta.stats.unique_sources), label: 'Primary Source URLs' },
+      { num: String(meta.stats.timeline_events), label: 'Timeline Milestones' },
+      { num: String(meta.stats.unique_sources), label: 'Verified Primary Sources' },
     ];
     statStrip.innerHTML = items
       .map((s) => `<div class="hero-stat-item"><span class="hero-stat-num">${escapeHtml(s.num)}</span><span class="hero-stat-label">${escapeHtml(s.label)}</span></div>`)
@@ -541,42 +554,345 @@ function initActiveNavObserver() {
 }
 
 // ==========================================================================
-// 9. Bootstrap Application
+// 9. Interactive Relationship Network Explorer ("Follow the Money" Web)
 // ==========================================================================
-initThemeToggle();
+function initNetworkExplorer() {
+  const graph = dataset.network_graph;
+  const stageEl = document.getElementById('network-graph-stage');
+  const groupWrap = document.getElementById('network-group-filters');
+  const edgeWrap = document.getElementById('network-edge-filters');
+  const statusEl = document.getElementById('network-filter-status');
+  const resetBtn = document.getElementById('network-reset-btn');
+  const detailStrip = document.getElementById('network-detail-strip');
 
-const politicsApi = renderPoliticsExplorer(
-  document.getElementById('politics-explorer'),
-  dataset.politics,
-  {
-    onSelectCorruption: (item) => dossierDialog.openCorruptionCase(item),
-    onSelectSpender: (item) => dossierDialog.openSpender(item),
-    onSelectMeasure: (item) => dossierDialog.openMeasure(item),
+  if (!graph || !stageEl || !groupWrap || !edgeWrap) return;
+
+  const groupsById = new Map((graph.groups || []).map((g) => [g.id, g]));
+  const edgeTypesById = new Map((graph.edge_types || []).map((et) => [et.id, et]));
+  const nodesById = new Map((graph.nodes || []).map((n) => [n.id, n]));
+
+  let activeGroup = 'all';
+  let activeEdgeType = 'all';
+  let selectedNodeId = null;
+
+  const groupCounts = new Map();
+  for (const n of graph.nodes || []) {
+    groupCounts.set(n.group, (groupCounts.get(n.group) || 0) + 1);
   }
+  const edgeCounts = new Map();
+  for (const e of graph.edges || []) {
+    edgeCounts.set(e.edge_type, (edgeCounts.get(e.edge_type) || 0) + 1);
+  }
+
+  groupWrap.innerHTML =
+    `<button type="button" class="pill-btn is-active" data-net-group="all" aria-pressed="true">All Groups (${graph.nodes.length})</button>` +
+    (graph.groups || []).map((g) => `
+      <button type="button" class="pill-btn net-pill tone-${escapeHtml(g.color_key)}" data-net-group="${escapeHtml(g.id)}" aria-pressed="false">
+        <span class="badge-dot" aria-hidden="true"></span>${escapeHtml(g.label)} (${groupCounts.get(g.id) || 0})
+      </button>
+    `).join('');
+
+  edgeWrap.innerHTML =
+    `<button type="button" class="pill-btn is-active" data-net-edge="all" aria-pressed="true">All Connections (${graph.edges.length})</button>` +
+    (graph.edge_types || []).map((et) => `
+      <button type="button" class="pill-btn net-pill tone-${escapeHtml(et.color_key)}" data-net-edge="${escapeHtml(et.id)}" aria-pressed="false">
+        <span class="badge-dot" aria-hidden="true"></span>${escapeHtml(et.label)} (${edgeCounts.get(et.id) || 0})
+      </button>
+    `).join('');
+
+  function updateNetworkDetailStrip(kind, item) {
+    if (!detailStrip || !item) return;
+    const linkedCases = (item.case_ids || []).map((id) => casesById.get(id)).filter(Boolean);
+    const linkedCorr = (item.corruption_ids || []).map((id) => corruptionById.get(id)).filter(Boolean);
+    const linkedEnt = kind === 'node' && item.entity_id ? entitiesById.get(item.entity_id) : null;
+
+    let heading = '';
+    let desc = '';
+    let badgeHtml = '';
+
+    if (kind === 'node') {
+      const grp = groupsById.get(item.group);
+      heading = `${item.label}${item.amount_display ? ` — ${item.amount_display}` : ''}`;
+      desc = item.summary || '';
+      badgeHtml = `<span class="badge tone-${escapeHtml(grp?.color_key || 'cobalt')}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(grp?.label || item.group)}</span>`;
+    } else {
+      const srcId = typeof item.source === 'object' ? item.source.id : item.source;
+      const tgtId = typeof item.target === 'object' ? item.target.id : item.target;
+      const src = nodesById.get(srcId);
+      const tgt = nodesById.get(tgtId);
+      const et = edgeTypesById.get(item.edge_type);
+      heading = `${src?.short_label || srcId} → ${tgt?.short_label || tgtId}: ${item.label}${item.amount_display ? ` (${item.amount_display})` : ''}`;
+      desc = item.note || '';
+      badgeHtml = `<span class="badge tone-${escapeHtml(et?.color_key || 'slate')}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(et?.label || item.edge_type)}</span>`;
+    }
+
+    detailStrip.innerHTML = `
+      <div class="detail-strip-content">
+        <div style="margin-bottom:0.35rem">${badgeHtml}</div>
+        <p class="detail-strip-title">${escapeHtml(heading)}</p>
+        <p class="detail-strip-note">${escapeHtml(desc)}</p>
+      </div>
+      <div class="detail-strip-actions">
+        <button type="button" class="btn-primary" style="min-height:34px;font-size:var(--text-xs)" id="network-open-detail-btn">Inspect Full Detail</button>
+        ${linkedEnt ? `<button type="button" class="btn-link-chip" data-net-entity="${escapeHtml(linkedEnt.id)}">Entity Profile →</button>` : ''}
+        ${linkedCases.slice(0, 2).map((c) => `<button type="button" class="btn-link-chip" data-net-case="${escapeHtml(c.id)}">${escapeHtml(c.short_title)} →</button>`).join('')}
+        ${linkedCorr.slice(0, 1).map((cc) => `<button type="button" class="btn-link-chip" data-net-corr="${escapeHtml(cc.id)}">${escapeHtml(cc.name)} →</button>`).join('')}
+      </div>
+    `;
+
+    detailStrip.querySelector('#network-open-detail-btn')?.addEventListener('click', () => {
+      dossierDialog.openNetworkDetail(kind, item, { graph });
+    });
+    for (const btn of detailStrip.querySelectorAll('[data-net-entity]')) {
+      btn.addEventListener('click', () => {
+        const ent = entitiesById.get(btn.dataset.netEntity);
+        if (ent) dossierDialog.openEntity(ent);
+      });
+    }
+    for (const btn of detailStrip.querySelectorAll('[data-net-case]')) {
+      btn.addEventListener('click', () => {
+        const c = casesById.get(btn.dataset.netCase);
+        if (c) dossierDialog.openCase(c);
+      });
+    }
+    for (const btn of detailStrip.querySelectorAll('[data-net-corr]')) {
+      btn.addEventListener('click', () => {
+        const cc = corruptionById.get(btn.dataset.netCorr);
+        if (cc) dossierDialog.openCorruptionCase(cc);
+      });
+    }
+  }
+
+  function updateStatusText() {
+    if (!statusEl) return;
+    const grpLabel = activeGroup === 'all' ? 'All node groups' : (groupsById.get(activeGroup)?.label || activeGroup);
+    const edgeLabel = activeEdgeType === 'all' ? 'All connection types' : (edgeTypesById.get(activeEdgeType)?.label || activeEdgeType);
+    const selNode = selectedNodeId ? nodesById.get(selectedNodeId) : null;
+    statusEl.textContent = `Filter: ${grpLabel} · ${edgeLabel}${selNode ? ` · Selected: ${selNode.short_label}` : ''}`;
+  }
+
+  function syncGraph() {
+    updateStatusText();
+    renderNetworkGraph(stageEl, graph, {
+      activeGroup,
+      activeEdgeType,
+      selectedNodeId,
+      onSelectNode(node) {
+        if (!node) return;
+        selectedNodeId = node.id;
+        updateStatusText();
+        updateNetworkDetailStrip('node', node);
+        dossierDialog.openNetworkDetail('node', node, { graph });
+      },
+      onSelectEdge(edge) {
+        if (!edge) return;
+        updateNetworkDetailStrip('edge', edge);
+        dossierDialog.openNetworkDetail('edge', edge, { graph });
+      },
+    });
+  }
+
+  groupWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-net-group]');
+    if (!btn) return;
+    activeGroup = btn.dataset.netGroup;
+    for (const b of groupWrap.querySelectorAll('[data-net-group]')) {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    }
+    syncGraph();
+  });
+
+  edgeWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-net-edge]');
+    if (!btn) return;
+    activeEdgeType = btn.dataset.netEdge;
+    for (const b of edgeWrap.querySelectorAll('[data-net-edge]')) {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    }
+    syncGraph();
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    activeGroup = 'all';
+    activeEdgeType = 'all';
+    selectedNodeId = null;
+    for (const b of groupWrap.querySelectorAll('[data-net-group]')) {
+      const active = b.dataset.netGroup === 'all';
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    }
+    for (const b of edgeWrap.querySelectorAll('[data-net-edge]')) {
+      const active = b.dataset.netEdge === 'all';
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    }
+    if (detailStrip) {
+      detailStrip.innerHTML = `<span class="detail-strip-placeholder">Click or focus any node or connection to trace linked contracts, audit findings, lawful political spend, or criminal prosecutions.</span>`;
+    }
+    syncGraph();
+  });
+
+  syncGraph();
+}
+
+// ==========================================================================
+// 10. Bootstrap Application
+// ==========================================================================
+function runInitializer(label, fn, fallback = null) {
+  try {
+    return fn();
+  } catch (err) {
+    console.error(`[California Audit] Failed to initialize ${label}:`, err);
+    return fallback;
+  }
+}
+
+runInitializer('theme toggle', () => initThemeToggle());
+
+const openCaseSafe = (caseOrId) => {
+  const target = typeof caseOrId === 'string' ? casesById.get(caseOrId) : caseOrId;
+  if (target) dossierDialog.openCase(target);
+};
+
+const openCorruptionSafe = (corrOrId) => {
+  const target = typeof corrOrId === 'string' ? corruptionById.get(corrOrId) : corrOrId;
+  if (target) dossierDialog.openCorruptionCase(target);
+};
+
+const openEntitySafe = (entOrId) => {
+  const target = typeof entOrId === 'string' ? entitiesById.get(entOrId) : entOrId;
+  if (target) dossierDialog.openEntity(target);
+};
+
+const politicsApi = runInitializer(
+  'politics explorer',
+  () =>
+    renderPoliticsExplorer(
+      document.getElementById('politics-explorer'),
+      dataset.politics,
+      {
+        onSelectCorruption: openCorruptionSafe,
+        onSelectSpender: (item) => dossierDialog.openSpender(item),
+        onSelectMeasure: (item) => dossierDialog.openMeasure(item),
+        onOpenCase: openCaseSafe,
+        onOpenEntity: openEntitySafe,
+        casesById,
+        entitiesById,
+      }
+    ),
+  { activateTab() {} }
 );
 
-const applyCasesTaxonomyFilter = initCasesExplorer();
-
-renderHeroSection(politicsApi, applyCasesTaxonomyFilter);
-initSankeyExplorer();
-initBudgetSection();
-
-renderEntityDirectory(document.getElementById('entity-directory'), dataset.entity_directory, {
-  onSelectEntity: (ent) => dossierDialog.openEntity(ent),
-});
-
-renderMasterLedger(document.getElementById('master-ledger'), dataset.cases, taxonomyMap, {
-  onSelectCase: (c) => dossierDialog.openCase(c),
-});
-
-renderOversightTracker(
-  document.getElementById('oversight-tracker'),
-  dataset.oversight_and_reforms,
-  dataset.all_sources,
-  casesById,
-  {
-    onSelectCase: (c) => dossierDialog.openCase(c),
-  }
+const applyCasesTaxonomyFilter = runInitializer(
+  'cases explorer',
+  () => initCasesExplorer(),
+  () => {}
 );
 
-initActiveNavObserver();
+runInitializer('hero section', () => renderHeroSection(politicsApi, applyCasesTaxonomyFilter));
+runInitializer('sankey explorer', () => initSankeyExplorer());
+runInitializer('budget section', () => initBudgetSection());
+
+const regionalApi = runInitializer(
+  'regional explorer',
+  () =>
+    initRegionalExplorer(
+      document.getElementById('regional-explorer'),
+      dataset,
+      {
+        onOpenCase: openCaseSafe,
+        onOpenCorruption: openCorruptionSafe,
+        onOpenEntity: openEntitySafe,
+        taxonomyMap,
+        casesById,
+        corruptionById,
+        entitiesById,
+      }
+    ),
+  { selectRegion() {}, getSelectedRegionId: () => null }
+);
+
+runInitializer('network explorer', () => initNetworkExplorer());
+
+const timelineApi = runInitializer(
+  'timeline explorer',
+  () =>
+    initTimelineExplorer(
+      document.getElementById('timeline-explorer'),
+      dataset,
+      {
+        onOpenCase: openCaseSafe,
+        onOpenCorruption: openCorruptionSafe,
+        casesById,
+        corruptionById,
+      }
+    ),
+  { setTrack() {}, setOrder() {}, focusEvent() {} }
+);
+
+runInitializer('entity directory', () =>
+  renderEntityDirectory(document.getElementById('entity-directory'), dataset.entity_directory, {
+    onSelectEntity: openEntitySafe,
+  })
+);
+
+runInitializer('master ledger', () =>
+  renderMasterLedger(document.getElementById('master-ledger'), dataset.cases, taxonomyMap, {
+    onSelectCase: openCaseSafe,
+  })
+);
+
+runInitializer('oversight tracker', () =>
+  renderOversightTracker(
+    document.getElementById('oversight-tracker'),
+    dataset.oversight_and_reforms,
+    dataset.all_sources,
+    casesById,
+    {
+      onSelectCase: openCaseSafe,
+    }
+  )
+);
+
+runInitializer('global search', () =>
+  initGlobalSearch(
+    document.getElementById('search-dialog'),
+    document.getElementById('global-search-trigger'),
+    dataset,
+    {
+      onOpenCase: openCaseSafe,
+      onOpenCorruption: openCorruptionSafe,
+      onOpenEntity: openEntitySafe,
+      onSelectRegion: (regionOrId) => {
+        const regionId = typeof regionOrId === 'string' ? regionOrId : regionOrId?.id;
+        document.getElementById('regions')?.scrollIntoView({ behavior: 'smooth' });
+        if (!regionId) return;
+        if (regionalApi && typeof regionalApi.selectRegion === 'function') {
+          regionalApi.selectRegion(regionId);
+        } else {
+          const targetBtn = document.querySelector(`#regional-explorer [data-region-id="${CSS.escape(regionId)}"]`);
+          if (targetBtn) targetBtn.click();
+        }
+      },
+      onJumpSection: (sectionOrSelector, options = {}) => {
+        if (!sectionOrSelector) return;
+        const sel = String(sectionOrSelector).startsWith('#') ? sectionOrSelector : `#${sectionOrSelector}`;
+        if (typeof options.politicsTab === 'number') {
+          politicsApi?.activateTab?.(options.politicsTab);
+        }
+        if (options.eventId && timelineApi && typeof timelineApi.focusEvent === 'function') {
+          document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth' });
+          window.setTimeout(() => timelineApi.focusEvent(options.eventId), 120);
+          return;
+        }
+        document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth' });
+      },
+    }
+  )
+);
+
+runInitializer('active nav observer', () => initActiveNavObserver());

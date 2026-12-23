@@ -1,0 +1,1557 @@
+{
+  "metadata": {
+    "title": "California Public Spending Audit — Phase 2: 2026 Election Money, Top PACs/IEs, State Vendors Matrix & Chronological Audit Timeline",
+    "module_id": "05_campaigns_vendors_network",
+    "as_of_date": "2026-12-23",
+    "scope": "2018–December 2026 (with 2008 Prop 1A High-Speed Rail statutory baseline)",
+    "methodology": "Strictly primary-source-verified, non-partisan audit of legal political spending (CAL-ACCESS, CA Secretary of State, FPPC, Transparency USA, CalMatters Voter Guide, AdImpact) alongside public procurement records and oversight audits (CA State Auditor, LAO, CHSRA OIG, DMHC, DOJ, HUD). All campaign, PAC, Independent Expenditure (IE), party, and lobbying flows are strictly classified as Legal Political Activity (Not Fraud) and separated from confirmed criminal fraud, civil enforcement settlements, and audited cost overruns. No illegal quid pro quo is asserted or implied unless proven in court.",
+    "evidentiary_standards": {
+      "legal_political_classification": "Legal Political Activity (Not Fraud)",
+      "taxonomy_id_political": "legal_political",
+      "presumption_of_innocence_note": "Any defendants facing pending criminal charges (e.g., Operation Skip Trace hospice indictments) are presumed innocent unless and until proven guilty in a court of law.",
+      "civil_settlement_note": "Civil False Claims Act and regulatory settlements (e.g., Centene $215M Medi-Cal settlement; Kaiser Permanente $556M Medicare Advantage FCA settlement) resolved allegations without admission of wrongdoing."
+    },
+    "record_counts": {
+      "gubernatorial_candidates_tracked": 8,
+      "gubernatorial_ie_committees_tracked": 7,
+      "top_pacs_ies": 12,
+      "vendor_political_matrix": 12,
+      "timeline_events": 32,
+      "unique_sources": 47
+    }
+  },
+  "election_2026_money": {
+    "taxonomy_id": "legal_political",
+    "classification_label": "Legal Political Activity (Not Fraud)",
+    "non_fraud_disclaimer": "All candidate fundraising, self-funding, party transfers, ballot measure funding, and Independent Expenditure (IE) committee spending in the 2025–2026 California election cycle constitute Constitutionally protected, legally disclosed political activity under California's Political Reform Act and federal First Amendment precedent. Inclusion in this dataset documents public-policy scale and stakeholder participation—not fraud or illegality.",
+    "cycle_headline_metrics": {
+      "gubernatorial_primary_ad_spend_usd": 315800000,
+      "gubernatorial_primary_ad_spend_display": "$315.8M (most expensive gubernatorial race on record per AdImpact; 99% Democratic vs. 1% Republican primary ad share)",
+      "gubernatorial_primary_outside_ie_usd": 80000000,
+      "gubernatorial_primary_outside_ie_display": "$79M–$80M by late May 2026 (more than double all outside spending in the 2018 governor's race)",
+      "steyer_self_funding_usd": 213000000,
+      "steyer_self_funding_display": "$213M+ self-funded in primary alone (surpassing Meg Whitman's $94M / ~$142M inflation-adjusted 2010 primary)",
+      "nov_2026_ballot_measure_spend_usd": 1000000000,
+      "nov_2026_ballot_measure_spend_display": "$1.0B+ donated across November 3, 2026 ballot propositions (led by Prop 40 at $409.4M+ and Building a Better California PAC at ~$400M)",
+      "calmatters_classified_cycle_contributions_usd": 900000000,
+      "calmatters_classified_cycle_contributions_display": "~$900M in itemized 2025–2026 California campaign contributions classified by CalMatters across candidates, propositions, and PACs"
+    },
+    "governor_race": {
+      "primary_date": "2026-06-02",
+      "general_election_date": "2026-11-03",
+      "certification_date": "2026-12-11",
+      "inauguration_date": "2027-01-04",
+      "primary_candidate_count": 61,
+      "incumbent_status": "Gov. Gavin Newsom (D) term-limited after two terms (2019–2027)",
+      "outcome_summary": "Democrat Xavier Becerra (former U.S. HHS Secretary and CA Attorney General) defeated Republican Steve Hilton (former Fox News host and UK political adviser) in the November 3, 2026 general election with 8,746,867 votes (65.66%) to 4,574,419 votes (34.34%), certified December 11, 2026. It was the largest Democratic gubernatorial vote share since 1946; Becerra will be California's first popularly elected Latino governor.",
+      "general_election_certified_results": [
+        {
+          "candidate": "Xavier Becerra",
+          "party": "Democratic",
+          "votes": 8746867,
+          "vote_pct": 65.66,
+          "result": "Elected Governor"
+        },
+        {
+          "candidate": "Steve Hilton",
+          "party": "Republican",
+          "votes": 4574419,
+          "vote_pct": 34.34,
+          "result": "Defeated"
+        }
+      ],
+      "historical_ad_spend_comparison": [
+        { "cycle": "2018 CA Governor Primary", "ad_spend_usd": 42200000, "source": "AdImpact" },
+        { "cycle": "2021 CA Gubernatorial Recall", "ad_spend_usd": 61000000, "source": "AdImpact" },
+        { "cycle": "2022 CA Governor Full Cycle", "ad_spend_usd": 14700000, "source": "AdImpact" },
+        { "cycle": "2026 CA Governor Primary Alone", "ad_spend_usd": 315800000, "source": "AdImpact (May 29, 2026)" }
+      ],
+      "candidates": [
+        {
+          "name": "Xavier Becerra",
+          "party": "Democratic",
+          "role_background": "Former U.S. Secretary of Health & Human Services (2021–2025); former CA Attorney General (2017–2021)",
+          "primary_votes": 2591857,
+          "primary_pct": 28.0,
+          "general_votes": 8746867,
+          "general_pct": 65.66,
+          "outcome": "Won General Election",
+          "committee_raised_usd": 40900000,
+          "committee_raised_display": "$40.9M (CalMatters Voter Guide Oct 30, 2026; Transparency USA reports $41.19M contributions / $55.21M expenditures for Becerra for Governor 2026)",
+          "ie_support_usd": 22100000,
+          "ie_oppose_usd": 0,
+          "donor_profile": "Top contributor: California Democratic Party ($994,675). Top categorized sectors (Oct 30, 2026): Professional/Legal $5.17M (13%), Unions $3.94M (10%), Major Donors $3.07M (7%). Maximum $78,400 primary+general donors included SEIU CA, SEIU Local 2015, CAR, CMA, Blue Shield of CA, Centene Management Co., Elevance Health, DaVita, Airbnb, tribal nations (Pechanga, Morongo, San Manuel, Yocha Dehe), and building trades unions. Absorbed 500+ donors after Eric Swalwell's April 12, 2026 withdrawal.",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "name": "Steve Hilton",
+          "party": "Republican",
+          "role_background": "Former Fox News host; former senior adviser to UK Prime Minister David Cameron",
+          "primary_votes": 2277318,
+          "primary_pct": 24.6,
+          "general_votes": 4574419,
+          "general_pct": 34.34,
+          "outcome": "Advanced to General; Defeated",
+          "committee_raised_usd": 34100000,
+          "committee_raised_display": "$34.1M raised (CalMatters Oct 30, 2026; double the leading Republican haul in the 2021 recall)",
+          "ie_support_usd": 198000,
+          "ie_oppose_usd": 2500000,
+          "donor_profile": "Top contributor: California Republican Party ($1,336,633); self-loan $190,250. Led all candidates in unique primary donors (20,726; $80 median; 76% in-state). Top categorized sectors: Small Donors $5.84M (17%), Major Donors $4.45M (13%), Real Estate/Construction $1.97M (6%). Max donors included Rupert Murdoch ($78.4K), Tim Draper ($78.4K), Chris Rufer ($78.4K), Donald Friese ($78.4K), Palmer Luckey ($58.8K), Sergey Brin ($39.2K), Chris Larsen ($39.2K), and Uber ($39.2K). Endorsed by President Donald Trump on April 6, 2026.",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "name": "Tom Steyer",
+          "party": "Democratic",
+          "role_background": "Billionaire climate activist, Farallon Capital founder, 2020 presidential candidate",
+          "primary_votes": 2110707,
+          "primary_pct": 22.8,
+          "general_votes": null,
+          "general_pct": null,
+          "outcome": "Eliminated in Primary (3rd)",
+          "committee_raised_usd": 213000000,
+          "committee_raised_display": "$213M+ spent (99% self-funded; $201.2M tracked in primary ads by AdImpact — 64% of all primary ad spending)",
+          "ie_support_usd": 1400000,
+          "ie_oppose_usd": 32300000,
+          "donor_profile": "99% self-funded across 229 total contributors (average $575,859). Backed by $1.4M in independent expenditures from progressive unions (California Nurses Association and United Domestic Workers). Targeted by $32.3M in opposition ads from utility, business, realtor, and electrical-union coalition after pledging to challenge PG&E's monopoly and pursue commercial property tax reassessment.",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "name": "Chad Bianco",
+          "party": "Republican",
+          "role_background": "Riverside County Sheriff-Coroner (2019–present)",
+          "primary_votes": 941708,
+          "primary_pct": 10.2,
+          "general_votes": null,
+          "general_pct": null,
+          "outcome": "Eliminated in Primary (4th)",
+          "committee_raised_usd": 2700000,
+          "committee_raised_display": "$1.5M+ Q1–Q2 fundraising haul; $2.7M primary ad spend (AdImpact)",
+          "ie_support_usd": 30400,
+          "ie_oppose_usd": 0,
+          "donor_profile": "8,179 unique primary donors ($100 median; $325 average; 96% from California — highest in-state donor share among major candidates).",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "name": "Katie Porter",
+          "party": "Democratic",
+          "role_background": "Former U.S. Representative (CA-47, 2019–2025); consumer protection attorney",
+          "primary_votes": 403908,
+          "primary_pct": 4.36,
+          "general_votes": null,
+          "general_pct": null,
+          "outcome": "Eliminated in Primary (5th)",
+          "committee_raised_usd": 4500000,
+          "committee_raised_display": "$4.5M primary ad support (AdImpact; $3.2M starting cash + $2.8M early-2026 haul)",
+          "ie_support_usd": 618300,
+          "ie_oppose_usd": 0,
+          "donor_profile": "Second-highest unique donor count in primary (15,346; $25 median; $90 average; 63% in-state, reflecting national grassroots profile); refused corporate PAC contributions.",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "name": "Matt Mahan",
+          "party": "Democratic",
+          "role_background": "Mayor of San Jose (2023–present)",
+          "primary_votes": 327537,
+          "primary_pct": 3.54,
+          "general_votes": null,
+          "general_pct": null,
+          "outcome": "Eliminated in Primary (6th)",
+          "committee_raised_usd": 13000000,
+          "committee_raised_display": "$13M+ raised by campaign ($9M spent by late May; $35.1M combined campaign + IE ad support per AdImpact)",
+          "ie_support_usd": 29500000,
+          "ie_oppose_usd": 570200,
+          "donor_profile": "2,224 unique donors ($250 median; $5,172 average; 95% in-state). Heavily backed by Silicon Valley tech executives and investors (Michael Moritz, Brian Singerman, DoorDash CEO Tony Xu, Intuit founder Scott Cook, Google co-founder Sergey Brin, developer Rick Caruso) via two pro-Mahan IE committees; California Back to Basics refunded $1M to Netflix co-founder Reed Hastings late in the primary.",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "name": "Antonio Villaraigosa",
+          "party": "Democratic",
+          "role_background": "Former Mayor of Los Angeles (2005–2013); former CA Assembly Speaker",
+          "primary_votes": 104107,
+          "primary_pct": 1.12,
+          "general_votes": null,
+          "general_pct": null,
+          "outcome": "Eliminated in Primary (7th)",
+          "committee_raised_usd": 3400000,
+          "committee_raised_display": "$3.4M starting 2026 cash on hand; $713.3K outside IE support",
+          "ie_support_usd": 713300,
+          "ie_oppose_usd": 0,
+          "donor_profile": "896 unique primary donors ($208 median; $2,696 average; 87% from California).",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "name": "Eric Swalwell",
+          "party": "Democratic",
+          "role_background": "Former U.S. Representative (CA-14, 2013–2026); withdrew April 12, 2026",
+          "primary_votes": null,
+          "primary_pct": null,
+          "general_votes": null,
+          "general_pct": null,
+          "outcome": "Withdrew (April 12, 2026)",
+          "committee_raised_usd": 800000,
+          "committee_raised_display": "$8.0M combined primary ad support ($800K campaign + $7.2M–$7.3M IE) before withdrawal",
+          "ie_support_usd": 7300000,
+          "ie_oppose_usd": 0,
+          "donor_profile": "Originally backed by SEIU CA ($1M from SEIU Local 1000 Issues PAC to pro-Swalwell committee), CMA, DaVita, and CA Professional Firefighters before his April 12, 2026 withdrawal amid sexual assault allegations (which he denied); refunded ~$250K to ~50 donors while 500+ donors migrated to Becerra.",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        }
+      ],
+      "top_gubernatorial_ie_committees": [
+        {
+          "committee_name": "California Is Not For Sale, No on Steyer for Governor 2026",
+          "target_candidate": "Tom Steyer (D)",
+          "position": "Oppose",
+          "amount_spent_usd": 32300000,
+          "amount_display": "$32.3M reported (CalMatters May 28, 2026; $30.9M broadcast/digital ads per AdImpact)",
+          "major_funders": "PG&E, IBEW Local 1245 (via Californians for Resilient and Affordable Energy), California Association of Realtors (CAR), California Chamber of Commerce (CalChamber), California Building Industry Association, CCPOA",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "committee_name": "California Back to Basics & Deliver California Supporting Matt Mahan",
+          "target_candidate": "Matt Mahan (D)",
+          "position": "Support",
+          "amount_spent_usd": 29500000,
+          "amount_display": "$29.5M ad support ($25.4M California Back to Basics + $4.1M Deliver California per AdImpact; $21.7M–$22M reported by CalMatters May 28)",
+          "major_funders": "Silicon Valley venture capitalists and tech executives including Michael Moritz, Brian Singerman, Tony Xu, Scott Cook, Sergey Brin, Rick Caruso",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "committee_name": "Working Families for Healthy Communities Supporting Becerra for Governor 2026",
+          "target_candidate": "Xavier Becerra (D)",
+          "position": "Support",
+          "amount_spent_usd": 17367466,
+          "amount_display": "$17.37M (CalMatters Voter Guide Oct 30, 2026 — largest single pro-Becerra IE)",
+          "major_funders": "Labor and community health organizations alongside major corporate/industry contributors (Chevron $500K, McDonald's $500K, DaVita $500K, California Resources Corp. $500K, Airbnb ~$1M, Pechanga Band of Indians $2M, Centene $100K, CMA IE PAC)",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "committee_name": "CA for a Fighter in Support of Eric Swalwell",
+          "target_candidate": "Eric Swalwell (D)",
+          "position": "Support",
+          "amount_spent_usd": 7300000,
+          "amount_display": "$7.2M–$7.3M (prior to Swalwell's April 12, 2026 withdrawal)",
+          "major_funders": "Labor, healthcare, and public safety allies (before shifting to Becerra)",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "committee_name": "Greater Golden State Opposing Hilton for Governor 2026",
+          "target_candidate": "Steve Hilton (R)",
+          "position": "Oppose",
+          "amount_spent_usd": 2485569,
+          "amount_display": "$2.49M expenditures ($2.50M contributions per FPPC / Transparency USA; $1.8M spent in primary phase)",
+          "major_funders": "Coalition of organizations opposing Republican gubernatorial candidates",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "committee_name": "Latinos United for Xavier Becerra & Californios Unidos por Becerra (LIUNA Local 300)",
+          "target_candidate": "Xavier Becerra (D)",
+          "position": "Support",
+          "amount_spent_usd": 2282229,
+          "amount_display": "$2.28M combined ($1,798,423 Latinos United + $483,806 LIUNA Local 300)",
+          "major_funders": "Latino political coalitions and Laborers' International Union of North America (LIUNA) Local 300",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "committee_name": "Mobilizing Economic Transformation Across (Meta) California (METAC)",
+          "target_candidate": "Xavier Becerra (D)",
+          "position": "Support",
+          "amount_spent_usd": 999065,
+          "amount_display": "$999,065 supporting Becerra (within Meta's $20M California AI/tech deregulation PAC)",
+          "major_funders": "Meta Platforms, Inc.",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        }
+      ]
+    },
+    "statewide_and_party_spending": {
+      "party_comparison_2025_2026": [
+        {
+          "party_committee": "California Democratic Party (CAL-ACCESS #741666)",
+          "party": "Democratic",
+          "cycle_2025_2026_contributions_usd": 67730101,
+          "cycle_2025_2026_expenditures_usd": 69766298,
+          "cash_on_hand_usd": 23730731,
+          "prior_cycle_2023_2024_expenditures_usd": 62181123,
+          "cumulative_2017_2026_expenditures_usd": 311882093,
+          "notable_2026_deployments": "Direct $994,675 to Xavier Becerra; $4.8M (with county central committees) defending SD-16 incumbent Sen. Melissa Hurtado; $1.8M supporting AD-47 candidate Leila Namvar; statewide slate mailers and coordinated voter turnout.",
+          "source_url": "https://www.transparencyusa.org/ca/committee/california-democratic-party-741666-rcp?filer=judson-jeffrey-m-53963-coh",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        },
+        {
+          "party_committee": "California Republican Party - State (CAL-ACCESS #810163)",
+          "party": "Republican",
+          "cycle_2025_2026_contributions_usd": 21724836,
+          "cycle_2025_2026_expenditures_usd": 35328752,
+          "cash_on_hand_usd": 1958267,
+          "prior_cycle_2023_2024_expenditures_usd": 31776013,
+          "cumulative_2017_2026_expenditures_usd": null,
+          "notable_2026_deployments": "Direct $1,336,633 to Steve Hilton; down-ballot support for GOP constitutional officers and legislative targets. Amid GOP lawmaker frustration with party fundraising capacity, Republican strategists launched independent Legislative Action PAC (and Victory/Bipartisan offshoots) in 2025, funded by Google, AT&T, and oil/gas companies, spending $6M+ on competitive 2026 legislative seats (incl. $1.7M in SD-16 and $650K in AD-58).",
+          "source_url": "https://www.transparencyusa.org/ca/committee/california-republican-party-state-810163-rcp",
+          "classification_label": "Legal Political Activity (Not Fraud)"
+        }
+      ],
+      "legislative_and_ballot_highlights_2026": [
+        "Total November 3, 2026 California ballot proposition donations surpassed $1.0 billion (LA Times, Nov 29, 2026), led by the defeated Proposition 40 billionaire wealth tax ($409.4M+ total spending; 47.97% Yes vs. 52.03% No) and competing anti-wealth-tax measures Propositions 41 (defeated) and 42 (passed).",
+        "Finance- and tech-funded Building a Better California PAC spent nearly $400 million across the 2025–2026 cycle ($149M+ opposing Prop 40 and $200M+ backing Props 41 and 42).",
+        "CalMatters found tech-sector money substantially or partially funded half of the top 10 PAC spenders in 2026 state legislative races, led by Grow California ($17.5M, backed by Chris Larsen and Tim Draper) and California Leads (~$14M, backed by Meta and Google).",
+        "In competitive 2026 legislative contests, total general-election spending reached $4.7M in AD-47 (Greg Wallis [R] vs. Leila Namvar [D]), $2.6M in SD-16 (Melissa Hurtado [D] vs. Guillermo Gonzalez [R]), and $2.6M in AD-58 (Leticia Castillo [R] vs. Clarissa Cervantes [D]).",
+        "Down-ballot statewide races: Democrat Fiona Ma ($9.8M raised) defeated Republican Gloria Romero for Lieutenant Governor; Democrat Malia Cohen ($2.3M raised) led Controller fundraising; CA-22 recorded the highest U.S. House cost-per-vote nationwide ($41.8M ad spend per AdImpact)."
+      ]
+    }
+  },
+  "top_pacs_ies": [
+    {
+      "id": "pac-building-better-ca",
+      "name": "Building a Better California PAC",
+      "sector": "Tech, Venture Capital & Finance Donors",
+      "political_orientation": "Anti-Wealth-Tax / Business & Investor Coalition",
+      "taxonomy_id": "legal_political",
+      "classification_label": "Legal Political Activity (Not Fraud)",
+      "cal_access_ids": [],
+      "documented_period": "2025–2026 Election Cycle",
+      "verified_spend_usd": 400000000,
+      "verified_spend_display": "~$400M spent in 2025–2026 ($149M+ opposing Prop 40; $200M+ supporting Props 41 & 42, incl. $58.35M on Prop 41)",
+      "policy_priorities": "Defeating Proposition 40 (5% one-time billionaire wealth tax), enacting Proposition 42 (constitutional ban on personal property/asset taxes), and backing Proposition 41 (audits of special tax programs).",
+      "public_budget_nexus": "Directly shaped California's long-term personal income, wealth, and special-tax revenue architecture amid LAO-projected $15B+ structural General Fund deficits starting FY 2028–29.",
+      "linked_entity_id": "ent-google-meta",
+      "source_url": "https://calmatters.org/show-your-work/2026/11/how-we-classified-nearly-900-million-in-contributions-from-individuals-companies-and-pacs/",
+      "source_label": "CalMatters Campaign Finance Analysis (Nov 10, 2026)"
+    },
+    {
+      "id": "pac-caa",
+      "name": "California Apartment Association (CAA Issues Committee, CAA PAC & Advance California)",
+      "sector": "Multifamily Real Estate & Landlords",
+      "political_orientation": "Pro-Property-Rights / Anti-Rent-Control",
+      "taxonomy_id": "legal_political",
+      "classification_label": "Legal Political Activity (Not Fraud)",
+      "cal_access_ids": ["745208", "1388537", "1490343"],
+      "documented_period": "2023–2026 Cycles",
+      "verified_spend_usd": 129000000,
+      "verified_spend_display": "$129M+ in 2024 ballot campaigns ($68M+ opposing Prop 33; ~$61M funding 99% of Prop 34) + $2.35M CAA PAC + $2.10M Issues Committee + $10.16M Advance California",
+      "policy_priorities": "Preserving Costa-Hawkins rent control limits (defeating Prop 33 in 2024 after Props 10 and 21), restricting AIDS Healthcare Foundation political spending via Prop 34 (passed 2024), and backing moderate legislative candidates.",
+      "public_budget_nexus": "Shapes statewide housing supply, tenant-protection statutes, and multi-billion-dollar state housing bond/homelessness-prevention policy.",
+      "linked_entity_id": null,
+      "source_url": "https://www.transparencyusa.org/ca/committee/california-apartment-association-pac-745208-rcp/contributions?by=occupation&page=30",
+      "source_label": "Transparency USA / CalMatters 2024 Ballot Finance"
+    },
+    {
+      "id": "pac-cta",
+      "name": "California Teachers Association (CTA Issues PAC, IE Committee & ABC)",
+      "sector": "Public Education Labor Union",
+      "political_orientation": "Pro-Public-Education / Labor",
+      "taxonomy_id": "legal_political",
+      "classification_label": "Legal Political Activity (Not Fraud)",
+      "cal_access_ids": ["880873", "1328666", "741941"],
+      "documented_period": "2025–2026 Cycle (and 2017–2026 Cumulative)",
+      "verified_spend_usd": 80322732,
+      "verified_spend_display": "$80.32M in 2025–2026 ($62.21M Issues PAC + $13.89M IE Committee + $4.22M ABC); $117.92M Issues PAC cumulative 2017–2026 (+ $70M+ lobbying since 2005)",
+      "policy_priorities": "Extending high-income taxes for K–14 schools (Prop 3, passed Nov 2026), protecting Prop 98 minimum funding guarantees, opposing charter expansion/vouchers, and supporting K–12 school facilities bonds.",
+      "public_budget_nexus": "K–12 education and community colleges represent ~40% of California's General Fund (~$115B+ Prop 98 guarantee annually), making CTA the single largest public-budget labor stakeholder.",
+      "linked_entity_id": "ent-cta",
+      "source_url": "https://www.transparencyusa.org/ca/committee/california-teachers-associationissues-pac-880873-rcp",
+      "source_label": "Transparency USA — CTA Issues PAC & IE Committee"
+    },
+    {
+      "id": "pac-ccsa-edvoice",
+      "name": "California Charter Schools Association Advocates & EdVoice PACs",
+      "sector": "Charter Schools & Education Reform Donors",
+      "political_orientation": "Pro-Charter-School / Education Reform",
+      "taxonomy_id": "legal_political",
+      "classification_label": "Legal Political Activity (Not Fraud)",
+      "cal_access_ids": ["1302433", "1243091"],
+      "documented_period": "2017–2026 Cumulative (incl. 2025–2026)",
+      "verified_spend_usd": 67500821,
+      "verified_spend_display": "$67.50M combined 2017–2026 ($34.99M Charter Public Schools PAC [$2.47M in 2025–26] + $32.51M EdVoice for the Kids PAC)",
+      "policy_priorities": "Defending charter school authorization and per-pupil ADA funding formulas, contesting nonclassroom-based charter audit restrictions (e.g., SB 414), and backing pro-charter school board and legislative candidates.",
+      "public_budget_nexus": "California's 1,200+ charter schools receive billions annually in Prop 98 LCFF per-pupil funding; oversight gaps were spotlighted by the $50M–$80M A3 Education charter fraud case.",
+      "linked_entity_id": null,
+      "source_url": "https://www.transparencyusa.org/ca/committee/charter-public-schools-pac-sponsored-by-california-charter-schools-association-advocates-1302433-rcp/payees?cycle=2017-to-now&by=payeeName&order=desc&page=16",
+      "source_label": "Transparency USA — Charter Public Schools & EdVoice PACs"
+    },
+    {
+      "id": "pac-wspa-energy",
+      "name": "Western States Petroleum Association (WSPA), Chevron & Oil/Gas Coalitions",
+      "sector": "Oil, Gas & Refining Industry",
+      "political_orientation": "Energy Industry / Pro-Business",
+      "taxonomy_id": "legal_political",
+      "classification_label": "Legal Political Activity (Not Fraud)",
+      "cal_access_ids": [],
+      "documented_period": "2023–2026 Cycles",
+      "verified_spend_usd": 56800000,
+      "verified_spend_display": "$56.8M+ industry lobbying & influence in 2023–2024 ($31.4M in 2024 Q1–Q3; WSPA $24.2M+ in 2023–24; Chevron $77.6M+ since 2005) + $1M+ combined Chevron/CRC pro-Becerra 2026 IE + legislative IEs",
+      "policy_priorities": "Opposing refinery margin caps, oil-well setback mandates, and climate liability fees; backing moderate Democratic and Republican legislative candidates (including $500K each from Chevron and CRC to pro-Becerra 2026 IE and $450K oil/gas IE in AD-47).",
+      "public_budget_nexus": "Directly intersects with California's cap-and-trade auction revenues (funding HSR and climate programs), transportation gas tax revenues, and energy affordability policy.",
+      "linked_entity_id": "ent-wspa",
+      "source_url": "https://lastchancealliance.org/big-oil-shatters-spending-records-in-california-31-4-million-in-2024-with-one-quarter-to-go/",
+      "source_label": "CAL-ACCESS Disclosures via Last Chance Alliance & CalMatters (2024–2026)"
+    },
+    {
+      "id": "pac-cha-cma",
+      "name": "California Hospital Association (CHCI) & California Medical Association (CMA IE / CALPAC)",
+      "sector": "Hospitals & Physicians",
+      "political_orientation": "Bipartisan Healthcare Provider Coalition",
+      "taxonomy_id": "legal_political",
+      "classification_label": "Legal Political Activity (Not Fraud)",
+      "cal_access_ids": ["880212", "742617"],
+      "documented_period": "2024–2026 Cycles",
+      "verified_spend_usd": 55000000,
+      "verified_spend_display": "$55M Prop 35 MCO tax coalition (2024, passed) + CMA IE ($3.96M) & CALPAC ($1.86M) in 2025–2026 + CHCI bipartisan party/issue transfers ($2.41M+ incl. $1.26M CDP, $150K CAGOP) + CHA $58M+ lobbying since 2005",
+      "policy_priorities": "Locking in Managed Care Organization (MCO) tax revenues for Medi-Cal provider rate increases via Prop 35 (2024), preserving MICRA medical-malpractice caps, and defending hospital seismic and ratepayer funding.",
+      "public_budget_nexus": "Medi-Cal is a $196.7B/year program (nearly 15M enrollees); Prop 35 permanently redirects billions in MCO tax revenues away from General Fund offsets directly to Medi-Cal providers and hospitals.",
+      "linked_entity_id": "ent-cha",
+      "source_url": "https://www.transparencyusa.org/ca/committee/california-hospitals-committee-on-issues-chci-sponsored-by-california-association-of-hospitals-and-health-systems-cahhs-880212-rcp/payees?by=payeeName",
+      "source_label": "Transparency USA — CHCI, CMA IE & CALPAC; CalMatters Prop 35"
+    },
+    {
+      "id": "pac-seiu-ca",
+      "name": "SEIU California (SEIU-UHW Political Issues Committee, SEIU-UHW PAC & Local 2015)",
+      "sector": "Healthcare, Homecare (IHSS) & Public-Sector Labor Union",
+      "political_orientation": "Progressive Labor",
+      "taxonomy_id": "legal_political",
+      "classification_label": "Legal Political Activity (Not Fraud)",
+      "cal_access_ids": ["991800", "747285", "1373047", "1378400"],
+      "documented_period": "2022–2026 Cycles",
+      "verified_spend_usd": 54361216,
+      "verified_spend_display": "$31.94M in 2025–2026 (SEIU-UHW Issues $27.24M + SEIU-UHW PAC $4.70M) + $22.42M Prop 29 dialysis committee (2022) + $9.2M Local 2015 PAC transfer + >$80M CA lobbying since 2005",
+      "policy_priorities": "Sponsored Proposition 40 (billionaire wealth tax to fund Medi-Cal/healthcare/education, defeated 2026), healthcare minimum wage mandates (SB 525), dialysis clinic staffing initiatives, and IHSS caregiver wage/funding expansion.",
+      "public_budget_nexus": "Represents 700,000+ California workers including IHSS homecare providers and public employees whose wages and healthcare funding flow directly through Medi-Cal ($196.7B) and county/state budgets.",
+      "linked_entity_id": "ent-seiu",
+      "source_url": "https://www.transparencyusa.org/ca/committee/service-employees-international-union-united-healthcare-workers-west-political-issues-committee-991800-rcp/payees?by=electionAmount&order=asc",
+      "source_label": "Transparency USA — SEIU-UHW Issues & PAC Committees"
+    },
+    {
+      "id": "pac-tech-venture",
+      "name": "Tech & Venture Counterforce PACs (Grow California, California Leads & Meta METAC)",
+      "sector": "Big Tech, AI & Venture Capital",
+      "political_orientation": "Moderate / Pro-Tech & Pro-Business Counterforce",
+      "taxonomy_id": "legal_political",
+      "classification_label": "Legal Political Activity (Not Fraud)",
+      "cal_access_ids": [],
+      "documented_period": "2025–2026 Election Cycle",
+      "verified_spend_usd": 51500000,
+      "verified_spend_display": "$51.5M+ combined in 2025–2026 ($17.5M Grow California [Chris Larsen/Tim Draper] + ~$14M California Leads [Meta/Google] + $20M Meta AI PAC [METAC, incl. $999K pro-Becerra IE])",
+      "policy_priorities": "Opposing restrictive state AI liability/regulation bills, backing moderate Democrats and pro-business Republicans in competitive legislative districts (e.g., $1.1M for GOP Assemblymember Greg Wallis in AD-47), and countering public-sector union spending.",
+      "public_budget_nexus": "Tech capital gains and stock-option withholdings drive extreme volatility in California's Personal Income Tax (~60%+ of General Fund); AI procurement and regulatory bills directly affect state IT contracts and tech tax base.",
+      "linked_entity_id": "ent-google-meta",
+      "source_url": "https://www.almanacnews.com/calmatters/2026/10/16/big-tech-and-big-business-are-spending-millions-to-block-progressives-on-the-california-ballot/",
+      "source_label": "CalMatters 2026 Legislative Tech Spending Analysis (Oct 16, 2026)"
+    },
+    {
+      "id": "pac-caoc",
+      "name": "Consumer Attorneys of California (CAOC Initiative Defense PAC & CAOC PAC)",
+      "sector": "Plaintiffs' Trial Lawyers",
+      "political_orientation": "Civil Justice / Pro-Consumer & Democratic-Leaning",
+      "taxonomy_id": "legal_political",
+      "classification_label": "Legal Political Activity (Not Fraud)",
+      "cal_access_ids": ["1275672", "760231"],
+      "documented_period": "Multi-Cycle Through 2026",
+      "verified_spend_usd": 38509081,
+      "verified_spend_display": "$38.51M combined expenditures ($34.49M Initiative Defense PAC + $4.01M CAOC PAC; $9.44M cash on hand in Initiative Defense PAC)",
+      "policy_priorities": "Preserving private right of action (PAGA, civil tort remedies), lifting medical malpractice caps (2022 AB 35 compromise), and opposing ballot initiatives limiting contingency fees or corporate civil liability.",
+      "public_budget_nexus": "Shapes civil liability rules affecting public agencies (municipal/state tort exposure), wildfire inverse-condemnation litigation, and labor enforcement penalties (PAGA split 65%/35% with LWDA).",
+      "linked_entity_id": null,
+      "source_url": "https://www.transparencyusa.org/ca/committee/consumer-attorneys-of-california-initiative-defense-pac-1275672-rcp",
+      "source_label": "Transparency USA — CAOC Initiative Defense & Candidate PACs"
+    },
+    {
+      "id": "pac-car-crepac",
+      "name": "California Association of Realtors (CREPAC & Issues Mobilization PAC)",
+      "sector": "Residential & Commercial Real Estate",
+      "political_orientation": "Bipartisan Pro-Homeownership / Property-Tax Defense",
+      "taxonomy_id": "legal_political",
+      "classification_label": "Legal Political Activity (Not Fraud)",
+      "cal_access_ids": ["890106", "782560"],
+      "documented_period": "2023–2026 Election Cycles",
+      "verified_spend_usd": 38568608,
+      "verified_spend_display": "$25.84M in 2025–2026 ($9.88M CREPAC + $15.96M Issues Mobilization PAC, incl. $5.0M Yes on Prop 37 & anti-Steyer IE) + $12.73M in 2023–2024 ($8.82M CREPAC + $3.91M IMPAC)",
+      "policy_priorities": "Protecting Prop 13 property-tax limits, backing homebuyer loan/down-payment assistance measures (Prop 37 in 2026), opposing commercial split-roll taxes and expanded rent control, and opposing Tom Steyer's 2026 gubernatorial bid.",
+      "public_budget_nexus": "Prop 13 local property-tax caps directly determine K–12 school equalization obligations borne by California's General Fund and shape state housing-finance programs.",
+      "linked_entity_id": null,
+      "source_url": "https://www.transparencyusa.org/ca/committee/california-association-of-realtors-issues-mobilization-pac-782560-rcp",
+      "source_label": "Transparency USA — CAR CREPAC & Issues Mobilization PAC"
+    },
+    {
+      "id": "pac-calchamber-jobspac",
+      "name": "California Chamber of Commerce — JobsPAC",
+      "sector": "Broad Business & Employers Coalition",
+      "political_orientation": "Bipartisan Pro-Business / Moderate",
+      "taxonomy_id": "legal_political",
+      "classification_label": "Legal Political Activity (Not Fraud)",
+      "cal_access_ids": ["911819"],
+      "documented_period": "2021–2026 Cycles",
+      "verified_spend_usd": 14033613,
+      "verified_spend_display": "$14.03M JobsPAC expenditures across 2021–2022 ($5.45M) and 2023–2024 ($8.58M), plus $7M+ joint 2026 anti-Steyer IE push with PG&E and $61M+ cumulative CalChamber lobbying since 2005",
+      "policy_priorities": "Opposing 'Job Killer' tax/labor/regulatory bills, backing PAGA litigation reform (2024), defending moderate Democrats and Republicans in swing legislative districts, and funding anti-Steyer ads in 2026.",
+      "public_budget_nexus": "Influences corporate tax structure, UI payroll tax solvency (after EDD's $20B+ federal UI loan debt), and regulatory compliance frameworks across California's $4.5T economy.",
+      "linked_entity_id": "ent-calchamber",
+      "source_url": "https://www.transparencyusa.org/ca/committee/jobspac-a-bi-partisan-coalition-of-california-employers-911819-rcp/contributors?cycle=2024-election-cycle",
+      "source_label": "Transparency USA — CalChamber JobsPAC; CalMatters (Apr 2026)"
+    },
+    {
+      "id": "pac-ccpoa",
+      "name": "California Correctional Peace Officers Association (CCPOA)",
+      "sector": "State Correctional Officers Labor Union",
+      "political_orientation": "Public-Safety / State Corrections Labor",
+      "taxonomy_id": "legal_political",
+      "classification_label": "Legal Political Activity (Not Fraud)",
+      "cal_access_ids": [],
+      "documented_period": "2001–2026 (Surge 2019–2026)",
+      "verified_spend_usd": 9300000,
+      "verified_spend_display": "$9.3M+ direct political contributions (2001–2024, incl. $2.9M to Gov. Newsom — $1.75M 2021 anti-recall + $1.0M Prop 1 2024) + $790K behested payments (2013–2024) + 2026 anti-Steyer IE participation",
+      "policy_priorities": "Protecting correctional officer pay, pensions, and staffing across CDCR facilities, backing behavioral-health/criminal-justice ballot measures (Prop 1), and opposing prison closures or pension-to-401(k) proposals.",
+      "public_budget_nexus": "Represents ~26,000 CDCR officers inside a $14.6B FY 2026–27 corrections budget ($142K/inmate/yr; $521M–$589M/yr overtime); negotiated a ~$1B three-year compensation package in 2023 despite LAO critique of the underlying salary study.",
+      "linked_entity_id": "ent-cdcr",
+      "source_url": "https://calmatters.org/justice/2024/07/ccpoa-gavin-newsom/",
+      "source_label": "CalMatters Investigation of CCPOA Spending (July 15, 2024)"
+    }
+  ],
+  "vendor_political_matrix": [
+    {
+      "id": "vend-deloitte",
+      "vendor_name": "Deloitte Consulting LLP",
+      "sector": "State IT Systems Integration & Consulting",
+      "linked_entity_id": "ent-deloitte",
+      "linked_case_ids": [
+        "edd-pandemic-ui-fraud",
+        "ca-eddnext-modernization",
+        "ca-dmv-dxp-overruns",
+        "ca-ccms-scrapped-court-it",
+        "ca-state-it-oversight-cdt-portfolio"
+      ],
+      "public_contract_funding": {
+        "verified_scale_display": "$1.5B+ multi-decade CA state IT footprint ($270M+ EDD contracts incl. $152M UI Online/PUA + $118M COVID incl. $55M no-bid call center; Phase 2 SI on $767.1M DMV DXP; primary developer on $500M CCMS)",
+        "primary_agencies": ["EDD", "DMV", "Judicial Council of California", "CDT"]
+      },
+      "audited_overruns_or_findings": "Built EDD's pre-pandemic UI Online portal that buckled during COVID-19 and received a $55M no-bid call-center contract while millions of calls went unanswered (CapRadio / CalMatters); DMV DXP doubled from $388.9M to $767.1M and slipped from 2026 to 2029 (CDT / DOF BCP 8281); Judicial Council scrapped the Deloitte-developed CCMS court IT project in 2012 after spending ~$500M (CSA 2010-102). Deloitte stated many pandemic constraints involved legacy EDD functions it was not contracted to maintain.",
+      "legal_political_footprint": {
+        "classification_label": "Legal Political Activity (Not Fraud)",
+        "summary": "Maintains registered Sacramento lobbying operations (Deloitte Services LP / Deloitte Consulting LLP) and contributes lawfully to state legislative leaders and members across both parties via Deloitte & Touche Partners California Fund and Deloitte Federal PAC (tracked in CAL-ACCESS / CalMatters Digital Democracy). No illegal quid pro quo established.",
+        "quid_pro_quo_note": "No court-proven illegal quid pro quo; all documented Sacramento lobbying and PAC contributions are legal political activity."
+      },
+      "sources": [
+        "https://calmatters.org/economy/2023/11/california-unemployment-reform-eddnext/",
+        "https://www.capradio.org/articles/2021/03/11/cost-of-deloittes-edd-phone-center-balloons-to-55m-as-millions-of-calls-go-unanswered/",
+        "https://calmatters.digitaldemocracy.org/organizations/-4555"
+      ]
+    },
+    {
+      "id": "vend-accenture",
+      "vendor_name": "Accenture LLP",
+      "sector": "State ERP, Benefits & Payroll Systems Integration",
+      "linked_entity_id": "ent-accenture",
+      "linked_case_ids": [
+        "ca-fiscal-accounting-overruns",
+        "edd-pandemic-ui-fraud",
+        "ca-mycalpays-scrapped-and-csps",
+        "ca-state-it-oversight-cdt-portfolio"
+      ],
+      "public_contract_funding": {
+        "verified_scale_display": "$1.69B+ across flagship CA systems (Primary SI on $1.06B–$1.2B+ FI$Cal; $432M CalSAWS maintenance/enhancement base contract 2025–2032; $199M original CalPERS my|CalPERS pact; CSPS Workday implementation partner)",
+        "primary_agencies": ["Department of FI$Cal", "CalSAWS / CDSS", "CalPERS", "SCO", "EDD"]
+      },
+      "audited_overruns_or_findings": "FI$Cal underwent eight Special Project Reports over a 20-year rollout, expanding from $617M (SPR 4, 2012) to $1.06B–$1.2B+ development plus $113M+/yr O&M; CSA Reports 2025-602 (July 2026) and 2026-039 (Dec 2026) confirmed FI$Cal still does not serve as the complete Book of Record and contributed to chronic late state financial statements (ACFRs).",
+      "legal_political_footprint": {
+        "classification_label": "Legal Political Activity (Not Fraud)",
+        "summary": "Maintains registered Sacramento lobbying presence and participates in California IT procurement trade groups within the multi-billion-dollar state enterprise IT ecosystem (CAL-ACCESS Lobbying Directory). No illegal quid pro quo established.",
+        "quid_pro_quo_note": "No court-proven illegal quid pro quo; all documented Sacramento lobbying is legal political activity."
+      },
+      "sources": [
+        "https://lao.ca.gov/Publications/Report/4132",
+        "https://www.auditor.ca.gov/reports/2026-039/",
+        "https://www.nextgov.com/digital-government/2006/10/accenture-wins-199m-calpers-pact/213989/"
+      ]
+    },
+    {
+      "id": "vend-cgi",
+      "vendor_name": "CGI Technologies and Solutions Inc.",
+      "sector": "Tax Modernization, Medicaid & Payroll IT Systems",
+      "linked_entity_id": "ent-cgi",
+      "linked_case_ids": [
+        "ca-mycalpays-scrapped-and-csps",
+        "ca-state-it-oversight-cdt-portfolio"
+      ],
+      "public_contract_funding": {
+        "verified_scale_display": "$500M+ documented CA state IT contracts ($399M FTB Enterprise Data to Revenue [EDR] benefits-funded tax system; CA-MMIS Medi-Cal modernization partner in $1.6B 10-year consortium; state payroll/enterprise modernization roles)",
+        "primary_agencies": ["Franchise Tax Board (FTB)", "DHCS (CA-MMIS)", "SCO / CDT"]
+      },
+      "audited_overruns_or_findings": "FTB's benefits-funded EDR contract with CGI exceeded its revenue-generation targets ($2.6B+ recovered by Aug 2016), serving as a rare performance-based benchmark; however, California's broader CDT-overseen IT portfolio ($3.7B across 29 projects) faced CSA 2022-114 criticism for weak independent oversight and zero project halts since 2016.",
+      "legal_political_footprint": {
+        "classification_label": "Legal Political Activity (Not Fraud)",
+        "summary": "Registered California lobbyist employer (CA SOS Lobbying Directory) and active federal/state PAC contributor (CGI Technologies and Solutions Inc. PAC tracked in Transparency USA / CAL-ACCESS). No illegal quid pro quo established.",
+        "quid_pro_quo_note": "No court-proven illegal quid pro quo; all documented lobbying and PAC contributions are legal political activity."
+      },
+      "sources": [
+        "https://www.washingtontechnology.com/2011/04/cgi-takes-on-399m-california-tax-project/333444/",
+        "https://prd.cdn.sos.ca.gov/Lobbying_Directory.pdf",
+        "https://www.transparencyusa.org/ca/contribution/2921463-A-0-1?cycle=2024-election-cycle"
+      ]
+    },
+    {
+      "id": "vend-ibm",
+      "vendor_name": "IBM Corporation",
+      "sector": "Mainframe Infrastructure, Medicaid Claims & Enterprise IT",
+      "linked_entity_id": null,
+      "linked_case_ids": [
+        "ca-state-it-oversight-cdt-portfolio"
+      ],
+      "public_contract_funding": {
+        "verified_scale_display": "$400M+ CA-MMIS 10-year data center/application share (~25% of $1.6B DHCS consortium) + CDT statewide IBM mainframe Enterprise Licensing Agreements (e.g., FTB $4.1M–$4.3M/yr mainframe ELA rising from $2.4M/yr) + higher-ed AI training agreements",
+        "primary_agencies": ["DHCS", "CDT", "Franchise Tax Board (FTB)", "California Community Colleges / CSU"]
+      },
+      "audited_overruns_or_findings": "FTB's FY 2023–24 Budget Change Proposal documented recurring mainframe ELA licensing escalation ($2.40M/yr to $4.31M/yr by FY 2024–25) with no expected price relief due to mission-critical legacy dependency. CSA Report 2022-114 flagged CDT's lack of a comprehensive modernization strategy across legacy state systems.",
+      "legal_political_footprint": {
+        "classification_label": "Legal Political Activity (Not Fraud)",
+        "summary": "Registered California lobbyist employer (CA SOS Lobbying Directory); per SEC shareholder proxy filing citing mandatory state disclosures, IBM spent $1,083,050 on California lobbying from 2010 through 2023. No illegal quid pro quo established.",
+        "quid_pro_quo_note": "No court-proven illegal quid pro quo; all documented California lobbying is legal political activity."
+      },
+      "sources": [
+        "https://civsourceonline.com/2010/05/04/ibm-cgi-team-up-with-acs-on-calif-medicaid-management-system/",
+        "https://www.ftb.ca.gov/about-ftb/meetings/board-meetings/2023/march-2023/5.1_budget_change_proposal_cover_sheet.pdf",
+        "https://www.sec.gov/Archives/edgar/data/51143/000121465924006072/r43241px14a6g.htm"
+      ]
+    },
+    {
+      "id": "vend-mckinsey",
+      "vendor_name": "McKinsey & Company",
+      "sector": "Management & Emergency Operations Consulting",
+      "linked_entity_id": null,
+      "linked_case_ids": [
+        "ca-pandemic-nobid-procurement"
+      ],
+      "public_contract_funding": {
+        "verified_scale_display": "$19M+ verified COVID-19 no-bid state contracts ($6M July 2020 no-bid CDPH contract + $13M two-month Feb 2021 vaccine-distribution contract with GovOps/Blue Shield; within California's $3.7B+ emergency no-bid procurement wave)",
+        "primary_agencies": ["CDPH", "Government Operations Agency (GovOps)"]
+      },
+      "audited_overruns_or_findings": "Emergency no-bid pandemic contracts drew scrutiny from watchdogs and lawmakers over high consulting burn rates ($13M for two months) and overlap with Blue Shield's vaccine-administration contract; separately, on Feb 4, 2021, CA AG Xavier Becerra announced McKinsey's $573M nationwide opioid-consulting settlement (funding California's Opioid Settlements Fund for naloxone and harm-reduction programs).",
+      "legal_political_footprint": {
+        "classification_label": "Legal Political Activity (Not Fraud)",
+        "summary": "Made a legal $250,000 behested payment (pro bono economic-impact consulting to nonprofit California Forward) in April 2020 at Gov. Newsom's behest—three months before receiving its $6M no-bid CDPH contract (LA Times, Apr 27, 2021). McKinsey stated the pro bono work was unrelated to subsequent agency retentions on different topics. No illegal quid pro quo established.",
+        "quid_pro_quo_note": "Behested payments are legal under California's Political Reform Act when disclosed; no illegal quid pro quo has been proven."
+      },
+      "sources": [
+        "https://www.latimes.com/california/story/2021-04-27/corporations-donate-226-million-toward-newsom-2020",
+        "https://calmatters.org/newsletters/whatmatters/2021/03/california-school-reopening-spacing-requirements/",
+        "https://oag.ca.gov/news/press-releases/attorney-general-becerra-announces-573-million-nationwide-settlement-mckinsey"
+      ]
+    },
+    {
+      "id": "vend-centene-healthnet",
+      "vendor_name": "Centene Corporation / Health Net of California",
+      "sector": "Medi-Cal Managed Care Insurer",
+      "linked_entity_id": null,
+      "linked_case_ids": [
+        "medical-perm-improper-payments"
+      ],
+      "public_contract_funding": {
+        "verified_scale_display": "Multi-billion-dollar annual Medi-Cal capitated contracts covering ~2 million Medi-Cal enrollees statewide (Health Net & California Health & Wellness; retained Sacramento County and 50% LA County subcontract with Molina starting Jan 2024 after appealing DHCS procurement)",
+        "primary_agencies": ["Department of Health Care Services (DHCS)"]
+      },
+      "audited_overruns_or_findings": "On Feb 8, 2023, Centene agreed to pay $215M to California to resolve CA DOJ allegations that its subsidiaries inflated Medi-Cal pharmacy costs and fees (2017–2018)—its largest single-state pharmacy settlement (no-fault settlement; Centene denied wrongdoing). DHCS also fined Health Net Community Solutions ~$1.1M across three measurement years for missing Minimum Performance Level (MPL) quality benchmarks (NHeLP July 2025).",
+      "legal_political_footprint": {
+        "classification_label": "Legal Political Activity (Not Fraud)",
+        "summary": "Spent at least $5M on California lobbying, political donations, and contributions over five years (2018–2023, KFF Health News analysis of SOS/FPPC filings); in 2026, Centene Management Co. gave the maximum $78,400 directly to Xavier Becerra for Governor plus $100,000 to a pro-Becerra IE committee. No illegal quid pro quo established.",
+        "quid_pro_quo_note": "No court-proven illegal quid pro quo; all lobbying and campaign contributions are legal political activity."
+      },
+      "sources": [
+        "https://kffhealthnews.org/courts/centene-investigation-california-215-million-dollar-settlement-alleged-medicaid-overbilling/",
+        "https://californiahealthline.org/news/article/californias-resolve-questioned-after-it-grants-medi-cal-contract-concessions/",
+        "https://calmatters.org/california-voter-guide-2026/governor/"
+      ]
+    },
+    {
+      "id": "vend-kaiser",
+      "vendor_name": "Kaiser Permanente (Kaiser Foundation Health Plan, Inc.)",
+      "sector": "Integrated Healthcare System, Medi-Cal & CalPERS Plan",
+      "linked_entity_id": null,
+      "linked_case_ids": [
+        "medical-perm-improper-payments"
+      ],
+      "public_contract_funding": {
+        "verified_scale_display": "Multi-billion-dollar annual public-sector payer: statewide direct no-bid Medi-Cal managed care contract effective Jan 2024 (~1.1M Medi-Cal members across 32 counties, +25% expansion) plus California's largest CalPERS employee/retiree health plan",
+        "primary_agencies": ["DHCS (Medi-Cal)", "CalPERS", "Covered California"]
+      },
+      "audited_overruns_or_findings": "1) On Oct 12, 2023, CA DMHC levied a record $50M fine plus $150M 5-year behavioral health investment mandate ($200M total) over timely-access and mental-health parity violations (CAWP monitored through 2026). 2) On Jan 14, 2026, U.S. DOJ announced Kaiser Permanente affiliates paid $556M—the largest Medicare Advantage risk-adjustment False Claims Act settlement to date—resolving allegations of upcoding diagnoses in CA and CO (2009–2018; no admission of wrongdoing; $95M whistleblower award). 3) Direct no-bid 2022–2024 Medi-Cal contract drew criticism from local public health plans.",
+      "legal_political_footprint": {
+        "classification_label": "Legal Political Activity (Not Fraud)",
+        "summary": "Top 2020 behested-payment donor on Gov. Newsom's behalf with $34.5M ($9.75M direct COVID relief + $25M via donor-advised funds to California's homelessness hotel housing program, LA Times Apr 30, 2021 / KFF Health News Feb 3, 2022), alongside recurring $1.2M–$2.24M/yr documented Sacramento lobbying expenditures (LA Times Nov 4, 2019; Capitol Weekly). No illegal quid pro quo established.",
+        "quid_pro_quo_note": "No court-proven illegal quid pro quo; all lobbying, campaign, and behested activity is legal political activity."
+      },
+      "sources": [
+        "https://www.justice.gov/opa/pr/kaiser-permanente-affiliates-pay-556m-resolve-false-claims-act-allegations",
+        "https://www.dmhc.ca.gov/Resources/Newsroom/PressReleases/October12,2023.aspx",
+        "https://kffhealthnews.org/health-industry/medicaid-kaiser-permanente-contract-newsom/",
+        "https://www.latimes.com/california/story/2021-04-30/charity-contributions-california-lawmakers-hidden-donor-advised-funds-nonprofit"
+      ]
+    },
+    {
+      "id": "vend-molina",
+      "vendor_name": "Molina Healthcare of California",
+      "sector": "Medi-Cal Managed Care Insurer",
+      "linked_entity_id": null,
+      "linked_case_ids": [
+        "medical-perm-improper-payments"
+      ],
+      "public_contract_funding": {
+        "verified_scale_display": "~$3.9B/year projected Medi-Cal premium revenue starting 2024 (~1.2M enrollees, doubled from ~$1.9B prior baseline, under 5-year DHCS contracts in LA, San Diego, Riverside, San Bernardino & Sacramento counties)",
+        "primary_agencies": ["Department of Health Care Services (DHCS)"]
+      },
+      "audited_overruns_or_findings": "Initially projected $5.5B/yr after winning DHCS's 2022 competitive Medi-Cal RFP before DHCS revised awards following competitor protests (requiring Molina to subcontract 50% of LA County membership to Health Net). Subject to DMHC Plan Report and Corrective Action Plan oversight; California Healthline (Jan 2023) noted Molina and Health Net had historically ranked among lower-performing Medi-Cal quality plans prior to 2024 contract reforms.",
+      "legal_political_footprint": {
+        "classification_label": "Legal Political Activity (Not Fraud)",
+        "summary": "Engages in registered Sacramento lobbying and industry-association advocacy via California Association of Health Plans PAC ($1.79M cumulative expenditures) and Californians for High Quality and Affordable Health Care PAC; Molina family executives also file state major-donor disclosures (CAL-ACCESS / Transparency USA). No illegal quid pro quo established.",
+        "quid_pro_quo_note": "No court-proven illegal quid pro quo; all documented lobbying and campaign contributions are legal political activity."
+      },
+      "sources": [
+        "https://www.healthcaredive.com/news/California-MediCal-Medicaid-contracts/639580/",
+        "https://www.dmhc.ca.gov/Resources/DMHCReports/PublicReports.aspx",
+        "https://www.transparencyusa.org/ca/committee/california-association-of-health-plans-pac-950541-rcp?cycle=2017-to-now&filer=john-yi-for-assembly-2024-1459080-ctl"
+      ]
+    },
+    {
+      "id": "vend-tutor-perini",
+      "vendor_name": "Tutor Perini Corporation (Tutor Perini / Zachry / Parsons JV)",
+      "sector": "Heavy Civil & High-Speed Rail Construction",
+      "linked_entity_id": "ent-tutor-perini",
+      "linked_case_ids": [
+        "ca-high-speed-rail-cost-overruns"
+      ],
+      "public_contract_funding": {
+        "verified_scale_display": "$3.6B+ current HSR Construction Package 1 (CP1) contract value (Madera–Fresno 32-mile segment, up from ~$1.0B initial 2013 award via 651+ change orders totaling $2.75B+), plus multi-billion LA Metro D/Purple Line & SF Central Subway contracts",
+        "primary_agencies": ["California High-Speed Rail Authority (CHSRA)", "LA Metro", "SFMTA"]
+      },
+      "audited_overruns_or_findings": "CP1 more than tripled from its ~$1.0B 2013 baseline to $3.6B+ across 651+ change orders (including 40 change orders exceeding $10M each, led by a $198.5M intrusion-barrier change order) driven by delayed state right-of-way acquisition, utility relocations, and design changes (ENR / CHSRA change-order logs).",
+      "legal_political_footprint": {
+        "classification_label": "Legal Political Activity (Not Fraud)",
+        "summary": "Makes lawful California state political contributions to gubernatorial and legislative candidates and ballot campaigns (including $25,000 to Gov. Newsom's 2021 anti-recall committee and 2018 gubernatorial contributions; LA Times / CAL-ACCESS) and aligns with building-trades/infrastructure coalitions. No illegal quid pro quo established.",
+        "quid_pro_quo_note": "No court-proven illegal quid pro quo; all documented political contributions are legal political activity."
+      },
+      "sources": [
+        "https://www.enr.com/articles/56139-board-oks-2b-cost-increase-for-california-high-speed-rail-project",
+        "https://offsite.aphex.co/p/the-california-high-speed-rail-megaproject",
+        "https://www.latimes.com/projects/la-pol-ca-california-governor-2018-money-primary/"
+      ]
+    },
+    {
+      "id": "vend-dragados-flatiron",
+      "vendor_name": "Dragados USA / Flatiron Construction (FlatironDragados JV)",
+      "sector": "Heavy Civil & High-Speed Rail Design-Build",
+      "linked_entity_id": "ent-dragados-flatiron",
+      "linked_case_ids": [
+        "ca-high-speed-rail-cost-overruns",
+        "ca-hsr-oig-governance-waste-2026"
+      ],
+      "public_contract_funding": {
+        "verified_scale_display": "$3.4B–$4.5B HSR Construction Package 2-3 (CP2-3) contract value (65-mile Fresno–Tulare/Kern segment, up from $1.23B initial 2015 award via 578–597 change orders + $537.3M litigation settlement change order in Feb 2026)",
+        "primary_agencies": ["California High-Speed Rail Authority (CHSRA)", "Caltrans"]
+      },
+      "audited_overruns_or_findings": "CP2-3 roughly tripled from its $1.23B 2015 baseline (which undercut the next competitor by $506M) through 597 design changes/change orders—including a $242.1M Hanford Viaduct change order and CHSRA Board Resolutions #HSR 26-02 / 26-06 approving a record $537.3M closed-session litigation settlement change order in Feb 2026. Separately, Dragados previously paid $7.5M to settle prior federal DBE pass-through allegations outside HSR.",
+      "legal_political_footprint": {
+        "classification_label": "Legal Political Activity (Not Fraud)",
+        "summary": "Participates in California heavy-civil construction and infrastructure trade coalitions (e.g., Associated General Contractors of California, which donated $78,400 to Xavier Becerra in 2026) advocating for continuous cap-and-trade and state transportation funding. No illegal quid pro quo established.",
+        "quid_pro_quo_note": "No court-proven illegal quid pro quo; trade-association and political advocacy are legal political activity."
+      },
+      "sources": [
+        "https://www.enr.com/articles/56139-board-oks-2b-cost-increase-for-california-high-speed-rail-project",
+        "https://hsr.ca.gov/about/board-of-directors/board-resolutions/",
+        "https://offsite.aphex.co/p/the-california-high-speed-rail-megaproject"
+      ]
+    },
+    {
+      "id": "vend-wsp-usa",
+      "vendor_name": "WSP USA Inc. (formerly Parsons Brinckerhoff)",
+      "sector": "Transportation Program Management & Engineering Consulting",
+      "linked_entity_id": "ent-wsp-kpmg",
+      "linked_case_ids": [
+        "ca-high-speed-rail-cost-overruns",
+        "ca-hsr-oig-governance-waste-2026"
+      ],
+      "public_contract_funding": {
+        "verified_scale_display": "$1.0B+ cumulative California High-Speed Rail program-management fees over ~25 years (including $700M 2015 'Rail Delivery Partner' contract), plus major LA Metro and Caltrans engineering contracts",
+        "primary_agencies": ["California High-Speed Rail Authority (CHSRA)", "Caltrans", "LA Metro"]
+      },
+      "audited_overruns_or_findings": "LA Times investigations (Apr 2019 & Apr 2020) and State Auditor reviews documented deep agency reliance on WSP consultants managing state staff, former WSP executives warning they were discouraged from sharing negative cost/schedule news, and 2026 CHSRA OIG audits exposing $680.5K in unallowable consultant travel expenses (leading to Oct 2026 CEO Ian Choudri's resignation). WSP rejected allegations of suppressing realistic reporting.",
+      "legal_political_footprint": {
+        "classification_label": "Legal Political Activity (Not Fraud)",
+        "summary": "Contributed $107,000 directly to the 2008 Proposition 1A bond campaign (within $837,000 from engineering/construction firms; LA Times Apr 2019); maintains registered Sacramento lobbying presence and revolving-door executive ties (e.g., former CHSRA CEO Jeff Morales came from WSP in 2012). No illegal quid pro quo established.",
+        "quid_pro_quo_note": "No court-proven illegal quid pro quo; all documented campaign contributions and lobbying are legal political activity."
+      },
+      "sources": [
+        "https://www.latimes.com/local/california/la-me-california-high-speed-rail-consultants-20190426-story.html",
+        "https://www.latimes.com/california/story/2020-04-21/california-bullet-train-officials-reveal-ethics-probe-while-oking-la-union-station-plan",
+        "https://www.kqed.org/news/12107243/head-of-california-high-speed-rail-agency-resigns-amid-travel-expenses-scandal"
+      ]
+    },
+    {
+      "id": "vend-big3-ious",
+      "vendor_name": "PG&E, Southern California Edison (Edison Intl.) & Sempra Energy (Big-3 IOUs)",
+      "sector": "Investor-Owned Electric & Gas Utilities (CPUC-Regulated)",
+      "linked_entity_id": "ent-pge-ious",
+      "linked_case_ids": [
+        "ca-cpuc-pge-wildfire-oversight"
+      ],
+      "public_contract_funding": {
+        "verified_scale_display": "$21B AB 1054 California Wildfire Fund (ratepayer/IOU liability backstop administered by CEA) + tens of billions annually in CPUC-authorized ratepayer revenue requirements (incl. $456M interim PG&E rate hike in Nov 2026)",
+        "primary_agencies": ["CPUC", "California Earthquake Authority (Wildfire Fund)", "OEIS"]
+      },
+      "audited_overruns_or_findings": "CPUC and Energy & Policy Institute (Dec 2026) documented $13M+ in prohibited political/promotional costs barred from PG&E ratepayer recovery under AB 1167; California State Auditor Report 2025-114 (Dec 1, 2026) audited the 2025 Palisades and Eaton Fires; Assembly Utilities & Energy oversight hearings (Mar 2025) scrutinized surging wildfire-mitigation capital spending and double-digit rate increases.",
+      "legal_political_footprint": {
+        "classification_label": "Legal Political Activity (Not Fraud)",
+        "summary": "Spent $127.6M+ combined influencing California government from 2019 through Q6 2025–26 ($66.8M campaign/committee contributions + $60.8M lobbying; PG&E alone spent $27.7M+ lobbying 2019–26 and >$10M in 2025–26, per Consumer Watchdog Aug 2026 analysis of CAL-ACCESS). PG&E also co-funded the $32.3M anti-Steyer IE coalition in 2026. Nearly 84% ($56M) of utility political giving flowed to parties, leadership committees, and ballot measures. No illegal quid pro quo established.",
+        "quid_pro_quo_note": "No court-proven illegal quid pro quo; shareholder-funded lobbying and political contributions are legal political activity (though billing political costs to ratepayers is prohibited under AB 1167)."
+      },
+      "sources": [
+        "https://consumerwatchdog.org/energy/the-disinformation-echo-chamber-how-californias-for-profit-utilities-built-political-support-for-a-wildfire-utility-bailout/",
+        "https://www.cawildfirefund.com/sites/wildfire/files/documents/2026/sb-254-natcatresiliencyreprt-4-7-26v3.pdf",
+        "https://energyandpolicy.org/ratepayer-protection-act-pge/"
+      ]
+    }
+  ],
+  "timeline_events": [
+    {
+      "id": "tl-2008-11-04-prop1a-hsr",
+      "date": "2008-11-04",
+      "year": 2008,
+      "track": "waste",
+      "title": "Voters Approve Proposition 1A ($9.95B Bond) for $33B High-Speed Rail Baseline",
+      "amount_display": "$9.95B bond ($33B initial Phase 1 est.)",
+      "summary": "California voters pass Proposition 1A (52.7% Yes) authorizing $9.95B in state bonds ($9B core rail + $950M feeder systems) based on a 2008 Business Plan projecting a $33B San Francisco–to–Los Angeles/Anaheim system operational by 2020.",
+      "linked_case_ids": ["ca-high-speed-rail-cost-overruns"],
+      "linked_corruption_ids": [],
+      "source_url": "https://hsr.ca.gov/wp-content/uploads/docs/about/business_plans/BPlan_2008_FullRpt.pdf",
+      "source_label": "CHSRA 2008 Business Plan"
+    },
+    {
+      "id": "tl-2021-01-28-edd-audit",
+      "date": "2021-01-28",
+      "year": 2021,
+      "track": "fraud",
+      "title": "State Auditor Report 2020-628.2 Exposes EDD Pandemic UI Fraud Breakdown",
+      "amount_display": "$10.4B initial (→ $20.0B–$32.6B total est.)",
+      "summary": "California State Auditor finds EDD disabled key antifraud safeguards during COVID-19, paying ~$10.4B in potentially fraudulent claims from March–December 2020 (including ~$400M–$810M in prison-inmate claims) with $19.5B more unverified.",
+      "linked_case_ids": ["edd-pandemic-ui-fraud", "edd-prison-inmate-claims"],
+      "linked_corruption_ids": [],
+      "source_url": "https://information.auditor.ca.gov/reports/2020-628.2/summary.html",
+      "source_label": "California State Auditor Report 2020-628.2"
+    },
+    {
+      "id": "tl-2021-09-09-recology-plea",
+      "date": "2021-09-09",
+      "year": 2021,
+      "track": "politics",
+      "title": "Recology SF Subsidiaries Admit Bribery in $138M Federal & City Resolution",
+      "amount_display": "$138M ($36M DOJ + $95M refunds + $7M SF)",
+      "summary": "Three Recology San Francisco garbage subsidiaries admit bribing SF Public Works Director Mohammed Nuru to secure garbage rate hikes, agreeing to $36M in federal criminal penalties on top of $95M in ratepayer refunds and $7M in city penalties.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": ["CA-CORR-06", "CA-CORR-05"],
+      "source_url": "https://www.justice.gov/usao-ndca/pr/three-san-francisco-garbage-companies-admit-bribery-and-pay-36-million-resolve-federal",
+      "source_label": "DOJ USAO-NDCA Press Release (Sept 9, 2021)"
+    },
+    {
+      "id": "tl-2022-03-29-hospice-audit",
+      "date": "2022-03-29",
+      "year": 2022,
+      "track": "fraud",
+      "title": "State Auditor Report 2021-123 Flags 1,589% LA County Hospice Surge",
+      "amount_display": "109 → 1,841 LA hospices (+1,589%)",
+      "summary": "California State Auditor exposes massive fraud indicators in Los Angeles County's hospice industry—where licensed agencies exploded from 109 (2010) to 1,841 (2021) with dozens sharing single addresses—amid weak CDPH licensing screening.",
+      "linked_case_ids": ["medical-hospice-fraud-la"],
+      "linked_corruption_ids": [],
+      "source_url": "https://information.auditor.ca.gov/reports/2021-123/index.html",
+      "source_label": "California State Auditor Report 2021-123"
+    },
+    {
+      "id": "tl-2022-08-25-nuru-sentence",
+      "date": "2022-08-25",
+      "year": 2022,
+      "track": "politics",
+      "title": "Former SF Public Works Director Mohammed Nuru Sentenced to 7 Years",
+      "amount_display": ">$1.5M in bribes & benefits",
+      "summary": "Federal court sentences former San Francisco Public Works Director Mohammed Nuru to 7 years in federal prison for honest-services wire fraud tied to a sprawling City Hall bribery ring involving contractors, developers, and Recology.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": ["CA-CORR-05", "CA-CORR-06"],
+      "source_url": "https://www.justice.gov/usao-ndca/pr/former-san-francisco-public-works-director-sentenced-seven-years-federal-prison",
+      "source_label": "DOJ USAO-NDCA Press Release (Aug 25, 2022)"
+    },
+    {
+      "id": "tl-2022-09-29-ab2673-hospice",
+      "date": "2022-09-29",
+      "year": 2022,
+      "track": "reforms",
+      "title": "AB 2673 Signed Extending Hospice Licensure Moratorium & Screening",
+      "amount_display": "500+ LA licenses revoked (2022–Oct 2026)",
+      "summary": "Gov. Newsom signs AB 2673 (Irwin) extending California's moratorium on new hospice licenses and requiring unmet-need verification and ownership scrutiny; subsequent bills extended the moratorium through Jan 2027 as CDPH revoked 500+ LA County licenses.",
+      "linked_case_ids": ["medical-hospice-fraud-la"],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.gov.ca.gov/2022/09/29/governor-newsom-issues-legislative-update-9-29-22/",
+      "source_label": "Office of the Governor Legislative Update (Sept 29, 2022)"
+    },
+    {
+      "id": "tl-2022-10-07-edd-20b-floor",
+      "date": "2022-10-07",
+      "year": 2022,
+      "track": "fraud",
+      "title": "EDD Confirms $20B+ Likely Pandemic Fraud Floor & Recovery Effort",
+      "amount_display": "$20.0B floor ($5.9B+ recovered by 2026)",
+      "summary": "EDD issues formal pandemic UI fraud accounting confirming ~$20B in likely fraud out of ~$177B paid (up to $32.6B external high estimate, largely in federal PUA), launching multi-year prosecutions and clawbacks surpassing $5.9B by mid-2026.",
+      "linked_case_ids": ["edd-pandemic-ui-fraud"],
+      "linked_corruption_ids": [],
+      "source_url": "https://edd.ca.gov/siteassets/files/pdf/news-22-34.pdf",
+      "source_label": "EDD News Release No. 22-34 (Oct 7, 2022)"
+    },
+    {
+      "id": "tl-2024-01-26-huizar-sentence",
+      "date": "2024-01-26",
+      "year": 2024,
+      "track": "politics",
+      "title": "Former LA Councilmember José Huizar Sentenced to 13 Years in RICO Case",
+      "amount_display": ">$1.5M bribes + $6.7M corporate fines",
+      "summary": "Federal court sentences former Los Angeles City Councilmember José Huizar (D) to 13 years in federal prison for leading a pay-to-play RICO enterprise trading downtown real-estate approvals for >$1.5M in cash, casino chips, and benefits.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": ["CA-CORR-02"],
+      "source_url": "https://www.justice.gov/usao-cdca/pr/former-los-angeles-politician-jose-huizar-sentenced-13-years-federal-prison",
+      "source_label": "DOJ USAO-CDCA Press Release (Jan 26, 2024)"
+    },
+    {
+      "id": "tl-2024-04-09-homelessness-24b-audit",
+      "date": "2024-04-09",
+      "year": 2024,
+      "track": "waste",
+      "title": "State Auditor Report 2023-102.1 Finds $24B Homelessness Spending Untracked",
+      "amount_display": "$24.0B allocated (FY 2018–19 to 2022–23)",
+      "summary": "California State Auditor finds Cal ICH and nine state agencies failed to consistently track outcomes or cost-effectiveness across $24B spent on 30+ homelessness programs over five fiscal years, preventing verification of permanent housing impact.",
+      "linked_case_ids": ["ca-homelessness-24b-state-audit"],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.auditor.ca.gov/reports/2023-102-1/",
+      "source_label": "California State Auditor Report 2023-102.1"
+    },
+    {
+      "id": "tl-2024-05-01-hsr-2024-bp",
+      "date": "2024-05-01",
+      "year": 2024,
+      "track": "waste",
+      "title": "CHSRA 2024 Final Business Plan Raises Phase 1 Cost to $88.5B–$127.9B",
+      "amount_display": "$88.5B–$127.9B Phase 1 est.",
+      "summary": "High-Speed Rail Authority submits its 2024 Final Business Plan estimating Phase 1 (SF–LA/Anaheim) at $88.5B–$127.9B—nearly quadrupling the 2008 baseline—while identifying an unfunded gap on the 171-mile Central Valley segment.",
+      "linked_case_ids": ["ca-high-speed-rail-cost-overruns"],
+      "linked_corruption_ids": [],
+      "source_url": "https://hsr.ca.gov/wp-content/uploads/2024/05/2024-Business-Plan-FINAL.pdf",
+      "source_label": "CHSRA 2024 Final Business Plan (May 1, 2024)"
+    },
+    {
+      "id": "tl-2024-09-20-ab799-homelessness",
+      "date": "2024-09-20",
+      "year": 2024,
+      "track": "reforms",
+      "title": "AB 799 Signed Mandating Homelessness Accountability & Grant Reallocation",
+      "amount_display": "Covers $24B+ state homelessness portfolio",
+      "summary": "Gov. Newsom signs AB 799 (Luz Rivas) establishing standardized homelessness outcome reporting, public transparency dashboards, and authority to reallocate HHAP funds from non-performing local jurisdictions.",
+      "linked_case_ids": ["ca-homelessness-24b-state-audit"],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.hcd.ca.gov/archive/202409",
+      "source_label": "CA Dept. of Housing & Community Development (Sept 2024)"
+    },
+    {
+      "id": "tl-2024-11-05-props-33-34-35-36",
+      "date": "2024-11-05",
+      "year": 2024,
+      "track": "politics",
+      "title": "2024 Ballot Measures (Props 33, 34, 35, 36) Draw $316M+ Legal Political Spend",
+      "amount_display": "$316.3M+ legal political spending",
+      "summary": "Voters reject Prop 33 rent control ($176.4M) while passing Prop 34 ($61.3M), Prop 35 permanent Medi-Cal MCO tax ($55.0M), and Prop 36 retail/drug sentencing overhaul ($23.6M)—all legally disclosed political spending (not fraud).",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://calmatters.org/politics/elections/2024/10/california-rent-control-propositions-campaign-money/",
+      "source_label": "CalMatters 2024 Ballot Spending Analysis"
+    },
+    {
+      "id": "tl-2025-03-07-lahsa-alvarez-marsal",
+      "date": "2025-03-07",
+      "year": 2025,
+      "track": "waste",
+      "title": "Court-Ordered Alvarez & Marsal Audit Exposes LAHSA Financial Control Collapse",
+      "amount_display": "$2.3B–$2.4B audited ($50.8M unrecovered advances)",
+      "summary": "Following a Nov 2024 LA County Auditor-Controller review, court-appointed auditor Alvarez & Marsal documents widespread invoice verification failures, unrecovered cash advances, and missing bed/outcome data across $2.3B–$2.4B in LA homelessness spending.",
+      "linked_case_ids": ["la-lahsa-oversight-breakdown"],
+      "linked_corruption_ids": [],
+      "source_url": "https://laist.com/news/housing-homelessness/audit-homeless-carter-lahsa",
+      "source_label": "LAist Coverage of Alvarez & Marsal Audit (Mar 7, 2025)"
+    },
+    {
+      "id": "tl-2025-04-28-ebt-chip-cards",
+      "date": "2025-04-28",
+      "year": 2025,
+      "track": "reforms",
+      "title": "CDSS Completes 4.4M Chip-and-Tap EBT Rollout, Cutting Skimming Theft 83%",
+      "amount_display": "-83% theft ($20.9M/mo → ~$4M/mo; $361M prior)",
+      "summary": "California completes issuing 4.4M EMV chip-and-tap EBT cards alongside ML anomaly detection and app-based card freezing; by Nov 2025 (reported Jan 2026), monthly CalFresh/CalWORKs skimming reimbursements fell 83% from their Jan 2024 peak.",
+      "linked_case_ids": ["cdss-ebt-skimming-theft"],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.gov.ca.gov/2026/01/16/california-reduces-theft-of-food-and-cash-benefits-by-83-with-state-of-the-art-technology/",
+      "source_label": "Office of the Governor / CDSS Press Release (Jan 16, 2026)"
+    },
+    {
+      "id": "tl-2025-06-09-andrew-do-sentence",
+      "date": "2025-06-09",
+      "year": 2025,
+      "track": "politics",
+      "title": "Former OC Supervisor Andrew Do Sentenced to 5 Years for COVID Bribery",
+      "amount_display": ">$10M steered ($550K+ bribes; >$8.8M restitution)",
+      "summary": "Federal court sentences former Orange County Supervisor Andrew Do (R) to 5 years in federal prison for accepting $550,000+ in bribes routed through his daughters in exchange for steering >$10M in federal COVID relief funds to Viet America Society.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": ["CA-CORR-01"],
+      "source_url": "https://www.justice.gov/usao-cdca/pr/former-orange-county-supervisor-sentenced-5-years-prison-bribery-scheme-involving-more",
+      "source_label": "DOJ USAO-CDCA Press Release (June 9, 2025)"
+    },
+    {
+      "id": "tl-2025-06-30-ab130-sb131-ceqa",
+      "date": "2025-06-30",
+      "year": 2025,
+      "track": "reforms",
+      "title": "AB 130 & SB 131 Enact Landmark CEQA Urban Infill Housing Exemptions",
+      "amount_display": "Targets $596K–$837K/unit housing cost drivers",
+      "summary": "Gov. Newsom signs sweeping budget trailer bills AB 130 and SB 131 (effective July 1, 2025) creating statutory CEQA exemptions for qualifying urban infill housing and advanced manufacturing projects to cut permitting delays and per-unit costs.",
+      "linked_case_ids": ["la-prop-hhh-per-unit-cost-overruns", "ca-homelessness-24b-state-audit"],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.smcgov.org/planning/assembly-bill-130-ab-130-and-senate-bill-131-sb-131-housing-and-public-resources",
+      "source_label": "San Mateo County / CA Legislature AB 130 & SB 131 Summary"
+    },
+    {
+      "id": "tl-2025-07-16-fra-hsr-termination",
+      "date": "2025-07-16",
+      "year": 2025,
+      "track": "waste",
+      "title": "U.S. DOT / FRA Terminates $4.18B in Federal Grants for High-Speed Rail",
+      "amount_display": "$4.0B–$4.18B federal grants terminated",
+      "summary": "U.S. Transportation Secretary Sean Duffy and the Federal Railroad Administration terminate ~$4B–$4.18B in federal high-speed rail grants citing missed milestones and funding gaps, deepening CHSRA's cash-cliff risk.",
+      "linked_case_ids": ["ca-high-speed-rail-cost-overruns"],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.transportation.gov/briefing-room/trumps-transportation-secretary-sean-p-duffy-pulls-plug-4b-california-high-speed",
+      "source_label": "U.S. Dept. of Transportation Press Release (July 16, 2025)"
+    },
+    {
+      "id": "tl-2025-11-04-prop50-redistricting",
+      "date": "2025-11-04",
+      "year": 2025,
+      "track": "politics",
+      "title": "Voters Approve Proposition 50 Redistricting Measure After $191M Campaign",
+      "amount_display": "$191.0M legal political spending",
+      "summary": "In a statewide special election, California voters approve Proposition 50 (temporary legislative congressional redistricting maps for 2026–2030) following $191M in legal campaign spending (incl. ~$13M in ads by Tom Steyer).",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://calmatters.org/politics/2025/11/proposition-50-overnight-results/",
+      "source_label": "CalMatters Prop 50 Results (Nov 5, 2025)"
+    },
+    {
+      "id": "tl-2026-04-09-operation-skip-trace",
+      "date": "2026-04-09",
+      "year": 2026,
+      "track": "fraud",
+      "title": "CA DOJ Operation Skip Trace Dismantles Alleged $267M LA Hospice Ring",
+      "amount_display": "$267M alleged Medi-Cal billing ring (21 charged)",
+      "summary": "Attorney General Rob Bonta announces criminal charges against 21 defendants in Operation Skip Trace alleging a $267M sham-hospice Medi-Cal fraud ring using nominee owners across Los Angeles County; cases remain pending and defendants are presumed innocent unless proven guilty.",
+      "linked_case_ids": ["medical-hospice-fraud-la"],
+      "linked_corruption_ids": [],
+      "source_url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-dismantles-los-angeles-hospice-fraud-ring-responsible-267",
+      "source_label": "CA DOJ Press Release (Apr 9, 2026)"
+    },
+    {
+      "id": "tl-2026-06-01-hsr-2026-bp",
+      "date": "2026-06-01",
+      "year": 2026,
+      "track": "waste",
+      "title": "CHSRA 2026 Final Business Plan Pushes Phase 1 Estimate to $126.1B–$231.3B",
+      "amount_display": "$126.1B–$231.3B est. ($15.88B spent)",
+      "summary": "CHSRA releases its 2026 Final Business Plan pegging Phase 1 between $126.1B (optimized) and $231.3B (original full scope), with $15.88B spent through Aug 2026 and zero mainline track laid; OIG warns of a Dec 2027 cash cliff.",
+      "linked_case_ids": ["ca-high-speed-rail-cost-overruns"],
+      "linked_corruption_ids": [],
+      "source_url": "https://hsr.ca.gov/communications-outreach/reports/business-plans/2026-business-plan/",
+      "source_label": "CHSRA 2026 Final Business Plan (June 2026)"
+    },
+    {
+      "id": "tl-2026-07-01-lacounty-hsh-launch",
+      "date": "2026-07-01",
+      "year": 2026,
+      "track": "reforms",
+      "title": "LA County Launches Dept. of Homeless Services & Housing (HSH), Exiting LAHSA",
+      "amount_display": "~$350M/yr County funds moved from LAHSA",
+      "summary": "Los Angeles County officially stands up its new Department of Homeless Services and Housing (HSH), pulling ~$350M/yr in county homelessness funding out of LAHSA following scathing financial audits to establish direct county fiscal oversight.",
+      "linked_case_ids": ["la-lahsa-oversight-breakdown"],
+      "linked_corruption_ids": [],
+      "source_url": "https://laist.com/news/housing-homelessness/la-county-homeless-spending-lahsa-hsh",
+      "source_label": "LAist Report on LA County HSH Launch (July 1, 2026)"
+    },
+    {
+      "id": "tl-2026-07-31-fiscal-high-risk",
+      "date": "2026-07-31",
+      "year": 2026,
+      "track": "waste",
+      "title": "State Auditor 2025-602 Flags Chronic Late State Financial Reports Amid FI$Cal Delays",
+      "amount_display": "$1.06B–$1.2B+ FI$Cal; chronic late ACFRs",
+      "summary": "California State Auditor Report 2025-602 keeps California's late Annual Comprehensive Financial Reports (ACFRs) on the High-Risk List, citing unresolved FI$Cal reconciliation gaps between departments and the State Controller's Office.",
+      "linked_case_ids": ["ca-fiscal-accounting-overruns"],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.auditor.ca.gov/reports/2025-602/",
+      "source_label": "California State Auditor Report 2025-602 (July 31, 2026)"
+    },
+    {
+      "id": "tl-2026-09-09-randall-sentence",
+      "date": "2026-09-09",
+      "year": 2026,
+      "track": "fraud",
+      "title": "Paul Randall Sentenced to 30 Years in $269.1M Medi-Cal Rx Pharmacy Fraud",
+      "amount_display": "$269.1M billed / $178.7M paid",
+      "summary": "Federal court sentences Orange County pharmacist Paul Randall to 30 years in federal prison after he pleaded guilty to orchestrating a massive Medi-Cal Rx pharmacy billing scheme that submitted $269.1M in fraudulent claims ($178.7M paid).",
+      "linked_case_ids": ["medical-pharmacy-fraud-randall"],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.justice.gov/usao-cdca/pr/orange-county-man-sentenced-30-years-federal-prison-orchestrating-massive-health-care",
+      "source_label": "DOJ USAO-CDCA Press Release (Sept 9, 2026)"
+    },
+    {
+      "id": "tl-2026-10-13-csa-2025-603-dams",
+      "date": "2026-10-13",
+      "year": 2026,
+      "track": "waste",
+      "title": "State Auditor Report 2025-603 Warns of $28B Dam Repair Backlog & Levee Gaps",
+      "amount_display": "$28B dam backlog + $165M/yr levee gap",
+      "summary": "California State Auditor high-risk report finds poorly maintained dams and levees threaten public safety across California, documenting a $28B dam repair backlog and $165M/yr levee maintenance shortfall alongside $20.1B Delta Tunnel escalation.",
+      "linked_case_ids": ["ca-water-dams-levees-and-delta-conveyance"],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.auditor.ca.gov/reports/2025-603/",
+      "source_label": "California State Auditor Report 2025-603 (Oct 13, 2026)"
+    },
+    {
+      "id": "tl-2026-10-29-hsr-ceo-resigns",
+      "date": "2026-10-29",
+      "year": 2026,
+      "track": "waste",
+      "title": "CHSRA CEO Ian Choudri Resigns Amid OIG Travel & Legal Adviser Violations",
+      "amount_display": "$2.9M+ questioned ($680.5K travel + $2.2M legal)",
+      "summary": "High-Speed Rail Authority CEO Ian Choudri resigns (DOF Director Joe Stephenshaw named interim CEO) after OIG investigations expose $680,500 in unallowable consultant travel expenses and $2.2M in improper legal/adviser contracting (incl. $1.3M to a personal acquaintance).",
+      "linked_case_ids": ["ca-hsr-oig-governance-waste-2026", "ca-high-speed-rail-cost-overruns"],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.kqed.org/news/12107243/head-of-california-high-speed-rail-agency-resigns-amid-travel-expenses-scandal",
+      "source_label": "KQED Report on CHSRA CEO Resignation (Oct 29, 2026)"
+    },
+    {
+      "id": "tl-2026-11-03-2026-election-gov-prop40",
+      "date": "2026-11-03",
+      "year": 2026,
+      "track": "politics",
+      "title": "2026 General Election: Becerra Wins Governor, Prop 40 ($409.4M+) Defeated, Ballot Spend Tops $1B",
+      "amount_display": "$1B+ ballot spend; $315.8M+ Gov primary ads",
+      "summary": "Democrat Xavier Becerra defeats Republican Steve Hilton (65.66%–34.34%) after the costliest gubernatorial primary in U.S. history ($315.8M ads, led by Tom Steyer's $213M+ self-funding). Voters defeat Prop 40 ($409.4M+ wealth tax battle, 47.97% Yes) and pass Prop 42 and Prop 3—all legal political spending (not fraud).",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://calmatters.org/california-voter-guide-2026/governor/",
+      "source_label": "CalMatters 2026 Voter Guide & LA Times Ballot Totals"
+    },
+    {
+      "id": "tl-2026-11-03-prop2-bsa-reform",
+      "date": "2026-11-03",
+      "year": 2026,
+      "track": "reforms",
+      "title": "Voters Approve Proposition 2 Expanding Rainy Day Fund (BSA) Cap & Gann Reform",
+      "amount_display": "61.32% Yes (7.92M votes); expands BSA reserve cap",
+      "summary": "California voters pass Proposition 2 (ACA 20) by 61.32%, raising the constitutional cap on the Budget Stabilization Account (Rainy Day Fund) and updating Gann spending-limit rules to strengthen counter-cyclical fiscal buffers against PIT volatility.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://ballotpedia.org/California_Proposition_2,_Budget_Stabilization_Account_Cap_Increase_and_Gann_Limit_Changes_Amendment_(2026)",
+      "source_label": "Ballotpedia Certified 2026 Prop 2 Results"
+    },
+    {
+      "id": "tl-2026-11-17-hud-severs-lahsa",
+      "date": "2026-11-17",
+      "year": 2026,
+      "track": "waste",
+      "title": "HUD Permanently Severs LAHSA from Federal Continuum of Care Grants",
+      "amount_display": "Nation's largest HUD CoC transferred to LA County HSH",
+      "summary": "Following its June 11, 2026 suspension of LAHSA funding, HUD enters a landmark settlement permanently removing LAHSA from future federal CoC awards and transitioning federal Los Angeles homelessness grants to LA County HSH.",
+      "linked_case_ids": ["la-lahsa-oversight-breakdown"],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.hud.gov/news/hud-no-26-093",
+      "source_label": "U.S. HUD Press Release No. 26-093 (Nov 17, 2026)"
+    },
+    {
+      "id": "tl-2026-12-10-williamson-sentence",
+      "date": "2026-12-10",
+      "year": 2026,
+      "track": "politics",
+      "title": "Former Gov. Chief of Staff Dana Williamson Sentenced to 2 Years for Fraud",
+      "amount_display": "$225K stolen campaign funds + $1.72M false tax deductions",
+      "summary": "Federal court sentences Dana Williamson (former Chief of Staff to Gov. Newsom, D) to 2 years in federal prison alongside co-conspirators Sean McCluskie and Greg Campbell for conspiring to siphon $225,000 from a dormant campaign account and claiming $1.72M in false tax deductions.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": ["CA-CORR-10"],
+      "source_url": "https://www.justice.gov/opa/pr/california-political-consultant-and-former-public-official-sentenced-conspiracy-commit-fraud",
+      "source_label": "U.S. DOJ Press Release (Dec 10, 2026)"
+    },
+    {
+      "id": "tl-2026-12-10-fiscal-2026-039",
+      "date": "2026-12-10",
+      "year": 2026,
+      "track": "waste",
+      "title": "State Auditor Report 2026-039 Confirms FI$Cal Remains Incomplete After 20 Years",
+      "amount_display": "$1.06B–$1.2B+ dev; $113M+/yr ongoing O&M",
+      "summary": "Annual statutory FI$Cal monitoring report confirms that two decades after launch, California's unified accounting system still lacks full Book-of-Record transition for SCO cash/legacy ledgers, prolonging manual reconciliations.",
+      "linked_case_ids": ["ca-fiscal-accounting-overruns"],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.auditor.ca.gov/reports/2026-039/",
+      "source_label": "California State Auditor Report 2026-039 (Dec 10, 2026)"
+    },
+    {
+      "id": "tl-2026-12-17-ccc-ghost-students",
+      "date": "2026-12-17",
+      "year": 2026,
+      "track": "fraud",
+      "title": "State Auditor Report 2025-119 Exposes Community College 'Ghost Student' Fraud",
+      "amount_display": "~$33M+ reported (substantial underreporting warned)",
+      "summary": "California State Auditor finds the Community Colleges Chancellor's Office lacked effective statewide identity verification against bot/organized 'Pell runner' schemes, with ~$33M+ in reported fraudulent aid (AY 2021–22 to 2025–26) and significant suspected underreporting.",
+      "linked_case_ids": ["ccc-ghost-student-financial-aid"],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.auditor.ca.gov/reports/2025-119/",
+      "source_label": "California State Auditor Report 2025-119 (Dec 17, 2026)"
+    },
+    {
+      "id": "tl-2026-12-22-thao-duong-convictions",
+      "date": "2026-12-22",
+      "year": 2026,
+      "track": "politics",
+      "title": "Former Oakland Mayor Sheng Thao & Duong Family Convicted in Federal Bribery Trial",
+      "amount_display": "$170K proven bribes tied to waste & housing contracts",
+      "summary": "Federal jury convicts former Oakland Mayor Sheng Thao (D), partner Andre Jones, and California Waste Solutions executives David and Andy Duong on federal bribery charges involving $75K in negative campaign mailers and $95K in sham-job payments tied to municipal waste and housing contracts.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": ["CA-CORR-09"],
+      "source_url": "https://www.justice.gov/usao-ndca/pr/former-oakland-mayor-sheng-thao-thaos-longtime-partner-and-two-local-businessmen-0",
+      "source_label": "DOJ USAO-NDCA Press Release (Dec 22, 2026)"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-05-01",
+      "title": "Who are the 2026 California governor candidates? (Certified Results & Campaign Finance)",
+      "publisher": "CalMatters 2026 Voter Guide",
+      "date": "2026-12-11",
+      "url": "https://calmatters.org/california-voter-guide-2026/governor/"
+    },
+    {
+      "id": "src-05-02",
+      "title": "Follow the money: Who's backing California's next governor — and why",
+      "publisher": "CalMatters",
+      "date": "2026-05-28",
+      "url": "https://calmatters.org/politics/2026/05/california-governor-contributions-takeaways/"
+    },
+    {
+      "id": "src-05-03",
+      "title": "CA Gov Ad Analysis: The Most Expensive Gubernatorial Race on Record",
+      "publisher": "AdImpact",
+      "date": "2026-05-29",
+      "url": "https://adimpact.com/blogs/ca-gov-ad-analysis-the-most-expensive-gubernatorial-race-on-record"
+    },
+    {
+      "id": "src-05-04",
+      "title": "Cost Per Vote Analysis: 2026 Midterms",
+      "publisher": "AdImpact",
+      "date": "2026-12-14",
+      "url": "https://adimpact.com/blogs/cost-per-vote-analysis-2026-midterms"
+    },
+    {
+      "id": "src-05-05",
+      "title": "How we classified nearly $900 million in contributions from individuals, companies and PACs",
+      "publisher": "CalMatters",
+      "date": "2026-11-10",
+      "url": "https://calmatters.org/show-your-work/2026/11/how-we-classified-nearly-900-million-in-contributions-from-individuals-companies-and-pacs/"
+    },
+    {
+      "id": "src-05-06",
+      "title": "Ballot measure spending tops $1 billion in California November election",
+      "publisher": "Los Angeles Times",
+      "date": "2026-11-29",
+      "url": "https://www.latimes.com/california/story/2026-11-29/ballot-measure-spending-tops-1-billion-in-california-november-election"
+    },
+    {
+      "id": "src-05-07",
+      "title": "Big Tech and Big Business are spending millions to block progressives on the California ballot",
+      "publisher": "CalMatters / The Almanac",
+      "date": "2026-10-16",
+      "url": "https://www.almanacnews.com/calmatters/2026/10/16/big-tech-and-big-business-are-spending-millions-to-block-progressives-on-the-california-ballot/"
+    },
+    {
+      "id": "src-05-08",
+      "title": "November 2026 General Election Top 10 Contributors List",
+      "publisher": "California Fair Political Practices Commission (FPPC)",
+      "date": "2026-11-03",
+      "url": "https://www.fppc.ca.gov/search-filings/top-10-contributors-list/november-2026-general-election/"
+    },
+    {
+      "id": "src-05-09",
+      "title": "June 2026 Primary Election Top 10 Contributors List",
+      "publisher": "California Fair Political Practices Commission (FPPC)",
+      "date": "2026-06-02",
+      "url": "https://www.fppc.ca.gov/search-filings/top-10-contributors-list/june-2026-primary-election/"
+    },
+    {
+      "id": "src-05-10",
+      "title": "Live 2026 Election Results: California Governor Primary",
+      "publisher": "KTVU FOX 2",
+      "date": "2026-06-02",
+      "url": "https://www.ktvu.com/election/california-governor-election-results-2026"
+    },
+    {
+      "id": "src-05-11",
+      "title": "California Democratic Party (CAL-ACCESS #741666) — 2025–2026 & Multi-Cycle Summary",
+      "publisher": "Transparency USA",
+      "date": "2026-11-23",
+      "url": "https://www.transparencyusa.org/ca/committee/california-democratic-party-741666-rcp?filer=judson-jeffrey-m-53963-coh"
+    },
+    {
+      "id": "src-05-12",
+      "title": "California Republican Party - State (CAL-ACCESS #810163) — 2025–2026 Summary",
+      "publisher": "Transparency USA",
+      "date": "2026-11-23",
+      "url": "https://www.transparencyusa.org/ca/committee/california-republican-party-state-810163-rcp"
+    },
+    {
+      "id": "src-05-13",
+      "title": "Becerra for Governor 2026 Committee Summary",
+      "publisher": "Transparency USA",
+      "date": "2026-11-23",
+      "url": "https://www.transparencyusa.org/ca/committee/becerra-for-governor-2026-1480025-cao/contributors?by=electionAmount&page=2"
+    },
+    {
+      "id": "src-05-14",
+      "title": "California Teachers Association / Issues PAC (#880873) & IE Committee (#1328666)",
+      "publisher": "Transparency USA",
+      "date": "2026-11-23",
+      "url": "https://www.transparencyusa.org/ca/committee/california-teachers-associationissues-pac-880873-rcp"
+    },
+    {
+      "id": "src-05-15",
+      "title": "SEIU United Healthcare Workers West Political Issues Committee (#991800)",
+      "publisher": "Transparency USA",
+      "date": "2026-11-23",
+      "url": "https://www.transparencyusa.org/ca/committee/service-employees-international-union-united-healthcare-workers-west-political-issues-committee-991800-rcp/payees?by=electionAmount&order=asc"
+    },
+    {
+      "id": "src-05-16",
+      "title": "California Real Estate PAC (CREPAC #890106) & CAR Issues Mobilization PAC (#782560)",
+      "publisher": "Transparency USA",
+      "date": "2026-11-23",
+      "url": "https://www.transparencyusa.org/ca/committee/california-association-of-realtors-issues-mobilization-pac-782560-rcp"
+    },
+    {
+      "id": "src-05-17",
+      "title": "California Apartment Association PAC (#745208) & Issues Committee (#1388537)",
+      "publisher": "Transparency USA",
+      "date": "2026-11-23",
+      "url": "https://www.transparencyusa.org/ca/committee/california-apartment-association-pac-745208-rcp/contributions?by=occupation&page=30"
+    },
+    {
+      "id": "src-05-18",
+      "title": "Consumer Attorneys of California Initiative Defense PAC (#1275672) & CAOC PAC (#760231)",
+      "publisher": "Transparency USA",
+      "date": "2026-11-23",
+      "url": "https://www.transparencyusa.org/ca/committee/consumer-attorneys-of-california-initiative-defense-pac-1275672-rcp"
+    },
+    {
+      "id": "src-05-19",
+      "title": "Charter Public Schools PAC (#1302433) & EdVoice for the Kids PAC (#1243091)",
+      "publisher": "Transparency USA",
+      "date": "2026-11-23",
+      "url": "https://www.transparencyusa.org/ca/committee/charter-public-schools-pac-sponsored-by-california-charter-schools-association-advocates-1302433-rcp/payees?cycle=2017-to-now&by=payeeName&order=desc&page=16"
+    },
+    {
+      "id": "src-05-20",
+      "title": "California Hospitals Committee on Issues (CHCI #880212) & CMA IE / CALPAC",
+      "publisher": "Transparency USA",
+      "date": "2026-11-23",
+      "url": "https://www.transparencyusa.org/ca/committee/california-hospitals-committee-on-issues-chci-sponsored-by-california-association-of-hospitals-and-health-systems-cahhs-880212-rcp/payees?by=payeeName"
+    },
+    {
+      "id": "src-05-21",
+      "title": "JobsPAC Sponsored by the California Chamber of Commerce (#911819)",
+      "publisher": "Transparency USA",
+      "date": "2026-11-23",
+      "url": "https://www.transparencyusa.org/ca/committee/jobspac-a-bi-partisan-coalition-of-california-employers-911819-rcp/contributors?cycle=2024-election-cycle"
+    },
+    {
+      "id": "src-05-22",
+      "title": "Why California's prison guard union (CCPOA) is spending like never before on politics",
+      "publisher": "CalMatters",
+      "date": "2024-07-15",
+      "url": "https://calmatters.org/justice/2024/07/ccpoa-gavin-newsom/"
+    },
+    {
+      "id": "src-05-23",
+      "title": "Big Oil Shatters Spending Records in California: $31.4M in 2024 / $56.8M Session Total",
+      "publisher": "Last Chance Alliance (citing CAL-ACCESS disclosures)",
+      "date": "2024-11-05",
+      "url": "https://lastchancealliance.org/big-oil-shatters-spending-records-in-california-31-4-million-in-2024-with-one-quarter-to-go/"
+    },
+    {
+      "id": "src-05-24",
+      "title": "The Disinformation Echo Chamber: Utility Political & Lobbying Spending ($127.6M, 2019–2026)",
+      "publisher": "Consumer Watchdog (citing CAL-ACCESS)",
+      "date": "2026-08-06",
+      "url": "https://consumerwatchdog.org/energy/the-disinformation-echo-chamber-how-californias-for-profit-utilities-built-political-support-for-a-wildfire-utility-bailout/"
+    },
+    {
+      "id": "src-05-25",
+      "title": "California's billion-dollar bet on EDDNext unemployment reform (Deloitte EDD record)",
+      "publisher": "CalMatters",
+      "date": "2023-11-07",
+      "url": "https://calmatters.org/economy/2023/11/california-unemployment-reform-eddnext/"
+    },
+    {
+      "id": "src-05-26",
+      "title": "Cost of Deloitte's EDD Phone Center Balloons to $55M",
+      "publisher": "CapRadio",
+      "date": "2021-03-11",
+      "url": "https://www.capradio.org/articles/2021/03/11/cost-of-deloittes-edd-phone-center-balloons-to-55m-as-millions-of-calls-go-unanswered/"
+    },
+    {
+      "id": "src-05-27",
+      "title": "Deloitte Tohmatsu Group — California Lobbying & Legislative Donations Profile",
+      "publisher": "CalMatters Digital Democracy",
+      "date": "2026-11-01",
+      "url": "https://calmatters.digitaldemocracy.org/organizations/-4555"
+    },
+    {
+      "id": "src-05-28",
+      "title": "FI$Cal IT Project Update — Special Project Report 8",
+      "publisher": "California Legislative Analyst's Office (LAO)",
+      "date": "2020-01-08",
+      "url": "https://lao.ca.gov/Publications/Report/4132"
+    },
+    {
+      "id": "src-05-29",
+      "title": "CGI takes on $399M California Franchise Tax Board EDR project",
+      "publisher": "Washington Technology",
+      "date": "2011-04-26",
+      "url": "https://www.washingtontechnology.com/2011/04/cgi-takes-on-399m-california-tax-project/333444/"
+    },
+    {
+      "id": "src-05-30",
+      "title": "IBM, CGI team up with ACS on $1.6B California Medicaid Management System (CA-MMIS)",
+      "publisher": "CivSource",
+      "date": "2010-05-04",
+      "url": "https://civsourceonline.com/2010/05/04/ibm-cgi-team-up-with-acs-on-calif-medicaid-management-system/"
+    },
+    {
+      "id": "src-05-31",
+      "title": "IBM Lobbying Disclosure Shareholder Filing (citing $1,083,050 CA lobbying, 2010–2023)",
+      "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+      "date": "2024-04-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000121465924006072/r43241px14a6g.htm"
+    },
+    {
+      "id": "src-05-32",
+      "title": "Powerful companies donate millions on Newsom's behalf (McKinsey $250K behested & $19M no-bid contracts)",
+      "publisher": "Los Angeles Times",
+      "date": "2021-04-27",
+      "url": "https://www.latimes.com/california/story/2021-04-27/corporations-donate-226-million-toward-newsom-2020"
+    },
+    {
+      "id": "src-05-33",
+      "title": "Attorney General Becerra Announces $573 Million Nationwide Settlement with McKinsey",
+      "publisher": "California Department of Justice (OAG)",
+      "date": "2021-02-04",
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-becerra-announces-573-million-nationwide-settlement-mckinsey"
+    },
+    {
+      "id": "src-05-34",
+      "title": "Centene Agrees to $215 Million Settlement With California for Alleged Medicaid Overbilling",
+      "publisher": "KFF Health News",
+      "date": "2023-02-08",
+      "url": "https://kffhealthnews.org/courts/centene-investigation-california-215-million-dollar-settlement-alleged-medicaid-overbilling/"
+    },
+    {
+      "id": "src-05-35",
+      "title": "Kaiser Permanente Affiliates Pay $556M to Resolve False Claims Act Allegations",
+      "publisher": "U.S. Department of Justice (Office of Public Affairs)",
+      "date": "2026-01-14",
+      "url": "https://www.justice.gov/opa/pr/kaiser-permanente-affiliates-pay-556m-resolve-false-claims-act-allegations"
+    },
+    {
+      "id": "src-05-36",
+      "title": "DMHC & Kaiser Permanente Reach Settlement Agreement ($50M Fine + $150M Investment)",
+      "publisher": "California Department of Managed Health Care (DMHC)",
+      "date": "2023-10-12",
+      "url": "https://www.dmhc.ca.gov/Resources/Newsroom/PressReleases/October12,2023.aspx"
+    },
+    {
+      "id": "src-05-37",
+      "title": "California revises Medicaid contract awards, adding 2 insurers (Molina $3.9B/yr Medi-Cal revenue)",
+      "publisher": "Healthcare Dive",
+      "date": "2023-01-04",
+      "url": "https://www.healthcaredive.com/news/California-MediCal-Medicaid-contracts/639580/"
+    },
+    {
+      "id": "src-05-38",
+      "title": "Board OKs $2B Cost Increase for California High-Speed Rail Project (Tutor Perini & Dragados/Flatiron)",
+      "publisher": "Engineering News-Record (ENR)",
+      "date": "2023-03-22",
+      "url": "https://www.enr.com/articles/56139-board-oks-2b-cost-increase-for-california-high-speed-rail-project"
+    },
+    {
+      "id": "src-05-39",
+      "title": "How California's faltering high-speed rail project was 'captured' by costly consultants (WSP USA)",
+      "publisher": "Los Angeles Times",
+      "date": "2019-04-26",
+      "url": "https://www.latimes.com/local/california/la-me-california-high-speed-rail-consultants-20190426-story.html"
+    },
+    {
+      "id": "src-05-40",
+      "title": "Enhancing California's Resiliency to Natural Catastrophes (SB 254 Study & $21B Wildfire Fund)",
+      "publisher": "California Earthquake Authority / CA Wildfire Fund",
+      "date": "2026-04-07",
+      "url": "https://www.cawildfirefund.com/sites/wildfire/files/documents/2026/sb-254-natcatresiliencyreprt-4-7-26v3.pdf"
+    },
+    {
+      "id": "src-05-41",
+      "title": "New Law Protects PG&E Ratepayers From $13 Million in Political/Promotional Costs (AB 1167)",
+      "publisher": "Energy and Policy Institute",
+      "date": "2026-12-03",
+      "url": "https://energyandpolicy.org/ratepayer-protection-act-pge/"
+    },
+    {
+      "id": "src-05-42",
+      "title": "California State Auditor Reports 2020-628.2, 2021-123, 2023-102.1, 2025-602, 2025-603, 2026-039 & 2025-119",
+      "publisher": "California State Auditor",
+      "date": "2026-12-17",
+      "url": "https://www.auditor.ca.gov/reports/2025-119/"
+    },
+    {
+      "id": "src-05-43",
+      "title": "California High-Speed Rail 2024 & 2026 Final Business Plans and Board Resolutions",
+      "publisher": "California High-Speed Rail Authority (CHSRA)",
+      "date": "2026-06-01",
+      "url": "https://hsr.ca.gov/communications-outreach/reports/business-plans/2026-business-plan/"
+    },
+    {
+      "id": "src-05-44",
+      "title": "HUD Permanently Offloads Fraud-Filled Los Angeles Homelessness Agency",
+      "publisher": "U.S. Department of Housing and Urban Development (HUD)",
+      "date": "2026-11-17",
+      "url": "https://www.hud.gov/news/hud-no-26-093"
+    },
+    {
+      "id": "src-05-45",
+      "title": "California Reduces Theft of Food and Cash Benefits by 83% with Chip-and-Tap EBT Cards",
+      "publisher": "Office of Governor Gavin Newsom / CDSS",
+      "date": "2026-01-16",
+      "url": "https://www.gov.ca.gov/2026/01/16/california-reduces-theft-of-food-and-cash-benefits-by-83-with-state-of-the-art-technology/"
+    },
+    {
+      "id": "src-05-46",
+      "title": "California Proposition 2 (2026) — Budget Stabilization Account Cap Increase Certified Results",
+      "publisher": "Ballotpedia",
+      "date": "2026-12-11",
+      "url": "https://ballotpedia.org/California_Proposition_2,_Budget_Stabilization_Account_Cap_Increase_and_Gann_Limit_Changes_Amendment_(2026)"
+    },
+    {
+      "id": "src-05-47",
+      "title": "DOJ Corruption & Fraud Sentencing Press Releases (Recology, Nuru, Huizar, Do, Randall, Williamson, Thao/Duong)",
+      "publisher": "U.S. Department of Justice",
+      "date": "2026-12-22",
+      "url": "https://www.justice.gov/usao-ndca/pr/former-oakland-mayor-sheng-thao-thaos-longtime-partner-and-two-local-businessmen-0"
+    }
+  ]
+}

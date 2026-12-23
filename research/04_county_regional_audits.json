@@ -1,0 +1,1125 @@
+{
+  "metadata": {
+    "title": "California Regional & County Public Spending Audits — Phase 2 Dossier",
+    "auditor_role": "county-auditor",
+    "as_of_date": "2026-12-23",
+    "coverage_period": "2017–2026 (verified through December 23, 2026)",
+    "region_count": 8,
+    "new_case_count": 6,
+    "source_count": 60,
+    "methodology_note": "Primary-source audit compilation spanning 8 California regions and 6 newly documented local audit cases. Strictly separates proven criminal convictions/guilty pleas (confirmed_fraud), pending indictments/charges with presumption of innocence, improper/ineligible spending (improper_payments), unverified/unspent allocations (unverified_spending), capital/IT cost overruns and scrapped projects (cost_overruns), and legal political/lobbying activity (legal_political). Regional and statewide exposure figures are NOT additive because local jurisdictions receive pass-through state/federal grants already accounted for in statewide portfolios.",
+    "non_additive_warning": "Do NOT sum regional totals or combine local case amounts with statewide program totals (e.g., LA Measure A/LAHSA, SF HSH, SD homelessness, and Sacramento shelter audits overlap with the $24B statewide homelessness allocation; CalOptima Medi-Cal reserves sit within the statewide Medi-Cal ecosystem; Central Valley HSR packages sit within the $126.1B–$231.3B statewide HSR Phase 1 estimate)."
+  },
+  "regions": [
+    {
+      "id": "los-angeles",
+      "name": "Los Angeles County & City",
+      "short_name": "Los Angeles",
+      "counties": [
+        "Los Angeles"
+      ],
+      "population_note": "~9.7M residents (~25% of California's population; 88 incorporated cities plus unincorporated LA County).",
+      "local_budget_note": "LA County FY 2026–27 Supplemental Adopted Budget: $54.225B (115,433 positions, under a Feb 2026 countywide hiring freeze); City of LA FY 2026–27 Proposed Budget: $14.85B (incl. $788M homelessness); Port of LA FY 2026–27: $3.4B; voter-approved Measure A permanent 0.50% sales tax raises ~$1.0B–$1.1B/yr.",
+      "headline_finding": "LAHSA fiscal-control collapse led LA County to pull ~$350M/yr into a new county agency and HUD to sever CoC lead status in Nov 2026, even as voters doubled the countywide homelessness sales tax (Measure A, ~$1.1B/yr) and LA Metro D Line & Sepulveda rail budgets surged by billions.",
+      "exposure_summary": "Non-additive regional exposure: $2.3B–$2.4B audited LA homelessness spending ($50.8M unrecovered LAHSA cash advances) & Prop HHH $596K–$700K+/unit supportive housing costs; Measure A $1.0B–$1.1B/yr permanent sales tax; LA Metro D Line Extension $9.7B–$10.0B+ LOP budget (up from $4.2B 2008 est.) and $24.2B Sepulveda heavy-rail estimate; confirmed criminal fraud & corruption rings including LA City Hall RICO convictions (Huizar/Chan, Englander), Mark Ridley-Thomas conviction, $267M 'Operation Skip Trace' hospice fraud, 2026 DOJ LA healthcare takedown, Homelessness Fraud Task Force pleas/indictments (Soofer/Malone; pending charges against Holmes/Taylor), and 2025–2026 Eaton/Palisades wildfire FEMA disaster fraud ($240K+ verified to date).",
+      "top_taxonomy_id": "unverified_spending",
+      "linked_case_ids": [
+        "la-lahsa-oversight-breakdown",
+        "la-prop-hhh-per-unit-cost-overruns",
+        "la-measure-a-metro-capital-overruns",
+        "medical-hospice-fraud-la",
+        "la-healthcare-takedown-2026",
+        "la-wildfire-fema-fraud-2025-2026",
+        "ca-cpuc-pge-wildfire-oversight"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-02",
+        "CA-CORR-03",
+        "CA-CORR-04",
+        "CA-CORR-11",
+        "CA-CORR-12"
+      ],
+      "key_entities": [
+        "Los Angeles County Board of Supervisors & CEO",
+        "City of Los Angeles & LA City Controller",
+        "Los Angeles Homeless Services Authority (LAHSA)",
+        "Los Angeles County Affordable Housing Solutions Agency (LACAHSA)",
+        "Los Angeles County Metropolitan Transportation Authority (LA Metro)",
+        "Skanska Traylor Shea & Tutor Perini / O&G (D Line contractors)",
+        "Federal Homelessness Fraud & Corruption Task Force (USAO-CDCA)",
+        "Southern California Edison (SCE) & LADWP"
+      ],
+      "sources": [
+        {
+          "title": "County of Los Angeles 2026–27 Final Adopted Budget Charts ($54.225 Billion)",
+          "publisher": "County of Los Angeles Chief Executive Office",
+          "date": "2026-09-29",
+          "report_id": "FY26-27-BUDGET",
+          "url": "https://file.lacounty.gov/SDSInter/lac/1218281_2026-27FinalAdoptedBudgetCharts.pdf"
+        },
+        {
+          "title": "Measure A Resource Hub & Ordinance Overview",
+          "publisher": "Los Angeles County Homeless Initiative",
+          "date": "2025-04-01",
+          "report_id": "MEASURE-A",
+          "url": "https://homeless.lacounty.gov/measure-a/"
+        },
+        {
+          "title": "LACAHSA FY 2026–27 Adopted Expenditure Plan & Agency Strategy",
+          "publisher": "Los Angeles County Affordable Housing Solutions Agency (LACAHSA)",
+          "date": "2026-03-11",
+          "report_id": "LACAHSA-FY26-27",
+          "url": "https://lacahsa.gov/wp-content/uploads/2026/03/LACAHSA-FY26-27-Expenditure-Plan-ADOPTED.pdf"
+        },
+        {
+          "title": "Purple (D Line) Extension Project Section 1 Monthly Status Report (June 2026)",
+          "publisher": "LA Metro",
+          "date": "2026-06-01",
+          "report_id": "WPLE1-2026-06",
+          "url": "https://libraryarchives.metro.net/DPGTL/StatusReports/2026-06-westside-purple-line-extension-section-1.pdf"
+        },
+        {
+          "title": "In Major Step Forward for Sepulveda Transit Corridor Project, Metro Board Selects Heavy Rail as Locally Preferred Alternative ($24.2B Preliminary Estimate)",
+          "publisher": "LA Metro (The Source)",
+          "date": "2026-01-23",
+          "report_id": "STC-LPA-2026",
+          "url": "https://thesource.metro.net/in-major-step-forward-for-sepulveda-transit-corridor-project-metro-board-selects-a-route-and-heavy-rail-as-locally-preferred-alternative/"
+        },
+        {
+          "title": "Three Charged With FEMA Fraud During LA Wildfire Recovery",
+          "publisher": "Los Angeles County",
+          "date": "2025-09-29",
+          "report_id": "",
+          "url": "https://lacounty.gov/2025/09/29/three-charged-with-fema-fraud-during-la-wildfire-recovery/"
+        }
+      ]
+    },
+    {
+      "id": "san-francisco",
+      "name": "San Francisco City & County",
+      "short_name": "San Francisco",
+      "counties": [
+        "San Francisco"
+      ],
+      "population_note": "~808,000–830,000 residents in California's only consolidated city-county, with high per-capita municipal spending and voter-mandated baselines ($1.2B+/yr General Fund).",
+      "local_budget_note": "Mayor's FY 2026–27 Proposed All Funds Budget: $16.9B ($7.6B General Fund; FY 2027–28: $17.2B All Funds), including $465.2M projected FY 2026–27 Homelessness Gross Receipts Tax (Prop C / Our City, Our Home) and $650M–$846M/yr HSH spending.",
+      "headline_finding": "Audits across San Francisco exposed $4.6M in ineligible Human Rights Commission / Dream Keeper noncontract spending (followed by March 2026 felony charges against former HRC chief Sheryl Davis), a $34M–$35M scrapped SFUSD payroll rollout, 159 no-bid HSH nonprofit contracts, and federal DPW/PUC bribery convictions.",
+      "exposure_summary": "Non-additive regional exposure: $650M–$846M/yr HSH homelessness contracting (159 no-bid contracts; $4.5M+ HomeRise misallocations); $60M+/yr Dream Keeper Initiative ($4.6M of $6.3M HRC noncontract spending audited as ineligible/likely ineligible; March 30, 2026 DA complaint alleging conflicts in >$8.5M of contracts—presumed innocent); $34M–$35M scrapped SFUSD EMPowerSF payroll system plus $20M Frontline replacement ($54M–$55M combined); and federal convictions/pleas in the DPW/PUC corruption ring (Mohammed Nuru, Recology SF $36M criminal fine + $94.5M ratepayer restitution, Harlan Kelly Jr.).",
+      "top_taxonomy_id": "unverified_spending",
+      "linked_case_ids": [
+        "sf-homelessness-nonprofit-contract-oversight",
+        "sf-dream-keeper-initiative-audit",
+        "sfusd-empowersf-payroll-failure"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-05",
+        "CA-CORR-06",
+        "CA-CORR-07"
+      ],
+      "key_entities": [
+        "San Francisco Office of the Controller (City Services Auditor)",
+        "San Francisco Human Rights Commission (HRC) & Dream Keeper Initiative",
+        "San Francisco Department of Homelessness and Supportive Housing (HSH)",
+        "San Francisco Unified School District (SFUSD) & Infosys / Frontline Education",
+        "San Francisco District Attorney & City Attorney",
+        "SF Public Works (DPW), SFPUC & Recology San Francisco"
+      ],
+      "sources": [
+        {
+          "title": "FY 2026–27 and FY 2027–28 Controller's Revenue Letter ($16.9B / $17.2B All Funds Budget)",
+          "publisher": "San Francisco Office of the Controller",
+          "date": "2026-06-09",
+          "report_id": "SF-REV-2026",
+          "url": "https://media.api.sf.gov/documents/FY26-27_and_FY27-28_Revenue_Letter_-_6.9.26.pdf"
+        },
+        {
+          "title": "Audit Finds the Human Rights Commission Under Former Executive Director Violated City Rules and Misused Over $4 Million of Public Funds",
+          "publisher": "San Francisco Office of the Controller & City Attorney",
+          "date": "2025-09-16",
+          "report_id": "HRC-PROP-Q-2025",
+          "url": "https://www.sf.gov/news-audit-finds-the-human-rights-commission-under-former-executive-director-violated-city-rules-and-misused-over-4-million-of-public-funds"
+        },
+        {
+          "title": "Former HRC Executive Director and Former Collective Impact Executive Director Charged With Multiple Felonies",
+          "publisher": "San Francisco District Attorney's Office",
+          "date": "2026-03-30",
+          "report_id": "26007118",
+          "url": "https://sfdistrictattorney.org/former-hrc-executive-director-and-former-collective-impact-executive-director-charged-with-multiple-felonies-in-connection-to-financial-conflicts-of-interest-and-misappropriation-of-public-funds/"
+        },
+        {
+          "title": "San Francisco Unified School District Fiscal Health Risk Analysis (FHRA)",
+          "publisher": "Fiscal Crisis and Management Assistance Team (FCMAT)",
+          "date": "2026-08-13",
+          "report_id": "SFUSD-FHRA-2026",
+          "url": "https://www.fcmat.org/PublicationsReports/San%20Francisco%20USD%20FHRA%20final%208.13.2026.pdf"
+        }
+      ]
+    },
+    {
+      "id": "alameda-east-bay",
+      "name": "Alameda County & East Bay / Oakland",
+      "short_name": "Alameda / East Bay",
+      "counties": [
+        "Alameda",
+        "Contra Costa"
+      ],
+      "population_note": "~2.8M combined residents across Alameda County (~1.65M, incl. Oakland ~435K) and Contra Costa County (~1.16M).",
+      "local_budget_note": "Alameda County FY 2026–27 Adopted Budget: $6.7B (closing a $184.8M gap, up 10% from FY 2025–26's $6.1B); City of Oakland declared a state of extreme fiscal necessity for FY 2025–27 after a projected $268M two-year General Purpose Fund structural deficit; BART projected a $375M FY 2027 structural operating deficit prior to Nov 2026 SB 63 regional transit funding.",
+      "headline_finding": "A federal jury convicted former Oakland Mayor Sheng Thao and California Waste Solutions' Duong family on Dec 22, 2026 for bribery tied to municipal recycling and housing contracts, while Oakland navigated a $268M structural deficit, business-tax collection gaps, and BART's $375M fiscal cliff.",
+      "exposure_summary": "Non-additive regional exposure: $170,000 in proven federal bribery (Sheng Thao, Andre Jones, David & Andy Duong convicted Dec 22, 2026) targeting Oakland municipal recycling and modular-housing contracts; Oakland's ~$268M FY 2025–27 two-year structural deficit and $24.55M FY 2024–25 Q3 overspending (>90% public safety overtime) plus April 2026 City Auditor finding of uncollected business taxes ($101M–$123M/yr base); and East Bay transit fiscal distress highlighted by BART's $375M FY 2027 deficit projection and CA State Auditor Report 2025-120 (May 2026) evaluating 6 East Bay transit agencies and MTC's Financial Efficiency Review.",
+      "top_taxonomy_id": "confirmed_fraud",
+      "linked_case_ids": [
+        "ca-homelessness-24b-state-audit",
+        "cdss-ebt-skimming-theft",
+        "ccc-ghost-student-financial-aid"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-09"
+      ],
+      "key_entities": [
+        "City of Oakland & Office of the Oakland City Auditor",
+        "Alameda County Board of Supervisors & County Administrator",
+        "Bay Area Rapid Transit (BART) & BART Office of the Inspector General",
+        "AC Transit & Metropolitan Transportation Commission (MTC)",
+        "California Waste Solutions (Duong Family) & Former Mayor Sheng Thao (Convicted Dec 2026)",
+        "Oakland Unified School District (OUSD)"
+      ],
+      "sources": [
+        {
+          "title": "DOJ USAO-NDCA: Former Oakland Mayor Sheng Thao, Longtime Partner, and Two Local Businessmen Convicted in Federal Bribery Scheme",
+          "publisher": "U.S. Attorney's Office, Northern District of California",
+          "date": "2026-12-22",
+          "report_id": "USAO-NDCA-THAO",
+          "url": "https://www.justice.gov/usao-ndca/pr/former-oakland-mayor-sheng-thao-thaos-longtime-partner-and-two-local-businessmen-0"
+        },
+        {
+          "title": "County of Alameda Announces a Balanced FY 2026–27 Final Budget of $6.7 Billion (Closing $184.8M Funding Gap)",
+          "publisher": "Alameda County",
+          "date": "2026-06-30",
+          "report_id": "AC-FY26-27",
+          "url": "https://www.acgov.org/government/pressrelease-detail.htm?id=2026-06-30%2008:06:32.31"
+        },
+        {
+          "title": "Report 2025-120: East Bay Transit Agencies — Coordination, MTC Oversight, and Financial Conditions",
+          "publisher": "California State Auditor",
+          "date": "2026-05-28",
+          "report_id": "2025-120",
+          "url": "https://www.auditor.ca.gov/reports/2025-120/"
+        },
+        {
+          "title": "Oakland City Auditor Press Releases (April 2, 2026 Revenue Management Bureau Audit & August 19, 2026 Capital Improvement Program Audit)",
+          "publisher": "Office of the Oakland City Auditor",
+          "date": "2026-08-19",
+          "report_id": "OAK-AUD-2026",
+          "url": "https://www.oaklandauditor.com/news/press-releases/"
+        },
+        {
+          "title": "Contra Costa County Civil Grand Jury Report 2608 (BART FY 2027 $375M Structural Operating Deficit)",
+          "publisher": "Contra Costa County Superior Court Civil Grand Jury",
+          "date": "2026-05-01",
+          "report_id": "2608",
+          "url": "https://contracosta.courts.ca.gov/system/files/general/report-2608-signed-cover.pdf"
+        }
+      ]
+    },
+    {
+      "id": "orange-county",
+      "name": "Orange County",
+      "short_name": "Orange County",
+      "counties": [
+        "Orange"
+      ],
+      "population_note": "~3.14M residents across 34 cities (California's third most populous county).",
+      "local_budget_note": "Orange County FY 2025–26 Adopted Budget: $10.8B ($5.4B General Fund; $1.2B General Purpose Revenue); CalOptima Health annual Medi-Cal/Medicare operating budget: ~$4.0B–$4.2B serving ~938,000 members.",
+      "headline_finding": "Orange County recorded back-to-back federal public-corruption convictions (Supervisor Andrew Do's >$10M COVID relief bribery scheme and Anaheim Mayor Harry Sidhu's $320M Angel Stadium obstruction) alongside California State Auditor findings of $675M in unspent CalOptima Medi-Cal surplus (Report 2022-112) and noncompetitive contracting at the Orange County Power Authority (Report 2022-120).",
+      "exposure_summary": "Non-additive regional exposure: >$10M federal COVID relief steered via bribery in the Andrew Do / Viet America Society scheme ($550K+ bribes, >$8.8M DOJ restitution determination, $3.7M recovered to date; Do sentenced to 5 years prison June 2025); $320M voided Angel Stadium land sale tainted by Harry Sidhu's $1M campaign-contribution solicitation (sentenced March 2025); $675M unspent Medi-Cal surplus above $570M prudent reserves and $90M unused IGT funds at CalOptima Health (CSA Report 2022-112; $526.2M subsequently committed to provider rates through Dec 2026); and $22M estimated opt-out revenue loss plus bypassed competitive bidding at Orange County Power Authority (CSA Report 2022-120).",
+      "top_taxonomy_id": "confirmed_fraud",
+      "linked_case_ids": [
+        "oc-caloptima-state-audit",
+        "medical-perm-improper-payments",
+        "ca-sba-covid-loan-fraud-2025-2026"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-01",
+        "CA-CORR-08"
+      ],
+      "key_entities": [
+        "Orange County Board of Supervisors & County Auditor-Controller",
+        "CalOptima Health (Orange County Health Authority)",
+        "Orange County Power Authority (OCPA)",
+        "Viet America Society & Former Supervisor Andrew Do (Convicted)",
+        "City of Anaheim & Former Mayor Harry Sidhu (Convicted)",
+        "Orange County District Attorney & USAO-CDCA"
+      ],
+      "sources": [
+        {
+          "title": "Orange County Board of Supervisors Adopts FY 2025–26 Annual Budget ($10.8 Billion)",
+          "publisher": "County of Orange",
+          "date": "2025-06-24",
+          "report_id": "OC-FY25-26",
+          "url": "https://www.ocgov.com/press/orange-county-board-supervisors-adopts-fy-2025-26-annual-budget"
+        },
+        {
+          "title": "Report 2022-112: CalOptima Health — It Has Accumulated Excessive Surplus Funds and Made Questionable Hiring Decisions",
+          "publisher": "California State Auditor",
+          "date": "2023-05-02",
+          "report_id": "2022-112",
+          "url": "https://information.auditor.ca.gov/reports/2022-112/index.html"
+        },
+        {
+          "title": "Report 2022-120: Orange County Power Authority — Increased Board Oversight and Transparency Are Needed",
+          "publisher": "California State Auditor",
+          "date": "2023-02-28",
+          "report_id": "2022-120",
+          "url": "https://information.auditor.ca.gov/reports/2022-120/index.html"
+        },
+        {
+          "title": "Former Orange County Supervisor Sentenced to 5 Years in Prison for Bribery Scheme Involving More Than $10 Million in COVID Funds",
+          "publisher": "U.S. Attorney's Office, Central District of California",
+          "date": "2025-06-09",
+          "report_id": "USAO-CDCA-DO",
+          "url": "https://www.justice.gov/usao-cdca/pr/former-orange-county-supervisor-sentenced-5-years-prison-bribery-scheme-involving-more"
+        },
+        {
+          "title": "Former Mayor of Anaheim Agrees to Plead Guilty to Federal Charges Stemming from Attempted Sale of Angel Stadium",
+          "publisher": "U.S. Attorney's Office, Central District of California",
+          "date": "2023-08-16",
+          "report_id": "USAO-CDCA-SIDHU",
+          "url": "https://www.justice.gov/usao-cdca/pr/former-mayor-anaheim-agrees-plead-guilty-federal-charges-stemming-attempted-sale-angel"
+        }
+      ]
+    },
+    {
+      "id": "san-diego",
+      "name": "San Diego County & City",
+      "short_name": "San Diego",
+      "counties": [
+        "San Diego"
+      ],
+      "population_note": "~3.3M countywide residents (~1.39M in the City of San Diego, California's second-largest city, across 18 incorporated cities).",
+      "local_budget_note": "San Diego County FY 2026–27 Adopted Budget: $9.16B+ ($266.9M roads, $63.6M stormwater); City of San Diego FY 2027 Adopted Budget includes $2.24B General Fund, $103.0M homelessness programs, and $858.1M CIP (amid an estimated $7.8B long-term municipal infrastructure backlog).",
+      "headline_finding": "San Diego's $132M 101 Ash Street / Civic Center Plaza buyout (capped by broker Jason Hughes's $9.4M conflict-of-interest plea and Dec 22, 2026 adaptive-reuse transfer) sits alongside SANDAG's SR-125 toll-billing collapse ($33.5M replacement), the $50M–$80M A3 Education charter fraud ring, and CSA Report 2023-102.2 homelessness tracking gaps.",
+      "exposure_summary": "Non-additive regional exposure: $132M July 2022 City of San Diego lease-buyout settlement ($86M 101 Ash St. + $46M Civic Center Plaza, part of >$230M audited building acquisitions; $9.4M restitution from Jason Hughes + $7.45M Cisterra profit return); $33.5M SANDAG SR-125 back-office toll replacement (Deloitte/A-to-Be $28.7M + $4.8M consulting/transition) and ~$2M direct ETAN misbilling loss plus TransNet funding-shortfall tracking deficiencies; $50M–$80M insider diversion in the San Diego-based A3 Education online charter fraud (~$400M total state funding; ~$240M recovered); and hundreds of millions in un-evaluated San Diego homelessness spending audited in CSA Report 2023-102.2 (April 2024).",
+      "top_taxonomy_id": "cost_overruns",
+      "linked_case_ids": [
+        "sd-101-ash-street-scandal",
+        "sandag-transnet-toll-road-audit",
+        "a3-education-charter-fraud",
+        "ca-homelessness-24b-state-audit"
+      ],
+      "linked_corruption_ids": [],
+      "key_entities": [
+        "City of San Diego & Office of the City Auditor (OCA)",
+        "San Diego County District Attorney & San Diego City Attorney",
+        "San Diego Association of Governments (SANDAG) & OIPA",
+        "Cisterra Development & Hughes Marino (Jason Hughes)",
+        "ETAN Tolling Technologies, HNTB & Deloitte / A-to-Be",
+        "San Diego Housing Commission & A3 Education (Convicted/Dissolved)"
+      ],
+      "sources": [
+        {
+          "title": "Performance Audit of the City's Major Building Acquisition Process (Report OCA-22-002)",
+          "publisher": "City of San Diego Office of the City Auditor",
+          "date": "2021-07-01",
+          "report_id": "OCA-22-002",
+          "url": "https://www.sandiego.gov/sites/default/files/22-002_building_acquisition_process.pdf"
+        },
+        {
+          "title": "DA Files Criminal Charge in 101 Ash St. Case (Jason Hughes Misdemeanor Gov. Code §1090 Plea & $9.4M Restitution)",
+          "publisher": "San Diego County District Attorney's Office",
+          "date": "2023-03-23",
+          "report_id": "SDCDA-101ASH",
+          "url": "https://danewscenter.com/news/da-files-criminal-charge-in-101-ash-st-case/"
+        },
+        {
+          "title": "Report 2023-102.2: Homelessness in California — San José and San Diego Must Do More to Plan and Evaluate Their Efforts to Reduce Homelessness",
+          "publisher": "California State Auditor",
+          "date": "2024-04-09",
+          "report_id": "2023-102.2",
+          "url": "https://www.auditor.ca.gov/reports/2023-102-2/"
+        },
+        {
+          "title": "FY 2024 TransNet Triennial Performance Audit Report",
+          "publisher": "SANDAG Independent Taxpayer Oversight Committee (ITOC)",
+          "date": "2024-05-17",
+          "report_id": "TRANSNET-FY24",
+          "url": "https://www.sandag.org/-/media/SANDAG/Documents/PDF/funding/transnet/oversight-reporting/transnet-triennial-performance-audit-report-final-fy-2024.pdf"
+        },
+        {
+          "title": "City of San Diego Fiscal Year 2027 Adopted Budget (Volume 1)",
+          "publisher": "City of San Diego",
+          "date": "2026-08-01",
+          "report_id": "SD-FY27-AB",
+          "url": "https://www.sandiego.gov/sites/default/files/2026-08/fy27ab_full.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sacramento-capitol",
+      "name": "Sacramento & State Capitol",
+      "short_name": "Sacramento / Capitol",
+      "counties": [
+        "Sacramento",
+        "Yolo",
+        "Placer",
+        "El Dorado"
+      ],
+      "population_note": "~2.4M metro population (~1.59M in Sacramento County; ~530K in City of Sacramento), serving as headquarters for California's $351.7B state-fund / $507.5B all-funds budget and $1.025B two-year lobbying industry.",
+      "local_budget_note": "Sacramento County FY 2026–27 Revised Recommended Budget: $9.2B ($4.0B General Fund); City of Sacramento FY 2025–26 Approved Operating Budget (~$1.6B all funds) with $63.2M spent on 14 city homeless shelter programs in FY 2024–25 per City Auditor.",
+      "headline_finding": "Headquarters for California's $1.025B legal lobbying hub, statewide IT/benefits portfolios ($3.7B CDT IT oversight risk, FI$Cal, EDDNext, DMV DXP), the Dec 10, 2026 sentencing of former Governor's Chief of Staff Dana Williamson, and June 2026 City Auditor findings on $63.2M in unclear Sacramento shelter outcomes.",
+      "exposure_summary": "Non-additive regional & headquarters exposure: Local City of Sacramento Auditor evaluation (June 2026) of $63.2M spent across 14 city homeless shelter programs in FY 2024–25 plus June 2025 City Motel Program audit identifying unclear housing-transition data; Dana Williamson sentenced Dec 10, 2026 to 2 years federal prison + $729,523 restitution for stealing $225K in dormant campaign funds and $1.72M in false tax deductions; statewide Sacramento-headquartered programs including $1.025B legal 2023–24 lobbying spend (not fraud), FI$Cal (20-year rollout, $1.6B+), CSPS ($1.24B after $254M scrapped MyCalPAYS), EDDNext ($1.26B), DMV DXP ($767M, +97%), CDCR ($142K/inmate/yr), and pandemic no-bid contracts.",
+      "top_taxonomy_id": "cost_overruns",
+      "linked_case_ids": [
+        "ca-fiscal-accounting-overruns",
+        "ca-mycalpays-scrapped-and-csps",
+        "ca-eddnext-modernization",
+        "ca-dmv-dxp-overruns",
+        "ca-cdcr-prison-cost-surge",
+        "ca-state-it-oversight-cdt-portfolio",
+        "ca-pandemic-nobid-procurement",
+        "edd-pandemic-ui-fraud",
+        "ca-hsr-oig-governance-waste-2026"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-10",
+        "CA-FPPC-01"
+      ],
+      "key_entities": [
+        "City of Sacramento Office of the City Auditor",
+        "Sacramento County Office of Budget & Debt Management",
+        "Department of FI$Cal, State Controller's Office (SCO) & CDT",
+        "EDD, DMV, CDCR & California State Auditor (Headquarters)",
+        "Fair Political Practices Commission (FPPC)",
+        "Dana Williamson, Sean McCluskie & Greg Campbell (Convicted / Guilty Pleas)"
+      ],
+      "sources": [
+        {
+          "title": "Audit of the City's Homeless Response — Evaluation of Costs and Outcomes of Sheltering Programs ($63.2M FY 2024–25)",
+          "publisher": "City of Sacramento Office of the City Auditor",
+          "date": "2026-06-01",
+          "report_id": "SAC-AUD-2026-06",
+          "url": "https://www.cityofsacramento.gov/content/dam/portal/auditor/Audit-Reports/Audit%20of%20the%20City%E2%80%99s%20Homeless%20Response%20-%20Evaluation%20of%20Costs%20and%20Outcomes%20of%20Sheltering%20Programs.pdf"
+        },
+        {
+          "title": "Audit of the City's Homeless Response: City Motel Program",
+          "publisher": "City of Sacramento Office of the City Auditor",
+          "date": "2025-06-01",
+          "report_id": "SAC-AUD-2025-06",
+          "url": "https://www.cityofsacramento.gov/content/dam/portal/auditor/Audit-Reports/Audit%20of%20the%20City's%20Homeless%20Response%20City%20Motel%20Program.pdf"
+        },
+        {
+          "title": "Sacramento County FY 2026–27 Revised Recommended Budget ($9.2 Billion)",
+          "publisher": "Sacramento County",
+          "date": "2026-08-28",
+          "report_id": "SACCO-FY26-27",
+          "url": "https://www.saccounty.gov/us/en/articles/2026-articles/fiscal-year-2026-27-revised-recommended-budget-available.html"
+        },
+        {
+          "title": "California Political Consultant and Former Public Official Sentenced for Conspiracy to Commit Fraud (Dana Williamson)",
+          "publisher": "U.S. Department of Justice Office of Public Affairs",
+          "date": "2026-12-10",
+          "report_id": "DOJ-OPA-WILLIAMSON",
+          "url": "https://www.justice.gov/opa/pr/california-political-consultant-and-former-public-official-sentenced-conspiracy-commit-fraud"
+        }
+      ]
+    },
+    {
+      "id": "central-valley",
+      "name": "Central Valley Corridor",
+      "short_name": "Central Valley",
+      "counties": [
+        "Merced",
+        "Madera",
+        "Fresno",
+        "Kings",
+        "Tulare",
+        "Kern"
+      ],
+      "population_note": "~3.1M residents across the six-county San Joaquin Valley High-Speed Rail corridor (Fresno ~1.02M, Kern ~920K, Tulare ~480K, Merced ~295K, Madera ~162K, Kings ~154K).",
+      "local_budget_note": "County budgets rely heavily on state/federal Medi-Cal, CalFresh, and infrastructure transfers (Fresno County ~$2.81B+ all-funds baseline, plus $200M state FY 2025–27 Fresno shovel-ready infrastructure accelerations); Federal H.R. 1 Medi-Cal changes place an estimated 200,000–400,000 Central Valley enrollees at coverage risk through 2034.",
+      "headline_finding": "The 171-mile Merced–Bakersfield High-Speed Rail Initial Operating Segment racked up >1,500 change orders totaling ~$5.38B across CP1 (Tutor Perini), CP2-3 (Dragados/Flatiron), and CP4 (California Rail Builders) amid right-of-way and utility delays, alongside California's $28B high-risk dam/levee backlog (CSA 2025-603).",
+      "exposure_summary": "Non-additive regional exposure: $15.88B spent through Aug 2026 on California High-Speed Rail's Central Valley Initial Operating Segment (June 2026 Business Plan projects $35.7B for scaled-back Merced–Bakersfield service by 2033–2034; Phase 1 statewide est. $126.1B–$231.3B), driven by CP1 (Tutor Perini/Zachry/Parsons, $985M initial bid → ~$3.6B with 651+ change orders totaling ~$2.75B), CP2-3 (Dragados/Flatiron, $1.37B initial bid → ~$3.4B+ with 578+ change orders totaling ~$2.23B), and CP4 (California Rail Builders/Ferrovial-Griffith, ~$444M initial → $847M contract with 289 executed change orders; track laying began Dec 2026 from Wasco railhead); plus CSA Report 2025-603 (Oct 2026) documenting $28B in deferred dam/flood-levee repairs across Central Valley/Delta watersheds and $20.1B Delta Conveyance Tunnel cost growth.",
+      "top_taxonomy_id": "cost_overruns",
+      "linked_case_ids": [
+        "ca-high-speed-rail-cost-overruns",
+        "ca-water-dams-levees-and-delta-conveyance",
+        "ca-hsr-oig-governance-waste-2026",
+        "edd-prison-inmate-claims"
+      ],
+      "linked_corruption_ids": [],
+      "key_entities": [
+        "California High-Speed Rail Authority (CHSRA) & CHSRA Office of the Inspector General",
+        "Tutor Perini / Zachry / Parsons Joint Venture (CP1)",
+        "Dragados / Flatiron Joint Venture (CP2-3)",
+        "California Rail Builders LLC / Ferrovial-Griffith (CP4)",
+        "California Department of Water Resources (DWR) & Division of Safety of Dams",
+        "Central Valley Flood Protection Board & Local Reclamation Districts"
+      ],
+      "sources": [
+        {
+          "title": "California High-Speed Rail Authority F&A Contracts Expenditures Report (August 2025 — CP4 $847.1M / 289 Change Orders, BNSF & Caltrans Agreements)",
+          "publisher": "California High-Speed Rail Authority",
+          "date": "2025-08-31",
+          "report_id": "CHSRA-FA-2025-08",
+          "url": "https://hsr.ca.gov/wp-content/uploads/2025/08/FA-Contracts-Expenditures-Report-August-2025-A11Y.pdf"
+        },
+        {
+          "title": "California High-Speed Rail 2026 Final Business Plan",
+          "publisher": "California High-Speed Rail Authority",
+          "date": "2026-06-01",
+          "report_id": "CHSRA-BP-2026",
+          "url": "https://hsr.ca.gov/communications-outreach/reports/business-plans/2026-business-plan/"
+        },
+        {
+          "title": "Report 2025-603: State High-Risk Program — Poorly Maintained Dams and Levees",
+          "publisher": "California State Auditor",
+          "date": "2026-10-01",
+          "report_id": "2025-603",
+          "url": "https://www.auditor.ca.gov/reports/2025-603/"
+        },
+        {
+          "title": "Assembly Budget Committee Floor Report of the 2025–26 Budget (Fresno Infrastructure Accelerations & HR 1 Impacts)",
+          "publisher": "California State Assembly Budget Committee",
+          "date": "2025-10-01",
+          "report_id": "ABGT-2025-10",
+          "url": "https://abgt.assembly.ca.gov/system/files/2026-03/floor-report-of-the-2025-26-budget-october-2025.pdf"
+        }
+      ]
+    },
+    {
+      "id": "inland-empire-statewide",
+      "name": "Inland Empire & Border / Rural Regions",
+      "short_name": "Inland Empire & Rural",
+      "counties": [
+        "Riverside",
+        "San Bernardino",
+        "Imperial",
+        "Rural Northern & Sierra Counties"
+      ],
+      "population_note": "~4.7M Inland Empire residents (Riverside ~2.5M, San Bernardino ~2.21M) plus ~3.5M across Imperial, Sierra, and rural northern counties.",
+      "local_budget_note": "San Bernardino County FY 2025–26 Adopted Budget: $10.6B ($5.4B General Fund, 27,440 positions); Riverside County all-funds budget: ~$9.6B–$10.37B; rural WUI and Inland Empire homeowners face acute wildfire-insurance and IOU rate escalation.",
+      "headline_finding": "Cross-border CalRecycle CRV smuggling hubs (including an alleged $7.6M Riverside family ring hauling 178 tons from Arizona) intersect with statewide Medi-Cal/IHSS fraud sweeps and surging FAIR Plan wildfire exposure ($768B by June 2026; 29.1% average rate hike effective Oct 15, 2026).",
+      "exposure_summary": "Non-additive regional & corridor exposure: $140.5M–$165.1M in major documented CalRecycle CRV fraud cases statewide (377 arrests since 2010), anchored by Inland Empire/border smuggling hubs such as the July 2023 Riverside County prosecution charging 8 defendants in a $7.6M Arizona-to-Riverside smuggling scheme ($1.06M cash seized; defendants presumed innocent unless proven guilty); ongoing CA DOJ DMFEA Medi-Cal/IHSS enforcement across Inland Empire/rural counties; CalFresh payment-error federal cost-shift risk ($2.45B statewide exposure); and severe wildfire-insurance/utility pressure as the California FAIR Plan reached $768B in total exposure (+250% since Sept 2022) and enacted a CDI-approved 29.1% average dwelling rate hike effective Oct 15, 2026 alongside CPUC wildfire-mitigation cost scrutiny (Nov 2026 report).",
+      "top_taxonomy_id": "confirmed_fraud",
+      "linked_case_ids": [
+        "calrecycle-crv-container-fraud",
+        "medical-dmfea-ihss-enforcement",
+        "medical-pharmacy-fraud-randall",
+        "cdss-calfresh-payment-error-rate",
+        "ca-cpuc-pge-wildfire-oversight",
+        "edd-post-pandemic-improper-payments"
+      ],
+      "linked_corruption_ids": [],
+      "key_entities": [
+        "CalRecycle & CA DOJ Bureau of Investigation Recycle Fraud Team",
+        "CA DOJ Division of Medi-Cal Fraud and Elder Abuse (DMFEA)",
+        "Riverside County & San Bernardino County Boards of Supervisors",
+        "California FAIR Plan Association & California Department of Insurance (CDI)",
+        "California Public Utilities Commission (CPUC) & Big-3 IOUs (PG&E, SCE, SDG&E)",
+        "Inland Empire Health Plan (IEHP)"
+      ],
+      "sources": [
+        {
+          "title": "Attorney General Bonta and CalRecycle Announce Charges, Seizures in $7.6 Million Riverside County Recycling Fraud Scheme",
+          "publisher": "California Department of Justice (Office of the Attorney General)",
+          "date": "2023-07-25",
+          "report_id": "OAG-2023-0725",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-and-calrecycle-announce-charges-seizures-riverside-county"
+        },
+        {
+          "title": "Press Release #23-06: Family Charged in $7.6 Million Bottle-and-Can Recycling Scheme",
+          "publisher": "CalRecycle",
+          "date": "2023-07-25",
+          "report_id": "23-06",
+          "url": "https://calrecycle.ca.gov/2023/07/25/press-release-23-06/"
+        },
+        {
+          "title": "Statewide Impacts of Wildfires on Utility Credit and Access to Capital (November 2026 Final Report)",
+          "publisher": "California Public Utilities Commission (CPUC)",
+          "date": "2026-11-01",
+          "report_id": "CPUC-WF-2026-11",
+          "url": "https://www.cpuc.ca.gov/-/media/cpuc-website/industries-and-topics/documents/wildfire/wildfire-2026/nov-1-report---final.pdf"
+        },
+        {
+          "title": "Key Statistics & Data — California FAIR Plan Exposure Trends",
+          "publisher": "California FAIR Plan Association",
+          "date": "2026-10-19",
+          "report_id": "FAIR-2026-10",
+          "url": "https://www.cfpnet.com/key-statistics-data/"
+        },
+        {
+          "title": "San Bernardino County FY 2025–26 Adopted Budget Analysis ($10.6 Billion)",
+          "publisher": "Osserva Municipal Fiscal Research (citing San Bernardino County Adopted Budget)",
+          "date": "2026-12-19",
+          "report_id": "SBC-FY25-26",
+          "url": "https://osserva.io/ca/san-bernardino-county/news/san-bernardino-county-ca-fy-2025-26-adopted-budget-analysis"
+        }
+      ]
+    }
+  ],
+  "new_local_cases": [
+    {
+      "id": "sf-dream-keeper-initiative-audit",
+      "title": "San Francisco Dream Keeper Initiative & Human Rights Commission Spending Audit",
+      "short_title": "SF Dream Keeper Initiative",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "severity_label": "Improper Payments & Pending Charges",
+      "agency": "San Francisco Human Rights Commission (HRC) / Office of the Controller",
+      "amount_low_usd": 4600000,
+      "amount_high_usd": 8500000,
+      "amount_display": "$4.6M audited ineligible HRC noncontract spending (out of $6.3M reviewed); >$8.5M contracts cited in pending March 2026 felony complaint (within $60M+/yr DKI program)",
+      "amount_basis": "Low bound ($4.6M) reflects verified SF Controller/City Attorney audit finding of ineligible or likely ineligible noncontract payments (July 2020–Sept 2024); high bound ($8.5M) reflects city contracts cited in the SF DA's March 30, 2026 felony conflict-of-interest complaint (pending trial; defendants presumed innocent). Distinct from the ~$60M/yr multi-department DKI appropriation.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "July 2020 – March 2026 (Controller audit Sept 2025; criminal charges filed March 30, 2026, pending)",
+      "region": "San Francisco City & County",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Separate from HSH homelessness nonprofit contracting (sf-homelessness-nonprofit-contract-oversight), though both reflect San Francisco municipal grant-oversight vulnerabilities.",
+      "source_dossier": "04_county_regional_audits",
+      "summary": "Launched in 2021 by redirecting ~$60 million per year across multiple San Francisco departments to address systemic disparities affecting the city's Black community, the Dream Keeper Initiative (DKI) became the center of a major municipal oversight failure at the San Francisco Human Rights Commission (HRC). Following whistleblower reports and media investigations in 2024, HRC Executive Director Sheryl Davis resigned on September 13, 2024. On September 16, 2025, a joint audit by the SF Controller and City Attorney found that $4.6 million of $6.3 million in HRC noncontract payments (July 2020–Sept 2024) were ineligible or likely ineligible—including 93% of Proposition Q purchases, deliberately split invoices to bypass the $10,000 contracting cap, prohibited professional services, alcohol, event sponsorships, and at least $75,000 promoting Davis's personal ventures. On March 30, 2026, SF District Attorney Brooke Jenkins filed 17 felony and 2 misdemeanor charges against Davis and 4 felony aiding-and-abetting charges against former Collective Impact director James Spingola, alleging undisclosed financial conflicts across >$8.5M in contracts ($4.5M+ to Collective Impact, $3.5M+ to Homeless Children's Network, and PR/branding contracts). Both Davis and Spingola have pleaded not guilty and are presumed innocent unless and until proven guilty.",
+      "where_money_went": [
+        {
+          "entity": "HRC Noncontract / Prop Q & Direct-Voucher Vendors",
+          "role": "Event venues, caterers, travel/hotel providers, merchandise, and prohibited professional-service vendors paid without competitive contracts",
+          "amount_note": "$4.6M of $6.3M reviewed (July 2020–Sept 2024) found ineligible or likely ineligible; Prop Q spending surged >600% over 4 years",
+          "entity_type": "Private Vendors & Event Suppliers"
+        },
+        {
+          "entity": "Collective Impact (Nonprofit Grantee)",
+          "role": "Community nonprofit previously led by Davis and later led by co-defendant James Spingola",
+          "amount_note": ">$4.5M in DKI/HRC funds directed per March 2026 SF DA criminal complaint (allegations pending; temporarily barred in March 2025 before regaining eligibility Oct 2025)",
+          "entity_type": "Nonprofit Grantee"
+        },
+        {
+          "entity": "Homeless Children's Network & Urban Ed Academy",
+          "role": "Nonprofit DKI/HRC grant recipients cited in Controller and DA filings",
+          "amount_note": ">$3.5M in City contracts to Homeless Children's Network (DA affidavit alleges ~$140K paid to Davis's son); $270K grant to Urban Ed Academy flagged by Controller (March 2025) for bypassed competitive scoring",
+          "entity_type": "Nonprofit Grantees"
+        },
+        {
+          "entity": "Multi-Department Dream Keeper Community Programs",
+          "role": "Legitimate housing, workforce, youth, and arts equity grants administered across SF agencies (e.g., OEWD, Arts Commission)",
+          "amount_note": "Bulk of the ~$60M/yr multi-department DKI funding supported community programs, though an Aug 2026 Controller audit of $2.1M in Arts Commission/AAACC DKI grants also flagged reporting and capacity-review gaps",
+          "entity_type": "City Departments & Community Nonprofits"
+        }
+      ],
+      "oversight_findings": [
+        "SF Controller & City Attorney Joint Audit (Sept 16, 2025) found $4.6M of $6.3M (73%) in HRC noncontract spending from July 2020 to Sept 2024 was ineligible or likely ineligible, including 93% of Prop Q purchases, split invoices circumventing the $10,000 cap, ~$31K–$38K on alcohol, luxury speaker lodging, and >=$75,000 for Davis's personal branding and ventures.",
+        "SF Controller March 11, 2025 release found HRC and OEWD disregarded competitive solicitation scores in awarding grants (including a $270,000 grant to Urban Ed Academy weeks after a $5,500 gifted portrait) and routed unauthorized DKI committee stipends through a nonprofit outside the City's financial system.",
+        "SF Ethics Commission found probable cause in Nov 2025 on 31 ethics violations against Davis involving undisclosed gifts ($39,100 cited from Collective Impact) and conflicts of interest.",
+        "SF District Attorney filed criminal charges March 30, 2026 (Court Nos. 26007118 & 26007115) following an 18-month probe with 50+ search warrants, charging Davis with 17 felonies and 2 misdemeanors and Spingola with 4 felonies (pending adjudication; both defendants are presumed innocent).",
+        "SF Controller Aug 31, 2026 audit of the Arts Commission and African American Art & Culture Complex (AAACC) flagged weak grant capacity vetting and reporting errors on $2.1M in DKI arts grants."
+      ],
+      "agency_response": "Controller Greg Wagner emphasized that while HRC's community programs delivered real benefits, spending under the former executive director was 'frivolous, unethical, and unjustifiable' and tainted legitimate equity work. Former HRC Director Sheryl Davis resigned in September 2024, denied wrongdoing, and pleaded not guilty to the March 2026 criminal charges; Collective Impact's attorneys contested the City Attorney's 2025 debarment allegations as legally unsupported and noted the organization relied on $2M in private donations to keep youth services operating. Acting HRC leadership and the Mayor's Office concurred with all 9 Controller internal-control recommendations.",
+      "reforms_status": "Substantial structural overhaul underway. In Sept 2024, the Controller dispatched accounting staff directly into HRC and suspended its Prop Q purchasing authority. Mayor Daniel Lurie cut HRC's budget by 38% (to ~$28M) and advanced the merger of HRC and the Department on the Status of Women into a consolidated Agency on Human Rights. HRC is implementing all 9 Controller audit recommendations requiring role segregation (initiator/validator/approver), mandatory purchasing training, actual-amount invoice verification, and formal food/gift-card policies.",
+      "sources": [
+        {
+          "title": "The Human Rights Commission Violated the City's Purchasing Rules and Misused Public Funds (Prop Q & Noncontract Payments Audit)",
+          "publisher": "San Francisco Office of the Controller (City Services Auditor)",
+          "date": "2025-09-16",
+          "report_id": "HRC-PROP-Q-2025",
+          "url": "https://media.api.sf.gov/documents/HRC_Prop_Q_Audit_Report_09.16.25.pdf"
+        },
+        {
+          "title": "Audit Finds the Human Rights Commission Under Former Executive Director Violated City Rules and Misused Over $4 Million of Public Funds",
+          "publisher": "San Francisco Office of the Controller & City Attorney",
+          "date": "2025-09-16",
+          "report_id": "SF-CON-2025-0916",
+          "url": "https://www.sf.gov/news-audit-finds-the-human-rights-commission-under-former-executive-director-violated-city-rules-and-misused-over-4-million-of-public-funds"
+        },
+        {
+          "title": "Controller's Office Releases Additional Information About Contracts and Grants Related to HRC and Dream Keeper Initiative",
+          "publisher": "San Francisco Office of the Controller",
+          "date": "2025-03-11",
+          "report_id": "SF-CON-2025-0311",
+          "url": "https://www.sf.gov/news--release-additional-information-contracts-grants-dwayne-jones-related-entities-following-criminal-charges"
+        },
+        {
+          "title": "Former HRC Executive Director and Former Collective Impact Executive Director Charged With Multiple Felonies",
+          "publisher": "San Francisco District Attorney's Office",
+          "date": "2026-03-30",
+          "report_id": "26007118",
+          "url": "https://sfdistrictattorney.org/former-hrc-executive-director-and-former-collective-impact-executive-director-charged-with-multiple-felonies-in-connection-to-financial-conflicts-of-interest-and-misappropriation-of-public-funds/"
+        },
+        {
+          "title": "Clearer Expectations and Communication Are Key to a Stronger Arts Commission Grant Program (AAACC / $2.1M DKI Funds Audit)",
+          "publisher": "San Francisco Office of the Controller (City Services Auditor)",
+          "date": "2026-08-31",
+          "report_id": "SF-ARTS-AAACC-2026",
+          "url": "https://media.api.sf.gov/documents/Arts_Commission_-_AAACC_Audit_Final_Report_08.31.26.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sfusd-empowersf-payroll-failure",
+      "title": "San Francisco Unified School District (SFUSD) EMPowerSF Payroll System Failure",
+      "short_title": "SFUSD EMPowerSF Payroll",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Scrapped IT System & Cost Overrun",
+      "agency": "San Francisco Unified School District (SFUSD)",
+      "amount_low_usd": 34000000,
+      "amount_high_usd": 55000000,
+      "amount_display": "$34M–$35M spent on scrapped EMPowerSF system ($13.7M initial rollout) + $20M Frontline replacement ($54M–$55M combined)",
+      "amount_basis": "Low bound ($34M) reflects documented total cost of the scrapped EMPowerSF payroll platform including initial ~$13.7M contract plus emergency stabilization/consulting fixes; high bound ($55M) includes the $20M replacement ERP/payroll contract with Frontline Education launched July 2025 (+$2M/yr operating cost).",
+      "original_estimate_usd": 13700000,
+      "recovered_usd": null,
+      "timeframe": "January 2022 – August 2026 (scrapped July 2025; FCMAT follow-up audit Aug 2026)",
+      "region": "San Francisco City & County",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Local school-district IT failure parallel to—but financially distinct from—the state's scrapped $254M MyCalPAYS payroll system (ca-mycalpays-scrapped-and-csps).",
+      "source_dossier": "04_county_regional_audits",
+      "summary": "In January 2022, San Francisco Unified School District (SFUSD) launched EMPowerSF, a custom-built payroll and HR platform developed by Infosys on an SAP foundation at an initial cost of roughly $13.7 million. Because the contract neither held Infosys responsible for data migration from legacy systems nor required the vendor to remedy post-launch errors under its fixed fee, the rollout collapsed immediately: an estimated 3,000+ teachers and staff experienced missing paychecks, overpayments, botched retirement deductions, and erroneous leave accruals. SFUSD declared a payroll state of emergency in November 2022, paid millions in additional fees to Infosys and no-bid stabilization consultants Alvarez & Marsal (pushing total EMPowerSF spending to $34M–$35M), and ultimately scrapped the system in July 2025 in favor of a $20 million Frontline Education replacement ($54M–$55M combined). Even after replacement, early Frontline runs triggered a state labor complaint affecting 100+ educators (97% initial accuracy), and an August 13, 2026 FCMAT Fiscal Health Risk Analysis flagged repeat unresolved audit findings on payroll controls, bank-change security, and year-end closing.",
+      "where_money_went": [
+        {
+          "entity": "Infosys Limited (EMPowerSF Systems Integrator)",
+          "role": "Primary vendor hired to build custom EMPowerSF payroll/HR system on SAP software",
+          "amount_note": "~$13.7M initial rollout plus millions in post-launch contract amendments (e.g., $2.7M June 2022 extension) because original contract did not obligate vendor to fix errors or migrate legacy data",
+          "entity_type": "Private Contractor"
+        },
+        {
+          "entity": "Alvarez & Marsal & Robert Half (Emergency Stabilization)",
+          "role": "No-bid management consultants and temporary payroll specialists staffing a 60-person Payroll Command Center",
+          "amount_note": "Multi-million-dollar emergency stabilization and claims-audit contracts pushing cumulative EMPowerSF cost to $34M–$35M before abandonment",
+          "entity_type": "Private Contractors"
+        },
+        {
+          "entity": "Frontline Education (Replacement ERP/Payroll Vendor)",
+          "role": "Replacement K–12 HR, finance, and payroll software provider launched July 1, 2025",
+          "amount_note": "$20M implementation cost plus ~$2M/yr ongoing management fees",
+          "entity_type": "Private Contractor"
+        },
+        {
+          "entity": "SFUSD Employees & Union Settlement Claims",
+          "role": "3,000+ affected teachers, paraprofessionals, and classified staff owed back pay, interest, and late-fee reimbursements",
+          "amount_note": "Over 1,200 formal payroll claims audited in 2023; labor agreements required interest on late pay and late-fee reimbursement",
+          "entity_type": "Public Employees"
+        }
+      ],
+      "oversight_findings": [
+        "SF Standard and Mission Local contract reviews (2022–2023) documented that SFUSD's original EMPowerSF agreement placed legacy data migration on understaffed district personnel and omitted contractual obligations for Infosys to remediate launch defects.",
+        "2022–2023 San Francisco Civil Grand Jury report 'Not Making the Grade' (June 16, 2023) found SFUSD failed to track basic HR, credentialing, and payroll staffing data, was frequently non-responsive during investigation, and suffered compounded staffing disruptions from EMPowerSF.",
+        "In Sept 2024, SFUSD disclosed ~350 teachers lacked active credentials on file—describing the gap as 'a symptom of the ongoing challenges' tied to EMPowerSF—prompting Mayor London Breed to deploy a city School Stabilization Team backed by $8.4M.",
+        "FCMAT Fiscal Health Risk Analysis (Aug 13, 2026) confirmed SFUSD transitioned to its new ERP/payroll system in FY 2025–26, but found repeat unresolved audit weaknesses across three consecutive annual audits in payroll-related controls, payroll bank-information changes, internal audit capacity, and year-end financial closing (plus $1.31M in questioned LCFF costs under appeal)."
+      ],
+      "agency_response": "SFUSD leadership acknowledged severe preparation and staffing failures—declaring a Payroll State of Emergency in November 2022 and launching a 60-person Command Center—while initially attributing rollout defects to internal readiness rather than faulting Infosys. In May 2024 and August 2025, district and Board of Education leaders emphasized that they had centralized staffing controls, scrapped EMPowerSF for an off-the-shelf K–12 platform (Frontline Education), and achieved >97% paycheck accuracy on initial 2025 runs while working to resolve remaining union-flagged errors and FCMAT audit findings.",
+      "reforms_status": "EMPowerSF retired and replaced by Frontline Education in July 2025, but internal-control remediation remains ongoing. SFUSD centralized position control, eliminated vacant positions under a fiscal stabilization plan, and remained under California Department of Education / county fiscal oversight and FCMAT monitoring through August 2026 as it works to clear repeat payroll-control and year-end closing audit findings.",
+      "sources": [
+        {
+          "title": "SFUSD Superintendent Declares Payroll State of Emergency Over EMPowerSF Issues",
+          "publisher": "San Francisco Unified School District",
+          "date": "2022-11-07",
+          "report_id": "SFUSD-2022-1107",
+          "url": "https://www.sfusd.edu/about-sfusd/sfusd-news/press-releases/2022-11-07-sfusd-superintendent-declares-payroll-state-emergency-over-empowersf-issues"
+        },
+        {
+          "title": "SF Board of Education Approves Expanded Services to Expedite Stabilization of SFUSD Payroll System (Alvarez & Marsal / Infosys)",
+          "publisher": "San Francisco Unified School District",
+          "date": "2022-12-08",
+          "report_id": "SFUSD-2022-1208",
+          "url": "https://www.sfusd.edu/about-sfusd/sfusd-news/press-releases/2022-12-08-sf-board-education-approves-expanded-services-expedite-stabilization-sfusd-payroll-system"
+        },
+        {
+          "title": "2022–2023 Civil Grand Jury Report Press Release: SFUSD Teacher Staffing 'Not Making the Grade' & Superintendent Response",
+          "publisher": "San Francisco Civil Grand Jury / SF.gov",
+          "date": "2023-06-16",
+          "report_id": "SFCGJ-2022-23",
+          "url": "https://media.api.sf.gov/documents/Teachers_Cert_Report_Press_Release.pdf"
+        },
+        {
+          "title": "San Francisco Unified School District Fiscal Health Risk Analysis (FHRA)",
+          "publisher": "Fiscal Crisis and Management Assistance Team (FCMAT)",
+          "date": "2026-08-13",
+          "report_id": "SFUSD-FHRA-2026",
+          "url": "https://www.fcmat.org/PublicationsReports/San%20Francisco%20USD%20FHRA%20final%208.13.2026.pdf"
+        },
+        {
+          "title": "SFUSD Continues Serious Budget Corrective Actions (Transition to New ERP & FCMAT Response)",
+          "publisher": "San Francisco Unified School District",
+          "date": "2024-05-03",
+          "report_id": "SFUSD-2024-0503",
+          "url": "https://www.sfusd.edu/about-sfusd/sfusd-news/press-releases/2024-05-03-sfusd-continues-serious-budget-corrective-actions"
+        }
+      ]
+    },
+    {
+      "id": "sd-101-ash-street-scandal",
+      "title": "San Diego 101 Ash Street & Civic Center Plaza Lease-to-Own Real Estate Scandal",
+      "short_title": "San Diego 101 Ash Street",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Procurement Failure & Conflict-of-Interest Plea",
+      "agency": "City of San Diego (Real Estate Assets Department)",
+      "amount_low_usd": 86000000,
+      "amount_high_usd": 132000000,
+      "amount_display": "$132M July 2022 lease-buyout settlement ($86M 101 Ash St. + $46M Civic Center Plaza); $16.85M recovered ($9.4M Hughes restitution + $7.45M Cisterra profit return)",
+      "amount_basis": "Low bound ($86M) reflects the 101 Ash Street buyout portion alone (excluding years of prior rent, botched renovation, and legal/carrying costs); high bound ($132M) reflects the combined July 2022 settlement buyout of both 101 Ash Street ($86M) and Civic Center Plaza ($46M), part of >$230M in building acquisitions audited by the City Auditor.",
+      "original_estimate_usd": 72000000,
+      "recovered_usd": 16850000,
+      "timeframe": "January 2017 – December 2026 (evacuated Jan 2020; $132M buyout July 2022; Hughes guilty plea March 2023; adaptive-reuse escrow closed Dec 22, 2026)",
+      "region": "San Diego County & City",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Strictly municipal City of San Diego real-estate procurement scandal; zero overlap with state General Fund or federal grant totals.",
+      "source_dossier": "04_county_regional_audits",
+      "summary": "In January 2017, the City of San Diego entered a 20-year lease-to-own deal for the 19-story downtown office tower at 101 Ash Street without an independent building inspection or accurate renovation estimate, despite staff assurances that the building was move-in ready. After spending tens of millions on rent and a botched remodel that triggered major asbestos violations, the City evacuated employees in early 2020 and left the tower vacant for over six years. A July 2021 City Auditor report (OCA-22-002) covering >$230 million in building acquisitions documented skipped due diligence and misrepresented costs to the City Council. Subsequent investigations revealed that Jason Hughes—presented as an unpaid volunteer real estate adviser to the City—had secretly collected $9.4 million in fees from developer Cisterra Development on the 101 Ash and Civic Center Plaza transactions. In July 2022, the City Council approved a $132 million buyout settlement ($86M for 101 Ash, $46M for Civic Center Plaza; Cisterra returned $7.45M in 101 Ash net profit while keeping ~$6.2M on CCP) over City Attorney Mara Elliott's objection. On March 23, 2023, Hughes pleaded guilty to a misdemeanor conflict-of-interest violation (Gov. Code §1090) and paid $9.4 million in restitution. On December 22, 2026, San Diego closed escrow on a 60-year ground lease transferring 101 Ash Street to 101 Ash Venture LP for conversion into 249 affordable homes.",
+      "where_money_went": [
+        {
+          "entity": "Cisterra Development & Lender CGA Capital",
+          "role": "Landlord/developer and financing lender on the 2017 lease-to-own transactions for 101 Ash Street and Civic Center Plaza",
+          "amount_note": "Received $132M July 2022 buyout ($86M 101 Ash + $46M CCP) plus prior rent; Cisterra returned ~$7.45M net profit on 101 Ash (retained ~$6.2M on CCP); lenders waived ~$11.7M prepayment penalties",
+          "entity_type": "Private Developer & Lender"
+        },
+        {
+          "entity": "Jason Hughes / Hughes Marino Inc.",
+          "role": "Commercial real estate broker acting as City adviser while collecting undisclosed developer fees",
+          "amount_note": "Collected $9.4M secretly from Cisterra across 101 Ash and CCP; disgorged full $9.4M in restitution to City upon March 23, 2023 misdemeanor §1090 guilty plea",
+          "entity_type": "Convicted Individual / Private Brokerage"
+        },
+        {
+          "entity": "Asbestos Abatement, Remodel Contractors, Carrying & Outside Legal Costs",
+          "role": "Botched 2018–2019 interior remodel, multi-year vacancy security/maintenance, personal-injury defense, and outside counsel",
+          "amount_note": "Tens of millions in sunk remodel, lease payments before Sept 2020 halt, and multi-year maintenance/legal expenses borne by San Diego taxpayers",
+          "entity_type": "Private Contractors & Legal Counsel"
+        }
+      ],
+      "oversight_findings": [
+        "San Diego Office of the City Auditor Report OCA-22-002 (July 2021) audited >$230M in City building acquisitions since 2015 and found severe policy gaps caused staff to skip independent appraisals, building condition assessments, and asbestos testing while omitting or misrepresenting material cost facts to City Council.",
+        "San Diego City Attorney Report RC-2022-2 (June 20, 2022) formally opposed the $132M buyout settlement, warning it left taxpayers absorbing asbestos remediation/litigation liabilities and allowed Cisterra to retain ~$6.2M in Civic Center Plaza profits despite alleged Gov. Code §1090 taint.",
+        "San Diego County District Attorney Summer Stephan criminally charged Jason Hughes on March 23, 2023; Hughes pleaded guilty to a misdemeanor conflict-of-interest count (Gov. Code §1090) and paid $9.4M in full disgorgement/restitution to the City.",
+        "City Auditor follow-up (June 24, 2022) noted none of OCA-22-002's 10 recommendations were yet fully implemented into Council Policy at the time of settlement, prompting formal codification efforts afterward."
+      ],
+      "agency_response": "Mayor Todd Gloria defended the July 2022 $132M buyout after 18 months of mediation as the 'best business option available' to cap litigation risk, gain site control over the Downtown Civic Core, and allow criminal accountability against Hughes to proceed—calling the subsequent December 2026 adaptive-reuse transfer 'turning the page.' Former Mayor Kevin Faulconer noted the deals were reviewed across city branches prior to enactment and voiced support for the City Auditor's independent due-diligence recommendations. Hughes's attorneys contended senior officials had verbally acknowledged his compensation years earlier, while settling all civil and criminal claims for $9.4M to avoid protracted trial.",
+      "reforms_status": "Real-estate procurement policies strengthened and vacant asset finally transferred for redevelopment. San Diego moved to implement OCA-22-002's 10 recommendations—requiring written consultant contracts, conflict-of-interest disclosures, independent appraisals, building/asbestos condition reports, Independent Budget Analyst review prior to Council votes, and municipal-code accountability for accurate staff representations. Following Council Resolution R-316407 (July 2025), the City closed escrow on December 22, 2026 transferring 101 Ash Street to 101 Ash Venture LP under a 60-year ground lease (backed by a $73.1M HUD loan, tax credits, and $6M San Diego Foundation loan) to convert the tower into 249 affordable apartments ('107 Ash St.'), relieving ongoing municipal carrying costs.",
+      "sources": [
+        {
+          "title": "Performance Audit of the City's Major Building Acquisition Process (Report OCA-22-002)",
+          "publisher": "City of San Diego Office of the City Auditor",
+          "date": "2021-07-01",
+          "report_id": "OCA-22-002",
+          "url": "https://www.sandiego.gov/sites/default/files/22-002_building_acquisition_process.pdf"
+        },
+        {
+          "title": "City Attorney Report RC-2022-2: Proposed Settlement Agreement Regarding 101 Ash Street and Civic Center Plaza",
+          "publisher": "San Diego City Attorney's Office",
+          "date": "2022-06-20",
+          "report_id": "RC-2022-2",
+          "url": "https://www.sandiego.gov/sites/default/files/6-city-attorney-report-rc-2022-2.pdf"
+        },
+        {
+          "title": "City Council Approves Legal Settlement on 101 Ash Street, Civic Center Plaza ($132M Buyout)",
+          "publisher": "Office of the Mayor, City of San Diego",
+          "date": "2022-07-26",
+          "report_id": "SD-MAYOR-2022-0726",
+          "url": "https://www.sandiego.gov/mayor/city-council-approves-legal-settlement-101-ash-street-civic-center-plaza"
+        },
+        {
+          "title": "DA Files Criminal Charge in 101 Ash St. Case (Jason Hughes Pleads Guilty & Agrees to $9.4M Restitution)",
+          "publisher": "San Diego County District Attorney's Office",
+          "date": "2023-03-23",
+          "report_id": "SDCDA-2023-0323",
+          "url": "https://danewscenter.com/news/da-files-criminal-charge-in-101-ash-st-case/"
+        },
+        {
+          "title": "City of San Diego Advances Plan to Transform 101 Ash St. Building into 100% Affordable Housing (Resolution R-316407)",
+          "publisher": "City of San Diego (Inside San Diego)",
+          "date": "2025-07-29",
+          "report_id": "R-316407",
+          "url": "https://www.insidesandiego.org/city-san-diego-advances-plan-transform-101-ash-st-building-100-affordable-housing"
+        },
+        {
+          "title": "San Diego Closes Escrow Turning Over Vacant 101 Ash Street Building for 249-Unit Affordable Housing Conversion",
+          "publisher": "Patch / City News Service",
+          "date": "2026-12-22",
+          "report_id": "",
+          "url": "https://patch.com/california/san-diego/developer-will-pave-way-affordable-housing-childcare-businesses-101-ash-street"
+        }
+      ]
+    },
+    {
+      "id": "oc-caloptima-state-audit",
+      "title": "Orange County CalOptima Health Medi-Cal Surplus Reserves & Executive Governance Audit",
+      "short_title": "OC CalOptima Oversight Audit",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Unspent Surplus & Governance Gaps",
+      "agency": "CalOptima Health (Orange County Health Authority)",
+      "amount_low_usd": 526200000,
+      "amount_high_usd": 675000000,
+      "amount_display": "$675M unspent Medi-Cal surplus above $570M prudent reserve (out of $1.2B unrestricted funds; $90M unused IGT); $526.2M subsequently committed to provider rates through Dec 2026",
+      "amount_basis": "High bound ($675M) reflects CalOptima's unallocated surplus funds above its board-designated prudent reserve ($570M) as of June 30, 2022 per CA State Auditor Report 2022-112 ($740 per member); low bound ($526.2M) reflects the audited multi-year provider-reimbursement commitment ($210.5M FY 2024–25 + $315.7M through Dec 2026) verified by the State Auditor in 2024.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "FY 2017–18 to December 2026 (CSA Report 2022-112 May 2023; 1-year follow-up May 2024; rate augmentations through Dec 2026)",
+      "region": "Orange County",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "CalOptima is funded ~91% via combined state/federal DHCS Medi-Cal capitation payments (~$4.0B–$4.2B/yr); its surplus funds are part of the statewide Medi-Cal ecosystem and do not represent criminal fraud.",
+      "source_dossier": "04_county_regional_audits",
+      "summary": "In May 2023, California State Auditor Report 2022-112 examined CalOptima Health—Orange County's sole Medi-Cal managed care plan serving ~938,000 members with a ~$4.0B annual budget—and concluded the agency had accumulated excessive unspent surplus funds while failing to follow best practices in executive hiring and program monitoring. As of June 30, 2022, CalOptima held over $1.2 billion in unrestricted funds (3.5 months of revenue): $570 million in prudent board-designated reserves plus $675 million in excess surplus ($740 per member), despite an Orange County ordinance requiring surplus funds to be spent expanding access, improving benefits, or augmenting provider rates. CalOptima had also retained ~30% of Intergovernmental Transfer (IGT) funds—far above peer plans—leaving $90 million in unused IGT funds, and had spent only $34 million of $100 million authorized for Homeless Health Initiatives over three years without consistent outcome monitoring. In governance, the auditor found CalOptima bypassed HR hiring processes for 3 of 6 executives reviewed, skipped promised national CEO searches twice, and flagged a potential state conflict-of-interest violation (Gov. Code §1090) when a former board member became CEO. Following audit pressure, CalOptima amended its reserve policy in May 2024 and committed $526.2 million in surplus funds ($210.5M in FY 2024–25 and up to $315.7M through December 2026) to Medi-Cal provider rate increases, earning a 'Fully Implemented' rating on core reserve recommendations.",
+      "where_money_went": [
+        {
+          "entity": "CalOptima Health Unrestricted Surplus & Reserve Investment Accounts",
+          "role": "Accumulated unspent Medi-Cal capitation margins, COVID-era enrollment windfalls, investment income, and retained IGT shares",
+          "amount_note": "$1.25B total unrestricted net position as of June 2022 ($570M board-designated prudent reserve + $675M excess surplus; surged from <$29M surplus in June 2017)",
+          "entity_type": "Public Agency Reserves"
+        },
+        {
+          "entity": "Intergovernmental Transfer (IGT) Funding Partners & Homeless Health Initiatives",
+          "role": "UCI Medical Center, First 5 OC, OC Health Care Agency, Orange/Newport Beach Fire Depts & homeless health providers",
+          "amount_note": "$90M unused IGT funds as of June 2022 (historical 30% retention later cut to 2%); only $34M of $100M Homeless Health Initiatives authorization spent over 3 years",
+          "entity_type": "Local Public Partners & Healthcare Providers"
+        },
+        {
+          "entity": "Orange County Medi-Cal Physicians, Clinics & Hospitals (Post-Audit Reallocation)",
+          "role": "Network of 1,500+ primary care physicians and 9,200+ specialists receiving post-audit provider rate augmentations",
+          "amount_note": "$526.2M multi-year surplus allocation approved in June 2024 ($210.5M FY 2024–25 + up to $315.7M through Dec 2026)",
+          "entity_type": "Healthcare Providers"
+        }
+      ],
+      "oversight_findings": [
+        "California State Auditor Report 2022-112 (May 2, 2023) found CalOptima held $675M in unrestricted surplus funds above its $570M prudent reserve as of June 2022 (total 3.5 months of revenue vs. 1.4–2.0 month policy)—violating Orange County ordinance requiring surplus funds be used to expand access, improve benefits, or boost provider reimbursement.",
+        "CalOptima historically retained ~30% of IGT federal-match funds (substantially above comparable Medi-Cal plans), leaving $90M unspent as of June 2022, and failed to consistently track outcomes for its Homeless Health Initiatives.",
+        "CalOptima had higher executive turnover than peer plans, lacked a written executive hiring policy, failed to follow HR hiring procedures for 3 of 6 executives reviewed (including skipping national searches for two consecutive CEOs), and entered a CEO employment contract with a former board member that may have violated state conflict-of-interest law.",
+        "CSA 6-month follow-up (April 2024) noted CalOptima's whistleblower/non-retaliation survey initially omitted contractors and failed to ask whether staff felt comfortable reporting misconduct, though its Fraud, Waste, and Abuse (FWA) reporting policy was verified fully implemented within 60 days."
+      ],
+      "agency_response": "CalOptima Health concurred or partially concurred with each finding while arguing the audit's June 2022 cutoff did not reflect accelerated allocations under CEO Michael Hunn (who later announced his retirement in January 2026). Management initially maintained that rapidly drawing down all funds above a 2-month threshold was not fiscally prudent, then worked with its board in May–June 2024 to update its reserve policy (to 2.5–3.0 months plus tangible net equity) and allocate ~90% of unallocated surplus (~$526.2M) to Medi-Cal provider rate increases.",
+      "reforms_status": "Core financial and FWA recommendations verified 'Fully Implemented' by the State Auditor at the 1-year mark (May 2024). CalOptima adopted an annual board surplus-review policy, reduced IGT retention to 2%, established written executive hiring standards, updated FWA procedures, and committed $210.5M (FY 2024–25) plus up to $315.7M (through Dec 2026) from surplus funds to boost Medi-Cal provider reimbursement across Orange County.",
+      "sources": [
+        {
+          "title": "Report 2022-112: CalOptima Health — It Has Accumulated Excessive Surplus Funds and Made Questionable Hiring Decisions",
+          "publisher": "California State Auditor",
+          "date": "2023-05-02",
+          "report_id": "2022-112",
+          "url": "https://information.auditor.ca.gov/reports/2022-112/index.html"
+        },
+        {
+          "title": "Report 2022-112 All Recommendation Responses & 1-Year State Auditor Assessments ($526.2M Surplus Provider-Rate Commitment)",
+          "publisher": "California State Auditor",
+          "date": "2024-05-02",
+          "report_id": "2022-112",
+          "url": "https://information.auditor.ca.gov/reports/responses/2022-112/all"
+        },
+        {
+          "title": "CalOptima Health Announces Implementation of State Audit Recommendations",
+          "publisher": "CalOptima Health",
+          "date": "2023-05-02",
+          "report_id": "CALOPT-2023-0502",
+          "url": "https://www.caloptima.org/en/about-us/press-releases/caloptima-health-announces-implementation-of-state-audit-recommendations"
+        },
+        {
+          "title": "CalOptima Health Announces Retirement of Chief Executive Officer Michael Hunn",
+          "publisher": "CalOptima Health",
+          "date": "2026-01-22",
+          "report_id": "CALOPT-2026-0122",
+          "url": "https://www.caloptima.org/en/about-us/press-releases/caloptima-health-announces-retirement-of-chief-executive-officer-michael-hunn"
+        }
+      ]
+    },
+    {
+      "id": "la-measure-a-metro-capital-overruns",
+      "title": "Los Angeles County Measure A Permanent Sales Tax & LA Metro Rail Capital Cost Escalations",
+      "short_title": "LA Measure A & Metro Escalations",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Capital Cost Escalation & Local Tax Oversight",
+      "agency": "Los Angeles County Metropolitan Transportation Authority (LA Metro) & County of Los Angeles / LACAHSA",
+      "amount_low_usd": 1800000000,
+      "amount_high_usd": 14200000000,
+      "amount_display": "$1.8B+ D Line LOP cost growth ($9.7B–$10.0B+ total across 3 sections) & $14.2B Sepulveda heavy-rail funding gap ($24.2B est. vs. $10B Measure M); separate $1.0B–$1.1B/yr permanent Measure A housing/homelessness tax",
+      "amount_basis": "Low bound ($1.8B) reflects documented D Line Extension Life-of-Project cost escalations from original section baselines (~$8.2B earlier 3-section budget / $4.2B 2008 est. → ~$9.7B–$10.0B+ excl./incl. financing, including $580M Section 1 increases + $430M Section 2 increases through Nov 2026); high bound ($14.2B) reflects the preliminary funding gap on LA Metro's Sepulveda Transit Corridor Alternative 5 ($24.2B Jan 2026 estimate vs. ~$10B available Measure M funding). Measure A's ~$1.0B–$1.1B/yr sales tax is a dedicated local revenue stream tracked alongside LAHSA/Prop HHH for oversight rather than a capital overrun.",
+      "original_estimate_usd": 8200000000,
+      "recovered_usd": null,
+      "timeframe": "2014 – December 2026 (Measure A effective April 1, 2025; D Line Sec. 1 opened May 8, 2026; Sec. 2 +$296M Nov 2026; Sepulveda LPA Jan 2026)",
+      "region": "Los Angeles County & City",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Measure A (~$1.0B–$1.1B/yr) repealed and replaced LA County's 0.25% Measure H tax early on April 1, 2025 and funds county/city/LACAHSA homelessness and housing programs that intersect with la-lahsa-oversight-breakdown; LA Metro transit capital overruns are funded by Measure R, Measure M, Prop A, and federal FTA New Starts grants.",
+      "source_dossier": "04_county_regional_audits",
+      "summary": "Los Angeles County voters and taxpayers now underwrite two of the largest local tax-funded capital and social-service pipelines in the nation—both under intense fiscal-oversight scrutiny in 2025–2026. On the transit side, LA Metro's flagship 9-mile D (Purple) Line Subway Extension—estimated at $4.2B in 2008 dollars and ~$8.2B across earlier section baselines—has climbed to $9.7B–$10.0B+ in Life-of-Project (LOP) costs: Section 1 grew from $2.77B (2014) to $3.35B ($3.9B with financing, opening May 8, 2026 after a $225M May 2024 claim settlement with Skanska Traylor Shea), Section 2 rose from $2.44B (2017) to $2.57B (2023) and a proposed $296M increase in November 2026 to $2.87B (incl. a $151M contractor delay-claim settlement, slipping opening to Fall 2027), and Section 3 sits at $3.2B excluding $387.4M financing. Meanwhile, on January 22, 2026, the Metro Board selected heavy-rail Alternative 5 for the Sepulveda Transit Corridor at a preliminary $24.2 billion estimate—more than double the ~$10 billion programmed in Measure M. Concurrently, LA County voters passed Measure A in November 2024 (effective April 1, 2025), replacing the expiring 0.25% Measure H tax with a permanent 0.50% countywide sales tax generating ~$1.0B–$1.1B annually across LA County, cities, LACDA, and the new Los Angeles County Affordable Housing Solutions Agency (LACAHSA) with statutory performance metrics designed to avoid LAHSA's prior tracking breakdowns.",
+      "where_money_went": [
+        {
+          "entity": "Skanska Traylor Shea Joint Venture (D Line Section 1)",
+          "role": "Design-build contractor for 3.92-mile Wilshire/Western to Wilshire/La Cienega subway (opened May 8, 2026)",
+          "amount_note": "Section 1 LOP rose from $2.77B (July 2014) to $3.35B (May 2024; $3.9B incl. finance charges), including $225M May 2024 increase settling 33 unresolved change requests",
+          "entity_type": "Private Contractor"
+        },
+        {
+          "entity": "Tutor Perini / O&G Joint Venture & Hyundai Rotem (D Line Section 2 & Railcars)",
+          "role": "Design-build contractor for 2.59-mile Beverly Hills–Century City subway segment and HR5000 railcar manufacturer",
+          "amount_note": "Section 2 LOP rose from $2.44B (Jan 2017) to $2.57B (July 2023) and $2.87B proposed Nov 2026 (+$296M, incl. $151M delay-claim settlement, $100M seismic lining, $35M Beverly Hills oil-well tunneling)",
+          "entity_type": "Private Contractors"
+        },
+        {
+          "entity": "LA County, 88 Cities/COGs, LACDA & LACAHSA (Measure A Recipients)",
+          "role": "Public agencies administering ~$1.0B–$1.1B/yr in permanent 0.50% Measure A homelessness, prevention, and affordable housing funds",
+          "amount_note": "Effective April 1, 2025; LACAHSA adopted FY 2025–26 & FY 2026–27 expenditure plans and NOFAs leveraging Measure A revenue for affordable housing construction and renter protection",
+          "entity_type": "Local Government & Housing Authorities"
+        }
+      ],
+      "oversight_findings": [
+        "LA Metro Board Report 2026-0591 (Nov 2026) documented that D Line Section 2 unallocated contingency fell to $6.74M (below Metro's 3% reserve floor) after $473M in drawdowns ($265.1M undefined scope, $127.7M professional services, $80.2M third-party requirements), requiring a $296M LOP increase (+17.6% over 2017 baseline) funded by swapping Measure R funds from Division 20 rail yard.",
+        "LA Metro June 2026 Section 1 Status Report showed total current budget at $3.9B (vs. $3.1B original 2014 LOP + finance charges), opening roughly three years past the original 2023 target.",
+        "LA Metro January 2026 Sepulveda Transit Corridor Locally Preferred Alternative (Alternative 5 heavy rail) carries a $24.2B preliminary capital estimate against ~$10B in Measure M funding, illustrating acute megaproject escalation risks prior to final engineering.",
+        "LA Metro Office of the Inspector General (OIG) conducts ongoing Construction Change Order Spot Checks (e.g., Board Report 2025-1030, Oct 2025) and benchmarks Regional Connector (28% change-order growth) while scrutinizing CEO-delegated change orders above $500K.",
+        "Measure A (Nov 2024) expanded LA County's sales tax indefinitely to ~$1.1B/yr via simple-majority citizen initiative; county officials and LACAHSA face intense oversight expectations following LAHSA's 2025–2026 collapse to enforce Measure A's five statutory accountability metrics."
+      ],
+      "agency_response": "LA Metro executives emphasized that D Line Section 2's ~18% cost growth over its 2017 baseline compares favorably to a 2020 FTA national benchmark showing heavy-rail projects averaged 42% cost growth, cited extreme Wilshire Corridor geotechnical conditions (tar sands, methane zones, abandoned Beverly Hills oil wells, and upgraded seismic linings), and noted Section 1 successfully opened May 8, 2026 ahead of the 2028 Olympics. LA County Supervisors and LACAHSA emphasized that Measure A embeds mandatory public performance metrics, independent audits, and direct county/city governance to remedy prior LAHSA oversight gaps.",
+      "reforms_status": "Active cost-control and governance reforms underway. In February 2025, the LA Metro Board adopted Motion 2025-0149 directing the CEO to establish a standardized USDOT-aligned cost-benefit analysis framework for all capital projects, alongside alternative-delivery (CM/GC & progressive design-build) procurement reforms tracked in the FY 2026 Annual Program Evaluation. On homelessness funding, Measure A took effect April 1, 2025 with LACAHSA publishing public FY 2025–26 and FY 2026–27 expenditure plans while LA County transitions direct homelessness contracting away from LAHSA.",
+      "sources": [
+        {
+          "title": "Purple (D Line) Extension Project Section 1 Monthly Status Report (June 2026)",
+          "publisher": "LA Metro",
+          "date": "2026-06-01",
+          "report_id": "WPLE1-2026-06",
+          "url": "https://libraryarchives.metro.net/DPGTL/StatusReports/2026-06-westside-purple-line-extension-section-1.pdf"
+        },
+        {
+          "title": "LA Metro Seeks $296 Million More for D Line Section 2 to Century City (Citing Metro Board Report 2026-0591)",
+          "publisher": "Railway Supply (citing LA Metro Board Report 2026-0591)",
+          "date": "2026-11-24",
+          "report_id": "2026-0591",
+          "url": "https://www.railway.supply/la-metro-seeks-296-million-more-for-d-line-section-2-to-century-city/"
+        },
+        {
+          "title": "FY 2026 Program Management Annual Program Evaluation (Motion 2025-0149 Cost-Benefit Analysis & Alternative Delivery)",
+          "publisher": "LA Metro",
+          "date": "2025-06-01",
+          "report_id": "2025-0174",
+          "url": "https://libraryarchives.metro.net/DB_Attachments/2025-0174%20Fiscal%20Year%202026%20Program%20Management%20Annual%20Program%20Evaluation.pdf"
+        },
+        {
+          "title": "In Major Step Forward for Sepulveda Transit Corridor Project, Metro Board Selects Heavy Rail as Locally Preferred Alternative ($24.2B Preliminary Cost)",
+          "publisher": "LA Metro (The Source)",
+          "date": "2026-01-23",
+          "report_id": "STC-LPA-2026",
+          "url": "https://thesource.metro.net/in-major-step-forward-for-sepulveda-transit-corridor-project-metro-board-selects-a-route-and-heavy-rail-as-locally-preferred-alternative/"
+        },
+        {
+          "title": "Measure A Resource Hub & Ordinance Facts (April 1, 2025 Effective Date)",
+          "publisher": "Los Angeles County Homeless Initiative",
+          "date": "2024-11-14",
+          "report_id": "MEASURE-A",
+          "url": "https://homeless.lacounty.gov/news/the-facts-about-measure-a/"
+        },
+        {
+          "title": "LACAHSA FY 2026–27 Adopted Expenditure Plan & Agency Strategy",
+          "publisher": "Los Angeles County Affordable Housing Solutions Agency (LACAHSA)",
+          "date": "2026-03-11",
+          "report_id": "LACAHSA-FY26-27",
+          "url": "https://lacahsa.gov/wp-content/uploads/2026/03/LACAHSA-FY26-27-Expenditure-Plan-ADOPTED.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sandag-transnet-toll-road-audit",
+      "title": "SANDAG SR-125 Toll Road Billing Failure & TransNet Financial Oversight Audits",
+      "short_title": "SANDAG Toll & TransNet Audits",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Toll IT Failure & Governance Mismanagement",
+      "agency": "San Diego Association of Governments (SANDAG)",
+      "amount_low_usd": 33500000,
+      "amount_high_usd": 35500000,
+      "amount_display": "$33.5M emergency back-office toll replacement (Deloitte/A-to-Be $28.7M + $4.8M consulting/transition) + ~$2M direct SR-125 misbilling/write-offs; ongoing TransNet shortfall & 229 OIPA audit recommendations",
+      "amount_basis": "Low bound ($33.5M) reflects SANDAG's Jan 2024 Board-reported replacement costs for the failed ETAN SR-125 toll back-office system ($28.7M Deloitte/A-to-Be + $3.0M Fagan Consulting + $1.8M ETAN/HNTB transition); high bound ($35.5M) adds the ~$2M direct financial loss identified in OIPA's March 2024 investigation. Distinct from the multi-billion-dollar TransNet sales-tax capital program ($2.4B FY19–FY23).",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "June 2022 – August 2026 (OIPA SR-125 reports March & Oct 2024; TransNet audit May 2024; OIPA CAP status report Aug 2026)",
+      "region": "San Diego County & City",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Regional San Diego County transportation/tolling authority funded by TransNet half-cent sales tax, SR-125 tolls ($50.4M/yr revenue), and state/federal transit grants; zero overlap with other cases in this dataset.",
+      "source_dossier": "04_county_regional_audits",
+      "summary": "In March and October 2024, SANDAG's Office of the Independent Performance Auditor (OIPA), led by Independent Performance Auditor Courtney Ruby, uncovered severe executive governance and IT-procurement failures in SANDAG's State Route 125 (South Bay Expressway) toll-collection system. Contractor ETAN Tolling Technologies launched an incomplete back-office software platform on June 6, 2022 that immediately mischarged motorists and produced unreliable financial statements. Although oversight consultant HNTB stopped recommending approval of ETAN's invoices in July 2022, SANDAG executives continued paying contractors and withheld the crisis from the Board of Directors for over 15 months (until October 2023)—costing roughly $2 million in direct losses, triggering a whistleblower wrongful-termination lawsuit by former finance director Lauren Warrem, and prompting a U.S. Department of Justice inquiry (OIPA found gross mismanagement rather than criminal fraud). When SANDAG rushed into a $28.7 million sole-source replacement contract with Deloitte and A-to-Be in early 2024 ($33.5M total with Fagan Consulting and transition support), OIPA's October 2024 follow-up audit found SANDAG failed to define financial-accounting requirements upfront, causing further migration delays. Concurrently, the May 2024 TransNet Triennial Performance Audit found contradictory tracking spreadsheets between original voter-approved TransNet Ordinance project promises and current budgets, requiring SANDAG to disclose specific funding shortfalls by subprogram.",
+      "where_money_went": [
+        {
+          "entity": "ETAN Tolling Technologies & HNTB Corporation",
+          "role": "Original SR-125 back-office software vendor (ETAN) and oversight consultant (HNTB)",
+          "amount_note": "Continued receiving payments after July 2022 invoice-approval halt; $1.8M additional retention to maintain operations during migration; ~$2M direct agency financial loss",
+          "entity_type": "Private Contractors"
+        },
+        {
+          "entity": "Deloitte Consulting LLP & A-to-Be (with Fagan Consulting)",
+          "role": "Sole-source replacement regional tolling back-office system integrator ($28.7M) and technical adviser ($3.0M)",
+          "amount_note": "$31.7M replacement/advisory contracts ($33.5M including ETAN/HNTB migration retention); Oct 2024 OIPA audit flagged undefined financial accounting specifications delaying cutover",
+          "entity_type": "Private Contractors"
+        },
+        {
+          "entity": "TransNet Half-Cent Sales Tax Regional Corridors & Local Streets",
+          "role": "Voter-approved regional transportation capital program administered by SANDAG across 19 local governments",
+          "amount_note": "~$2.4B TransNet share within ~$8B FY 2019–2023 capital program; May 2024 ITOC audit required transparent mapping of remaining unfunded corridor pledges",
+          "entity_type": "Regional Transportation Capital Program"
+        }
+      ],
+      "oversight_findings": [
+        "SANDAG OIPA March 29, 2024 SR-125 Investigation found senior management knew for >15 months (mid-2022 to Oct 2023) that ETAN's toll software produced unreliable financial reports and mischarged drivers while continuing vendor payments; OIPA concluded the failure constituted gross mismanagement (not criminal fraud).",
+        "SANDAG OIPA October 2024 companion audits confirmed former CEO Hasan Ikhrata and executives knew of financial-reporting breakdowns in mid-2022 and found that SANDAG's rushed $28.7M sole-source Deloitte/A-to-Be replacement failed to define financial-accounting requirements—prompting Audit Committee Chair Dave Zito to call it 'the most damning report I've seen so far.'",
+        "External financial auditor DavisFarr classified SANDAG toll revenues and ERP data conversion as high-risk audit areas for FY 2023–FY 2024 bondholder financial statements.",
+        "FY 2024 TransNet Triennial Performance Audit (May 17, 2024) documented contradictory project-completion data across spreadsheets, staff memory, and dashboards, directing SANDAG to establish a clear Ordinance-to-CIP crosswalk and disclose exact subprogram funding shortfalls.",
+        "OIPA FY 2025–26 Corrective Action Plan Status Report (Aug 28, 2026) tracked 229 internal OIPA recommendations since FY 2022–23 (108 implemented, 9 dismissed, 112 still open; 26% of open recs closed in FY 2025–26) alongside 441 compiled external audit recommendations (95 implemented, 16 pending in active FY 2025–26 tracking)."
+      ],
+      "agency_response": "Former SANDAG finance executives asserted staff had acted in good faith to move the project forward rather than intentionally concealing defects. Following leadership turnover, SANDAG's Board hired new CEO Mario Orso in April 2024; Orso accepted OIPA's recommendations, acknowledged a 'heavy lift' to rebuild internal controls, implemented daily KAPSCH-to-ETAN revenue reconciliations and customer-balance remediation under a Board-monitored Toll Operations Action Plan, and directed staff to build a transparent TransNet Ordinance-to-CIP project crosswalk.",
+      "reforms_status": "Substantial governance overhaul in progress under new CEO Mario Orso and expanded OIPA oversight (growing to 12 FTEs by FY 2027 with a new Third-Party Vendor Risk Assessment Program). SANDAG implemented daily toll-revenue reconciliations, revised sole-source contracting and executive-escalation rules, completed an initial TransNet project crosswalk, and closed 64% of active external audit recommendations in FY 2025–26, though 112 internal OIPA recommendations remained open as of August 2026.",
+      "sources": [
+        {
+          "title": "SANDAG Board of Directors Agenda Packet (January 12, 2024 — SR-125 Toll Action Plan & $28.7M Deloitte/A-to-Be Replacement Fiscal Impact)",
+          "publisher": "San Diego Association of Governments (SANDAG)",
+          "date": "2024-01-12",
+          "report_id": "SANDAG-BOD-2024-0112",
+          "url": "https://d3n9y02raazwpg.cloudfront.net/sandag/dd1ac881-84a6-11ee-852f-0050569183fa-7f44a2c2-2334-459d-8147-30947a15d18b-1705016173.pdf"
+        },
+        {
+          "title": "SANDAG Board of Directors Agenda Packet (April 12, 2024 — Management Responses to SR-125 Audit Recommendations)",
+          "publisher": "San Diego Association of Governments (SANDAG)",
+          "date": "2024-04-12",
+          "report_id": "SANDAG-BOD-2024-0412",
+          "url": "https://d3n9y02raazwpg.cloudfront.net/sandag/4ab90ded-84a7-11ee-852f-0050569183fa-b81545ca-14e1-41f7-b76a-c6f46d6dca21-1712862321.pdf"
+        },
+        {
+          "title": "FY 2024 TransNet Triennial Performance Audit Report",
+          "publisher": "SANDAG Independent Taxpayer Oversight Committee (ITOC)",
+          "date": "2024-05-17",
+          "report_id": "TRANSNET-FY24",
+          "url": "https://www.sandag.org/-/media/SANDAG/Documents/PDF/funding/transnet/oversight-reporting/transnet-triennial-performance-audit-report-final-fy-2024.pdf"
+        },
+        {
+          "title": "FY 2026 Audit and Investigation Recommendation and Corrective Action Plan Status Report",
+          "publisher": "SANDAG Office of the Independent Performance Auditor (OIPA)",
+          "date": "2026-08-28",
+          "report_id": "OIPA-CAP-FY26",
+          "url": "https://www.sandag.org/-/media/SANDAG/Documents/PDF/about/office-of-the-independent-performance-auditor/reports-and-documents/fy-2026-audit-investigation-corrective-action-plan-status-report.pdf"
+        },
+        {
+          "title": "Fiscal Year 2025–26 External Audit Recommendation Compilation (Revised)",
+          "publisher": "SANDAG Office of the Independent Performance Auditor (OIPA)",
+          "date": "2026-08-28",
+          "report_id": "OIPA-EXT-FY26",
+          "url": "https://www.sandag.org/-/media/SANDAG/Documents/PDF/about/office-of-the-independent-performance-auditor/reports-and-documents/fy-2026-external-audit-recommendation-compilation-revised.pdf"
+        },
+        {
+          "title": "The Coast News Coverage of SANDAG OIPA October 25, 2024 SR-125 & Deloitte Sole-Source Audits",
+          "publisher": "The Coast News",
+          "date": "2024-11-07",
+          "report_id": "",
+          "url": "https://issuu.com/coastnewsgroup/docs/the_coast_news_november_8_2024"
+        }
+      ]
+    }
+  ]
+}

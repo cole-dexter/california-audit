@@ -15,14 +15,21 @@ This project strictly separates **six non-additive evidentiary categories** and 
 
 ## Dataset Coverage (`src/data/audit-dataset.json`)
 
-- **31** deduplicated audit cases across 6 domains (with subset and private-insurer exclusion guards to prevent double-counting)
+- **37** deduplicated audit cases across 6 domains (31 statewide cases + 6 local/county cases: **SF Dream Keeper Initiative**, **SFUSD EMPowerSF**, **SD 101 Ash Street**, **OC CalOptima CSA 2022-112**, **LA Measure A & Metro Capital Overruns**, and **SANDAG SR-125/TransNet** — with subset, regional pass-through, and private-insurer exclusion guards to prevent double-counting)
+- **8** California regions mapped across an interactive regional choropleth and county/municipal breakdown (`californiaMap.js`, `regionalExplorer.js`)
 - **4** flow-conserved 3-column interactive Sankey diagrams (`overview`, `fraud`, `waste`, `politics`)
-- **13** court-verified political corruption, bribery, and FPPC enforcement cases across party lines and jurisdictions
-- **16** California lobbying spender records (including the `$1.025B` 2023–24 session benchmark) and **11** major ballot measures (2020–2026)
-- **6** public-budget-to-politics recipient ecosystems & FPPC Form 803 behested payment analysis
-- **36** cross-audit entity profiles (agencies, contractors, interest groups, utilities, defendants)
+- **40**-node / **68**-edge interactive Relationship Network linking agencies, vendors, political committees, and audited programs (`networkGraph.js`)
+- **32**-milestone Chronological Timeline spanning `2008–2026` with track and sort filters (`timelineExplorer.js`)
+- **Global Instant Audit Search** (`⌘K`) querying **474** indexed records across cases, entities, regions, timeline milestones, corruption cases, PACs/IEs, vendors, network nodes, and sources (`globalSearch.js`)
+- **Upgraded 5-tab Politics Explorer** (`politicsExplorer.js`):
+  - **13** court-verified political corruption, bribery, and FPPC enforcement cases across party lines and jurisdictions
+  - **16** California lobbying spender records (including the `$1.025B` 2023–24 session benchmark) and **11** major ballot measures (`2020–2026`)
+  - **2026 California Governor's Race & Top 12 PACs/IEs** (certified Nov 3, 2026 results, ad-spend surge, candidate/IE committees, party comparison, and searchable Top 12 PACs/IEs clearly badged as legal political activity)
+  - **12 State Vendors vs. Political Footprint Matrix** comparing public contracts, audited overruns/settlements, and disclosed legal political footprints
+  - **6** public-budget-to-politics recipient ecosystems & FPPC Form 803 behested payment analysis
+- **49** cross-audit entity profiles (agencies, contractors, interest groups, utilities, political committees, defendants)
 - **8** active California State Auditor High-Risk designations, **7** oversight bodies, **5** structural root causes, and **11** accountability reforms
-- **192** unique verified primary source URLs (California State Auditor, LAO, DOJ, HUD, CMS, FPPC, CAL-ACCESS, CalMatters, etc.)
+- **296** unique verified primary source URLs (California State Auditor, LAO, DOJ, HUD, CMS, FPPC, CAL-ACCESS, county/city auditors, CalMatters, etc.)
 
 ## Project Structure
 
@@ -34,6 +41,8 @@ california-audit/
 │   ├── 01_verified_fraud.{json,md}
 │   ├── 02_waste_and_overruns.{json,md}
 │   ├── 03_money_and_politics.{json,md}
+│   ├── 04_county_regional_audits.{json,md}
+│   ├── 05_campaigns_vendors_network.{json,md}
 │   └── 06_budget_context_and_reforms.md
 ├── data/budget_context.json             # FY 2019–20 to FY 2026–27 budget series
 ├── scripts/build_dataset.py             # Reproducible data synthesis & validator
@@ -50,13 +59,18 @@ california-audit/
     │   ├── sankeyChart.js               # 3-column interactive Sankey + table fallback
     │   ├── budgetChart.js               # 8-yr budget composition & boom-bust swings
     │   ├── comparisonChart.js           # Log10 / Linear range & overrun comparison
-    │   └── politicsCharts.js            # Lobbying spenders & ballot measures
+    │   ├── politicsCharts.js            # Lobbying spenders & ballot measures
+    │   ├── californiaMap.js             # Interactive 8-region California SVG map
+    │   └── networkGraph.js              # 40-node / 68-edge interactive Relationship Network
     └── components/
-        ├── caseDialog.js                # Native <dialog> dossier & entity profiles
-        ├── masterLedger.js              # Accessible sortable table + CSV export
-        ├── politicsExplorer.js          # 3-tab ARIA explorer (corruption/lobbying/nexus)
-        ├── entityDirectory.js           # 36 cross-linked entity directory
-        └── oversightTracker.js          # High-Risk list, reforms & 192-source archive
+        ├── caseDialog.js                # Native <dialog> case, entity & network dossiers
+        ├── masterLedger.js              # Accessible 37-case sortable table + CSV export
+        ├── regionalExplorer.js          # 8-region interactive explorer & map controller
+        ├── politicsExplorer.js          # 5-tab ARIA explorer (corruption/lobbying/2026 & PACs/vendors/nexus)
+        ├── timelineExplorer.js          # 32-milestone chronological timeline (2008–2026)
+        ├── globalSearch.js              # ⌘K instant audit search across 474 indexed records
+        ├── entityDirectory.js           # 49 cross-linked entity profiles
+        └── oversightTracker.js          # High-Risk list, reforms & 296-source archive
 ```
 
 ## Local Development

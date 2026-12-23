@@ -138,6 +138,12 @@ export function createDossierDialog(dialogEl, dataset, lookups) {
     if (corrBtn) {
       const targetCorr = lookups.corruptionById.get(corrBtn.dataset.openCorruption);
       if (targetCorr) openCorruptionCase(targetCorr);
+      return;
+    }
+    const netNodeBtn = e.target.closest('[data-open-network-node]');
+    if (netNodeBtn && dataset.network_graph) {
+      const targetNode = dataset.network_graph.nodes.find((n) => n.id === netNodeBtn.dataset.openNetworkNode);
+      if (targetNode) openNetworkDetail('node', targetNode, { graph: dataset.network_graph });
     }
   });
 
@@ -608,6 +614,240 @@ export function createDossierDialog(dialogEl, dataset, lookups) {
     showModalWithContent(kickerHtml, measure.proposition, bodyHtml);
   }
 
+  function openNetworkDetail(kind, item, extra = {}) {
+    if (!item) return;
+    const graph = extra.graph || dataset.network_graph || { nodes: [], edges: [], groups: [], edge_types: [] };
+    const groupsById = new Map((graph.groups || []).map((g) => [g.id, g]));
+    const edgeTypesById = new Map((graph.edge_types || []).map((et) => [et.id, et]));
+    const nodesById = new Map((graph.nodes || []).map((n) => [n.id, n]));
+
+    const linkedCases = (item.case_ids || [])
+      .map((id) => lookups.casesById.get(id))
+      .filter(Boolean);
+    const linkedCorr = (item.corruption_ids || [])
+      .map((id) => lookups.corruptionById.get(id))
+      .filter(Boolean);
+
+    if (kind === 'node') {
+      const grp = groupsById.get(item.group);
+      const toneClass = grp ? `tone-${grp.color_key}` : 'tone-cobalt';
+      const linkedEntity = item.entity_id ? lookups.entitiesById.get(item.entity_id) : null;
+      const connectedEdges = (graph.edges || []).filter((e) => {
+        const srcId = typeof e.source === 'object' ? e.source.id : e.source;
+        const tgtId = typeof e.target === 'object' ? e.target.id : e.target;
+        return srcId === item.id || tgtId === item.id;
+      });
+
+      const kickerHtml = `
+        <span class="badge ${toneClass}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(grp?.label || item.group)}</span>
+        ${item.sector ? `<span class="badge badge-neutral">${escapeHtml(item.sector)}</span>` : ''}
+        <span class="badge badge-neutral mono">${connectedEdges.length} verified connections</span>
+      `;
+
+      const bodyHtml = `
+        <div class="dossier-facts-grid">
+          <div>
+            <div class="dossier-fact-label">Node Classification</div>
+            <div class="dossier-fact-value">${escapeHtml(grp?.label || item.group)}</div>
+          </div>
+          ${item.sector ? `
+            <div>
+              <div class="dossier-fact-label">Sector / Domain</div>
+              <div class="dossier-fact-value">${escapeHtml(item.sector)}</div>
+            </div>
+          ` : ''}
+          ${item.amount_display ? `
+            <div>
+              <div class="dossier-fact-label">Documented Scale</div>
+              <div class="dossier-fact-value mono">${escapeHtml(item.amount_display)}</div>
+            </div>
+          ` : ''}
+          <div>
+            <div class="dossier-fact-label">Verified Connections</div>
+            <div class="dossier-fact-value mono">${connectedEdges.length} relationships</div>
+          </div>
+        </div>
+
+        <section class="dossier-section">
+          <h3>Node Summary</h3>
+          <p>${escapeHtml(item.summary || grp?.description || '')}</p>
+          ${linkedEntity ? `
+            <div class="dossier-crosslinks" style="margin-top:0.65rem">
+              <button type="button" class="btn-link-chip" data-open-entity="${escapeHtml(linkedEntity.id)}">
+                Open Full Entity Profile: ${escapeHtml(linkedEntity.name)} →
+              </button>
+            </div>
+          ` : ''}
+        </section>
+
+        ${connectedEdges.length > 0 ? `
+          <section class="dossier-section">
+            <h3>Connected Relationships (${connectedEdges.length})</h3>
+            <div class="dossier-recipient-list">
+              ${connectedEdges.map((edge) => {
+                const srcId = typeof edge.source === 'object' ? edge.source.id : edge.source;
+                const tgtId = typeof edge.target === 'object' ? edge.target.id : edge.target;
+                const isOutgoing = srcId === item.id;
+                const peerId = isOutgoing ? tgtId : srcId;
+                const peer = nodesById.get(peerId);
+                const et = edgeTypesById.get(edge.edge_type);
+                const eTone = et ? `tone-${et.color_key}` : 'tone-slate';
+                return `
+                  <div class="dossier-recipient">
+                    <div class="dossier-recipient-head">
+                      <span class="dossier-recipient-name">
+                        ${isOutgoing ? '→' : '←'}
+                        ${peer ? `<button type="button" class="btn-link-chip" data-open-network-node="${escapeHtml(peer.id)}">${escapeHtml(peer.label)}</button>` : escapeHtml(peerId)}
+                      </span>
+                      <span class="badge ${eTone}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(et?.label || edge.edge_type)}</span>
+                    </div>
+                    <p><strong>${escapeHtml(edge.label)}</strong>${edge.amount_display ? ` · <span class="mono">${escapeHtml(edge.amount_display)}</span>` : ''}</p>
+                    ${edge.note ? `<p style="margin-top:0.2rem">${escapeHtml(edge.note)}</p>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        ${linkedCases.length > 0 ? `
+          <section class="dossier-section">
+            <h3>Linked Audit Case Dossiers (${linkedCases.length})</h3>
+            <div class="dossier-recipient-list">
+              ${linkedCases.map((c) => {
+                const tax = lookups.taxonomyMap.get(c.taxonomy_id);
+                return `
+                  <div class="dossier-recipient">
+                    <div class="dossier-recipient-head">
+                      <span class="dossier-recipient-name">${escapeHtml(c.title)}</span>
+                      <span class="badge tone-${escapeHtml(tax?.color_key || 'slate')}">${escapeHtml(tax?.short_label || c.severity_label)}</span>
+                    </div>
+                    <p class="dossier-recipient-amount">${escapeHtml(c.amount_display)}</p>
+                    <div style="margin-top:0.5rem">
+                      <button type="button" class="btn-link-chip" data-open-case="${escapeHtml(c.id)}">Open Audit Dossier →</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        ${linkedCorr.length > 0 ? `
+          <section class="dossier-section">
+            <h3>Linked Criminal / Enforcement Proceedings (${linkedCorr.length})</h3>
+            <div class="dossier-recipient-list">
+              ${linkedCorr.map((cc) => `
+                <div class="dossier-recipient">
+                  <div class="dossier-recipient-head">
+                    <span class="dossier-recipient-name">${escapeHtml(cc.name)}</span>
+                    <span class="badge tone-crimson">${escapeHtml(cc.status_bucket)}</span>
+                  </div>
+                  <p>${escapeHtml(cc.amount_display)}</p>
+                  <div style="margin-top:0.5rem">
+                    <button type="button" class="btn-link-chip" data-open-corruption="${escapeHtml(cc.id)}">Open Legal Dossier →</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+      `;
+
+      showModalWithContent(kickerHtml, item.label || 'Network Node', bodyHtml);
+      return;
+    }
+
+    // kind === 'edge'
+    const srcId = typeof item.source === 'object' ? item.source.id : item.source;
+    const tgtId = typeof item.target === 'object' ? item.target.id : item.target;
+    const srcNode = nodesById.get(srcId);
+    const tgtNode = nodesById.get(tgtId);
+    const et = edgeTypesById.get(item.edge_type);
+    const eTone = et ? `tone-${et.color_key}` : 'tone-slate';
+
+    const kickerHtml = `
+      <span class="badge ${eTone}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(et?.label || item.edge_type)}</span>
+      <span class="badge badge-neutral">Verified Relationship Edge</span>
+    `;
+
+    const noticeHtml = item.edge_type === 'legal_political'
+      ? `<div class="framing-banner tone-teal" style="margin-bottom:0"><strong>Legal Political Activity — Not Fraud:</strong> This edge represents constitutionally protected, publicly disclosed lobbying, campaign/IE spending, or Form 803 behested payments—not criminal bribery.</div>`
+      : item.edge_type === 'criminal_case'
+        ? `<div class="presumption-notice"><strong>Criminal / Bribery Enforcement Record:</strong> Reflects court-adjudicated convictions, guilty pleas, or federal indictments. Defendants in pending proceedings are presumed innocent unless proven guilty in court.</div>`
+        : '';
+
+    const bodyHtml = `
+      ${noticeHtml}
+
+      <div class="dossier-facts-grid">
+        <div>
+          <div class="dossier-fact-label">From Node</div>
+          <div class="dossier-fact-value">
+            ${srcNode ? `<button type="button" class="btn-link-chip" data-open-network-node="${escapeHtml(srcNode.id)}">${escapeHtml(srcNode.label)}</button>` : escapeHtml(srcId)}
+          </div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">To Node</div>
+          <div class="dossier-fact-value">
+            ${tgtNode ? `<button type="button" class="btn-link-chip" data-open-network-node="${escapeHtml(tgtNode.id)}">${escapeHtml(tgtNode.label)}</button>` : escapeHtml(tgtId)}
+          </div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Documented Scale</div>
+          <div class="dossier-fact-value mono">${escapeHtml(item.amount_display || 'See detail')}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Evidentiary Category</div>
+          <div class="dossier-fact-value">${escapeHtml(et?.label || item.edge_type)}</div>
+        </div>
+      </div>
+
+      <section class="dossier-section">
+        <h3>Relationship Detail</h3>
+        <p>${escapeHtml(item.note || et?.description || '')}</p>
+        ${et?.description ? `<p class="mono-meta">${escapeHtml(et.description)}</p>` : ''}
+      </section>
+
+      ${linkedCases.length > 0 ? `
+        <section class="dossier-section">
+          <h3>Linked Audit Case Dossiers (${linkedCases.length})</h3>
+          <div class="dossier-recipient-list">
+            ${linkedCases.map((c) => {
+              const tax = lookups.taxonomyMap.get(c.taxonomy_id);
+              return `
+                <div class="dossier-recipient">
+                  <div class="dossier-recipient-head">
+                    <span class="dossier-recipient-name">${escapeHtml(c.title)}</span>
+                    <span class="badge tone-${escapeHtml(tax?.color_key || 'slate')}">${escapeHtml(tax?.short_label || c.severity_label)}</span>
+                  </div>
+                  <p class="dossier-recipient-amount">${escapeHtml(c.amount_display)}</p>
+                  <div style="margin-top:0.5rem">
+                    <button type="button" class="btn-link-chip" data-open-case="${escapeHtml(c.id)}">Open Audit Dossier →</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      ` : ''}
+
+      ${linkedCorr.length > 0 ? `
+        <section class="dossier-section">
+          <h3>Linked Legal / Corruption Dossiers (${linkedCorr.length})</h3>
+          <div class="dossier-crosslinks">
+            ${linkedCorr.map((cc) => `
+              <button type="button" class="btn-link-chip" data-open-corruption="${escapeHtml(cc.id)}">${escapeHtml(cc.name)} (${escapeHtml(cc.status_bucket)})</button>
+            `).join('')}
+          </div>
+        </section>
+      ` : ''}
+    `;
+
+    const edgeTitle = `${srcNode?.short_label || srcId} → ${tgtNode?.short_label || tgtId}: ${item.label}`;
+    showModalWithContent(kickerHtml, edgeTitle, bodyHtml);
+  }
+
   return {
     openCase,
     openCorruptionCase,
@@ -615,5 +855,6 @@ export function createDossierDialog(dialogEl, dataset, lookups) {
     openSankeyDetail,
     openSpender,
     openMeasure,
+    openNetworkDetail,
   };
 }

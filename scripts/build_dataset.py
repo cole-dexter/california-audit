@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """
 build_dataset.py — Repeatable Data Synthesis & Integrity Pipeline
-for the California Public Spending Audit interactive website.
+for the California Public Spending Audit interactive website (Phase 1 + Phase 2).
 
 Reads:
   - research/01_verified_fraud.json
   - research/02_waste_and_overruns.json
   - research/03_money_and_politics.json
+  - research/04_county_regional_audits.json
+  - research/05_campaigns_vendors_network.json
   - data/budget_context.json
 
 Produces:
@@ -16,6 +18,7 @@ Produces:
 
 from __future__ import annotations
 
+import copy
 import json
 import math
 import re
@@ -31,6 +34,8 @@ OUT_DIR = ROOT / "src" / "data"
 FRAUD_PATH = RESEARCH_DIR / "01_verified_fraud.json"
 WASTE_PATH = RESEARCH_DIR / "02_waste_and_overruns.json"
 POLITICS_PATH = RESEARCH_DIR / "03_money_and_politics.json"
+COUNTY_PATH = RESEARCH_DIR / "04_county_regional_audits.json"
+CAMPAIGNS_PATH = RESEARCH_DIR / "05_campaigns_vendors_network.json"
 BUDGET_PATH = DATA_DIR / "budget_context.json"
 
 OUT_JSON = OUT_DIR / "audit-dataset.json"
@@ -61,10 +66,43 @@ VALID_CORRUPTION_STATUS_BUCKETS = {
     "FPPC Civil Fine",
 }
 
+VALID_TIMELINE_TRACKS = {
+    "fraud",
+    "waste",
+    "politics",
+    "reforms",
+}
+
+VALID_NETWORK_GROUPS = {
+    "agency",
+    "vendor",
+    "interest_group",
+    "political_arena",
+    "corruption_case",
+}
+
+VALID_NETWORK_EDGE_TYPES = {
+    "public_contract",
+    "audit_finding",
+    "legal_political",
+    "criminal_case",
+}
+
 
 def load_json(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def sanitize_url(raw_url: str) -> str:
+    url = (raw_url or "").strip()
+    if not (url.startswith("https://") or url.startswith("http://")):
+        raise ValueError(f"Invalid source URL: {url!r}")
+    # Encode unencoded apostrophes and spaces cleanly (RFC 3986 hygiene; caveat #3)
+    url = url.replace("'", "%27").replace(" ", "%20")
+    if any(ch in url for ch in ('"', "<", ">", "\n", "\r", "\t")):
+        raise ValueError(f"Malformed character in URL: {url!r}")
+    return url
 
 
 def infer_publisher_from_source(src: dict[str, Any]) -> str:
@@ -94,6 +132,7 @@ def infer_publisher_from_source(src: dict[str, Any]) -> str:
         "dof.ca.gov": "California Department of Finance",
         "bcp.dof.ca.gov": "California Department of Finance",
         "calmatters.org": "CalMatters",
+        "calmatters.digitaldemocracy.org": "CalMatters Digital Democracy",
         "latimes.com": "Los Angeles Times",
         "laist.com": "LAist",
         "kqed.org": "KQED",
@@ -108,20 +147,76 @@ def infer_publisher_from_source(src: dict[str, Any]) -> str:
         "californiaradicaltransparency.com": "California Radical Transparency",
         "gov.ca.gov": "Office of Governor Gavin Newsom",
         "lhc.ca.gov": "Little Hoover Commission",
+        "transparencyusa.org": "Transparency USA",
+        "adimpact.com": "AdImpact",
+        "sf.gov": "City and County of San Francisco",
+        "media.api.sf.gov": "San Francisco Office of the Controller",
+        "sfdistrictattorney.org": "San Francisco District Attorney's Office",
+        "fcmat.org": "Fiscal Crisis and Management Assistance Team (FCMAT)",
+        "sfusd.edu": "San Francisco Unified School District",
+        "sandiego.gov": "City of San Diego",
+        "danewscenter.com": "San Diego County District Attorney's Office",
+        "insidesandiego.org": "City of San Diego (Inside San Diego)",
+        "patch.com": "Patch / City News Service",
+        "caloptima.org": "CalOptima Health",
+        "libraryarchives.metro.net": "LA Metro",
+        "thesource.metro.net": "LA Metro (The Source)",
+        "file.lacounty.gov": "County of Los Angeles",
+        "lacounty.gov": "County of Los Angeles",
+        "homeless.lacounty.gov": "Los Angeles County Homeless Initiative",
+        "lacahsa.gov": "Los Angeles County Affordable Housing Solutions Agency (LACAHSA)",
+        "sandag.org": "San Diego Association of Governments (SANDAG)",
+        "acgov.org": "Alameda County",
+        "oaklandauditor.com": "Office of the Oakland City Auditor",
+        "contracosta.courts.ca.gov": "Contra Costa County Superior Court Civil Grand Jury",
+        "ocgov.com": "County of Orange",
+        "cityofsacramento.gov": "City of Sacramento Office of the City Auditor",
+        "saccounty.gov": "Sacramento County",
+        "hsr.ca.gov": "California High-Speed Rail Authority (CHSRA)",
+        "oag.ca.gov": "California Department of Justice (OAG)",
+        "calrecycle.ca.gov": "CalRecycle",
+        "cpuc.ca.gov": "California Public Utilities Commission (CPUC)",
+        "cfpnet.com": "California FAIR Plan Association",
+        "hud.gov": "U.S. Department of Housing and Urban Development (HUD)",
+        "transportation.gov": "U.S. Department of Transportation",
+        "dmhc.ca.gov": "California Department of Managed Health Care (DMHC)",
+        "kffhealthnews.org": "KFF Health News",
+        "californiahealthline.org": "California Healthline",
+        "healthcaredive.com": "Healthcare Dive",
+        "enr.com": "Engineering News-Record (ENR)",
+        "capradio.org": "CapRadio",
+        "nextgov.com": "Nextgov/FCW",
+        "washingtontechnology.com": "Washington Technology",
+        "civsourceonline.com": "CivSource",
+        "sec.gov": "U.S. Securities and Exchange Commission (EDGAR)",
+        "ftb.ca.gov": "California Franchise Tax Board (FTB)",
+        "hcd.ca.gov": "California Department of Housing and Community Development (HCD)",
+        "smcgov.org": "County of San Mateo",
+        "energyandpolicy.org": "Energy and Policy Institute",
+        "cawildfirefund.com": "California Earthquake Authority / CA Wildfire Fund",
+        "almanacnews.com": "CalMatters / The Almanac",
+        "ktvu.com": "KTVU FOX 2",
+        "lastchancealliance.org": "Last Chance Alliance",
+        "prd.cdn.sos.ca.gov": "California Secretary of State",
+        "edd.ca.gov": "California Employment Development Department (EDD)",
+        "railway.supply": "Railway Supply",
+        "osserva.io": "Osserva Municipal Fiscal Research",
+        "issuu.com": "The Coast News",
+        "offsite.aphex.co": "Aphex Megaprojects Analysis",
+        "abgt.assembly.ca.gov": "California State Assembly Budget Committee",
+        "d3n9y02raazwpg.cloudfront.net": "San Diego Association of Governments (SANDAG)",
     }
     return host_map.get(host, host or "Primary Source")
 
 
 def normalize_source(src: dict[str, Any]) -> dict[str, str]:
-    url = (src.get("url") or "").strip()
-    if not (url.startswith("https://") or url.startswith("http://")):
-        raise ValueError(f"Invalid source URL: {url!r}")
+    url = sanitize_url(src.get("url") or "")
     report_id = (src.get("report_id") or "").strip()
     if report_id.upper() == "N/A":
         report_id = ""
     return {
         "title": (src.get("title") or "").strip(),
-        "publisher": infer_publisher_from_source(src),
+        "publisher": infer_publisher_from_source({**src, "url": url}),
         "date": (src.get("date") or "").strip(),
         "report_id": report_id,
         "url": url,
@@ -746,7 +841,68 @@ def normalize_case(raw: dict[str, Any], source_dossier: str) -> dict[str, Any]:
     return case_obj
 
 
-def build_cases(fraud_data: dict[str, Any], waste_data: dict[str, Any]) -> list[dict[str, Any]]:
+def normalize_prebuilt_case(raw: dict[str, Any], source_dossier: str) -> dict[str, Any]:
+    """Normalize a Phase 2 case that already follows the 27-field AuditCase schema."""
+    where_list = []
+    for w in raw.get("where_money_went", []):
+        where_list.append(
+            {
+                "entity": w["entity"].strip(),
+                "role": w["role"].strip(),
+                "amount_note": w["amount_note"].strip(),
+                "entity_type": (w.get("entity_type") or w.get("type") or "Other").strip(),
+            }
+        )
+    summary = raw["summary"].strip()
+    reforms_status = raw["reforms_status"].strip()
+
+    # Caveat #3 from verifier-research (#22): note Sept 2026 R-316945 amendment from 60-year to 65-year ground lease
+    if raw["id"] == "sd-101-ash-street-scandal":
+        summary = summary.replace(
+            "a 60-year ground lease transferring 101 Ash Street",
+            "a ground lease (initially 60 years under July 2025 R-316407, amended to 65 years under Sept 2026 R-316945) transferring 101 Ash Street",
+        )
+        reforms_status = reforms_status.replace(
+            "under a 60-year ground lease",
+            "under a ground lease (initially 60 years under R-316407, amended to 65 years under Sept 2026 R-316945)",
+        )
+
+    return {
+        "id": raw["id"].strip(),
+        "title": raw["title"].strip(),
+        "short_title": raw["short_title"].strip(),
+        "domain": raw["domain"].strip(),
+        "taxonomy_id": raw["taxonomy_id"].strip(),
+        "severity_label": raw["severity_label"].strip(),
+        "agency": raw["agency"].strip(),
+        "amount_low_usd": raw["amount_low_usd"],
+        "amount_high_usd": raw["amount_high_usd"],
+        "amount_display": raw["amount_display"].strip(),
+        "amount_basis": raw["amount_basis"].strip(),
+        "original_estimate_usd": raw.get("original_estimate_usd"),
+        "recovered_usd": raw.get("recovered_usd"),
+        "timeframe": raw["timeframe"].strip(),
+        "region": raw["region"].strip(),
+        "is_subset": bool(raw.get("is_subset", False)),
+        "subset_of": raw.get("subset_of"),
+        "private_insurer_excluded": bool(raw.get("private_insurer_excluded", False)),
+        "private_insurer_excluded_note": raw.get("private_insurer_excluded_note"),
+        "overlap_note": raw.get("overlap_note"),
+        "source_dossier": source_dossier,
+        "summary": summary,
+        "where_money_went": where_list,
+        "oversight_findings": [f.strip() for f in raw.get("oversight_findings", [])],
+        "agency_response": raw["agency_response"].strip(),
+        "reforms_status": reforms_status,
+        "sources": dedup_sources(raw.get("sources", [])),
+    }
+
+
+def build_cases(
+    fraud_data: dict[str, Any],
+    waste_data: dict[str, Any],
+    county_data: dict[str, Any],
+) -> list[dict[str, Any]]:
     cases: list[dict[str, Any]] = []
     overlap_waste_case: dict[str, Any] | None = None
 
@@ -784,7 +940,39 @@ def build_cases(fraud_data: dict[str, Any], waste_data: dict[str, Any]) -> list[
                 c["reforms_status"] = c["reforms_status"] + " " + audit_plan_note
                 c["sources"] = dedup_sources(c["sources"] + audit_plan_sources)
 
+    # Merge Phase 2 local/regional cases (6 deduplicated cases -> 37 total)
+    for raw in county_data.get("new_local_cases", []):
+        cases.append(normalize_prebuilt_case(raw, "04_county_regional_audits"))
+
     return cases
+
+
+def build_regions(county_data: dict[str, Any]) -> list[dict[str, Any]]:
+    """Build normalized 8-region California regional audit array with computed case & corruption counts."""
+    regions: list[dict[str, Any]] = []
+    for raw in county_data["regions"]:
+        linked_cases = [cid.strip() for cid in raw.get("linked_case_ids", [])]
+        linked_corr = [cid.strip() for cid in raw.get("linked_corruption_ids", [])]
+        regions.append(
+            {
+                "id": raw["id"].strip(),
+                "name": raw["name"].strip(),
+                "short_name": raw["short_name"].strip(),
+                "counties": [c.strip() for c in raw.get("counties", [])],
+                "population_note": raw["population_note"].strip(),
+                "local_budget_note": raw["local_budget_note"].strip(),
+                "headline_finding": raw["headline_finding"].strip(),
+                "exposure_summary": raw["exposure_summary"].strip(),
+                "top_taxonomy_id": raw["top_taxonomy_id"].strip(),
+                "linked_case_ids": linked_cases,
+                "linked_corruption_ids": linked_corr,
+                "case_count": len(linked_cases),
+                "corruption_count": len(linked_corr),
+                "key_entities": [e.strip() for e in raw.get("key_entities", [])],
+                "sources": dedup_sources(raw.get("sources", [])),
+            }
+        )
+    return regions
 
 
 def build_sankey_views() -> dict[str, Any]:
@@ -1747,7 +1935,7 @@ CORRUPTION_NORMALIZATION: dict[str, dict[str, str]] = {
 }
 
 
-def build_politics(pol_data: dict[str, Any]) -> dict[str, Any]:
+def build_politics(pol_data: dict[str, Any], campaigns_data: dict[str, Any]) -> dict[str, Any]:
     corruption_cases = []
     for raw in pol_data["corruption_cases"]:
         cid = raw["case_id"]
@@ -1850,6 +2038,49 @@ def build_politics(pol_data: dict[str, Any]) -> dict[str, Any]:
             }
         )
 
+    # --- Phase 2 additions from 05_campaigns_vendors_network.json ---
+    election_2026_money = copy.deepcopy(campaigns_data["election_2026_money"])
+    for party_row in election_2026_money.get("statewide_and_party_spending", {}).get("party_comparison_2025_2026", []):
+        if party_row.get("source_url"):
+            party_row["source_url"] = sanitize_url(party_row["source_url"])
+
+    pac_entity_enrich = {
+        "pac-caa": "ent-caa",
+        "pac-car-crepac": "ent-car",
+        "pac-ccpoa": "ent-ccpoa",
+    }
+    top_pacs_ies = []
+    for raw in campaigns_data["top_pacs_ies"]:
+        pac = copy.deepcopy(raw)
+        pac["source_url"] = sanitize_url(pac["source_url"])
+        if pac["id"] in pac_entity_enrich:
+            pac["linked_entity_id"] = pac_entity_enrich[pac["id"]]
+        top_pacs_ies.append(pac)
+
+    vendor_entity_enrich = {
+        "vend-ibm": "ent-ibm",
+        "vend-mckinsey": "ent-mckinsey",
+        "vend-centene-healthnet": "ent-centene",
+        "vend-kaiser": "ent-kaiser",
+        "vend-molina": "ent-molina",
+    }
+    vendor_political_matrix = []
+    for raw in campaigns_data["vendor_political_matrix"]:
+        vend = copy.deepcopy(raw)
+        vend["sources"] = [sanitize_url(u) for u in vend.get("sources", [])]
+        if vend["id"] in vendor_entity_enrich:
+            vend["linked_entity_id"] = vendor_entity_enrich[vend["id"]]
+        # Apply verifier-research (#22) caveat #4 cross-link enrichment
+        if vend["id"] == "vend-deloitte":
+            if "sandag-transnet-toll-road-audit" not in vend["linked_case_ids"]:
+                vend["linked_case_ids"].append("sandag-transnet-toll-road-audit")
+            if "SANDAG" not in vend["public_contract_funding"]["primary_agencies"]:
+                vend["public_contract_funding"]["primary_agencies"].append("SANDAG")
+        elif vend["id"] == "vend-tutor-perini":
+            if "la-measure-a-metro-capital-overruns" not in vend["linked_case_ids"]:
+                vend["linked_case_ids"].append("la-measure-a-metro-capital-overruns")
+        vendor_political_matrix.append(vend)
+
     return {
         "executive_metrics": pol_data["executive_metrics"],
         "corruption_cases": corruption_cases,
@@ -1857,13 +2088,1411 @@ def build_politics(pol_data: dict[str, Any]) -> dict[str, Any]:
         "ballot_measure_spending": ballots,
         "behested_payments": behested,
         "recipient_ecosystems": ecosystems,
+        "election_2026_money": election_2026_money,
+        "top_pacs_ies": top_pacs_ies,
+        "vendor_political_matrix": vendor_political_matrix,
+    }
+
+
+def build_timeline_events(campaigns_data: dict[str, Any]) -> list[dict[str, Any]]:
+    """Build chronologically sorted 32-event audit, politics, and accountability timeline."""
+    events: list[dict[str, Any]] = []
+    for raw in campaigns_data["timeline_events"]:
+        events.append(
+            {
+                "id": raw["id"].strip(),
+                "date": raw["date"].strip(),
+                "year": int(raw["year"]),
+                "track": raw["track"].strip(),
+                "title": raw["title"].strip(),
+                "amount_display": raw["amount_display"].strip(),
+                "summary": raw["summary"].strip(),
+                "linked_case_ids": [cid.strip() for cid in raw.get("linked_case_ids", [])],
+                "linked_corruption_ids": [cid.strip() for cid in raw.get("linked_corruption_ids", [])],
+                "source_url": sanitize_url(raw["source_url"]),
+                "source_label": raw["source_label"].strip(),
+            }
+        )
+    events.sort(key=lambda e: (e["date"], e["id"]))
+    return events
+
+
+def build_network_graph() -> dict[str, Any]:
+    """
+    Constructs a verified 39-node, 64-edge relationship network graph powering the
+    interactive 'Follow the Money' Relationship Network Explorer.
+    Strictly distinguishes 4 non-equivalent edge types:
+      - public_contract  : Public Contract / Budget Flow
+      - audit_finding    : Audit Finding / Overrun
+      - legal_political  : Legal Political Spend (Not Fraud)
+      - criminal_case    : Verified Criminal / Bribery Case
+    """
+    groups = [
+        {
+            "id": "agency",
+            "label": "Public Agencies & Authorities",
+            "color_key": "cobalt",
+            "description": "State departments, regional transit/tolling authorities, and municipal intermediaries administering public funds.",
+        },
+        {
+            "id": "vendor",
+            "label": "Major State & Local Contractors",
+            "color_key": "ochre",
+            "description": "Private IT integrators, heavy-civil builders, consulting firms, and Medi-Cal managed care plans.",
+        },
+        {
+            "id": "interest_group",
+            "label": "Interest Groups, Unions & Utilities",
+            "color_key": "teal",
+            "description": "Registered lobbying employers, labor unions, trade associations, investor-owned utilities, and tech/VC PAC coalitions.",
+        },
+        {
+            "id": "political_arena",
+            "label": "Legal Political Arenas",
+            "color_key": "slate",
+            "description": "Lawful, publicly disclosed California lobbying, elections, ballot campaigns, party committees, and Form 803 behested payments.",
+        },
+        {
+            "id": "corruption_case",
+            "label": "Prosecuted Corruption Cases",
+            "color_key": "crimson",
+            "description": "Court-adjudicated bribery/RICO convictions, guilty pleas, and federal task-force indictments (presumed innocent where pending).",
+        },
+    ]
+
+    edge_types = [
+        {
+            "id": "public_contract",
+            "label": "Public Contract / Budget Flow",
+            "color_key": "cobalt",
+            "is_illegal": False,
+            "description": "Documented state or local public contract, capitation agreement, or statutory budget/ratepayer nexus.",
+        },
+        {
+            "id": "audit_finding",
+            "label": "Audit Finding / Overrun",
+            "color_key": "amber",
+            "is_illegal": False,
+            "description": "Audited cost escalation, scrapped IT project, internal-control failure, or civil/regulatory enforcement settlement (not criminal bribery).",
+        },
+        {
+            "id": "legal_political",
+            "label": "Legal Political Spend (Not Fraud)",
+            "color_key": "teal",
+            "is_illegal": False,
+            "description": "Constitutionally protected lobbying, campaign/IE spending, ballot measures, or disclosed Form 803 behested gifts — strictly separated from corruption.",
+        },
+        {
+            "id": "criminal_case",
+            "label": "Verified Criminal / Bribery Case",
+            "color_key": "crimson",
+            "is_illegal": True,
+            "description": "Federal or state criminal bribery, kickback, RICO, or grant-fraud prosecution (defendants on pending indictments presumed innocent).",
+        },
+    ]
+
+    nodes = [
+        # --- 1. Public Agencies & Authorities (10) ---
+        {
+            "id": "ng-ag-edd",
+            "label": "EDD (Unemployment Insurance)",
+            "short_label": "EDD",
+            "group": "agency",
+            "sector": "Labor & Benefits",
+            "amount_display": "$20.0B–$32.6B est. fraud; $1.26B EDDNext",
+            "weight": 10,
+            "summary": "Administers California UI/DI/PFL; disbursed ~$177B in pandemic benefits ($20B–$32.6B est. fraud; $5.9B+ recovered), $1.5B CY23–24 improper payments, and $1.26B EDDNext rebuild.",
+            "entity_id": "ent-edd",
+            "case_ids": ["edd-pandemic-ui-fraud", "edd-prison-inmate-claims", "edd-post-pandemic-improper-payments", "ca-eddnext-modernization"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ag-dhcs",
+            "label": "DHCS / Medi-Cal & CalOptima",
+            "short_label": "DHCS / Medi-Cal",
+            "group": "agency",
+            "sector": "Healthcare",
+            "amount_display": "~$220B/yr All Funds (14M+ enrollees)",
+            "weight": 10,
+            "summary": "Administers Medi-Cal across managed care plans (Centene, Kaiser, Molina, CalOptima). On State High-Risk list since 2007 ($2.0B identified overpayments; ~$16B/yr PERM exposure).",
+            "entity_id": "ent-dhcs",
+            "case_ids": ["medical-perm-improper-payments", "medical-dmfea-ihss-enforcement", "medical-pharmacy-fraud-randall", "medical-hospice-fraud-la", "oc-caloptima-state-audit"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ag-calich",
+            "label": "Cal ICH / HCD (Homelessness)",
+            "short_label": "Cal ICH / HCD",
+            "group": "agency",
+            "sector": "Homelessness & Housing",
+            "amount_display": "$24.0B FY18–23 state allocation",
+            "weight": 9,
+            "summary": "Coordinated/administered $24B across 30+ state homelessness programs (CSA 2023-102.1 found 3 of 5 audited programs lacked consistent outcome data); elevated to standalone agency FY26–27.",
+            "entity_id": "ent-calich-hcd",
+            "case_ids": ["ca-homelessness-24b-state-audit"],
+            "corruption_ids": ["CA-CORR-12"],
+        },
+        {
+            "id": "ng-ag-lahsa",
+            "label": "LAHSA (LA Homeless Services)",
+            "short_label": "LAHSA",
+            "group": "agency",
+            "sector": "Homelessness & Housing",
+            "amount_display": "$2.3B–$2.4B audited ($50.8M advances)",
+            "weight": 8,
+            "summary": "LA City/County JPA hit by Alvarez & Marsal control collapse; LA County exited (~$350M/yr moved to LA County HSH July 2026) and HUD permanently severed CoC status Nov 2026.",
+            "entity_id": "ent-lahsa",
+            "case_ids": ["la-lahsa-oversight-breakdown", "la-prop-hhh-per-unit-cost-overruns", "la-measure-a-metro-capital-overruns"],
+            "corruption_ids": ["CA-CORR-11"],
+        },
+        {
+            "id": "ng-ag-chsra",
+            "label": "CHSRA (High-Speed Rail)",
+            "short_label": "CHSRA",
+            "group": "agency",
+            "sector": "Infrastructure & Transit",
+            "amount_display": "$15.88B spent ($126B–$231B Phase 1 est.)",
+            "weight": 10,
+            "summary": "Phase 1 projected cost escalated from $33B (2008) to $126.1B–$231.3B (2026) across >1,500 Central Valley change orders; $4.18B federal grants terminated in 2025; CEO resigned Oct 2026 after OIG audits.",
+            "entity_id": "ent-chsra",
+            "case_ids": ["ca-high-speed-rail-cost-overruns", "ca-hsr-oig-governance-waste-2026"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ag-fiscal-dmv",
+            "label": "FI$Cal / SCO / DMV / CDT",
+            "short_label": "FI$Cal / DMV / CDT",
+            "group": "agency",
+            "sector": "IT & Procurement",
+            "amount_display": "$3.7B CDT portfolio + $754M scrapped IT",
+            "weight": 9,
+            "summary": "Core state IT & accounting agencies spanning FI$Cal ($1.06B–$1.2B+, 20-yr rollout), DMV DXP ($767M, +97%), CSPS ($1.24B after $254M scrapped MyCalPAYS), and $500M scrapped CCMS.",
+            "entity_id": "ent-fiscal-sco",
+            "case_ids": ["ca-fiscal-accounting-overruns", "ca-mycalpays-scrapped-and-csps", "ca-dmv-dxp-overruns", "ca-ccms-scrapped-court-it", "ca-state-it-oversight-cdt-portfolio"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ag-cdcr",
+            "label": "CDCR (State Prisons)",
+            "short_label": "CDCR",
+            "group": "agency",
+            "sector": "Corrections",
+            "amount_display": "$14.6B FY26–27 ($142K/inmate/yr)",
+            "weight": 8,
+            "summary": "Operates California's 30+ state prisons; per-inmate cost surged +190% to $142K/yr amid ~15,000 empty beds, $2.5B deferred maintenance, and $521M–$589M/yr custody overtime.",
+            "entity_id": "ent-cdcr",
+            "case_ids": ["ca-cdcr-prison-cost-surge", "edd-prison-inmate-claims"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ag-sf-city",
+            "label": "SF HSH, HRC & SFUSD",
+            "short_label": "SF Agencies",
+            "group": "agency",
+            "sector": "Municipal / Education",
+            "amount_display": "$650M–$846M/yr HSH; $4.6M HRC; $34M+ SFUSD",
+            "weight": 7,
+            "summary": "San Francisco agencies audited for 159 no-bid HSH nonprofit contracts, $4.6M ineligible HRC/Dream Keeper noncontract spend (pending DA charges), and $34M–$35M scrapped EMPowerSF payroll.",
+            "entity_id": "ent-sf-hrc",
+            "case_ids": ["sf-homelessness-nonprofit-contract-oversight", "sf-dream-keeper-initiative-audit", "sfusd-empowersf-payroll-failure"],
+            "corruption_ids": ["CA-CORR-05", "CA-CORR-06", "CA-CORR-07"],
+        },
+        {
+            "id": "ng-ag-lametro-sandag",
+            "label": "LA Metro & SANDAG",
+            "short_label": "LA Metro / SANDAG",
+            "group": "agency",
+            "sector": "Regional Transit",
+            "amount_display": "$9.7B–$10B+ D Line; $33.5M SR-125 toll",
+            "weight": 7,
+            "summary": "Southern California regional transit authorities facing $1.8B+ D Line LOP growth, $24.2B Sepulveda heavy-rail estimate, and SANDAG's $33.5M SR-125 toll back-office replacement.",
+            "entity_id": "ent-la-metro",
+            "case_ids": ["la-measure-a-metro-capital-overruns", "sandag-transnet-toll-road-audit"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ag-cpuc-dwr",
+            "label": "CPUC, DWR & Cal OES",
+            "short_label": "CPUC / DWR / OES",
+            "group": "agency",
+            "sector": "Utilities, Water & Emergency",
+            "amount_display": "$28B dams; $20.1B tunnel; $3.7B+ COVID",
+            "weight": 8,
+            "summary": "Regulates Big-3 IOUs and $21B AB 1054 Wildfire Fund (CPUC), oversees $28B dam backlog & $20.1B Delta Tunnel (DWR), and executed $3.7B+ emergency no-bid pandemic contracts (Cal OES/CDPH).",
+            "entity_id": "ent-dwr-caloes",
+            "case_ids": ["ca-cpuc-pge-wildfire-oversight", "ca-water-dams-levees-and-delta-conveyance", "ca-pandemic-nobid-procurement"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ag-local-gov",
+            "label": "Counties & Cities (LA / OC / Oakland / SD)",
+            "short_label": "Counties & Cities",
+            "group": "agency",
+            "sector": "Local Governments",
+            "amount_display": "58 counties / 482 cities ($54B LA Co; $10.8B OC)",
+            "weight": 9,
+            "summary": "Decentralized county and municipal governments administering local budgets, zoning, waste franchises, COVID relief, and real-estate deals (incl. San Diego's $132M 101 Ash St. buyout) plus $55M+ collective legal lobbying.",
+            "entity_id": None,
+            "case_ids": ["sd-101-ash-street-scandal", "la-prop-hhh-per-unit-cost-overruns"],
+            "corruption_ids": ["CA-CORR-01", "CA-CORR-02", "CA-CORR-03", "CA-CORR-04", "CA-CORR-08", "CA-CORR-09"],
+        },
+        # --- 2. Major State & Local Contractors (10) ---
+        {
+            "id": "ng-vn-deloitte",
+            "label": "Deloitte Consulting LLP",
+            "short_label": "Deloitte",
+            "group": "vendor",
+            "sector": "IT Systems Integration",
+            "amount_display": "$1.5B+ multi-decade CA IT footprint",
+            "weight": 9,
+            "summary": "Built EDD UI Online ($270M+ EDD contracts), Phase 2 SI for $767M DMV DXP, primary developer on $500M scrapped CCMS, and $28.7M sole-source SANDAG SR-125 toll replacement. Registered Sacramento lobbyist (legal).",
+            "entity_id": "ent-deloitte",
+            "case_ids": ["edd-pandemic-ui-fraud", "ca-eddnext-modernization", "ca-dmv-dxp-overruns", "ca-ccms-scrapped-court-it", "ca-state-it-oversight-cdt-portfolio", "sandag-transnet-toll-road-audit"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-vn-accenture",
+            "label": "Accenture LLP",
+            "short_label": "Accenture",
+            "group": "vendor",
+            "sector": "ERP & Benefits IT",
+            "amount_display": "$1.69B+ flagship CA contracts",
+            "weight": 8,
+            "summary": "Primary SI on $1.06B–$1.2B+ FI$Cal (20-year rollout), $432M CalSAWS maintenance contract (2025–2032), and EDD anti-fraud support. Registered Sacramento lobbyist (legal).",
+            "entity_id": "ent-accenture",
+            "case_ids": ["ca-fiscal-accounting-overruns", "edd-pandemic-ui-fraud", "ca-mycalpays-scrapped-and-csps", "ca-state-it-oversight-cdt-portfolio"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-vn-tutor-perini",
+            "label": "Tutor Perini / Zachry / Parsons",
+            "short_label": "Tutor Perini",
+            "group": "vendor",
+            "sector": "Heavy Civil Construction",
+            "amount_display": "$3.6B+ HSR CP1; $2.87B LA D Line Sec 2",
+            "weight": 8,
+            "summary": "Heavy-civil design-build leader on HSR CP1 ($1.0B → $3.6B+ across 651+ change orders) and LA Metro D Line Section 2 ($2.44B → $2.87B proposed Nov 2026). Legal state political contributor.",
+            "entity_id": "ent-tutor-perini",
+            "case_ids": ["ca-high-speed-rail-cost-overruns", "la-measure-a-metro-capital-overruns"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-vn-dragados",
+            "label": "Dragados / Flatiron JV",
+            "short_label": "Dragados/Flatiron",
+            "group": "vendor",
+            "sector": "Heavy Civil Construction",
+            "amount_display": "$3.4B–$4.5B HSR CP2-3 (+$537.3M Feb 2026)",
+            "weight": 8,
+            "summary": "Design-build contractor for HSR CP2-3 (65 miles): original $1.23B award tripled to $3.4B–$4.5B across 578–597 change orders including a $537.3M Feb 2026 settlement.",
+            "entity_id": "ent-dragados-flatiron",
+            "case_ids": ["ca-high-speed-rail-cost-overruns", "ca-hsr-oig-governance-waste-2026"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-vn-wsp",
+            "label": "WSP USA & HNTB",
+            "short_label": "WSP / HNTB",
+            "group": "vendor",
+            "sector": "Engineering & Program Mgmt",
+            "amount_display": "$1.0B+ cumulative HSR advisory fees",
+            "weight": 7,
+            "summary": "WSP USA held $700M+ HSR Rail Delivery Partner contract ($1B+ cumulative; $107K legal 2008 Prop 1A gift); HNTB served as SANDAG SR-125 toll oversight consultant.",
+            "entity_id": "ent-wsp-kpmg",
+            "case_ids": ["ca-high-speed-rail-cost-overruns", "ca-hsr-oig-governance-waste-2026", "sandag-transnet-toll-road-audit"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-vn-mckinsey",
+            "label": "McKinsey & Company",
+            "short_label": "McKinsey",
+            "group": "vendor",
+            "sector": "Management Consulting",
+            "amount_display": "$19M+ no-bid COVID; $250K behested",
+            "weight": 6,
+            "summary": "Received $19M+ in no-bid 2020–21 pandemic contracts ($6M CDPH + $13M 2-month GovOps vaccine) after a legal $250K April 2020 Form 803 behested pro bono gift; also paid $573M nationwide opioid settlement.",
+            "entity_id": "ent-mckinsey",
+            "case_ids": ["ca-pandemic-nobid-procurement"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-vn-centene",
+            "label": "Centene / Health Net",
+            "short_label": "Centene",
+            "group": "vendor",
+            "sector": "Medi-Cal Managed Care",
+            "amount_display": "~2M Medi-Cal enrollees; $215M settlement",
+            "weight": 7,
+            "summary": "Major Medi-Cal insurer; paid $215M CA DOJ pharmacy overbilling settlement (Feb 2023, no admission of wrongdoing). Legal political spend: $5M+ (2018–23) + $178.4K 2026 Becerra/IE.",
+            "entity_id": "ent-centene",
+            "case_ids": ["medical-perm-improper-payments"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-vn-kaiser",
+            "label": "Kaiser Permanente",
+            "short_label": "Kaiser",
+            "group": "vendor",
+            "sector": "Healthcare / Medi-Cal",
+            "amount_display": "~1.1M Medi-Cal; $556M FCA / $200M DMHC",
+            "weight": 8,
+            "summary": "Direct no-bid Medi-Cal contract (2024) + top CalPERS plan; paid $556M DOJ Medicare Advantage FCA settlement (Jan 2026, no admission) & $200M DMHC behavioral-health settlement (2023). Legal $34.5M 2020 behested gifts + lobbying.",
+            "entity_id": "ent-kaiser",
+            "case_ids": ["medical-perm-improper-payments"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-vn-molina",
+            "label": "Molina Healthcare",
+            "short_label": "Molina",
+            "group": "vendor",
+            "sector": "Medi-Cal Managed Care",
+            "amount_display": "~$3.9B/yr Medi-Cal revenue (~1.2M members)",
+            "weight": 6,
+            "summary": "Expanded to ~$3.9B/yr across 5 counties under 2024 DHCS Medi-Cal managed care contracts (subcontracting 50% of LA County to Health Net). Legal Sacramento lobbying & CAHP PAC participation.",
+            "entity_id": "ent-molina",
+            "case_ids": ["medical-perm-improper-payments"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-vn-cgi-sap",
+            "label": "CGI, SAP & Infosys",
+            "short_label": "CGI / SAP / Infosys",
+            "group": "vendor",
+            "sector": "Payroll & Enterprise IT",
+            "amount_display": "$1.24B CSPS; $254M MyCalPAYS; $34M SFUSD",
+            "weight": 7,
+            "summary": "CGI won the $1.24B CSPS state payroll replacement (and $399M FTB EDR) after SAP's $254M MyCalPAYS was scrapped ($59M settlement); Infosys built SFUSD's scrapped $34M–$35M EMPowerSF on SAP.",
+            "entity_id": "ent-cgi",
+            "case_ids": ["ca-mycalpays-scrapped-and-csps", "sfusd-empowersf-payroll-failure", "ca-state-it-oversight-cdt-portfolio"],
+            "corruption_ids": [],
+        },
+        # --- 3. Interest Groups, Unions & Utilities (8) ---
+        {
+            "id": "ng-ig-wspa-chevron",
+            "label": "WSPA & Chevron (Oil & Gas)",
+            "short_label": "WSPA / Chevron",
+            "group": "interest_group",
+            "sector": "Oil & Gas Industry",
+            "amount_display": "$56.8M+ 2023–24 industry spend",
+            "weight": 9,
+            "summary": "Top California legal lobbying spenders (WSPA $24.2M+ 2023–24; Chevron $77.6M+ since 2005); Chevron & CRC gave $500K each to pro-Becerra 2026 IE. Strictly legal political activity.",
+            "entity_id": "ent-wspa",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ig-ious",
+            "label": "Big-3 IOUs (PG&E / SCE / Sempra)",
+            "short_label": "Big-3 IOUs",
+            "group": "interest_group",
+            "sector": "Regulated Utilities",
+            "amount_display": "$127.6M legal political spend (2019–26)",
+            "weight": 9,
+            "summary": "CPUC-regulated utilities backed by $21B AB 1054 Wildfire Fund; spent $127.6M legally on lobbying & committees (2019–26) + co-funded $32.3M anti-Steyer 2026 IE. $13M+ political costs barred from PG&E rates under AB 1167.",
+            "entity_id": "ent-pge-ious",
+            "case_ids": ["ca-cpuc-pge-wildfire-oversight"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ig-seiu",
+            "label": "SEIU California (incl. SEIU-UHW)",
+            "short_label": "SEIU CA",
+            "group": "interest_group",
+            "sector": "Healthcare & Public Labor",
+            "amount_display": "$31.9M 2025–26 PACs; >$80M lobbying",
+            "weight": 9,
+            "summary": "Represents 700,000+ CA workers (state employees, IHSS caregivers); #2 all-time lobbying spender; backed defeated 2026 Prop 40 billionaire tax ($31M+) and gave max donations to Xavier Becerra (legal).",
+            "entity_id": "ent-seiu",
+            "case_ids": ["medical-dmfea-ihss-enforcement"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ig-cta",
+            "label": "California Teachers Assoc. (CTA)",
+            "short_label": "CTA",
+            "group": "interest_group",
+            "sector": "Public Education Labor",
+            "amount_display": "$80.3M 2025–26 PACs; $70M+ lobbying",
+            "weight": 9,
+            "summary": "Largest Prop 98 K–14 public-budget stakeholder (~$115B+/yr); spent $80.3M across Issues/IE/ABC PACs in 2025–26 and led $40M+ campaign passing 2026 Prop 3 school tax extension (legal).",
+            "entity_id": "ent-cta",
+            "case_ids": ["a3-education-charter-fraud"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ig-cha-cma",
+            "label": "CA Hospital Assoc. (CHA) & CMA",
+            "short_label": "CHA / CMA",
+            "group": "interest_group",
+            "sector": "Hospitals & Physicians",
+            "amount_display": "$55M Prop 35 (2024); $58M+ CHA lobbying",
+            "weight": 8,
+            "summary": "Bipartisan healthcare provider coalition that passed 2024 Prop 35 ($55M unopposed) locking billions in Medi-Cal MCO tax revenues to provider rates; backed Becerra & party committees (legal).",
+            "entity_id": "ent-cha",
+            "case_ids": ["medical-perm-improper-payments"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ig-realtors-caa",
+            "label": "CA Realtors (CAR) & Apartment Assoc. (CAA)",
+            "short_label": "CAR / CAA",
+            "group": "interest_group",
+            "sector": "Real Estate & Housing",
+            "amount_display": "$129M+ CAA (2024); $25.8M CAR (2025–26)",
+            "weight": 8,
+            "summary": "Real-estate powerhouses: CAA spent $129M+ defeating Prop 33 & passing Prop 34 (2024); CAR spent $25.8M in 2025–26 backing Prop 37, co-funding anti-Steyer IE, and maxing to Becerra (legal).",
+            "entity_id": "ent-car",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ig-tech-vc",
+            "label": "Tech & Venture PACs (Meta / Google / Investors)",
+            "short_label": "Tech / VC PACs",
+            "group": "interest_group",
+            "sector": "Big Tech & Venture Capital",
+            "amount_display": "~$400M Prop 40–42 PAC + $51.5M leg. PACs",
+            "weight": 10,
+            "summary": "Finance & tech investors funded Building a Better California PAC (~$400M defeating Prop 40 / passing Prop 42), $51.5M+ in 2026 legislative PACs (Grow CA, CA Leads, Meta METAC), $29.5M pro-Mahan IEs & $37M+ 2020 behested gifts (legal).",
+            "entity_id": "ent-google-meta",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-ig-ccpoa",
+            "label": "CCPOA (Correctional Officers)",
+            "short_label": "CCPOA",
+            "group": "interest_group",
+            "sector": "Corrections Labor",
+            "amount_display": "$9.3M+ political + $790K behested",
+            "weight": 7,
+            "summary": "Represents ~26,000 CDCR officers inside a $14.6B corrections budget; spent $9.3M+ (2001–24 incl. $2.9M to Newsom), joined 2026 anti-Steyer IE, and secured ~$1B 3-year labor deal (legal).",
+            "entity_id": "ent-ccpoa",
+            "case_ids": ["ca-cdcr-prison-cost-surge"],
+            "corruption_ids": [],
+        },
+        # --- 4. Legal Political Arenas (5) ---
+        {
+            "id": "ng-pa-lobbying",
+            "label": "CA Lobbying ($1.025B / 2023–24)",
+            "short_label": "CA Lobbying",
+            "group": "political_arena",
+            "sector": "Sacramento Advocacy",
+            "amount_display": "$1.025B (2023–24); record ~$540M in 2024",
+            "weight": 10,
+            "summary": "Constitutionally protected lobbying across 3,500+ employers tracked in CAL-ACCESS targeting the Legislature, Governor, CPUC, CARB, DHCS, and state procurement agencies.",
+            "entity_id": None,
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-pa-gov2026",
+            "label": "2026 Governor's Race & IEs",
+            "short_label": "2026 Gov Race",
+            "group": "political_arena",
+            "sector": "Statewide Elections",
+            "amount_display": "$315.8M primary ads; $80M+ outside IEs",
+            "weight": 10,
+            "summary": "Most expensive gubernatorial race in U.S. history: Xavier Becerra (D, $40.9M + $22.1M IE) defeated Steve Hilton (R, $34.1M) 65.66%–34.34% after Tom Steyer self-funded $213M+ (legal political activity).",
+            "entity_id": None,
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-pa-ballot",
+            "label": "Ballot Measure Mega-Spend",
+            "short_label": "Ballot Measures",
+            "group": "political_arena",
+            "sector": "Direct Democracy",
+            "amount_display": "$1.0B+ Nov 2026; $1.8B+ (2020–26 core)",
+            "weight": 10,
+            "summary": "California's high-stakes initiative arena: Nov 2026 topped $1B (Prop 40 $409.4M+, Prop 41/42, Prop 3); prior cycles saw Props 26/27 ($572M), Prop 22 ($224M), Prop 50 ($191M), Props 33/34/35 ($293M).",
+            "entity_id": None,
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ng-pa-behested",
+            "label": "FPPC Form 803 Behested Payments",
+            "short_label": "Behested (Form 803)",
+            "group": "political_arena",
+            "sector": "Charitable / Political Access",
+            "amount_display": "$300M+ documented (2019–24)",
+            "weight": 7,
+            "summary": "Uncapped lawful charitable/governmental payments made at an official's behest (peaked at $226M–$230M in 2020 COVID relief); disclosed on FPPC Form 803. Praised for philanthropy, critiqued as access loophole.",
+            "entity_id": None,
+            "case_ids": [],
+            "corruption_ids": ["CA-FPPC-01"],
+        },
+        {
+            "id": "ng-pa-parties",
+            "label": "Party Central Committees (CDP / CAGOP)",
+            "short_label": "CDP & CAGOP",
+            "group": "political_arena",
+            "sector": "State Political Parties",
+            "amount_display": "$105.1M combined 2025–26 spend",
+            "weight": 8,
+            "summary": "CA Democratic Party ($69.8M spent 2025–26; $995K to Becerra) and CA Republican Party ($35.3M spent; $1.34M to Hilton) plus independent GOP Legislative Action PAC ($6M+). Legal political activity.",
+            "entity_id": None,
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        # --- 5. Prosecuted Corruption Cases (6) ---
+        {
+            "id": "ng-cc-andrew-do",
+            "label": "Andrew Do / Orange County",
+            "short_label": "Andrew Do (OC)",
+            "group": "corruption_case",
+            "sector": "County Bribery",
+            "amount_display": ">$10M steered ($550K+ bribes; 5 yrs prison)",
+            "weight": 8,
+            "summary": "Former OC Supervisor (R) convicted & sentenced June 2025 to 5 years federal prison for steering >$10M in federal COVID relief to Viet America Society in exchange for $550K+ bribes routed through his daughters.",
+            "entity_id": "ent-andrew-do",
+            "case_ids": [],
+            "corruption_ids": ["CA-CORR-01"],
+        },
+        {
+            "id": "ng-cc-thao-duong",
+            "label": "Sheng Thao & Duongs / Oakland",
+            "short_label": "Thao / Duongs (Oak)",
+            "group": "corruption_case",
+            "sector": "Municipal Bribery",
+            "amount_display": "$170K bribes (Convicted Dec 22, 2026)",
+            "weight": 8,
+            "summary": "Former Oakland Mayor (D), partner Andre Jones, and Cal Waste Solutions' David & Andy Duong convicted by federal jury Dec 22, 2026 for bribery tied to municipal recycling and housing contracts.",
+            "entity_id": "ent-thao-duong",
+            "case_ids": [],
+            "corruption_ids": ["CA-CORR-09"],
+        },
+        {
+            "id": "ng-cc-williamson",
+            "label": "Dana Williamson / Sacramento",
+            "short_label": "Dana Williamson",
+            "group": "corruption_case",
+            "sector": "Campaign Fund Theft",
+            "amount_display": "$225K stolen + $1.72M tax fraud (2 yrs)",
+            "weight": 8,
+            "summary": "Former Chief of Staff to Gov. Newsom (D) sentenced Dec 10, 2026 to 2 years federal prison + $729.5K restitution alongside Sean McCluskie & Greg Campbell for stealing $225K from dormant campaign funds.",
+            "entity_id": "ent-williamson",
+            "case_ids": [],
+            "corruption_ids": ["CA-CORR-10"],
+        },
+        {
+            "id": "ng-cc-la-cityhall",
+            "label": "LA City Hall Ring (Huizar / Chan / MRT)",
+            "short_label": "LA City Hall Ring",
+            "group": "corruption_case",
+            "sector": "Municipal RICO / Bribery",
+            "amount_display": ">$1.5M bribes + $6.7M fines (13 & 12 yrs)",
+            "weight": 8,
+            "summary": "Federal RICO & bribery convictions of former LA Councilmember José Huizar (13 yrs), Deputy Mayor Raymond Chan (12 yrs), Mitchell Englander (14 mos), and Mark Ridley-Thomas (3.5 yrs).",
+            "entity_id": "ent-huizar-chan",
+            "case_ids": [],
+            "corruption_ids": ["CA-CORR-02", "CA-CORR-03", "CA-CORR-04"],
+        },
+        {
+            "id": "ng-cc-sf-dpw",
+            "label": "SF DPW / Recology / SFPUC (Nuru / Kelly)",
+            "short_label": "SF DPW / Recology",
+            "group": "corruption_case",
+            "sector": "Municipal Rate-Rigging",
+            "amount_display": "$138M Recology penalties/refunds (7 yrs)",
+            "weight": 8,
+            "summary": "Federal bribery convictions of former SF DPW Director Mohammed Nuru (7 yrs), SFPUC GM Harlan Kelly Jr. (4 yrs), and guilty pleas by 3 Recology SF subsidiaries ($36M fine + $95M ratepayer refunds).",
+            "entity_id": "ent-recology-nuru",
+            "case_ids": [],
+            "corruption_ids": ["CA-CORR-05", "CA-CORR-06", "CA-CORR-07"],
+        },
+        {
+            "id": "ng-cc-la-homeless",
+            "label": "LA Homelessness Fraud Task Force",
+            "short_label": "LA Homeless Fraud",
+            "group": "corruption_case",
+            "sector": "Homelessness Grant Fraud",
+            "amount_display": "$23M Soofer plea; $25.9M Holmes pending",
+            "weight": 8,
+            "summary": "USAO-CDCA task force secured Sept 2026 guilty plea from Alexander Soofer (Abundant Blessings, $23M LAHSA/SSG contracts) and indicted Cody Holmes (Shangri-La, $25.9M Homekey — presumed innocent).",
+            "entity_id": "ent-soofer-holmes",
+            "case_ids": ["la-lahsa-oversight-breakdown", "ca-homelessness-24b-state-audit"],
+            "corruption_ids": ["CA-CORR-11", "CA-CORR-12"],
+        },
+    ]
+
+    edges = [
+        # --- A. Public Contracts & Budget Flows (19 edges) ---
+        {
+            "id": "ne-01",
+            "source": "ng-ag-edd",
+            "target": "ng-vn-deloitte",
+            "edge_type": "public_contract",
+            "label": "EDD UI Online & COVID IT",
+            "amount_display": "$270M+ EDD contracts",
+            "note": "Deloitte built UI Online ($152M) and received $118M in COVID contracts incl. $55M no-bid call center.",
+            "case_ids": ["edd-pandemic-ui-fraud", "ca-eddnext-modernization"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-02",
+            "source": "ng-ag-fiscal-dmv",
+            "target": "ng-vn-deloitte",
+            "edge_type": "public_contract",
+            "label": "DMV DXP Phase 2 & CCMS",
+            "amount_display": "$767M DXP / $500M CCMS",
+            "note": "Deloitte serves as Phase 2 systems integrator on DMV DXP and was primary developer on scrapped CCMS.",
+            "case_ids": ["ca-dmv-dxp-overruns", "ca-ccms-scrapped-court-it", "ca-state-it-oversight-cdt-portfolio"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-03",
+            "source": "ng-ag-lametro-sandag",
+            "target": "ng-vn-deloitte",
+            "edge_type": "public_contract",
+            "label": "SANDAG SR-125 Toll Replacement",
+            "amount_display": "$28.7M sole-source",
+            "note": "SANDAG awarded Deloitte/A-to-Be a $28.7M sole-source contract ($33.5M total) replacing failed ETAN toll back office.",
+            "case_ids": ["sandag-transnet-toll-road-audit"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-04",
+            "source": "ng-ag-fiscal-dmv",
+            "target": "ng-vn-accenture",
+            "edge_type": "public_contract",
+            "label": "FI$Cal Primary Systems Integrator",
+            "amount_display": "$1.06B–$1.2B+ FI$Cal",
+            "note": "Accenture is primary SI on California's 20-year FI$Cal accounting rollout plus $432M CalSAWS contract.",
+            "case_ids": ["ca-fiscal-accounting-overruns", "ca-state-it-oversight-cdt-portfolio"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-05",
+            "source": "ng-ag-edd",
+            "target": "ng-vn-accenture",
+            "edge_type": "public_contract",
+            "label": "EDD Anti-Fraud & CalSAWS Support",
+            "amount_display": "$432M CalSAWS + EDD support",
+            "note": "Accenture provided pandemic anti-fraud support to EDD and operates CalSAWS county benefits platform.",
+            "case_ids": ["edd-pandemic-ui-fraud"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-06",
+            "source": "ng-ag-fiscal-dmv",
+            "target": "ng-vn-cgi-sap",
+            "edge_type": "public_contract",
+            "label": "CSPS Payroll ($1.24B) & MyCalPAYS",
+            "amount_display": "$1.24B CSPS / $254M MyCalPAYS",
+            "note": "CGI won the $1.241B CSPS payroll replacement in March 2025 after SCO scrapped SAP's $254M MyCalPAYS.",
+            "case_ids": ["ca-mycalpays-scrapped-and-csps", "ca-state-it-oversight-cdt-portfolio"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-07",
+            "source": "ng-ag-sf-city",
+            "target": "ng-vn-cgi-sap",
+            "edge_type": "public_contract",
+            "label": "SFUSD EMPowerSF (Infosys / SAP)",
+            "amount_display": "$34M–$35M scrapped rollout",
+            "note": "SFUSD hired Infosys on an SAP foundation for EMPowerSF ($13.7M initial → $34M–$35M before scrapping July 2025).",
+            "case_ids": ["sfusd-empowersf-payroll-failure"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-08",
+            "source": "ng-ag-chsra",
+            "target": "ng-vn-tutor-perini",
+            "edge_type": "public_contract",
+            "label": "HSR Construction Package 1 (CP1)",
+            "amount_display": "$1.0B → $3.6B+ (651+ COs)",
+            "note": "Tutor Perini / Zachry / Parsons JV holds the 32-mile Madera–Fresno CP1 design-build contract.",
+            "case_ids": ["ca-high-speed-rail-cost-overruns"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-09",
+            "source": "ng-ag-lametro-sandag",
+            "target": "ng-vn-tutor-perini",
+            "edge_type": "public_contract",
+            "label": "LA Metro D Line Section 2",
+            "amount_display": "$2.44B → $2.87B LOP",
+            "note": "Tutor Perini / O&G JV builds LA Metro's Beverly Hills–Century City subway segment (proposed +$296M Nov 2026).",
+            "case_ids": ["la-measure-a-metro-capital-overruns"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-10",
+            "source": "ng-ag-chsra",
+            "target": "ng-vn-dragados",
+            "edge_type": "public_contract",
+            "label": "HSR Construction Package 2-3",
+            "amount_display": "$1.23B → $3.4B–$4.5B",
+            "note": "Dragados / Flatiron JV holds 65-mile Central Valley CP2-3 (578–597 change orders + $537.3M Feb 2026 settlement).",
+            "case_ids": ["ca-high-speed-rail-cost-overruns"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-11",
+            "source": "ng-ag-chsra",
+            "target": "ng-vn-wsp",
+            "edge_type": "public_contract",
+            "label": "HSR Rail Delivery Partner",
+            "amount_display": "$1.0B+ cumulative fees",
+            "note": "WSP USA (formerly Parsons Brinckerhoff) served as CHSRA's lead program management consultant for ~25 years.",
+            "case_ids": ["ca-high-speed-rail-cost-overruns", "ca-hsr-oig-governance-waste-2026"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-12",
+            "source": "ng-ag-lametro-sandag",
+            "target": "ng-vn-wsp",
+            "edge_type": "public_contract",
+            "label": "SANDAG SR-125 & Transit Advisory",
+            "amount_display": "SR-125 oversight & LA Metro eng.",
+            "note": "HNTB served as SR-125 toll oversight consultant at SANDAG; WSP USA also holds major LA Metro engineering contracts.",
+            "case_ids": ["sandag-transnet-toll-road-audit", "la-measure-a-metro-capital-overruns"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-13",
+            "source": "ng-ag-cpuc-dwr",
+            "target": "ng-vn-mckinsey",
+            "edge_type": "public_contract",
+            "label": "No-Bid COVID Pandemic Consulting",
+            "amount_display": "$19M+ (CDPH & GovOps)",
+            "note": "McKinsey received $6M (July 2020) and $13M (2-month Feb 2021 vaccine contract) within California's $3.7B+ emergency no-bid wave.",
+            "case_ids": ["ca-pandemic-nobid-procurement"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-14",
+            "source": "ng-ag-dhcs",
+            "target": "ng-vn-centene",
+            "edge_type": "public_contract",
+            "label": "Medi-Cal Capitated Managed Care",
+            "amount_display": "~2M Medi-Cal enrollees",
+            "note": "Centene / Health Net administers multi-billion-dollar annual Medi-Cal managed care contracts across CA counties.",
+            "case_ids": ["medical-perm-improper-payments"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-15",
+            "source": "ng-ag-dhcs",
+            "target": "ng-vn-kaiser",
+            "edge_type": "public_contract",
+            "label": "Direct No-Bid Medi-Cal Contract",
+            "amount_display": "~1.1M enrollees (32 counties)",
+            "note": "DHCS awarded Kaiser Permanente a direct statewide no-bid Medi-Cal contract effective Jan 2024 (+25% membership).",
+            "case_ids": ["medical-perm-improper-payments"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-16",
+            "source": "ng-ag-dhcs",
+            "target": "ng-vn-molina",
+            "edge_type": "public_contract",
+            "label": "2024 Medi-Cal Managed Care RFP",
+            "amount_display": "~$3.9B/yr (~1.2M members)",
+            "note": "Molina doubled its Medi-Cal footprint across 5 counties under 2024 DHCS contracts (subcontracting 50% of LA to Health Net).",
+            "case_ids": ["medical-perm-improper-payments"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-17",
+            "source": "ng-ag-calich",
+            "target": "ng-ag-lahsa",
+            "edge_type": "public_contract",
+            "label": "HHAP & State Pass-Through Grants",
+            "amount_display": "$24B state → local CoCs",
+            "note": "State HHAP and Homekey homelessness allocations flowed to 44 local Continuums of Care including LAHSA and SF HSH.",
+            "case_ids": ["ca-homelessness-24b-state-audit", "la-lahsa-oversight-breakdown"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-18",
+            "source": "ng-ag-calich",
+            "target": "ng-ag-sf-city",
+            "edge_type": "public_contract",
+            "label": "State HHAP Pass-Through to SF HSH",
+            "amount_display": "$650M–$846M/yr SF HSH pool",
+            "note": "San Francisco HSH combines local Prop C / General Fund with state HHAP/Homekey grants across 159 no-bid nonprofit contracts.",
+            "case_ids": ["ca-homelessness-24b-state-audit", "sf-homelessness-nonprofit-contract-oversight"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-19",
+            "source": "ng-ag-cpuc-dwr",
+            "target": "ng-ig-ious",
+            "edge_type": "public_contract",
+            "label": "CPUC Rate-Setting & $21B Wildfire Fund",
+            "amount_display": "$21B AB 1054 fund + rates",
+            "note": "CPUC authorizes tens of billions/yr in IOU ratepayer revenue requirements (incl. $456M interim PG&E hike Nov 2026) alongside the $21B Wildfire Fund.",
+            "case_ids": ["ca-cpuc-pge-wildfire-oversight"],
+            "corruption_ids": [],
+        },
+        # --- B. Audit Findings, Overruns & Civil Settlements (15 edges) ---
+        {
+            "id": "ne-20",
+            "source": "ng-vn-deloitte",
+            "target": "ng-ag-edd",
+            "edge_type": "audit_finding",
+            "label": "UI Online Backlog & $55M Call Center",
+            "amount_display": "$55M no-bid / millions unanswered",
+            "note": "Auditors & CapRadio/CalMatters documented pandemic portal breakdowns and $55M call-center escalation; Deloitte cited legacy EDD constraints.",
+            "case_ids": ["edd-pandemic-ui-fraud", "ca-eddnext-modernization"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-21",
+            "source": "ng-vn-deloitte",
+            "target": "ng-ag-fiscal-dmv",
+            "edge_type": "audit_finding",
+            "label": "DMV DXP +97% Overrun & $500M CCMS",
+            "amount_display": "$388.9M → $767.1M (+3 yrs)",
+            "note": "DMV DXP nearly doubled and slipped to 2029; Judicial Council scrapped Deloitte-built CCMS in 2012 after ~$500M spend (CSA 2010-102).",
+            "case_ids": ["ca-dmv-dxp-overruns", "ca-ccms-scrapped-court-it"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-22",
+            "source": "ng-vn-deloitte",
+            "target": "ng-ag-lametro-sandag",
+            "edge_type": "audit_finding",
+            "label": "OIPA Audit: Undefined Accounting Specs",
+            "amount_display": "$28.7M sole-source delays",
+            "note": "SANDAG OIPA Oct 2024 audit found SANDAG rushed the $28.7M Deloitte/A-to-Be sole-source deal without upfront financial accounting requirements.",
+            "case_ids": ["sandag-transnet-toll-road-audit"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-23",
+            "source": "ng-vn-accenture",
+            "target": "ng-ag-fiscal-dmv",
+            "edge_type": "audit_finding",
+            "label": "FI$Cal 20-Yr Rollout & Late ACFRs",
+            "amount_display": "$617M → $1.06B–$1.2B+ (SPR 8)",
+            "note": "CSA Reports 2025-602 & 2026-039 confirmed FI$Cal still is not complete Book of Record, contributing to chronic late state ACFRs (High-Risk 2020–26).",
+            "case_ids": ["ca-fiscal-accounting-overruns"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-24",
+            "source": "ng-vn-cgi-sap",
+            "target": "ng-ag-fiscal-dmv",
+            "edge_type": "audit_finding",
+            "label": "MyCalPAYS Scrapped ($59M SAP Settlement)",
+            "amount_display": "$254M sunk ($195M net loss)",
+            "note": "SCO fired SAP in Feb 2013 after $254M spend on failed MyCalPAYS payroll rollout, recovering $59M in June 2016 settlement.",
+            "case_ids": ["ca-mycalpays-scrapped-and-csps"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-25",
+            "source": "ng-vn-cgi-sap",
+            "target": "ng-ag-sf-city",
+            "edge_type": "audit_finding",
+            "label": "SFUSD EMPowerSF Scrapped (3,000+ Staff)",
+            "amount_display": "$34M–$35M scrapped + $20M replace",
+            "note": "Contract omitted Infosys data-migration & defect-fix duties; 3,000+ SFUSD staff hit by payroll errors before July 2025 replacement.",
+            "case_ids": ["sfusd-empowersf-payroll-failure"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-26",
+            "source": "ng-vn-tutor-perini",
+            "target": "ng-ag-chsra",
+            "edge_type": "audit_finding",
+            "label": "HSR CP1 +$2.75B Change-Order Growth",
+            "amount_display": "651+ change orders (+260%)",
+            "note": "CP1 more than tripled from ~$1.0B to $3.6B+ due to delayed state right-of-way, utility relocations, and design changes.",
+            "case_ids": ["ca-high-speed-rail-cost-overruns"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-27",
+            "source": "ng-vn-dragados",
+            "target": "ng-ag-chsra",
+            "edge_type": "audit_finding",
+            "label": "HSR CP2-3 Settlement & 597 Changes",
+            "amount_display": "+$537.3M Feb 2026 settlement",
+            "note": "CP2-3 tripled from $1.23B to $3.4B–$4.5B across 578–597 design changes including a closed-session $537.3M settlement (Feb 2026).",
+            "case_ids": ["ca-high-speed-rail-cost-overruns"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-28",
+            "source": "ng-vn-wsp",
+            "target": "ng-ag-chsra",
+            "edge_type": "audit_finding",
+            "label": "CHSRA OIG Travel & Governance Audits",
+            "amount_display": "$680.5K unallowable travel + $2.2M",
+            "note": "2026 OIG investigations exposed unallowable consultant travel and legal-adviser contracting abuses leading to CEO Ian Choudri's Oct 2026 resignation.",
+            "case_ids": ["ca-hsr-oig-governance-waste-2026"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-29",
+            "source": "ng-vn-centene",
+            "target": "ng-ag-dhcs",
+            "edge_type": "audit_finding",
+            "label": "Centene $215M Medi-Cal Civil Settlement",
+            "amount_display": "$215M CA DOJ settlement (2023)",
+            "note": "Resolved CA DOJ allegations of inflated Medi-Cal pharmacy costs (2017–18) without admission of wrongdoing; DHCS also fined Health Net ~$1.1M for MPL misses.",
+            "case_ids": ["medical-perm-improper-payments"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-30",
+            "source": "ng-vn-kaiser",
+            "target": "ng-ag-dhcs",
+            "edge_type": "audit_finding",
+            "label": "Kaiser $556M FCA & $200M DMHC Settlements",
+            "amount_display": "$556M DOJ FCA + $200M DMHC",
+            "note": "Civil Medicare Advantage risk-adjustment FCA settlement (Jan 2026, no admission of wrongdoing) and DMHC $50M fine + $150M mental-health investment (Oct 2023).",
+            "case_ids": ["medical-perm-improper-payments"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-31",
+            "source": "ng-ig-ious",
+            "target": "ng-ag-cpuc-dwr",
+            "edge_type": "audit_finding",
+            "label": "AB 1167 Prohibited Political Rate Charges",
+            "amount_display": "$13M+ barred from PG&E rates",
+            "note": "CPUC & Energy & Policy Institute documented $13M+ in prohibited political/promotional costs barred from PG&E ratepayer recovery; CSA 2025-114 audited 2025 wildfires.",
+            "case_ids": ["ca-cpuc-pge-wildfire-oversight"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-32",
+            "source": "ng-ag-cdcr",
+            "target": "ng-ag-edd",
+            "edge_type": "audit_finding",
+            "label": "Missing Inmate Cross-Match (2020)",
+            "amount_display": "$400M–$810M subset (2020)",
+            "note": "Lack of pre-2021 CDCR-to-EDD inmate data cross-match enabled ~$400M–$810M in fraudulent prison UI claims (strict subset of EDD $20B–$32.6B range).",
+            "case_ids": ["edd-prison-inmate-claims", "edd-pandemic-ui-fraud"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-33",
+            "source": "ng-ag-lahsa",
+            "target": "ng-ag-calich",
+            "edge_type": "audit_finding",
+            "label": "Fiscal Controls Collapse & HUD Severance",
+            "amount_display": "$50.8M unrecovered advances",
+            "note": "Alvarez & Marsal (Mar 2025) found missing bed/invoice verification across $2.3B–$2.4B LA spend, triggering LA County exit & Nov 2026 permanent HUD CoC removal.",
+            "case_ids": ["la-lahsa-oversight-breakdown", "ca-homelessness-24b-state-audit"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-34",
+            "source": "ng-vn-tutor-perini",
+            "target": "ng-ag-lametro-sandag",
+            "edge_type": "audit_finding",
+            "label": "D Line Sec. 2 Delay Claims (+$296M)",
+            "amount_display": "+$296M Nov 2026 ($151M claim)",
+            "note": "LA Metro Board Report 2026-0591 sought $296M LOP increase incl. $151M delay-claim settlement as Section 2 slipped to Fall 2027.",
+            "case_ids": ["la-measure-a-metro-capital-overruns"],
+            "corruption_ids": [],
+        },
+        # --- C. Legal Political Spend — Strictly Not Fraud (23 edges) ---
+        {
+            "id": "ne-35",
+            "source": "ng-ig-wspa-chevron",
+            "target": "ng-pa-lobbying",
+            "edge_type": "legal_political",
+            "label": "#1 Oil & Gas Lobbying Bloc (Legal)",
+            "amount_display": "$56.8M+ (2023–24); WSPA $24.2M",
+            "note": "Legal lobbying targeting Legislature, CARB & CEC on refinery caps and climate rules. No illegality.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-36",
+            "source": "ng-ig-wspa-chevron",
+            "target": "ng-pa-gov2026",
+            "edge_type": "legal_political",
+            "label": "Chevron / CRC Pro-Becerra 2026 IE (Legal)",
+            "amount_display": "$1.0M+ ($500K Chevron + $500K CRC)",
+            "note": "Lawful IE contributions to Working Families for Healthy Communities supporting Xavier Becerra + $450K AD-47 IE.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-37",
+            "source": "ng-ig-ious",
+            "target": "ng-pa-lobbying",
+            "edge_type": "legal_political",
+            "label": "Record Big-3 IOU Lobbying (Legal)",
+            "amount_display": "$60.8M (2019–26); $16.7M 2025–26",
+            "note": "Shareholder-funded legal lobbying by PG&E, SCE & Sempra ($16.7M all-time high in 2025–26 Q1–Q6). Not fraud.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-38",
+            "source": "ng-ig-ious",
+            "target": "ng-pa-gov2026",
+            "edge_type": "legal_political",
+            "label": "PG&E Co-Funded Anti-Steyer IE (Legal)",
+            "amount_display": "Part of $32.3M anti-Steyer IE",
+            "note": "PG&E & IBEW Local 1245 co-funded lawful opposition IE against Tom Steyer after Steyer pledged to challenge PG&E's monopoly.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-39",
+            "source": "ng-ig-ious",
+            "target": "ng-pa-parties",
+            "edge_type": "legal_political",
+            "label": "Utility Party & Committee Giving (Legal)",
+            "amount_display": "$66.8M committees (84% party/ballot)",
+            "note": "Nearly 84% ($56M) of Big-3 IOU political giving 2019–26 flowed legally to party central committees, leadership PACs, and ballot measures.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-40",
+            "source": "ng-ig-seiu",
+            "target": "ng-pa-ballot",
+            "edge_type": "legal_political",
+            "label": "SEIU-UHW Prop 40 & Prop 29 Campaigns (Legal)",
+            "amount_display": "$31.9M (2025–26) + $22.4M (2022)",
+            "note": "SEIU-UHW legally sponsored 2026 Prop 40 (defeated billionaire wealth tax) and 2022 Prop 29 dialysis initiative.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-41",
+            "source": "ng-ig-seiu",
+            "target": "ng-pa-lobbying",
+            "edge_type": "legal_political",
+            "label": "#2 All-Time CA Lobbying Union (Legal)",
+            "amount_display": ">$80M since 2005 ($7.35M 2023–24)",
+            "note": "Legal advocacy on Medi-Cal/IHSS caregiver wages, state employee payroll, and healthcare staffing (SB 525).",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-42",
+            "source": "ng-ig-seiu",
+            "target": "ng-pa-gov2026",
+            "edge_type": "legal_political",
+            "label": "2026 Governor Max Donations & IEs (Legal)",
+            "amount_display": "$78.4K max Becerra + $1M Swalwell IE",
+            "note": "SEIU CA & Local 2015 lawfully gave maximum direct donations to Becerra after backing Swalwell prior to his Apr 2026 withdrawal.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-43",
+            "source": "ng-ig-cta",
+            "target": "ng-pa-ballot",
+            "edge_type": "legal_political",
+            "label": "CTA Issues PAC & Prop 3 Tax Extension (Legal)",
+            "amount_display": "$80.3M (2025–26); $40M+ Prop 3",
+            "note": "Lawful ballot campaign passing 2026 Prop 3 (~$15B/yr K–14 school tax extension) and protecting Prop 98 guarantees.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-44",
+            "source": "ng-ig-cta",
+            "target": "ng-pa-lobbying",
+            "edge_type": "legal_political",
+            "label": "#4 All-Time CA Lobbying Union (Legal)",
+            "amount_display": "$70M+ since 2005 ($3.1M+ 2024)",
+            "note": "Legal Sacramento lobbying on K–12 funding formulas, charter school rules, and education budgets.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-45",
+            "source": "ng-ig-cha-cma",
+            "target": "ng-pa-ballot",
+            "edge_type": "legal_political",
+            "label": "Prop 35 Medi-Cal MCO Tax Coalition (Legal)",
+            "amount_display": "$55.0M unopposed (Passed 2024)",
+            "note": "Lawful ballot measure permanently dedicating billions in Medi-Cal MCO tax revenues to hospital & physician rates.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-46",
+            "source": "ng-ig-cha-cma",
+            "target": "ng-pa-parties",
+            "edge_type": "legal_political",
+            "label": "CHCI Bipartisan Party Transfers (Legal)",
+            "amount_display": "$2.41M+ ($1.26M CDP / $150K CAGOP)",
+            "note": "California Hospitals Committee on Issues lawfully transfers funds to both state parties and legislative caucuses.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-47",
+            "source": "ng-ig-realtors-caa",
+            "target": "ng-pa-ballot",
+            "edge_type": "legal_political",
+            "label": "Props 33/34 (CAA) & Prop 37 (CAR) (Legal)",
+            "amount_display": "$129M+ CAA (2024); $5M+ CAR (2026)",
+            "note": "CAA spent $129M+ defeating Prop 33 rent control and passing Prop 34; CAR backed 2026 Prop 37 homebuyer loans (legal).",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-48",
+            "source": "ng-ig-realtors-caa",
+            "target": "ng-pa-gov2026",
+            "edge_type": "legal_political",
+            "label": "CAR Anti-Steyer IE & Becerra Max (Legal)",
+            "amount_display": "Part of $32.3M IE + $78.4K max",
+            "note": "California Association of Realtors co-funded anti-Steyer IE and made legal max contribution to Xavier Becerra.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-49",
+            "source": "ng-ig-tech-vc",
+            "target": "ng-pa-ballot",
+            "edge_type": "legal_political",
+            "label": "Building a Better CA PAC (Props 40–42)",
+            "amount_display": "~$400M (2025–26 cycle)",
+            "note": "Finance & tech donors lawfully spent ~$400M defeating Prop 40 ($149M+) and backing Props 41 & 42 ($200M+).",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-50",
+            "source": "ng-ig-tech-vc",
+            "target": "ng-pa-gov2026",
+            "edge_type": "legal_political",
+            "label": "Pro-Mahan IEs & Meta METAC (Legal)",
+            "amount_display": "$29.5M Mahan IE + $999K Becerra",
+            "note": "Silicon Valley investors funded $29.5M pro-Mahan IEs; Meta's $20M AI PAC spent $999K supporting Becerra (legal).",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-51",
+            "source": "ng-ig-tech-vc",
+            "target": "ng-pa-behested",
+            "edge_type": "legal_political",
+            "label": "2020 COVID Form 803 Behested Gifts (Legal)",
+            "amount_display": "$37M+ ($27M Meta + $10M Google)",
+            "note": "Lawful disclosed Form 803 philanthropic contributions during the 2020 COVID relief behested surge ($226M+ total).",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-52",
+            "source": "ng-ig-ccpoa",
+            "target": "ng-ag-cdcr",
+            "edge_type": "public_contract",
+            "label": "CDCR Bargaining Unit 6 Labor Contract",
+            "amount_display": "~$1B 3-yr compensation deal",
+            "note": "CCPOA represents ~26,000 CDCR officers inside California's $14.6B corrections budget ($521M–$589M/yr overtime).",
+            "case_ids": ["ca-cdcr-prison-cost-surge"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-53",
+            "source": "ng-ig-ccpoa",
+            "target": "ng-pa-gov2026",
+            "edge_type": "legal_political",
+            "label": "Gubernatorial & Anti-Steyer Spend (Legal)",
+            "amount_display": "$9.3M+ (2001–24) + 2026 IE",
+            "note": "Lawful political spending incl. $2.9M to Newsom committees, Prop 1/36, and 2026 anti-Steyer IE coalition.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-54",
+            "source": "ng-vn-kaiser",
+            "target": "ng-pa-behested",
+            "edge_type": "legal_political",
+            "label": "Top 2020 Behested Donor (Legal)",
+            "amount_display": "$34.5M ($9.75M + $25M DAF)",
+            "note": "Kaiser was top 2020 Form 803 donor on Gov. Newsom's behalf plus $1.2M–$2.24M/yr legal lobbying. No quid pro quo established.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-55",
+            "source": "ng-vn-mckinsey",
+            "target": "ng-pa-behested",
+            "edge_type": "legal_political",
+            "label": "April 2020 Behested Pro Bono Gift (Legal)",
+            "amount_display": "$250K Form 803 (CA Forward)",
+            "note": "Disclosed legal behested payment 3 months before CDPH contract; McKinsey stated work was unrelated. No quid pro quo proven.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-56",
+            "source": "ng-vn-centene",
+            "target": "ng-pa-gov2026",
+            "edge_type": "legal_political",
+            "label": "Centene 2026 Becerra & IE Giving (Legal)",
+            "amount_display": "$178.4K ($78.4K max + $100K IE)",
+            "note": "Lawful 2026 contributions on top of $5M+ 2018–23 CA political/lobbying footprint. No quid pro quo established.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-57",
+            "source": "ng-vn-deloitte",
+            "target": "ng-pa-lobbying",
+            "edge_type": "legal_political",
+            "label": "Registered Sacramento IT Lobbying (Legal)",
+            "amount_display": "CAL-ACCESS lobbying & PACs",
+            "note": "Deloitte, Accenture, CGI, Molina, Tutor Perini & WSP maintain lawful Sacramento lobbying/PAC registrations. No quid pro quo established.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-58",
+            "source": "ng-pa-parties",
+            "target": "ng-pa-gov2026",
+            "edge_type": "legal_political",
+            "label": "Direct Party Nominee Support (Legal)",
+            "amount_display": "$995K CDP → Becerra; $1.34M CAGOP → Hilton",
+            "note": "CDP ($69.8M total cycle spend) and CAGOP ($35.3M) lawfully transferred maximum party support to general-election nominees.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-59",
+            "source": "ng-ag-local-gov",
+            "target": "ng-pa-lobbying",
+            "edge_type": "legal_political",
+            "label": "Local & Regional Govs Collective Lobbying (Legal)",
+            "amount_display": "$55M+ (2023–24 collective)",
+            "note": "Counties, cities, school districts, and regional authorities collectively spent $55M+ on lawful Sacramento advocacy (CAL-ACCESS).",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-60",
+            "source": "ng-vn-wsp",
+            "target": "ng-pa-ballot",
+            "edge_type": "legal_political",
+            "label": "2008 Prop 1A Bond Campaign Gift (Legal)",
+            "amount_display": "$107K (within $837K eng. sector)",
+            "note": "WSP USA (then Parsons Brinckerhoff) contributed $107K legally to the 2008 Prop 1A HSR bond measure. No illegality.",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ne-61",
+            "source": "ng-ag-calich",
+            "target": "ng-ag-local-gov",
+            "edge_type": "public_contract",
+            "label": "State Homelessness Grants to Counties & Cities",
+            "amount_display": "58 counties / 482 cities",
+            "note": "State HHAP & Homekey allocations flow through decentralized county, city, and CoC grantees (Sacramento, San Diego, OC, Alameda).",
+            "case_ids": ["ca-homelessness-24b-state-audit"],
+            "corruption_ids": [],
+        },
+        # --- D. Verified Criminal / Bribery Cases (7 edges) ---
+        {
+            "id": "ne-62",
+            "source": "ng-cc-la-homeless",
+            "target": "ng-ag-lahsa",
+            "edge_type": "criminal_case",
+            "label": "Abundant Blessings $23M Fraud Plea",
+            "amount_display": "$23M contracts ($10M+ pocketed)",
+            "note": "Alexander Soofer pleaded guilty Sept 2026 to stealing $10M+ of $23M in LAHSA/SSG homelessness contracts for luxury real estate.",
+            "case_ids": ["la-lahsa-oversight-breakdown"],
+            "corruption_ids": ["CA-CORR-11"],
+        },
+        {
+            "id": "ne-63",
+            "source": "ng-cc-la-homeless",
+            "target": "ng-ag-calich",
+            "edge_type": "criminal_case",
+            "label": "Shangri-La $25.9M Homekey Indictment",
+            "amount_display": "$25.9M HCD grant (Pending)",
+            "note": "USAO-CDCA indicted Shangri-La CFO Cody Holmes (Oct 2025) over alleged falsified bank balances on HCD Homekey grant; presumed innocent pending trial.",
+            "case_ids": ["ca-homelessness-24b-state-audit"],
+            "corruption_ids": ["CA-CORR-12"],
+        },
+        {
+            "id": "ne-64",
+            "source": "ng-cc-sf-dpw",
+            "target": "ng-ag-sf-city",
+            "edge_type": "criminal_case",
+            "label": "SF DPW / Recology / SFPUC Bribery Ring",
+            "amount_display": "$138M Recology + 7 yr / 4 yr terms",
+            "note": "Proven criminal bribery ring (Mohammed Nuru, Recology SF subsidiaries, Harlan Kelly Jr.) rigging SF garbage rates and municipal contracts.",
+            "case_ids": [],
+            "corruption_ids": ["CA-CORR-05", "CA-CORR-06", "CA-CORR-07"],
+        },
+        {
+            "id": "ne-65",
+            "source": "ng-cc-andrew-do",
+            "target": "ng-ag-local-gov",
+            "edge_type": "criminal_case",
+            "label": "Orange County COVID Relief Bribery",
+            "amount_display": ">$10M steered ($550K+ bribes)",
+            "note": "Former OC Supervisor Andrew Do (R) sentenced June 2025 to 5 years federal prison for steering >$10M in federal COVID funds via bribery.",
+            "case_ids": [],
+            "corruption_ids": ["CA-CORR-01"],
+        },
+        {
+            "id": "ne-66",
+            "source": "ng-cc-thao-duong",
+            "target": "ng-ag-local-gov",
+            "edge_type": "criminal_case",
+            "label": "Oakland Waste & Housing Bribery Verdict",
+            "amount_display": "$170K proven bribes (Dec 22, 2026)",
+            "note": "Federal jury convicted former Oakland Mayor Sheng Thao (D), Andre Jones, and Cal Waste Solutions' David & Andy Duong for municipal contract bribery.",
+            "case_ids": [],
+            "corruption_ids": ["CA-CORR-09"],
+        },
+        {
+            "id": "ne-67",
+            "source": "ng-cc-williamson",
+            "target": "ng-pa-parties",
+            "edge_type": "criminal_case",
+            "label": "Dormant Campaign Account Theft",
+            "amount_display": "$225K stolen + $1.72M tax fraud",
+            "note": "Former Newsom Chief of Staff Dana Williamson sentenced Dec 10, 2026 to 2 years prison for siphoning $225K from dormant Becerra campaign accounts (Becerra not accused of wrongdoing).",
+            "case_ids": [],
+            "corruption_ids": ["CA-CORR-10"],
+        },
+        {
+            "id": "ne-68",
+            "source": "ng-cc-la-cityhall",
+            "target": "ng-ag-local-gov",
+            "edge_type": "criminal_case",
+            "label": "LA City Hall RICO & County Contract Bribery",
+            "amount_display": "Huizar 13 yrs; Chan 12 yrs; MRT 3.5 yrs",
+            "note": "Federal convictions across LA City Hall zoning/PLUM (Huizar, Chan, Englander) and LA County Supervisor Mark Ridley-Thomas (USC contract bribery).",
+            "case_ids": [],
+            "corruption_ids": ["CA-CORR-02", "CA-CORR-03", "CA-CORR-04"],
+        },
+    ]
+
+    return {
+        "title": "California Public Spending & Political Influence Network (2018–2026)",
+        "subtitle": "Interactive relationship explorer mapping public agencies, major contractors, legal political stakeholders, and adjudicated corruption cases",
+        "disclaimer": (
+            "Edges strictly distinguish four non-equivalent relationship types: Public Contract / Budget Flow, "
+            "Audit Finding / Overrun, Legal Political Spend (Not Fraud), and Verified Criminal / Bribery Case. "
+            "Legal political advocacy and public contracting do NOT imply corruption or quid pro quo."
+        ),
+        "groups": groups,
+        "edge_types": edge_types,
+        "nodes": nodes,
+        "edges": edges,
     }
 
 
 def build_entity_directory() -> list[dict[str, Any]]:
-    """Cross-audit index of 36 recurring agencies, contractors, interest groups, and corruption defendants."""
+    """Cross-audit index of 49 recurring agencies, contractors, interest groups, and corruption defendants."""
     return [
-        # --- Public Agencies & Intermediaries (10) ---
+        # --- Public Agencies & Intermediaries (14) ---
         {
             "id": "ent-edd",
             "name": "Employment Development Department (EDD)",
@@ -1879,9 +3508,9 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "name": "Department of Health Care Services (DHCS / Medi-Cal)",
             "type": "Public Agency",
             "role": "Administrator of Medi-Cal (~$220B/yr All Funds covering 14M+ Californians)",
-            "exposure_spend_note": "On State High-Risk list since 2007 (expanded Oct 2026 to provider payments): $2.0B identified overpayments (FY21–25), ~$16B/yr PERM exposure, >26,000 uninvestigated top-decile providers ($12B billings), $178.7M Randall Rx fraud.",
+            "exposure_spend_note": "On State High-Risk list since 2007 (expanded Oct 2026 to provider payments): $2.0B identified overpayments (FY21–25), ~$16B/yr PERM exposure, >26,000 uninvestigated top-decile providers ($12B billings), $178.7M Randall Rx fraud; funds ~91% of CalOptima Health.",
             "political_activity_note": "Regulates Medi-Cal managed care plans and hospitals that spent $55M+ to pass Prop 35 (2024) locking in ~$35B in MCO tax provider reimbursements.",
-            "case_ids": ["medical-perm-improper-payments", "medical-pharmacy-fraud-randall", "medical-hospice-fraud-la", "medical-dmfea-ihss-enforcement"],
+            "case_ids": ["medical-perm-improper-payments", "medical-pharmacy-fraud-randall", "medical-hospice-fraud-la", "medical-dmfea-ihss-enforcement", "oc-caloptima-state-audit"],
             "corruption_ids": [],
         },
         {
@@ -1909,9 +3538,9 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "name": "Los Angeles Homeless Services Authority (LAHSA)",
             "type": "Public Agency",
             "role": "Joint Powers Authority intermediary historically administering ~$647M–$800M+/yr in LA homelessness funds",
-            "exposure_spend_note": "$2.3B–$2.4B audited City LA spend; $50.8M unrecovered Measure H advances; LA County pulled ~$350M/yr (July 2026) and HUD severed ~$150M+ federal funding (Nov 2026).",
+            "exposure_spend_note": "$2.3B–$2.4B audited City LA spend; $50.8M unrecovered Measure H advances; LA County pulled ~$350M/yr (July 2026) and HUD severed ~$150M+ federal funding (Nov 2026) as Measure A (~$1.1B/yr) shifted funding to County HSH & LACAHSA.",
             "political_activity_note": "Subcontracted CBO ecosystem backed LA County Measure A (~$1B/yr permanent sales tax) and statewide housing bonds; weak pass-through controls exploited in Abundant Blessings ($23M) fraud.",
-            "case_ids": ["la-lahsa-oversight-breakdown", "ca-homelessness-24b-state-audit"],
+            "case_ids": ["la-lahsa-oversight-breakdown", "ca-homelessness-24b-state-audit", "la-measure-a-metro-capital-overruns"],
             "corruption_ids": ["CA-CORR-11"],
         },
         {
@@ -1920,7 +3549,7 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "type": "Public Agency",
             "role": "Operates California's 30+ state prisons and parole system",
             "exposure_spend_note": "$14.6B FY 2026–27 budget; per-inmate cost surged +190% to $142,000/yr; ~15,000 empty beds; $2.5B deferred maintenance; $521M–$589M/yr custody overtime; lacked pre-2021 EDD inmate cross-match.",
-            "political_activity_note": "Correctional officers' union CCPOA contributed $9.3M+ over 20 years ($2.9M to Newsom, $300K Prop 36) and secured a $600M labor contract in June 2025.",
+            "political_activity_note": "Correctional officers' union CCPOA contributed $9.3M+ over 20 years ($2.9M to Newsom, $300K Prop 36) and secured a ~$1B 3-year labor contract.",
             "case_ids": ["ca-cdcr-prison-cost-surge", "edd-prison-inmate-claims"],
             "corruption_ids": [],
         },
@@ -1964,15 +3593,55 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "case_ids": ["ca-homelessness-24b-state-audit"],
             "corruption_ids": ["CA-CORR-12"],
         },
-        # --- Private Contractors & Vendors (12) ---
+        {
+            "id": "ent-caloptima",
+            "name": "CalOptima Health (Orange County Health Authority)",
+            "type": "Public Agency",
+            "role": "Orange County's sole public Medi-Cal managed care plan (~$4.0B–$4.2B/yr serving ~938,000 members)",
+            "exposure_spend_note": "CSA Report 2022-112 (May 2023) found $675M unspent Medi-Cal surplus above $570M prudent reserve and $90M unused IGT funds; subsequently committed $526.2M to provider rate augmentations through Dec 2026.",
+            "political_activity_note": None,
+            "case_ids": ["oc-caloptima-state-audit", "medical-perm-improper-payments"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-la-metro",
+            "name": "Los Angeles County Metropolitan Transportation Authority (LA Metro)",
+            "type": "Public Agency",
+            "role": "Regional transit builder & operator funded by Measure R, Measure M, Prop A and FTA grants",
+            "exposure_spend_note": "D (Purple) Line Extension escalated from $4.2B (2008) / ~$8.2B baselines to $9.7B–$10.0B+ LOP (incl. proposed +$296M Nov 2026 on Sec. 2); Sepulveda heavy-rail LPA carries $24.2B prelim estimate vs. $10B Measure M.",
+            "political_activity_note": None,
+            "case_ids": ["la-measure-a-metro-capital-overruns"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-sandag",
+            "name": "San Diego Association of Governments (SANDAG)",
+            "type": "Public Agency",
+            "role": "San Diego regional transportation planning, TransNet sales-tax administrator & SR-125 toll operator",
+            "exposure_spend_note": "OIPA 2024 audits exposed 15+ months of concealed ETAN SR-125 toll billing breakdowns (~$2M direct loss), a rushed $33.5M Deloitte/A-to-Be replacement, and 229 internal OIPA recommendations (112 open Aug 2026).",
+            "political_activity_note": None,
+            "case_ids": ["sandag-transnet-toll-road-audit"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-sf-hrc",
+            "name": "San Francisco Human Rights Commission (HRC), HSH & SFUSD",
+            "type": "Public Agency",
+            "role": "San Francisco municipal equity/grant agency (Dream Keeper), homelessness dept (HSH) & school district (SFUSD)",
+            "exposure_spend_note": "$4.6M of $6.3M HRC noncontract spending audited as ineligible (Mar 2026 felony conflict charges against former chief Sheryl Davis — presumed innocent); 159 no-bid HSH contracts; $34M–$35M scrapped SFUSD EMPowerSF payroll.",
+            "political_activity_note": None,
+            "case_ids": ["sf-dream-keeper-initiative-audit", "sfusd-empowersf-payroll-failure", "sf-homelessness-nonprofit-contract-oversight"],
+            "corruption_ids": [],
+        },
+        # --- Private Contractors & Vendors (18) ---
         {
             "id": "ent-deloitte",
             "name": "Deloitte Consulting LLP",
             "type": "Private Contractor",
-            "role": "Major California IT systems integrator across EDD, DMV, Judicial Council & state agencies",
-            "exposure_spend_note": "$270M+ in EDD contracts ($152M UI Online/PUA + $118M COVID incl. $55M no-bid call center); Phase 2 SI for $767M DMV DXP; primary developer on $500M scrapped CCMS court system.",
-            "political_activity_note": "Maintains registered Sacramento lobbying operations and participates in state IT procurement trade groups (legal activity).",
-            "case_ids": ["edd-pandemic-ui-fraud", "ca-eddnext-modernization", "ca-dmv-dxp-overruns", "ca-ccms-scrapped-court-it", "ca-state-it-oversight-cdt-portfolio"],
+            "role": "Major California IT systems integrator across EDD, DMV, Judicial Council, SANDAG & state agencies",
+            "exposure_spend_note": "$270M+ in EDD contracts ($152M UI Online/PUA + $118M COVID incl. $55M no-bid call center); Phase 2 SI for $767M DMV DXP; primary developer on $500M scrapped CCMS; $28.7M sole-source SANDAG SR-125 toll replacement.",
+            "political_activity_note": "Maintains registered Sacramento lobbying operations and lawful bipartisan state/federal PAC contributions (CAL-ACCESS / Digital Democracy; legal activity, no quid pro quo).",
+            "case_ids": ["edd-pandemic-ui-fraud", "ca-eddnext-modernization", "ca-dmv-dxp-overruns", "ca-ccms-scrapped-court-it", "ca-state-it-oversight-cdt-portfolio", "sandag-transnet-toll-road-audit"],
             "corruption_ids": [],
         },
         {
@@ -1999,29 +3668,29 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "id": "ent-tutor-perini",
             "name": "Tutor Perini / Zachry / Parsons Joint Venture",
             "type": "Private Contractor",
-            "role": "Heavy civil design-build contractor for High-Speed Rail CP 1 (32-mile Madera–Fresno segment)",
-            "exposure_spend_note": "Original ~$1.0B contract (2013) ballooned past $2.1B+ via hundreds of delay settlements and change orders.",
-            "political_activity_note": "Made lawful state political contributions including $25K to Gov. Newsom's anti-recall committee.",
-            "case_ids": ["ca-high-speed-rail-cost-overruns"],
+            "role": "Heavy civil design-build contractor for High-Speed Rail CP 1 & LA Metro D Line Section 2",
+            "exposure_spend_note": "HSR CP1 escalated from ~$1.0B (2013) to $3.6B+ across 651+ change orders; Tutor Perini / O&G JV on LA Metro D Line Sec. 2 ($2.44B → $2.87B proposed Nov 2026 incl. $151M delay-claim settlement).",
+            "political_activity_note": "Made lawful state political contributions including $25K to Gov. Newsom's 2021 anti-recall committee and 2018 gubernatorial contributions (legal activity).",
+            "case_ids": ["ca-high-speed-rail-cost-overruns", "la-measure-a-metro-capital-overruns"],
             "corruption_ids": [],
         },
         {
             "id": "ent-sap",
             "name": "SAP Public Services",
             "type": "Private Contractor",
-            "role": "Fired system integrator on California's scrapped 21st Century / MyCalPAYS state payroll project",
-            "exposure_spend_note": "Terminated Feb 2013 after $254M total project spend; paid $59M settlement in June 2016 and dropped $23M in counterclaims, leaving ~$195M net state sunk cost.",
+            "role": "Fired system integrator on California's scrapped MyCalPAYS payroll project & software base for SFUSD EMPowerSF",
+            "exposure_spend_note": "Terminated Feb 2013 after $254M MyCalPAYS spend ($59M settlement June 2016; ~$195M net sunk cost); SAP foundation also used in SFUSD's scrapped $34M–$35M EMPowerSF rollout.",
             "political_activity_note": None,
-            "case_ids": ["ca-mycalpays-scrapped-and-csps", "ca-state-it-oversight-cdt-portfolio"],
+            "case_ids": ["ca-mycalpays-scrapped-and-csps", "ca-state-it-oversight-cdt-portfolio", "sfusd-empowersf-payroll-failure"],
             "corruption_ids": [],
         },
         {
             "id": "ent-cgi",
             "name": "CGI Technologies and Solutions Inc.",
             "type": "Private Contractor",
-            "role": "Primary Solution Integrator awarded California State Payroll System (CSPS) contract in March 2025",
-            "exposure_spend_note": "Lead vendor for $1.241B 6-year CSPS implementation replacing legacy payroll across 158 departments (contract award challenged in court by Workday/Accenture in Apr 2025).",
-            "political_activity_note": None,
+            "role": "Primary Solution Integrator awarded California State Payroll System (CSPS) contract in March 2025 & FTB EDR",
+            "exposure_spend_note": "Lead vendor for $1.241B 6-year CSPS implementation replacing legacy payroll across 158 departments; previously delivered $399M FTB EDR tax system ($2.6B+ collected).",
+            "political_activity_note": "Registered California lobbyist employer (CA SOS Lobbying Directory) and lawful PAC contributor (Transparency USA / CAL-ACCESS).",
             "case_ids": ["ca-mycalpays-scrapped-and-csps", "ca-state-it-oversight-cdt-portfolio"],
             "corruption_ids": [],
         },
@@ -2079,19 +3748,79 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "id": "ent-wsp-kpmg",
             "name": "WSP USA, HNTB & KPMG LLP",
             "type": "Private Contractor",
-            "role": "Rail program management engineers (WSP/HNTB) & financial/performance auditors (KPMG)",
-            "exposure_spend_note": "WSP won $700M+ HSR Rail Delivery Partner contract (part of $896M to 13 HSR advisory firms FY24–26); KPMG audited late ACFR (2025-602) and refunded $126K in HSR subcontractor rate-cap overbilling.",
-            "political_activity_note": None,
-            "case_ids": ["ca-high-speed-rail-cost-overruns", "ca-hsr-oig-governance-waste-2026", "ca-fiscal-accounting-overruns"],
+            "role": "Rail/transit program management engineers (WSP/HNTB) & financial/performance auditors (KPMG)",
+            "exposure_spend_note": "WSP won $700M+ HSR Rail Delivery Partner contract ($1B+ cumulative); HNTB advised SANDAG on SR-125 toll oversight; KPMG audited late ACFR (2025-602) and refunded $126K in HSR rate-cap overbilling.",
+            "political_activity_note": "WSP (formerly Parsons Brinckerhoff) contributed $107K legally to the 2008 Prop 1A bond campaign and maintains registered Sacramento lobbying (legal activity).",
+            "case_ids": ["ca-high-speed-rail-cost-overruns", "ca-hsr-oig-governance-waste-2026", "ca-fiscal-accounting-overruns", "sandag-transnet-toll-road-audit"],
             "corruption_ids": [],
         },
-        # --- Interest Groups, Unions & Corporations (8) ---
+        {
+            "id": "ent-mckinsey",
+            "name": "McKinsey & Company",
+            "type": "Private Contractor",
+            "role": "Management & emergency operations consultancy retained on no-bid COVID-19 contracts",
+            "exposure_spend_note": "$19M+ verified COVID-19 no-bid state contracts ($6M July 2020 CDPH + $13M two-month Feb 2021 GovOps vaccine distribution); separately paid $573M nationwide opioid settlement (Feb 2021).",
+            "political_activity_note": "Made a legal, disclosed $250,000 Form 803 behested payment (pro bono consulting to CA Forward) in April 2020 at Gov. Newsom's behest (no quid pro quo proven).",
+            "case_ids": ["ca-pandemic-nobid-procurement"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-infosys",
+            "name": "Infosys Limited",
+            "type": "Private Contractor",
+            "role": "Systems integrator contracted to build SFUSD's custom EMPowerSF payroll/HR platform",
+            "exposure_spend_note": "Built $13.7M initial EMPowerSF system on SAP software (escalating to $34M–$35M with emergency stabilization before SFUSD scrapped it in July 2025 after pay errors hit 3,000+ staff).",
+            "political_activity_note": None,
+            "case_ids": ["sfusd-empowersf-payroll-failure"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-ibm",
+            "name": "IBM Corporation",
+            "type": "Private Contractor",
+            "role": "State mainframe infrastructure, CA-MMIS Medicaid claims consortium & enterprise IT vendor",
+            "exposure_spend_note": "$400M+ CA-MMIS 10-year consortium share + CDT/FTB mainframe Enterprise Licensing Agreements (FTB ELA rising from $2.40M/yr to $4.31M/yr).",
+            "political_activity_note": "Registered California lobbyist employer; SEC proxy filing documented $1,083,050 in California lobbying from 2010–2023 (legal activity).",
+            "case_ids": ["ca-state-it-oversight-cdt-portfolio"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-centene",
+            "name": "Centene Corporation / Health Net of California",
+            "type": "Private Contractor",
+            "role": "Major Medi-Cal managed care insurer covering ~2 million California enrollees",
+            "exposure_spend_note": "Paid $215M civil settlement to California DOJ (Feb 2023) resolving alleged Medi-Cal pharmacy overbilling without admission of wrongdoing; fined ~$1.1M by DHCS for MPL quality misses.",
+            "political_activity_note": "Spent $5M+ on legal California lobbying and political contributions (2018–2023) plus $78.4K max to Xavier Becerra and $100K to a pro-Becerra IE in 2026 (no quid pro quo).",
+            "case_ids": ["medical-perm-improper-payments"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-kaiser",
+            "name": "Kaiser Permanente (Kaiser Foundation Health Plan, Inc.)",
+            "type": "Private Contractor",
+            "role": "Integrated healthcare system holding direct no-bid Medi-Cal contract (~1.1M members) & top CalPERS plan",
+            "exposure_spend_note": "Paid $556M DOJ Medicare Advantage risk-adjustment FCA settlement (Jan 2026, no admission of wrongdoing) and $200M CA DMHC behavioral-health settlement ($50M fine + $150M investment, Oct 2023).",
+            "political_activity_note": "Top 2020 Form 803 behested-payment donor on Gov. Newsom's behalf ($34.5M: $9.75M direct + $25M DAF) alongside $1.2M–$2.24M/yr legal Sacramento lobbying (no quid pro quo).",
+            "case_ids": ["medical-perm-improper-payments"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-molina",
+            "name": "Molina Healthcare of California",
+            "type": "Private Contractor",
+            "role": "Medi-Cal managed care insurer (~$3.9B/yr projected revenue across 5 major counties starting 2024)",
+            "exposure_spend_note": "Expanded to ~1.2M Medi-Cal enrollees under DHCS 2024 contracts (subcontracting 50% of LA County membership to Health Net after competitor protests); monitored under DMHC Plan Reports.",
+            "political_activity_note": "Registered Sacramento lobbying and industry advocacy via California Association of Health Plans PAC ($1.79M cumulative; legal activity).",
+            "case_ids": ["medical-perm-improper-payments"],
+            "corruption_ids": [],
+        },
+        # --- Interest Groups, Unions & Corporations (11) ---
         {
             "id": "ent-wspa",
             "name": "Western States Petroleum Association (WSPA)",
             "type": "Interest Group & Utility",
             "role": "Oil & gas industry trade association — #1 California lobbying spender in 2024",
-            "exposure_spend_note": "$24.24M+ spent on legal state lobbying in 2023–2024 ($6.94M in 2023; $17.3M+ in 2024).",
+            "exposure_spend_note": "$24.24M+ spent on legal state lobbying in 2023–2024 ($6.94M in 2023; $17.3M+ in 2024; $56.8M+ wider oil/gas sector).",
             "political_activity_note": "Lobbies Legislature, CARB & CEC on refinery margin caps (SBX1-2), fuel taxes & Cap-and-Invest; achieved desired outcome on 2/3 of 18 public-position bills in 2023–24 (legal).",
             "case_ids": [],
             "corruption_ids": [],
@@ -2101,7 +3830,7 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "name": "Chevron U.S.A., Inc.",
             "type": "Interest Group & Utility",
             "role": "Oil & gas corporation — top-3 California lobbying spender in every session since 2011",
-            "exposure_spend_note": "$11.20M in 2023 (#1 spender) + $3.0M in Q1 2024 ($77.6M+ cumulative legal lobbying since 2005).",
+            "exposure_spend_note": "$11.20M in 2023 (#1 spender) + $3.0M in Q1 2024 ($77.6M+ cumulative legal lobbying since 2005) + $500K to pro-Becerra 2026 IE.",
             "political_activity_note": "Lobbies CEC, CARB, CPUC & Legislature on Low Carbon Fuel Standard, refinery rules, climate disclosure & fuel taxes (legal).",
             "case_ids": [],
             "corruption_ids": [],
@@ -2112,7 +3841,7 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "type": "Interest Group & Utility",
             "role": "CPUC-regulated monopoly electric & gas utilities backed by $21B AB 1054 Wildfire Fund",
             "exposure_spend_note": "$456M interim PG&E rate hike (Nov 2026); $13M+ prohibited political costs stripped from PG&E rates under AB 1167; $2B+ 2025 SCE cost recovery.",
-            "political_activity_note": "$127.6M total legal California political spend 2019–2026 ($66.8M committees + $60.8M lobbying; all-time record $16.7M lobbying in 2025–26 Q1–Q6; PG&E alone >$10M).",
+            "political_activity_note": "$127.6M total legal California political spend 2019–2026 ($66.8M committees + $60.8M lobbying; all-time record $16.7M lobbying in 2025–26 Q1–Q6; PG&E co-funded $32.3M anti-Steyer 2026 IE).",
             "case_ids": ["ca-cpuc-pge-wildfire-oversight"],
             "corruption_ids": [],
         },
@@ -2121,8 +3850,8 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "name": "SEIU California (State Council & SEIU-UHW)",
             "type": "Interest Group & Utility",
             "role": "Public & healthcare labor union representing 700,000+ CA workers (180,000+ state employees, IHSS)",
-            "exposure_spend_note": "$7.35M legal lobbying in 2023–24 (>$80M since 2005 — #2 all-time spender); SEIU-UHW spent $31M+ backing 2026 Prop 40 (defeated billionaire tax).",
-            "political_activity_note": "Lobbies Governor, Legislature & CalPERS on state payroll, Medi-Cal/IHSS funding & Prop 35; achieved ~70% bill success rate in 2023–24 (legal).",
+            "exposure_spend_note": "$31.94M SEIU-UHW 2025–26 PACs + $7.35M legal lobbying 2023–24 (>$80M since 2005 — #2 all-time spender); backed defeated 2026 Prop 40 billionaire tax.",
+            "political_activity_note": "Lobbies Governor, Legislature & CalPERS on state payroll, Medi-Cal/IHSS funding & Prop 35; max 2026 direct donor to Xavier Becerra (legal).",
             "case_ids": ["medical-dmfea-ihss-enforcement"],
             "corruption_ids": [],
         },
@@ -2130,8 +3859,8 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "id": "ent-cta",
             "name": "California Teachers Association (CTA)",
             "type": "Interest Group & Utility",
-            "role": "Public education union — #4 all-time California lobbying spender",
-            "exposure_spend_note": "$3.1M+ legal lobbying in 2024 ($70M+ since 2005); $40M+ backing 2026 Prop 3 (~$15B/yr permanent education tax); $3.3M+ to 2025 Prop 50; backed 2024 Prop 2 bond.",
+            "role": "Public education union — #4 all-time California lobbying spender & top Prop 98 stakeholder",
+            "exposure_spend_note": "$80.32M across CTA Issues/IE/ABC PACs in 2025–26 ($117.92M Issues PAC 2017–26) + $70M+ lobbying since 2005; led $40M+ campaign passing 2026 Prop 3.",
             "political_activity_note": "Protects Prop 98 constitutional school funding guarantee (~40% of GF); achieved ~70% bill success rate in 2023–24 (legal).",
             "case_ids": ["a3-education-charter-fraud"],
             "corruption_ids": [],
@@ -2141,7 +3870,7 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "name": "California Chamber of Commerce (CalChamber)",
             "type": "Interest Group & Utility",
             "role": "Broad employer & business trade association — #6 all-time lobbying spender",
-            "exposure_spend_note": "$4.67M in 2023 & Q1 2024 ($61M+ cumulative legal lobbying since 2005).",
+            "exposure_spend_note": "$14.03M JobsPAC expenditures (2021–24) + $61M+ cumulative legal lobbying since 2005 + $7M+ joint 2026 anti-Steyer IE push.",
             "political_activity_note": "Lobbies on 150+ bills/yr plus Cal/OSHA, CPUC & Water Board on corporate taxes, PAGA/labor law & climate disclosure (legal).",
             "case_ids": [],
             "corruption_ids": [],
@@ -2151,7 +3880,7 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "name": "California Hospital Association (CHA)",
             "type": "Interest Group & Utility",
             "role": "Trade association representing 400+ California hospitals — #7 all-time lobbying spender",
-            "exposure_spend_note": "$4.57M in 2023 & Q1 2024 ($58M+ cumulative legal lobbying since 2005); co-led $55M+ unopposed Prop 35 campaign (2024).",
+            "exposure_spend_note": "$4.57M in 2023 & Q1 2024 ($58M+ cumulative legal lobbying since 2005); co-led $55M+ unopposed Prop 35 campaign (2024) + $2.41M+ CHCI bipartisan party transfers.",
             "political_activity_note": "Represents hospitals receiving tens of billions annually in Medi-Cal reimbursements & Hospital Quality Assurance Fees; backed Prop 1 & Prop 35 (legal).",
             "case_ids": ["medical-perm-improper-payments"],
             "corruption_ids": [],
@@ -2160,10 +3889,40 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "id": "ent-google-meta",
             "name": "Google / Alphabet (incl. Waymo) & Meta Platforms",
             "type": "Interest Group & Utility",
-            "role": "Big Tech & AI platforms driving California's 2024–2025 political spending surge",
-            "exposure_spend_note": "Google/Waymo $10.84M legal lobbying (2023–24); Meta $4.6M+ 2025 lobbying within ~$30M CA political spend ($39M sector total in 2025); $37M+ combined 2020 COVID behested gifts.",
-            "political_activity_note": "Lobbied on AI regulation (SB 1047 vetoed), autonomous trucks (AB 316 vetoed) & news payments (AB 886); major 2020 Form 803 philanthropic donors (legal).",
+            "role": "Big Tech & AI platforms driving California's 2024–2026 political spending surge",
+            "exposure_spend_note": "Google/Waymo $10.84M lobbying (2023–24); Meta $20M AI PAC (METAC, incl. $999K pro-Becerra IE) + ~$14M California Leads (Meta/Google) + $37M+ 2020 COVID behested gifts.",
+            "political_activity_note": "Lobbied on AI regulation (SB 1047 vetoed), autonomous trucks & legislative counterforce PACs; tech/finance investors also funded ~$400M Building a Better CA PAC (legal).",
             "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-caa",
+            "name": "California Apartment Association (CAA)",
+            "type": "Interest Group & Utility",
+            "role": "Multifamily real estate & landlord trade association operating CAA Issues Committee & PAC",
+            "exposure_spend_note": "$129M+ spent in 2024 ballot campaigns ($68M+ defeating Prop 33 rent control; ~$61M funding 99% of Prop 34) plus $10.16M Advance California & $4.45M CAA PAC/Issues.",
+            "political_activity_note": "Preserves Costa-Hawkins rent control limits, restricted AIDS Healthcare Foundation spending via Prop 34, and backs moderate legislative candidates (legal).",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-car",
+            "name": "California Association of Realtors (CAR)",
+            "type": "Interest Group & Utility",
+            "role": "Residential & commercial real estate association operating CREPAC & Issues Mobilization PAC",
+            "exposure_spend_note": "$25.84M spent in 2025–2026 ($9.88M CREPAC + $15.96M IMPAC, incl. $5.0M Yes on Prop 37 & anti-Steyer IE) + $12.73M in 2023–2024 ($38.57M combined).",
+            "political_activity_note": "Protects Prop 13 property-tax limits, opposes commercial split-roll taxes, co-funded 2026 anti-Steyer IE, and gave max $78.4K direct donation to Xavier Becerra (legal).",
+            "case_ids": [],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-ccpoa",
+            "name": "California Correctional Peace Officers Association (CCPOA)",
+            "type": "Interest Group & Utility",
+            "role": "State correctional officers' labor union representing ~26,000 CDCR officers",
+            "exposure_spend_note": "$9.3M+ direct political contributions (2001–24, incl. $2.9M to Gov. Newsom) + $790K behested payments + 2026 anti-Steyer IE participation inside a $14.6B CDCR budget.",
+            "political_activity_note": "Negotiated ~$1B 3-year compensation package in 2023 despite LAO salary-study critique; opposes prison closures and backed Prop 1 & Prop 36 (legal).",
+            "case_ids": ["ca-cdcr-prison-cost-surge"],
             "corruption_ids": [],
         },
         # --- Major Corruption Defendants (6) ---
@@ -2298,15 +4057,104 @@ def build_oversight_and_reforms(budget_data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+INLINE_SOURCE_METADATA: dict[str, dict[str, str]] = {
+    "https://www.nextgov.com/digital-government/2006/10/accenture-wins-199m-calpers-pact/213989": {
+        "title": "Accenture Wins $199M CalPERS Pension System Modernization Pact",
+        "publisher": "Nextgov/FCW",
+        "date": "2006-10-20",
+    },
+    "https://prd.cdn.sos.ca.gov/Lobbying_Directory.pdf": {
+        "title": "California Secretary of State Lobbying Directory (Registered Employers & Firms)",
+        "publisher": "California Secretary of State",
+        "date": "2025-01-01",
+    },
+    "https://www.transparencyusa.org/ca/contribution/2921463-A-0-1?cycle=2024-election-cycle": {
+        "title": "CGI Technologies and Solutions Inc. PAC — California Campaign Contribution Filing",
+        "publisher": "Transparency USA",
+        "date": "2024-11-05",
+    },
+    "https://www.ftb.ca.gov/about-ftb/meetings/board-meetings/2023/march-2023/5.1_budget_change_proposal_cover_sheet.pdf": {
+        "title": "Franchise Tax Board FY 2023–24 Budget Change Proposal: IBM Mainframe Enterprise Licensing Agreement Escalation",
+        "publisher": "California Franchise Tax Board (FTB)",
+        "date": "2023-03-01",
+    },
+    "https://calmatters.org/newsletters/whatmatters/2021/03/california-school-reopening-spacing-requirements": {
+        "title": "WhatMatters: McKinsey $13M No-Bid Vaccine Consulting Contract & State Pandemic Spending",
+        "publisher": "CalMatters",
+        "date": "2021-03-22",
+    },
+    "https://californiahealthline.org/news/article/californias-resolve-questioned-after-it-grants-medi-cal-contract-concessions": {
+        "title": "California's Resolve Questioned After It Grants Medi-Cal Contract Concessions to Centene / Health Net",
+        "publisher": "California Healthline",
+        "date": "2023-01-11",
+    },
+    "https://kffhealthnews.org/health-industry/medicaid-kaiser-permanente-contract-newsom": {
+        "title": "Newsom Administration's Direct No-Bid Medi-Cal Contract With Kaiser Permanente",
+        "publisher": "KFF Health News",
+        "date": "2022-02-03",
+    },
+    "https://www.latimes.com/california/story/2021-04-30/charity-contributions-california-lawmakers-hidden-donor-advised-funds-nonprofit": {
+        "title": "Behested Payments Through Donor-Advised Funds (Kaiser Permanente $25M Homelessness Housing Gift)",
+        "publisher": "Los Angeles Times",
+        "date": "2021-04-30",
+    },
+    "https://www.dmhc.ca.gov/Resources/DMHCReports/PublicReports.aspx": {
+        "title": "California Department of Managed Health Care (DMHC) Public Plan Reports & Corrective Action Plans",
+        "publisher": "California Department of Managed Health Care (DMHC)",
+        "date": "2026-01-01",
+    },
+    "https://www.transparencyusa.org/ca/committee/california-association-of-health-plans-pac-950541-rcp?cycle=2017-to-now&filer=john-yi-for-assembly-2024-1459080-ctl": {
+        "title": "California Association of Health Plans PAC (#950541) — Multi-Cycle Summary",
+        "publisher": "Transparency USA",
+        "date": "2026-11-23",
+    },
+    "https://offsite.aphex.co/p/the-california-high-speed-rail-megaproject": {
+        "title": "The California High-Speed Rail Megaproject: CP1, CP2-3 & CP4 Change-Order Analysis",
+        "publisher": "Aphex Megaprojects Analysis",
+        "date": "2025-06-01",
+    },
+    "https://www.latimes.com/projects/la-pol-ca-california-governor-2018-money-primary": {
+        "title": "California Governor's Race Campaign Contributions Tracker (incl. Tutor Perini)",
+        "publisher": "Los Angeles Times",
+        "date": "2018-06-01",
+    },
+    "https://hsr.ca.gov/about/board-of-directors/board-resolutions": {
+        "title": "CHSRA Board of Directors Resolutions (incl. #HSR 26-02 / 26-06 $537.3M CP2-3 Settlement)",
+        "publisher": "California High-Speed Rail Authority (CHSRA)",
+        "date": "2026-02-01",
+    },
+    "https://www.latimes.com/california/story/2020-04-21/california-bullet-train-officials-reveal-ethics-probe-while-oking-la-union-station-plan": {
+        "title": "California Bullet Train Officials Reveal Ethics Probe & WSP USA Consultant Oversight",
+        "publisher": "Los Angeles Times",
+        "date": "2020-04-21",
+    },
+}
+
+
+def fallback_title_from_url(url: str) -> str:
+    parsed = urlparse(url)
+    slug = (parsed.path or "").strip("/").split("/")[-1]
+    slug = re.sub(r"\.(html?|aspx|pdf)$", "", slug, flags=re.IGNORECASE)
+    slug = re.sub(r"[-_%20]+", " ", slug).strip()
+    if len(slug) >= 4:
+        return slug[:120].title()
+    return parsed.netloc.replace("www.", "")
+
+
 def build_all_sources(
     cases: list[dict[str, Any]],
+    regions: list[dict[str, Any]],
     politics: dict[str, Any],
+    timeline_events: list[dict[str, Any]],
     budget_data: dict[str, Any],
+    campaigns_data: dict[str, Any],
 ) -> list[dict[str, str]]:
     by_url: dict[str, dict[str, Any]] = {}
 
     def register(raw_src: dict[str, Any], category: str) -> None:
         norm = normalize_source(raw_src)
+        if not norm["title"]:
+            norm["title"] = fallback_title_from_url(norm["url"])
         key = norm["url"].rstrip("/")
         if key not in by_url:
             by_url[key] = {
@@ -2322,11 +4170,23 @@ def build_all_sources(
             if norm["date"] > existing["date"]:
                 existing["date"] = norm["date"]
 
+    # 1. All 37 cases (Phase 1 + 6 new Phase 2 local cases)
     for c in cases:
-        cat = "Fraud & Improper Payments" if c["source_dossier"] == "01_verified_fraud" else "Waste & Cost Overruns"
+        if c["source_dossier"] == "01_verified_fraud":
+            cat = "Fraud & Improper Payments"
+        elif c["source_dossier"] == "04_county_regional_audits":
+            cat = "Regional & County Audits"
+        else:
+            cat = "Waste & Cost Overruns"
         for s in c["sources"]:
             register(s, cat)
 
+    # 2. All 8 regions from 04_county_regional_audits.json
+    for reg in regions:
+        for s in reg["sources"]:
+            register(s, "Regional & County Audits")
+
+    # 3. Existing Phase 1 politics sources
     for cc in politics["corruption_cases"]:
         for s in cc["sources"]:
             register(s, "Politics & Corruption")
@@ -2342,8 +4202,95 @@ def build_all_sources(
         for s in eco["sources"]:
             register(s, "Politics & Corruption")
 
+    # 4. Curated top-level sources from 05_campaigns_vendors_network.json
+    for s in campaigns_data.get("sources", []):
+        register(s, "Politics & Corruption")
+
+    # 5. Inline sources from Phase 2 timeline_events, top_pacs_ies, election_2026_money, vendor_political_matrix
+    for ev in timeline_events:
+        cat = (
+            "Fraud & Improper Payments"
+            if ev["track"] == "fraud"
+            else "Waste & Cost Overruns"
+            if ev["track"] == "waste"
+            else "Budget & Oversight"
+            if ev["track"] == "reforms"
+            else "Politics & Corruption"
+        )
+        register(
+            {
+                "title": f"{ev['source_label']} — {ev['title']}",
+                "date": ev["date"],
+                "url": ev["source_url"],
+            },
+            cat,
+        )
+
+    for pac in politics["top_pacs_ies"]:
+        register(
+            {
+                "title": f"{pac['source_label']} ({pac['name']})",
+                "date": "2026-11-23",
+                "url": pac["source_url"],
+            },
+            "Politics & Corruption",
+        )
+
+    for party_row in politics["election_2026_money"].get("statewide_and_party_spending", {}).get("party_comparison_2025_2026", []):
+        if party_row.get("source_url"):
+            register(
+                {
+                    "title": f"{party_row['party_committee']} — 2025–2026 Campaign Finance Summary",
+                    "date": "2026-11-23",
+                    "url": party_row["source_url"],
+                },
+                "Politics & Corruption",
+            )
+
+    for vend in politics["vendor_political_matrix"]:
+        for raw_u in vend.get("sources", []):
+            clean_u = sanitize_url(raw_u)
+            key = clean_u.rstrip("/")
+            meta_hint = INLINE_SOURCE_METADATA.get(key)
+            if meta_hint:
+                register({**meta_hint, "url": clean_u}, "Politics & Corruption")
+            else:
+                register(
+                    {
+                        "title": f"{vend['vendor_name']} — {fallback_title_from_url(clean_u)}",
+                        "date": "",
+                        "url": clean_u,
+                    },
+                    "Politics & Corruption",
+                )
+
+    # 6. Budget & oversight sources
     for s in budget_data.get("sources", []):
         register(s, "Budget & Oversight")
+
+    # 7. Final safety-net recursive harvest over every string URL across all collections (caveat #1)
+    def harvest_recursive(obj: Any, default_category: str) -> None:
+        if isinstance(obj, str) and (obj.startswith("https://") or obj.startswith("http://")):
+            clean_u = sanitize_url(obj)
+            key = clean_u.rstrip("/")
+            if key not in by_url:
+                meta_hint = INLINE_SOURCE_METADATA.get(key)
+                if meta_hint:
+                    register({**meta_hint, "url": clean_u}, default_category)
+                else:
+                    register({"title": fallback_title_from_url(clean_u), "url": clean_u}, default_category)
+        elif isinstance(obj, dict):
+            for val in obj.values():
+                harvest_recursive(val, default_category)
+        elif isinstance(obj, list):
+            for val in obj:
+                harvest_recursive(val, default_category)
+
+    harvest_recursive(cases, "Waste & Cost Overruns")
+    harvest_recursive(regions, "Regional & County Audits")
+    harvest_recursive(politics, "Politics & Corruption")
+    harvest_recursive(timeline_events, "Politics & Corruption")
+    harvest_recursive(budget_data, "Budget & Oversight")
 
     sorted_items = sorted(
         by_url.values(),
@@ -2368,15 +4315,18 @@ def build_all_sources(
 
 
 def validate_dataset(dataset: dict[str, Any]) -> None:
-    """Strict integrity assertions: schema keys, URLs, finite numbers, cross-references, Sankey flow conservation."""
+    """Strict integrity assertions: schema keys, URLs, finite numbers, cross-references, Sankey flow conservation, and Phase 2 graph/timeline checks."""
     required_top = [
         "meta",
         "taxonomy",
         "headline_metrics",
         "budget_context",
         "cases",
+        "regions",
         "sankey_views",
         "politics",
+        "timeline_events",
+        "network_graph",
         "entity_directory",
         "oversight_and_reforms",
         "all_sources",
@@ -2384,20 +4334,25 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
     for k in required_top:
         assert k in dataset, f"Missing top-level key: {k}"
 
-    # 1. Check no NaN / Infinity anywhere and validate every URL
+    # 1. Check no NaN / Infinity anywhere, validate every URL & verify 0 unencoded apostrophes/spaces
     url_count = 0
+    seen_dataset_urls: set[str] = set()
 
     def walk(obj: Any, path: str = "$") -> None:
         nonlocal url_count
         if isinstance(obj, float):
             assert math.isfinite(obj), f"Non-finite float at {path}: {obj}"
+        elif isinstance(obj, str) and (obj.startswith("https://") or obj.startswith("http://")):
+            assert "'" not in obj and " " not in obj, f"Unencoded char in URL at {path}: {obj!r}"
+            url_count += 1
+            seen_dataset_urls.add(obj.rstrip("/"))
         elif isinstance(obj, dict):
-            if "url" in obj:
-                u = obj["url"]
-                assert isinstance(u, str) and (u.startswith("https://") or u.startswith("http://")), (
-                    f"Invalid URL at {path}.url: {u!r}"
-                )
-                url_count += 1
+            for url_key in ("url", "source_url"):
+                if url_key in obj and obj[url_key] is not None:
+                    u = obj[url_key]
+                    assert isinstance(u, str) and (u.startswith("https://") or u.startswith("http://")), (
+                        f"Invalid URL at {path}.{url_key}: {u!r}"
+                    )
             for key, val in obj.items():
                 walk(val, f"{path}.{key}")
         elif isinstance(obj, list):
@@ -2405,7 +4360,13 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
                 walk(val, f"{path}[{idx}]")
 
     walk(dataset)
-    assert url_count > 100, f"Expected >100 verified URLs, found {url_count}"
+    assert url_count > 250, f"Expected >250 verified URL occurrences, found {url_count}"
+
+    # Verify 100% recursive URL coverage in all_sources
+    all_source_urls = {s["url"].rstrip("/") for s in dataset["all_sources"]}
+    assert len(all_source_urls) == len(dataset["all_sources"]), "Duplicate URL in all_sources"
+    missing_from_all_sources = seen_dataset_urls - all_source_urls
+    assert not missing_from_all_sources, f"URLs missing from all_sources: {sorted(missing_from_all_sources)[:5]}"
 
     # 2. Validate taxonomy & headline metrics
     assert len(dataset["taxonomy"]) == 6
@@ -2415,8 +4376,10 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
     for kpi in dataset["headline_metrics"]:
         assert kpi["taxonomy_id"] in VALID_TAXONOMY_IDS
 
-    # 3. Validate cases
+    # 3. Validate cases (exact 37 deduplicated cases, all 27 standard keys)
+    assert len(dataset["cases"]) == 37, f"Expected 37 cases, found {len(dataset['cases'])}"
     case_ids = set()
+    case_titles = set()
     req_case_keys = [
         "id",
         "title",
@@ -2434,6 +4397,11 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
         "timeframe",
         "region",
         "is_subset",
+        "subset_of",
+        "private_insurer_excluded",
+        "private_insurer_excluded_note",
+        "overlap_note",
+        "source_dossier",
         "summary",
         "where_money_went",
         "oversight_findings",
@@ -2441,11 +4409,14 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
         "reforms_status",
         "sources",
     ]
+    assert len(req_case_keys) == 27
     for c in dataset["cases"]:
-        for rk in req_case_keys:
-            assert rk in c, f"Case {c.get('id')} missing key {rk}"
+        assert set(c.keys()) == set(req_case_keys), f"Case {c.get('id')} key mismatch: {set(c.keys()) ^ set(req_case_keys)}"
         assert c["id"] not in case_ids, f"Duplicate case id: {c['id']}"
+        title_norm = c["title"].strip().lower()
+        assert title_norm not in case_titles, f"Duplicate case title: {c['title']}"
         case_ids.add(c["id"])
+        case_titles.add(title_norm)
         assert c["domain"] in VALID_DOMAINS, f"Invalid domain {c['domain']} on {c['id']}"
         assert c["taxonomy_id"] in VALID_TAXONOMY_IDS, f"Invalid taxonomy {c['taxonomy_id']} on {c['id']}"
         assert isinstance(c["is_subset"], bool)
@@ -2498,7 +4469,7 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
             elif n["col"] == 2:
                 assert in_sum[nid] == n["value_m"], f"{vid} col2 {nid}: in={in_sum[nid]} != val={n['value_m']}"
 
-    # 5. Validate politics & corruption
+    # 5. Validate politics & corruption (Phase 1 + Phase 2)
     pol = dataset["politics"]
     corr_ids = set()
     assert len(pol["corruption_cases"]) == 13
@@ -2509,6 +4480,11 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
         assert isinstance(cc["amount_usd"], (int, float))
     assert len(pol["recipient_ecosystems"]) == 6
     assert len(pol["ballot_measure_spending"]) == 11
+    assert "election_2026_money" in pol
+    assert len(pol["election_2026_money"]["governor_race"]["candidates"]) == 8
+    assert len(pol["election_2026_money"]["governor_race"]["top_gubernatorial_ie_committees"]) == 7
+    assert len(pol["top_pacs_ies"]) == 12
+    assert len(pol["vendor_political_matrix"]) == 12
 
     # 6. Validate entity directory cross-references
     ent_ids = set()
@@ -2520,12 +4496,111 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
         for corid in ent["corruption_ids"]:
             assert corid in corr_ids, f"Entity {ent['id']} references unknown corruption_id {corid}"
 
-    # 7. Validate High-Risk cross-references
+    # Verify Phase 2 entity links on top_pacs_ies & vendor_political_matrix + caveat #4 links
+    for pac in pol["top_pacs_ies"]:
+        if pac.get("linked_entity_id") is not None:
+            assert pac["linked_entity_id"] in ent_ids, f"PAC {pac['id']} bad linked_entity_id {pac['linked_entity_id']}"
+    vend_map = {}
+    for vend in pol["vendor_political_matrix"]:
+        vend_map[vend["id"]] = vend
+        if vend.get("linked_entity_id") is not None:
+            assert vend["linked_entity_id"] in ent_ids, f"Vendor {vend['id']} bad linked_entity_id {vend['linked_entity_id']}"
+        for cid in vend["linked_case_ids"]:
+            assert cid in case_ids, f"Vendor {vend['id']} bad linked_case_id {cid}"
+    assert "sandag-transnet-toll-road-audit" in vend_map["vend-deloitte"]["linked_case_ids"]
+    assert "la-measure-a-metro-capital-overruns" in vend_map["vend-tutor-perini"]["linked_case_ids"]
+
+    # 7. Validate regions[] (exact 8 California regions)
+    assert len(dataset["regions"]) == 8, f"Expected 8 regions, found {len(dataset['regions'])}"
+    reg_ids = set()
+    for reg in dataset["regions"]:
+        assert reg["id"] not in reg_ids
+        reg_ids.add(reg["id"])
+        assert reg["top_taxonomy_id"] in VALID_TAXONOMY_IDS
+        assert reg["case_count"] == len(reg["linked_case_ids"])
+        assert reg["corruption_count"] == len(reg["linked_corruption_ids"])
+        for cid in reg["linked_case_ids"]:
+            assert cid in case_ids, f"Region {reg['id']} references unknown case_id {cid}"
+        for corid in reg["linked_corruption_ids"]:
+            assert corid in corr_ids, f"Region {reg['id']} references unknown corruption_id {corid}"
+        assert len(reg["sources"]) >= 1
+
+    # 8. Validate timeline_events[] (32 chronologically sorted events, date <= 2026-12-23)
+    assert len(dataset["timeline_events"]) == 32, f"Expected 32 timeline_events, found {len(dataset['timeline_events'])}"
+    prev_date = ""
+    tl_ids = set()
+    for ev in dataset["timeline_events"]:
+        assert ev["id"] not in tl_ids
+        tl_ids.add(ev["id"])
+        assert ev["track"] in VALID_TIMELINE_TRACKS, f"Invalid timeline track {ev['track']}"
+        assert re.match(r"^\d{4}-\d{2}-\d{2}$", ev["date"]), f"Bad date format {ev['date']}"
+        assert ev["date"] <= "2026-12-23", f"Future event date in timeline: {ev['date']}"
+        assert ev["date"] >= prev_date, f"Timeline out of chronological order: {ev['date']} < {prev_date}"
+        prev_date = ev["date"]
+        for cid in ev["linked_case_ids"]:
+            assert cid in case_ids, f"Timeline {ev['id']} references unknown case_id {cid}"
+        for corid in ev["linked_corruption_ids"]:
+            assert corid in corr_ids, f"Timeline {ev['id']} references unknown corruption_id {corid}"
+
+    # 9. Validate network_graph (34..42 nodes, 55..70 edges, strict referential integrity & no orphans)
+    ng = dataset["network_graph"]
+    assert 34 <= len(ng["nodes"]) <= 42, f"Expected 34..42 network nodes, got {len(ng['nodes'])}"
+    assert 55 <= len(ng["edges"]) <= 70, f"Expected 55..70 network edges, got {len(ng['edges'])}"
+    assert {g["id"] for g in ng["groups"]} == VALID_NETWORK_GROUPS
+    assert {et["id"] for et in ng["edge_types"]} == VALID_NETWORK_EDGE_TYPES
+    ng_nodes = {}
+    degree = {}
+    for n in ng["nodes"]:
+        assert n["id"] not in ng_nodes, f"Duplicate network node {n['id']}"
+        assert n["group"] in VALID_NETWORK_GROUPS
+        if n["entity_id"] is not None:
+            assert n["entity_id"] in ent_ids, f"Network node {n['id']} unknown entity_id {n['entity_id']}"
+        for cid in n["case_ids"]:
+            assert cid in case_ids, f"Network node {n['id']} unknown case_id {cid}"
+        for corid in n["corruption_ids"]:
+            assert corid in corr_ids, f"Network node {n['id']} unknown corruption_id {corid}"
+        ng_nodes[n["id"]] = n
+        degree[n["id"]] = 0
+
+    ng_edge_ids = set()
+    ng_edge_triples = set()
+    for e in ng["edges"]:
+        assert e["id"] not in ng_edge_ids, f"Duplicate network edge {e['id']}"
+        ng_edge_ids.add(e["id"])
+        assert e["source"] in ng_nodes, f"Network edge {e['id']} unknown source {e['source']}"
+        assert e["target"] in ng_nodes, f"Network edge {e['id']} unknown target {e['target']}"
+        assert e["source"] != e["target"], f"Self-loop on network edge {e['id']}"
+        assert e["edge_type"] in VALID_NETWORK_EDGE_TYPES, f"Invalid edge_type {e['edge_type']}"
+        triple = (e["source"], e["target"], e["edge_type"])
+        assert triple not in ng_edge_triples, f"Duplicate edge triple {triple}"
+        ng_edge_triples.add(triple)
+        for cid in e["case_ids"]:
+            assert cid in case_ids, f"Network edge {e['id']} unknown case_id {cid}"
+        for corid in e["corruption_ids"]:
+            assert corid in corr_ids, f"Network edge {e['id']} unknown corruption_id {corid}"
+        degree[e["source"]] += 1
+        degree[e["target"]] += 1
+
+    orphans = [nid for nid, deg in degree.items() if deg == 0]
+    assert not orphans, f"Orphan nodes in network_graph: {orphans}"
+
+    # 10. Validate High-Risk cross-references
     for hr in dataset["oversight_and_reforms"]["high_risk_list"]["items"]:
         for cid in hr["related_case_ids"]:
             assert cid in case_ids, f"High-Risk item {hr['id']} references unknown case_id {cid}"
 
-    # 8. Validate JSON round-trip with strict allow_nan=False
+    # 11. Validate meta.stats consistency
+    st = dataset["meta"]["stats"]
+    assert st["total_cases"] == len(dataset["cases"]) == 37
+    assert st["regions"] == len(dataset["regions"]) == 8
+    assert st["timeline_events"] == len(dataset["timeline_events"]) == 32
+    assert st["pacs_ies"] == len(pol["top_pacs_ies"]) == 12
+    assert st["vendor_matrix"] == len(pol["vendor_political_matrix"]) == 12
+    assert st["network_nodes"] == len(ng["nodes"])
+    assert st["network_edges"] == len(ng["edges"])
+    assert st["unique_sources"] == len(dataset["all_sources"])
+
+    # 12. Validate JSON round-trip with strict allow_nan=False
     serialized = json.dumps(dataset, allow_nan=False)
     parsed = json.loads(serialized)
     assert len(parsed["cases"]) == len(dataset["cases"])
@@ -2547,14 +4622,36 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
     for e in dataset["entity_directory"]:
         ent_types[e["type"]] = ent_types.get(e["type"], 0) + 1
 
+    tl_tracks: dict[str, int] = {}
+    for ev in dataset["timeline_events"]:
+        tl_tracks[ev["track"]] = tl_tracks.get(ev["track"], 0) + 1
+
+    ng = dataset["network_graph"]
+    ng_group_counts: dict[str, int] = {}
+    for n in ng["nodes"]:
+        ng_group_counts[n["group"]] = ng_group_counts.get(n["group"], 0) + 1
+    ng_edge_counts: dict[str, int] = {}
+    for e in ng["edges"]:
+        ng_edge_counts[e["edge_type"]] = ng_edge_counts.get(e["edge_type"], 0) + 1
+
+    source_cat_counts: dict[str, int] = {}
+    for s in dataset["all_sources"]:
+        source_cat_counts[s["category"]] = source_cat_counts.get(s["category"], 0) + 1
+
     sample_case = dataset["cases"][0]
+    sample_region = dataset["regions"][0]
     sample_corr = dataset["politics"]["corruption_cases"][0]
-    sample_entity = dataset["entity_directory"][10]  # Deloitte
+    sample_pac = dataset["politics"]["top_pacs_ies"][0]
+    sample_vendor = dataset["politics"]["vendor_political_matrix"][0]
+    sample_timeline = dataset["timeline_events"][0]
+    sample_entity = next(e for e in dataset["entity_directory"] if e["id"] == "ent-deloitte")
     sample_sankey_node = dataset["sankey_views"]["fraud"]["nodes"][0]
     sample_sankey_link = dataset["sankey_views"]["fraud"]["links"][0]
+    sample_ng_node = ng["nodes"][0]
+    sample_ng_edge = ng["edges"][0]
 
     lines = [
-        "# California Public Spending Audit — Dataset Schema Reference",
+        "# California Public Spending Audit — Dataset Schema Reference (Phase 2)",
         "",
         f"**File:** `src/data/audit-dataset.json`  ",
         f"**Generated by:** `scripts/build_dataset.py`  ",
@@ -2566,17 +4663,23 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "| --- | ---: | --- |",
         f"| `taxonomy` | {len(dataset['taxonomy'])} | Strictly separated classification buckets |",
         f"| `headline_metrics` | {len(dataset['headline_metrics'])} | Non-overlapping editorial KPI cards |",
-        f"| `cases` | {stats['total_cases']} | Deduplicated audit cases (1 subset: `edd-prison-inmate-claims`) |",
+        f"| `cases` | {stats['total_cases']} | Deduplicated audit cases (31 statewide/major + 6 regional/local; 1 subset: `edd-prison-inmate-claims`) |",
+        f"| `regions` | {stats['regions']} | California county & regional audit profiles with computed `case_count` & `corruption_count` |",
         f"| `sankey_views` | {len(dataset['sankey_views'])} | Flow-conserved 3-column diagrams (`overview`, `fraud`, `waste`, `politics`) |",
         f"| `politics.corruption_cases` | {stats['corruption_cases']} | Criminal convictions, guilty pleas, pending indictments & FPPC fines |",
         f"| `politics.top_lobbying_spenders` | {len(dataset['politics']['top_lobbying_spenders'])} | 1 statewide aggregate (`is_aggregate: true`) + {stats['lobbying_entities']} entities/groups |",
         f"| `politics.ballot_measure_spending` | {stats['ballot_measures']} | Major California propositions (2020–2026) |",
         f"| `politics.recipient_ecosystems` | {len(dataset['politics']['recipient_ecosystems'])} | Public-contract & legal political feedback ecosystems |",
+        f"| `politics.election_2026_money` | 8 / 7 | 8 gubernatorial candidates, 7 major gubernatorial IE committees, CDP vs. CAGOP, $1B+ ballot spend |",
+        f"| `politics.top_pacs_ies` | {stats['pacs_ies']} | Top California PACs & Independent Expenditure coalitions (`legal_political`) |",
+        f"| `politics.vendor_political_matrix` | {stats['vendor_matrix']} | Major state contractors cross-referenced with contracts, audits & legal political footprint |",
+        f"| `timeline_events` | {stats['timeline_events']} | Chronological audit/politics/reform milestones (`2008-11-04` → `2026-12-22`) |",
+        f"| `network_graph` | {stats['network_nodes']} / {stats['network_edges']} | Verified relationship explorer graph ({stats['network_nodes']} nodes across 5 groups, {stats['network_edges']} edges across 4 types) |",
         f"| `entity_directory` | {len(dataset['entity_directory'])} | Cross-linked agencies, contractors, interest groups & defendants |",
         f"| `oversight_and_reforms.high_risk_list.items` | {stats['high_risk_areas']} | Active CA State Auditor High-Risk designations (Dec 2025–Oct 2026) |",
         f"| `oversight_and_reforms.oversight_bodies` | {len(dataset['oversight_and_reforms']['oversight_bodies'])} | State & federal oversight institutions |",
         f"| `oversight_and_reforms.reforms_tracker` | {stats['reforms']} | Enacted, in-progress & proposed accountability reforms |",
-        f"| `all_sources` | {stats['unique_sources']} | Deduplicated, verified primary source URLs (`https://`) |",
+        f"| `all_sources` | {stats['unique_sources']} | Recursively harvested, deduplicated, verified primary source URLs (`https://`) |",
         "",
         "---",
         "",
@@ -2588,10 +4691,13 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "  taxonomy: TaxonomyItem[];             // 6 items",
         "  headline_metrics: HeadlineMetric[];   // 6 non-overlapping KPI cards",
         "  budget_context: BudgetContext;        // FY 2019-20..2026-27 + macro + revenue",
-        "  cases: AuditCase[];                   // 31 deduplicated cases",
+        f"  cases: AuditCase[];                   // {stats['total_cases']} deduplicated cases (31 Phase 1 + 6 Phase 2 local)",
+        f"  regions: RegionProfile[];             // {stats['regions']} California regions",
         "  sankey_views: Record<'overview' | 'fraud' | 'waste' | 'politics', SankeyView>;",
-        "  politics: PoliticsSection;",
-        "  entity_directory: EntityRecord[];     // 36 cross-linked entities",
+        "  politics: PoliticsSection;            // Phase 1 + election_2026_money, top_pacs_ies, vendor_political_matrix",
+        f"  timeline_events: TimelineEvent[];     // {stats['timeline_events']} chronological milestones",
+        f"  network_graph: NetworkGraph;          // {stats['network_nodes']} nodes, {stats['network_edges']} typed edges",
+        f"  entity_directory: EntityRecord[];     // {len(dataset['entity_directory'])} cross-linked entities",
         "  oversight_and_reforms: OversightAndReforms;",
         f"  all_sources: SourceRecord[];          // {stats['unique_sources']} unique verified primary sources",
         "}",
@@ -2604,7 +4710,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "- `title`, `subtitle`, `as_of_date` (`\"December 23, 2026\"`)",
         "- `methodology_note`: Strict evidentiary separation policy",
         "- `non_additive_warning`: Explicit warning against summing incompatible buckets",
-        "- `stats`: `{ total_cases, corruption_cases, lobbying_entities, ballot_measures, high_risk_areas, reforms, unique_sources }`",
+        "- `stats`: `{ total_cases, regions, timeline_events, corruption_cases, lobbying_entities, ballot_measures, pacs_ies, vendor_matrix, network_nodes, network_edges, high_risk_areas, reforms, unique_sources }`",
         "",
         "---",
         "",
@@ -2648,6 +4754,8 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "",
         f"## 5. `cases` ({stats['total_cases']} Deduplicated Audit Cases)",
         "",
+        "Includes all 31 Phase 1 cases plus 6 Phase 2 regional/local cases from `04_county_regional_audits.json`: `sf-dream-keeper-initiative-audit`, `sfusd-empowersf-payroll-failure`, `sd-101-ash-street-scandal`, `oc-caloptima-state-audit`, `la-measure-a-metro-capital-overruns`, and `sandag-transnet-toll-road-audit`. Every case carries all 27 standard keys.",
+        "",
         "### Domain Distribution",
         "",
         "| `domain` | Count |",
@@ -2664,31 +4772,12 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "- `overlap_note`: string or `null` warning when local/portfolio cases partially overlap statewide allocations.",
         "- CSA 2025-601 / 2025-605 overlap from `02_waste_and_overruns.json` (`ca-high-risk-oversight-2025-2026`) cleanly merged into `cdss-calfresh-payment-error-rate` and `medical-perm-improper-payments`.",
         "",
-        "### Exact Case Schema & Sample Item",
+        "### Exact Case Schema & Sample Item (27 Keys)",
         "",
         "```json",
         json.dumps(
             {
-                "id": sample_case["id"],
-                "title": sample_case["title"],
-                "short_title": sample_case["short_title"],
-                "domain": sample_case["domain"],
-                "taxonomy_id": sample_case["taxonomy_id"],
-                "severity_label": sample_case["severity_label"],
-                "agency": sample_case["agency"],
-                "amount_low_usd": sample_case["amount_low_usd"],
-                "amount_high_usd": sample_case["amount_high_usd"],
-                "amount_display": sample_case["amount_display"],
-                "amount_basis": sample_case["amount_basis"],
-                "original_estimate_usd": sample_case["original_estimate_usd"],
-                "recovered_usd": sample_case["recovered_usd"],
-                "timeframe": sample_case["timeframe"],
-                "region": sample_case["region"],
-                "is_subset": sample_case["is_subset"],
-                "subset_of": sample_case["subset_of"],
-                "private_insurer_excluded": sample_case["private_insurer_excluded"],
-                "private_insurer_excluded_note": sample_case["private_insurer_excluded_note"],
-                "overlap_note": sample_case["overlap_note"],
+                **sample_case,
                 "summary": sample_case["summary"][:160] + "...",
                 "where_money_went": sample_case["where_money_went"][:1],
                 "oversight_findings": sample_case["oversight_findings"][:1],
@@ -2703,7 +4792,35 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        "## 6. `sankey_views` (`overview` | `fraud` | `waste` | `politics`)",
+        f"## 6. `regions` ({stats['regions']} California County & Regional Audit Profiles) — NEW",
+        "",
+        "| `id` | `short_name` | `top_taxonomy_id` | `case_count` | `corruption_count` |",
+        "| --- | --- | --- | ---: | ---: |",
+    ]
+    for reg in dataset["regions"]:
+        lines.append(
+            f"| `{reg['id']}` | {reg['short_name']} | `{reg['top_taxonomy_id']}` | {reg['case_count']} | {reg['corruption_count']} |"
+        )
+
+    lines += [
+        "",
+        "### Sample Region Record",
+        "",
+        "```json",
+        json.dumps(
+            {
+                **sample_region,
+                "exposure_summary": sample_region["exposure_summary"][:180] + "...",
+                "sources": sample_region["sources"][:1],
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        "```",
+        "",
+        "---",
+        "",
+        "## 7. `sankey_views` (`overview` | `fraud` | `waste` | `politics`)",
         "",
         "All 4 Sankey views are **strictly acyclic and 100% flow-conserved** (`col 0 → col 1 → col 2`, every `value_m > 0`, every Col 1 node satisfies `sum(in) == sum(out) == value_m`).",
         "",
@@ -2725,7 +4842,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        "## 7. `politics`",
+        "## 8. `politics` (Phase 1 + Phase 2 Additions)",
         "",
         f"- `corruption_cases` ({len(dataset['politics']['corruption_cases'])} items): status buckets — "
         + ", ".join(f"`{k}`: {v}" for k, v in sorted(corr_buckets.items())),
@@ -2733,6 +4850,9 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         f"- `ballot_measure_spending` ({len(dataset['politics']['ballot_measure_spending'])} items): sorted descending by `total_spent_usd`; includes `outcome_bucket` (`\"Passed\"` | `\"Defeated\"`).",
         "- `behested_payments`: `{ category, taxonomy_id, overview, verified_totals, notable_examples, watchdog_critique, official_defense, sources }`",
         f"- `recipient_ecosystems` ({len(dataset['politics']['recipient_ecosystems'])} items): `{{ id, sector, category, taxonomy_id, key_entities, public_budget_scale, legal_political_footprint, feedback_loop_mechanism, sources }}`",
+        "- `election_2026_money` (**NEW**): `{ taxonomy_id, classification_label, non_fraud_disclaimer, cycle_headline_metrics, governor_race: { primary_date, general_election_date, certification_date, inauguration_date, primary_candidate_count, incumbent_status, outcome_summary, general_election_certified_results[2], historical_ad_spend_comparison[4], candidates[8], top_gubernatorial_ie_committees[7] }, statewide_and_party_spending: { party_comparison_2025_2026[2], legislative_and_ballot_highlights_2026[5] } }`",
+        f"- `top_pacs_ies` (**NEW**, {stats['pacs_ies']} items): Top California PACs & IE committees strictly tagged `legal_political` / `Legal Political Activity (Not Fraud)` with `verified_spend_usd`, `policy_priorities`, `public_budget_nexus`, `linked_entity_id`, and `source_url`.",
+        f"- `vendor_political_matrix` (**NEW**, {stats['vendor_matrix']} items): Major state & local contractors cross-linked to `entity_directory` and `cases[]` (incl. `vend-deloitte → sandag-transnet-toll-road-audit` and `vend-tutor-perini → la-measure-a-metro-capital-overruns`), separating `public_contract_funding`, `audited_overruns_or_findings`, and `legal_political_footprint` (with explicit `quid_pro_quo_note`).",
         "",
         "### Sample Corruption Case",
         "",
@@ -2748,9 +4868,62 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         ),
         "```",
         "",
+        "### Sample `politics.election_2026_money` Candidate & IE Summary",
+        "",
+        "```json",
+        json.dumps(
+            {
+                "cycle_headline_metrics": dataset["politics"]["election_2026_money"]["cycle_headline_metrics"],
+                "sample_candidate": dataset["politics"]["election_2026_money"]["governor_race"]["candidates"][0],
+                "sample_ie": dataset["politics"]["election_2026_money"]["governor_race"]["top_gubernatorial_ie_committees"][0],
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        "```",
+        "",
+        "### Sample `politics.top_pacs_ies` Item",
+        "",
+        "```json",
+        json.dumps(sample_pac, indent=2, ensure_ascii=False),
+        "```",
+        "",
+        "### Sample `politics.vendor_political_matrix` Item",
+        "",
+        "```json",
+        json.dumps(sample_vendor, indent=2, ensure_ascii=False),
+        "```",
+        "",
         "---",
         "",
-        f"## 8. `entity_directory` ({len(dataset['entity_directory'])} Cross-Audit Entities)",
+        f"## 9. `timeline_events` ({stats['timeline_events']} Chronological Milestones) — NEW",
+        "",
+        "Strictly sorted chronologically (`2008-11-04` → `2026-12-22`). Tracks: "
+        + ", ".join(f"`{k}` ({v})" for k, v in sorted(tl_tracks.items()))
+        + ".",
+        "",
+        "```json",
+        json.dumps(sample_timeline, indent=2, ensure_ascii=False),
+        "```",
+        "",
+        "---",
+        "",
+        f"## 10. `network_graph` ({stats['network_nodes']} Nodes, {stats['network_edges']} Edges) — NEW",
+        "",
+        "Powers the interactive **Follow the Money** Relationship Network Explorer. Strictly separates 4 non-equivalent edge types (`public_contract`, `audit_finding`, `legal_political`, `criminal_case`). Every `source` and `target` exists in `nodes[]`, with 0 self-loops and 0 orphan nodes.",
+        "",
+        "- **Node Groups (`groups[]`):** " + ", ".join(f"`{k}` ({v})" for k, v in sorted(ng_group_counts.items())),
+        "- **Edge Types (`edge_types[]`):** " + ", ".join(f"`{k}` ({v})" for k, v in sorted(ng_edge_counts.items())),
+        "",
+        "### Sample Network Node & Edge",
+        "",
+        "```json",
+        json.dumps({"node": sample_ng_node, "edge": sample_ng_edge}, indent=2, ensure_ascii=False),
+        "```",
+        "",
+        "---",
+        "",
+        f"## 11. `entity_directory` ({len(dataset['entity_directory'])} Cross-Audit Entities)",
         "",
         "Entity types: " + ", ".join(f"`{k}` ({v})" for k, v in sorted(ent_types.items())),
         "",
@@ -2760,7 +4933,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        "## 9. `oversight_and_reforms`",
+        "## 12. `oversight_and_reforms`",
         "",
         f"- `high_risk_list`: `{len(dataset['oversight_and_reforms']['high_risk_list']['items'])}` active High-Risk designations (with `years_on_list` & `related_case_ids`) + `other_area_monitored_not_yet_designated` (Cal ICH)",
         f"- `oversight_bodies`: `{len(dataset['oversight_and_reforms']['oversight_bodies'])}` agencies (CSA, LAO, SCO, LHC, FPPC, CDCR/HSR OIGs, Federal OIGs)",
@@ -2769,11 +4942,11 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        f"## 10. `all_sources` ({stats['unique_sources']} Deduplicated Primary Sources)",
+        f"## 13. `all_sources` ({stats['unique_sources']} Deduplicated Primary Sources)",
         "",
         "Fields: `{ id, title, publisher, date, report_id, url, category }`",
-        "Categories: `\"Fraud & Improper Payments\"`, `\"Waste & Cost Overruns\"`, `\"Politics & Corruption\"`, `\"Budget & Oversight\"`.",
-        "Every URL is validated to start with `https://` or `http://`.",
+        "Category distribution: " + ", ".join(f"`{k}` ({v})" for k, v in sorted(source_cat_counts.items())) + ".",
+        "Recursively harvested from all Phase 1 and Phase 2 dossiers (including inline URLs); every URL is validated (`https://` or `http://`) with clean RFC 3986 encoding (zero unencoded apostrophes or spaces).",
         "",
     ]
     return "\n".join(lines)
@@ -2783,16 +4956,21 @@ def main() -> None:
     fraud_data = load_json(FRAUD_PATH)
     waste_data = load_json(WASTE_PATH)
     pol_data = load_json(POLITICS_PATH)
+    county_data = load_json(COUNTY_PATH)
+    campaigns_data = load_json(CAMPAIGNS_PATH)
     budget_data = load_json(BUDGET_PATH)
 
     taxonomy = build_taxonomy()
     headline_metrics = build_headline_metrics()
-    cases = build_cases(fraud_data, waste_data)
+    cases = build_cases(fraud_data, waste_data, county_data)
+    regions = build_regions(county_data)
     sankey_views = build_sankey_views()
-    politics = build_politics(pol_data)
+    politics = build_politics(pol_data, campaigns_data)
+    timeline_events = build_timeline_events(campaigns_data)
+    network_graph = build_network_graph()
     entity_directory = build_entity_directory()
     oversight_and_reforms = build_oversight_and_reforms(budget_data)
-    all_sources = build_all_sources(cases, politics, budget_data)
+    all_sources = build_all_sources(cases, regions, politics, timeline_events, budget_data, campaigns_data)
 
     budget_context = {
         "metadata": budget_data["metadata"],
@@ -2808,7 +4986,7 @@ def main() -> None:
 
     meta = {
         "title": "California Public Spending Audit",
-        "subtitle": "An Independent, Source-Verified Accounting of Fraud, Unaccounted Outcomes, Cost Overruns, and Political Money Flows (2018–2026)",
+        "subtitle": "An Independent, Source-Verified Accounting of Fraud, Unaccounted Outcomes, Cost Overruns, Regional Audits, and Political Money Flows (2018–2026)",
         "as_of_date": "December 23, 2026",
         "methodology_note": (
             "Strictly separates six non-interchangeable categories: (1) Confirmed Criminal Fraud (convictions, guilty pleas, "
@@ -2820,19 +4998,25 @@ def main() -> None:
             "& Lobbying Flows (constitutionally protected advocacy strictly separated from criminal bribery)."
         ),
         "non_additive_warning": (
-            "DO NOT sum dollar figures across categories or cases into a single headline total. Specifically: "
+            "DO NOT sum dollar figures across categories, regions, or cases into a single headline total. Specifically: "
             "(1) EDD prison-inmate claims ($400M–$810M) are a subset of EDD pandemic UI fraud ($20.0B–$32.6B); "
             "(2) The $1.6B EKRA portion of the Oct 2026 LA healthcare takedown targeted private insurers, not public funds; "
             "(3) High-Speed Rail ($126.1B–$231.3B) and Delta Conveyance ($20.1B) are multi-decade projected capital costs rather "
             "than cash already spent ($15.88B spent on HSR through Aug 2026); "
-            "(4) Local homelessness audits (LAHSA, SF HSH) include state pass-through grants counted in the $24B statewide audit; and "
+            "(4) Regional & local audits (LAHSA, SF HSH, CalOptima, Sacramento/San Diego homelessness) include state/federal pass-through grants counted in statewide portfolios; and "
             "(5) Improper payment rates (CMS PERM, CalFresh PER) and unverified outcomes are not equivalent to proven criminal theft."
         ),
         "stats": {
             "total_cases": len(cases),
+            "regions": len(regions),
+            "timeline_events": len(timeline_events),
             "corruption_cases": len(politics["corruption_cases"]),
             "lobbying_entities": lobbying_entity_count,
             "ballot_measures": len(politics["ballot_measure_spending"]),
+            "pacs_ies": len(politics["top_pacs_ies"]),
+            "vendor_matrix": len(politics["vendor_political_matrix"]),
+            "network_nodes": len(network_graph["nodes"]),
+            "network_edges": len(network_graph["edges"]),
             "high_risk_areas": len(oversight_and_reforms["high_risk_list"]["items"]),
             "reforms": len(oversight_and_reforms["reforms_tracker"]),
             "unique_sources": len(all_sources),
@@ -2845,8 +5029,11 @@ def main() -> None:
         "headline_metrics": headline_metrics,
         "budget_context": budget_context,
         "cases": cases,
+        "regions": regions,
         "sankey_views": sankey_views,
         "politics": politics,
+        "timeline_events": timeline_events,
+        "network_graph": network_graph,
         "entity_directory": entity_directory,
         "oversight_and_reforms": oversight_and_reforms,
         "all_sources": all_sources,
@@ -2863,7 +5050,7 @@ def main() -> None:
     with OUT_SCHEMA.open("w", encoding="utf-8") as f:
         f.write(schema_md)
 
-    print("SUCCESS: Built and validated California Public Spending Audit dataset.")
+    print("SUCCESS: Built and validated California Public Spending Audit dataset (Phase 2).")
     print(f"  Output JSON  : {OUT_JSON} ({OUT_JSON.stat().st_size:,} bytes)")
     print(f"  Output Schema: {OUT_SCHEMA} ({OUT_SCHEMA.stat().st_size:,} bytes)")
     print("  Stats:")
@@ -2878,3 +5065,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
