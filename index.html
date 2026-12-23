@@ -43,7 +43,7 @@
     <div class="masthead-top">
       <div class="container masthead-top-inner">
         <div class="masthead-brand">
-          <a href="#top" class="nameplate">THE CALIFORNIA PUBLIC SPENDING AUDIT</a>
+          <a href="/" data-route="overview" class="nameplate">THE CALIFORNIA PUBLIC SPENDING AUDIT</a>
           <span class="masthead-edition" id="masthead-edition">2000–2026 · 26-Year Independent Civic Ledger</span>
         </div>
         <div class="masthead-actions">
@@ -83,389 +83,445 @@
       </div>
     </div>
 
-    <nav class="site-nav" aria-label="Audit sections">
+    <nav class="site-nav" aria-label="Audit views">
       <div class="container site-nav-inner">
-        <a href="#overview" class="nav-link is-active">Overview</a>
-        <a href="#discoveries" class="nav-link">Forensic Lab</a>
-        <a href="#flows" class="nav-link">Money Flows</a>
-        <a href="#budget" class="nav-link">Budget Scale</a>
-        <a href="#cases" class="nav-link">Audit Cases</a>
-        <a href="#regions" class="nav-link">Regions</a>
-        <a href="#politics" class="nav-link">Politicians &amp; Groups</a>
-        <a href="#network" class="nav-link">Power Network</a>
-        <a href="#timeline" class="nav-link">Timeline</a>
-        <a href="#entities" class="nav-link">Entities</a>
-        <a href="#ledger" class="nav-link">Ledger</a>
-        <a href="#oversight" class="nav-link">Oversight &amp; Sources</a>
+        <a href="/" data-route="overview" class="nav-link is-active" aria-current="page">Overview</a>
+        <a href="/forensics" data-route="forensics" class="nav-link">Forensic Lab</a>
+        <a href="/money" data-route="money" class="nav-link">Money &amp; Budget</a>
+        <a href="/cases" data-route="cases" class="nav-link">Cases &amp; Ledger</a>
+        <a href="/regions" data-route="regions" class="nav-link">Regions &amp; Timeline</a>
+        <a href="/politics" data-route="politics" class="nav-link">Politicians &amp; Power</a>
+        <a href="/oversight" data-route="oversight" class="nav-link">Oversight &amp; Sources</a>
       </div>
     </nav>
     <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content" tabindex="-1">
-    <!-- SECTION 1: HERO & TAXONOMIC METHODOLOGY -->
-    <section id="overview" class="section audit-section section-hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-header">
-            <p class="eyebrow">Independent Investigative Accounting · 2000–2026 (26-Year Audit)</p>
-            <h1 class="hero-title" id="hero-title">Where California's Public Money Goes—and Where Oversight Breaks Down</h1>
-            <p class="hero-deck" id="hero-deck">
-              A 26-year (2000–2026), source-verified examination of 106 statewide and regional public spending audits across 8 California regions,
-              27 original forensic data discoveries, 48 criminal corruption and FPPC enforcement cases, 65 accountability milestones (2001–2026),
-              87 cross-audit entities, 27 fiscal years (FY 2000–01 to FY 2026–27) culminating in a $538.9 billion All-Funds state budget, and 846 source URLs as of December 23, 2026.
-            </p>
-            <div class="hero-cta-row">
-              <a href="#flows" class="btn-primary">Follow the Money ↓</a>
-              <a href="#discoveries" class="btn-secondary">Forensic Lab</a>
-              <button type="button" class="btn-secondary hero-search-btn" onclick="document.getElementById('global-search-trigger')?.click()">Search 106 Cases <kbd class="search-kbd" aria-hidden="true">⌘K</kbd></button>
+    <!-- VIEW 1: OVERVIEW -->
+    <div class="spa-view" data-view="overview">
+      <section id="overview" class="section audit-section section-hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-header">
+              <p class="eyebrow">Independent Investigative Accounting · 2000–2026 (26-Year Audit)</p>
+              <h1 class="hero-title" id="hero-title">Where California's Public Money Goes—and Where Oversight Breaks Down</h1>
+              <p class="hero-deck" id="hero-deck">
+                A 26-year (2000–2026), source-verified examination of 106 statewide and regional public spending audits across 8 California regions,
+                27 original forensic data discoveries, 48 criminal corruption and FPPC enforcement cases, 65 accountability milestones (2001–2026),
+                87 cross-audit entities, 27 fiscal years (FY 2000–01 to FY 2026–27) culminating in a $538.9 billion All-Funds state budget, and 846 source URLs as of December 23, 2026.
+              </p>
+              <div class="hero-cta-row">
+                <a href="/money" data-route="money" class="btn-primary">Follow the Money →</a>
+                <a href="/forensics" data-route="forensics" class="btn-secondary">Forensic Lab</a>
+                <button type="button" class="btn-secondary hero-search-btn" onclick="document.getElementById('global-search-trigger')?.click()">Search 106 Cases <kbd class="search-kbd" aria-hidden="true">⌘K</kbd></button>
+              </div>
             </div>
+
+            <aside class="hero-ledger-plate" aria-label="Audit edition ledger">
+              <div class="hero-ledger-plate-head">
+                <span class="hero-ledger-kicker">Edition Ledger · Dec 23, 2026</span>
+                <span class="hero-ledger-tag">Primary-Sourced</span>
+              </div>
+              <div class="hero-stat-strip" id="hero-stat-strip" aria-label="Audit scope summary"></div>
+              <div class="hero-ledger-plate-foot">
+                <span>5 Reproducible Python Audits</span>
+                <a href="/oversight" data-route="oversight">846 Source Citations →</a>
+              </div>
+            </aside>
           </div>
 
-          <aside class="hero-ledger-plate" aria-label="Audit edition ledger">
-            <div class="hero-ledger-plate-head">
-              <span class="hero-ledger-kicker">Edition Ledger · Dec 23, 2026</span>
-              <span class="hero-ledger-tag">Primary-Sourced</span>
+          <aside class="methodology-callout" aria-labelledby="methodology-heading">
+            <div class="methodology-callout-header">
+              <h2 id="methodology-heading" class="methodology-title">Non-Additive Methodology Standard — Why We Refuse to Print One Inflated Headline Total</h2>
+              <span class="methodology-tag">6 Strict Evidentiary Buckets</span>
             </div>
-            <div class="hero-stat-strip" id="hero-stat-strip" aria-label="Audit scope summary"></div>
-            <div class="hero-ledger-plate-foot">
-              <span>5 Reproducible Python Audits</span>
-              <a href="#oversight">846 Source Citations →</a>
-            </div>
+            <p id="methodology-note" class="methodology-body"></p>
+            <p id="non-additive-warning" class="methodology-warning"></p>
           </aside>
-        </div>
 
-        <aside class="methodology-callout" aria-labelledby="methodology-heading">
-          <div class="methodology-callout-header">
-            <h2 id="methodology-heading" class="methodology-title">Non-Additive Methodology Standard — Why We Refuse to Print One Inflated Headline Total</h2>
-            <span class="methodology-tag">6 Strict Evidentiary Buckets</span>
+          <div class="section-subheader">
+            <h2 class="sub-heading">Six Non-Overlapping Benchmarks</h2>
+            <p class="sub-caption">Select any benchmark plate to inspect the underlying audit dossier or jump directly to the relevant chapter.</p>
           </div>
-          <p id="methodology-note" class="methodology-body"></p>
-          <p id="non-additive-warning" class="methodology-warning"></p>
-        </aside>
+          <div class="kpi-grid" id="kpi-grid"></div>
 
-        <div class="section-subheader">
-          <h2 class="sub-heading">Six Non-Overlapping Benchmarks</h2>
-          <p class="sub-caption">Select any benchmark plate to inspect the underlying audit dossier or jump directly to the relevant section.</p>
-        </div>
-        <div class="kpi-grid" id="kpi-grid"></div>
-
-        <div class="taxonomy-strip" aria-labelledby="taxonomy-heading">
-          <div class="taxonomy-strip-header">
-            <h2 id="taxonomy-heading" class="taxonomy-heading">Evidentiary Taxonomy Legend</h2>
-            <p class="taxonomy-hint">Click any classification below to filter the Audit Cases explorer.</p>
-          </div>
-          <div class="taxonomy-grid" id="taxonomy-bar"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: ORIGINAL FORENSIC DATA DISCOVERIES LAB -->
-    <section id="discoveries" class="section audit-section section-forensic">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-kicker">Section I · Original Forensic Data Discoveries</p>
-          <h2 class="section-title">Original Forensic Discoveries Lab</h2>
-          <p class="section-lead">
-            Five reproducible Python forensic analyses cross-referencing 16 California homelessness nonprofits' IRS Form 990s &amp; Federal Single Audits,
-            12 state and local IT projects (+$3.63B overruns), 148 ignored State Auditor recommendations, 14 public payroll overtime outliers,
-            2,029 FPPC Form 803 behested payment filings, 27 fiscal years (FY 2000–01–FY 2026–27) of boom-bust cycles &amp; 12 local high-risk entities,
-            plus hidden blind spots: 8 school CAB districts (9.59× weighted), 5 healthcare fraud migration waves, and $92.03B/yr in special districts.
-          </p>
-        </header>
-
-        <div id="forensic-lab"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: FOLLOW THE MONEY SANKEY EXPLORER -->
-    <section id="flows" class="section audit-section">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-kicker">Section II · Flow-Conserved Architecture</p>
-          <h2 class="section-title">Follow the Money: Interactive Flow Explorer</h2>
-          <p class="section-lead">
-            Explore the $538.9B enacted budget by fund and expenditure character, alongside three separate audit-evidence views for fraud,
-            multi-year cost overruns, and political spending. The audit views are not traced subdivisions of the annual budget.
-          </p>
-        </header>
-
-        <div class="sankey-controls" role="group" aria-label="Select money flow view" id="sankey-view-buttons">
-          <button type="button" class="view-btn is-active" data-view="overview" aria-pressed="true">Enacted Budget Overview</button>
-          <button type="button" class="view-btn" data-view="fraud" aria-pressed="false">Fraud &amp; Improper Payments</button>
-          <button type="button" class="view-btn" data-view="waste" aria-pressed="false">Waste &amp; Cost Overruns</button>
-          <button type="button" class="view-btn" data-view="politics" aria-pressed="false">Politics &amp; Corruption</button>
-        </div>
-
-        <div class="viz-frame">
-          <div class="viz-frame-header">
-            <div>
-              <h3 class="viz-title" id="sankey-title"></h3>
-              <p class="viz-subtitle" id="sankey-subtitle"></p>
+          <div class="taxonomy-strip" aria-labelledby="taxonomy-heading">
+            <div class="taxonomy-strip-header">
+              <h2 id="taxonomy-heading" class="taxonomy-heading">Evidentiary Taxonomy Legend</h2>
+              <p class="taxonomy-hint">Click any classification below to open the filtered Cases or Politics chapter.</p>
             </div>
-            <p class="viz-unit-note" id="sankey-unit-note"></p>
+            <div class="taxonomy-grid" id="taxonomy-bar"></div>
           </div>
 
-          <div id="sankey-chart" class="chart-stage chart-stage-sankey"></div>
-
-          <div id="sankey-detail-strip" class="detail-strip" aria-live="polite">
-            <span class="detail-strip-placeholder">Hover or focus any node or ribbon to trace connected flows; click any element to inspect linked audit dossiers.</span>
+          <div class="chapters-directory" aria-labelledby="chapters-heading">
+            <div class="section-subheader">
+              <h2 id="chapters-heading" class="sub-heading">Explore Audit Chapters</h2>
+              <p class="sub-caption">Jump directly into any investigative module — each chapter loads on demand with clean shareable URLs.</p>
+            </div>
+            <div class="chapter-cards-grid" id="chapter-cards-grid"></div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <!-- SECTION 4: MACRO SCALE & STATE BUDGET CONTEXT -->
-    <section id="budget" class="section audit-section">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-kicker">Section III · Fiscal Denominator</p>
-          <h2 class="section-title">Macro Scale &amp; State Budget Context (FY 2019–20 to FY 2026–27)</h2>
-          <p class="section-lead">
-            Evaluating multi-billion-dollar audit findings requires anchoring them against the scale of the world's 4th-largest economy,
-            volatile capital-gains revenues, and a fragmented network of 58 counties, 482 cities, and 44 Continuums of Care.
-          </p>
-        </header>
+    <!-- VIEW 2: FORENSIC LAB -->
+    <div class="spa-view" data-view="forensics" hidden>
+      <!-- SECTION 2: ORIGINAL FORENSIC DATA DISCOVERIES LAB -->
+      <section id="discoveries" class="section audit-section section-forensic">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Chapter I · Original Forensic Data Discoveries</p>
+            <h2 class="section-title">Original Forensic Discoveries Lab</h2>
+            <p class="section-lead">
+              Five reproducible Python forensic analyses cross-referencing 16 California homelessness nonprofits' IRS Form 990s &amp; Federal Single Audits,
+              12 state and local IT projects (+$3.63B overruns), 148 ignored State Auditor recommendations, 14 public payroll overtime outliers,
+              2,029 FPPC Form 803 behested payment filings, 27 fiscal years (FY 2000–01–FY 2026–27) of boom-bust cycles &amp; 12 local high-risk entities,
+              plus hidden blind spots: 8 school CAB districts (9.59× weighted), 5 healthcare fraud migration waves, and $92.03B/yr in special districts.
+            </p>
+          </header>
 
-        <div class="macro-strip" id="macro-strip"></div>
+          <div id="forensic-lab"></div>
+        </div>
+      </section>
+    </div>
 
-        <div class="budget-charts-grid">
-          <div class="viz-frame">
-            <div class="viz-frame-header">
-              <div>
-                <h3 class="viz-title">Eight-Year Budget Trajectory &amp; Boom-Bust Swings</h3>
-                <p class="viz-subtitle">Enacted All-Funds growth alongside historic surplus-to-deficit swings and LAO FY 2027–29+ outlook.</p>
-              </div>
-            </div>
-            <div id="budget-trajectory-chart" class="chart-stage"></div>
+    <!-- VIEW 3: MONEY & BUDGET -->
+    <div class="spa-view" data-view="money" hidden>
+      <nav class="view-subnav" aria-label="Money and Budget sections">
+        <div class="container view-subnav-inner">
+          <span class="view-subnav-label">In this chapter:</span>
+          <a href="/money#flows" data-route="money" data-section="flows" class="view-subnav-link is-active" aria-current="location">Sankey Flows</a>
+          <a href="/money#budget" data-route="money" data-section="budget" class="view-subnav-link">Budget Scale</a>
+        </div>
+      </nav>
+
+      <!-- SECTION 3: FOLLOW THE MONEY SANKEY EXPLORER -->
+      <section id="flows" class="section audit-section">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Chapter II · Flow-Conserved Architecture</p>
+            <h2 class="section-title">Follow the Money: Interactive Flow Explorer</h2>
+            <p class="section-lead">
+              Explore the $538.9B enacted budget by fund and expenditure character, alongside three separate audit-evidence views for fraud,
+              multi-year cost overruns, and political spending. The audit views are not traced subdivisions of the annual budget.
+            </p>
+          </header>
+
+          <div class="sankey-controls" role="group" aria-label="Select money flow view" id="sankey-view-buttons">
+            <button type="button" class="view-btn is-active" data-view="overview" aria-pressed="true">Enacted Budget Overview</button>
+            <button type="button" class="view-btn" data-view="fraud" aria-pressed="false">Fraud &amp; Improper Payments</button>
+            <button type="button" class="view-btn" data-view="waste" aria-pressed="false">Waste &amp; Cost Overruns</button>
+            <button type="button" class="view-btn" data-view="politics" aria-pressed="false">Politics &amp; Corruption</button>
           </div>
 
           <div class="viz-frame">
             <div class="viz-frame-header">
               <div>
-                <h3 class="viz-title">General Fund Composition &amp; Audit Scale Benchmark</h3>
-                <p class="viz-subtitle">Health &amp; Human Services (Medi-Cal) overtook K–12 Education as California's #1 General Fund category.</p>
+                <h3 class="viz-title" id="sankey-title"></h3>
+                <p class="viz-subtitle" id="sankey-subtitle"></p>
+              </div>
+              <p class="viz-unit-note" id="sankey-unit-note"></p>
+            </div>
+
+            <div id="sankey-chart" class="chart-stage chart-stage-sankey"></div>
+
+            <div id="sankey-detail-strip" class="detail-strip" aria-live="polite">
+              <span class="detail-strip-placeholder">Hover or focus any node or ribbon to trace connected flows; click any element to inspect linked audit dossiers.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: MACRO SCALE & STATE BUDGET CONTEXT -->
+      <section id="budget" class="section audit-section">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Chapter II · Fiscal Denominator</p>
+            <h2 class="section-title">Macro Scale &amp; State Budget Context (FY 2019–20 to FY 2026–27)</h2>
+            <p class="section-lead">
+              Evaluating multi-billion-dollar audit findings requires anchoring them against the scale of the world's 4th-largest economy,
+              volatile capital-gains revenues, and a fragmented network of 58 counties, 482 cities, and 44 Continuums of Care.
+            </p>
+          </header>
+
+          <div class="macro-strip" id="macro-strip"></div>
+
+          <div class="budget-charts-grid">
+            <div class="viz-frame">
+              <div class="viz-frame-header">
+                <div>
+                  <h3 class="viz-title">Eight-Year Budget Trajectory &amp; Boom-Bust Swings</h3>
+                  <p class="viz-subtitle">Enacted All-Funds growth alongside historic surplus-to-deficit swings and LAO FY 2027–29+ outlook.</p>
+                </div>
+              </div>
+              <div id="budget-trajectory-chart" class="chart-stage"></div>
+            </div>
+
+            <div class="viz-frame">
+              <div class="viz-frame-header">
+                <div>
+                  <h3 class="viz-title">General Fund Composition &amp; Audit Scale Benchmark</h3>
+                  <p class="viz-subtitle">Health &amp; Human Services (Medi-Cal) overtook K–12 Education as California's #1 General Fund category.</p>
+                </div>
+              </div>
+              <div id="budget-breakdown-chart" class="chart-stage"></div>
+            </div>
+          </div>
+
+          <div class="budget-context-panels" id="budget-context-panels"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 4: CASES & LEDGER -->
+    <div class="spa-view" data-view="cases" hidden>
+      <nav class="view-subnav" aria-label="Cases and Ledger sections">
+        <div class="container view-subnav-inner">
+          <span class="view-subnav-label">In this chapter:</span>
+          <a href="/cases#cases" data-route="cases" data-section="cases" class="view-subnav-link is-active" aria-current="location">Visual Comparison &amp; Cards</a>
+          <a href="/cases#ledger" data-route="cases" data-section="ledger" class="view-subnav-link">Master Ledger Table</a>
+        </div>
+      </nav>
+
+      <!-- SECTION 5: AUDIT CASE COMPARISON & EXPLORER -->
+      <section id="cases" class="section audit-section">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Chapter III · Comparative Audit Portfolio</p>
+            <h2 class="section-title">Audit Case Comparison &amp; Dossier Explorer</h2>
+            <p class="section-lead">
+              Compare all 106 audited statewide and regional programs (2000–2026) across three historical eras, six domains, and five spending-risk categories.
+              Switch between logarithmic and linear scales to examine both the largest multi-decade capital escalations and targeted fraud prosecutions.
+            </p>
+          </header>
+
+          <div class="filter-bar" id="cases-filter-bar">
+            <div class="filter-field">
+              <label for="cases-era-filter">Historical Era</label>
+              <select id="cases-era-filter">
+                <option value="all">All Eras (2000–2026)</option>
+                <option value="2018–2026">2018–2026</option>
+                <option value="2010–2017">2010–2017</option>
+                <option value="2000–2009">2000–2009</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="cases-domain-filter">Domain</label>
+              <select id="cases-domain-filter"></select>
+            </div>
+            <div class="filter-field">
+              <label for="cases-taxonomy-filter">Evidentiary Category</label>
+              <select id="cases-taxonomy-filter"></select>
+            </div>
+            <div class="filter-field filter-field-grow">
+              <label for="cases-search-input">Search cases, agencies, or contractors</label>
+              <input type="search" id="cases-search-input" placeholder="e.g., EDD, Medi-Cal, Deloitte, High-Speed Rail, LAHSA…">
+            </div>
+            <div class="filter-field">
+              <span class="filter-label-text" id="scale-group-label">Chart Scale</span>
+              <div class="segmented-control" role="group" aria-labelledby="scale-group-label">
+                <button type="button" class="seg-btn is-active" data-scale="log" aria-pressed="true">Logarithmic</button>
+                <button type="button" class="seg-btn" data-scale="linear" aria-pressed="false">Linear</button>
               </div>
             </div>
-            <div id="budget-breakdown-chart" class="chart-stage"></div>
+            <div class="filter-check">
+              <input type="checkbox" id="cases-exclude-subsets" checked>
+              <label for="cases-exclude-subsets">Exclude EDD inmate subset ($400M–$810M) to prevent overlap</label>
+            </div>
+            <button type="button" id="cases-reset-btn" class="btn-secondary">Reset</button>
           </div>
+
+          <div class="cases-status-bar">
+            <p id="cases-count-summary" class="mono-meta" role="status"></p>
+            <p class="chart-legend-inline">
+              <span><span class="legend-swatch legend-solid"></span> Low / floor</span>
+              <span><span class="legend-swatch legend-range"></span> High range</span>
+              <span><span class="legend-diamond"></span> Original estimate</span>
+              <span><span class="legend-dot-sage"></span> Verified recovery</span>
+            </p>
+          </div>
+
+          <div class="viz-frame">
+            <div id="comparison-chart" class="chart-stage"></div>
+          </div>
+
+          <div class="section-subheader">
+            <h3 class="sub-heading">Audited Program Dossiers</h3>
+            <p class="sub-caption">Click any card to open the full evidentiary dossier with recipients, audit findings, agency responses, and primary sources.</p>
+          </div>
+          <div class="case-cards-grid" id="case-cards-grid"></div>
+          <div class="disclosure-footer" id="cases-disclosure"></div>
         </div>
+      </section>
 
-        <div class="budget-context-panels" id="budget-context-panels"></div>
-      </div>
-    </section>
+      <!-- SECTION 11: MASTER AUDIT LEDGER -->
+      <section id="ledger" class="section audit-section">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Chapter III · Complete Archival Table</p>
+            <h2 class="section-title">Master Audit Ledger</h2>
+            <p class="section-lead">
+              Sort, filter by historical era, search, and export all 106 audited California programs (2000–2026). Dollar ranges are preserved verbatim without
+              summing across incompatible evidentiary categories.
+            </p>
+          </header>
 
-    <!-- SECTION 5: AUDIT CASE COMPARISON & EXPLORER -->
-    <section id="cases" class="section audit-section">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-kicker">Section IV · Comparative Audit Portfolio</p>
-          <h2 class="section-title">Audit Case Comparison &amp; Dossier Explorer</h2>
-          <p class="section-lead">
-            Compare all 106 audited statewide and regional programs (2000–2026) across three historical eras, six domains, and five spending-risk categories.
-            Switch between logarithmic and linear scales to examine both the largest multi-decade capital escalations and targeted fraud prosecutions.
-          </p>
-        </header>
+          <div id="master-ledger"></div>
+        </div>
+      </section>
+    </div>
 
-        <div class="filter-bar" id="cases-filter-bar">
-          <div class="filter-field">
-            <label for="cases-era-filter">Historical Era</label>
-            <select id="cases-era-filter">
-              <option value="all">All Eras (2000–2026)</option>
-              <option value="2018–2026">2018–2026</option>
-              <option value="2010–2017">2010–2017</option>
-              <option value="2000–2009">2000–2009</option>
-            </select>
+    <!-- VIEW 5: REGIONS & TIMELINE -->
+    <div class="spa-view" data-view="regions" hidden>
+      <nav class="view-subnav" aria-label="Regions and Timeline sections">
+        <div class="container view-subnav-inner">
+          <span class="view-subnav-label">In this chapter:</span>
+          <a href="/regions#regions" data-route="regions" data-section="regions" class="view-subnav-link is-active" aria-current="location">California Audit Map</a>
+          <a href="/regions#timeline" data-route="regions" data-section="timeline" class="view-subnav-link">Chronological Timeline</a>
+        </div>
+      </nav>
+
+      <!-- SECTION 6: REGIONAL & COUNTY AUDIT MAP -->
+      <section id="regions" class="section audit-section">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Chapter IV · Geographic Accountability</p>
+            <h2 class="section-title">Regional &amp; County Audit Map (8 California Regions)</h2>
+            <p class="section-lead">
+              Explore how state appropriations and local tax measures play out across eight California regions—from Los Angeles homelessness
+              and Metro rail overruns to San Francisco's Dream Keeper and EMPowerSF payroll audits, San Diego's 101 Ash Street and SANDAG tolling,
+              Orange County's CalOptima and COVID bribery cases, and Central Valley High-Speed Rail.
+            </p>
+          </header>
+
+          <div id="regional-explorer"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: CHRONOLOGICAL AUDIT & ACCOUNTABILITY TIMELINE -->
+      <section id="timeline" class="section audit-section">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Chapter IV · 2001–2026 Historical Spine</p>
+            <h2 class="section-title">Chronological Audit &amp; Accountability Timeline (2001–2026)</h2>
+            <p class="section-lead">
+              Follow 65 primary-source milestones across fraud enforcement, capital and IT cost overruns, political money records,
+              and institutional oversight reforms—from the 2001 DWR energy-crisis power contracts through the November 2026 election and December 2026 audits.
+            </p>
+          </header>
+
+          <div id="timeline-explorer"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 6: POLITICIANS & POWER -->
+    <div class="spa-view" data-view="politics" hidden>
+      <nav class="view-subnav" aria-label="Politicians and Power sections">
+        <div class="container view-subnav-inner">
+          <span class="view-subnav-label">In this chapter:</span>
+          <a href="/politics#politics" data-route="politics" data-section="politics" class="view-subnav-link is-active" aria-current="location">Politicians &amp; Groups</a>
+          <a href="/politics#network" data-route="politics" data-section="network" class="view-subnav-link">Power Network</a>
+          <a href="/politics#entities" data-route="politics" data-section="entities" class="view-subnav-link">Entity Directory</a>
+        </div>
+      </nav>
+
+      <!-- SECTION 7: POLITICIANS, INTEREST GROUPS & POWER MAP -->
+      <section id="politics" class="section audit-section">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Chapter V · Public Power &amp; Legal vs. Illegal Money</p>
+            <h2 class="section-title">Politicians, Interest Groups &amp; Power Map</h2>
+            <p class="section-lead">
+              A strict evidentiary boundary separates criminal bribery, wire fraud, and FPPC enforcement actions from lawful,
+              constitutionally protected lobbying, 2026 gubernatorial and ballot measure spending, top PACs, state vendor political footprints,
+              and Form 803 behested payments.
+            </p>
+          </header>
+
+          <div id="politics-explorer"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: INTERACTIVE RELATIONSHIP NETWORK -->
+      <section id="network" class="section audit-section">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Chapter V · Verified Institutional Web</p>
+            <h2 class="section-title">Interactive Relationship Network ("Follow the Money" Web)</h2>
+            <p class="section-lead">
+              Inspect 40 verified California public agencies, major contractors, interest groups, legal political arenas, and prosecuted
+              corruption cases linked by 68 typed relationships. Every connection is strictly categorized so public contracts, audit findings,
+              lawful political spend, and criminal prosecutions are never conflated.
+            </p>
+          </header>
+
+          <div class="framing-banner tone-cobalt">
+            <strong>Strict Evidentiary Edge Separation:</strong> A connection in this web does <em>not</em> imply wrongdoing.
+            Only edges explicitly labeled <strong>Verified Criminal / Bribery Case</strong> involve court-adjudicated crimes or federal indictments;
+            public contracts, audit findings, and lawful political/lobbying activity are color- and filter-separated.
           </div>
-          <div class="filter-field">
-            <label for="cases-domain-filter">Domain</label>
-            <select id="cases-domain-filter"></select>
-          </div>
-          <div class="filter-field">
-            <label for="cases-taxonomy-filter">Evidentiary Category</label>
-            <select id="cases-taxonomy-filter"></select>
-          </div>
-          <div class="filter-field filter-field-grow">
-            <label for="cases-search-input">Search cases, agencies, or contractors</label>
-            <input type="search" id="cases-search-input" placeholder="e.g., EDD, Medi-Cal, Deloitte, High-Speed Rail, LAHSA…">
-          </div>
-          <div class="filter-field">
-            <span class="filter-label-text" id="scale-group-label">Chart Scale</span>
-            <div class="segmented-control" role="group" aria-labelledby="scale-group-label">
-              <button type="button" class="seg-btn is-active" data-scale="log" aria-pressed="true">Logarithmic</button>
-              <button type="button" class="seg-btn" data-scale="linear" aria-pressed="false">Linear</button>
+
+          <div class="network-controls" id="network-controls">
+            <div class="network-control-group">
+              <span class="filter-label-text" id="network-group-label">Node Group</span>
+              <div class="pill-row network-pill-row" role="group" aria-labelledby="network-group-label" id="network-group-filters"></div>
+            </div>
+            <div class="network-control-group">
+              <span class="filter-label-text" id="network-edge-label">Connection Type</span>
+              <div class="pill-row network-pill-row" role="group" aria-labelledby="network-edge-label" id="network-edge-filters"></div>
+            </div>
+            <div class="network-controls-footer">
+              <p class="mono-meta" id="network-filter-status" role="status"></p>
+              <button type="button" id="network-reset-btn" class="btn-secondary" style="min-height:32px;padding:0.25rem 0.7rem;font-size:var(--text-xs)">Reset Network View</button>
             </div>
           </div>
-          <div class="filter-check">
-            <input type="checkbox" id="cases-exclude-subsets" checked>
-            <label for="cases-exclude-subsets">Exclude EDD inmate subset ($400M–$810M) to prevent overlap</label>
-          </div>
-          <button type="button" id="cases-reset-btn" class="btn-secondary">Reset</button>
-        </div>
 
-        <div class="cases-status-bar">
-          <p id="cases-count-summary" class="mono-meta" role="status"></p>
-          <p class="chart-legend-inline">
-            <span><span class="legend-swatch legend-solid"></span> Low / floor</span>
-            <span><span class="legend-swatch legend-range"></span> High range</span>
-            <span><span class="legend-diamond"></span> Original estimate</span>
-            <span><span class="legend-dot-sage"></span> Verified recovery</span>
-          </p>
-        </div>
-
-        <div class="viz-frame">
-          <div id="comparison-chart" class="chart-stage"></div>
-        </div>
-
-        <div class="section-subheader">
-          <h3 class="sub-heading">Audited Program Dossiers</h3>
-          <p class="sub-caption">Click any card to open the full evidentiary dossier with recipients, audit findings, agency responses, and primary sources.</p>
-        </div>
-        <div class="case-cards-grid" id="case-cards-grid"></div>
-        <div class="disclosure-footer" id="cases-disclosure"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 6: REGIONAL & COUNTY AUDIT MAP -->
-    <section id="regions" class="section audit-section">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-kicker">Section V · Geographic Accountability</p>
-          <h2 class="section-title">Regional &amp; County Audit Map (8 California Regions)</h2>
-          <p class="section-lead">
-            Explore how state appropriations and local tax measures play out across eight California regions—from Los Angeles homelessness
-            and Metro rail overruns to San Francisco's Dream Keeper and EMPowerSF payroll audits, San Diego's 101 Ash Street and SANDAG tolling,
-            Orange County's CalOptima and COVID bribery cases, and Central Valley High-Speed Rail.
-          </p>
-        </header>
-
-        <div id="regional-explorer"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 7: POLITICIANS, INTEREST GROUPS & POWER MAP -->
-    <section id="politics" class="section audit-section">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-kicker">Section VI · Public Power &amp; Legal vs. Illegal Money</p>
-          <h2 class="section-title">Politicians, Interest Groups &amp; Power Map</h2>
-          <p class="section-lead">
-            A strict evidentiary boundary separates criminal bribery, wire fraud, and FPPC enforcement actions from lawful,
-            constitutionally protected lobbying, 2026 gubernatorial and ballot measure spending, top PACs, state vendor political footprints,
-            and Form 803 behested payments.
-          </p>
-        </header>
-
-        <div id="politics-explorer"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 8: INTERACTIVE RELATIONSHIP NETWORK -->
-    <section id="network" class="section audit-section">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-kicker">Section VII · Verified Institutional Web</p>
-          <h2 class="section-title">Interactive Relationship Network ("Follow the Money" Web)</h2>
-          <p class="section-lead">
-            Inspect 40 verified California public agencies, major contractors, interest groups, legal political arenas, and prosecuted
-            corruption cases linked by 68 typed relationships. Every connection is strictly categorized so public contracts, audit findings,
-            lawful political spend, and criminal prosecutions are never conflated.
-          </p>
-        </header>
-
-        <div class="framing-banner tone-cobalt">
-          <strong>Strict Evidentiary Edge Separation:</strong> A connection in this web does <em>not</em> imply wrongdoing.
-          Only edges explicitly labeled <strong>Verified Criminal / Bribery Case</strong> involve court-adjudicated crimes or federal indictments;
-          public contracts, audit findings, and lawful political/lobbying activity are color- and filter-separated.
-        </div>
-
-        <div class="network-controls" id="network-controls">
-          <div class="network-control-group">
-            <span class="filter-label-text" id="network-group-label">Node Group</span>
-            <div class="pill-row network-pill-row" role="group" aria-labelledby="network-group-label" id="network-group-filters"></div>
-          </div>
-          <div class="network-control-group">
-            <span class="filter-label-text" id="network-edge-label">Connection Type</span>
-            <div class="pill-row network-pill-row" role="group" aria-labelledby="network-edge-label" id="network-edge-filters"></div>
-          </div>
-          <div class="network-controls-footer">
-            <p class="mono-meta" id="network-filter-status" role="status"></p>
-            <button type="button" id="network-reset-btn" class="btn-secondary" style="min-height:32px;padding:0.25rem 0.7rem;font-size:var(--text-xs)">Reset Network View</button>
+          <div class="viz-frame">
+            <div id="network-graph-stage" class="chart-stage chart-stage-network"></div>
+            <div id="network-detail-strip" class="detail-strip" aria-live="polite">
+              <span class="detail-strip-placeholder">Click or focus any node or connection to trace linked contracts, audit findings, lawful political spend, or criminal prosecutions.</span>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="viz-frame">
-          <div id="network-graph-stage" class="chart-stage chart-stage-network"></div>
-          <div id="network-detail-strip" class="detail-strip" aria-live="polite">
-            <span class="detail-strip-placeholder">Click or focus any node or connection to trace linked contracts, audit findings, lawful political spend, or criminal prosecutions.</span>
-          </div>
+      <!-- SECTION 10: ENTITY CROSS-AUDIT DIRECTORY -->
+      <section id="entities" class="section audit-section">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Chapter V · Follow the Entities</p>
+            <h2 class="section-title">Cross-Audit Entity Directory</h2>
+            <p class="section-lead">
+              Track 87 recurring public agencies, private systems integrators and contractors, regulated utilities and trade groups,
+              and criminal defendants across multiple audits and enforcement actions (2000–2026).
+            </p>
+          </header>
+
+          <div id="entity-directory"></div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <!-- SECTION 9: CHRONOLOGICAL AUDIT & ACCOUNTABILITY TIMELINE -->
-    <section id="timeline" class="section audit-section">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-kicker">Section VIII · 2001–2026 Historical Spine</p>
-          <h2 class="section-title">Chronological Audit &amp; Accountability Timeline (2001–2026)</h2>
-          <p class="section-lead">
-            Follow 65 primary-source milestones across fraud enforcement, capital and IT cost overruns, political money records,
-            and institutional oversight reforms—from the 2001 DWR energy-crisis power contracts through the November 2026 election and December 2026 audits.
-          </p>
-        </header>
+    <!-- VIEW 7: OVERSIGHT & SOURCES -->
+    <div class="spa-view" data-view="oversight" hidden>
+      <!-- SECTION 12: OVERSIGHT ECOSYSTEM, REFORMS & 846 SOURCES -->
+      <section id="oversight" class="section audit-section">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Chapter VI · Institutional Accountability</p>
+            <h2 class="section-title">Oversight Ecosystem, Reforms Tracker &amp; Primary Source Archive</h2>
+            <p class="section-lead" id="oversight-lead">
+              Active California State Auditor High-Risk designations, institutional blind spots, systemic root causes,
+              legislative reform progress, and all 846 source citations.
+            </p>
+          </header>
 
-        <div id="timeline-explorer"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 10: ENTITY CROSS-AUDIT DIRECTORY -->
-    <section id="entities" class="section audit-section">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-kicker">Section IX · Follow the Entities</p>
-          <h2 class="section-title">Cross-Audit Entity Directory</h2>
-          <p class="section-lead">
-            Track 87 recurring public agencies, private systems integrators and contractors, regulated utilities and trade groups,
-            and criminal defendants across multiple audits and enforcement actions (2000–2026).
-          </p>
-        </header>
-
-        <div id="entity-directory"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 11: MASTER AUDIT LEDGER -->
-    <section id="ledger" class="section audit-section">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-kicker">Section X · Complete Archival Table</p>
-          <h2 class="section-title">Master Audit Ledger</h2>
-          <p class="section-lead">
-            Sort, filter by historical era, search, and export all 106 audited California programs (2000–2026). Dollar ranges are preserved verbatim without
-            summing across incompatible evidentiary categories.
-          </p>
-        </header>
-
-        <div id="master-ledger"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 12: OVERSIGHT ECOSYSTEM, REFORMS & 846 SOURCES -->
-    <section id="oversight" class="section audit-section">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-kicker">Section XI · Institutional Accountability</p>
-          <h2 class="section-title">Oversight Ecosystem, Reforms Tracker &amp; Primary Source Archive</h2>
-          <p class="section-lead" id="oversight-lead">
-            Active California State Auditor High-Risk designations, institutional blind spots, systemic root causes,
-            legislative reform progress, and all 846 source citations.
-          </p>
-        </header>
-
-        <div id="oversight-tracker"></div>
-      </div>
-    </section>
+          <div id="oversight-tracker"></div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -476,6 +532,15 @@
           26-Year Independent Civic Ledger compiled exclusively from public records: California State Auditor reports, Legislative Analyst's Office fiscal outlooks,
           Department of Finance budgets (FY 2000–01 to FY 2026–27), U.S. DOJ, SEC &amp; HHS-OIG filings, FPPC enforcement orders, CAL-ACCESS disclosures, and vetted investigative journalism.
         </p>
+        <nav class="footer-chapter-links" aria-label="Audit chapters">
+          <a href="/" data-route="overview">Overview</a>
+          <a href="/forensics" data-route="forensics">Forensic Lab</a>
+          <a href="/money" data-route="money">Money &amp; Budget</a>
+          <a href="/cases" data-route="cases">Cases &amp; Ledger</a>
+          <a href="/regions" data-route="regions">Regions &amp; Timeline</a>
+          <a href="/politics" data-route="politics">Politicians &amp; Power</a>
+          <a href="/oversight" data-route="oversight">Oversight &amp; Sources</a>
+        </nav>
       </div>
       <div class="footer-meta">
         <p id="footer-asof">Dataset verified as of December 23, 2026.</p>

@@ -47,13 +47,15 @@ This project strictly separates **six non-additive evidentiary categories** and 
 - **8** active California State Auditor High-Risk designations, **7** oversight bodies, **5** structural root causes, and **11** accountability reforms
 - **846** unique verified primary source URLs (California State Auditor, LAO, DOJ, SEC, CDIAC, SCO, IRS Form 990 / ProPublica, FAC Single Audits, Transparent California, HUD, CMS, FPPC, CAL-ACCESS, county/city auditors, CalMatters, LAist, etc.)
 - **Phase 6–7 UI/UX Readability & "Leave No Stone Unturned" Coverage** — Top scroll-linked reading progress bar, WCAG AA+ light/dark contrast tokens, progressive disclosure for long case/entity/timeline grids, wider `920px` dossier modal with crisp sticky close controls, floating Back-to-Top button (FAB), and complete Phase 7 coverage of ports/airports/transit/BOE, UC/CSU/State Bar/CalVet, EDD SDI/child care/foster care/DSH/WIC-SNAP, and SF DBI/Santa Clara Sheriff/Palm Springs/OC Sheriff/Chapter 9 bankrupt cities
+- **7-View Dynamic SPA Architecture (`src/router.js`)** — Clean History API routes on `california.co-dex.io` (`/`, `/forensics`, `/money`, `/cases`, `/regions`, `/politics`, `/oversight`) with Cloudflare Workers SPA fallback (`wrangler.jsonc`), lazy Vite `import()` code-splitting across 11 view chunks, same-document View Transitions with `prefers-reduced-motion` fallback, automatic legacy hash redirects (`/#discoveries` → `/forensics`, `/#ledger` → `/cases`, etc.), and `?case=` / `?corruption=` / `?entity=` / `?tab=` deep links
 
 ## Project Structure
 
 ```text
 california-audit/
-├── index.html                           # Semantic editorial broadsheet entry
-├── package.json / vite.config.js        # Zero-framework Vite ES-module build
+├── index.html                           # Semantic editorial broadsheet 7-view SPA shell
+├── package.json / vite.config.js        # Zero-framework Vite ES-module build (base: '/')
+├── wrangler.jsonc                       # Cloudflare Workers Assets SPA routing config
 ├── research/                            # Raw domain & forensic audit dossiers (.json + .md)
 │   ├── 01_verified_fraud.{json,md}
 │   ├── 02_waste_and_overruns.{json,md}
@@ -86,13 +88,14 @@ california-audit/
 │   ├── forensic_longitudinal_2000_2026.py # Reproducible 27-FY budget, playbooks & local watchlist script
 │   └── forensic_deep_blindspots.py      # Reproducible School CABs, 5-wave healthcare & $92B special-district script
 └── src/
-    ├── main.js                          # App controller, era/domain filters, scrollspy, theme
+    ├── router.js                        # History API 7-view SPA router, View Transitions, legacy hash & deep-link support
+    ├── main.js                          # App controller, lazy code-split view mounting, cross-view jumps, theme
     ├── data/
     │   ├── audit-dataset.json           # Unified schema-validated 26-year dataset
     │   └── SCHEMA.md                    # Dataset contract reference (incl. Section 11 forensic_lab)
     ├── styles/
     │   ├── tokens.css                   # Archival light-dark() design tokens
-    │   └── main.css                     # Broadsheet layout & responsive CSS
+    │   └── main.css                     # Broadsheet layout, SPA View Transitions & responsive CSS
     ├── charts/                          # Pure-SVG zero-dependency visualizations
     │   ├── helpers.js
     │   ├── sankeyChart.js               # 3-column interactive Sankey + table fallback

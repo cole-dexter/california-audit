@@ -1,21 +1,11 @@
 /**
- * California Public Spending Audit — Main Application Entry Point
+ * California Public Spending Audit — Main Application Entry Point (7-View Dynamic SPA)
  */
 import dataset from './data/audit-dataset.json';
 import { formatBillions } from './charts/helpers.js';
-import { renderSankeyChart } from './charts/sankeyChart.js';
-import { renderBudgetTrajectoryChart, renderBudgetBreakdownChart } from './charts/budgetChart.js';
-import { renderComparisonChart } from './charts/comparisonChart.js';
-import { renderNetworkGraph } from './charts/networkGraph.js';
 import { createDossierDialog, escapeHtml, formatRangeShort } from './components/caseDialog.js';
-import { renderPoliticsExplorer } from './components/politicsExplorer.js';
-import { initRegionalExplorer } from './components/regionalExplorer.js';
-import { initTimelineExplorer } from './components/timelineExplorer.js';
 import { initGlobalSearch } from './components/globalSearch.js';
-import { renderEntityDirectory } from './components/entityDirectory.js';
-import { renderMasterLedger } from './components/masterLedger.js';
-import { renderOversightTracker } from './components/oversightTracker.js';
-import { initForensicLab } from './components/forensicLab.js';
+import { initRouter, resolveSectionRoute } from './router.js';
 
 // ==========================================================================
 // 1. Two-State Dark Mode Toggle (Modern Web Guidance `dark-mode-toggle`)
@@ -80,12 +70,14 @@ const dialogEl = document.getElementById('dossier-dialog');
 const dossierDialog = createDossierDialog(dialogEl, dataset, lookups);
 
 // ==========================================================================
-// 4. Hero, Methodology, 6 Non-Overlapping KPIs & Taxonomy Bar
+// 4. Hero, Methodology, 6 Non-Overlapping KPIs, Taxonomy Bar & Chapters Grid
 // ==========================================================================
-function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
+function renderHeroSection(actions) {
   const { meta, headline_metrics, taxonomy, cases } = dataset;
   const forensicCount = meta.stats.forensic_discoveries ?? 27;
   const fyCount = meta.stats.fiscal_years_tracked ?? 27;
+  const latestBudgetVal = dataset.budget_context.historical_budgets.at(-1).total_all_funds_billions;
+  const latestBudgetDisplay = formatBillions(latestBudgetVal);
 
   const asofEl = document.getElementById('masthead-asof');
   if (asofEl) asofEl.textContent = `As of ${meta.as_of_date}`;
@@ -107,7 +99,7 @@ function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
       `${meta.stats.regions} California regions, ${forensicCount} original forensic data discoveries, ` +
       `${meta.stats.corruption_cases} criminal corruption and FPPC enforcement cases, ` +
       `${meta.stats.timeline_events} accountability milestones (2001–2026), ${dataset.entity_directory.length} cross-audit entities, ` +
-      `${fyCount} fiscal years (FY 2000–01 to FY 2026–27) culminating in a ${formatBillions(dataset.budget_context.historical_budgets.at(-1).total_all_funds_billions)} All-Funds state budget, and ${meta.stats.unique_sources} source URLs as of ${meta.as_of_date}.`;
+      `${fyCount} fiscal years (FY 2000–01 to FY 2026–27) culminating in a ${latestBudgetDisplay} All-Funds state budget, and ${meta.stats.unique_sources} source URLs as of ${meta.as_of_date}.`;
   }
 
   const statStrip = document.getElementById('hero-stat-strip');
@@ -128,21 +120,21 @@ function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
   document.getElementById('methodology-note').textContent = meta.methodology_note;
   document.getElementById('non-additive-warning').textContent = meta.non_additive_warning;
 
-  // Map each KPI card to a crisp action
+  // Map each KPI card to a crisp SPA action
   const kpiTargets = {
     'kpi-edd-pandemic-fraud': { type: 'case', id: 'edd-pandemic-ui-fraud', cta: 'Open EDD Dossier →' },
     'kpi-homelessness-unverified': { type: 'case', id: 'ca-homelessness-24b-state-audit', cta: 'Open Audit Dossier →' },
     'kpi-hsr-escalation': { type: 'case', id: 'ca-high-speed-rail-cost-overruns', cta: 'Open HSR Dossier →' },
     'kpi-confirmed-non-edd-fraud': { type: 'filter', taxonomyId: 'confirmed_fraud', cta: 'Filter Confirmed Fraud →' },
     'kpi-lobbying-spend': { type: 'politicsTab', tabIndex: 1, cta: 'View Lobbying Data →' },
-    'kpi-budget-baseline': { type: 'section', selector: '#budget', cta: 'Explore Budget Scale →' },
+    'kpi-budget-baseline': { type: 'route', viewId: 'money', sectionId: 'budget', cta: 'Explore Budget Scale →' },
   };
 
   const kpiGrid = document.getElementById('kpi-grid');
   kpiGrid.innerHTML = headline_metrics.map((m) => {
     const tax = taxonomyMap.get(m.taxonomy_id);
     const toneClass = tax ? `tone-${tax.color_key}` : 'tone-slate';
-    const action = kpiTargets[m.id] || { type: 'section', selector: '#cases', cta: 'Explore →' };
+    const action = kpiTargets[m.id] || { type: 'route', viewId: 'cases', sectionId: 'cases', cta: 'Explore →' };
     return `
       <button type="button" class="kpi-card ${toneClass}" data-kpi-id="${escapeHtml(m.id)}">
         <div>
@@ -162,7 +154,7 @@ function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
     `;
   }).join('');
 
-  kpiGrid.addEventListener('click', (e) => {
+  kpiGrid.addEventListener('click', async (e) => {
     const card = e.target.closest('[data-kpi-id]');
     if (!card) return;
     const action = kpiTargets[card.dataset.kpiId];
@@ -171,13 +163,11 @@ function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
       const target = casesById.get(action.id);
       if (target) dossierDialog.openCase(target);
     } else if (action.type === 'filter') {
-      applyCasesTaxonomyFilter(action.taxonomyId);
-      document.getElementById('cases')?.scrollIntoView({ behavior: 'smooth' });
+      await actions.openCasesWithTaxonomy(action.taxonomyId);
     } else if (action.type === 'politicsTab') {
-      politicsApi.activateTab(action.tabIndex);
-      document.getElementById('politics')?.scrollIntoView({ behavior: 'smooth' });
-    } else if (action.type === 'section') {
-      document.querySelector(action.selector)?.scrollIntoView({ behavior: 'smooth' });
+      await actions.openPoliticsTab(action.tabIndex);
+    } else if (action.type === 'route') {
+      await actions.navigateTo(action.viewId, { sectionId: action.sectionId });
     }
   });
 
@@ -198,24 +188,97 @@ function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
     `;
   }).join('');
 
-  taxBar.addEventListener('click', (e) => {
+  taxBar.addEventListener('click', async (e) => {
     const pill = e.target.closest('[data-tax-filter]');
     if (!pill) return;
     const taxId = pill.dataset.taxFilter;
     if (taxId === 'legal_political') {
-      politicsApi.activateTab(1);
-      document.getElementById('politics')?.scrollIntoView({ behavior: 'smooth' });
+      await actions.openPoliticsTab(1);
     } else {
-      applyCasesTaxonomyFilter(taxId);
-      document.getElementById('cases')?.scrollIntoView({ behavior: 'smooth' });
+      await actions.openCasesWithTaxonomy(taxId);
     }
   });
+
+  // 6-Card "Explore Audit Chapters" Directory
+  const chaptersGrid = document.getElementById('chapter-cards-grid');
+  if (chaptersGrid) {
+    const highRiskCount = dataset.oversight_and_reforms?.high_risk_areas?.length || 8;
+    const reformsCount = dataset.oversight_and_reforms?.reforms?.length || 11;
+    const chapters = [
+      {
+        route: 'forensics',
+        href: '/forensics',
+        kicker: 'Chapter I',
+        title: 'Forensic Lab',
+        metric: `${forensicCount} Original Discoveries`,
+        tone: 'tone-amber',
+        desc: 'Reproducible Python analyses across 16 homelessness nonprofit Form 990s, 12 IT overruns (+$3.63B), 148 ignored audit findings, overtime outliers, Form 803 behested payments, and hidden blind spots.',
+      },
+      {
+        route: 'money',
+        href: '/money',
+        kicker: 'Chapter II',
+        title: 'Money & Budget',
+        metric: `${latestBudgetDisplay} All-Funds · 4 Flows`,
+        tone: 'tone-cobalt',
+        desc: 'Interactive flow-conserved Sankey explorer paired with FY 2019–27 budget trajectories, boom-bust revenue swings, Medi-Cal scale benchmarks, and LAO outyear deficit projections.',
+      },
+      {
+        route: 'cases',
+        href: '/cases',
+        kicker: 'Chapter III',
+        title: 'Cases & Ledger',
+        metric: `${meta.stats.total_cases} Audited Programs`,
+        tone: 'tone-crimson',
+        desc: 'Compare all 106 statewide and regional programs (2000–2026) on logarithmic or linear scales, filter by era, domain, or taxonomy, and export the sortable Master Audit Ledger.',
+      },
+      {
+        route: 'regions',
+        href: '/regions',
+        kicker: 'Chapter IV',
+        title: 'Regions & Timeline',
+        metric: `${meta.stats.regions} Regions · ${meta.stats.timeline_events} Milestones`,
+        tone: 'tone-ochre',
+        desc: 'Inspect county-level audit dossiers across 8 California regions alongside the 2001–2026 chronological spine of prosecutions, capital escalations, and oversight reforms.',
+      },
+      {
+        route: 'politics',
+        href: '/politics',
+        kicker: 'Chapter V',
+        title: 'Politicians & Power',
+        metric: `${meta.stats.corruption_cases} Legal/FPPC · ${dataset.entity_directory.length} Entities`,
+        tone: 'tone-teal',
+        desc: 'Strict legal-vs-illegal separation across criminal prosecutions, lobbying, 2026 election money, vendor political footprints, a 40-node Relationship Network, and 87 cross-audit entities.',
+      },
+      {
+        route: 'oversight',
+        href: '/oversight',
+        kicker: 'Chapter VI',
+        title: 'Oversight & Sources',
+        metric: `${meta.stats.unique_sources} Primary Sources`,
+        tone: 'tone-sage',
+        desc: `Track ${highRiskCount} State Auditor High-Risk areas, 7 oversight bodies, 5 systemic root causes, ${reformsCount} legislative reforms, and search all ${meta.stats.unique_sources} verified source URLs.`,
+      },
+    ];
+
+    chaptersGrid.innerHTML = chapters.map((ch) => `
+      <a href="${escapeHtml(ch.href)}" data-route="${escapeHtml(ch.route)}" class="chapter-card ${ch.tone}">
+        <div class="chapter-card-top">
+          <span class="chapter-card-kicker mono">${escapeHtml(ch.kicker)}</span>
+          <span class="badge ${ch.tone}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(ch.metric)}</span>
+        </div>
+        <h3 class="chapter-card-title">${escapeHtml(ch.title)}</h3>
+        <p class="chapter-card-desc">${escapeHtml(ch.desc)}</p>
+        <span class="chapter-card-cta">Open Chapter →</span>
+      </a>
+    `).join('');
+  }
 }
 
 // ==========================================================================
 // 5. Interactive "Follow the Money" Sankey Explorer
 // ==========================================================================
-function initSankeyExplorer() {
+function initSankeyExplorer(renderSankeyChart) {
   const buttonsWrap = document.getElementById('sankey-view-buttons');
   const titleEl = document.getElementById('sankey-title');
   const subtitleEl = document.getElementById('sankey-subtitle');
@@ -310,7 +373,7 @@ function initSankeyExplorer() {
 // ==========================================================================
 // 6. Macro Scale & Budget Context
 // ==========================================================================
-function initBudgetSection() {
+function initBudgetSection(renderBudgetTrajectoryChart, renderBudgetBreakdownChart) {
   const bc = dataset.budget_context;
   const mc = bc.macro_context;
   const latestRatio = mc.per_capita_and_gdp_ratios.fy2026_27_enacted;
@@ -404,7 +467,7 @@ function initBudgetSection() {
 // ==========================================================================
 // 7. Interactive Audit Case Comparison & Explorer
 // ==========================================================================
-function initCasesExplorer() {
+function initCasesExplorer(renderComparisonChart) {
   const eraSel = document.getElementById('cases-era-filter');
   const domainSel = document.getElementById('cases-domain-filter');
   const taxSel = document.getElementById('cases-taxonomy-filter');
@@ -592,23 +655,26 @@ function initCasesExplorer() {
 }
 
 // ==========================================================================
-// 8. Sticky Nav Active Section Highlight
+// 8. In-View Subnav Active Section Highlight
 // ==========================================================================
-function initActiveNavObserver() {
-  const navLinks = [...document.querySelectorAll('.site-nav .nav-link')];
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-
-  if (sections.length === 0) return;
-
-  const linkById = new Map(navLinks.map((l) => [l.getAttribute('href').slice(1), l]));
+function initSubnavScrollSync() {
   let ticking = false;
 
-  function updateActiveNav() {
+  function updateSubnav() {
     ticking = false;
+    const activeView = document.querySelector('.spa-view:not([hidden])');
+    if (!activeView) return;
+
+    const subLinks = [...activeView.querySelectorAll('.view-subnav-link[data-section]')];
+    if (subLinks.length < 2) return;
+
+    const sections = subLinks
+      .map((link) => document.getElementById(link.dataset.section))
+      .filter(Boolean);
+    if (sections.length === 0) return;
+
     const mastheadH = document.querySelector('.site-masthead')?.getBoundingClientRect().height || 100;
-    const probeY = mastheadH + 48;
+    const probeY = mastheadH + 84;
     let activeId = sections[0].id;
 
     for (const sec of sections) {
@@ -618,28 +684,29 @@ function initActiveNavObserver() {
       }
     }
 
-    // If scrolled near the bottom of the page, activate the final section
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
       activeId = sections[sections.length - 1].id;
     }
 
-    for (const link of navLinks) {
-      link.classList.toggle('is-active', link === linkById.get(activeId));
+    for (const link of subLinks) {
+      const match = link.dataset.section === activeId;
+      link.classList.toggle('is-active', match);
+      if (match) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     }
   }
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateActiveNav);
-      }
-    },
-    { passive: true }
-  );
-  window.addEventListener('resize', updateActiveNav, { passive: true });
-  updateActiveNav();
+  const schedule = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateSubnav);
+    }
+  };
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  window.addEventListener('spa:viewchange', schedule);
+  updateSubnav();
 }
 
 // ==========================================================================
@@ -697,6 +764,7 @@ function initReadingProgressAndBackToTop() {
 
   window.addEventListener('scroll', scheduleSync, { passive: true });
   window.addEventListener('resize', scheduleSync, { passive: true });
+  window.addEventListener('spa:viewchange', scheduleSync);
   syncOnScroll();
 
   if (backToTopBtn) {
@@ -712,7 +780,7 @@ function initReadingProgressAndBackToTop() {
 // ==========================================================================
 // 9. Interactive Relationship Network Explorer ("Follow the Money" Web)
 // ==========================================================================
-function initNetworkExplorer() {
+function initNetworkExplorer(renderNetworkGraph) {
   const graph = dataset.network_graph;
   const stageEl = document.getElementById('network-graph-stage');
   const groupWrap = document.getElementById('network-group-filters');
@@ -896,7 +964,7 @@ function initNetworkExplorer() {
 }
 
 // ==========================================================================
-// 10. Bootstrap Application
+// 10. Bootstrap 7-View Dynamic SPA with Lazy Code-Split Mounting
 // ==========================================================================
 function runInitializer(label, fn, fallback = null) {
   try {
@@ -929,107 +997,259 @@ const openOrg990Safe = (orgOrId) => {
   if (target) dossierDialog.openNonprofit990Dossier(target);
 };
 
-const forensicApi = runInitializer(
-  'forensic lab',
-  () =>
-    initForensicLab(document.getElementById('forensic-lab'), dataset, {
-      onOpenEntity: openEntitySafe,
-      onOpenCase: openCaseSafe,
-      onOpenCorruption: openCorruptionSafe,
-      onOpenOrg990: openOrg990Safe,
-    }),
-  { activateTab() {} }
-);
+const SPA_ROUTES = [
+  {
+    id: 'overview',
+    path: '/',
+    aliases: ['/overview'],
+    title: 'Overview | The California Public Spending Audit',
+    primarySection: 'overview',
+  },
+  {
+    id: 'forensics',
+    path: '/forensics',
+    title: 'Forensic Lab | The California Public Spending Audit',
+    primarySection: 'discoveries',
+  },
+  {
+    id: 'money',
+    path: '/money',
+    title: 'Money & Budget | The California Public Spending Audit',
+    primarySection: 'flows',
+  },
+  {
+    id: 'cases',
+    path: '/cases',
+    title: 'Cases & Ledger | The California Public Spending Audit',
+    primarySection: 'cases',
+  },
+  {
+    id: 'regions',
+    path: '/regions',
+    title: 'Regions & Timeline | The California Public Spending Audit',
+    primarySection: 'regions',
+  },
+  {
+    id: 'politics',
+    path: '/politics',
+    title: 'Politicians & Power | The California Public Spending Audit',
+    primarySection: 'politics',
+  },
+  {
+    id: 'oversight',
+    path: '/oversight',
+    title: 'Oversight & Sources | The California Public Spending Audit',
+    primarySection: 'oversight',
+  },
+];
 
-const politicsApi = runInitializer(
-  'politics explorer',
-  () =>
-    renderPoliticsExplorer(
-      document.getElementById('politics-explorer'),
-      dataset.politics,
-      {
-        onSelectCorruption: openCorruptionSafe,
-        onSelectSpender: (item) => dossierDialog.openSpender(item),
-        onSelectMeasure: (item) => dossierDialog.openMeasure(item),
-        onOpenCase: openCaseSafe,
-        onOpenEntity: openEntitySafe,
+const mountedViews = new Set(['overview']);
+const mountingPromises = new Map();
+const viewApis = {
+  forensics: { activateTab() {} },
+  cases: { applyTaxonomyFilter() {} },
+  regions: { selectRegion() {}, focusEvent() {}, setTrack() {}, setOrder() {} },
+  politics: { activateTab() {} },
+};
+
+async function mountView(viewId) {
+  if (viewId === 'forensics') {
+    const { initForensicLab } = await import('./components/forensicLab.js');
+    viewApis.forensics = runInitializer(
+      'forensic lab',
+      () =>
+        initForensicLab(document.getElementById('forensic-lab'), dataset, {
+          onOpenEntity: openEntitySafe,
+          onOpenCase: openCaseSafe,
+          onOpenCorruption: openCorruptionSafe,
+          onOpenOrg990: openOrg990Safe,
+        }),
+      { activateTab() {} }
+    );
+    return;
+  }
+
+  if (viewId === 'money') {
+    const [{ renderSankeyChart }, { renderBudgetTrajectoryChart, renderBudgetBreakdownChart }] =
+      await Promise.all([
+        import('./charts/sankeyChart.js'),
+        import('./charts/budgetChart.js'),
+      ]);
+    runInitializer('sankey explorer', () => initSankeyExplorer(renderSankeyChart));
+    runInitializer('budget section', () =>
+      initBudgetSection(renderBudgetTrajectoryChart, renderBudgetBreakdownChart)
+    );
+    return;
+  }
+
+  if (viewId === 'cases') {
+    const [{ renderComparisonChart }, { renderMasterLedger }] = await Promise.all([
+      import('./charts/comparisonChart.js'),
+      import('./components/masterLedger.js'),
+    ]);
+    const applyTaxonomyFilter = runInitializer(
+      'cases explorer',
+      () => initCasesExplorer(renderComparisonChart),
+      () => {}
+    );
+    viewApis.cases = { applyTaxonomyFilter };
+    runInitializer('master ledger', () =>
+      renderMasterLedger(document.getElementById('master-ledger'), dataset.cases, taxonomyMap, {
+        onSelectCase: openCaseSafe,
+      })
+    );
+    return;
+  }
+
+  if (viewId === 'regions') {
+    const [{ initRegionalExplorer }, { initTimelineExplorer }] = await Promise.all([
+      import('./components/regionalExplorer.js'),
+      import('./components/timelineExplorer.js'),
+    ]);
+    const regionalApi = runInitializer(
+      'regional explorer',
+      () =>
+        initRegionalExplorer(document.getElementById('regional-explorer'), dataset, {
+          onOpenCase: openCaseSafe,
+          onOpenCorruption: openCorruptionSafe,
+          onOpenEntity: openEntitySafe,
+          taxonomyMap,
+          casesById,
+          corruptionById,
+          entitiesById,
+        }),
+      { selectRegion() {}, getSelectedRegionId: () => null }
+    );
+    const timelineApi = runInitializer(
+      'timeline explorer',
+      () =>
+        initTimelineExplorer(document.getElementById('timeline-explorer'), dataset, {
+          onOpenCase: openCaseSafe,
+          onOpenCorruption: openCorruptionSafe,
+          casesById,
+          corruptionById,
+        }),
+      { setTrack() {}, setOrder() {}, focusEvent() {} }
+    );
+    viewApis.regions = {
+      selectRegion: (...args) => regionalApi.selectRegion(...args),
+      focusEvent: (...args) => timelineApi.focusEvent(...args),
+      setTrack: (...args) => timelineApi.setTrack(...args),
+      setOrder: (...args) => timelineApi.setOrder(...args),
+    };
+    return;
+  }
+
+  if (viewId === 'politics') {
+    const [{ renderPoliticsExplorer }, { renderNetworkGraph }, { renderEntityDirectory }] =
+      await Promise.all([
+        import('./components/politicsExplorer.js'),
+        import('./charts/networkGraph.js'),
+        import('./components/entityDirectory.js'),
+      ]);
+    viewApis.politics = runInitializer(
+      'politics explorer',
+      () =>
+        renderPoliticsExplorer(document.getElementById('politics-explorer'), dataset.politics, {
+          onSelectCorruption: openCorruptionSafe,
+          onSelectSpender: (item) => dossierDialog.openSpender(item),
+          onSelectMeasure: (item) => dossierDialog.openMeasure(item),
+          onOpenCase: openCaseSafe,
+          onOpenEntity: openEntitySafe,
+          casesById,
+          entitiesById,
+        }),
+      { activateTab() {} }
+    );
+    runInitializer('network explorer', () => initNetworkExplorer(renderNetworkGraph));
+    runInitializer('entity directory', () =>
+      renderEntityDirectory(document.getElementById('entity-directory'), dataset.entity_directory, {
+        onSelectEntity: openEntitySafe,
+      })
+    );
+    return;
+  }
+
+  if (viewId === 'oversight') {
+    const { renderOversightTracker } = await import('./components/oversightTracker.js');
+    runInitializer('oversight tracker', () =>
+      renderOversightTracker(
+        document.getElementById('oversight-tracker'),
+        dataset.oversight_and_reforms,
+        dataset.all_sources,
         casesById,
-        entitiesById,
-      }
-    ),
-  { activateTab() {} }
-);
+        {
+          onSelectCase: openCaseSafe,
+        }
+      )
+    );
+  }
+}
 
-const applyCasesTaxonomyFilter = runInitializer(
-  'cases explorer',
-  () => initCasesExplorer(),
-  () => {}
-);
+function ensureViewMounted(viewId) {
+  if (mountedViews.has(viewId)) return Promise.resolve();
+  if (mountingPromises.has(viewId)) return mountingPromises.get(viewId);
 
-runInitializer('hero section', () => renderHeroSection(politicsApi, applyCasesTaxonomyFilter));
-runInitializer('sankey explorer', () => initSankeyExplorer());
-runInitializer('budget section', () => initBudgetSection());
+  const p = mountView(viewId)
+    .then(() => {
+      mountedViews.add(viewId);
+    })
+    .catch((err) => {
+      console.error(`[California Audit] Failed to lazy-mount view "${viewId}":`, err);
+    })
+    .finally(() => {
+      mountingPromises.delete(viewId);
+    });
 
-const regionalApi = runInitializer(
-  'regional explorer',
-  () =>
-    initRegionalExplorer(
-      document.getElementById('regional-explorer'),
-      dataset,
-      {
-        onOpenCase: openCaseSafe,
-        onOpenCorruption: openCorruptionSafe,
-        onOpenEntity: openEntitySafe,
-        taxonomyMap,
-        casesById,
-        corruptionById,
-        entitiesById,
-      }
-    ),
-  { selectRegion() {}, getSelectedRegionId: () => null }
-);
+  mountingPromises.set(viewId, p);
+  return p;
+}
 
-runInitializer('network explorer', () => initNetworkExplorer());
+function applyDeepLinkQuery(viewId, query) {
+  if (!query || typeof query !== 'object') return;
 
-const timelineApi = runInitializer(
-  'timeline explorer',
-  () =>
-    initTimelineExplorer(
-      document.getElementById('timeline-explorer'),
-      dataset,
-      {
-        onOpenCase: openCaseSafe,
-        onOpenCorruption: openCorruptionSafe,
-        casesById,
-        corruptionById,
-      }
-    ),
-  { setTrack() {}, setOrder() {}, focusEvent() {} }
-);
-
-runInitializer('entity directory', () =>
-  renderEntityDirectory(document.getElementById('entity-directory'), dataset.entity_directory, {
-    onSelectEntity: openEntitySafe,
-  })
-);
-
-runInitializer('master ledger', () =>
-  renderMasterLedger(document.getElementById('master-ledger'), dataset.cases, taxonomyMap, {
-    onSelectCase: openCaseSafe,
-  })
-);
-
-runInitializer('oversight tracker', () =>
-  renderOversightTracker(
-    document.getElementById('oversight-tracker'),
-    dataset.oversight_and_reforms,
-    dataset.all_sources,
-    casesById,
-    {
-      onSelectCase: openCaseSafe,
+  if (query.tab !== undefined) {
+    const tabIdx = Number(query.tab);
+    if (Number.isInteger(tabIdx) && tabIdx >= 0) {
+      if (viewId === 'forensics') viewApis.forensics?.activateTab?.(tabIdx);
+      if (viewId === 'politics') viewApis.politics?.activateTab?.(tabIdx);
     }
-  )
+  }
+
+  if (query.case) {
+    openCaseSafe(query.case);
+  } else if (query.corruption) {
+    openCorruptionSafe(query.corruption);
+  } else if (query.entity) {
+    openEntitySafe(query.entity);
+  }
+}
+
+let router = null;
+
+// Render Overview immediately (initial load only runs Overview + Global Search + Dossier Dialog)
+runInitializer('hero section', () =>
+  renderHeroSection({
+    navigateTo: (viewId, opts) => router?.navigate(viewId, opts),
+    openCasesWithTaxonomy: async (taxId) => {
+      await router?.navigate('cases', { sectionId: 'cases' });
+      viewApis.cases?.applyTaxonomyFilter?.(taxId);
+    },
+    openPoliticsTab: async (tabIndex) => {
+      await router?.navigate('politics', { sectionId: 'politics' });
+      viewApis.politics?.activateTab?.(tabIndex);
+    },
+  })
 );
+
+router = initRouter({
+  routes: SPA_ROUTES,
+  defaultView: 'overview',
+  async onRouteChange({ viewId, query }) {
+    await ensureViewMounted(viewId);
+    applyDeepLinkQuery(viewId, query);
+  },
+});
 
 runInitializer('global search', () =>
   initGlobalSearch(
@@ -1041,36 +1261,31 @@ runInitializer('global search', () =>
       onOpenCorruption: openCorruptionSafe,
       onOpenEntity: openEntitySafe,
       onOpenOrg990: openOrg990Safe,
-      onSelectRegion: (regionOrId) => {
+      onSelectRegion: async (regionOrId) => {
         const regionId = typeof regionOrId === 'string' ? regionOrId : regionOrId?.id;
-        document.getElementById('regions')?.scrollIntoView({ behavior: 'smooth' });
+        await router.navigate('regions', { sectionId: 'regions' });
         if (!regionId) return;
-        if (regionalApi && typeof regionalApi.selectRegion === 'function') {
-          regionalApi.selectRegion(regionId);
-        } else {
-          const targetBtn = document.querySelector(`#regional-explorer [data-region-id="${CSS.escape(regionId)}"]`);
-          if (targetBtn) targetBtn.click();
-        }
+        viewApis.regions?.selectRegion?.(regionId);
       },
-      onJumpSection: (sectionOrSelector, options = {}) => {
+      onJumpSection: async (sectionOrSelector, options = {}) => {
         if (!sectionOrSelector) return;
-        const sel = String(sectionOrSelector).startsWith('#') ? sectionOrSelector : `#${sectionOrSelector}`;
+        const target = resolveSectionRoute(sectionOrSelector);
+        await router.navigate(target.viewId, { sectionId: target.sectionId });
+
         if (typeof options.forensicTab === 'number') {
-          forensicApi?.activateTab?.(options.forensicTab);
+          viewApis.forensics?.activateTab?.(options.forensicTab);
         }
         if (typeof options.politicsTab === 'number') {
-          politicsApi?.activateTab?.(options.politicsTab);
+          viewApis.politics?.activateTab?.(options.politicsTab);
         }
-        if (options.eventId && timelineApi && typeof timelineApi.focusEvent === 'function') {
-          document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth' });
-          window.setTimeout(() => timelineApi.focusEvent(options.eventId), 120);
-          return;
+        if (options.eventId) {
+          window.setTimeout(() => viewApis.regions?.focusEvent?.(options.eventId), 120);
         }
-        document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth' });
       },
     }
   )
 );
 
-runInitializer('active nav observer', () => initActiveNavObserver());
+runInitializer('subnav scroll sync', () => initSubnavScrollSync());
 runInitializer('reading progress and back-to-top', () => initReadingProgressAndBackToTop());
+
