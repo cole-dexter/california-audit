@@ -1,0 +1,1390 @@
+{
+  "metadata": {
+    "dossier_id": "10_historical_2000_2017_fraud_corruption",
+    "title": "California Historical Public Fraud, Self-Dealing & Political Corruption Audit (2000–2017)",
+    "coverage_period": "2000–2017 (with post-2017 sentencings, appellate rulings, and 2026 trial status tracked to December 23, 2026)",
+    "as_of_date": "2026-12-23",
+    "author_agent": "hist-fraud-corr",
+    "methodology_note": "Strict evidentiary separation between court-verified criminal convictions/guilty pleas, civil/regulatory settlements, independent forensic/state audits, and pending prosecutions. Every dollar figure, sentence, statutory reform, and https:// URL is primary-sourced from DOJ, SEC, California State Auditor, California Attorney General, California State Controller, California Courts/Legislature, or established nonpartisan investigative reporting. Zero duplicate IDs or titles with 2018–2026 audit-dataset.json records.",
+    "bipartisan_balance_note": "Covers Democratic officials (Leland Yee, Ron Calderon, Tom Calderon), Republican officials (Randy 'Duke' Cunningham, Bill Postmus), nonpartisan local elected officials and appointed administrators (Bell, Beaumont, Sweetwater, LA County Assessor, CalPERS), and private corporate/contractor actors across statewide, county, municipal, school-district, and special-district jurisdictions.",
+    "counts": {
+      "new_cases": 8,
+      "new_corruption_cases": 8,
+      "unique_sources": 56
+    }
+  },
+  "new_cases": [
+    {
+      "id": "ca-energy-crisis-2000-2001",
+      "title": "California Electricity Crisis, Wholesale Market Manipulation & DWR Emergency Power Contracts (2000–2001)",
+      "short_title": "CA Energy Crisis (2000–2001)",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Fraud",
+      "agency": "California Department of Water Resources (DWR) / CPUC / CAISO / FERC",
+      "amount_low_usd": 40000000000,
+      "amount_high_usd": 45000000000,
+      "amount_display": "$40.0B – $45.0B total economic/ratepayer cost ($42.6B DWR long-term contracts; $6.0B+ FERC/CA AG settlements recovered)",
+      "amount_basis": "Estimated $40B–$45B total cost to California ratepayers, utilities, and state economy (PPIC 2003); includes $42.6B in emergency DWR long-term power contracts audited by CSA 2001-009 and ~$27B/yr wholesale power surge (up from $7.4B). Distinct from later 2017–2025 wildfire oversight.",
+      "original_estimate_usd": 7400000000,
+      "recovered_usd": 6000000000,
+      "timeframe": "May 2000 – June 2001 (FERC/CA AG refund litigation continuing through 2019+)",
+      "region": "Statewide (California IOU territories: PG&E, SCE, SDG&E)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Historical 2000–2001 energy market crisis; completely distinct from 2018–2026 ca-cpuc-pge-wildfire-oversight case.",
+      "source_dossier": "10_historical_2000_2017_fraud_corruption",
+      "summary": "Following California's flawed 1996 electricity deregulation (AB 1890)—which forced investor-owned utilities (PG&E, SCE, SDG&E) to buy wholesale power on spot markets while freezing retail rates—out-of-state energy traders and generators including Enron, Reliant Energy, Dynegy, Mirant, Williams, Duke, and El Paso Corp. exploited market rules via economic withholding and deceptive trading schemes ('Death Star,' 'Ricochet,' 'Get Shorty'). Wholesale electricity costs surged from $7.4B to ~$27B annually, rolling blackouts hit millions, PG&E filed for Chapter 11 bankruptcy in April 2001 with $9B+ in debt, and the California Department of Water Resources (DWR) stepped in under AB 1X to sign $42.6B in emergency long-term power contracts. Subsequent FERC and California Attorney General investigations produced $6B+ in settlements and ratepayer refunds.",
+      "where_money_went": [
+        {
+          "entity": "Enron Corp. & Colluding Traders (incl. El Paso Electric)",
+          "role": "Orchestrated deceptive wholesale market-manipulation strategies ('Ricochet', 'Death Star') exporting power out of California and reselling it back at uncapped prices",
+          "amount_note": "$1.52B Enron bankruptcy-claim settlement with California Parties (July 2005; cash recovery ~22.8 cents/dollar plus $47M cash); $15.5M El Paso Electric settlement (Feb 2003)",
+          "entity_type": "Private Contractor / Energy Trader"
+        },
+        {
+          "entity": "Out-of-State Power Generators (Reliant, Dynegy, Mirant, Williams, Duke, El Paso Corp.)",
+          "role": "Acquired divested California power plants and engaged in strategic supply withholding and natural gas/electricity price inflation",
+          "amount_note": "El Paso Corp. >$1.6B settlement; Reliant $524.6M total ($460M CA/OR/WA + $64.6M FERC); $5.29B across 11 CA AG Energy Task Force settlements by Aug 2005 ($3.23B direct CA ratepayer relief)",
+          "entity_type": "Private Energy Suppliers"
+        },
+        {
+          "entity": "DWR Long-Term Power Contract Suppliers",
+          "role": "Entered $42.6B in multi-year emergency contracts with California DWR during peak 2001 crisis prices",
+          "amount_note": "CA State Auditor Report 2001-009 found contracts conveyed lucrative supplier terms without reliable delivery penalties",
+          "entity_type": "Private Energy Suppliers"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2001-009 (Dec. 20, 2001) found DWR's emergency speed in assembling its $42.6B power-contract portfolio precluded adequate planning, failed to cover peak-demand periods, and left the State unable to terminate or penalize generators for non-delivery.",
+        "U.S. Senate Commerce Committee hearings (2002) and FERC's 2003 Final Report documented widespread economic withholding and Enron's manipulative trading strategies violating CAISO tariffs.",
+        "Public Policy Institute of California (Jan. 2003, Christopher Weare) estimated the 2000–2001 electricity crisis imposed $40B–$45B in economic and ratepayer losses on California.",
+        "California Attorney General Bill Lockyer's Energy Task Force secured 11 major settlements totaling $5.29B by August 2005 ($3.23B CA ratepayer relief), while FERC Chairman Joseph Kelliher reported nearly $6B in total negotiated crisis refunds by July 2005; CA SB 506 (2019) noted ~$3.0B in remaining FERC refund claims still in litigation."
+      ],
+      "agency_response": "DWR contended that emergency power purchases under AB 1X stabilized grid reliability and halted rolling blackouts in spring/summer 2001, and subsequently renegotiated billions in long-term contracts. Energy suppliers settled FERC and California Attorney General claims largely without admitting criminal liability, while Enron executives and traders faced separate federal criminal prosecutions.",
+      "reforms_status": "California suspended retail direct-access deregulation, created the California Consumer Power and Conservation Financing Authority, instituted CPUC Resource Adequacy (RA) mandates and CAISO Market Monitoring/bid caps, and enacted the federal Energy Policy Act of 2005 granting FERC explicit anti-manipulation civil penalty authority (up to $1M/day per violation). SB 506 (2019) affirmed uninterrupted CA AG authority to pursue remaining crisis recoveries.",
+      "sources": [
+        {
+          "title": "Report 2001-009: California Energy Markets: Pressures Have Eased, but Cost Risks Remain ($42.6B DWR Contract Portfolio)",
+          "publisher": "California State Auditor",
+          "date": "2001-12-20",
+          "report_id": "2001-009",
+          "url": "https://information.auditor.ca.gov/reports/summary/2001-009"
+        },
+        {
+          "title": "Attorney General Lockyer Announces $460 Million Settlement with Reliant ($5.29B Across 11 Settlements)",
+          "publisher": "California Office of the Attorney General",
+          "date": "2005-08-15",
+          "report_id": "",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-lockyer-announces-460-million-settlement-reliant-resolve-energy"
+        },
+        {
+          "title": "Attorney General Lockyer Announces $15.5 Million Settlement with El Paso Electric Over Enron Market Collusion",
+          "publisher": "California Office of the Attorney General",
+          "date": "2003-02-13",
+          "report_id": "",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-lockyer-announces-155-million-settlement-el-paso-electric"
+        },
+        {
+          "title": "Examining Enron: Developments Regarding Electricity Market Manipulation in California (Senate Hearing 107-84039)",
+          "publisher": "U.S. Government Publishing Office (GovInfo)",
+          "date": "2002-05-15",
+          "report_id": "S. Hrg. 107-84039",
+          "url": "https://www.govinfo.gov/content/pkg/CHRG-107shrg84039/html/CHRG-107shrg84039.htm"
+        },
+        {
+          "title": "2000-2001 Energy Crisis Cost California $45 Billion, Institute (PPIC) Says",
+          "publisher": "Natural Gas Intelligence (reporting PPIC Jan. 2003 study)",
+          "date": "2003-01-20",
+          "report_id": "",
+          "url": "https://naturalgasintel.com/news/2000-2001-energy-crisis-cost-california-45-billion-institute-says/"
+        },
+        {
+          "title": "California SB 506 (Chaptered 2019): Energy Crisis Litigation & AG Ratepayer Recovery Authority",
+          "publisher": "California Legislature / LegiScan",
+          "date": "2019-09-06",
+          "report_id": "SB 506",
+          "url": "https://legiscan.com/CA/text/SB506/2019"
+        }
+      ]
+    },
+    {
+      "id": "pacific-hospital-operation-spinal-cap",
+      "title": "Pacific Hospital of Long Beach 'Operation Spinal Cap' Workers' Comp & Healthcare Kickback Ring",
+      "short_title": "Operation Spinal Cap ($580M–$950M)",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Fraud",
+      "agency": "California Division of Workers' Compensation (DWC) / State Compensation Insurance Fund / U.S. DOJ",
+      "amount_low_usd": 580000000,
+      "amount_high_usd": 950000000,
+      "amount_display": "$580M – $950M+ fraudulent spinal surgery bills ($40M+ illegal kickbacks; 24 criminal convictions)",
+      "amount_basis": "DOJ documented >$500M in fraudulent bills during the scheme's final five years alone (~$580M+ core Pacific Hospital workers' comp billings) and >$950M cumulatively across the 15-year (1998–2013) Operation Spinal Cap kickback conspiracy, primarily targeting California's workers' compensation system (including State Compensation Insurance Fund) and public/private payers.",
+      "original_estimate_usd": null,
+      "recovered_usd": 10000000,
+      "timeframe": "1998 – April 2013 (federal prosecutions & convictions 2014–2023)",
+      "region": "Los Angeles & Orange Counties / Southern California (patients steered statewide)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": "Scheme billed California's statutory workers' compensation system—including public employer self-insured funds, the state-chartered State Compensation Insurance Fund (SCIF), federal programs, and private workers' comp insurers.",
+      "overlap_note": "Directly linked to CA-CORR-HIST-03 (State Sen. Ron Calderon federal bribery conviction for protecting the spinal-hardware pass-through law); distinct from 2020–2026 Medi-Cal hospice/pharmacy fraud cases.",
+      "source_dossier": "10_historical_2000_2017_fraud_corruption",
+      "summary": "In one of the largest healthcare kickback conspiracies in California history, Pacific Hospital of Long Beach owner Michael Drobot orchestrated a 15-year scheme (1998–2013) paying over $40 million in illegal kickbacks to dozens of orthopedic surgeons, neurosurgeons, chiropractors, and marketers—up to $15,000 per lumbar spine surgery—to steer thousands of injured workers to Pacific Hospital. The scheme exploited California's statutory 'spinal pass-through' law allowing hospitals to bill workers' compensation insurers inflated markups on spinal implants supplied by Drobot's own shell companies. Drobot also bribed State Sen. Ron Calderon to defend the pass-through loophole. Federal Operation Spinal Cap prosecutions convicted 24 defendants by July 2023, including Drobot (63 months prison, $10M forfeiture).",
+      "where_money_went": [
+        {
+          "entity": "Michael Drobot & Pacific Hospital of Long Beach / Affiliated Implant Shell Entities",
+          "role": "Hospital owner and ringleader who billed $580M–$950M+ in tainted spinal surgeries and inflated implant pass-throughs",
+          "amount_note": "Sentenced in 2018 to 63 months federal prison and $10M federal forfeiture (pleaded guilty April 2014)",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Bribed Surgeons, Chiropractors & Marketers (23+ Co-Defendants incl. Philip Sobol, Lokesh Tantuwaya, Alan Ivar, Randy Rosen, Paul Randall)",
+          "role": "Accepted $40M+ in disguised kickbacks (sham marketing/option contracts) to steer patients from across Southern California to Pacific Hospital",
+          "amount_note": "Sobol ($5.2M kickbacks; $3.2M SCIF civil settlement), Tantuwaya ($3.3M kickbacks; 5 yrs prison Dec 2022), Mitchell Cohen ($1.64M), Alan Ivar ($1.2M), William Payne ($315K; 33 mos prison July 2023)",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "State Sen. Ron Calderon (D-Montebello)",
+          "role": "Accepted ~$30,000+ in sham summer-job bribes for his son and benefits from Drobot to oppose SB 863 and preserve the spinal pass-through law",
+          "amount_note": "Sentenced Oct 2016 to 42 months federal prison for >$150K total bribes (Drobot + undercover FBI sting)",
+          "entity_type": "Public Official (Convicted)"
+        }
+      ],
+      "oversight_findings": [
+        "DOJ USAO-CDCA (June 2018 – July 2023) documented >$500M in fraudulent bills during the final 5 years of the scheme and >$950M cumulatively across 1998–2013, with $40M+ in kickbacks and 24 federal criminal convictions.",
+        "Federal prosecutors documented severe patient harm, noting surgeons forced injured workers from Imperial and San Diego Counties to travel hours for invasive spine surgeries so physicians could collect kickbacks.",
+        "Investigation conducted jointly by FBI, IRS-CI, USPS-OIG, and California Department of Insurance; State Compensation Insurance Fund (SCIF) also pursued civil RICO recoveries against participating physicians."
+      ],
+      "agency_response": "California's Department of Industrial Relations (DIR) and Division of Workers' Compensation acknowledged that the pre-2013 spinal-hardware pass-through and lax lien-filing rules created severe fraud incentives, cooperating with federal prosecutors and backing statutory anti-fraud reforms.",
+      "reforms_status": "Enacted major statutory reforms: SB 863 (2012, effective Jan. 1, 2013) repealed the lucrative spinal-implant pass-through loophole and instituted $150 lien-filing fees; AB 1244 (2016) mandated automatic DWC suspension of medical providers convicted of healthcare/workers'-comp fraud and barred them from collecting on pending liens, eliminating hundreds of millions in tainted liens.",
+      "sources": [
+        {
+          "title": "DOJ USAO-CDCA: O.C. Surgeon Sentenced to Over 2 Years in Prison (Confirming 24 Convictions & Drobot 63-Month Sentence)",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2023-07-14",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/oc-surgeon-sentenced-over-2-years-prison-accepting-over-300000-illicit-payments"
+        },
+        {
+          "title": "DOJ USAO-CDCA: Surgeon Sentenced to 5 Years in Prison for Accepting $3.3 Million in Illicit Payments at Pacific Hospital",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2022-12-09",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/surgeon-sentenced-5-years-prison-accepting-33-million-illicit-payments-perform-spinal"
+        },
+        {
+          "title": "DOJ USAO-CDCA: Additional Doctors Charged in Massive Kickback Scheme ($500M+ in Final Five Years)",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2018-06-14",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/additional-doctors-charged-massive-kickback-scheme-related-spinal-surgeries-long-beach"
+        },
+        {
+          "title": "DOJ USAO-CDCA: 9 New Defendants Charged in Operation 'Spinal Cap' National Healthcare Fraud Sweep",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2018-06-28",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/part-national-healthcare-fraud-sweep-los-angeles-based-prosecutors-filed-16-cases"
+        },
+        {
+          "title": "CBS News: Whistleblowers Expose Billion-Dollar Back Surgery Scam ($950M+ Cumulative DOJ Estimate)",
+          "publisher": "CBS News",
+          "date": "2019-06-22",
+          "report_id": "",
+          "url": "https://www.cbsnews.com/news/whistleblowers-expose-billion-dollar-back-surgery-scam/"
+        }
+      ]
+    },
+    {
+      "id": "city-of-bell-compensation-bond-fraud",
+      "title": "City of Bell Municipal Compensation, Illegal Tax/Bond Hikes & Public Funds Misappropriation Scandal",
+      "short_title": "City of Bell Municipal Fraud",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Fraud",
+      "agency": "City of Bell / Los Angeles County DA / CA State Controller / CA Attorney General",
+      "amount_low_usd": 8845000,
+      "amount_high_usd": 14400000,
+      "amount_display": "$8.85M – $14.4M+ ($8.85M Rizzo restitution + $5.6M illegal local taxes; $3M auditor malpractice recovery)",
+      "amount_basis": "Court-ordered $8.845M criminal restitution against Robert Rizzo for unlawful salaries/loans/misappropriated funds plus $5.6M in illegal property taxes documented by State Controller John Chiang (Sept 2010) in a working-class city of ~36,600 residents.",
+      "original_estimate_usd": null,
+      "recovered_usd": 3000000,
+      "timeframe": "2005 – 2010 (prosecutions & convictions 2010–2014; appeals through 2017)",
+      "region": "Los Angeles County (Southeast LA / City of Bell)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Paired with CA-CORR-HIST-05 (Robert Rizzo & Angela Spaccia criminal corruption record).",
+      "source_dossier": "10_historical_2000_2017_fraud_corruption",
+      "summary": "Exposed by Pulitzer Prize–winning Los Angeles Times reporting in July 2010, top administrators and council members in the working-class city of Bell (~36,600 residents) quietly converted Bell into a charter city in 2005 and used concealed employment contracts, five-year budget cycles, and rubber-stamped boards to pay City Manager Robert Rizzo $787,637/year in base salary (~$1.5M total compensation), Police Chief Randy Adams $457,000, Assistant City Manager Angela Spaccia $376,288, and four part-time city council members nearly $100,000 each—funded in part by $5.6M in unlawful property tax hikes and 50% sewer-fee increases. Rizzo was sentenced to 12 years in state prison (plus 33 months concurrent federal tax prison) and $8.845M restitution; Spaccia and five council members were also convicted.",
+      "where_money_went": [
+        {
+          "entity": "Robert Rizzo (Former Bell City Manager)",
+          "role": "Engineered secret self-escalating employment contracts ($787,637 base / ~$1.5M total compensation), unauthorized municipal loans, and pension-spiking schemes",
+          "amount_note": "Pleaded no contest to 69 state felonies + guilty to federal tax fraud; sentenced Apr 2014 to 12 yrs state prison + 33 mos federal prison + $8.845M restitution",
+          "entity_type": "Public Official (Convicted)"
+        },
+        {
+          "entity": "Angela Spaccia (Former Bell Assistant City Manager)",
+          "role": "Co-authored concealed executive compensation contracts, supplemental retirement plans, and unauthorized six-figure city loans",
+          "amount_note": "Convicted Dec 2013; sentenced Apr 2014 to 11 yrs 8 mos prison + $8.2M restitution (several counts later reversed on appeal in 2017; conspiracy count & restitution litigated)",
+          "entity_type": "Public Official (Convicted)"
+        },
+        {
+          "entity": "Bell City Council Members (Oscar Hernandez, Teresa Jacobo, George Mirabal, Victor Bello, Luis Artiga, George Cole)",
+          "role": "Collected nearly $100,000/yr each for part-time council service via sham municipal authority boards meeting for minutes",
+          "amount_note": "Five council members convicted of misappropriation of public funds (2013); ordered to pay restitution and serve jail/probation",
+          "entity_type": "Public Official (Convicted)"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Controller John Chiang (Sept. 16, 2010) audited Bell and found the city unlawfully collected >$5.6M in excess property taxes (1.55% rate vs. 1.16% county norm) and illegally raised sewer and business-license fees.",
+        "CA Attorney General Jerry Brown (Sept. 15, 2010) filed civil enforcement actions to block excessive CalPERS pensions (Rizzo was slated for ~$600K/yr lifetime pension) and recover misappropriated funds; State Board of Accountancy disciplined Bell's former outside auditor ($300K fine/fees) and Bell recovered $3M in a malpractice settlement.",
+        "LA County DA Steve Cooley indicted 8 Bell officials ('Bell 8') in Sept. 2010, securing felony convictions of Rizzo, Spaccia, and five former council members."
+      ],
+      "agency_response": "Voters recalled the sitting Bell City Council in March 2011; the newly elected council slashed council stipends to ~$8,000/yr, cooperated with state and county prosecutors, pursued civil restitution and auditor malpractice settlements ($3M), and overhauled city financial controls.",
+      "reforms_status": "Catalyzed sweeping California local-government transparency reforms: State Controller launched the statewide Government Compensation in California (GCC) public salary portal under Gov. Code §§ 12463 & 53892; the Legislature enacted AB 1344 (2011) barring automatic executive pay raises, banning secret golden parachutes, and requiring charter elections on general-election ballots, followed by SB 311 (2013) and SB 1436 (2016) mandating oral public-meeting summaries of executive pay before votes.",
+      "sources": [
+        {
+          "title": "Los Angeles Times: Bell's Robert Rizzo Sentenced to 12 Years in Prison and Ordered to Pay Nearly $9M Restitution",
+          "publisher": "Los Angeles Times",
+          "date": "2014-04-16",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/la-me-0417-rizzo-prison-20140417-story.html"
+        },
+        {
+          "title": "Los Angeles Times: Former Bell Second-in-Command Angela Spaccia Gets 11 Years 8 Months in Prison",
+          "publisher": "Los Angeles Times",
+          "date": "2014-04-10",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/la-me-spaccia-sentencing-20140411-story.html"
+        },
+        {
+          "title": "CA Attorney General Law Enforcement Release: Brown Investigation of City of Bell Salaries ($787,637 Rizzo, $457K Adams, $376K Spaccia)",
+          "publisher": "California Office of the Attorney General",
+          "date": "2010-08-01",
+          "report_id": "",
+          "url": "https://oag.ca.gov/new-press-categories/law-enforcement?page=24"
+        },
+        {
+          "title": "League of California Cities: Ten Years After the Bell Scandal — Timeline of SCO $5.6M Illegal Tax Audit & Criminal Indictments",
+          "publisher": "League of California Cities",
+          "date": "2020-10-01",
+          "report_id": "",
+          "url": "https://www.calcities.org/docs/default-source/annual-conference---session-materials/ten-years-after-the-bell-scandal-are-we-more-ethical.pdf?sfvrsn=21ab7d85_3"
+        },
+        {
+          "title": "Monterey County Civil Grand Jury Report: Post-Bell Public Employee Salary Disclosure Laws (SCO GCC Portal)",
+          "publisher": "Superior Court of California, County of Monterey",
+          "date": "2019-06-01",
+          "report_id": "2018-2019 CGJ",
+          "url": "https://www.monterey.courts.ca.gov/system/files/2018-2019_disclosing-public-employee-salary-data-monterey-county-report.pdf"
+        }
+      ]
+    },
+    {
+      "id": "city-of-beaumont-municipal-embezzlement",
+      "title": "City of Beaumont $43M Municipal & Mello-Roos Bond Embezzlement Scheme (Urban Logic Consultants)",
+      "short_title": "City of Beaumont $43M Embezzlement",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Fraud",
+      "agency": "City of Beaumont / Beaumont Financing Authority / Riverside County DA / U.S. SEC / CA State Controller",
+      "amount_low_usd": 42960000,
+      "amount_high_usd": 43200000,
+      "amount_display": "$43.0M – $43.2M diverted/misappropriated ($11.1M+ criminal restitution; ~$24.7M total civil/insurance recoveries)",
+      "amount_basis": "Riverside County DA criminal complaint documented ~$43M in diverted public funds, including $36.6M in Western Riverside Council of Governments (WRCOG) Transportation Uniform Mitigation Fees (TUMF), $6.25M in unauthorized interest-free city loans to Beaumont Electric, and $113,773 in unauthorized police loans, plus $32M+ in misleading Mello-Roos municipal bond offerings cited by the SEC.",
+      "original_estimate_usd": null,
+      "recovered_usd": 24700000,
+      "timeframe": "1995 – 2015 (raids April 2015; indictments May 2016; guilty pleas & SEC order 2017–2018)",
+      "region": "Inland Empire (Riverside County / City of Beaumont)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Paired with CA-CORR-HIST-06 (Alan Kapanicas & Urban Logic Consultants criminal corruption record).",
+      "source_dossier": "10_historical_2000_2017_fraud_corruption",
+      "summary": "In one of California's largest yet most under-reported municipal corruption scandals, seven top officials in the Riverside County city of Beaumont—led by longtime City Manager Alan Kapanicas and three city department heads (Deepak Moorjani, David Dillon, and Ernest Egger) who simultaneously owned private consulting firm Urban Logic Consultants—diverted nearly $43 million over two decades. Prosecutors documented that officials withheld $36.6M in regional transportation fees (TUMF) to fund local contracts steered to Urban Logic, made $6.25M in unauthorized interest-free loans to Beaumont Electric while letting it evade sales taxes on the city's reseller permit, and issued misleading Mello-Roos bond disclosures ($32M+ in 2012–2013 offerings). All seven pleaded guilty in 2017–2018 with $11.1M+ in criminal restitution orders.",
+      "where_money_went": [
+        {
+          "entity": "Urban Logic Consultants (Co-Owned by Deepak Moorjani, David Dillon & Ernest Egger)",
+          "role": "Private engineering/planning firm owned by Beaumont's own Public Works, Economic Development, and Planning Directors that received tens of millions in city and Mello-Roos bond contracts",
+          "amount_note": "Dillon ($4M restitution), Egger ($3M restitution), Moorjani ($3M restitution) pleaded guilty to felony conflict-of-interest/embezzlement charges (2017)",
+          "entity_type": "Private Contractor / Public Officials (Convicted)"
+        },
+        {
+          "entity": "Alan Kapanicas (Former City Manager) & William Aylward (Former Finance Director)",
+          "role": "Authorized $36.6M TUMF diversion, $6.25M unauthorized Beaumont Electric loans, and misleading Beaumont Financing Authority bond offerings",
+          "amount_note": "Both pleaded guilty to felony embezzlement/misappropriation (Dec 2017): Kapanicas $1M restitution + $37,500 SEC penalty & permanent muni-bond bar; Aylward $100K restitution",
+          "entity_type": "Public Official (Convicted)"
+        },
+        {
+          "entity": "Beaumont Electric & Unapproved Police Loans (Frank Coe, Joseph Aklufi)",
+          "role": "Received $6.25M unauthorized city funds/reseller-permit tax avoidance (Beaumont Electric) and $113,773 interest-free police loans",
+          "amount_note": "Former Police Chief Frank Coe (misdemeanor plea Oct 2017; repaid $50K) and former City Attorney Joseph Aklufi (misdemeanor plea Sept 2018; $30K restitution)",
+          "entity_type": "Public Official & Private Vendor"
+        }
+      ],
+      "oversight_findings": [
+        "California State Controller Betty Yee's 2015 internal-controls audit of Beaumont found catastrophic breakdowns in financial oversight, undocumented $6.2M+ transfers to Beaumont Electric, and improper use of the city's sales-tax reseller permit.",
+        "U.S. SEC Press Release 2017-148 & Litigation Release LR-23920 (Aug. 23, 2017) charged the Beaumont Financing Authority, Alan Kapanicas, and underwriter O'Connor & Company Securities ($150K penalty) with misleading municipal bond investors across $32M+ in 2012–2013 Mello-Roos offerings after a decade of disclosure failures.",
+        "Riverside County DA Mike Hestrin filed 37 felony counts in May 2016 after April 2015 FBI/DA raids, securing guilty pleas from all seven defendants by September 2018 with $11.1M+ in criminal restitution orders."
+      ],
+      "agency_response": "A reform-minded Beaumont City Council elected in 2014–2016 cooperated fully with FBI, DA, SEC, and State Controller investigators, settled a $60M civil judgment with WRCOG, retained an independent municipal-finance compliance consultant under the SEC order, and recovered ~$24.7M across criminal restitution, an $8.5M AIG fidelity insurance settlement, and legal malpractice claims.",
+      "reforms_status": "Beaumont terminated all Urban Logic contracts, replaced contract-staffed department heads with in-house civil servants, implemented State Controller internal-control recommendations, and appointed a dedicated SEC-mandated municipal bond disclosure compliance officer. Criminal plea deals drew local criticism for resulting in home confinement/probation rather than state prison.",
+      "sources": [
+        {
+          "title": "SEC Press Release 2017-148: Muni Bond Issuer (Beaumont Financing Authority) and Underwriter Charged With Disclosure Failures",
+          "publisher": "U.S. Securities and Exchange Commission (SEC)",
+          "date": "2017-08-23",
+          "report_id": "2017-148",
+          "url": "https://www.sec.gov/newsroom/press-releases/2017-148"
+        },
+        {
+          "title": "SEC Litigation Release LR-23920: Alan Charles Kapanicas ($37,500 Penalty & Permanent Municipal Bond Bar)",
+          "publisher": "U.S. Securities and Exchange Commission (SEC)",
+          "date": "2017-08-23",
+          "report_id": "LR-23920",
+          "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-23920"
+        },
+        {
+          "title": "Los Angeles Times: Former Beaumont City Officials Plead Guilty to Felony Charges ($36.6M TUMF, $6.2M Beaumont Electric, SCO Audit)",
+          "publisher": "Los Angeles Times",
+          "date": "2017-12-19",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/lanow/la-me-ln-beaumont-corruption-20171219-story.html"
+        },
+        {
+          "title": "CBS Los Angeles: 7 Former Beaumont City Officials Charged in $43 Million Corruption Case",
+          "publisher": "CBS News Los Angeles",
+          "date": "2016-05-17",
+          "report_id": "",
+          "url": "https://www.cbsnews.com/losangeles/news/7-former-beaumont-city-officials-charged-in-corruption-case/"
+        },
+        {
+          "title": "Courthouse News: City of Beaumont Files Malpractice Suit Over $43M SoCal Corruption Scandal & $60M WRCOG Exposure",
+          "publisher": "Courthouse News Service",
+          "date": "2017-07-05",
+          "report_id": "",
+          "url": "https://www.courthousenews.com/city-files-malpractice-suit-socal-corruption-scandal/"
+        }
+      ]
+    },
+    {
+      "id": "city-of-industry-no-bid-contracting-audit",
+      "title": "City of Industry $326M Family-Linked No-Bid Contracting & State Controller Internal-Controls Audit",
+      "short_title": "City of Industry $326M No-Bid Audit",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Unverified Spending",
+      "agency": "City of Industry / California State Controller's Office (SCO) / KPMG Forensic Review",
+      "amount_low_usd": 27000000,
+      "amount_high_usd": 326000000,
+      "amount_display": "$326.0M over 20 years to ex-mayor's family firms ($27.0M undocumented in 2-yr SCO audit window)",
+      "amount_basis": "City-commissioned KPMG forensic audit (April 2015) documented $326M paid over 20 years to companies owned by former Mayor David Perez and his family (incl. Zerep Management Corp.); California State Controller Betty Yee's Jan. 2016 2-year audit specifically flagged $12.3M to Zerep with inadequate invoice descriptions and $14.7M to the Industry Manufacturers Council with zero work documentation. (Note: CSA 2015-121 was a separate CalVet IT audit; Industry's state audit was conducted by SCO.)",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "1995 – 2015 (KPMG audit April 2015; SCO audit January 2016)",
+      "region": "Los Angeles County (San Gabriel Valley / City of Industry)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from Central Basin Municipal Water District (CSA 2015-102) and Bell; no criminal convictions resulted from LA County DA's earlier 2011 review.",
+      "source_dossier": "10_historical_2000_2017_fraud_corruption",
+      "summary": "In the industrial enclave of City of Industry (~400 residents, ~187 registered voters, ~$140M annual revenue, ~2,500 businesses), a city-commissioned KPMG forensic review in April 2015 revealed that over 20 years the city paid more than $326 million to companies owned by former Mayor David Perez (mayor 2001–2012) and his relatives—including Zerep Management Corp. ('Perez' spelled backward) and Valley Vista Services. KPMG found Zerep charged $133,000/month for street sweeping that a replacement contractor performed for $20,000/month (nearly 7x markup). A follow-up January 2016 audit by California State Controller Betty Yee documented severe accounting-control failures, no-bid contract extensions, $12.3M paid to Zerep without adequate invoice descriptions, and $14.7M paid to the Industry Manufacturers Council without work documentation.",
+      "where_money_went": [
+        {
+          "entity": "Zerep Management Corp. & Perez Family Companies (Valley Vista Services, Grand Central Recycling, Vincent's General Services)",
+          "role": "Family-owned maintenance, street-sweeping, and trash-hauling contractors receiving no-bid/extended contracts in a city where ~85% of registered voters lived in city- or Perez-owned properties",
+          "amount_note": "$326M total over 20 years (KPMG 2015); $12.3M in 2-yr SCO audit with vague/inadequate invoices; $133K/mo street sweeping vs. $20K/mo replacement",
+          "entity_type": "Private Contractor (Politically Connected)"
+        },
+        {
+          "entity": "Industry Manufacturers Council (IMC)",
+          "role": "Business promotion group receiving city advertising and economic-development funds",
+          "amount_note": "$14.7M over 2-year SCO audit window without documentation of services provided",
+          "entity_type": "Nonprofit / Business Association"
+        }
+      ],
+      "oversight_findings": [
+        "KPMG forensic review (April 2015) documented $326M paid over 20 years to Perez family companies, ~7x street-sweeping overcharges ($133K/mo vs. $20K/mo), and equipment-rental billings high enough for the city to have purchased its own fleet several times over.",
+        "California State Controller Betty Yee's audit (Jan. 28, 2016) found the city routinely approved no-bid contract extensions, paid $12.3M to Zerep on invoices lacking proper work descriptions, paid $14.7M to IMC without service documentation, and failed to maintain employee timesheets.",
+        "An earlier LA County DA review closed in 2011 without criminal charges because initial contracts predated Perez's mayoralty and he abstained from subsequent council votes; the city filed a civil corruption lawsuit in May 2015 seeking to freeze Perez family assets."
+      ],
+      "agency_response": "Representatives of Zerep Management disputed KPMG's findings as misrepresenting their billing and noted they were not interviewed during the review. The City of Industry terminated Zerep's maintenance contract in September 2014 (cutting monthly street-sweeping costs from $133K to $20K) and sued Perez family entities in 2015, though subsequent council elections shifted control and stalled litigation.",
+      "reforms_status": "Zerep's general maintenance contract was terminated and replaced at one-sixth the cost, and SCO issued internal-control mandates on competitive bidding, invoice verification, and timekeeping. However, structural governance risks inherent to tiny industrial 'company towns' (where ~85% of voters lived in city- or contractor-owned housing) persisted in subsequent years.",
+      "sources": [
+        {
+          "title": "Los Angeles Times: State Audit (Controller Betty Yee) Berates City of Industry Accounting Controls ($12.3M Zerep, $14.7M IMC)",
+          "publisher": "Los Angeles Times",
+          "date": "2016-01-28",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/lanow/la-me-ln-state-audit-finds-industry-questionable-20160128-story.html"
+        },
+        {
+          "title": "Los Angeles Times: Companies Tied to City of Industry Ex-Mayor Racked Up Fortune ($326M KPMG Audit)",
+          "publisher": "Los Angeles Times",
+          "date": "2015-04-27",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/california/la-me-industry-audit-20150428-story.html"
+        },
+        {
+          "title": "Los Angeles Times: City of Industry Sues Former Mayor Alleging Extensive Public Corruption ($133K vs $20K/mo)",
+          "publisher": "Los Angeles Times",
+          "date": "2015-05-29",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/lanow/la-me-ln-industry-sues-perez-20150528-story.html"
+        },
+        {
+          "title": "CBS Los Angeles: State Controller Betty Yee Launches Probe of City of Industry Finances",
+          "publisher": "CBS News Los Angeles",
+          "date": "2015-05-07",
+          "report_id": "",
+          "url": "https://www.cbsnews.com/losangeles/news/state-controller-to-probe-city-of-industry-finances-over-significant-discrepancies/"
+        }
+      ]
+    },
+    {
+      "id": "central-basin-mwd-governance-audit",
+      "title": "Central Basin Municipal Water District $2.75M Secret Legal Trust Fund & Contracting Audit (CSA 2015-102)",
+      "short_title": "Central Basin MWD Audit (CSA 2015-102)",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "improper_payments",
+      "severity_label": "Improper Payments",
+      "agency": "Central Basin Municipal Water District / California State Auditor (CSA)",
+      "amount_low_usd": 2750000,
+      "amount_high_usd": 8700000,
+      "amount_display": "$2.75M secret trust fund + $2.9M/yr avg. deficits ($8.7M FY 2011–14 cumulative deficits; 2 credit downgrades)",
+      "amount_basis": "California State Auditor Report 2015-102 (Dec. 3, 2015) documented a $2.75M legal trust fund established in violation of California's open-meeting law (Brown Act) without expenditure oversight, alongside $2.9M/yr average operating deficits (FY 2011–12 through FY 2013–14), avoided competitive bidding, likely gifts of public funds, and avoidable loss of liability insurance.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "July 2010 – June 2015 (CSA audit Dec. 2015; AB 1794 & SB 953 enacted Sept. 2016)",
+      "region": "Los Angeles County (Southeast LA — 24 cities, 2M+ residents)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Special-district governance audit; distinct from City of Industry and Bell municipal audits.",
+      "source_dossier": "10_historical_2000_2017_fraud_corruption",
+      "summary": "Auditing a wholesale water special district serving over 2 million residents across 24 southeast Los Angeles County cities, the California State Auditor (Report 2015-102, Dec. 2015) found systemic board dysfunction and fiscal misconduct between 2010 and 2015. The board violated state open-meeting law by secretly approving a $2.75 million legal trust fund without public disclosure or controls over disbursements, repeatedly bypassed competitive bidding via contract amendments, spent public funds on unrelated events likely constituting illegal gifts of public funds, hired unqualified staff, and lost its liability insurance coverage—contributing to credit rating downgrades in 2013 and 2015. Two former officials also received ~$30,000 FPPC fines each in 2015 for unreported contractor gifts.",
+      "where_money_went": [
+        {
+          "entity": "Undisclosed $2.75M Legal Trust Fund & No-Bid Contractors",
+          "role": "Received $2.75M placed into a secret legal trust fund approved in violation of the Ralph M. Brown Act, plus sole-source and amended consulting contracts",
+          "amount_note": "$2.75M trust fund with no board controls to verify appropriateness of expenditures (CSA 2015-102)",
+          "entity_type": "Private Contractors / Legal Vendors"
+        },
+        {
+          "entity": "Board Member Perks, Unqualified Hires & Community Outreach Spending",
+          "role": "Part-time board members received full health benefits, generous auto allowances, and unreasonable travel/meal reimbursements; funds spent on non-mission activities",
+          "amount_note": "CSA flagged likely gifts of public funds; former GM and former board member fined ~$30,000 each by FPPC in 2015 for contractor gifts",
+          "entity_type": "Special District Officials & Staff"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2015-102 (Dec. 3, 2015) found the board violated state open-meeting law in creating a $2.75M legal trust fund without public disclosure or expenditure verification.",
+        "District consistently avoided competitive bidding, improperly used amendments to expand contracts, spent funds on non-mission activities likely constituting gifts of public funds, and hired unqualified staff into an unnecessary position.",
+        "Board inaction caused the district to lose employment-practices liability insurance in 2014 (forcing higher premiums for less coverage amid three pending lawsuits including an $8.2M former-GM claim) and contributed to debt-coverage shortfalls and credit downgrades in 2013 and 2015."
+      ],
+      "agency_response": "Central Basin Municipal Water District acknowledged that past actions generated genuine legislative concern, thanked the State Auditor for noting recent progress (adopting a reserves policy in April 2015, hiring a new general manager via an independent search, and planning an ethics hotline), and argued its problems stemmed from individual board members rather than institutional structure.",
+      "reforms_status": "Enacted targeted state governance legislation on Sept. 21, 2016: AB 1794 (Cristina Garcia) restructured Central Basin's board by adding appointed water-purveyor directors with technical qualifications and eliminating car/communications allowances for appointed directors; SB 953 (Ricardo Lara) explicitly cited CSA 2015-102, banned district-funded board outreach accounts, and required a 2/3 board vote for ethics, compensation, or benefit changes.",
+      "sources": [
+        {
+          "title": "Report 2015-102 Summary: Central Basin Municipal Water District — Board Failed to Provide Leadership ($2.75M Trust Fund)",
+          "publisher": "California State Auditor",
+          "date": "2015-12-03",
+          "report_id": "2015-102",
+          "url": "https://information.auditor.ca.gov/reports/2015-102/summary.html"
+        },
+        {
+          "title": "Report 2015-102 Full Chapters: Financial Sustainability, Credit Downgrades, Insurance Loss & FPPC Fines",
+          "publisher": "California State Auditor",
+          "date": "2015-12-03",
+          "report_id": "2015-102",
+          "url": "https://information.auditor.ca.gov/reports/2015-102/chapters.html"
+        },
+        {
+          "title": "Report 2015-102 Agency Response: Central Basin Municipal Water District",
+          "publisher": "California State Auditor",
+          "date": "2015-12-03",
+          "report_id": "2015-102",
+          "url": "https://information.auditor.ca.gov/reports/2015-102/responses.html"
+        },
+        {
+          "title": "SB 953 (Enrolled, Aug. 26, 2016): Central Basin Municipal Water District Governance & 2/3 Vote Mandate",
+          "publisher": "California Legislative Information",
+          "date": "2016-08-26",
+          "report_id": "SB 953",
+          "url": "https://www.leginfo.ca.gov/pub/15-16/bill/sen/sb_0951-1000/sb_953_bill_20160826_enrolled.htm"
+        },
+        {
+          "title": "Commission on State Mandates Decision 17-TC-02: Central Basin Municipal Water District Governance Reform (AB 1794)",
+          "publisher": "California Commission on State Mandates",
+          "date": "2019-03-22",
+          "report_id": "17-TC-02",
+          "url": "https://www.csm.ca.gov/matters/17-TC-02/doc12.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ca-school-bond-pay-to-play-sweetwater-centinela",
+      "title": "California Prop 39 School Bond Pay-to-Play & Executive Pay Scandals (Sweetwater Union HSD & Centinela Valley)",
+      "short_title": "School Bond Scandals (Sweetwater/Centinela)",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Fraud",
+      "agency": "Sweetwater Union High School District (San Diego) / Centinela Valley Union HSD (LA County) / San Diego County DA",
+      "amount_low_usd": 644000000,
+      "amount_high_usd": 842000000,
+      "amount_display": "$644M Prop O bond program tainted by criminal bribery (Sweetwater) + $663K pay / $910K loan scandal (Centinela Valley)",
+      "amount_basis": "Sweetwater Union HSD's $644M voter-approved Proposition O school construction bond program was the center of San Diego County DA's 2012–2014 pay-to-play bribery convictions (15 officials/contractors indicted across 3 districts); Centinela Valley Union HSD's $198M+ construction bond campaigns ($98M Measure CV + $98M Measure M) overlapped with TELACU campaign bankrolling and Superintendent Jose Fernandez's $663,000 single-year compensation and $910,000 2% home loan.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2008 – 2016 (Sweetwater indictments 2012, convictions 2012–2014; Centinela Valley 2014–2015)",
+      "region": "San Diego County (South Bay) & Los Angeles County (South Bay)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Paired with CA-CORR-HIST-08 (Sweetwater criminal convictions); distinguishes criminal pay-to-play convictions in Sweetwater from legal campaign-spending & governance abuses in Centinela Valley.",
+      "source_dossier": "10_historical_2000_2017_fraud_corruption",
+      "summary": "Two landmark Southern California school-district scandals exposed how Proposition 39's 55% voter-approval threshold for local school construction bonds fostered pay-to-play contractor ecosystems in working-class districts. In San Diego County, DA Bonnie Dumanis indicted 15 officials and contractors across Sweetwater Union HSD, San Ysidro SD, and Southwestern College over a bribery ring tied to Sweetwater's $644M Proposition O bond, securing guilty pleas from Sweetwater Superintendent Jesus Gandara (220 days jail), trustees Pearl Quinones (90 days custody), Greg Sandoval, Arlie Ricasa, Jim Cartmill, Bertha Lopez, and construction executive Henry Amigable. In LA County's small Centinela Valley Union HSD, a Pulitzer Prize–winning Daily Breeze investigation exposed that Superintendent Jose Fernandez amassed $663,000 in 2013 compensation, a $910,000 2% 40-year home loan despite personal bankruptcy, and $1.75M in district-funded whole-life insurance while bond contractor TELACU bankrolled school-board campaigns.",
+      "where_money_went": [
+        {
+          "entity": "Sweetwater Prop O Construction Managers & Contractors (Gilbane Building Co., SGI Construction Management, BCA Architects, Henry Amigable)",
+          "role": "Provided tens of thousands of dollars in unreported luxury meals, Lakers/Rose Bowl tickets, Napa trips, and campaign favors to win multimillion-dollar Prop O construction contracts",
+          "amount_note": "Amigable & BCA founder Paul Bunton pleaded guilty (March 2012); Sweetwater sued Gilbane/SGI under Gov. Code § 1090 to void contracts and disgorge fees (affirmed on anti-SLAPP appeal Feb 2016)",
+          "entity_type": "Private Construction Contractors"
+        },
+        {
+          "entity": "Sweetwater Union HSD Officials (Jesus Gandara, Pearl Quinones, Greg Sandoval, Arlie Ricasa, Jim Cartmill, Bertha Lopez)",
+          "role": "Accepted contractor gifts/bribes and approved multimillion-dollar Prop O bond contracts",
+          "amount_note": "Gandara (felony conspiracy, 220 days jail), Quinones (felony conspiracy, 90 days custody), Sandoval (felony conspiracy), plus misdemeanor pleas by Ricasa, Cartmill, Lopez",
+          "entity_type": "Public Official (Convicted)"
+        },
+        {
+          "entity": "Centinela Valley Supt. Jose Fernandez & Bond Contractor TELACU",
+          "role": "Fernandez received $663K compensation (2013), a $910K 2% 40-yr district home loan, and $90K/yr whole-life insurance premiums; TELACU bankrolled board campaigns while winning millions in bond contracts (no criminal convictions in Centinela)",
+          "amount_note": "$663K single-year pay (exceeding LAUSD Supt.'s $390K for a district 100x larger); fired July 2014",
+          "entity_type": "Public Official & Bond Contractor"
+        }
+      ],
+      "oversight_findings": [
+        "San Diego County Grand Jury & DA (2012–2014) indicted 15 individuals across three South Bay school/college districts in San Diego's largest public-corruption probe, resulting in felony conspiracy convictions for Sweetwater's former superintendent and two trustees plus misdemeanor convictions for other trustees and contractors.",
+        "California Court of Appeal (Sweetwater Union School Dist. v. Gilbane Building Co., D067383, Feb. 24, 2016; later affirmed by CA Supreme Court) upheld Sweetwater's right to use criminal plea forms and grand jury testimony to pursue civil contract-disgorgement claims under Gov. Code § 1090.",
+        "Daily Breeze's 2015 Pulitzer Prize–winning investigation documented Centinela Valley's $663K superintendent pay, $910K 2% loan, unreported IRS life-insurance compensation ($1.75M policies), and bond-contractor campaign financing."
+      ],
+      "agency_response": "Reconstituted Sweetwater Union HSD leadership sued Gilbane and SGI to void tainted contracts and recover bond funds. Centinela Valley's board placed Jose Fernandez on administrative leave in April 2014, ousted its board president, fired Fernandez in July 2014, and commissioned a forensic contract audit; Fernandez defended his tenure by claiming he had rescued dilapidated district facilities.",
+      "reforms_status": "Sweetwater's civil litigation established binding California Supreme Court precedent easing public agencies' ability to void corrupt contracts under Gov. Code § 1090. Centinela Valley prompted renewed scrutiny of Prop 39 bond campaign-finance loopholes and superintendent contract perks, though California's 'pay-to-play' school-bond campaign rules remained a recurring legislative reform target.",
+      "sources": [
+        {
+          "title": "KPBS: Former Sweetwater Superintendent Jesus Gandara Sentenced to 220 Days in Jail in 'Pay-To-Play' Scandal",
+          "publisher": "KPBS Public Media",
+          "date": "2014-06-27",
+          "report_id": "",
+          "url": "https://www.kpbs.org/news/2014/06/27/former-sweetwater-superintendent-sentenced-jail-pa"
+        },
+        {
+          "title": "San Diego County News Center: Charges in $644M Proposition O Sweetwater Corruption Case",
+          "publisher": "County of San Diego Communications Office",
+          "date": "2012-01-13",
+          "report_id": "",
+          "url": "https://www.countynewscenter.com/not-guilty-pleas-entered-corruption-case/"
+        },
+        {
+          "title": "California Court of Appeal: Sweetwater Union School Dist. v. Gilbane Building Co. (D067383)",
+          "publisher": "California Courts of Appeal (via Justia)",
+          "date": "2016-02-24",
+          "report_id": "D067383",
+          "url": "https://law.justia.com/cases/california/court-of-appeal/2016/d067383.html"
+        },
+        {
+          "title": "The Pulitzer Prizes (2015 Local Reporting): Daily Breeze Investigation of Centinela Valley ($663K Pay, $910K Loan, TELACU)",
+          "publisher": "The Pulitzer Prizes",
+          "date": "2015-04-20",
+          "report_id": "",
+          "url": "https://www.pulitzer.org/winners/rob-kuznia-rebecca-kimitch-and-frank-suraci"
+        },
+        {
+          "title": "LAist: Superintendent of Tiny Centinela Valley District Fired Over $663,000 Pay Controversy",
+          "publisher": "LAist (KPCC)",
+          "date": "2014-07-08",
+          "report_id": "",
+          "url": "https://laist.com/news/superintendent-of-tiny-school-dist"
+        }
+      ]
+    },
+    {
+      "id": "la-county-assessor-noguez-tax-bribery",
+      "title": "Los Angeles County Assessor John Noguez Alleged Property-Tax Reduction Bribery Scheme (Trial Underway 2026)",
+      "short_title": "LA County Assessor Noguez Bribery Case",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "estimated_fraud",
+      "severity_label": "Estimated Fraud",
+      "agency": "Los Angeles County Office of the Assessor / Los Angeles County District Attorney",
+      "amount_low_usd": 10000000,
+      "amount_high_usd": 172000000,
+      "amount_display": ">$10M alleged county tax loss ($185K alleged bribes; $172M+ improper Westside valuations; ~$1B+ initial probe)",
+      "amount_basis": "Refiled July 2020 LA County DA felony complaint alleges >$10M in county property-tax revenue losses (1999–2011) and $185,000 in bribes from tax consultant Ramin Salari (originally tied to ~$1.16M in direct tax savings / ~$116M+ assessed-value reductions, plus former appraiser Scott Schenter's separate $172M in improper Westside valuation cuts across 151 parcels; initial 2012 internal probe flagged >$1B in disputed devaluations). Classified as estimated_fraud because jury trial finally commenced in 2026 with no verdict yet.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "1999 – 2011 (arrested Oct. 2012; dismissed May 2020 & refiled July 2020; trial underway 2026)",
+      "region": "Los Angeles County (Beverly Hills, Bel-Air, Santa Monica, Hermosa Beach, Hollywood)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Pending criminal trial (presumed innocent until proven guilty); classified as estimated_fraud rather than confirmed_fraud pending verdict.",
+      "source_dossier": "10_historical_2000_2017_fraud_corruption",
+      "summary": "Elected Los Angeles County Assessor in 2010, John Noguez (born Juan Renaldo Rodriguez) was arrested in October 2012 alongside chief appraiser Mark McNeil and Arizona property-tax consultant Ramin Salari on dozens of felony bribery, conspiracy, embezzlement, and misappropriation counts. Prosecutors allege Noguez accepted $185,000 in unreported payments from Salari in exchange for slashing assessed property values on high-end commercial and residential parcels in Beverly Hills, Bel-Air, Santa Monica, Hermosa Beach, and Hollywood—costing LA County more than $10 million in lost tax revenue. Separately, former appraiser Scott Schenter admitted slashing $172 million in assessed values across 151 Westside properties to drum up Noguez campaign donations. After appellate dismissal on a 15-day filing technicality (May 2020), refiling (July 2020), and a collapsed 2023 Salari plea deal, jury trial finally began in LA Superior Court in 2026.",
+      "where_money_went": [
+        {
+          "entity": "John Noguez (Former LA County Assessor) & Mark McNeil (Former Chief Appraiser)",
+          "role": "Allegedly accepted $185,000 in bribes/unreported checks and steered improper downward property-tax assessments for Salari's clients",
+          "amount_note": "Facing 39 refiled felony counts (Noguez max 36 yrs; McNeil max 22 yrs); both pleaded not guilty; Noguez collected full salary on paid leave from June 2012 until term ended Dec 2014",
+          "entity_type": "Public Officials (Pending Trial)"
+        },
+        {
+          "entity": "Ramin Salari (Arizona Property-Tax Consultant) & Client Property Owners",
+          "role": "Allegedly paid $185,000 to Noguez to secure massive tax reductions and six-figure refunds (incl. >$560K on two Hermosa Beach apartment complexes) for wealthy property owners",
+          "amount_note": "Salari's tentative Jan 2023 plea deal ($9M fine, 2 yrs probation) was rejected by Judge Stephen Marcus as too lenient; faces 59 yrs max at 2026 trial",
+          "entity_type": "Private Tax Agent (Pending Trial)"
+        }
+      ],
+      "oversight_findings": [
+        "LA County DA's Office (2012 original complaint; July 2020 refiled 78-count complaint) alleged >$10M in county tax losses across 1999–2011, with $185K in bribes paid to Noguez.",
+        "Former county appraiser Scott Schenter admitted to investigators and the LA Times (May 2012) that he improperly slashed $172M from assessed values of 151 Westside properties under campaign-fundraising pressure.",
+        "Protracted 13+ year prosecution—marred by a May 2020 Court of Appeal dismissal over a missed 15-day statutory filing deadline and a collapsed 2023 plea agreement—finally reached jury selection in January 2026 and opening statements in April 2026."
+      ],
+      "agency_response": "Defense attorneys for Noguez, McNeil, and Salari have maintained their clients' innocence, arguing the case relies on circumstantial evidence, that payments were loans, and that assessment reductions were validated by the county's quasi-judicial Assessment Appeals Board. LA County Assessor Jeff Prang (elected Nov. 2014) pledged to restore integrity and modernize valuation controls, though a March 2026 whistleblower verdict again raised concerns over 'executive referrals.'",
+      "reforms_status": "LA County Board of Supervisors replaced Noguez with an interim administrator in 2012, voters elected Jeff Prang in 2014, and the Assessor's Office instituted stricter audit trails on Prop 8 decline-in-value adjustments. However, the 13+ year delay to trial highlighted severe bottlenecks in complex local public-corruption prosecutions.",
+      "sources": [
+        {
+          "title": "Courthouse News: Disgraced LA County Assessor John Noguez Finally Sees Day in Court (2026 Jury Trial)",
+          "publisher": "Courthouse News Service",
+          "date": "2026-04-27",
+          "report_id": "",
+          "url": "https://www.courthousenews.com/disgraced-la-county-assessor-john-noguez-finally-sees-day-in-court/"
+        },
+        {
+          "title": "Los Angeles Times: L.A. County DA Refiles Public Corruption Charges Against Former Assessor John Noguez & Co-Defendants",
+          "publisher": "Los Angeles Times",
+          "date": "2020-07-28",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2020-07-28/l-a-county-district-attorney-refiles-public-corruption-charges-against-former-assessor-noguez-others"
+        },
+        {
+          "title": "Los Angeles Times: Corruption Case Turns Chaotic After Judge's Change of Heart on Salari $9M Plea Deal",
+          "publisher": "Los Angeles Times",
+          "date": "2023-01-13",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2023-01-13/corruption-case-chaos-judge-change-of-heart"
+        },
+        {
+          "title": "Los Angeles Times: New Corruption Charges Filed Against Noguez ($185,000 Alleged Bribes)",
+          "publisher": "Los Angeles Times",
+          "date": "2013-04-23",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/la-xpm-2013-apr-23-la-me-assessor-20130424-story.html"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [
+    {
+      "id": "CA-CORR-HIST-01",
+      "name": "Federico 'Fred' Buenrostro Jr. & Alfred Villalobos (CalPERS / ARVCO)",
+      "role": "Former CalPERS Chief Executive Officer (2002–2008) & Former CalPERS Board Member / Placement Agent (ARVCO Capital Research)",
+      "party": "Nonpartisan / Appointed",
+      "jurisdiction": "Statewide / Federal (U.S. District Court, Northern District of California & U.S. SEC)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Buenrostro pleaded guilty July 11, 2014 to federal conspiracy (18 U.S.C. § 371) and was sentenced May 31, 2016 to 54 months (4.5 years) federal prison and $250,000 fine; Villalobos died by apparent suicide in Jan. 2015 weeks before his Feb. 2015 federal trial.",
+      "amount_usd": 50000000,
+      "amount_display": "$50M+ placement-agent fees collected by ARVCO ($20M+ via forged Apollo disclosure letters; ~$250K in bribes/gifts to Buenrostro)",
+      "date": "2016-05-31",
+      "summary": "Former CalPERS CEO Fred Buenrostro admitted accepting ~$250,000 in cash, luxury international travel, and payment for his Lake Tahoe wedding from placement agent and former CalPERS board member Alfred Villalobos in exchange for steering CalPERS private-equity investments and forging fake CalPERS investor-disclosure letters on blank letterhead to induce Apollo Global Management to pay ARVCO >$20M in fees (out of ~$50M+ total placement fees). Prompted California's landmark placement-agent lobbyist reform law, AB 1743 (Chapter 668, Statutes of 2010).",
+      "money_flow": "Private Equity Firms (incl. Apollo Global Management >$20M via forged CalPERS letters) -> ARVCO Capital Research ($50M+ total placement-agent fees) -> Alfred Villalobos -> Cash, global travel, Lake Tahoe wedding (~$250K+) & post-retirement ARVCO job -> Fred Buenrostro (CalPERS CEO).",
+      "sources": [
+        {
+          "title": "DOJ USAO-NDCA: Former CalPERS CEO Sentenced to 54 Months' Imprisonment for Role in Corruption Conspiracy",
+          "publisher": "U.S. Department of Justice (USAO-NDCA)",
+          "date": "2016-05-31",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/former-calpers-ceo-sentenced-54-months-imprisonment-role-corruption-conspiracy"
+        },
+        {
+          "title": "SEC Press Release 2012-73: SEC Charges Former CalPERS CEO and Friend With Falsifying Letters in $20 Million Placement Agent Fee Scheme",
+          "publisher": "U.S. Securities and Exchange Commission (SEC)",
+          "date": "2012-04-23",
+          "report_id": "2012-73",
+          "url": "https://www.sec.gov/newsroom/press-releases/2012-2012-73htm"
+        },
+        {
+          "title": "AB 1743 (Hernandez, Chapter 668, Statutes of 2010): Placement Agent Lobbyist Registration & Contingent-Fee Ban",
+          "publisher": "California Legislative Information",
+          "date": "2010-08-31",
+          "report_id": "AB 1743",
+          "url": "https://www.leginfo.ca.gov/pub/09-10/bill/asm/ab_1701-1750/ab_1743_cfa_20100831_155535_asm_floor.html"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-HIST-02",
+      "name": "Leland Yee",
+      "role": "Former California State Senator (District 8, San Francisco/San Mateo, 2006–2014) & 2014 Secretary of State Candidate",
+      "party": "Democrat",
+      "jurisdiction": "San Francisco / Statewide / Federal (U.S. District Court, Northern District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Pleaded guilty July 1, 2015 to federal RICO conspiracy; sentenced Feb. 24, 2016 by Judge Charles R. Breyer to 60 months (5 years) federal prison, $20,000 fine, 3 years supervised release, and forfeiture.",
+      "amount_usd": 68000,
+      "amount_display": "$68,000+ in campaign-debt bribes & undercover payoffs (plus brokered $500K–$2.5M international arms-trafficking conspiracy)",
+      "date": "2016-02-24",
+      "summary": "Caught in a multi-year FBI undercover investigation alongside Chinatown organized-crime figure Raymond 'Shrimp Boy' Chow and political consultant Keith Jackson, State Sen. Leland Yee admitted accepting tens of thousands of dollars in bribes disguised as campaign contributions to retire his 2011 San Francisco mayoral debt and fund his 2014 Secretary of State bid in exchange for official legislative acts (proclamations, medical-marijuana legislation, state contract introductions) and conspiring to broker automatic weapons and shoulder-fired missiles from the Philippines.",
+      "money_flow": "Undercover FBI Agents -> Political Consultant Keith Jackson & 'Leland Yee for Secretary of State 2014' / Mayoral Debt Accounts ($68,000+ cash/campaign bribes) -> Official Legislative Acts & International Arms-Trafficking Introductions -> Leland Yee.",
+      "sources": [
+        {
+          "title": "DOJ USAO-NDCA: Former State Senator Leland Yee Sentenced to Five Years' Imprisonment on Racketeering Conspiracy Charges",
+          "publisher": "U.S. Department of Justice (USAO-NDCA)",
+          "date": "2016-02-24",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/former-state-senator-leland-yee-sentenced-five-years-imprisonment-racketeering"
+        },
+        {
+          "title": "DOJ USAO-NDCA: Former State Senator Leland Yee and Three Others Plead Guilty to Racketeering Conspiracy",
+          "publisher": "U.S. Department of Justice (USAO-NDCA)",
+          "date": "2015-07-01",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/former-state-senator-leland-yee-and-three-others-plead-guilty-racketeering"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-HIST-03",
+      "name": "Ronald 'Ron' Calderon & Thomas 'Tom' Calderon",
+      "role": "Former California State Senator (District 30, Montebello, 2006–2014) & Former California State Assemblyman / Political Consultant",
+      "party": "Democrat",
+      "jurisdiction": "Los Angeles County / Statewide / Federal (U.S. District Court, Central District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Ron Calderon pleaded guilty June 2016 to honest-services mail fraud and was sentenced Oct. 22, 2016 to 42 months federal prison; Tom Calderon pleaded guilty June 2016 to money laundering and was sentenced Sept. 13, 2016 to 12 months federal prison.",
+      "amount_usd": 150000,
+      "amount_display": ">$150,000 in bribes (from Pacific Hospital owner Michael Drobot & undercover FBI film-studio front)",
+      "date": "2016-10-22",
+      "summary": "Former State Sen. Ron Calderon admitted accepting over $150,000 in bribes from two sources: (1) Pacific Hospital of Long Beach owner Michael Drobot (architect of the $580M–$950M Operation Spinal Cap kickback ring), who paid Calderon's son $30,000 for sham summer jobs and provided luxury trips in exchange for opposing SB 863 and defending California's spinal-hardware pass-through law; and (2) undercover FBI agents posing as independent film executives seeking expansion of California's film tax credit. His brother, former Assemblyman Tom Calderon, laundered bribe payments through his political consulting firm and nonprofit.",
+      "money_flow": "Michael Drobot (Pacific Hospital) & Undercover FBI Front -> Tom Calderon Consulting Firm / Nonprofit & Sham Summer Jobs for Ron Calderon's Son ($150,000+ total) -> Official Legislative Votes (SB 863 opposition, SB 896, film tax credit) -> Ron Calderon.",
+      "sources": [
+        {
+          "title": "DOJ USAO-CDCA: Former State Senator Ronald Calderon Sentenced to 42 Months in Federal Prison for Receiving Over $150,000 in Bribes",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2016-10-22",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/former-state-senator-ronald-calderon-sentenced-42-months-federal-prison-receiving-over"
+        },
+        {
+          "title": "DOJ USAO-CDCA: Former State Assemblyman Tom Calderon Sentenced to Federal Prison for Laundering Bribe Payments",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2016-09-13",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/former-state-assemblyman-tom-calderon-sentenced-federal-prison-laundering-bribe"
+        },
+        {
+          "title": "DOJ USAO-CDCA: California State Senator Ronald Calderon Charged With Taking Bribes in Exchange for Official Acts",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2014-02-21",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/california-state-senator-ronald-calderon-charged-taking-bribes-exchange-official-acts"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-HIST-04",
+      "name": "Randy 'Duke' Cunningham",
+      "role": "Former U.S. Representative (California's 50th Congressional District, San Diego, 1991–2005; House Defense Appropriations Subcommittee)",
+      "party": "Republican",
+      "jurisdiction": "San Diego County / Federal (U.S. District Court, Southern District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Resigned Nov. 28, 2005 after pleading guilty to conspiracy to commit bribery, mail/wire fraud, and tax evasion (Docket 05CR2137-LAB); sentenced March 3, 2006 to 100 months (8 years, 4 months) federal prison, $1,804,031.50 restitution, and $1,851,508 forfeiture. Completed prison term June 2013; granted conditional presidential pardon Jan. 2021.",
+      "amount_usd": 2400000,
+      "amount_display": ">$2.4M in defense-contractor bribes ($1.80M restitution + $1.85M forfeiture; tens of millions in steered defense earmarks)",
+      "date": "2006-03-03",
+      "summary": "In one of the largest congressional bribery scandals in U.S. history, San Diego Republican Rep. Randy 'Duke' Cunningham admitted using his seat on the House Defense Appropriations Subcommittee to steer tens of millions of dollars in federal defense and intelligence contracts to defense contractors Mitchell Wade (MZM Inc.) and Brent Wilkes (ADCS Inc.) in exchange for at least $2.4 million in cash, an inflated $1.675M buyout of his Del Mar home, a Rancho Santa Fe mansion, a yacht ('Duke-Stir'), Rolls-Royce, and antique furnishings. Wade and Wilkes were also convicted in federal court.",
+      "money_flow": "Federal Defense Appropriations Earmarks (tens of millions) -> Defense Contractors MZM Inc. (Mitchell Wade) & ADCS Inc. (Brent Wilkes) -> $2.4M+ in Real Estate Purchases, Yacht, Cash, Antiques & Luxury Goods -> Rep. Randy 'Duke' Cunningham.",
+      "sources": [
+        {
+          "title": "U.S. Department of Justice Pardon Record: Executive Grant of Clemency Confirming Conviction, 100-Month Sentence, $1,804,031.50 Restitution & $1,851,508 Forfeiture (05CR2137-LAB)",
+          "publisher": "U.S. Department of Justice (Office of the Pardon Attorney)",
+          "date": "2021-01-20",
+          "report_id": "05CR2137-LAB",
+          "url": "https://www.justice.gov/pardon/media/1117786/dl?inline="
+        },
+        {
+          "title": "CNN: Former GOP Congressman Randy 'Duke' Cunningham Sentenced to 8 Years, 4 Months for $2.4M Bribery Scheme",
+          "publisher": "CNN",
+          "date": "2006-03-03",
+          "report_id": "",
+          "url": "https://www.cnn.com/2006/LAW/03/03/cunningham.sentenced/"
+        },
+        {
+          "title": "Washington Post: Defense Contractor Brent Wilkes Found Guilty on All Counts in Cunningham Bribery Case",
+          "publisher": "The Washington Post",
+          "date": "2007-11-06",
+          "report_id": "",
+          "url": "https://www.washingtonpost.com/archive/national/2007/11/06/contractor-in-cunningham-case-found-guilty-on-all-counts/d05cacf7-4754-411e-b865-ad73093e3fc0/"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-HIST-05",
+      "name": "Robert Rizzo & Angela Spaccia (City of Bell)",
+      "role": "Former City Manager & Assistant City Manager, City of Bell (Los Angeles County)",
+      "party": "Nonpartisan / Appointed",
+      "jurisdiction": "Los Angeles County Superior Court & U.S. District Court (CDCA)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Rizzo pleaded no contest to 69 state felonies and guilty to federal tax fraud; sentenced Apr. 16, 2014 to 12 years state prison, 33 months concurrent federal prison, and $8.845M restitution. Spaccia was convicted Dec. 2013 and sentenced Apr. 10, 2014 to 11 years 8 months prison and $8.2M restitution (several counts later reversed on appeal in 2017; conspiracy conviction & restitution litigated).",
+      "amount_usd": 8845000,
+      "amount_display": "$8.845M Rizzo criminal restitution ($787,637 base / ~$1.5M total pay; Spaccia $376,288 pay; $5.6M illegal taxes)",
+      "date": "2014-04-16",
+      "summary": "Bell City Manager Robert Rizzo and Assistant City Manager Angela Spaccia orchestrated an extraordinary municipal looting scheme in a low-income Southeast LA city of ~36,600 residents—concealing ~$1.5M total executive pay packages, unauthorized six-figure loans, and ~$100,000/yr council salaries behind a 2005 charter conversion and hidden employment contracts. Five Bell city council members were also convicted of misappropriating public funds. The scandal triggered California's statewide Government Compensation in California (GCC) salary portal and AB 1344 municipal transparency reforms.",
+      "money_flow": "City of Bell Taxpayers ($5.6M illegal property-tax hikes & 50% sewer-fee increases) -> City Treasury -> Concealed Executive Contracts, Unauthorized Loans & Sham Board Stipends -> Robert Rizzo ($787K–$1.5M/yr), Angela Spaccia ($376K/yr) & Bell City Council (~$100K/yr).",
+      "sources": [
+        {
+          "title": "Los Angeles Times: Bell's Robert Rizzo Sentenced to 12 Years in Prison and Nearly $9M Restitution",
+          "publisher": "Los Angeles Times",
+          "date": "2014-04-16",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/la-me-0417-rizzo-prison-20140417-story.html"
+        },
+        {
+          "title": "Los Angeles Times: Former Bell Assistant City Manager Angela Spaccia Gets 11 Years, 8 Months in Prison",
+          "publisher": "Los Angeles Times",
+          "date": "2014-04-10",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/la-me-spaccia-sentencing-20140411-story.html"
+        },
+        {
+          "title": "Los Angeles Times: Bell Scandal Appellate Update on Angela Spaccia Release & Restitution",
+          "publisher": "Los Angeles Times",
+          "date": "2017-10-23",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/lanow/la-me-bell-scandal-20171023-story.html"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-HIST-06",
+      "name": "Alan Kapanicas & Urban Logic Consultants Principals (City of Beaumont)",
+      "role": "Former Beaumont City Manager (Alan Kapanicas), Finance Director (William Aylward), and City Department Heads / Urban Logic Co-Owners (Deepak Moorjani, David Dillon, Ernest Egger)",
+      "party": "Nonpartisan / Appointed",
+      "jurisdiction": "Riverside County Superior Court & U.S. SEC (C.D. Cal.)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "All 7 charged former Beaumont officials pleaded guilty (2017–2018): Kapanicas, Aylward, Dillon, Egger, and Moorjani entered felony guilty pleas to embezzlement, misappropriation, and/or conflict of interest (receiving probation/home confinement and $11.1M+ combined restitution); Coe and Aklufi entered misdemeanor pleas. Kapanicas also settled SEC bond-fraud charges (Aug. 2017) with a $37,500 penalty and permanent municipal-bond bar.",
+      "amount_usd": 43000000,
+      "amount_display": "~$43.0M misappropriated/diverted ($36.6M TUMF fees + $6.25M unauthorized loans; $11.1M+ criminal restitution)",
+      "date": "2017-12-19",
+      "summary": "Longtime Beaumont City Manager Alan Kapanicas and three senior city officials who simultaneously owned private firm Urban Logic Consultants (Deepak Moorjani, David Dillon, Ernest Egger) diverted nearly $43 million in municipal and regional transportation mitigation (TUMF) funds and Mello-Roos bond proceeds into self-dealing contracts and unauthorized loans to Beaumont Electric. All seven defendants entered guilty pleas in 2017–2018, with criminal restitution orders exceeding $11.1M and combined city/WRCOG third-party recoveries reaching ~$24.7M.",
+      "money_flow": "Developer TUMF Fees ($36.6M) & Mello-Roos Bond Proceeds / City Treasury ($6.25M Beaumont Electric) -> Self-Dealing Contracts & Unapproved Loans -> Urban Logic Consultants (Dillon, Egger, Moorjani), Beaumont Electric & City Insiders (Kapanicas, Aylward).",
+      "sources": [
+        {
+          "title": "Los Angeles Times: Former Beaumont City Officials Plead Guilty to Felony Corruption Charges",
+          "publisher": "Los Angeles Times",
+          "date": "2017-12-19",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/lanow/la-me-ln-beaumont-corruption-20171219-story.html"
+        },
+        {
+          "title": "SEC Litigation Release LR-23920: Alan Charles Kapanicas ($37,500 Penalty & Permanent Municipal Bond Bar)",
+          "publisher": "U.S. Securities and Exchange Commission (SEC)",
+          "date": "2017-08-23",
+          "report_id": "LR-23920",
+          "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-23920"
+        },
+        {
+          "title": "SEC Press Release 2017-148: Beaumont Financing Authority & Underwriter Charged Over Bond Disclosure Failures",
+          "publisher": "U.S. Securities and Exchange Commission (SEC)",
+          "date": "2017-08-23",
+          "report_id": "2017-148",
+          "url": "https://www.sec.gov/newsroom/press-releases/2017-148"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-HIST-07",
+      "name": "Bill Postmus (San Bernardino County Colonies Settlement Case)",
+      "role": "Former San Bernardino County Board of Supervisors Chairman (2000–2006) & County Assessor (2007–2009)",
+      "party": "Republican",
+      "jurisdiction": "San Bernardino County Superior Court",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Pleaded guilty March 2011 to 10 felony counts (bribery, conspiracy, conflict of interest, misappropriation of public funds) and testified as a prosecution witness; sentenced Nov. 2018 to 3 years state prison (released Sept. 2019). IMPORTANT: Co-defendants Jeff Burum, Paul Biane, and Mark Kirk were ACQUITTED of all charges in Aug. 2017, charges against Jim Erwin were dismissed, and San Bernardino County paid $65M–$69M in 2020 to settle malicious-prosecution lawsuits.",
+      "amount_usd": 102000000,
+      "amount_display": "$102M Colonies settlement vote ($100K+ PAC bribes admitted by Postmus; co-defendants acquitted 2017; $65M–$69M county civil payout 2020)",
+      "date": "2018-11-19",
+      "summary": "Former San Bernardino County Supervisor Chairman and Assessor Bill Postmus pleaded guilty in March 2011 to 10 felony corruption counts tied to accepting secret political-action-committee payments to support a controversial $102 million county flood-control settlement with developer Colonies Partners in November 2006, as well as running a political-patronage 'ghost employee' operation inside the Assessor's Office. While Postmus's felony convictions stood (sentenced to 3 years prison in Nov. 2018), juries in August 2017 acquitted co-defendants Jeff Burum, former Supervisor Paul Biane, and former chief of staff Mark Kirk on all counts, prosecutors dropped charges against Jim Erwin, and San Bernardino County ultimately paid $65M–$69M in 2020 to settle malicious-prosecution claims.",
+      "money_flow": "San Bernardino County Treasury ($102M Nov. 2006 flood-control settlement) -> Colonies Partners LLC -> Alleged PAC transfers ($100K+ admitted by Postmus in his 2011 plea; criminal allegations against Burum, Biane, Kirk & Erwin rejected by jury acquittals/dismissals in 2017).",
+      "sources": [
+        {
+          "title": "InsuranceNewsNet / San Bernardino Sun: Complete Legal History of Colonies $102M Settlement, Postmus 2011 Guilty Plea, 2017 Acquittals & 2020 $69M Malicious-Prosecution Payout",
+          "publisher": "InsuranceNewsNet (syndicating San Bernardino Sun)",
+          "date": "2022-09-15",
+          "report_id": "",
+          "url": "https://insurancenewsnet.com/oarticle/insurance-firm-doesnt-want-to-pay-for-san-bernardino-countys-settlement-with-colonies-developer"
+        },
+        {
+          "title": "San Bernardino County Sentinel: Bill Postmus Sentenced to 3 Years in State Prison",
+          "publisher": "San Bernardino County Sentinel",
+          "date": "2018-11-19",
+          "report_id": "",
+          "url": "https://sbcsentinel.com/2018/11/bill-postmus-once-countys-most-dominant-politician-nets-3-year-sentence/"
+        },
+        {
+          "title": "San Bernardino County Sentinel: Three of Four Co-Defendants in Colonies Trial Acquitted on All Charges",
+          "publisher": "San Bernardino County Sentinel",
+          "date": "2017-09-03",
+          "report_id": "",
+          "url": "https://sbcsentinel.com/2017/09/three-of-four-defendants-in-colonies-case-acquitted-on-all-charges/"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-HIST-08",
+      "name": "Sweetwater Union HSD Officials & Contractors (Jesus Gandara, Pearl Quinones, Greg Sandoval, Arlie Ricasa, Henry Amigable)",
+      "role": "Former Superintendent, Elected School Board Trustees & Construction Contractors, Sweetwater Union High School District (San Diego County)",
+      "party": "Nonpartisan / Local Elected",
+      "jurisdiction": "San Diego County Superior Court",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Multiple guilty pleas & sentencings (2012–2014): Supt. Jesus Gandara (felony conspiracy, 220 days jail + 3 yrs probation, June 27, 2014); Trustee Pearl Quinones (felony conspiracy, 90 days custody, Apr. 28, 2014); Trustee Greg Sandoval (felony conspiracy); Trustees Arlie Ricasa, Jim Cartmill, Bertha Lopez & contractor exec Henry Amigable (misdemeanor gift/influence pleas).",
+      "amount_usd": 644000000,
+      "amount_display": "$644M Prop O school bond program (tens of thousands in unreported contractor meals, tickets & trips; 15 indicted across 3 districts)",
+      "date": "2014-06-27",
+      "summary": "In San Diego County's widest local public-corruption prosecution, District Attorney Bonnie Dumanis indicted 15 school officials and construction executives across Sweetwater Union HSD, San Ysidro SD, and Southwestern College over a systemic 'pay-to-play' culture tied to Sweetwater's $644 million Proposition O construction bond. Former Superintendent Jesus Gandara and trustees Pearl Quinones and Greg Sandoval pleaded guilty to felony conspiracy; trustees Arlie Ricasa, Jim Cartmill, and Bertha Lopez and construction manager Henry Amigable pleaded guilty to misdemeanor gift-limit and influence offenses. Sweetwater later sued Gilbane Building Co. and SGI to void tainted bond contracts.",
+      "money_flow": "Construction Contractors (Gilbane, SGI, BCA Architects via execs Henry Amigable & Paul Bunton) -> Unreported Luxury Meals, Lakers/Rose Bowl Tickets, Napa Trips & Favors -> Sweetwater Superintendent & Trustees -> Multimillion-Dollar Prop O ($644M) Bond Contracts.",
+      "sources": [
+        {
+          "title": "KPBS: Former Sweetwater Superintendent Jesus Gandara Sentenced to 220 Days in Jail in 'Pay-To-Play' Corruption Probe",
+          "publisher": "KPBS Public Media",
+          "date": "2014-06-27",
+          "report_id": "",
+          "url": "https://www.kpbs.org/news/2014/06/27/former-sweetwater-superintendent-sentenced-jail-pa"
+        },
+        {
+          "title": "KPBS: Former Sweetwater Superintendent and Board Member Greg Sandoval Plead Guilty to Felony Conspiracy",
+          "publisher": "KPBS Public Media",
+          "date": "2014-04-04",
+          "report_id": "",
+          "url": "https://www.kpbs.org/news/education/2014/04/04/former-sweetwater-union-high-school-district-super"
+        },
+        {
+          "title": "Times of San Diego: Former Sweetwater Trustee Pearl Quinones Sentenced to 90 Days Custody",
+          "publisher": "Times of San Diego",
+          "date": "2014-04-28",
+          "report_id": "",
+          "url": "https://timesofsandiego.com/crime/2014/04/28/quinones-sentenced-90-days-custody-part-sweetwater-corruption-case/"
+        },
+        {
+          "title": "California Court of Appeal: Sweetwater Union School Dist. v. Gilbane Building Co. (D067383)",
+          "publisher": "California Courts of Appeal (via Justia)",
+          "date": "2016-02-24",
+          "report_id": "D067383",
+          "url": "https://law.justia.com/cases/california/court-of-appeal/2016/d067383.html"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Report 2001-009: California Energy Markets: Pressures Have Eased, but Cost Risks Remain ($42.6B DWR Contract Portfolio)",
+      "publisher": "California State Auditor",
+      "date": "2001-12-20",
+      "report_id": "2001-009",
+      "url": "https://information.auditor.ca.gov/reports/summary/2001-009"
+    },
+    {
+      "title": "Attorney General Lockyer Announces $460 Million Settlement with Reliant ($5.29B Across 11 Settlements)",
+      "publisher": "California Office of the Attorney General",
+      "date": "2005-08-15",
+      "report_id": "",
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-lockyer-announces-460-million-settlement-reliant-resolve-energy"
+    },
+    {
+      "title": "Attorney General Lockyer Announces $15.5 Million Settlement with El Paso Electric Over Enron Market Collusion",
+      "publisher": "California Office of the Attorney General",
+      "date": "2003-02-13",
+      "report_id": "",
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-lockyer-announces-155-million-settlement-el-paso-electric"
+    },
+    {
+      "title": "Examining Enron: Developments Regarding Electricity Market Manipulation in California (Senate Hearing 107-84039)",
+      "publisher": "U.S. Government Publishing Office (GovInfo)",
+      "date": "2002-05-15",
+      "report_id": "S. Hrg. 107-84039",
+      "url": "https://www.govinfo.gov/content/pkg/CHRG-107shrg84039/html/CHRG-107shrg84039.htm"
+    },
+    {
+      "title": "2000-2001 Energy Crisis Cost California $45 Billion, Institute (PPIC) Says",
+      "publisher": "Natural Gas Intelligence (reporting PPIC Jan. 2003 study)",
+      "date": "2003-01-20",
+      "report_id": "",
+      "url": "https://naturalgasintel.com/news/2000-2001-energy-crisis-cost-california-45-billion-institute-says/"
+    },
+    {
+      "title": "California SB 506 (Chaptered 2019): Energy Crisis Litigation & AG Ratepayer Recovery Authority",
+      "publisher": "California Legislature / LegiScan",
+      "date": "2019-09-06",
+      "report_id": "SB 506",
+      "url": "https://legiscan.com/CA/text/SB506/2019"
+    },
+    {
+      "title": "DOJ USAO-CDCA: O.C. Surgeon Sentenced to Over 2 Years in Prison (Confirming 24 Convictions & Drobot 63-Month Sentence)",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2023-07-14",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/oc-surgeon-sentenced-over-2-years-prison-accepting-over-300000-illicit-payments"
+    },
+    {
+      "title": "DOJ USAO-CDCA: Surgeon Sentenced to 5 Years in Prison for Accepting $3.3 Million in Illicit Payments at Pacific Hospital",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2022-12-09",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/surgeon-sentenced-5-years-prison-accepting-33-million-illicit-payments-perform-spinal"
+    },
+    {
+      "title": "DOJ USAO-CDCA: Additional Doctors Charged in Massive Kickback Scheme ($500M+ in Final Five Years)",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2018-06-14",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/additional-doctors-charged-massive-kickback-scheme-related-spinal-surgeries-long-beach"
+    },
+    {
+      "title": "DOJ USAO-CDCA: 9 New Defendants Charged in Operation 'Spinal Cap' National Healthcare Fraud Sweep",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2018-06-28",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/part-national-healthcare-fraud-sweep-los-angeles-based-prosecutors-filed-16-cases"
+    },
+    {
+      "title": "CBS News: Whistleblowers Expose Billion-Dollar Back Surgery Scam ($950M+ Cumulative DOJ Estimate)",
+      "publisher": "CBS News",
+      "date": "2019-06-22",
+      "report_id": "",
+      "url": "https://www.cbsnews.com/news/whistleblowers-expose-billion-dollar-back-surgery-scam/"
+    },
+    {
+      "title": "Los Angeles Times: Bell's Robert Rizzo Sentenced to 12 Years in Prison and Ordered to Pay Nearly $9M Restitution",
+      "publisher": "Los Angeles Times",
+      "date": "2014-04-16",
+      "report_id": "",
+      "url": "https://www.latimes.com/local/la-me-0417-rizzo-prison-20140417-story.html"
+    },
+    {
+      "title": "Los Angeles Times: Former Bell Second-in-Command Angela Spaccia Gets 11 Years 8 Months in Prison",
+      "publisher": "Los Angeles Times",
+      "date": "2014-04-10",
+      "report_id": "",
+      "url": "https://www.latimes.com/local/la-me-spaccia-sentencing-20140411-story.html"
+    },
+    {
+      "title": "Los Angeles Times: Bell Scandal Appellate Update on Angela Spaccia Release & Restitution",
+      "publisher": "Los Angeles Times",
+      "date": "2017-10-23",
+      "report_id": "",
+      "url": "https://www.latimes.com/local/lanow/la-me-bell-scandal-20171023-story.html"
+    },
+    {
+      "title": "CA Attorney General Law Enforcement Release: Brown Investigation of City of Bell Salaries",
+      "publisher": "California Office of the Attorney General",
+      "date": "2010-08-01",
+      "report_id": "",
+      "url": "https://oag.ca.gov/new-press-categories/law-enforcement?page=24"
+    },
+    {
+      "title": "League of California Cities: Ten Years After the Bell Scandal",
+      "publisher": "League of California Cities",
+      "date": "2020-10-01",
+      "report_id": "",
+      "url": "https://www.calcities.org/docs/default-source/annual-conference---session-materials/ten-years-after-the-bell-scandal-are-we-more-ethical.pdf?sfvrsn=21ab7d85_3"
+    },
+    {
+      "title": "Monterey County Civil Grand Jury Report: Post-Bell Public Employee Salary Disclosure Laws (SCO GCC Portal)",
+      "publisher": "Superior Court of California, County of Monterey",
+      "date": "2019-06-01",
+      "report_id": "2018-2019 CGJ",
+      "url": "https://www.monterey.courts.ca.gov/system/files/2018-2019_disclosing-public-employee-salary-data-monterey-county-report.pdf"
+    },
+    {
+      "title": "SEC Press Release 2017-148: Muni Bond Issuer (Beaumont Financing Authority) and Underwriter Charged With Disclosure Failures",
+      "publisher": "U.S. Securities and Exchange Commission (SEC)",
+      "date": "2017-08-23",
+      "report_id": "2017-148",
+      "url": "https://www.sec.gov/newsroom/press-releases/2017-148"
+    },
+    {
+      "title": "SEC Litigation Release LR-23920: Alan Charles Kapanicas ($37,500 Penalty & Permanent Municipal Bond Bar)",
+      "publisher": "U.S. Securities and Exchange Commission (SEC)",
+      "date": "2017-08-23",
+      "report_id": "LR-23920",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-23920"
+    },
+    {
+      "title": "Los Angeles Times: Former Beaumont City Officials Plead Guilty to Felony Charges",
+      "publisher": "Los Angeles Times",
+      "date": "2017-12-19",
+      "report_id": "",
+      "url": "https://www.latimes.com/local/lanow/la-me-ln-beaumont-corruption-20171219-story.html"
+    },
+    {
+      "title": "CBS Los Angeles: 7 Former Beaumont City Officials Charged in $43 Million Corruption Case",
+      "publisher": "CBS News Los Angeles",
+      "date": "2016-05-17",
+      "report_id": "",
+      "url": "https://www.cbsnews.com/losangeles/news/7-former-beaumont-city-officials-charged-in-corruption-case/"
+    },
+    {
+      "title": "Courthouse News: City of Beaumont Files Malpractice Suit Over $43M SoCal Corruption Scandal",
+      "publisher": "Courthouse News Service",
+      "date": "2017-07-05",
+      "report_id": "",
+      "url": "https://www.courthousenews.com/city-files-malpractice-suit-socal-corruption-scandal/"
+    },
+    {
+      "title": "Los Angeles Times: State Audit (Controller Betty Yee) Berates City of Industry Accounting Controls",
+      "publisher": "Los Angeles Times",
+      "date": "2016-01-28",
+      "report_id": "",
+      "url": "https://www.latimes.com/local/lanow/la-me-ln-state-audit-finds-industry-questionable-20160128-story.html"
+    },
+    {
+      "title": "Los Angeles Times: Companies Tied to City of Industry Ex-Mayor Racked Up Fortune ($326M KPMG Audit)",
+      "publisher": "Los Angeles Times",
+      "date": "2015-04-27",
+      "report_id": "",
+      "url": "https://www.latimes.com/local/california/la-me-industry-audit-20150428-story.html"
+    },
+    {
+      "title": "Los Angeles Times: City of Industry Sues Former Mayor Alleging Extensive Public Corruption",
+      "publisher": "Los Angeles Times",
+      "date": "2015-05-29",
+      "report_id": "",
+      "url": "https://www.latimes.com/local/lanow/la-me-ln-industry-sues-perez-20150528-story.html"
+    },
+    {
+      "title": "CBS Los Angeles: State Controller Betty Yee Launches Probe of City of Industry Finances",
+      "publisher": "CBS News Los Angeles",
+      "date": "2015-05-07",
+      "report_id": "",
+      "url": "https://www.cbsnews.com/losangeles/news/state-controller-to-probe-city-of-industry-finances-over-significant-discrepancies/"
+    },
+    {
+      "title": "Report 2015-102 Summary: Central Basin Municipal Water District",
+      "publisher": "California State Auditor",
+      "date": "2015-12-03",
+      "report_id": "2015-102",
+      "url": "https://information.auditor.ca.gov/reports/2015-102/summary.html"
+    },
+    {
+      "title": "Report 2015-102 Full Chapters: Central Basin Municipal Water District",
+      "publisher": "California State Auditor",
+      "date": "2015-12-03",
+      "report_id": "2015-102",
+      "url": "https://information.auditor.ca.gov/reports/2015-102/chapters.html"
+    },
+    {
+      "title": "Report 2015-102 Agency Response: Central Basin Municipal Water District",
+      "publisher": "California State Auditor",
+      "date": "2015-12-03",
+      "report_id": "2015-102",
+      "url": "https://information.auditor.ca.gov/reports/2015-102/responses.html"
+    },
+    {
+      "title": "SB 953 (Enrolled, Aug. 26, 2016): Central Basin Municipal Water District Governance & 2/3 Vote Mandate",
+      "publisher": "California Legislative Information",
+      "date": "2016-08-26",
+      "report_id": "SB 953",
+      "url": "https://www.leginfo.ca.gov/pub/15-16/bill/sen/sb_0951-1000/sb_953_bill_20160826_enrolled.htm"
+    },
+    {
+      "title": "Commission on State Mandates Decision 17-TC-02: Central Basin Municipal Water District Governance Reform (AB 1794)",
+      "publisher": "California Commission on State Mandates",
+      "date": "2019-03-22",
+      "report_id": "17-TC-02",
+      "url": "https://www.csm.ca.gov/matters/17-TC-02/doc12.pdf"
+    },
+    {
+      "title": "KPBS: Former Sweetwater Superintendent Jesus Gandara Sentenced to 220 Days in Jail",
+      "publisher": "KPBS Public Media",
+      "date": "2014-06-27",
+      "report_id": "",
+      "url": "https://www.kpbs.org/news/2014/06/27/former-sweetwater-superintendent-sentenced-jail-pa"
+    },
+    {
+      "title": "KPBS: Former Sweetwater Superintendent and Board Member Greg Sandoval Plead Guilty to Felony Conspiracy",
+      "publisher": "KPBS Public Media",
+      "date": "2014-04-04",
+      "report_id": "",
+      "url": "https://www.kpbs.org/news/education/2014/04/04/former-sweetwater-union-high-school-district-super"
+    },
+    {
+      "title": "Times of San Diego: Former Sweetwater Trustee Pearl Quinones Sentenced to 90 Days Custody",
+      "publisher": "Times of San Diego",
+      "date": "2014-04-28",
+      "report_id": "",
+      "url": "https://timesofsandiego.com/crime/2014/04/28/quinones-sentenced-90-days-custody-part-sweetwater-corruption-case/"
+    },
+    {
+      "title": "San Diego County News Center: Charges in $644M Proposition O Sweetwater Corruption Case",
+      "publisher": "County of San Diego Communications Office",
+      "date": "2012-01-13",
+      "report_id": "",
+      "url": "https://www.countynewscenter.com/not-guilty-pleas-entered-corruption-case/"
+    },
+    {
+      "title": "California Court of Appeal: Sweetwater Union School Dist. v. Gilbane Building Co. (D067383)",
+      "publisher": "California Courts of Appeal (via Justia)",
+      "date": "2016-02-24",
+      "report_id": "D067383",
+      "url": "https://law.justia.com/cases/california/court-of-appeal/2016/d067383.html"
+    },
+    {
+      "title": "The Pulitzer Prizes (2015 Local Reporting): Daily Breeze Investigation of Centinela Valley",
+      "publisher": "The Pulitzer Prizes",
+      "date": "2015-04-20",
+      "report_id": "",
+      "url": "https://www.pulitzer.org/winners/rob-kuznia-rebecca-kimitch-and-frank-suraci"
+    },
+    {
+      "title": "LAist: Superintendent of Tiny Centinela Valley District Fired Over $663,000 Pay Controversy",
+      "publisher": "LAist (KPCC)",
+      "date": "2014-07-08",
+      "report_id": "",
+      "url": "https://laist.com/news/superintendent-of-tiny-school-dist"
+    },
+    {
+      "title": "Courthouse News: Disgraced LA County Assessor John Noguez Finally Sees Day in Court (2026 Jury Trial)",
+      "publisher": "Courthouse News Service",
+      "date": "2026-04-27",
+      "report_id": "",
+      "url": "https://www.courthousenews.com/disgraced-la-county-assessor-john-noguez-finally-sees-day-in-court/"
+    },
+    {
+      "title": "Los Angeles Times: L.A. County DA Refiles Public Corruption Charges Against Former Assessor John Noguez",
+      "publisher": "Los Angeles Times",
+      "date": "2020-07-28",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2020-07-28/l-a-county-district-attorney-refiles-public-corruption-charges-against-former-assessor-noguez-others"
+    },
+    {
+      "title": "Los Angeles Times: Corruption Case Turns Chaotic After Judge's Change of Heart on Salari $9M Plea Deal",
+      "publisher": "Los Angeles Times",
+      "date": "2023-01-13",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2023-01-13/corruption-case-chaos-judge-change-of-heart"
+    },
+    {
+      "title": "Los Angeles Times: New Corruption Charges Filed Against Noguez ($185,000 Alleged Bribes)",
+      "publisher": "Los Angeles Times",
+      "date": "2013-04-23",
+      "report_id": "",
+      "url": "https://www.latimes.com/local/la-xpm-2013-apr-23-la-me-assessor-20130424-story.html"
+    },
+    {
+      "title": "DOJ USAO-NDCA: Former CalPERS CEO Sentenced to 54 Months' Imprisonment for Role in Corruption Conspiracy",
+      "publisher": "U.S. Department of Justice (USAO-NDCA)",
+      "date": "2016-05-31",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-ndca/pr/former-calpers-ceo-sentenced-54-months-imprisonment-role-corruption-conspiracy"
+    },
+    {
+      "title": "SEC Press Release 2012-73: SEC Charges Former CalPERS CEO and Friend With Falsifying Letters in $20 Million Placement Agent Fee Scheme",
+      "publisher": "U.S. Securities and Exchange Commission (SEC)",
+      "date": "2012-04-23",
+      "report_id": "2012-73",
+      "url": "https://www.sec.gov/newsroom/press-releases/2012-2012-73htm"
+    },
+    {
+      "title": "AB 1743 (Hernandez, Chapter 668, Statutes of 2010): Placement Agent Lobbyist Registration & Contingent-Fee Ban",
+      "publisher": "California Legislative Information",
+      "date": "2010-08-31",
+      "report_id": "AB 1743",
+      "url": "https://www.leginfo.ca.gov/pub/09-10/bill/asm/ab_1701-1750/ab_1743_cfa_20100831_155535_asm_floor.html"
+    },
+    {
+      "title": "DOJ USAO-NDCA: Former State Senator Leland Yee Sentenced to Five Years' Imprisonment on Racketeering Conspiracy Charges",
+      "publisher": "U.S. Department of Justice (USAO-NDCA)",
+      "date": "2016-02-24",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-ndca/pr/former-state-senator-leland-yee-sentenced-five-years-imprisonment-racketeering"
+    },
+    {
+      "title": "DOJ USAO-NDCA: Former State Senator Leland Yee and Three Others Plead Guilty to Racketeering Conspiracy",
+      "publisher": "U.S. Department of Justice (USAO-NDCA)",
+      "date": "2015-07-01",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-ndca/pr/former-state-senator-leland-yee-and-three-others-plead-guilty-racketeering"
+    },
+    {
+      "title": "DOJ USAO-CDCA: Former State Senator Ronald Calderon Sentenced to 42 Months in Federal Prison for Receiving Over $150,000 in Bribes",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2016-10-22",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/former-state-senator-ronald-calderon-sentenced-42-months-federal-prison-receiving-over"
+    },
+    {
+      "title": "DOJ USAO-CDCA: Former State Assemblyman Tom Calderon Sentenced to Federal Prison for Laundering Bribe Payments",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2016-09-13",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/former-state-assemblyman-tom-calderon-sentenced-federal-prison-laundering-bribe"
+    },
+    {
+      "title": "DOJ USAO-CDCA: California State Senator Ronald Calderon Charged With Taking Bribes in Exchange for Official Acts",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2014-02-21",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/california-state-senator-ronald-calderon-charged-taking-bribes-exchange-official-acts"
+    },
+    {
+      "title": "U.S. Department of Justice Pardon Record: Randy 'Duke' Cunningham Conviction & Sentencing Record (05CR2137-LAB)",
+      "publisher": "U.S. Department of Justice (Office of the Pardon Attorney)",
+      "date": "2021-01-20",
+      "report_id": "05CR2137-LAB",
+      "url": "https://www.justice.gov/pardon/media/1117786/dl?inline="
+    },
+    {
+      "title": "CNN: Former GOP Congressman Randy 'Duke' Cunningham Sentenced to 8 Years, 4 Months for $2.4M Bribery Scheme",
+      "publisher": "CNN",
+      "date": "2006-03-03",
+      "report_id": "",
+      "url": "https://www.cnn.com/2006/LAW/03/03/cunningham.sentenced/"
+    },
+    {
+      "title": "Washington Post: Defense Contractor Brent Wilkes Found Guilty on All Counts in Cunningham Bribery Case",
+      "publisher": "The Washington Post",
+      "date": "2007-11-06",
+      "report_id": "",
+      "url": "https://www.washingtonpost.com/archive/national/2007/11/06/contractor-in-cunningham-case-found-guilty-on-all-counts/d05cacf7-4754-411e-b865-ad73093e3fc0/"
+    },
+    {
+      "title": "InsuranceNewsNet / San Bernardino Sun: Complete Legal History of Colonies $102M Settlement, Postmus Plea, 2017 Acquittals & 2020 $69M Payout",
+      "publisher": "InsuranceNewsNet (syndicating San Bernardino Sun)",
+      "date": "2022-09-15",
+      "report_id": "",
+      "url": "https://insurancenewsnet.com/oarticle/insurance-firm-doesnt-want-to-pay-for-san-bernardino-countys-settlement-with-colonies-developer"
+    },
+    {
+      "title": "San Bernardino County Sentinel: Bill Postmus Sentenced to 3 Years in State Prison",
+      "publisher": "San Bernardino County Sentinel",
+      "date": "2018-11-19",
+      "report_id": "",
+      "url": "https://sbcsentinel.com/2018/11/bill-postmus-once-countys-most-dominant-politician-nets-3-year-sentence/"
+    },
+    {
+      "title": "San Bernardino County Sentinel: Three of Four Co-Defendants in Colonies Trial Acquitted on All Charges",
+      "publisher": "San Bernardino County Sentinel",
+      "date": "2017-09-03",
+      "report_id": "",
+      "url": "https://sbcsentinel.com/2017/09/three-of-four-defendants-in-colonies-case-acquitted-on-all-charges/"
+    }
+  ]
+}

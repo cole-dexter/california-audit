@@ -1,0 +1,1605 @@
+{
+  "metadata": {
+    "title": "California 26-Year Longitudinal Forensic Analysis (2000–2026)",
+    "as_of_date": "2026-12-23",
+    "generated_at_utc": "2026-12-23T13:27:45Z",
+    "generator_script": "scripts/forensic_longitudinal_2000_2026.py",
+    "fiscal_years_covered": "FY 2000-01 through FY 2026-27 (27 fiscal years)",
+    "counts": {
+      "headline_discoveries": 6,
+      "historical_budget_years": 27,
+      "failure_playbook_archetypes": 6,
+      "failure_playbook_cases_classified": 58,
+      "local_high_risk_watchlist_entities": 12,
+      "new_timeline_events_2000_2017": 18,
+      "sources": 28
+    }
+  },
+  "headline_discoveries": [
+    {
+      "id": "disc-26yr-budget-tripling",
+      "title": "26-Year Budget Scale Expansion: General Fund +222% ($78.1B -> $251.5B) Amid High Capital-Gains Volatility",
+      "metric_display": "+222.0% GF / +264.8% State Funds (FY 00-01 to FY 26-27)",
+      "finding": "Across 27 fiscal years (FY 2000-01 to FY 2026-27), California's General Fund grew 222.0% (4.6% CAGR) from $78.1B to $251.5B, while Total State Funds rose 264.8% ($96.4B to $351.7B) and All Funds incl. Federal rose 268.6%. Annual General Fund spending volatility averaged a 11.46% standard deviation — swinging from -11.75% (2008-09) to +46.68% (2021-22).",
+      "source_short": "CA DOF Chart A & Chart B (July 2026) / LAO"
+    },
+    {
+      "id": "disc-boom-time-oversight-lag",
+      "title": "The 'Boom-Time Oversight Lag': Every Revenue Windfall or Crisis Surge Preceded Major Audit Scandals by 1-3 Years",
+      "metric_display": "3 Boom-Bust Cycles -> 1-3 Yr Audit Exposure Lag",
+      "finding": "Mapping 27 fiscal years against 50 chronologically dated audit and enforcement milestones reveals a recurring structural pattern: rapid emergency or windfall spending (2000-01 dot-com/energy, 2005-07 housing boom, 2020-22 pandemic/capital-gains surge) consistently outstrips internal controls, producing peak State Auditor and DOJ exposures 1 to 3 years later (2001-02 DWR/Oracle, 2008-12 bankruptcies/Bell/CCMS, 2021-24 EDD/COVID no-bid/homelessness).",
+      "source_short": "DOF Chart B + CSA Reports 2001-009 through 2025-605"
+    },
+    {
+      "id": "disc-repeat-failure-playbooks",
+      "title": "Six Structural Failure Playbooks Explain 58 Major California Audits Across Both Parties (2000-2026)",
+      "metric_display": "58 Cases Across 6 Archetypes",
+      "finding": "Categorizing 58 non-subset California audit/enforcement cases from 2000-2026 shows that 'Weak Pre-Payment Verification & Self-Certification' (15 cases, 25.9%) and 'Municipal / School Bond Pay-to-Play, Governance Capture & Self-Dealing' (12 cases, 20.7%) lead the 26-year record, followed by Legacy IT Scope Creep and Deferred Infrastructure Maintenance — demonstrating bipartisan, structural institutional vulnerabilities rather than single-administration anomalies.",
+      "source_short": "Longitudinal Synthesis of CSA, LAO, DOJ & SEC Records"
+    },
+    {
+      "id": "disc-local-high-risk-divergence",
+      "title": "CSA Local High-Risk Program: 60% Exit Rate (6 of 10 Cities) Proves Structured Oversight Works, While 4 Cities Remain Trapped",
+      "metric_display": "6 Removed vs. 4 Retained (Compton, Lindsay, Montebello, West Covina)",
+      "finding": "California's 482 cities and ~3,000 special districts operate largely outside statewide headlines, yet CSA's Local High-Risk follow-ups (2024-801 & 2025-801) show clear accountability results: 6 of 10 audited cities (Blythe, El Cerrito, Lynwood, San Gabriel, Calexico, Richmond) exited High-Risk status after implementing reserve policies and recovery plans, while Compton (#1 risk since 2019), Lindsay ($6.3M Prop 218 loan forgiveness), Montebello, and West Covina remain High-Risk.",
+      "source_short": "CA State Auditor Reports 2024-801 & 2025-801"
+    },
+    {
+      "id": "disc-industrial-enclave-and-special-district-capture",
+      "title": "Low-Population Enclaves & Independent Special Districts Show Disproportionate Governance Capture",
+      "metric_display": "Vernon (112 residents), Industry (~400), Central Basin MWD (2M+ served)",
+      "finding": "Under-reported audits of Vernon (CSA 2011-131: 21 of 25 service contracts flawed), City of Industry (SCO 2016: $27M undocumented Zerep/IMC payments), Beaumont ($43M Urban Logic embezzlement), and Central Basin MWD (CSA 2015-102: secret $2.75M legal trust) demonstrate that tiny voter bases and obscure special-district boards face acute contracting capture without state statutory intervention.",
+      "source_short": "CSA 2011-131, CSA 2015-102, SCO 2016, Riverside DA"
+    },
+    {
+      "id": "disc-upfront-controls-vs-pay-and-chase",
+      "title": "Empirical Reform Scoreboard: Preventive Constitutional & Hardware Controls Outperform Post-Hoc Audits",
+      "metric_display": "Prop 2 ($23.3B BSA peak) & EBT Chip Cards (-83% theft)",
+      "finding": "Across 26 years, California's highest-impact accountability reforms were automatic upfront mechanisms — Prop 2's mandatory capital-gains BSA deposits (preventing a repeat of 2009 IOUs during the 2023-25 deficit), SB 1452's public recommendation tracker, and CDSS's 2025 chip-and-tap EBT cards (-83% skimming) — whereas post-hoc 'pay-and-chase' enforcement recovers only a fraction of disbursed losses.",
+      "source_short": "LAO Prop 2 Reports / CDSS 2025 / CSA SB 1452"
+    }
+  ],
+  "historical_budget_2000_2026": {
+    "fiscal_years_count": 27,
+    "span": "FY 2000-01 through FY 2026-27",
+    "summary_metrics": {
+      "gf_fy2000_01_billions": 78.1,
+      "gf_fy2026_27_billions": 251.5,
+      "gf_26yr_growth_pct": 222.0,
+      "gf_26yr_cagr_pct": 4.6,
+      "state_funds_fy2000_01_billions": 96.4,
+      "state_funds_fy2026_27_billions": 351.7,
+      "state_funds_26yr_growth_pct": 264.8,
+      "state_funds_26yr_cagr_pct": 5.1,
+      "all_funds_fy2000_01_billions": 137.7,
+      "all_funds_fy2026_27_billions": 507.5,
+      "all_funds_26yr_growth_pct": 268.6,
+      "yoy_gf_volatility_stdev_pct": 11.46,
+      "largest_single_yr_gf_jump": {
+        "fiscal_year": "2021-22",
+        "yoy_pct": 46.68,
+        "gf_billions": 196.4
+      },
+      "largest_single_yr_gf_drop": {
+        "fiscal_year": "2008-09",
+        "yoy_pct": -11.75,
+        "gf_billions": 90.9
+      }
+    },
+    "boom_bust_cycles": [
+      {
+        "cycle_id": "cycle-1-dotcom-energy",
+        "name": "Cycle 1: Dot-Com Boom, Energy Crisis & Deficit Refinancing (2000-2004)",
+        "boom_years": "FY 1999-00 to FY 2000-01",
+        "bust_years": "FY 2001-02 to FY 2003-04",
+        "gf_peak_billions": 78.1,
+        "gf_trough_billions": 76.8,
+        "sfeu_swing_billions": -12.21,
+        "oversight_lag_years": "1-2 years",
+        "boom_disbursement_trigger": "Emergency electricity market intervention (AB 1X, Jan 2001) & flush FY 2000-01 IT budgets ($95M Oracle ELA signed May 2001).",
+        "lagged_audit_exposures": [
+          "CSA 2001-009 (Dec 2001): $42.6B in rushed DWR long-term power contracts with supplier-favorable terms.",
+          "CSA 2001-128 (Apr 2002): $95M no-bid Oracle ELA projected to cost $6M-$41M more than no contract; rescinded Jul 2002.",
+          "Props 57 & 58 (Mar 2004): $15B Economic Recovery Bonds required to refinance accumulated deficit."
+        ]
+      },
+      {
+        "cycle_id": "cycle-2-housing-great-recession",
+        "name": "Cycle 2: Housing Boom & Great Recession Austerity Wave (2004-2012)",
+        "boom_years": "FY 2004-05 to FY 2007-08",
+        "bust_years": "FY 2008-09 to FY 2011-12",
+        "gf_peak_billions": 103.0,
+        "gf_trough_billions": 86.4,
+        "gf_peak_to_trough_pct": -16.1,
+        "sfeu_swing_billions": -17.46,
+        "oversight_lag_years": "2-4 years",
+        "boom_disbursement_trigger": "29.0% GF expansion ($79.8B -> $103.0B) + municipal bond/pension expansions & mega-IT starts (CCMS, MyCalPAYS, FI$Cal).",
+        "lagged_audit_exposures": [
+          "Vallejo (2008), Stockton (2012), San Bernardino (2012) & Mammoth Lakes (2012) Chapter 9 municipal bankruptcies.",
+          "City of Bell municipal salary/pension fraud exposed (Jul-Sep 2010) after years of hidden charter pay hikes.",
+          "CSA 2010-102 (Feb 2011) & CCMS $500M termination (Mar 2012); State Parks $54M reporting gap (2012-121.1); MyCalPAYS $254M termination (2013)."
+        ]
+      },
+      {
+        "cycle_id": "cycle-3-pandemic-ai-whiplash",
+        "name": "Cycle 3: Pandemic Windfall, Capital-Gains Whiplash & AI Revenue Surge (2019-2026)",
+        "boom_years": "FY 2020-21 (actuals) to FY 2022-23 (+ FY 2026-27 AI surge)",
+        "bust_years": "FY 2023-24 to FY 2025-26",
+        "gf_peak_billions": 234.4,
+        "gf_trough_billions": 211.5,
+        "gf_peak_to_trough_pct": -9.8,
+        "enacted_surplus_to_deficit_swing_billions": -152.5,
+        "oversight_lag_years": "1-3 years",
+        "boom_disbursement_trigger": "$177B pandemic UI disbursement, $3.7B+ emergency no-bid COVID contracts, and $24B FY 2018-23 homelessness expansion amid record $97.5B FY 2022-23 surplus.",
+        "lagged_audit_exposures": [
+          "CSA 2020-628.2 (Jan 2021) & EDD (Oct 2022): $20.0B-$32.6B pandemic UI fraud exposure.",
+          "CSA 2023-102.1 (Apr 2024): $24.0B homelessness allocations lacked consistent outcome data across 3 of 5 audited programs.",
+          "Alvarez & Marsal (Mar 2025) LAHSA collapse, CSA 2025-602/603/605 (Jul-Oct 2026) FI$Cal/dams/Medi-Cal High-Risk flags, and $15B+/yr structural deficit outlook (LAO Report 5214, Nov 2026)."
+        ]
+      }
+    ],
+    "series": [
+      {
+        "fiscal_year": "2000-01",
+        "start_year": 2000,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 78.1,
+        "special_funds_billions": 14.0,
+        "bond_funds_billions": 4.4,
+        "total_state_funds_billions": 96.4,
+        "federal_funds_billions": 41.3,
+        "total_all_funds_billions": 137.7,
+        "gf_revenues_billions": 71.4,
+        "sfeu_ending_billions": 1.31,
+        "dof_actual_gf_billions": 78.1,
+        "fiscal_era": "Dot-Com Bust & Energy Crisis (2000-2004)",
+        "cycle_phase": "boom",
+        "major_event_note": "Dot-com IPO/capital-gains peak (+17.4% GF jump over FY 1999-00); California Electricity Crisis erupts, leading DWR into $42.6B in emergency power contracts.",
+        "yoy_gf_pct_change": null,
+        "yoy_state_funds_pct_change": null,
+        "yoy_all_funds_pct_change": null
+      },
+      {
+        "fiscal_year": "2001-02",
+        "start_year": 2001,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 76.8,
+        "special_funds_billions": 19.4,
+        "bond_funds_billions": 3.0,
+        "total_state_funds_billions": 99.2,
+        "federal_funds_billions": 46.6,
+        "total_all_funds_billions": 145.8,
+        "gf_revenues_billions": 72.2,
+        "sfeu_ending_billions": -3.54,
+        "dof_actual_gf_billions": 76.8,
+        "fiscal_era": "Dot-Com Bust & Energy Crisis (2000-2004)",
+        "cycle_phase": "bust",
+        "major_event_note": "Dot-com revenue collapse drives SFEU to -$3.54B; CSA audits $42.6B DWR power contracts (2001-009) and $95M no-bid Oracle ELA (2001-128).",
+        "yoy_gf_pct_change": -1.66,
+        "yoy_state_funds_pct_change": 2.9,
+        "yoy_all_funds_pct_change": 5.88
+      },
+      {
+        "fiscal_year": "2002-03",
+        "start_year": 2002,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 77.5,
+        "special_funds_billions": 18.3,
+        "bond_funds_billions": 11.0,
+        "total_state_funds_billions": 106.8,
+        "federal_funds_billions": 54.7,
+        "total_all_funds_billions": 161.5,
+        "gf_revenues_billions": 80.6,
+        "sfeu_ending_billions": 0.68,
+        "dof_actual_gf_billions": 77.5,
+        "fiscal_era": "Dot-Com Bust & Energy Crisis (2000-2004)",
+        "cycle_phase": "bust",
+        "major_event_note": "Multi-billion structural deficit triggers $9.24B Economic Recovery Bond accounting offset, bond surge ($11.0B), and historic 2003 gubernatorial recall.",
+        "yoy_gf_pct_change": 0.91,
+        "yoy_state_funds_pct_change": 7.66,
+        "yoy_all_funds_pct_change": 10.77
+      },
+      {
+        "fiscal_year": "2003-04",
+        "start_year": 2003,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 78.3,
+        "special_funds_billions": 18.9,
+        "bond_funds_billions": 7.0,
+        "total_state_funds_billions": 104.2,
+        "federal_funds_billions": 52.4,
+        "total_all_funds_billions": 156.6,
+        "gf_revenues_billions": 76.8,
+        "sfeu_ending_billions": 2.85,
+        "dof_actual_gf_billions": 78.3,
+        "fiscal_era": "Dot-Com Bust & Energy Crisis (2000-2004)",
+        "cycle_phase": "bust",
+        "major_event_note": "Voters pass Props 57 & 58 (Mar 2004): $15B Economic Recovery Bonds to refinance accumulated deficit plus constitutional balanced-budget & initial BSA rules.",
+        "yoy_gf_pct_change": 1.03,
+        "yoy_state_funds_pct_change": -2.43,
+        "yoy_all_funds_pct_change": -3.03
+      },
+      {
+        "fiscal_year": "2004-05",
+        "start_year": 2004,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 79.8,
+        "special_funds_billions": 22.2,
+        "bond_funds_billions": 5.6,
+        "total_state_funds_billions": 107.6,
+        "federal_funds_billions": 52.1,
+        "total_all_funds_billions": 159.7,
+        "gf_revenues_billions": 82.2,
+        "sfeu_ending_billions": 9.11,
+        "dof_actual_gf_billions": 79.8,
+        "fiscal_era": "Housing Boom & Pre-Crash Peak (2004-2008)",
+        "cycle_phase": "recovery",
+        "major_event_note": "Housing & equity rebound lifts GF revenues +7.1% and restores SFEU to $9.11B; Bay Bridge East Span costs escalate sharply.",
+        "yoy_gf_pct_change": 1.92,
+        "yoy_state_funds_pct_change": 3.26,
+        "yoy_all_funds_pct_change": 1.98
+      },
+      {
+        "fiscal_year": "2005-06",
+        "start_year": 2005,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 91.6,
+        "special_funds_billions": 22.7,
+        "bond_funds_billions": 5.3,
+        "total_state_funds_billions": 119.6,
+        "federal_funds_billions": 53.6,
+        "total_all_funds_billions": 173.2,
+        "gf_revenues_billions": 93.4,
+        "sfeu_ending_billions": 10.07,
+        "dof_actual_gf_billions": 91.6,
+        "fiscal_era": "Housing Boom & Pre-Crash Peak (2004-2008)",
+        "cycle_phase": "boom",
+        "major_event_note": "Housing boom drives +14.8% GF expenditure surge ($91.6B) and $10.07B SFEU; FI$Cal accounting modernization planning begins.",
+        "yoy_gf_pct_change": 14.79,
+        "yoy_state_funds_pct_change": 11.15,
+        "yoy_all_funds_pct_change": 8.45
+      },
+      {
+        "fiscal_year": "2006-07",
+        "start_year": 2006,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 101.4,
+        "special_funds_billions": 22.6,
+        "bond_funds_billions": 6.0,
+        "total_state_funds_billions": 130.0,
+        "federal_funds_billions": 52.9,
+        "total_all_funds_billions": 182.9,
+        "gf_revenues_billions": 95.4,
+        "sfeu_ending_billions": 3.01,
+        "dof_actual_gf_billions": 101.4,
+        "fiscal_era": "Housing Boom & Pre-Crash Peak (2004-2008)",
+        "cycle_phase": "boom",
+        "major_event_note": "GF crosses $100B for the first time ($101.4B, +10.7%); first Prop 58 BSA transfers occur while structural spending outpaces revenue growth.",
+        "yoy_gf_pct_change": 10.7,
+        "yoy_state_funds_pct_change": 8.7,
+        "yoy_all_funds_pct_change": 5.6
+      },
+      {
+        "fiscal_year": "2007-08",
+        "start_year": 2007,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 103.0,
+        "special_funds_billions": 26.7,
+        "bond_funds_billions": 8.4,
+        "total_state_funds_billions": 138.1,
+        "federal_funds_billions": 56.2,
+        "total_all_funds_billions": 194.3,
+        "gf_revenues_billions": 102.6,
+        "sfeu_ending_billions": 1.3,
+        "dof_actual_gf_billions": 103.0,
+        "fiscal_era": "Housing Boom & Pre-Crash Peak (2004-2008)",
+        "cycle_phase": "boom",
+        "major_event_note": "Pre-crash GF peak ($103.0B); housing downturn forces $1.49B BSA clawback; City of Vallejo files Chapter 9 bankruptcy (May 2008).",
+        "yoy_gf_pct_change": 1.58,
+        "yoy_state_funds_pct_change": 6.23,
+        "yoy_all_funds_pct_change": 6.23
+      },
+      {
+        "fiscal_year": "2008-09",
+        "start_year": 2008,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 90.9,
+        "special_funds_billions": 23.8,
+        "bond_funds_billions": 7.6,
+        "total_state_funds_billions": 122.4,
+        "federal_funds_billions": 73.1,
+        "total_all_funds_billions": 195.5,
+        "gf_revenues_billions": 82.8,
+        "sfeu_ending_billions": -7.39,
+        "dof_actual_gf_billions": 90.9,
+        "fiscal_era": "Great Recession Austerity & Bankruptcies (2008-2012)",
+        "cycle_phase": "bust",
+        "major_event_note": "Great Recession slashes GF revenues -19.3% ($102.6B -> $82.8B) and SFEU to -$7.39B; voters approve Prop 1A ($9.95B HSR bond, Nov 2008); federal ARRA aid ramps up.",
+        "yoy_gf_pct_change": -11.75,
+        "yoy_state_funds_pct_change": -11.37,
+        "yoy_all_funds_pct_change": 0.62
+      },
+      {
+        "fiscal_year": "2009-10",
+        "start_year": 2009,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 87.2,
+        "special_funds_billions": 23.5,
+        "bond_funds_billions": 6.3,
+        "total_state_funds_billions": 117.0,
+        "federal_funds_billions": 89.1,
+        "total_all_funds_billions": 206.1,
+        "gf_revenues_billions": 87.0,
+        "sfeu_ending_billions": -6.11,
+        "dof_actual_gf_billions": 87.2,
+        "fiscal_era": "Great Recession Austerity & Bankruptcies (2008-2012)",
+        "cycle_phase": "bust",
+        "major_event_note": "State issues registered warrants (IOUs) and furloughs workers; federal stimulus lifts federal funds to $89.1B; City of Bell scandal breaks (Jul-Sep 2010).",
+        "yoy_gf_pct_change": -4.07,
+        "yoy_state_funds_pct_change": -4.41,
+        "yoy_all_funds_pct_change": 5.42
+      },
+      {
+        "fiscal_year": "2010-11",
+        "start_year": 2010,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 91.5,
+        "special_funds_billions": 33.4,
+        "bond_funds_billions": 6.0,
+        "total_state_funds_billions": 131.0,
+        "federal_funds_billions": 84.8,
+        "total_all_funds_billions": 215.7,
+        "gf_revenues_billions": 93.5,
+        "sfeu_ending_billions": -3.8,
+        "dof_actual_gf_billions": 91.5,
+        "fiscal_era": "Great Recession Austerity & Bankruptcies (2008-2012)",
+        "cycle_phase": "bust",
+        "major_event_note": "Continued Prop 58 BSA suspension and -$3.80B SFEU; CSA Report 2010-102 flags $1.9B lifetime risk on Court Case Management System (CCMS).",
+        "yoy_gf_pct_change": 4.93,
+        "yoy_state_funds_pct_change": 11.97,
+        "yoy_all_funds_pct_change": 4.66
+      },
+      {
+        "fiscal_year": "2011-12",
+        "start_year": 2011,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 86.4,
+        "special_funds_billions": 33.9,
+        "bond_funds_billions": 6.1,
+        "total_state_funds_billions": 126.4,
+        "federal_funds_billions": 73.1,
+        "total_all_funds_billions": 199.4,
+        "gf_revenues_billions": 87.1,
+        "sfeu_ending_billions": -2.23,
+        "dof_actual_gf_billions": 86.4,
+        "fiscal_era": "Great Recession Austerity & Bankruptcies (2008-2012)",
+        "cycle_phase": "bust",
+        "major_event_note": "GF trough ($86.4B, -16.1% below FY 2007-08 peak); Judicial Council scraps $500M CCMS (Mar 2012); Stockton & San Bernardino file Chapter 9 (Jun-Aug 2012).",
+        "yoy_gf_pct_change": -5.57,
+        "yoy_state_funds_pct_change": -3.51,
+        "yoy_all_funds_pct_change": -7.56
+      },
+      {
+        "fiscal_year": "2012-13",
+        "start_year": 2012,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 96.6,
+        "special_funds_billions": 37.7,
+        "bond_funds_billions": 6.7,
+        "total_state_funds_billions": 141.0,
+        "federal_funds_billions": 70.4,
+        "total_all_funds_billions": 211.4,
+        "gf_revenues_billions": 99.9,
+        "sfeu_ending_billions": 1.57,
+        "dof_actual_gf_billions": 96.6,
+        "fiscal_era": "Prop 30 / Prop 2 Recovery & Expansion (2012-2019)",
+        "cycle_phase": "recovery",
+        "major_event_note": "Voters pass Prop 30 temporary income/sales taxes (Nov 2012), returning SFEU to positive (+$1.57B); State Parks $54M audit (2012-121.1) & MyCalPAYS $254M termination.",
+        "yoy_gf_pct_change": 11.81,
+        "yoy_state_funds_pct_change": 11.55,
+        "yoy_all_funds_pct_change": 6.02
+      },
+      {
+        "fiscal_year": "2013-14",
+        "start_year": 2013,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 100.0,
+        "special_funds_billions": 38.3,
+        "bond_funds_billions": 4.5,
+        "total_state_funds_billions": 142.8,
+        "federal_funds_billions": 72.6,
+        "total_all_funds_billions": 215.4,
+        "gf_revenues_billions": 103.4,
+        "sfeu_ending_billions": 4.62,
+        "dof_actual_gf_billions": 100.0,
+        "fiscal_era": "Prop 30 / Prop 2 Recovery & Expansion (2012-2019)",
+        "cycle_phase": "recovery",
+        "major_event_note": "GF returns to $100B+ ($100.0B) six years after FY 2007-08 peak; Bay Bridge East Span opens at $6.5B (Sep 2013).",
+        "yoy_gf_pct_change": 3.52,
+        "yoy_state_funds_pct_change": 1.28,
+        "yoy_all_funds_pct_change": 1.89
+      },
+      {
+        "fiscal_year": "2014-15",
+        "start_year": 2014,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 113.4,
+        "special_funds_billions": 41.7,
+        "bond_funds_billions": 5.1,
+        "total_state_funds_billions": 160.3,
+        "federal_funds_billions": 90.0,
+        "total_all_funds_billions": 250.3,
+        "gf_revenues_billions": 111.8,
+        "sfeu_ending_billions": 2.48,
+        "dof_actual_gf_billions": 113.4,
+        "fiscal_era": "Prop 30 / Prop 2 Recovery & Expansion (2012-2019)",
+        "cycle_phase": "recovery",
+        "major_event_note": "Voters approve Prop 2 (Nov 2014) establishing mandatory capital-gains Rainy Day Fund (BSA) deposits & debt paydowns; ACA Medi-Cal expansion lifts federal funds +24%.",
+        "yoy_gf_pct_change": 13.4,
+        "yoy_state_funds_pct_change": 12.25,
+        "yoy_all_funds_pct_change": 16.2
+      },
+      {
+        "fiscal_year": "2015-16",
+        "start_year": 2015,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 114.5,
+        "special_funds_billions": 42.1,
+        "bond_funds_billions": 3.6,
+        "total_state_funds_billions": 160.2,
+        "federal_funds_billions": 90.7,
+        "total_all_funds_billions": 250.9,
+        "gf_revenues_billions": 115.7,
+        "sfeu_ending_billions": 3.52,
+        "dof_actual_gf_billions": 114.5,
+        "fiscal_era": "Prop 30 / Prop 2 Recovery & Expansion (2012-2019)",
+        "cycle_phase": "recovery",
+        "major_event_note": "First full year of Prop 2 mandatory BSA deposits; CSA exposes Central Basin MWD (2015-102) & State Controller flags Beaumont/Industry internal control collapses.",
+        "yoy_gf_pct_change": 0.97,
+        "yoy_state_funds_pct_change": -0.06,
+        "yoy_all_funds_pct_change": 0.24
+      },
+      {
+        "fiscal_year": "2016-17",
+        "start_year": 2016,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 119.3,
+        "special_funds_billions": 44.2,
+        "bond_funds_billions": 2.3,
+        "total_state_funds_billions": 165.9,
+        "federal_funds_billions": 95.3,
+        "total_all_funds_billions": 261.2,
+        "gf_revenues_billions": 120.0,
+        "sfeu_ending_billions": 4.54,
+        "dof_actual_gf_billions": 119.3,
+        "fiscal_era": "Prop 30 / Prop 2 Recovery & Expansion (2012-2019)",
+        "cycle_phase": "recovery",
+        "major_event_note": "Voters extend Prop 30 upper-income brackets via Prop 55; Oroville Dam spillway fails (Feb 2017, $1.1B rebuild); Capitol bribery sentencings (Yee, Calderon).",
+        "yoy_gf_pct_change": 4.19,
+        "yoy_state_funds_pct_change": 3.56,
+        "yoy_all_funds_pct_change": 4.11
+      },
+      {
+        "fiscal_year": "2017-18",
+        "start_year": 2017,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 124.8,
+        "special_funds_billions": 49.7,
+        "bond_funds_billions": 2.9,
+        "total_state_funds_billions": 177.3,
+        "federal_funds_billions": 92.4,
+        "total_all_funds_billions": 269.7,
+        "gf_revenues_billions": 131.1,
+        "sfeu_ending_billions": 10.03,
+        "dof_actual_gf_billions": 124.8,
+        "fiscal_era": "Prop 30 / Prop 2 Recovery & Expansion (2012-2019)",
+        "cycle_phase": "boom",
+        "major_event_note": "Strong equity/tech gains lift GF revenues +9.3% and SFEU to $10.03B; SB 1 gas tax boosts transportation special funds.",
+        "yoy_gf_pct_change": 4.61,
+        "yoy_state_funds_pct_change": 6.87,
+        "yoy_all_funds_pct_change": 3.25
+      },
+      {
+        "fiscal_year": "2018-19",
+        "start_year": 2018,
+        "data_basis": "DOF Chart B/A Historical Actuals (July 2026)",
+        "general_fund_billions": 140.4,
+        "special_funds_billions": 57.2,
+        "bond_funds_billions": 5.7,
+        "total_state_funds_billions": 203.2,
+        "federal_funds_billions": 97.2,
+        "total_all_funds_billions": 300.4,
+        "gf_revenues_billions": 140.1,
+        "sfeu_ending_billions": 8.1,
+        "dof_actual_gf_billions": 140.4,
+        "fiscal_era": "Prop 30 / Prop 2 Recovery & Expansion (2012-2019)",
+        "cycle_phase": "boom",
+        "major_event_note": "Total State Funds cross $200B ($203.2B) and All Funds cross $300B ($300.4B); multi-billion homelessness block grants begin scaling up.",
+        "yoy_gf_pct_change": 12.5,
+        "yoy_state_funds_pct_change": 14.61,
+        "yoy_all_funds_pct_change": 11.38
+      },
+      {
+        "fiscal_year": "2019-20",
+        "start_year": 2019,
+        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "general_fund_billions": 147.8,
+        "special_funds_billions": 61.1,
+        "bond_funds_billions": 5.9,
+        "total_state_funds_billions": 214.8,
+        "federal_funds_billions": 149.0,
+        "total_all_funds_billions": 363.8,
+        "gf_revenues_billions": 146.0,
+        "sfeu_ending_billions": 2.38,
+        "ending_bsa_reserve_billions": 17.4,
+        "surplus_or_deficit_billions": 21.5,
+        "dof_actual_gf_billions": 146.3,
+        "dof_actual_state_funds_billions": 208.1,
+        "fiscal_era": "Pandemic Windfall, Whiplash & AI Surge (2019-2026)",
+        "cycle_phase": "boom",
+        "major_event_note": "Pre-COVID baseline; federal funds reflect revised 2019-20 LAO Spending Plan figure.",
+        "yoy_gf_pct_change": 5.27,
+        "yoy_state_funds_pct_change": 5.71,
+        "yoy_all_funds_pct_change": 21.11
+      },
+      {
+        "fiscal_year": "2020-21",
+        "start_year": 2020,
+        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "general_fund_billions": 133.9,
+        "special_funds_billions": 62.1,
+        "bond_funds_billions": 6.1,
+        "total_state_funds_billions": 202.1,
+        "federal_funds_billions": 277.2,
+        "total_all_funds_billions": 479.3,
+        "gf_revenues_billions": 129.4,
+        "sfeu_ending_billions": 34.06,
+        "ending_bsa_reserve_billions": 12.3,
+        "surplus_or_deficit_billions": -54.3,
+        "dof_actual_gf_billions": 162.1,
+        "dof_actual_state_funds_billions": 226.6,
+        "fiscal_era": "Pandemic Windfall, Whiplash & AI Surge (2019-2026)",
+        "cycle_phase": "whiplash",
+        "major_event_note": "Closed $54.3B COVID-19 shortfall via $8.3B BSA withdrawal, deferrals, and federal aid; federal funds surged to $277.2B (revised) due to CARES Act/UI.",
+        "yoy_gf_pct_change": -9.4,
+        "yoy_state_funds_pct_change": -5.91,
+        "yoy_all_funds_pct_change": 31.75
+      },
+      {
+        "fiscal_year": "2021-22",
+        "start_year": 2021,
+        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "general_fund_billions": 196.4,
+        "special_funds_billions": 61.2,
+        "bond_funds_billions": 4.9,
+        "total_state_funds_billions": 262.6,
+        "federal_funds_billions": 193.0,
+        "total_all_funds_billions": 455.6,
+        "gf_revenues_billions": 178.8,
+        "sfeu_ending_billions": 50.54,
+        "ending_bsa_reserve_billions": 15.8,
+        "surplus_or_deficit_billions": 75.6,
+        "dof_actual_gf_billions": 216.8,
+        "dof_actual_state_funds_billions": 270.7,
+        "fiscal_era": "Pandemic Windfall, Whiplash & AI Surge (2019-2026)",
+        "cycle_phase": "boom",
+        "major_event_note": "Capital gains surged to a record $349B (11.6% of CA personal income); revised 2021-22 federal spending reached $318.9B incl. ARPA.",
+        "yoy_gf_pct_change": 46.68,
+        "yoy_state_funds_pct_change": 29.94,
+        "yoy_all_funds_pct_change": -4.94
+      },
+      {
+        "fiscal_year": "2022-23",
+        "start_year": 2022,
+        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "general_fund_billions": 234.4,
+        "special_funds_billions": 69.1,
+        "bond_funds_billions": 4.4,
+        "total_state_funds_billions": 307.9,
+        "federal_funds_billions": 143.6,
+        "total_all_funds_billions": 451.5,
+        "gf_revenues_billions": 222.7,
+        "sfeu_ending_billions": 36.55,
+        "ending_bsa_reserve_billions": 23.3,
+        "surplus_or_deficit_billions": 97.5,
+        "dof_actual_gf_billions": 195.2,
+        "dof_actual_state_funds_billions": 274.0,
+        "fiscal_era": "Pandemic Windfall, Whiplash & AI Surge (2019-2026)",
+        "cycle_phase": "boom",
+        "major_event_note": "Peak surplus ($97.5B May Revision headline; LAO scored $55B overall GF surplus + $33.8B Prop 98 surplus); BSA hit 10% constitutional cap; $9.5B Middle Class Tax Refund and major multi-year expansions enacted.",
+        "yoy_gf_pct_change": 19.35,
+        "yoy_state_funds_pct_change": 17.25,
+        "yoy_all_funds_pct_change": -0.9
+      },
+      {
+        "fiscal_year": "2023-24",
+        "start_year": 2023,
+        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "general_fund_billions": 225.9,
+        "special_funds_billions": 82.0,
+        "bond_funds_billions": 2.9,
+        "total_state_funds_billions": 310.8,
+        "federal_funds_billions": 143.9,
+        "total_all_funds_billions": 454.7,
+        "gf_revenues_billions": 208.7,
+        "sfeu_ending_billions": 23.98,
+        "ending_bsa_reserve_billions": 22.3,
+        "surplus_or_deficit_billions": -31.5,
+        "dof_actual_gf_billions": 205.7,
+        "dof_actual_state_funds_billions": 303.2,
+        "fiscal_era": "Pandemic Windfall, Whiplash & AI Surge (2019-2026)",
+        "cycle_phase": "bust",
+        "major_event_note": "Abrupt swing to deficit as capital gains fell from 11.6% to 5.2% of personal income; solved via $13B spending reductions/delays, $10B cost shifts, and $3.6B MCO tax without drawing BSA; IRS storm filing extension masked deeper 2023 revenue drop.",
+        "yoy_gf_pct_change": -3.63,
+        "yoy_state_funds_pct_change": 0.94,
+        "yoy_all_funds_pct_change": 0.71
+      },
+      {
+        "fiscal_year": "2024-25",
+        "start_year": 2024,
+        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "general_fund_billions": 211.5,
+        "special_funds_billions": 84.0,
+        "bond_funds_billions": 2.4,
+        "total_state_funds_billions": 297.9,
+        "federal_funds_billions": 153.2,
+        "total_all_funds_billions": 451.1,
+        "gf_revenues_billions": 207.2,
+        "sfeu_ending_billions": 28.71,
+        "ending_bsa_reserve_billions": 17.6,
+        "surplus_or_deficit_billions": -55.0,
+        "dof_actual_gf_billions": 231.2,
+        "dof_actual_state_funds_billions": 317.1,
+        "fiscal_era": "Pandemic Windfall, Whiplash & AI Surge (2019-2026)",
+        "cycle_phase": "bust",
+        "major_event_note": "Two-year budget deal enacted $71B in combined April/June solutions (only ~8% ongoing per SRFO); withdrew $4.9B BSA, $900M Safety Net Reserve, and $8.2B Prop 98 reserve; suspended business NOLs & capped tax credits ($6B); enacted 7.95% ops cut & 10,000 vacancy sweep (later revised down).",
+        "yoy_gf_pct_change": -6.37,
+        "yoy_state_funds_pct_change": -4.15,
+        "yoy_all_funds_pct_change": -0.79
+      },
+      {
+        "fiscal_year": "2025-26",
+        "start_year": 2025,
+        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "general_fund_billions": 228.4,
+        "special_funds_billions": 88.8,
+        "bond_funds_billions": 3.9,
+        "total_state_funds_billions": 321.1,
+        "federal_funds_billions": 165.6,
+        "total_all_funds_billions": 486.7,
+        "gf_revenues_billions": 208.6,
+        "sfeu_ending_billions": 29.22,
+        "ending_bsa_reserve_billions": 11.2,
+        "surplus_or_deficit_billions": -15.0,
+        "dof_actual_gf_billions": 245.3,
+        "dof_actual_state_funds_billions": 347.0,
+        "fiscal_era": "Pandemic Windfall, Whiplash & AI Surge (2019-2026)",
+        "cycle_phase": "bust",
+        "major_event_note": "GF spending rose +$16.9B over 2024-25 enacted (+22% in HHS alone) driven by Medi-Cal expansion overruns; closed $15B LAO shortfall heavily via internal borrowing ($7.4B-$7.8B), $7.1B BSA withdrawal (leaving $11.2B), fund shifts, and Medi-Cal enrollment freeze for undocumented adults starting Jan 2026.",
+        "yoy_gf_pct_change": 7.99,
+        "yoy_state_funds_pct_change": 7.79,
+        "yoy_all_funds_pct_change": 7.89
+      },
+      {
+        "fiscal_year": "2026-27",
+        "start_year": 2026,
+        "data_basis": "Enacted Budget (audit-dataset.json) + DOF Chart B July 2026 Actuals",
+        "general_fund_billions": 251.5,
+        "special_funds_billions": 95.1,
+        "bond_funds_billions": 5.1,
+        "total_state_funds_billions": 351.7,
+        "federal_funds_billions": 155.8,
+        "total_all_funds_billions": 507.5,
+        "gf_revenues_billions": 236.7,
+        "sfeu_ending_billions": 4.5,
+        "ending_bsa_reserve_billions": 14.3,
+        "surplus_or_deficit_billions": -14.6,
+        "dof_actual_gf_billions": 251.5,
+        "dof_actual_state_funds_billions": 351.7,
+        "fiscal_era": "Pandemic Windfall, Whiplash & AI Surge (2019-2026)",
+        "cycle_phase": "whiplash",
+        "major_event_note": "AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplus Holding Account; however, LAO (Report 5197) still identified a $14.6B budget problem solved with $8.4B cost shifts & $5.3B reductions, and projects -$2B shortfall in 2027-28 and >$15B+/yr structural deficits from 2028-29 (Report 5214, Nov 2026).",
+        "yoy_gf_pct_change": 10.11,
+        "yoy_state_funds_pct_change": 9.53,
+        "yoy_all_funds_pct_change": 4.27
+      }
+    ]
+  },
+  "failure_playbooks": {
+    "total_cases_classified": 58,
+    "era_totals": {
+      "2000-2009": 9,
+      "2010-2017": 11,
+      "2018-2026": 38
+    },
+    "non_additive_methodology_note": "Exposure bands per archetype are strictly non-additive across archetypes and categories (mixing estimated fraud, improper-payment rates, unverified pass-through allocations, and multi-decade capital cost projections). Counts exclude subset records (e.g., EDD inmate claims) to prevent double-counting.",
+    "archetypes": [
+      {
+        "archetype_id": "weak_prepayment_verification_self_cert",
+        "name": "Weak Pre-Payment Verification & Self-Certification",
+        "short_name": "Weak Pre-Payment Controls",
+        "structural_mechanism": "High-volume benefit, grant, or reimbursement programs disburse funds on claimant self-certification or unverified provider invoices while deferring cross-matching (incarceration, death, identity, or eligibility databases) until post-payment 'pay-and-chase'.",
+        "documented_exposure_band_display": "$20B–$32.6B (EDD pandemic UI) + ~$16B/yr (Medi-Cal PERM) + $1.32B–$1.64B/yr (CalFresh PER) + $1.9B+ confirmed non-EDD fraud",
+        "cases_by_era": {
+          "2000-2009": [
+            "Medi-Cal & IHSS early-2000s provider billing/eligibility weaknesses (CSA/DMFEA baseline)"
+          ],
+          "2010-2017": [
+            "CalRecycle CRV out-of-state smuggling & weight-ticket fraud ring wave (2010-2017 enforcement onset)"
+          ],
+          "2018-2026": [
+            "edd-pandemic-ui-fraud ($20.0B-$32.6B est.; $5.9B+ recovered)",
+            "edd-post-pandemic-improper-payments ($1.5B CY 2023-24)",
+            "medical-pharmacy-fraud-randall ($178.7M paid / $269.1M billed)",
+            "medical-hospice-fraud-la ($267M alleged ring; 1,589% LA hospice surge)",
+            "medical-dmfea-ihss-enforcement ($1.16B+ FY 2021-25 recoveries)",
+            "medical-perm-improper-payments ($2.0B identified overpayments; ~$16B/yr PERM exposure)",
+            "ccc-ghost-student-financial-aid (~$33M+ reported)",
+            "cdss-ebt-skimming-theft ($361M+ reimbursed prior to chip cards)",
+            "cdss-calfresh-payment-error-rate (10.98% FFY24 PER; $1.32B-$1.64B/yr)",
+            "calrecycle-crv-container-fraud ($140.5M-$165.1M major judgments)",
+            "la-healthcare-takedown-2026 ($272M Medicare portion)",
+            "ca-sba-covid-loan-fraud-2025-2026 ($15.3M-$27.0M verified CA cases)",
+            "la-wildfire-fema-fraud-2025-2026 (~$240K+ verified prosecutions)"
+          ]
+        },
+        "recurring_agencies_and_actors": [
+          "EDD",
+          "DHCS (Medi-Cal)",
+          "CDSS (CalFresh / EBT)",
+          "CalRecycle",
+          "CCC Chancellor's Office"
+        ],
+        "proven_remediation_lesson": "Upfront identity & hardware controls beat post-payment recovery: CDSS's 2025 rollout of 4.4M chip-and-tap EBT cards cut electronic skimming theft by 83%, whereas post-payment EDD fraud recovery recouped ~18%-30% of estimated losses.",
+        "case_count_total": 15,
+        "era_counts": {
+          "2000-2009": 1,
+          "2010-2017": 1,
+          "2018-2026": 13
+        },
+        "share_of_26yr_cases_pct": 25.9
+      },
+      {
+        "archetype_id": "municipal_bond_pay_to_play_self_dealing",
+        "name": "Municipal / School Bond Pay-to-Play, Governance Capture & Self-Dealing",
+        "short_name": "Local Governance Capture",
+        "structural_mechanism": "Small industrial enclaves, low-turnout municipalities, special districts, and local school districts with weak independent audit committees experience insider salary inflation, unlawful interfund loan forgiveness, pay-to-play bond contracting, or unmonitored third-party management firms.",
+        "documented_exposure_band_display": "$43M Beaumont embezzlement + $132M SD 101 Ash St buyout + $27M undocumented Industry payments + 4 Chapter 9 bankruptcies + 8 CSA Local High-Risk cities",
+        "cases_by_era": {
+          "2000-2009": [
+            "City of Vallejo Chapter 9 Bankruptcy (May 2008; unsustainable benefit/debt structure)",
+            "Central Basin MWD Recycled-Water Overstatement (CSA 2000-115)"
+          ],
+          "2010-2017": [
+            "City of Bell Municipal Salary, Loan & Pension Fraud (2010-2014; Rizzo/Spaccia convictions)",
+            "City of Vernon Governance & Contracting Breakdown (CSA 2011-131; 21/25 contracts flawed)",
+            "Stockton & San Bernardino Chapter 9 Municipal Bankruptcies (2012)",
+            "City of Beaumont $43M Embezzlement & Urban Logic Scandal (2015-2017)",
+            "City of Industry Undocumented Zerep ($12.3M) & IMC ($14.7M) Payments (SCO 2016)"
+          ],
+          "2018-2026": [
+            "sd-101-ash-street-scandal ($132M lease buyout; $16.85M recovered)",
+            "Sweetwater Union HSD FCMAT Fraud Audit (2020) & SEC Bond Disclosure Order 33-10981 (2021)",
+            "City of Compton CSA 2021-802 / 2025-801 (#1 Local High-Risk city; retained Oct 2025)",
+            "City of Lindsay CSA 2020-804 / 2024-801 ($6.3M unlawful Prop 218 utility loan forgiveness)",
+            "Cities of West Covina (2020-806), Montebello (2018-802/2021-807) & San Gabriel (2020-805) fiscal-control audits"
+          ]
+        },
+        "recurring_agencies_and_actors": [
+          "Charter & General Law Cities (<100K pop)",
+          "Special Districts (Water/Sanitation)",
+          "K-12 School Districts",
+          "Urban Logic Consultants",
+          "Zerep Management"
+        ],
+        "proven_remediation_lesson": "The CSA Local High-Risk Program (created post-Bell) proved effective when paired with public 6-month Corrective Action Plans: 6 of 10 audited cities (Blythe, El Cerrito, Lynwood, San Gabriel, Calexico, Richmond) exited high-risk status by 2024-2025.",
+        "case_count_total": 12,
+        "era_counts": {
+          "2000-2009": 2,
+          "2010-2017": 5,
+          "2018-2026": 5
+        },
+        "share_of_26yr_cases_pct": 20.7
+      },
+      {
+        "archetype_id": "legacy_it_integrator_scope_creep",
+        "name": "Legacy IT Modernization & Integrator Scope Creep",
+        "short_name": "Legacy IT / Scope Creep",
+        "structural_mechanism": "Multi-year enterprise software replacements for 1970s-1980s COBOL/mainframe systems suffer from decentralized agency requirements, repeated Special Project Report (SPR) baseline resets, high vendor concentration (Deloitte, Accenture, SAP, CGI), and near-zero CDT project terminations (zero halts since 2016).",
+        "documented_exposure_band_display": "$3.63B+ documented overruns across 12 tracked state/local IT projects + $754M+ scrapped sunk systems (CCMS $500M + MyCalPAYS $254M)",
+        "cases_by_era": {
+          "2000-2009": [
+            "ca-ccms-scrapped-court-it (launched 2003-2009; $500M spent before 2012 scrap)",
+            "ca-fiscal-accounting-overruns (initiated 2005-2006; 20-year rollout still incomplete in 2026)"
+          ],
+          "2010-2017": [
+            "ca-mycalpays-scrapped-and-csps ($254M SAP/SCO payroll scrapped 2013; $59M recouped)"
+          ],
+          "2018-2026": [
+            "ca-eddnext-modernization ($1.258B portfolio)",
+            "ca-dmv-dxp-overruns ($388.9M -> $767.1M, +97%, 3-yr slip)",
+            "ca-state-it-oversight-cdt-portfolio ($3.7B portfolio; zero halts since 2016)",
+            "sfusd-empowersf-payroll-failure ($54M-$55M combined scrapped + replacement)",
+            "sandag-transnet-toll-road-audit ($33.5M emergency SR-125 back-office replacement)",
+            "CSPS successor payroll modernization ($1.24B budget)"
+          ]
+        },
+        "recurring_agencies_and_actors": [
+          "CDT",
+          "FI$Cal",
+          "SCO",
+          "DMV",
+          "EDD",
+          "Judicial Council",
+          "SFUSD",
+          "SANDAG",
+          "Deloitte",
+          "Accenture",
+          "SAP",
+          "CGI"
+        ],
+        "proven_remediation_lesson": "Enforce modular, fixed-price milestone contracts with independent verification & validation (IV&V) kill-switches; require agencies to adopt standard COTS workflows rather than customizing ERP code to mirror 150+ bespoke legacy department rules.",
+        "case_count_total": 9,
+        "era_counts": {
+          "2000-2009": 2,
+          "2010-2017": 1,
+          "2018-2026": 6
+        },
+        "share_of_26yr_cases_pct": 15.5
+      },
+      {
+        "archetype_id": "deferred_maintenance_emergency_bailout",
+        "name": "Deferred Infrastructure Maintenance -> $1B+ Emergency Bailout",
+        "short_name": "Deferred Maint. / Megaprojects",
+        "structural_mechanism": "Multi-decade capital projects and critical water/seismic assets face chronic underfunding of preventive maintenance, optimistic initial bond baselines, and delayed risk management — culminating in catastrophic emergency repairs ($1.1B Oroville) or multi-billion-dollar cost escalations.",
+        "documented_exposure_band_display": "$28B dam backlog + $1.1B Oroville + $6.5B Bay Bridge + $20.1B Delta Tunnel + $126.1B-$231.3B HSR Phase 1 projection",
+        "cases_by_era": {
+          "2000-2009": [
+            "Bay Bridge East Span Seismic Replacement ($2.6B -> $6.5B; 2002-2013; CSA 2018-104)"
+          ],
+          "2010-2017": [
+            "Oroville Dam Spillway Failure & Emergency Rebuild (Feb 2017; $1.1B; 188,000 evacuated)",
+            "State Parks Special-Fund Reporting & Deferred Maintenance Backlog (CSA 2012-121.1)"
+          ],
+          "2018-2026": [
+            "ca-high-speed-rail-cost-overruns ($33B -> $126.1B-$231.3B; $15.88B spent through Aug 2026)",
+            "ca-water-dams-levees-and-delta-conveyance ($28B dam backlog, $165M/yr levee gap, $20.1B Delta Tunnel)",
+            "la-measure-a-metro-capital-overruns ($1.8B+ D Line growth; $14.2B Sepulveda gap)",
+            "ca-cdcr-prison-cost-surge ($14.6B budget; $142K/inmate/yr; $521M-$589M/yr OT)",
+            "ca-cpuc-pge-wildfire-oversight (utility wildfire hardening & ratepayer cost audits)",
+            "la-prop-hhh-per-unit-cost-overruns ($1.2B bond; $596K-$837K/unit)"
+          ]
+        },
+        "recurring_agencies_and_actors": [
+          "DWR",
+          "CHSRA",
+          "Caltrans",
+          "LA Metro",
+          "CPUC / PG&E",
+          "CDCR",
+          "City of LA"
+        ],
+        "proven_remediation_lesson": "CSA Report 2018-104 (Bay Bridge) and 2025-603 (Dams & Levees) both conclude that independent statutory risk-management oversight committees and dedicated preventive maintenance funding must be mandated BEFORE construction or structural failure, not after.",
+        "case_count_total": 9,
+        "era_counts": {
+          "2000-2009": 1,
+          "2010-2017": 2,
+          "2018-2026": 6
+        },
+        "share_of_26yr_cases_pct": 15.5
+      },
+      {
+        "archetype_id": "pass_through_intermediary_blind_spot",
+        "name": "Pass-Through Nonprofit / Local Intermediary Blind Spot",
+        "short_name": "Pass-Through Blind Spot",
+        "structural_mechanism": "State and county agencies distribute billions through multi-tiered block grants, JPAs, charter-management networks, or managed-care intermediaries without unified outcome metrics, real-time sub-recipient ledger visibility, or clawback triggers.",
+        "documented_exposure_band_display": "$24.0B statewide homelessness allocations (FY 18-23) + $2.3B-$2.4B LAHSA + $675M CalOptima surplus + $400M A3 charter funding",
+        "cases_by_era": {
+          "2000-2009": [
+            "Early-2000s local redevelopment & pass-through grant tracking gaps (LAO/CSA baseline)"
+          ],
+          "2010-2017": [
+            "A3 Education Online Charter School Network launch & attendance-padding onset (2015-2019; $400M state funding)"
+          ],
+          "2018-2026": [
+            "ca-homelessness-24b-state-audit ($24.0B across 30+ programs; 3 of 5 lacked outcome data)",
+            "la-lahsa-oversight-breakdown ($2.3B-$2.4B audited; $50.8M unrecovered advances; HUD severance Nov 2026)",
+            "sf-dream-keeper-initiative-audit ($4.6M ineligible HRC noncontract spend; >$8.5M contracts in pending complaint)",
+            "oc-caloptima-state-audit ($675M unspent Medi-Cal surplus above prudent reserve)",
+            "a3-education-charter-fraud ($50M-$80M funneled to insider firms; ~$240M recovered)"
+          ]
+        },
+        "recurring_agencies_and_actors": [
+          "Cal ICH / HCD",
+          "LAHSA",
+          "SF HRC",
+          "CalOptima",
+          "County Offices of Education",
+          "44 Continuums of Care"
+        ],
+        "proven_remediation_lesson": "AB 799 (2024) and LA County's 2026 exit from LAHSA reflect the core lesson: every state pass-through grant must require standardized per-outcome cost reporting, escrowed advance reconciliation, and automatic reallocation when sub-recipients fail audits.",
+        "case_count_total": 7,
+        "era_counts": {
+          "2000-2009": 1,
+          "2010-2017": 1,
+          "2018-2026": 5
+        },
+        "share_of_26yr_cases_pct": 12.1
+      },
+      {
+        "archetype_id": "sole_source_emergency_procurement",
+        "name": "Sole-Source / Emergency No-Bid Procurement",
+        "short_name": "No-Bid / Emergency Contracts",
+        "structural_mechanism": "During declared crises (energy, pandemic, homelessness, wildfire) or via improper contract-amendment extensions, agencies bypass competitive bidding, omit legal protections, and lock taxpayers into above-market pricing or undocumented deliverables.",
+        "documented_exposure_band_display": "$42.6B DWR energy contracts (2001) + $3.7B+ COVID no-bid contracts (2020-21) + $95M Oracle ELA + $650M-$846M/yr SF HSH contracting",
+        "cases_by_era": {
+          "2000-2009": [
+            "DWR $42.6B Emergency Energy Crisis Power Contracts (CSA 2001-009)",
+            "State of California $95M No-Bid Oracle Enterprise Licensing Agreement (CSA 2001-128)"
+          ],
+          "2010-2017": [
+            "Central Basin MWD Sole-Source Contracting Abuse & Secret $2.75M Legal Trust (CSA 2015-102)"
+          ],
+          "2018-2026": [
+            "ca-pandemic-nobid-procurement ($3.7B+ BYD, PerkinElmer Valencia Lab, OptumServe, Blue Shield)",
+            "sf-homelessness-nonprofit-contract-oversight ($650M-$846M/yr HSH; no-bid waivers)",
+            "ca-hsr-oig-governance-waste-2026 ($2.2M legal/adviser contract violations + $680.5K travel)"
+          ]
+        },
+        "recurring_agencies_and_actors": [
+          "DGS",
+          "DWR",
+          "CDPH",
+          "OES",
+          "SF HSH",
+          "CHSRA",
+          "Oracle / Logicon",
+          "BYD",
+          "PerkinElmer",
+          "OptumServe"
+        ],
+        "proven_remediation_lesson": "Emergency procurement waivers must carry automatic 90-to-180-day sunset clauses, mandatory Attorney General / DGS legal sign-off above $25M, and public price-benchmark audits within 60 days of award.",
+        "case_count_total": 6,
+        "era_counts": {
+          "2000-2009": 2,
+          "2010-2017": 1,
+          "2018-2026": 3
+        },
+        "share_of_26yr_cases_pct": 10.3
+      }
+    ]
+  },
+  "local_high_risk_watchlist": {
+    "total_watchlist_entities": 12,
+    "csa_local_high_risk_cohort_note": "Across CSA's 2024-801 (Dec 2024) and 2025-801 (Oct 2025) Local High-Risk follow-up audits of 10 designated cities, 6 cities (Blythe, El Cerrito, Lynwood, San Gabriel, Calexico, Richmond) achieved removal while 4 cities (Compton, Lindsay, Montebello, West Covina) remained High-Risk.",
+    "status_summary": {
+      "high_risk_retained": 4,
+      "high_risk_removed": 4,
+      "enforcement_or_reorganized": 4
+    },
+    "entities": [
+      {
+        "id": "lhr-compton",
+        "entity": "City of Compton",
+        "entity_type": "Charter City",
+        "county": "Los Angeles",
+        "csa_or_agency_report_id": "CSA 2021-802 & 2025-801",
+        "audit_date": "2022-10-13",
+        "latest_followup_date": "2025-10-07",
+        "current_status": "High-Risk RETAINED (Oct 2025)",
+        "key_metric_display": "#1 Highest-Risk CA City (since Oct 2019); 10+ yrs late/incomplete audits",
+        "core_red_flags": "Ranked #1 highest-risk city on CSA's Local High-Risk Dashboard since Oct 2019 due to more than a decade of persistent General Fund deficits, chronically late/incomplete audited financial statements (prompting HUD OIG federal-funding warnings), high finance staff turnover, and decaying streets and water wells.",
+        "official_response_and_remediation": "Compton reported progress on staffing, fiscal planning, and financial reporting in 2025, but did not submit a formal Corrective Action Plan with its Oct 2025 response; CSA retained Compton's High-Risk designation.",
+        "primary_source_url": "https://www.auditor.ca.gov/reports/2025-801/",
+        "secondary_source_url": "https://information.auditor.ca.gov/reports/2021-802/index.html"
+      },
+      {
+        "id": "lhr-lindsay",
+        "entity": "City of Lindsay",
+        "entity_type": "Charter City",
+        "county": "Tulare",
+        "csa_or_agency_report_id": "CSA 2020-804 & 2024-801",
+        "audit_date": "2021-08-26",
+        "latest_followup_date": "2024-12-19",
+        "current_status": "High-Risk RETAINED (Dec 2024)",
+        "key_metric_display": "$6.3M unlawful restricted-fund loan forgiveness; -$3.2M masked GF deficit",
+        "core_red_flags": "Unlawfully forgave $6.3M in interfund loans from restricted utility funds (including nearly $2M from the Water Fund in violation of Prop 218) to manufacture an apparent General Fund surplus, masking a ~$3.2M GF deficit and pushing the Water Fund into a nearly $1M deficit.",
+        "official_response_and_remediation": "Lindsay disputed the Prop 218 legal conclusion but adopted a reserve policy, a Section 115 pension trust, and multi-year water rate increases effective Jan 2025; CSA retained High-Risk status in Dec 2024 due to negative reserves, cash-receipt control gaps, and street-transfer issues.",
+        "primary_source_url": "https://information.auditor.ca.gov/reports/2020-804/index.html",
+        "secondary_source_url": "https://www.auditor.ca.gov/reports/2024-801/"
+      },
+      {
+        "id": "lhr-west-covina",
+        "entity": "City of West Covina",
+        "entity_type": "General Law City",
+        "county": "Los Angeles",
+        "csa_or_agency_report_id": "CSA 2020-806 & 2024-801",
+        "audit_date": "2020-12-01",
+        "latest_followup_date": "2024-12-19",
+        "current_status": "High-Risk RETAINED (Dec 2024)",
+        "key_metric_display": "$59M unfunded OPEB; violated competitive bidding & indefinite P-card limits",
+        "core_red_flags": "Depleted General Fund reserves while carrying $59M in unfunded retiree health (OPEB) liabilities and relying on risky pension obligation bonds; violated its own competitive bidding rules on HR/claims contracts, approved overly restrictive waste-contract extensions, and allowed indefinite purchase-card limit increases.",
+        "official_response_and_remediation": "Adopted a Financial Recovery Plan (Dec 2021) and updated fee studies, but CSA retained High-Risk status in Dec 2024 because its reserve-rebuilding approach still left the city exposed to future fiscal instability.",
+        "primary_source_url": "https://information.auditor.ca.gov/reports/2020-806/summary.html",
+        "secondary_source_url": "https://www.auditor.ca.gov/reports/2024-801/"
+      },
+      {
+        "id": "lhr-montebello",
+        "entity": "City of Montebello",
+        "entity_type": "General Law City",
+        "county": "Los Angeles",
+        "csa_or_agency_report_id": "CSA 2018-802, 2021-807 & 2024-801",
+        "audit_date": "2018-12-11",
+        "latest_followup_date": "2024-12-19",
+        "current_status": "High-Risk RETAINED (Dec 2024)",
+        "key_metric_display": "$14.7M all-funds deficit (FY 19-20); $4.4M cumulative GF deficit (FY 20-23)",
+        "core_red_flags": "Relied on one-time revenues to prop up ongoing expenses while its municipal golf course and rising pension costs drained resources; logged a $14.7M all-funds deficit ($10.8M GF) in FY 2019-20 and continued cumulative GF deficit spending of $4.4M across FY 2020-21 through FY 2022-23 despite a new ~$7M/yr voter-approved sales tax.",
+        "official_response_and_remediation": "Developed a three-year financial forecast and pursued economic development, but had not yet adopted a formal multi-year financial plan with specific expenditure reductions as of CSA's Dec 2024 / Apr 2025 reviews; High-Risk retained.",
+        "primary_source_url": "https://information.auditor.ca.gov/reports/2021-807/index.html",
+        "secondary_source_url": "https://www.auditor.ca.gov/reports/responses-2024-801-all/"
+      },
+      {
+        "id": "lhr-san-gabriel",
+        "entity": "City of San Gabriel",
+        "entity_type": "General Law City",
+        "county": "Los Angeles",
+        "csa_or_agency_report_id": "CSA 2020-805 & 2024-801",
+        "audit_date": "2021-04-29",
+        "latest_followup_date": "2024-12-19",
+        "current_status": "High-Risk REMOVED (Dec 2024)",
+        "key_metric_display": "GF reserves fell +$10.2M -> -$9.9M; $8.5M borrowed from restricted funds",
+        "core_red_flags": "General Fund reserves collapsed from +$10.2M (FY 2014-15) to -$9.9M (FY 2017-18) after a 2014 public works loan locked up $6.4M in cash collateral, forcing $8.5M in interfund borrowing from development impact and sewer funds (49% of FY 2019-20 GF revenue).",
+        "official_response_and_remediation": "Enacted Measure SG sales tax, rebuilt reserves, contributed to an OPEB trust, and reduced post-employment medical benefits for new hires; CSA removed High-Risk designation in Dec 2024.",
+        "primary_source_url": "https://information.auditor.ca.gov/reports/2020-805/summary.html",
+        "secondary_source_url": "https://www.auditor.ca.gov/reports/2024-801/"
+      },
+      {
+        "id": "lhr-calexico",
+        "entity": "City of Calexico",
+        "entity_type": "General Law City",
+        "county": "Imperial",
+        "csa_or_agency_report_id": "CSA 2021-805 & 2025-801",
+        "audit_date": "2022-10-20",
+        "latest_followup_date": "2025-10-07",
+        "current_status": "High-Risk REMOVED (Oct 2025)",
+        "key_metric_display": "Frozen grant funds & past overspending -> rebuilt 21% GF reserve by FY 23-24",
+        "core_red_flags": "Historical overspending, shortsighted budgeting without timely audited financial statements, and unresolved administrative deficiencies that caused state and federal agencies to freeze grant funds.",
+        "official_response_and_remediation": "Grew GF reserves for 8 consecutive years to 21% of FY 2023-24 expenditures ($23.4M rev vs. $22.3M exp) and aligned budget adoption with audited financials; CSA removed High-Risk status in Oct 2025.",
+        "primary_source_url": "https://information.auditor.ca.gov/reports/2021-805/index.html",
+        "secondary_source_url": "https://www.auditor.ca.gov/reports/2025-801/"
+      },
+      {
+        "id": "lhr-richmond",
+        "entity": "City of Richmond",
+        "entity_type": "Charter City",
+        "county": "Contra Costa",
+        "csa_or_agency_report_id": "CSA 2004-117, 2021-806 & 2025-801",
+        "audit_date": "2022-11-10",
+        "latest_followup_date": "2025-10-07",
+        "current_status": "High-Risk REMOVED (Oct 2025)",
+        "key_metric_display": "$396M debt & $13.8M projected deficit -> $75M+ reserves (30%) & $550M tax pact",
+        "core_red_flags": "Repeat audit history (2004 and 2022): Moody's cited $396M in combined debt, Richmond Housing Authority mismanagement, high pension/OPEB burdens, and projected annual deficits rising to $13.8M by FY 2025-26.",
+        "official_response_and_remediation": "Raised minimum reserve policy from 15% to 21%, built FY 2023-24 GF reserves above $75M (30%), and executed an Aug 2024 $550M 10-year tax payment agreement with Chevron; CSA removed High-Risk designation in Oct 2025.",
+        "primary_source_url": "https://information.auditor.ca.gov/reports/2021-806/index.html",
+        "secondary_source_url": "https://www.auditor.ca.gov/reports/2025-801/"
+      },
+      {
+        "id": "lhr-el-cerrito",
+        "entity": "City of El Cerrito",
+        "entity_type": "Charter City",
+        "county": "Contra Costa",
+        "csa_or_agency_report_id": "CSA 2020-803 & 2024-801",
+        "audit_date": "2021-03-16",
+        "latest_followup_date": "2024-12-19",
+        "current_status": "High-Risk REMOVED (Dec 2024)",
+        "key_metric_display": "0.00/30 GF reserve score (FY 19-20) -> 16.58/30 after 2022 Fiscal Recovery Plan",
+        "core_red_flags": "Years of overspending depleted General Fund reserves to a 0.00/30 CSA dashboard score in FY 2019-20, compounded by ineffective budget monitoring and rising CalPERS pension costs.",
+        "official_response_and_remediation": "Adopted its Aug 2022 Fiscal Recovery and Sustainability Plan with line-item cost targets and created a pension prefunding trust; CSA removed High-Risk status in Dec 2024.",
+        "primary_source_url": "https://information.auditor.ca.gov/reports/2020-803/cap/index.html",
+        "secondary_source_url": "https://www.auditor.ca.gov/reports/2024-801/"
+      },
+      {
+        "id": "lhr-central-basin-mwd",
+        "entity": "Central Basin Municipal Water District",
+        "entity_type": "Independent Special District (24 cities / 2M+ residents)",
+        "county": "Los Angeles",
+        "csa_or_agency_report_id": "CSA 2000-115 & 2015-102",
+        "audit_date": "2015-12-03",
+        "latest_followup_date": "2016-06-01",
+        "current_status": "Legislatively Reorganized (AB 1794, 2016)",
+        "key_metric_display": "$2.75M secret legal trust fund; sole-source abuse; 14-year repeat audit",
+        "core_red_flags": "Audited twice across 14 years (2001 recycled-water $1.8M/yr shortfall; 2015 governance collapse): board violated state law establishing an undisclosed $2.75M legal trust fund, evaded competitive bidding via contract amendments, spent public funds on likely unlawful gifts (e.g., holiday turkeys/outreach slush funds), and granted full benefits to part-time directors.",
+        "official_response_and_remediation": "Eliminated director outreach funds, tightened sole-source/travel policies, and following CSA's recommendation, the Legislature enacted AB 1794 (2016) expanding the board to include water-purveyor appointees.",
+        "primary_source_url": "https://information.auditor.ca.gov/reports/2015-102/summary.html",
+        "secondary_source_url": "https://information.auditor.ca.gov/reports/summary/2000-115"
+      },
+      {
+        "id": "lhr-sweetwater-uhsd",
+        "entity": "Sweetwater Union High School District",
+        "entity_type": "K-12 School District (~40,000 students)",
+        "county": "San Diego",
+        "csa_or_agency_report_id": "FCMAT AB 139 Report 1281 & SEC Order 33-10981",
+        "audit_date": "2020-06-17",
+        "latest_followup_date": "2021-09-16",
+        "current_status": "SEC Cease-and-Desist & Independent Consultant Oversight",
+        "key_metric_display": "Concealed 3.75% raises to misstate +$22.2M surplus in bond offering",
+        "core_red_flags": "Second major governance failure after 2011-2014 Prop O construction bond pay-to-play convictions: FCMAT's June 2020 AB 139 extraordinary fraud audit and SEC's Sept 2021 enforcement order found district officials omitted 3.75% employee raises to falsely project a $22.2M FY 2018 surplus in municipal bond disclosures while central staff overrode budget controls.",
+        "official_response_and_remediation": "Sweetwater consented to an SEC cease-and-desist order (Release 33-10981) and retained an independent municipal-disclosure consultant; former CFO Karen Michel paid a $28,000 SEC penalty.",
+        "primary_source_url": "https://www.sec.gov/newsroom/press-releases/2021-178",
+        "secondary_source_url": "https://www.fcmat.org/PublicationsReports/Sweetwater-UHSD-AB-139-final-report-1281.pdf"
+      },
+      {
+        "id": "lhr-beaumont",
+        "entity": "City of Beaumont",
+        "entity_type": "General Law City",
+        "county": "Riverside",
+        "csa_or_agency_report_id": "SCO Internal Controls Review (2015) / Riverside DA Case",
+        "audit_date": "2015-11-18",
+        "latest_followup_date": "2017-12-19",
+        "current_status": "7 Former Officials Charged ($43M); Guilty Pleas & Restitution",
+        "key_metric_display": "$43M embezzled/misappropriated ($36.6M TUMF + $6.2M unauthorized loans)",
+        "core_red_flags": "State Controller Betty Yee's 2015 audit found Beaumont's accounting controls were 'effectively nonexistent'; Riverside County DA charged 7 top former officials (incl. City Manager Alan Kapanicas & principals of contractor Urban Logic Consultants) with siphoning nearly $43M ($36.6M in regional transportation fees + $6.2M unauthorized loans).",
+        "official_response_and_remediation": "New city leadership terminated Urban Logic contracts, overhauled internal financial controls, settled a $60M WRCOG fee judgment, and pursued malpractice and restitution recoveries.",
+        "primary_source_url": "https://www.latimes.com/local/lanow/la-me-ln-beaumont-corruption-20160517-snap-story.html",
+        "secondary_source_url": "https://www.courthousenews.com/city-files-malpractice-suit-socal-corruption-scandal/"
+      },
+      {
+        "id": "lhr-vernon",
+        "entity": "City of Vernon",
+        "entity_type": "Charter Industrial City (112 residents / 1,800 businesses)",
+        "county": "Los Angeles",
+        "csa_or_agency_report_id": "CSA 2011-131",
+        "audit_date": "2012-06-21",
+        "latest_followup_date": "2015-01-01",
+        "current_status": "Governance & Purchasing Reforms Adopted Under Legislative Threat",
+        "key_metric_display": "21 of 25 service/consultant contracts flawed; 112 residents governing 55,000 jobs",
+        "core_red_flags": "Industrial enclave of 112 residents overseeing 1,800 businesses lacked minimum qualifications for city administrator/treasurer/clerk, skewed executive salary surveys upward, granted legally questionable executive pensions, lacked power-fund transfer caps, and exhibited control defects in 21 of 25 reviewed service contracts.",
+        "official_response_and_remediation": "Facing state legislative disincorporation bills, Vernon adopted Ordinance 1200 (competitive bidding & 3-year contract caps), capped Light & Power transfers at 11.5%-15%, and expanded Form 700 conflict-of-interest filings to consultants.",
+        "primary_source_url": "https://information.auditor.ca.gov/reports/summary/2011-131",
+        "secondary_source_url": "https://information.auditor.ca.gov/pdfs/sr2013/2011-131.pdf"
+      }
+    ]
+  },
+  "new_timeline_events": [
+    {
+      "id": "tl-2001-12-20-dwr-power-contracts",
+      "date": "2001-12-20",
+      "year": 2001,
+      "track": "waste",
+      "title": "State Auditor Report 2001-009 Flags Risks in DWR's $42.6B Energy Crisis Power Contracts",
+      "amount_display": "$42.6B contract portfolio (57 long-term deals)",
+      "summary": "Following the 2000-2001 California Electricity Crisis and AB 1X, State Auditor Report 2001-009 finds DWR rushed into 57 long-term power contracts totaling $42.6B with supplier-favorable terms and weak peak-demand protections, requiring years of renegotiation (CSA 2002-009).",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://information.auditor.ca.gov/reports/summary/2001-009",
+      "source_label": "CA State Auditor Report 2001-009"
+    },
+    {
+      "id": "tl-2002-04-16-oracle-ela-audit",
+      "date": "2002-04-16",
+      "year": 2002,
+      "track": "waste",
+      "title": "State Auditor Report 2001-128 Exposes $95M No-Bid Oracle Enterprise Licensing Deal",
+      "amount_display": "$95M contract ($6M–$41M est. net overpayment)",
+      "summary": "State Auditor finds DGS, DOIT, and DOF signed a $95M sole-source Oracle database contract without validating reseller Logicon's savings claims or departmental demand; the contract is rescinded July 23, 2002, and DOIT is sunset.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://information.auditor.ca.gov/pdfs/reports/2001-128.pdf",
+      "source_label": "CA State Auditor Report 2001-128"
+    },
+    {
+      "id": "tl-2004-03-02-prop57-prop58-erb",
+      "date": "2004-03-02",
+      "year": 2004,
+      "track": "reforms",
+      "title": "Voters Approve Propositions 57 & 58 ($15B Deficit Refinancing & Balanced Budget Act)",
+      "amount_display": "$15B Economic Recovery Bonds ($11.3B issued)",
+      "summary": "Following the dot-com bust and 2003 gubernatorial recall, California voters approve Prop 57 ($15B Economic Recovery Bonds) paired with Prop 58, adding constitutional balanced-budget rules, a deficit-borrowing ban, and the state's first Budget Stabilization Account.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://lao.ca.gov/ballot/2004/57_03_2004.htm",
+      "source_label": "LAO Proposition 57 Analysis"
+    },
+    {
+      "id": "tl-2006-09-25-sb1452-audit-tracking",
+      "date": "2006-09-25",
+      "year": 2006,
+      "track": "reforms",
+      "title": "SB 1452 Mandates 60-Day, 6-Month & 1-Year State Auditor Recommendation Tracking",
+      "amount_display": "Statewide statutory audit compliance mandate",
+      "summary": "Enacted as Chapter 452, Statutes of 2006, SB 1452 requires audited state agencies to publicly report implementation progress at 60 days, 6 months, and 1 year — and explain to the Legislature why any recommendation remains unimplemented after one year.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://information.auditor.ca.gov/reports/recommendations/2015-102",
+      "source_label": "CA State Auditor (SB 1452 Mandate)"
+    },
+    {
+      "id": "tl-2008-05-23-vallejo-chapter9",
+      "date": "2008-05-23",
+      "year": 2008,
+      "track": "waste",
+      "title": "City of Vallejo Files Chapter 9 Bankruptcy, Signaling Great Recession Municipal Stress",
+      "amount_display": "3-year Chapter 9 restructuring (retiree health cut to $300/mo)",
+      "summary": "Hit by the housing crash and escalating public-safety compensation and retiree liabilities, Vallejo becomes the first major California city in the 2008-2012 cycle to enter federal Chapter 9 bankruptcy, exiting three years later after restructuring debt and retiree health benefits.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://lao.ca.gov/reports/2012/localgov/local-government-bankruptcy-080712.aspx",
+      "source_label": "LAO Local Government Bankruptcy Report (2012)"
+    },
+    {
+      "id": "tl-2010-09-21-city-of-bell-charges",
+      "date": "2010-09-21",
+      "year": 2010,
+      "track": "fraud",
+      "title": "LA County DA Charges 8 City of Bell Officials in Municipal Salary & Pension Fraud Scandal",
+      "amount_display": "$8M+ secret pensions & $230K+ unauthorized loans",
+      "summary": "After investigative reporting exposes ~$800K/yr executive pay in a working-class city of 36,000, prosecutors charge City Manager Robert Rizzo, Assistant Angela Spaccia, and six council members with misappropriating public funds; Rizzo and Spaccia later receive 12-year and 11-year-8-month prison sentences.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://da.lacounty.gov/sites/default/files/press/041014_Spaccia_Sentenced_to_Prison.pdf",
+      "source_label": "LA County District Attorney Press Release"
+    },
+    {
+      "id": "tl-2011-02-08-ccms-audit-2010-102",
+      "date": "2011-02-08",
+      "year": 2011,
+      "track": "waste",
+      "title": "State Auditor Report 2010-102 Warns Court Case Management System Could Cost $1.9B",
+      "amount_display": "$1.9B projected lifetime cost ($500M already spent)",
+      "summary": "State Auditor finds the Administrative Office of the Courts vastly understated the cost of its statewide Court Case Management System (CCMS) and lacked adequate vendor oversight, setting the stage for its 2012 cancellation.",
+      "linked_case_ids": [
+        "ca-ccms-scrapped-court-it"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.bsa.ca.gov/pdfs/reports/2010-102.pdf",
+      "source_label": "CA State Auditor Report 2010-102"
+    },
+    {
+      "id": "tl-2011-10-09-ab506-muni-bankruptcy",
+      "date": "2011-10-09",
+      "year": 2011,
+      "track": "reforms",
+      "title": "AB 506 Enacts Mandatory Neutral Evaluation Before California Municipal Chapter 9 Filings",
+      "amount_display": "Statewide local insolvency mediation gatekeeper",
+      "summary": "Following Vallejo's bankruptcy, California enacts AB 506 requiring local governments to complete a 60-to-90-day neutral evaluation process with creditors and unions — or formally declare a fiscal emergency — before filing for federal Chapter 9 protection.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://lao.ca.gov/reports/2012/localgov/local-government-bankruptcy-080712.aspx",
+      "source_label": "LAO Local Government Bankruptcy Report (2012)"
+    },
+    {
+      "id": "tl-2012-03-27-ccms-terminated",
+      "date": "2012-03-27",
+      "year": 2012,
+      "track": "waste",
+      "title": "Judicial Council Terminates $500M California Court Case Management System (CCMS)",
+      "amount_display": "~$500M sunk & scrapped (vs. $1.9B–$2.0B projected)",
+      "summary": "Amid Great Recession court budget cuts and scathing State Auditor findings, the Judicial Council votes to halt and scrap CCMS after spending roughly $500M, creating California's benchmark cautionary tale for monolithic state IT overruns.",
+      "linked_case_ids": [
+        "ca-ccms-scrapped-court-it"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.zdnet.com/article/california-abandons-2-billion-court-management-system/",
+      "source_label": "ZDNet / Judicial Council (2012)"
+    },
+    {
+      "id": "tl-2012-06-28-stockton-sanbernardino-ch9",
+      "date": "2012-06-28",
+      "year": 2012,
+      "track": "waste",
+      "title": "Stockton, Mammoth Lakes & San Bernardino Enter Chapter 9 Municipal Bankruptcies",
+      "amount_display": "3 California municipalities file Chapter 9 in 6 weeks",
+      "summary": "Between June 28 and August 1, 2012, Stockton (then the largest U.S. city to file Chapter 9), Mammoth Lakes (facing a $43M developer judgment), and San Bernardino (bypassing neutral evaluation via fiscal emergency) all enter federal bankruptcy.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://lao.ca.gov/reports/2012/localgov/local-government-bankruptcy-080712.aspx",
+      "source_label": "LAO Local Government Bankruptcy Report (Aug 2012)"
+    },
+    {
+      "id": "tl-2013-02-26-parks-hidden-funds",
+      "date": "2013-02-26",
+      "year": 2013,
+      "track": "waste",
+      "title": "State Auditor Report 2012-121.1 Documents $54M State Parks Special-Fund Discrepancies",
+      "amount_display": "$54M unreported balances ($33.5M OHV understatement)",
+      "summary": "After State Parks proposed closing 70 parks during austerity, State Auditor confirms the department reported lower fund balances to DOF than to the State Controller for over a decade and lacked park-level cost accounting to justify closure selections.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://information.auditor.ca.gov/reports/summary/2012-121.1",
+      "source_label": "CA State Auditor Report 2012-121.1"
+    },
+    {
+      "id": "tl-2013-08-12-mycalpays-terminated",
+      "date": "2013-08-12",
+      "year": 2013,
+      "track": "waste",
+      "title": "Senate Oversight Report Dissects $254M MyCalPAYS Payroll Project Collapse",
+      "amount_display": "$254M spent & scrapped ($59M recouped from SAP)",
+      "summary": "Following State Controller John Chiang's Feb 2013 termination of the SAP-built MyCalPAYS payroll system after severe pilot errors, the Senate Office of Oversight and Outcomes publishes 'Crash Course,' documenting weak governance and paving the way for the $1.24B CSPS successor.",
+      "linked_case_ids": [
+        "ca-mycalpays-scrapped-and-csps"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://sooo.senate.ca.gov/sites/sooo.senate.ca.gov/files/crash%20course%2008%2012%2013%20FINAL.pdf",
+      "source_label": "CA Senate Office of Oversight & Outcomes (2013)"
+    },
+    {
+      "id": "tl-2013-09-02-bay-bridge-east-span",
+      "date": "2013-09-02",
+      "year": 2013,
+      "track": "waste",
+      "title": "San Francisco–Oakland Bay Bridge East Span Opens at $6.5B After Multi-Billion Overruns",
+      "amount_display": "$6.5B final cost (up from $1.29B–$2.6B baselines)",
+      "summary": "The new Bay Bridge East Span opens to traffic at ~$6.5B — more than double its $2.6B 2001 baseline — after design changes, overseas steel weld remediation, and broken anchor rods; CSA Report 2018-104 later cites delayed risk-management adoption as a key lesson.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://information.auditor.ca.gov/reports/2018-104/auditresults.html",
+      "source_label": "CA State Auditor Report 2018-104"
+    },
+    {
+      "id": "tl-2014-11-04-prop2-rainy-day-fund",
+      "date": "2014-11-04",
+      "year": 2014,
+      "track": "reforms",
+      "title": "Voters Overwhelmingly Pass Proposition 2 Creating Modern Rainy Day Fund (BSA)",
+      "amount_display": "1.5% GF + excess capital gains -> 10% BSA cap & debt paydown",
+      "summary": "Placed on the ballot with unanimous bipartisan legislative backing, Proposition 2 overhauls California's Budget Stabilization Account to capture volatile capital-gains windfalls for reserves and pension/budgetary debt retirement, building a $23.3B cushion by FY 2022-23.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://lao.ca.gov/Publications/Report/4418",
+      "source_label": "LAO Report 4418 (Proposition 2 Overview)"
+    },
+    {
+      "id": "tl-2015-12-03-central-basin-audit",
+      "date": "2015-12-03",
+      "year": 2015,
+      "track": "waste",
+      "title": "State Auditor Report 2015-102 Exposes Secret $2.75M Trust & Governance Failure at Central Basin MWD",
+      "amount_display": "$2.75M undisclosed legal trust & sole-source contracting abuse",
+      "summary": "In a landmark special-district audit serving 2M+ southeast LA County residents, CSA documents an unlawful undisclosed $2.75M legal trust fund, pervasive no-bid contract amendments, and likely gifts of public funds, prompting legislative reorganization (AB 1794).",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://information.auditor.ca.gov/reports/2015-102/summary.html",
+      "source_label": "CA State Auditor Report 2015-102"
+    },
+    {
+      "id": "tl-2016-02-24-leland-yee-sentenced",
+      "date": "2016-02-24",
+      "year": 2016,
+      "track": "politics",
+      "title": "Former State Senators Leland Yee & Ron Calderon Sentenced in Federal Corruption Cases",
+      "amount_display": "5 years (Yee, Feb 2016) & 42 months (Calderon, Oct 2016)",
+      "summary": "Culminating a 2014 Sacramento Capitol ethics crisis in which three state senators were suspended, former Sen. Leland Yee receives 60 months for racketeering conspiracy (Feb 24, 2016) and former Sen. Ron Calderon receives 42 months for taking $150K+ in bribes (Oct 22, 2016).",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.justice.gov/usao-ndca/pr/former-state-senator-leland-yee-sentenced-five-years-imprisonment-racketeering",
+      "source_label": "U.S. DOJ (USAO-NDCA & USAO-CDCA, 2016)"
+    },
+    {
+      "id": "tl-2016-05-17-beaumont-43m-charges",
+      "date": "2016-05-17",
+      "year": 2016,
+      "track": "fraud",
+      "title": "Riverside DA Charges 7 Former City of Beaumont Officials in $43M Public Funds Embezzlement",
+      "amount_display": "$43M alleged embezzlement ($36.6M TUMF + $6.2M loans)",
+      "summary": "Following a State Controller audit finding Beaumont's accounting controls 'effectively nonexistent,' prosecutors charge former City Manager Alan Kapanicas and six co-defendants linked to Urban Logic Consultants with siphoning nearly $43M in transportation fees and city funds.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.latimes.com/local/lanow/la-me-ln-beaumont-corruption-20160517-snap-story.html",
+      "source_label": "Los Angeles Times / Riverside County DA (2016)"
+    },
+    {
+      "id": "tl-2017-02-07-oroville-dam-spillway",
+      "date": "2017-02-07",
+      "year": 2017,
+      "track": "waste",
+      "title": "Oroville Dam Spillway Failure Forces 188,000-Person Evacuation & $1.1B Emergency Rebuild",
+      "amount_display": "$1.1B emergency reconstruction (188,000 evacuated)",
+      "summary": "A concrete slab failure on Oroville Dam's main spillway and rapid erosion of its unlined emergency spillway trigger the evacuation of 188,000 downstream residents and a $1.1B DWR emergency reconstruction — presaging CSA Report 2025-603's $28B statewide dam repair backlog warning.",
+      "linked_case_ids": [
+        "ca-water-dams-levees-and-delta-conveyance"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://damfailures.org/case-study/oroville-dam-california-2017",
+      "source_label": "ASDSO / Independent Forensic Team Report (2018)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CHART B: Historical Data — Budget Expenditures (General, Special, Bond, and Federal Funds, 1982-83 to 2026-27)",
+      "publisher": "California Department of Finance (DOF)",
+      "date": "2026-07-01",
+      "report_id": "DOF-CHART-B-2026",
+      "url": "https://dof.ca.gov/media/docs/budget/historical-budget-information/summary-schedules-and-historical-charts/CHART-B.pdf"
+    },
+    {
+      "title": "CHART A: Historical Data — General Fund Budget Summary (1978-79 to 2026-27)",
+      "publisher": "California Department of Finance (DOF)",
+      "date": "2026-07-01",
+      "report_id": "DOF-CHART-A-2026",
+      "url": "https://dof.ca.gov/media/docs/budget/historical-budget-information/summary-schedules-and-historical-charts/CHART-A.pdf"
+    },
+    {
+      "title": "Report 2001-009: California Energy Markets — Pressures Have Eased, but Cost Risks Remain ($42.6B DWR Power Contracts)",
+      "publisher": "California State Auditor",
+      "date": "2001-12-20",
+      "report_id": "2001-009",
+      "url": "https://information.auditor.ca.gov/reports/summary/2001-009"
+    },
+    {
+      "title": "Report 2001-128: Enterprise Licensing Agreement — The State Failed to Exercise Due Diligence When Contracting With Oracle",
+      "publisher": "California State Auditor",
+      "date": "2002-04-16",
+      "report_id": "2001-128",
+      "url": "https://information.auditor.ca.gov/pdfs/reports/2001-128.pdf"
+    },
+    {
+      "title": "Proposition 57: The Economic Recovery Bond Act (Ballot Analysis)",
+      "publisher": "California Legislative Analyst's Office (LAO)",
+      "date": "2004-03-02",
+      "report_id": "LAO-PROP57-2004",
+      "url": "https://lao.ca.gov/ballot/2004/57_03_2004.htm"
+    },
+    {
+      "title": "Local Government Bankruptcy in California: Questions and Answers (Vallejo, Stockton, San Bernardino, Mammoth Lakes)",
+      "publisher": "California Legislative Analyst's Office (LAO)",
+      "date": "2012-08-07",
+      "report_id": "LAO-CH9-2012",
+      "url": "https://lao.ca.gov/reports/2012/localgov/local-government-bankruptcy-080712.aspx"
+    },
+    {
+      "title": "Report 2011-131: City of Vernon — Although Reform Is Ongoing, Past Poor Decision Making Threatens Its Financial Stability",
+      "publisher": "California State Auditor",
+      "date": "2012-06-21",
+      "report_id": "2011-131",
+      "url": "https://information.auditor.ca.gov/reports/summary/2011-131"
+    },
+    {
+      "title": "Report 2012-121.1: Department of Parks and Recreation — Flawed Budgeting Practices and Understated Fund Balances",
+      "publisher": "California State Auditor",
+      "date": "2013-02-26",
+      "report_id": "2012-121.1",
+      "url": "https://information.auditor.ca.gov/reports/summary/2012-121.1"
+    },
+    {
+      "title": "Report 2015-102: Central Basin Municipal Water District — Its Board of Directors Has Failed to Provide the Leadership Necessary",
+      "publisher": "California State Auditor",
+      "date": "2015-12-03",
+      "report_id": "2015-102",
+      "url": "https://information.auditor.ca.gov/reports/2015-102/summary.html"
+    },
+    {
+      "title": "Report 2018-104: Toll Bridge Seismic Retrofit Program (Bay Bridge East Span $6.5B Audit)",
+      "publisher": "California State Auditor",
+      "date": "2018-08-28",
+      "report_id": "2018-104",
+      "url": "https://information.auditor.ca.gov/reports/2018-104/auditresults.html"
+    },
+    {
+      "title": "Report 2020-803: City of El Cerrito — Excessive Spending and Insufficient Efforts Jeopardize Ongoing Fiscal Viability",
+      "publisher": "California State Auditor",
+      "date": "2021-03-16",
+      "report_id": "2020-803",
+      "url": "https://information.auditor.ca.gov/reports/2020-803/cap/index.html"
+    },
+    {
+      "title": "Report 2020-804: City of Lindsay — It Must Take Substantial Action to Address Its Financial Problems",
+      "publisher": "California State Auditor",
+      "date": "2021-08-26",
+      "report_id": "2020-804",
+      "url": "https://information.auditor.ca.gov/reports/2020-804/index.html"
+    },
+    {
+      "title": "Report 2020-805: City of San Gabriel — Poor Financial Management Has Eroded Its Financial Condition",
+      "publisher": "California State Auditor",
+      "date": "2021-04-29",
+      "report_id": "2020-805",
+      "url": "https://information.auditor.ca.gov/reports/2020-805/summary.html"
+    },
+    {
+      "title": "Report 2020-806: City of West Covina — Its Deteriorating Financial Situation Threatens Its Fiscal Stability",
+      "publisher": "California State Auditor",
+      "date": "2020-12-01",
+      "report_id": "2020-806",
+      "url": "https://information.auditor.ca.gov/reports/2020-806/summary.html"
+    },
+    {
+      "title": "Report 2021-802: City of Compton — Financial Mismanagement and a Lack of Leadership Threaten Compton's Ability to Serve the Public",
+      "publisher": "California State Auditor",
+      "date": "2022-10-13",
+      "report_id": "2021-802",
+      "url": "https://information.auditor.ca.gov/reports/2021-802/index.html"
+    },
+    {
+      "title": "Report 2021-805: City of Calexico — Past Overspending and Ongoing Administrative Deficiencies Limit Its Ability to Serve the Public",
+      "publisher": "California State Auditor",
+      "date": "2022-10-20",
+      "report_id": "2021-805",
+      "url": "https://information.auditor.ca.gov/reports/2021-805/index.html"
+    },
+    {
+      "title": "Report 2021-806: City of Richmond — Anticipated Deficits, High Pension Debt, and Mismanagement of Its Housing Authority",
+      "publisher": "California State Auditor",
+      "date": "2022-11-10",
+      "report_id": "2021-806",
+      "url": "https://information.auditor.ca.gov/reports/2021-806/index.html"
+    },
+    {
+      "title": "Report 2021-807: City of Montebello — Although It Is Making Positive Changes, It Remains at High Risk",
+      "publisher": "California State Auditor",
+      "date": "2021-10-14",
+      "report_id": "2021-807",
+      "url": "https://information.auditor.ca.gov/reports/2021-807/index.html"
+    },
+    {
+      "title": "Report 2024-801: Local High Risk Program — Removing High-Risk Designation From Four Cities and Retaining for Three Others",
+      "publisher": "California State Auditor",
+      "date": "2024-12-19",
+      "report_id": "2024-801",
+      "url": "https://www.auditor.ca.gov/reports/2024-801/"
+    },
+    {
+      "title": "Report 2025-801: Local High-Risk Program — Removing High-Risk Designation From Two Cities and Retaining for One Other",
+      "publisher": "California State Auditor",
+      "date": "2025-10-07",
+      "report_id": "2025-801",
+      "url": "https://www.auditor.ca.gov/reports/2025-801/"
+    },
+    {
+      "title": "SEC Charges Sweetwater Union High School District and Former CFO with Misleading Municipal Bond Investors (Release 2021-178 / Order 33-10981)",
+      "publisher": "U.S. Securities and Exchange Commission (SEC)",
+      "date": "2021-09-16",
+      "report_id": "SEC-33-10981",
+      "url": "https://www.sec.gov/newsroom/press-releases/2021-178"
+    },
+    {
+      "title": "Sweetwater Union High School District AB 139 Extraordinary Audit Report (Report 1281)",
+      "publisher": "Fiscal Crisis & Management Assistance Team (FCMAT)",
+      "date": "2020-06-17",
+      "report_id": "FCMAT-1281",
+      "url": "https://www.fcmat.org/PublicationsReports/Sweetwater-UHSD-AB-139-final-report-1281.pdf"
+    },
+    {
+      "title": "Former State Senator Leland Yee Sentenced to Five Years' Imprisonment on Racketeering Conspiracy Charges",
+      "publisher": "U.S. Department of Justice (USAO-NDCA)",
+      "date": "2016-02-24",
+      "report_id": "DOJ-NDCA-2016-0224",
+      "url": "https://www.justice.gov/usao-ndca/pr/former-state-senator-leland-yee-sentenced-five-years-imprisonment-racketeering"
+    },
+    {
+      "title": "Former State Senator Ronald Calderon Sentenced to 42 Months in Federal Prison for Receiving Over $150,000 in Bribes",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2016-10-22",
+      "report_id": "DOJ-CDCA-2016-1022",
+      "url": "https://www.justice.gov/usao-cdca/pr/former-state-senator-ronald-calderon-sentenced-42-months-federal-prison-receiving-over"
+    },
+    {
+      "title": "The 2021-22 Budget: The Governor's Proposition 2 Proposals (Rainy Day Fund Overview)",
+      "publisher": "California Legislative Analyst's Office (LAO)",
+      "date": "2021-04-26",
+      "report_id": "LAO-4418",
+      "url": "https://lao.ca.gov/Publications/Report/4418"
+    },
+    {
+      "title": "Angela Spaccia Sentenced to Prison in City of Bell Corruption Case",
+      "publisher": "Los Angeles County District Attorney's Office",
+      "date": "2014-04-10",
+      "report_id": "LADA-2014-0410",
+      "url": "https://da.lacounty.gov/sites/default/files/press/041014_Spaccia_Sentenced_to_Prison.pdf"
+    },
+    {
+      "title": "7 Former Top Officials of Beaumont Charged with Corruption ($43M Embezzlement Case)",
+      "publisher": "Los Angeles Times",
+      "date": "2016-05-17",
+      "report_id": "LAT-BEAUMONT-2016",
+      "url": "https://www.latimes.com/local/lanow/la-me-ln-beaumont-corruption-20160517-snap-story.html"
+    },
+    {
+      "title": "Oroville Dam (California, 2017) Case Study & Independent Forensic Team Summary ($1.1B Recovery)",
+      "publisher": "Association of State Dam Safety Officials (ASDSO)",
+      "date": "2018-01-05",
+      "report_id": "ASDSO-OROVILLE-2017",
+      "url": "https://damfailures.org/case-study/oroville-dam-california-2017"
+    }
+  ]
+}

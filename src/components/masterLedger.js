@@ -25,11 +25,22 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
   const taxOptions = [...taxonomyMap.values()].filter((t) =>
     cases.some((c) => c.taxonomy_id === t.id)
   );
+  const eraOrder = ['2018–2026', '2010–2017', '2000–2009'];
 
   const initialSorted = [...cases].sort((a, b) => (b.amount_high_usd || 0) - (a.amount_high_usd || 0));
 
   container.innerHTML = `
     <div class="filter-bar">
+      <div class="filter-field">
+        <label for="ledger-era-filter">Historical Era</label>
+        <select id="ledger-era-filter">
+          <option value="all">All Eras (2000–2026)</option>
+          ${eraOrder.map((era) => {
+            const cnt = cases.filter((c) => c.era === era).length;
+            return `<option value="${escapeHtml(era)}">${escapeHtml(era)} (${cnt})</option>`;
+          }).join('')}
+        </select>
+      </div>
       <div class="filter-field">
         <label for="ledger-domain-filter">Domain</label>
         <select id="ledger-domain-filter">
@@ -46,7 +57,7 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
       </div>
       <div class="filter-field filter-field-grow">
         <label for="ledger-search-input">Search ledger</label>
-        <input type="search" id="ledger-search-input" placeholder="Filter by title, agency, domain, or timeframe…">
+        <input type="search" id="ledger-search-input" placeholder="Filter by title, agency, domain, era, or timeframe…">
       </div>
       <div class="filter-check">
         <input type="checkbox" id="ledger-exclude-subsets">
@@ -64,7 +75,7 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
 
     <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ledger-caption">
       <table id="master-ledger-table" class="ledger-table">
-        <caption id="ledger-caption">Master Ledger of 31 Audited California Public Spending Cases (2018–2026)</caption>
+        <caption id="ledger-caption">Master Ledger of ${cases.length} Audited California Public Spending Cases (2000–2026)</caption>
         <thead>
           <tr>
             <th scope="col" data-type="text">
@@ -119,10 +130,11 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
             const rangeText = formatRangeShort(c.amount_low_usd, c.amount_high_usd);
             const recoveredVal = c.recovered_usd != null ? c.recovered_usd : -1;
             const recoveredText = c.recovered_usd != null ? formatUsdCompact(c.recovered_usd) : '—';
-            const searchBlob = `${c.title} ${c.short_title} ${c.agency} ${c.domain} ${tax?.label || ''} ${c.timeframe} ${c.amount_display}`.toLowerCase();
+            const searchBlob = `${c.title} ${c.short_title} ${c.agency} ${c.domain} ${c.era || ''} ${tax?.label || ''} ${c.timeframe} ${c.amount_display}`.toLowerCase();
             return `
               <tr
                 data-case-id="${escapeHtml(c.id)}"
+                data-era="${escapeHtml(c.era || '')}"
                 data-domain="${escapeHtml(c.domain)}"
                 data-taxonomy="${escapeHtml(c.taxonomy_id)}"
                 data-subset="${c.is_subset ? 'true' : 'false'}"
@@ -130,6 +142,7 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
               >
                 <th scope="row" data-value="${escapeHtml(c.short_title)}">
                   <span class="ledger-case-title">${escapeHtml(c.short_title)}</span>
+                  ${c.era ? `<span class="badge badge-era mono ledger-era-pill">${escapeHtml(c.era)}</span>` : ''}
                   ${c.is_subset ? '<span class="ledger-subset-note">Subset of EDD Pandemic UI</span>' : ''}
                   ${c.private_insurer_excluded ? '<span class="ledger-subset-note">Excludes $1.6B private-insurer EKRA</span>' : ''}
                 </th>
@@ -154,6 +167,7 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
 
   const table = container.querySelector('#master-ledger-table');
   const tbody = table.tBodies[0];
+  const eraSel = container.querySelector('#ledger-era-filter');
   const domainSel = container.querySelector('#ledger-domain-filter');
   const taxSel = container.querySelector('#ledger-taxonomy-filter');
   const searchInput = container.querySelector('#ledger-search-input');
@@ -222,6 +236,7 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
   }
 
   function applyFilters() {
+    const era = eraSel?.value || 'all';
     const domain = domainSel.value;
     const tax = taxSel.value;
     const q = searchInput.value.trim().toLowerCase();
@@ -230,6 +245,7 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
     let visible = 0;
     for (const row of tbody.rows) {
       let show = true;
+      if (era !== 'all' && row.dataset.era !== era) show = false;
       if (domain !== 'all' && row.dataset.domain !== domain) show = false;
       if (tax !== 'all' && row.dataset.taxonomy !== tax) show = false;
       if (excludeSubsets && row.dataset.subset === 'true') show = false;
@@ -238,9 +254,10 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
       if (show) visible += 1;
     }
 
-    countEl.textContent = `Showing ${visible} of ${cases.length} audited cases`;
+    countEl.textContent = `Showing ${visible} of ${cases.length} audited cases${era !== 'all' ? ` · Era ${era}` : ''}`;
   }
 
+  eraSel?.addEventListener('change', applyFilters);
   domainSel.addEventListener('change', applyFilters);
   taxSel.addEventListener('change', applyFilters);
   searchInput.addEventListener('input', applyFilters);
@@ -258,6 +275,7 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
     const headers = [
       'ID',
       'Title',
+      'Era',
       'Evidentiary Category',
       'Domain',
       'Agency',
@@ -282,6 +300,7 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
       lines.push([
         c.id,
         c.title,
+        c.era || '',
         tax?.label || c.severity_label,
         c.domain,
         c.agency,

@@ -3839,6 +3839,45 @@ dialog::backdrop {
   --flabel-5: "Legal Lobbying / PAC / 803";
 }
 
+.forensic-watchlist-table {
+  --flabel-2: "Status";
+  --flabel-3: "Key Report ID";
+  --flabel-4: "Audit Finding & Remediation";
+  --flabel-5: "Primary Source & Dossier";
+}
+
+.badge-era {
+  background: var(--surface-well);
+  color: var(--ink-secondary);
+  border-color: var(--rule-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-era-pill {
+  margin-top: 0.3rem;
+  margin-right: 0.35rem;
+}
+
+.watchlist-filter-bar {
+  align-items: flex-end;
+}
+
+.watchlist-finding-metric {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.watchlist-remediation {
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
 @container (width < 760px) {
   .forensic-table {
     min-inline-size: 0;

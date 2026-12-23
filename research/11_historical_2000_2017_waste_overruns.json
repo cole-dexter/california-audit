@@ -1,0 +1,1111 @@
+{
+  "metadata": {
+    "title": "California Historical Cost Overruns, Failed IT Projects, Hidden Reserves & Structural Waste Audit (2000–2017)",
+    "auditor_role": "hist-waste-infra",
+    "as_of_date": "December 23, 2026",
+    "coverage_period": "2000–2017 (with verified post-2017 settlements, follow-up audits, and legislative outcomes through 2026)",
+    "new_case_count": 9,
+    "source_count": 44,
+    "existing_cases_cross_linked_not_duplicated": [
+      "ca-high-speed-rail-cost-overruns",
+      "ca-fiscal-accounting-overruns",
+      "ca-mycalpays-scrapped-and-csps",
+      "ca-ccms-scrapped-court-it",
+      "ca-water-dams-levees-and-delta-conveyance",
+      "ca-state-it-oversight-cdt-portfolio",
+      "ca-pandemic-nobid-procurement",
+      "sd-101-ash-street-scandal",
+      "sfusd-empowersf-payroll-failure",
+      "oc-caloptima-state-audit"
+    ],
+    "methodology_note": "Primary-source historical audit covering 2000–2017 California capital megaproject overruns, procurement failures, municipal pension securities fraud, off-book special fund reserves, and deferred-maintenance infrastructure disasters. Every dollar figure, date, and audit finding is anchored to California State Auditor (CSA) reports, Legislative Analyst's Office (LAO) analyses, U.S. Securities and Exchange Commission (SEC) enforcement orders, Federal Energy Regulatory Commission (FERC) / Independent Forensic Team (IFT) engineering reports, California Senate oversight papers, USDOT/FTA profiles, and contemporaneous investigative reporting. All 9 records strictly conform to the 27-key cases[] schema in src/data/SCHEMA.md and avoid duplicating existing audit-dataset.json cases.",
+    "non_additive_warning": "Case amounts represent heterogeneous evidentiary categories (capital cost escalations, avoided no-bid contract excess, municipal unfunded pension liabilities, off-book special fund balances, bond-authorized IT rollouts, and emergency disaster reconstruction) across 2000–2017 and MUST NOT be summed into a single aggregate fraud or waste figure."
+  },
+  "new_cases": [
+    {
+      "id": "ca-bay-bridge-eastern-span-overrun",
+      "title": "San Francisco–Oakland Bay Bridge Eastern Span Replacement Cost Overruns & Steel Defects (2000–2013)",
+      "short_title": "Bay Bridge East Span ($6.5B)",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Major Cost Overrun & Structural Defects",
+      "agency": "California Department of Transportation (Caltrans) & Bay Area Toll Authority (BATA)",
+      "amount_low_usd": 5200000000,
+      "amount_high_usd": 6500000000,
+      "amount_display": "$6.5B final cost (+$5.2B over 1997 $1.3B replacement baseline; up from $250M 1995 retrofit / $2.6B 2001 AB 1171 baseline)",
+      "amount_basis": "Total final capital cost of $6.5B (low bound $5.2B reflects overrun above 1997 SB 60 $1.3B east-span replacement baseline; escalated from $250M 1995 seismic retrofit estimate and $2.6B 2001 AB 1171 estimate)",
+      "original_estimate_usd": 1300000000,
+      "recovered_usd": null,
+      "timeframe": "1995–2013 construction (opened Sept 2013; anchor-rod & contractor settlement through June 2018)",
+      "region": "Bay Area (Alameda & San Francisco Counties)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct historical predecessor to ca-high-speed-rail-cost-overruns and sf-transbay-salesforce-transit-center-overruns; funded via Bay Area toll surcharges (SB 60, AB 1171, AB 144), Prop 192 bonds, and state/federal highway funds.",
+      "source_dossier": "11_historical_2000_2017_waste_overruns",
+      "summary": "Following the 1989 Loma Prieta earthquake, Caltrans initially estimated a $250M seismic retrofit of the Bay Bridge's eastern span (1995) before shifting to a full replacement estimated at $1.285B–$1.3B under SB 60 (1997). After regional officials selected a signature single-tower Self-Anchored Suspension (SAS) design in 1998, costs doubled to $2.6B under AB 1171 (2001), surged past $5.1B by 2004 after the lone SAS bid exceeded Caltrans' estimate by $700M, and culminated at $6.5B when the span opened in September 2013—the most expensive public works project in California history. Construction was marred by 32 fractured high-strength Pier E2 seismic anchor rods in March 2013 (caused by hydrogen embrittlement), water intrusion threatening hundreds of tower rods, and widespread weld cracks fabricated by Chinese steelmaker ZPMC in Shanghai.",
+      "where_money_went": [
+        {
+          "entity": "American Bridge / Fluor Joint Venture (ABFJV)",
+          "role": "Primary contractor for the Self-Anchored Suspension (SAS) main span",
+          "amount_note": "Final SAS contract value ~$1.996B including June 2018 $34M settlement ($25.5M payment + $8.5M rod-defect penalty waiver)",
+          "entity_type": "Private Contractor"
+        },
+        {
+          "entity": "Shanghai Zhenhua Heavy Industries Co., Ltd. (ZPMC)",
+          "role": "Subcontractor fabricating structural steel deck boxes and tower sections in Shanghai, China",
+          "amount_note": "Contracted in 2006 for major SAS steel fabrication; subject to hundreds of weld nonconformance reports and costly rework/delays",
+          "entity_type": "Foreign Subcontractor"
+        },
+        {
+          "entity": "Kiewit / FCI / Manson Joint Venture & Skyway/Approach Contractors",
+          "role": "Skyway viaduct, Yerba Buena Island transition, Oakland touchdown, and demolition contracts",
+          "amount_note": "First skyway contract awarded Jan 2002 at $1.0B ($200M–$300M over Caltrans' estimate); remainder of $6.5B program total",
+          "entity_type": "Private Contractors"
+        },
+        {
+          "entity": "Bay Area Toll Payers & California Taxpayers",
+          "role": "Funding source via $1–$5 seismic toll surcharges extended to 2038+, Prop 192 bonds, and State Highway Account",
+          "amount_note": "Toll revenues financed over half of the Toll Bridge Seismic Retrofit Program; BATA consolidated toll bonding authority",
+          "entity_type": "Public Funding Source"
+        }
+      ],
+      "oversight_findings": [
+        "LAO (2002 & Jan 2005) documented that Bay Bridge east span estimates jumped 102% from $1.285B (1997) to $2.6B (2001) and 300% to $5.1B by 2004, warning that the skyway low bid exceeded estimates by $200M–$300M and the lone May 2004 SAS bid exceeded Caltrans' estimate by $700M.",
+        "California Senate Transportation and Housing Committee investigations (Jan & July 2014) found that Caltrans ignored 2008 warnings over inadequate anchor-rod testing, allowed flawed ZPMC steel welds despite 100+ cracks identified in Shanghai in March 2008, failed to renew a $40M oversight contract with MACTEC after engineer Jim Merrill sought a stop-work order, and reassigned or sidelined at least nine engineers who raised safety or weld concerns.",
+        "Forensic testing confirmed 32 of 96 high-strength ASTM A354BD anchor rods at Pier E2 fractured shortly after tensioning in March 2013 due to hydrogen embrittlement and non-uniform heat treatment, requiring a $25M+ external steel saddle retrofit completed in Dec 2013.",
+        "In May 2015, Caltrans confirmed an additional fractured tower anchor rod after prolonged water exposure in the foundation, prompting MTC Executive Director Steve Heminger to call the $6.4B–$6.5B span 'the project from hell' while maintaining it was safe for daily traffic."
+      ],
+      "agency_response": "Caltrans and BATA/TBPOC maintained that the unique signature SAS design, post-2001 global steel price spikes, seismic engineering complexity, and multi-agency design debates drove cost escalations. Caltrans defended its weld remediation and installed permanent steel saddles on Pier E2 in Dec 2013, asserting after subsequent load testing that the bridge meets seismic safety standards. In June 2018, Caltrans and TBPOC settled ABFJV's $49M+ claim for $25.5M cash plus waiving an $8.5M faulty-rod penalty to avoid an estimated $60M+ arbitration risk.",
+      "reforms_status": "Partially reformed. AB 144 (2005) created the three-member Toll Bridge Program Oversight Committee (TBPOC: Caltrans, BATA, CTC) to tighten cost and schedule governance, and the Senate's 2014 hearings prompted Caltrans whistleblower-protection and independent-inspection policy reviews. However, megaproject cost escalation persisted across subsequent California transit projects (see ca-high-speed-rail-cost-overruns and sf-transbay-salesforce-transit-center-overruns).",
+      "sources": [
+        {
+          "title": "Hard Decisions Before the Legislature: Toll Bridge Seismic Retrofit",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2005-01-24",
+          "report_id": "LAO-2005-TOLL-BRIDGE",
+          "url": "https://lao.ca.gov/2005/toll_bridge/toll_bridges_012405.htm"
+        },
+        {
+          "title": "2002 Budget Analysis: Condition of Transportation Funds (Toll Bridge Seismic Retrofit)",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2002-02-20",
+          "report_id": "LAO-2002-TRANS",
+          "url": "https://lao.ca.gov/analysis_2002/transportation/trans_02_cc_condition_anl02.htm"
+        },
+        {
+          "title": "A Timeline of the San Francisco-Oakland Bay Bridge East Span Seismic Safety Project",
+          "publisher": "Metropolitan Transportation Commission (MTC)",
+          "date": "2013-09-01",
+          "report_id": "MTC-48083",
+          "url": "https://files.mtc.ca.gov/library/pub/48083.pdf"
+        },
+        {
+          "title": "Bay Bridge East Span Oversight Background Paper (Jan 24, 2014)",
+          "publisher": "California Senate Transportation and Housing Committee",
+          "date": "2014-01-24",
+          "report_id": "SEN-TRAN-2014-01",
+          "url": "https://archive.senate.ca.gov/sites/archive.senate.ca.gov/files/committees/2013-14/stran.senate.ca.gov/sites/stran.senate.ca.gov/files/BackgroundPaper1-24-14/index.pdf"
+        },
+        {
+          "title": "San Francisco-Oakland Bay Bridge: Permanent Fix for Broken Rods Now in Place",
+          "publisher": "Metropolitan Transportation Commission (MTC)",
+          "date": "2013-12-18",
+          "report_id": "",
+          "url": "https://mtc.ca.gov/news/san-francisco-oakland-bay-bridge-permanent-fix-broken-rods-now-place"
+        },
+        {
+          "title": "Caltrans Muzzled Bay Bridge Critics, Report Says",
+          "publisher": "SFGATE / San Francisco Chronicle",
+          "date": "2014-07-31",
+          "report_id": "",
+          "url": "https://www.sfgate.com/bayarea/article/Caltrans-muzzled-Bay-Bridge-critics-report-says-5660867.php"
+        },
+        {
+          "title": "Settlement Reached Over Bay Bridge Claims ($34M ABFJV Settlement)",
+          "publisher": "Bridge Design & Engineering",
+          "date": "2018-06-22",
+          "report_id": "",
+          "url": "https://www.bridgeweb.com/Settlement-reached-over-Bay-Bridge-claims/4702"
+        }
+      ]
+    },
+    {
+      "id": "ca-oracle-nobid-software-scandal-2001",
+      "title": "Oracle $95M No-Bid Enterprise Licensing Agreement Scandal (2001–2002)",
+      "short_title": "Oracle $95M No-Bid Deal (2001)",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Rescinded Sole-Source IT Contract",
+      "agency": "Department of General Services (DGS), Department of Information Technology (DOIT) & Department of Finance (DOF)",
+      "amount_low_usd": 6000000,
+      "amount_high_usd": 41000000,
+      "amount_display": "$95M sole-source contract ($6M–$41M projected excess cost; $40.6M saved via July 2002 rescission)",
+      "amount_basis": "CSA Report 2001-128 projected California stood to pay $6M–$41M more than necessary under the $95M 6-year Oracle ELA; CSA Appendix B credited the July 23, 2002 rescission with $40.6M ($8.12M/yr x 5 yrs) in taxpayer cost savings",
+      "original_estimate_usd": 95000000,
+      "recovered_usd": 40600000,
+      "timeframe": "May 2001 – July 2002 (reforms enacted 2002–2003)",
+      "region": "Statewide (Sacramento / Capitol)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Historical sole-source procurement precursor to ca-pandemic-nobid-procurement and ca-state-it-oversight-cdt-portfolio; distinct 2001–2002 contract fully rescinded in July 2002.",
+      "source_dossier": "11_historical_2000_2017_waste_overruns",
+      "summary": "On May 31, 2001, California state officials executed a six-year, nearly $95M sole-source Enterprise Licensing Agreement (ELA) with Oracle Corporation through intermediary Logicon Inc. (a Northrop Grumman subsidiary) to license database software for up to 270,000 state employees. In April 2002, California State Auditor Report 2001-128 revealed that internal surveys showed limited departmental demand, zero state agencies had acquired a single new license nearly 10 months later while $17M+ in costs and interest accrued, and Logicon's claim of $111M in savings was grossly overstated—finding instead that the state stood to pay $6M to $41M more than purchasing licenses as needed, while Logicon stood to collect over $28M. Following legislative hearings and Attorney General Bill Lockyer's intervention, Oracle and Northrop Grumman agreed to rescind the contract on July 23, 2002, returning the state to pre-contract terms without net loss.",
+      "where_money_went": [
+        {
+          "entity": "Oracle Corporation",
+          "role": "Software vendor under the May 31, 2001 six-year sole-source Enterprise Licensing Agreement",
+          "amount_note": "Nearly $95M contract value for up to 270,000 database licenses and maintenance; contract fully rescinded July 23, 2002",
+          "entity_type": "Private Contractor"
+        },
+        {
+          "entity": "Logicon Inc. (Northrop Grumman)",
+          "role": "Reseller / intermediary that prepared unvalidated cost-savings projections and brokered the deal",
+          "amount_note": "CSA found Logicon stood to earn >$28M from the ELA—a margin state negotiators may not have been apprised of",
+          "entity_type": "Private Intermediary"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2001-128 (April 16, 2002) found that DOIT and DOF approved the $95M ELA despite departmental surveys (127 entities surveyed) showing limited demand for Oracle database licenses.",
+        "Rather than saving $111M over 10 years ($16M in the first 6 years) as Logicon claimed, CSA calculated the State could spend $6M to $41M more than without the contract, while Logicon stood to profit by more than $28M.",
+        "Nearly 10 months after approval (as of March 20, 2002), zero state departments had acquired new licenses under the ELA, yet the State was on track to accumulate $17M+ in contract costs and interest by June 2002.",
+        "DGS relied on an inexperienced negotiating team with limited legal counsel, leaving critical state protections vague or omitted; CSA's outside legal consultant advised a court might find the sole-source contract legally unenforceable under competitive bidding law."
+      ],
+      "agency_response": "Following the April 2002 audit and legislative hearings, Governor Gray Davis's administration replaced senior DGS leadership, directed Attorney General Bill Lockyer, DGS, and DOF to negotiate contract unwinding, and announced full rescission on July 23, 2002. Interim DGS Director Clothilde Hewlett stated Oracle and Northrop Grumman's cooperation returned the State to pre-ELA conditions without additional financial burden and pledged adoption of IT procurement best practices.",
+      "reforms_status": "Enacted. The Department of Information Technology (DOIT) was allowed to sunset on July 1, 2002, and the Legislature enacted IT procurement reforms requiring mandatory DGS legal review for high-value IT contracts, stricter competitive-bidding and sole-source justification rules, and independent cost-benefit validation (though later audits in ca-pandemic-nobid-procurement and ca-dca-breeze-and-child-welfare-it-overruns showed recurring sole-source and contract-modification risks).",
+      "sources": [
+        {
+          "title": "Report 2001-128: Enterprise Licensing Agreement — The State Failed to Exercise Due Diligence When Contracting With Oracle, Potentially Costing Taxpayers Millions of Dollars",
+          "publisher": "California State Auditor (Bureau of State Audits)",
+          "date": "2002-04-16",
+          "report_id": "2001-128",
+          "url": "https://information.auditor.ca.gov/pdfs/reports/2001-128.pdf"
+        },
+        {
+          "title": "Report 2004-406 Follow-Up on Report 2001-128 (Enterprise Licensing Agreement)",
+          "publisher": "California State Auditor",
+          "date": "2004-04-01",
+          "report_id": "2004-406",
+          "url": "https://information.auditor.ca.gov/pdfs/sr2004/2001-128.pdf"
+        },
+        {
+          "title": "Attorney General Bill Lockyer Announces Rescission of $95 Million Oracle Enterprise Licensing Agreement",
+          "publisher": "California Office of the Attorney General",
+          "date": "2002-07-23",
+          "report_id": "",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bill-lockyer-announces-rescission-95-million-oracle-enterprise"
+        },
+        {
+          "title": "California State Auditor 2005 Implementation Report Appendix B (Oracle ELA $8.12M/yr Savings)",
+          "publisher": "California State Auditor",
+          "date": "2005-02-01",
+          "report_id": "2005-406",
+          "url": "https://information.auditor.ca.gov/pdfs/sr2005/appendixb.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sd-municipal-pension-crisis-enron-by-the-sea",
+      "title": "City of San Diego Municipal Pension Crisis (\"Enron by the Sea\") & SEC Securities Fraud Order (2002–2006)",
+      "short_title": "San Diego Pension SEC Fraud",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed SEC Securities Fraud Order",
+      "agency": "City of San Diego & San Diego City Employees' Retirement System (SDCERS)",
+      "amount_low_usd": 1350000000,
+      "amount_high_usd": 2000000000,
+      "amount_display": "$1.35B–$2.0B unfunded pension deficit (undisclosed across 5 municipal bond offerings; SEC fraud sanction)",
+      "amount_basis": "SDCERS unfunded pension liability grew from $284M in 2002 to $1.35B–$1.4B+ by 2005 and was projected by city officials to reach ~$2.0B by 2009 while omitted from 2002–2003 municipal bond offering disclosures",
+      "original_estimate_usd": 284000000,
+      "recovered_usd": 95000,
+      "timeframe": "1996–2006 (SEC city order Nov 2006; individual SEC penalties settled Oct 2010)",
+      "region": "San Diego County (City of San Diego)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct 2002–2006 municipal securities fraud and pension-funding crisis preceding sd-101-ash-street-scandal and sandag-transnet-toll-road-audit in the San Diego regional profile.",
+      "source_dossier": "11_historical_2000_2017_waste_overruns",
+      "summary": "In 1996 (Manager's Proposal 1) and 2002 (Manager's Proposal 2), San Diego city officials and the City Council enacted substantial municipal employee pension enhancements while simultaneously deferring actuarially required contributions to the San Diego City Employees' Retirement System (SDCERS). As the unfunded pension liability mushroomed from $284M in 2002 to $1.35B–$1.4B+ by 2005 (and a projected $2.0B by 2009), city officials omitted material pension and retiree-healthcare liabilities from five 2002–2003 municipal bond offerings and withheld adverse facts from credit rating agencies. Earning the moniker 'Enron by the Sea,' the crisis triggered Mayor Dick Murphy's resignation (July 2005), credit-rating suspensions barring San Diego from public bond markets for years, an August 2006 Kroll investigation, and a landmark November 14, 2006 SEC securities fraud order—the first major U.S. city sanctioned by the SEC for pension disclosure fraud—followed by SEC civil fraud penalties against four former top city executives and the city's outside auditor.",
+      "where_money_went": [
+        {
+          "entity": "San Diego City Employees' Retirement System (SDCERS) Unfunded Liability",
+          "role": "Municipal pension fund underfunded via 1996 and 2002 contribution-deferral deals paired with retroactive benefit increases",
+          "amount_note": "$1.35B–$1.4B+ deficit by 2005 (projected to ~$2.0B by 2009), crowding out core city infrastructure and services",
+          "entity_type": "Municipal Pension System"
+        },
+        {
+          "entity": "Municipal Bond Investors & City Taxpayers",
+          "role": "Purchasers of five 2002–2003 San Diego bond issues with materially misleading disclosures; taxpayers absorbed higher borrowing and audit/legal costs",
+          "amount_note": "Credit rating downgrades/suspensions locked San Diego out of public municipal bond markets and required tens of millions in restatement/audit fees",
+          "entity_type": "Bondholders & Taxpayers"
+        }
+      ],
+      "oversight_findings": [
+        "SEC Order (Nov 14, 2006, Release 2006-191) sanctioned the City of San Diego for committing securities fraud in 2002–2003 municipal bond offerings by failing to disclose escalating pension and retiree-healthcare obligations, ordering the city to retain an independent disclosure consultant for three years.",
+        "SEC Litigation Release LR-20522 (April 7, 2008) charged five former top San Diego officials—City Manager Michael Uberuaga, Auditor & Comptroller Edward Ryan, Deputy City Manager Patricia Frazier, Treasurer Mary Vattimo, and Assistant Auditor Teresa Webster—alleging they knew unfunded liabilities would soar from $284M (2002) to ~$2B (2009) yet concealed those facts from bond investors and rating agencies.",
+        "In October 2010 (SEC Release 2010-204), Uberuaga, Ryan, and Frazier each agreed to pay $25,000 civil penalties and Vattimo paid $5,000 ($80,000 total) with permanent antifraud injunctions—the first SEC monetary penalties ever imposed on municipal officials. Outside auditor Thomas J. Saiz and Calderon, Jaham & Osborn separately settled SEC fraud charges in Dec 2007 ($15,000 penalty).",
+        "Kroll Inc.'s August 2006 independent audit report concluded the City fell prey to 'Enron-like' financial mismanagement and inadequate internal controls across both pension accounting and sewer-rate allocations."
+      ],
+      "agency_response": "The City of San Diego consented to the November 2006 SEC cease-and-desist order without admitting or denying the findings, retained an independent disclosure consultant for three years, overhauled its municipal disclosure controls, and transitioned to a strong-mayor governance structure. Several charged former officials initially denied intentional wrongdoing before four settled SEC civil charges in 2010 without admitting or denying liability.",
+      "reforms_status": "Substantially reformed. San Diego enacted a municipal Disclosure Practices Working Group, hired an independent City Auditor reporting to an Audit Committee, completed multi-year financial restatements to regain bond-market access, and passed voter-approved pension reforms (Proposition B in 2012, though portions were later invalidated in 2018 by the California Supreme Court on meet-and-confer grounds). Nationally, the case catalyzed the SEC's 2010 creation of its specialized Municipal Securities and Public Pensions Unit (now Public Finance Abuse Unit).",
+      "sources": [
+        {
+          "title": "SEC Sanctions the City of San Diego for Fraudulent Municipal Bond Offerings and Orders the City to Retain an Independent Consultant",
+          "publisher": "U.S. Securities and Exchange Commission (SEC)",
+          "date": "2006-11-14",
+          "report_id": "SEC-2006-191",
+          "url": "https://www.sec.gov/newsroom/press-releases/2006-191-sec-sanctions-city-san-diego-fraudulent-municipal-bond-offerings-orders-city-retain-independent"
+        },
+        {
+          "title": "SEC Charges Five Former San Diego Officials with Securities Fraud",
+          "publisher": "U.S. Securities and Exchange Commission (SEC)",
+          "date": "2008-04-07",
+          "report_id": "SEC-2008-57",
+          "url": "https://www.sec.gov/newsroom/press-releases/2008-57-sec-charges-five-former-san-diego-officials-securities-fraud"
+        },
+        {
+          "title": "Former San Diego Officials Agree to Pay Financial Penalties in Municipal Bond Fraud Case",
+          "publisher": "U.S. Securities and Exchange Commission (SEC)",
+          "date": "2010-10-27",
+          "report_id": "SEC-2010-204",
+          "url": "https://www.sec.gov/newsroom/press-releases/2010-204-former-san-diego-officials-agree-pay-financial-penalties-municipal-bond-fraud-case"
+        },
+        {
+          "title": "City Fell Prey to Enron-like Mismanagement, Report Finds (Kroll Report)",
+          "publisher": "Voice of San Diego",
+          "date": "2006-08-08",
+          "report_id": "",
+          "url": "https://voiceofsandiego.org/2006/08/08/city-fell-prey-to-enron-like-mismanagement-report-finds/"
+        },
+        {
+          "title": "SEC Files Civil Complaint in San Diego Pension Case",
+          "publisher": "KPBS Public Media",
+          "date": "2008-04-07",
+          "report_id": "",
+          "url": "https://www.kpbs.org/news/2008/04/07/sec-files-civil-complaint-in-san-diego-pension"
+        }
+      ]
+    },
+    {
+      "id": "ca-state-parks-54m-hidden-surplus-2012",
+      "title": "California State Parks $54M Hidden Off-Book Special Fund Surplus Scandal (2012)",
+      "short_title": "State Parks $54M Hidden Surplus",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Off-Book Reserves & Budget Concealment",
+      "agency": "California Department of Parks and Recreation (DPR) & Department of Finance (DOF)",
+      "amount_low_usd": 53900000,
+      "amount_high_usd": 54000000,
+      "amount_display": "$53.9M (~$54M) hidden off-book surplus ($20.4M SPRF + $33.5M OHVTF) while threatening 70 park closures",
+      "amount_basis": "Combined unreported special-fund balances ($20.4M in State Parks and Recreation Fund + $33.5M in Off-Highway Vehicle Trust Fund) kept off Department of Finance budget reports for over a decade, plus ~$300K in unauthorized leave buybacks",
+      "original_estimate_usd": null,
+      "recovered_usd": 53900000,
+      "timeframe": "1999–2012 (exposed July 2012; CSA audits Feb & Sept 2013)",
+      "region": "Statewide (278 State Park units)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Thematic predecessor to ca-ucop-175m-undisclosed-reserves-2017 and ca-fiscal-accounting-overruns (legacy accounting silos between departmental books, DOF, and the State Controller's Office).",
+      "source_dossier": "11_historical_2000_2017_waste_overruns",
+      "summary": "In July 2012, California officials disclosed that the Department of Parks and Recreation (DPR) had accumulated nearly $54M in unreported special-fund balances—$20.4M in the State Parks and Recreation Fund (SPRF) and $33.5M in the Off-Highway Vehicle Trust Fund (OHVTF)—even as DPR threatened to close 70 of the state's 278 parks over an $11M–$22M budget cut and solicited emergency private donations and nonprofit operating agreements. California State Auditor Report 2012-121.1 (Feb 2013) revealed that DPR had systematically reported lower fund balances to the Department of Finance than to the State Controller's Office since at least April 1999, while DOF failed to resolve the known discrepancies for over a decade and further contributed to the OHVTF understatement in 2011. Director Ruth Coleman resigned on July 20, 2012, and a follow-up audit (Report 2012-121.2, Sept 2013) uncovered ~$300,000 in unauthorized employee vacation-leave buybacks and persistent budget-tracking flaws.",
+      "where_money_went": [
+        {
+          "entity": "State Parks and Recreation Fund (SPRF)",
+          "role": "Special fund holding park entrance/user fees; balance systematically underreported to DOF",
+          "amount_note": "$20.4M unreported surplus retained inside state treasury accounts (not stolen, but hidden from Legislature/DOF)",
+          "entity_type": "State Special Fund"
+        },
+        {
+          "entity": "Off-Highway Vehicle Trust Fund (OHVTF)",
+          "role": "Dedicated fuel-tax/fee trust fund for off-highway recreation; understated by DPR and 2011 DOF transfer adjustments",
+          "amount_note": "$33.5M fund balance understatement that fueled public perception of concealed reserves",
+          "entity_type": "State Special Fund"
+        },
+        {
+          "entity": "DPR Employees (Unauthorized Leave Buybacks)",
+          "role": "Recipients of unapproved cash-outs of unused vacation/annual leave uncovered during follow-up investigations",
+          "amount_note": "~$300,000 in improper leave-buyback payments flagged in CSA Report 2012-121.2",
+          "entity_type": "State Personnel"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2012-121.1 (Feb 2013) found DPR continually reported lower fund balances to DOF than to the State Controller's Office for both SPRF ($20.4M) and OHVTF ($33.5M); DOF first notified DPR of discrepancies in April 1999, yet neither agency resolved them until fall 2012.",
+        "CSA found DPR had no written analyses justifying how it selected the 70 specific state parks slated for closure, did not track expenditures at the individual park level, and relied on outdated direct-only cost estimates that overstated closure savings for 6 of 7 parks reviewed.",
+        "CA State Auditor Report 2012-121.2 (Sept 2013) found DPR's Fiscal Tracking System generated duplicate expenditure records, delayed district budget allocations months into the peak summer season, and failed to implement controls preventing ~$300K in unauthorized leave buybacks."
+      ],
+      "agency_response": "Outgoing DPR Director Ruth Coleman resigned July 20, 2012, stating she had been unaware of the off-book balances maintained by budget subordinates, emphasized the funds remained safely in state accounts for legislative appropriation, and accepted leadership responsibility. Both DPR and DOF concurred with CSA Report 2012-121.1 recommendations; DPR pledged a new accounting system and park-level cost tracking.",
+      "reforms_status": "Enacted. On Sept 25, 2012, Governor Jerry Brown signed AB 1478, enacting a two-year moratorium on state park closures, appropriating $10M to match private donations raised to keep parks open, $10M for at-risk parks, $10M in bond funds for deferred maintenance, $500K for financial audits, and expanded State Park and Recreation Commission oversight. The scandal also accelerated California's statewide push toward unified accounting under FI$Cal (see ca-fiscal-accounting-overruns).",
+      "sources": [
+        {
+          "title": "Report 2012-121.1: Department of Parks and Recreation — Weak Procedures Have Led to Inconsistent Reporting and Unjustified Park Closure Selections",
+          "publisher": "California State Auditor",
+          "date": "2013-02-19",
+          "report_id": "2012-121.1",
+          "url": "https://information.auditor.ca.gov/reports/summary/2012-121.1"
+        },
+        {
+          "title": "Report 2012-121.2: Department of Parks and Recreation — Flaws in Its Budget Allocation Processes Hinder Its Ability to Effectively Manage the Park System",
+          "publisher": "California State Auditor",
+          "date": "2013-09-10",
+          "report_id": "2012-121.2",
+          "url": "https://information.auditor.ca.gov/pdfs/reports/2012-121.2.pdf"
+        },
+        {
+          "title": "State Parks Chief Resigns — Department Found Sitting on $54 Million Surplus",
+          "publisher": "KQED News",
+          "date": "2012-07-20",
+          "report_id": "",
+          "url": "https://www.kqed.org/news/70944/state-parks-chief-resigns-agency-found-sitting-on-54-million"
+        },
+        {
+          "title": "Gov. Jerry Brown Approves Two-Year Moratorium on State Park Closures (AB 1478)",
+          "publisher": "Los Angeles Times",
+          "date": "2012-09-25",
+          "report_id": "AB-1478",
+          "url": "https://www.latimes.com/archives/blogs/politi-cal/story/2012-09-25/gov-jerry-brown-approves-two-year-moratorium-on-state-park-closures"
+        }
+      ]
+    },
+    {
+      "id": "la-lausd-1-3b-ipad-rollout-procurement-probe",
+      "title": "LAUSD $1.3B iPad Rollout & Apple/Pearson Procurement Probe (2013–2015)",
+      "short_title": "LAUSD $1.3B iPad Rollout",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Halted Bond-Funded EdTech Rollout",
+      "agency": "Los Angeles Unified School District (LAUSD)",
+      "amount_low_usd": 150000000,
+      "amount_high_usd": 1300000000,
+      "amount_display": "$1.3B bond-funded program halted ($768/device paid to Apple/Pearson; $6.45M Pearson settlement)",
+      "amount_basis": "$1.3B total Instructional Technology Initiative authorization (~$500M devices + ~$800M school Wi-Fi/network upgrades); low bound reflects ~$150M+ committed/spent on initial iPads and curriculum before cancellation ($6.45M recouped from Pearson)",
+      "original_estimate_usd": 1300000000,
+      "recovered_usd": 6450000,
+      "timeframe": "June 2013 – October 2015 (FBI investigation closed Feb 2017 without criminal charges)",
+      "region": "Los Angeles County (LAUSD)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Local school-district IT/procurement benchmark alongside sfusd-empowersf-payroll-failure; funded via voter-approved LAUSD school construction bonds rather than state General Fund.",
+      "source_dossier": "11_historical_2000_2017_waste_overruns",
+      "summary": "In June 2013, the Los Angeles Unified School District (LAUSD) Board of Education approved a $1.3B bond-funded Instructional Technology Initiative (~$500M for devices and ~$800M for campus network infrastructure) championed by Superintendent John Deasy to supply an Apple iPad preloaded with Pearson Common Core curriculum to every one of the district's ~650,000 students. Paying $678–$768 per device—well above retail hardware costs—LAUSD's fall 2013 rollout faltered immediately as students bypassed security locks, devices lacked keyboards for standardized testing, and Pearson's software proved incomplete and largely unusable. Following an August 2014 board-committee critique and reporting on unusually close pre-bid communications between top district officials and Apple/Pearson executives, Deasy resigned in October 2014 and the FBI seized district procurement records in December 2014. LAUSD abandoned the 1:1 iPad contract and secured a $6.45M reimbursement settlement from Pearson in October 2015; federal prosecutors closed the criminal probe in February 2017 without filing charges.",
+      "where_money_went": [
+        {
+          "entity": "Apple Inc.",
+          "role": "Prime contractor supplying iPads ($678–$768/unit bundled with curriculum and warranty) under June 2013 contract",
+          "amount_note": "Initial tranches delivered tens of thousands of iPads (30,000+ in early phases) before LAUSD suspended the Apple contract in Aug 2014",
+          "entity_type": "Private Contractor"
+        },
+        {
+          "entity": "Pearson Education Corp.",
+          "role": "Subcontractor providing digital Common Core curriculum software bundled on LAUSD iPads",
+          "amount_note": "Curriculum proved incomplete/glitchy across most schools; Pearson paid $6.45M settlement to LAUSD in Oct 2015",
+          "entity_type": "Private Subcontractor"
+        }
+      ],
+      "oversight_findings": [
+        "LAUSD Board committee review (Aug 2014) and district Inspector General inquiries documented flawed procurement specifications, inadequate pilot testing, and high per-unit pricing ($768/iPad for initial 30,000-unit batches) funded with long-term school construction bonds.",
+        "Public records disclosed by KPCC/LAist and the Los Angeles Times revealed close pre-solicitation emails and meetings between Superintendent John Deasy, Deputy Superintendent Jaime Aquino, and Apple/Pearson executives prior to bid award.",
+        "On December 2, 2014, FBI agents seized 20 boxes of LAUSD procurement records pursuant to a federal grand jury subpoena investigating bidding irregularities (federal authorities ultimately closed the probe in Feb 2017 with no indictments).",
+        "By April 2015, LAUSD General Counsel David Holmquist formally notified Apple that the vast majority of students still could not access the Pearson curriculum and threatened litigation, resulting in Pearson's Oct 14, 2015 $6.45M reimbursement settlement."
+      ],
+      "agency_response": "Former Superintendent John Deasy defended the initiative as a 'civil rights issue' aimed at closing the digital divide for low-income students before resigning on October 16, 2014. Under interim Superintendent Ramon Cortines, LAUSD halted the Apple/Pearson iPad contract, pivoted to competitive multi-vendor device procurement (including lower-cost Chromebooks and laptops), and stated the Oct 2015 $6.45M Pearson settlement was in the best interest of students. Pearson stated it worked to resolve issues but agreed the product was not the right fit at that time.",
+      "reforms_status": "Reformed locally. LAUSD terminated the 1:1 bundled iPad/Pearson model, tightened technology procurement conflict-of-interest and bond-use oversight rules, and redirected remaining bond funds toward campus Wi-Fi infrastructure and competitively bid multi-platform classroom devices.",
+      "sources": [
+        {
+          "title": "L.A. School iPad Deal With Apple, Pearson Critiqued in Board Report",
+          "publisher": "Education Week",
+          "date": "2014-08-29",
+          "report_id": "",
+          "url": "https://www.edweek.org/technology/l-a-school-ipad-deal-with-apple-pearson-critiqued-in-board-report/2014/08"
+        },
+        {
+          "title": "FBI Seizes LAUSD Records Related to Troubled iPad Program",
+          "publisher": "Los Angeles Times",
+          "date": "2014-12-02",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/education/la-me-lausd-ipads-20141203-story.html"
+        },
+        {
+          "title": "LAUSD, Pearson Finalize $6.45 Million Settlement",
+          "publisher": "LA School Report",
+          "date": "2015-10-14",
+          "report_id": "",
+          "url": "https://www.laschoolreport.com/just-in-lausd-pearson-finalize-6-45-million-settlement/"
+        },
+        {
+          "title": "LA School District Refocuses Tech Program After Feds Drop Probe Into Botched iPad Program",
+          "publisher": "EdScoop",
+          "date": "2017-02-28",
+          "report_id": "",
+          "url": "https://edscoop.com/la-school-district-refocuses-tech-program-after-feds-drop-probe-into-botched-ipad-program/"
+        },
+        {
+          "title": "After Months of Turmoil, LA Schools Superintendent Deasy Resigns",
+          "publisher": "The Hechinger Report",
+          "date": "2014-10-17",
+          "report_id": "",
+          "url": "https://hechingerreport.org/months-turmoil-la-schools-superintendent-deasy-resigns/"
+        }
+      ]
+    },
+    {
+      "id": "ca-dca-breeze-and-child-welfare-it-overruns",
+      "title": "DCA BreEZe Licensing IT Overrun (CSA 2014-116) & Child Welfare IT Delays (CWS-NS / CWS-CARES, 2003–2017)",
+      "short_title": "DCA BreEZe & Child Welfare IT",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Severe State IT Overrun & Scope Cut",
+      "agency": "Department of Consumer Affairs (DCA), California Department of Technology (CDT) & CDSS / CalHHS",
+      "amount_low_usd": 96000000,
+      "amount_high_usd": 411000000,
+      "amount_display": "BreEZe: $28M → $96M+ (+243% for half of planned boards); CWS-NS: $411M 2013 baseline (later $1.71B+ CWS-CARES)",
+      "amount_basis": "Low bound ($96M) reflects CSA 2014-116 audited BreEZe cost as of Jan 2015 (up from $28M in 2009 for only 18 of 37 boards); high bound ($411M) reflects the 2013 original Child Welfare Services–New System (CWS-NS) baseline before post-2017 escalation to $1.711B+ tracked separately in forensic_lab",
+      "original_estimate_usd": 28000000,
+      "recovered_usd": null,
+      "timeframe": "2003–2017 (BreEZe 2009–2016; CWS/Web & CWS-NS 2003–2017 before CWS-CARES re-baselining)",
+      "region": "Statewide (Sacramento / 58 Counties)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Complements (without duplicating) existing IT cases ca-ccms-scrapped-court-it, ca-mycalpays-scrapped-and-csps, ca-fiscal-accounting-overruns, and ca-state-it-oversight-cdt-portfolio; CWS-NS is the 2011–2017 historical phase of CWS-CARES tracked in forensic_lab.payroll_and_it.it_overrun_portfolio.",
+      "source_dossier": "11_historical_2000_2017_waste_overruns",
+      "summary": "Between 2009 and 2017, two flagship state IT modernizations exemplified California's chronic waterfall procurement and vendor-management breakdowns. First, the Department of Consumer Affairs (DCA) contracted with Accenture to build BreEZe, an 'off-the-shelf' licensing system intended to serve 37 regulatory boards for $28M. By January 2015, CA State Auditor Report 2014-116 found BreEZe had more than tripled to $96M while serving only 10 boards (with 8 more in Phase 2 by March 2016) and leaving 19 Phase 3 boards out due to soaring customization costs; all 10 Phase 1 board executives rated reporting unsatisfactory and most reported reduced operational efficiency. Concurrently, California's effort to replace its 1997 Child Welfare Services/Case Management System (CWS/CMS) stalled across an aborted 2003 CWS/Web initiative and the 2011–2016 CWS–New System (CWS-NS, originally approved at $411M in 2013 for 2017 completion), forcing a 2015–2016 pivot to modular agile development (CWDS) that later evolved into the $1.71B+ CWS-CARES project.",
+      "where_money_went": [
+        {
+          "entity": "Accenture LLP",
+          "role": "Primary systems integrator for DCA BreEZe design, development, implementation, and maintenance contracts",
+          "amount_note": "BreEZe costs rose from $28M (2009) to $96M (Jan 2015) after DGS/DCA revised contract terms at vendor request, shifting financial risk to the State",
+          "entity_type": "Private Contractor"
+        },
+        {
+          "entity": "DCA Licensing Boards & Licensees (Special Funds)",
+          "role": "Funded BreEZe through professional licensing fee special funds across health, consumer, and trade boards",
+          "amount_note": "Only 18 of 37 planned boards transitioned across Phases 1–2; 19 Phase 3 boards opted out after cost-benefit reviews",
+          "entity_type": "State Special Funds"
+        },
+        {
+          "entity": "CDSS / CalHHS Child Welfare Digital Services (CWDS) Vendors",
+          "role": "Planning, legacy CWS/CMS maintenance, and modular agile procurement contractors for CWS-NS (2011–2017)",
+          "amount_note": "$411M 2013 CWS-NS baseline (50% federal Title IV-E match) experienced repeated schedule slips beyond its original Sept 2017 target",
+          "entity_type": "State IT Vendors & Agencies"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2014-116 (Feb 2015) found DCA failed to assess board business needs, relied on faulty 'commercial off-the-shelf' assumptions, and saw BreEZe costs jump from $28M (2009) to $96M (Jan 2015) for half the originally planned boards.",
+        "Between December 2010 and September 2014, CDT (CalTech) independent oversight raised nearly 180 significant project concerns on BreEZe, yet CDT and DCA allowed the project to proceed and approved additional funding without major intervention.",
+        "DGS and DCA revised BreEZe contract terms and conditions at Accenture's request in ways that significantly increased financial risk to the State (including weakened termination/source-code protections).",
+        "LAO (Feb 2016) and Little Hoover Commission (Report 298) documented that California's multi-decade child welfare IT replacement—spanning CWS/Web (2003), CWS-NS (2011–2016), and CWS-CARES—illustrated how monolithic upfront procurement and complex Project Approval Lifecycle (PAL) rules drive multi-year delays and billion-dollar cost escalations."
+      ],
+      "agency_response": "DCA and CDT concurred with CSA Report 2014-116 recommendations, instituted monthly Corrective Action Plans tracking IV&V and IPOC findings, implemented Phase 2 across 8 additional boards in March 2016 without further Phase 2 cost escalation, and halted automatic Phase 3 expansion pending formalized cost-benefit analyses. On child welfare IT, CalHHS/CDSS created Child Welfare Digital Services (CWDS) in 2015–2016 to replace waterfall contracting with iterative Scrum/agile delivery.",
+      "reforms_status": "Partially implemented; systemic IT risk remains on CSA's High-Risk List. DCA implemented most BreEZe governance recommendations (CSA 2014-116 follow-up) and allowed Phase 3 boards to pursue alternative cloud licensing tools; CDT adopted the Project Approval Lifecycle (PAL) in 2016. However, as documented in ca-state-it-oversight-cdt-portfolio and forensic_lab.payroll_and_it, CWS-CARES later escalated to $1.711B+ ($2.0B+ all-in) with an 11-year slip to 2028.",
+      "sources": [
+        {
+          "title": "Report 2014-116: California Department of Consumer Affairs' BreEZe System — Inadequate Planning and Oversight Led to Implementation at Far Fewer Regulatory Entities at a Significantly Higher Cost",
+          "publisher": "California State Auditor",
+          "date": "2015-02-12",
+          "report_id": "2014-116",
+          "url": "https://information.auditor.ca.gov/reports/summary/2014-116"
+        },
+        {
+          "title": "Report 2014-116 All Recommendation Responses (DCA & CDT)",
+          "publisher": "California State Auditor",
+          "date": "2016-02-01",
+          "report_id": "2014-116",
+          "url": "https://information.auditor.ca.gov/reports/responses/2014-116/all"
+        },
+        {
+          "title": "Child Welfare Digital Services (CWDS) Project Management Plan (CWS/Web 2003 & CWS-NS Agile Pivot)",
+          "publisher": "California Health and Human Services / CWDS",
+          "date": "2016-03-01",
+          "report_id": "CWDS-PMP",
+          "url": "https://cwds.ca.gov/pages/CWDS_Project_Management_Plan"
+        },
+        {
+          "title": "The 2025-26 Budget: CWS-CARES (Historical 2013 $411M Baseline to $1.711B)",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2025-03-05",
+          "report_id": "LAO-5006",
+          "url": "https://lao.ca.gov/Publications/Report/5006"
+        },
+        {
+          "title": "Technology and California State Government: Procurement and Delivery Reform (Report 298)",
+          "publisher": "Little Hoover Commission",
+          "date": "2026-01-01",
+          "report_id": "LHC-298",
+          "url": "https://lhc.ca.gov/wp-content/uploads/LHC-Report-298-Final-Public.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ca-ucop-175m-undisclosed-reserves-2017",
+      "title": "UC Office of the President (UCOP) $175M Undisclosed Reserves & Audit Interference (CSA 2016-130, 2017)",
+      "short_title": "UCOP $175M Undisclosed Reserves",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Undisclosed Reserves & Audit Interference",
+      "agency": "University of California Office of the President (UCOP) & UC Board of Regents",
+      "amount_low_usd": 175000000,
+      "amount_high_usd": 175000000,
+      "amount_display": "$175M undisclosed budget reserves ($32M unspent campus assessments; $77M–$114M/yr undisclosed budget)",
+      "amount_basis": "CSA Report 2016-130 audited $175M in budget reserve funds undisclosed to the UC Regents, Legislature, and public (including $32M in unspent campus assessments), alongside $21.6M over 5 years in atypical executive/staff benefits",
+      "original_estimate_usd": null,
+      "recovered_usd": 10900000,
+      "timeframe": "FY 2012–13 through FY 2016–17 (audit released April 25, 2017; follow-up through 2020)",
+      "region": "Statewide (Oakland HQ & 10 UC Campuses)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct higher-education off-book reserve audit paralleling ca-state-parks-54m-hidden-surplus-2012 and oc-caloptima-state-audit.",
+      "source_dossier": "11_historical_2000_2017_waste_overruns",
+      "summary": "On April 25, 2017, California State Auditor Report 2016-130 revealed that the University of California Office of the President (UCOP) amassed $175M in budget reserve funds without disclosing them to the UC Board of Regents, the Legislature, or the public—even as UCOP increased annual assessments charged to the 10 UC campuses and approved student tuition increases. The reserve included $32M in unspent campus assessment funds, and UCOP operated an undisclosed annual budget ranging from $77M to $114M over four years while administrative spending grew 28% ($80M) from FY 2012–13 to FY 2015–16 and atypical employee benefits totaled $21.6M over five years. In an extraordinary breach of audit integrity, CSA also documented that UCOP intentionally interfered with the audit by screening confidential campus survey responses before submission and revising critical campus feedback to appear more favorable.",
+      "where_money_went": [
+        {
+          "entity": "UCOP Undisclosed Budget Reserves & Off-Budget Account",
+          "role": "Accumulated surplus from systematically overestimated budgets and unspent campus assessments",
+          "amount_note": "$175M undisclosed reserves (incl. $32M unspent campus assessments); funded an undisclosed $77M–$114M annual budget",
+          "entity_type": "University Administration"
+        },
+        {
+          "entity": "UCOP Executive & Administrative Compensation / Benefits",
+          "role": "Senior management and non-represented headquarters staff pay and supplemental benefits",
+          "amount_note": "Salaries significantly exceeded comparable state roles; $21.6M spent over 5 years on atypical public-sector benefits (e.g., supplemental retirement); 28% ($80M) admin spend increase FY12–16",
+          "entity_type": "University Personnel"
+        },
+        {
+          "entity": "UC Systemwide & Presidential Initiatives",
+          "role": "Discretionary programs lacking a complete inventory, cost tracking, or periodic priority evaluation",
+          "amount_note": "President's Initiative Fund ($9.8M/yr) and $169.6M+ in systemwide programs later catalogued and partially redirected ($10.9M to campuses FY17–20)",
+          "entity_type": "University Programs"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2016-130 (April 25, 2017) found UCOP failed to disclose $175M in budget reserves to the Regents, Legislature, and public, routinely requested budget increases based on inflated prior-year budgets rather than actual spending, and operated an undisclosed $77M–$114M annual budget.",
+        "More than one-third of UCOP's discretionary reserve ($32M) came from unspent campus assessments—funds campuses could have directed to students—yet UCOP asked Regents to raise the campus assessment anyway.",
+        "Auditing standards prohibited CSA from drawing conclusions on portions of its campus-satisfaction work because UCOP intentionally interfered with the audit process by screening campus survey responses and altering critical comments and quality ratings to be more positive.",
+        "In 2020 follow-up assessments (Rec 14), CSA rated key salary recommendations only 'partially implemented' because UCOP applied an 8% market adjustment to its salary ranges that negated expected salary savings."
+      ],
+      "agency_response": "UCOP (led by President Janet Napolitano) disputed the auditor's characterization of the $175M as an undisclosed 'slush fund,' asserting that funds were committed to systemwide programs and prudent reserves—a claim CSA stated UCOP failed to substantiate with evidence. Following intense legislative scrutiny and a Regents-commissioned investigation into the survey interference, UCOP committed to implementing all 33+ CSA recommendations, hired an independent third-party monitor for a three-year corrective action plan, and apologized for the survey interference.",
+      "reforms_status": "Substantially reformed on budgeting; partial on compensation. The Legislature enacted AB 97 (2017) withholding $50M in UC funding contingent on audit compliance and redirecting UCOP fund balances to campus enrollment growth. UCOP issued a unified Operating Budget Manual (April 2018) eliminating its off-budget temporary spending practice, established a transparent Strategic Priorities Fund, narrowed wide staff salary grades (Sept 2018), and indirectly reallocated $10.9M to campuses by FY 2019–20 (CSA Rec 41).",
+      "sources": [
+        {
+          "title": "Report 2016-130: The University of California Office of the President — It Failed to Disclose Tens of Millions in Surplus Funds, and Its Budget Practices Are Misleading",
+          "publisher": "California State Auditor",
+          "date": "2017-04-25",
+          "report_id": "2016-130",
+          "url": "https://information.auditor.ca.gov/reports/2016-130/summary.html"
+        },
+        {
+          "title": "Report 2016-130 Full Index & Highlights (April 25, 2017)",
+          "publisher": "California State Auditor",
+          "date": "2017-04-25",
+          "report_id": "2016-130",
+          "url": "https://information.auditor.ca.gov/reports/2016-130/index.html"
+        },
+        {
+          "title": "Report 2016-130 Recommendation 14 Follow-Up (Regents Oversight & 8% Salary Range Adjustment)",
+          "publisher": "California State Auditor",
+          "date": "2020-04-01",
+          "report_id": "2016-130-R14",
+          "url": "https://information.auditor.ca.gov/reports/responses/2016-130/14"
+        },
+        {
+          "title": "Report 2016-130 Recommendation 41 Follow-Up ($10.9M Indirect Reallocations & AB 97)",
+          "publisher": "California State Auditor",
+          "date": "2020-04-01",
+          "report_id": "2016-130-R41",
+          "url": "https://information.auditor.ca.gov/reports/responses/2016-130/41"
+        }
+      ]
+    },
+    {
+      "id": "ca-oroville-dam-spillway-failure-2017",
+      "title": "Oroville Dam Spillway Failure, 188,000-Resident Evacuation & $1.1B Emergency Repair (2017)",
+      "short_title": "Oroville Dam Spillway ($1.1B)",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Deferred Maintenance Disaster & Emergency Rebuild",
+      "agency": "California Department of Water Resources (DWR) & Division of Safety of Dams (DSOD)",
+      "amount_low_usd": 1100000000,
+      "amount_high_usd": 1110000000,
+      "amount_display": "$1.10B–$1.11B emergency spillway rebuild (188,000 evacuated; FEMA initially denied $306M)",
+      "amount_basis": "Total DWR emergency reconstruction cost ($1.10B–$1.11B submitted to FEMA/Cal OES) for rebuilding the failed service spillway and armoring the emergency spillway; separate from $1B+ in downstream damage claims filed against the State",
+      "original_estimate_usd": null,
+      "recovered_usd": 257400000,
+      "timeframe": "February 2017 failure – 2019 rebuild (FEMA reimbursement appeals through 2020)",
+      "region": "Central Valley / Northern California (Butte, Yuba & Sutter Counties)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Direct historical catalyst for California's statewide dam safety reforms (SB 92) and precursor to ca-water-dams-levees-and-delta-conveyance (CSA 2025-603 documenting $28B in statewide dam rehabilitation backlog).",
+      "source_dossier": "11_historical_2000_2017_waste_overruns",
+      "summary": "On February 7, 2017, during winter storm releases well below design flood capacity, a massive crater ruptured in the concrete flood-control service spillway of Oroville Dam—the tallest dam in the United States and the keystone of California's State Water Project. When DWR reduced main spillway flows and allowed Lake Oroville to crest over the unarmored hillside emergency spillway on February 11–12, rapid headcutting erosion threatened to undermine the concrete weir, forcing the emergency evacuation of ~188,000 downstream residents in Oroville, Yuba City, and Marysville. Twelve years earlier, during 2005 FERC relicensing, environmental groups (including Friends of the River, Sierra Club, and SYRCL) had formally warned that the unarmored emergency spillway hillside would erode catastrophically and urged concrete armoring—a warning DWR and State Water Contractors rejected as unnecessary. The January 5, 2018 Independent Forensic Team (IFT) 584-page report attributed the failure to a 'long-term systemic failure' and insular culture of complacency at DWR. Emergency reconstruction by Kiewit Infrastructure West cost $1.10B–$1.11B, with State Water Project ratepayers left to absorb substantial costs after FEMA initially denied $306M in reimbursement requests (later reversing $170M+ on appeal in Feb 2020).",
+      "where_money_went": [
+        {
+          "entity": "Kiewit Infrastructure West Co.",
+          "role": "Primary emergency construction contractor rebuilding the 3,000-foot main spillway chute and armoring the emergency spillway",
+          "amount_note": "Bulk of the $1.10B–$1.11B emergency recovery and reconstruction cost (2017–2019), including deep bedrock excavation and roller-compacted concrete splashpad",
+          "entity_type": "Private Contractor"
+        },
+        {
+          "entity": "State Water Project (SWP) Contractors & Water Ratepayers",
+          "role": "28–29 urban and agricultural water agencies legally obligated to cover Oroville costs not reimbursed by FEMA",
+          "amount_note": "FEMA reimbursed $87.4M initially (75% of first $116.5M) and approved $170M+ more in Feb 2020 after denying $306M in March 2019; ratepayers absorbed remaining non-federal share",
+          "entity_type": "Public Water Agencies & Ratepayers"
+        }
+      ],
+      "oversight_findings": [
+        "Independent Forensic Team (IFT) Final Report (Jan 5, 2018, 584 pages) concluded the incident resulted from 'a long-term systemic failure of DWR, regulatory, and general industry practices to recognize and address inherent spillway design and construction weaknesses, poor bedrock quality, and deteriorated service spillway chute conditions.'",
+        "The IFT found that water injection through long-standing cracks and joints in the thin concrete chute slab caused hydraulic uplift over highly fractured, weathered bedrock, and criticized DWR's over-insulated organizational culture that failed to incorporate outside dam-safety expertise.",
+        "During 2005 FERC relicensing, Friends of the River, Sierra Club, and local groups formally petitioned FERC to require concrete armoring of the unarmored emergency spillway hillside—a preventive fix far cheaper than the $1.1B post-failure rebuild—which DWR and FERC declined.",
+        "FEMA initially rejected $306M of California's reimbursement request in March 2019, citing pre-existing design and maintenance deficiencies in parts of the spillway before reversing $170M+ on appeal in February 2020."
+      ],
+      "agency_response": "DWR accepted the IFT's technical and organizational findings, created a dedicated Dam Safety Program and independent review panels, completed the $1.1B spillway rebuild ahead of 2019 flood operations, and appealed FEMA's partial reimbursement denials through Cal OES while emphasizing that the main embankment dam itself never failed.",
+      "reforms_status": "Enacted, but structural backlog persists. California enacted SB 92 (2017) requiring updated Emergency Action Plans (EAPs), inundation maps, and enhanced DSOD inspections for high-hazard dams statewide, and FERC strengthened independent Part 12D dam safety review rules. Yet as documented in ca-water-dams-levees-and-delta-conveyance (CSA 2025-603, 2026), California still faces an estimated $28B statewide dam rehabilitation backlog.",
+      "sources": [
+        {
+          "title": "Independent Forensic Team Report: Oroville Dam Spillway Incident (Final Report, Jan 5, 2018)",
+          "publisher": "Independent Forensic Team (ASDSO / USSD / FERC)",
+          "date": "2018-01-05",
+          "report_id": "IFT-OROVILLE-2018",
+          "url": "https://www.friendsoftheriver.org/wp-content/uploads/2018/02/Independent-Forensic-Team-Report-Final-01-05-18.pdf"
+        },
+        {
+          "title": "Oroville Dam Service Spillway (P-2100) Oversight & Forensic Findings",
+          "publisher": "Federal Energy Regulatory Commission (FERC)",
+          "date": "2018-01-31",
+          "report_id": "FERC-P-2100",
+          "url": "https://www.ferc.gov/sites/default/files/2020-04/01-31-18Orovilledam.pdf"
+        },
+        {
+          "title": "2017 February Oroville Spillway Incident After Action Report (SB 92)",
+          "publisher": "California Governor's Office of Emergency Services (Cal OES)",
+          "date": "2018-04-01",
+          "report_id": "CALOES-OROVILLE-AAR",
+          "url": "https://www.caloes.ca.gov/wp-content/uploads/Preparedness/Documents/2017-Oroville-Dam-Incident-AAR-Approved.pdf"
+        },
+        {
+          "title": "Updated Cost for Oroville Dam Spillway Disaster: $1.1 Billion",
+          "publisher": "KQED News",
+          "date": "2018-09-05",
+          "report_id": "",
+          "url": "https://www.kqed.org/news/11690563/new-cost-for-oroville-dam-spillway-disaster-1-1-billion"
+        },
+        {
+          "title": "FEMA Reverses Itself, OKs Funds for Oroville Dam Repairs ($170M+ Appeal)",
+          "publisher": "Los Angeles Times",
+          "date": "2020-02-21",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2020-02-21/trump-administration-approves-more-recovery-funds-for-oroville-dam"
+        }
+      ]
+    },
+    {
+      "id": "sf-transbay-salesforce-transit-center-overruns",
+      "title": "Transbay / Salesforce Transit Center Phase 1 Cost Overrun ($1.189B → $2.26B) & Cracked Steel Girders (2008–2018)",
+      "short_title": "Transbay / Salesforce Transit Center",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Megaproject Overrun & Structural Closure",
+      "agency": "Transbay Joint Powers Authority (TJPA) & Metropolitan Transportation Commission (MTC)",
+      "amount_low_usd": 1071000000,
+      "amount_high_usd": 2260000000,
+      "amount_display": "$2.26B Phase 1 cost (+$1.07B / +90% over $1.189B 2010 baseline; closed 10 mos for cracked girders)",
+      "amount_basis": "Phase 1 final cost of ~$2.2B–$2.26B (low bound $1.071B reflects +90% escalation above the $1.189B 2010 USDOT baseline), including a $728M underground train box with no rail connection; excludes Phase 2 Downtown Rail Extension ('The Portal') now estimated at $8.25B",
+      "original_estimate_usd": 1189000000,
+      "recovered_usd": null,
+      "timeframe": "2008–2018 Phase 1 construction (opened Aug 2018; closed Sept 2018–July 2019 for girder repairs)",
+      "region": "San Francisco County (Downtown San Francisco)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct San Francisco megaproject cross-linked with ca-bay-bridge-eastern-span-overrun and ca-high-speed-rail-cost-overruns (designed as future CAHSR/Caltrain northern terminus via Phase 2 Portal).",
+      "source_dossier": "11_historical_2000_2017_waste_overruns",
+      "summary": "Planned as the 'Grand Central Station of the West' linking Bay Area buses, Caltrain, and future California High-Speed Rail, Phase 1 of San Francisco's Transbay Transit Center (renamed Salesforce Transit Center) escalated nearly 90% from its $1.189B construction baseline announced by USDOT in January 2010 to ~$2.2B–$2.26B by completion in August 2018—requiring a $260M emergency bailout loan from the City of San Francisco in May 2016 and leaving a $728M underground concrete train box idle without rail tracks. Six weeks after opening on August 12, 2018, workers discovered deep fractures in two massive built-up steel plate girders spanning Fremont Street, forcing an abrupt 10-month shutdown (September 25, 2018 – July 2019) while an MTC Peer Review Panel investigated fabrication-induced micro-cracking at weld-access holes. Meanwhile, Phase 1 was engulfed in $150M+ contractor overrun litigation (Webcor/Obayashi citing 12,000 RFIs and 1,603 change orders) and Millennium Tower subsidence lawsuits, while Phase 2 (The Portal rail tunnel) escalated to $8.25B by 2025–2026.",
+      "where_money_went": [
+        {
+          "entity": "Webcor / Obayashi Joint Venture",
+          "role": "Construction Manager / General Contractor (CM/GC) for Phase 1 Transit Center and rooftop park",
+          "amount_note": "Oversaw $2.2B–$2.26B Phase 1 buildout; filed $150M+ overrun lawsuit against TJPA in Oct 2018 alleging 12,000 RFIs and 1,603 change orders",
+          "entity_type": "Private Contractor"
+        },
+        {
+          "entity": "Skanska USA & Steel Fabricators (Herrick Corp.)",
+          "role": "Structural steel subcontractor/fabricator for Fremont Street built-up plate girders",
+          "amount_note": "Fabrication/weld-access-hole micro-cracks in two Fremont St. girders forced 10-month emergency closure and steel-plate reinforcement",
+          "entity_type": "Private Subcontractors"
+        },
+        {
+          "entity": "Below-Grade Train Box (Unconnected Rail Shell)",
+          "role": "Two-level underground concrete shell built during Phase 1 for future Caltrain and High-Speed Rail tracks",
+          "amount_note": "$728M sunk cost sitting empty since Aug 2018 pending $8.25B Phase 2 Downtown Rail Extension ('The Portal')",
+          "entity_type": "Public Capital Infrastructure"
+        }
+      ],
+      "oversight_findings": [
+        "USDOT FHWA (Jan 26, 2010) documented the original Phase 1 construction cost at $1.189B; repeated design changes, change orders, and steel/labor escalation pushed final Phase 1 costs to ~$2.2B–$2.26B (+90%), necessitating a $260M San Francisco city bailout loan in May 2016.",
+        "MTC's independent Peer Review Panel (Dec 2018 – June 2019) confirmed that brittle fractures in the two Fremont Street girders stemmed from micro-cracks created during torch-cutting of weld-access holes during fabrication, missed by quality-control inspections prior to erection.",
+        "An American Public Transportation Association (APTA) peer review (May 2019) found significant internal management, project-delivery, and governance deficiencies at TJPA.",
+        "FTA's Nov 2025 Engineering Profile documented that Phase 2 (Downtown Rail Extension / The Portal, required to bring trains into the $728M empty basement shell) has escalated to $8.255B in year-of-expenditure dollars."
+      ],
+      "agency_response": "TJPA maintained that the Fremont Street girder cracks were localized, completed permanent steel-plate shoring and bolting repairs under MTC Peer Review Panel oversight, and reopened the transit center in July 2019 as structurally sound. TJPA disputed Webcor/Obayashi's $150M claim and highlighted the facility's long-term urban redevelopment value ($87B projected regional economic impact) and recent $3.4B federal / $750M state commitments toward Phase 2.",
+      "reforms_status": "Governance restructured for Phase 2. Following the 2016 city bailout, 2018 girder closure, and 2019 APTA review, San Francisco, MTC, and regional transit agencies reformed TJPA's executive leadership and instituted an integrated multi-agency project-delivery structure for The Portal (Phase 2), though the rail extension remains years from completion.",
+      "sources": [
+        {
+          "title": "Transportation Secretary LaHood Announces $171 Million for Transbay Transit Center ($1.189B Phase 1 Baseline)",
+          "publisher": "U.S. Department of Transportation / FHWA",
+          "date": "2010-01-26",
+          "report_id": "FHWA-2010-TRANSBAY",
+          "url": "https://highways.dot.gov/newsroom/transportation-secretary-lahood-announces-171-million-transbay-transit-center-san"
+        },
+        {
+          "title": "MTC Launches Expert Study of Salesforce Transit Center's Cracked Beams",
+          "publisher": "Metropolitan Transportation Commission (MTC)",
+          "date": "2018-12-13",
+          "report_id": "",
+          "url": "https://mtc.ca.gov/news/mtc-launches-expert-study-salesforce-transit-centers-cracked-beams"
+        },
+        {
+          "title": "Fact Sheet: Salesforce Transit Center ($2.2B Phase 1)",
+          "publisher": "Transbay Joint Powers Authority (TJPA)",
+          "date": "2019-10-01",
+          "report_id": "TJPA-FS-2019",
+          "url": "https://www.tjpa.org/files/2019/10/Fact-Sheet-Salesforce-Transit-Center.pdf"
+        },
+        {
+          "title": "APTA: San Francisco's Transbay Authority Has Internal Management and Project Delivery Flaws",
+          "publisher": "Construction Dive",
+          "date": "2019-05-15",
+          "report_id": "",
+          "url": "https://www.constructiondive.com/news/apta-san-francisos-transbay-authority-has-internal-management-project-de/554727/"
+        },
+        {
+          "title": "Transbay Downtown Rail Extension Project (The Portal) Engineering Profile ($8.25B Phase 2)",
+          "publisher": "Federal Transit Administration (FTA)",
+          "date": "2025-11-19",
+          "report_id": "FTA-AR26-TRANSBAY",
+          "url": "https://www.transit.dot.gov/sites/fta.dot.gov/files/2025-11/CA-San-Francisco-Transbay-Program-Downtown-Extension-Eng-Profile-AR26-11-19-25.pdf"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hard Decisions Before the Legislature: Toll Bridge Seismic Retrofit",
+      "publisher": "California Legislative Analyst's Office (LAO)",
+      "date": "2005-01-24",
+      "report_id": "LAO-2005-TOLL-BRIDGE",
+      "url": "https://lao.ca.gov/2005/toll_bridge/toll_bridges_012405.htm"
+    },
+    {
+      "title": "2002 Budget Analysis: Condition of Transportation Funds (Toll Bridge Seismic Retrofit)",
+      "publisher": "California Legislative Analyst's Office (LAO)",
+      "date": "2002-02-20",
+      "report_id": "LAO-2002-TRANS",
+      "url": "https://lao.ca.gov/analysis_2002/transportation/trans_02_cc_condition_anl02.htm"
+    },
+    {
+      "title": "A Timeline of the San Francisco-Oakland Bay Bridge East Span Seismic Safety Project",
+      "publisher": "Metropolitan Transportation Commission (MTC)",
+      "date": "2013-09-01",
+      "report_id": "MTC-48083",
+      "url": "https://files.mtc.ca.gov/library/pub/48083.pdf"
+    },
+    {
+      "title": "Bay Bridge East Span Oversight Background Paper (Jan 24, 2014)",
+      "publisher": "California Senate Transportation and Housing Committee",
+      "date": "2014-01-24",
+      "report_id": "SEN-TRAN-2014-01",
+      "url": "https://archive.senate.ca.gov/sites/archive.senate.ca.gov/files/committees/2013-14/stran.senate.ca.gov/sites/stran.senate.ca.gov/files/BackgroundPaper1-24-14/index.pdf"
+    },
+    {
+      "title": "San Francisco-Oakland Bay Bridge: Permanent Fix for Broken Rods Now in Place",
+      "publisher": "Metropolitan Transportation Commission (MTC)",
+      "date": "2013-12-18",
+      "report_id": "",
+      "url": "https://mtc.ca.gov/news/san-francisco-oakland-bay-bridge-permanent-fix-broken-rods-now-place"
+    },
+    {
+      "title": "Caltrans Muzzled Bay Bridge Critics, Report Says",
+      "publisher": "SFGATE / San Francisco Chronicle",
+      "date": "2014-07-31",
+      "report_id": "",
+      "url": "https://www.sfgate.com/bayarea/article/Caltrans-muzzled-Bay-Bridge-critics-report-says-5660867.php"
+    },
+    {
+      "title": "Settlement Reached Over Bay Bridge Claims ($34M ABFJV Settlement)",
+      "publisher": "Bridge Design & Engineering",
+      "date": "2018-06-22",
+      "report_id": "",
+      "url": "https://www.bridgeweb.com/Settlement-reached-over-Bay-Bridge-claims/4702"
+    },
+    {
+      "title": "Report 2001-128: Enterprise Licensing Agreement — The State Failed to Exercise Due Diligence When Contracting With Oracle",
+      "publisher": "California State Auditor (Bureau of State Audits)",
+      "date": "2002-04-16",
+      "report_id": "2001-128",
+      "url": "https://information.auditor.ca.gov/pdfs/reports/2001-128.pdf"
+    },
+    {
+      "title": "Report 2004-406 Follow-Up on Report 2001-128 (Enterprise Licensing Agreement)",
+      "publisher": "California State Auditor",
+      "date": "2004-04-01",
+      "report_id": "2004-406",
+      "url": "https://information.auditor.ca.gov/pdfs/sr2004/2001-128.pdf"
+    },
+    {
+      "title": "Attorney General Bill Lockyer Announces Rescission of $95 Million Oracle Enterprise Licensing Agreement",
+      "publisher": "California Office of the Attorney General",
+      "date": "2002-07-23",
+      "report_id": "",
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-bill-lockyer-announces-rescission-95-million-oracle-enterprise"
+    },
+    {
+      "title": "California State Auditor 2005 Implementation Report Appendix B (Oracle ELA $8.12M/yr Savings)",
+      "publisher": "California State Auditor",
+      "date": "2005-02-01",
+      "report_id": "2005-406",
+      "url": "https://information.auditor.ca.gov/pdfs/sr2005/appendixb.pdf"
+    },
+    {
+      "title": "SEC Sanctions the City of San Diego for Fraudulent Municipal Bond Offerings and Orders the City to Retain an Independent Consultant",
+      "publisher": "U.S. Securities and Exchange Commission (SEC)",
+      "date": "2006-11-14",
+      "report_id": "SEC-2006-191",
+      "url": "https://www.sec.gov/newsroom/press-releases/2006-191-sec-sanctions-city-san-diego-fraudulent-municipal-bond-offerings-orders-city-retain-independent"
+    },
+    {
+      "title": "SEC Charges Five Former San Diego Officials with Securities Fraud",
+      "publisher": "U.S. Securities and Exchange Commission (SEC)",
+      "date": "2008-04-07",
+      "report_id": "SEC-2008-57",
+      "url": "https://www.sec.gov/newsroom/press-releases/2008-57-sec-charges-five-former-san-diego-officials-securities-fraud"
+    },
+    {
+      "title": "Former San Diego Officials Agree to Pay Financial Penalties in Municipal Bond Fraud Case",
+      "publisher": "U.S. Securities and Exchange Commission (SEC)",
+      "date": "2010-10-27",
+      "report_id": "SEC-2010-204",
+      "url": "https://www.sec.gov/newsroom/press-releases/2010-204-former-san-diego-officials-agree-pay-financial-penalties-municipal-bond-fraud-case"
+    },
+    {
+      "title": "City Fell Prey to Enron-like Mismanagement, Report Finds (Kroll Report)",
+      "publisher": "Voice of San Diego",
+      "date": "2006-08-08",
+      "report_id": "",
+      "url": "https://voiceofsandiego.org/2006/08/08/city-fell-prey-to-enron-like-mismanagement-report-finds/"
+    },
+    {
+      "title": "SEC Files Civil Complaint in San Diego Pension Case",
+      "publisher": "KPBS Public Media",
+      "date": "2008-04-07",
+      "report_id": "",
+      "url": "https://www.kpbs.org/news/2008/04/07/sec-files-civil-complaint-in-san-diego-pension"
+    },
+    {
+      "title": "Report 2012-121.1: Department of Parks and Recreation — Weak Procedures Have Led to Inconsistent Reporting and Unjustified Park Closure Selections",
+      "publisher": "California State Auditor",
+      "date": "2013-02-19",
+      "report_id": "2012-121.1",
+      "url": "https://information.auditor.ca.gov/reports/summary/2012-121.1"
+    },
+    {
+      "title": "Report 2012-121.2: Department of Parks and Recreation — Flaws in Its Budget Allocation Processes",
+      "publisher": "California State Auditor",
+      "date": "2013-09-10",
+      "report_id": "2012-121.2",
+      "url": "https://information.auditor.ca.gov/pdfs/reports/2012-121.2.pdf"
+    },
+    {
+      "title": "State Parks Chief Resigns — Department Found Sitting on $54 Million Surplus",
+      "publisher": "KQED News",
+      "date": "2012-07-20",
+      "report_id": "",
+      "url": "https://www.kqed.org/news/70944/state-parks-chief-resigns-agency-found-sitting-on-54-million"
+    },
+    {
+      "title": "Gov. Jerry Brown Approves Two-Year Moratorium on State Park Closures (AB 1478)",
+      "publisher": "Los Angeles Times",
+      "date": "2012-09-25",
+      "report_id": "AB-1478",
+      "url": "https://www.latimes.com/archives/blogs/politi-cal/story/2012-09-25/gov-jerry-brown-approves-two-year-moratorium-on-state-park-closures"
+    },
+    {
+      "title": "L.A. School iPad Deal With Apple, Pearson Critiqued in Board Report",
+      "publisher": "Education Week",
+      "date": "2014-08-29",
+      "report_id": "",
+      "url": "https://www.edweek.org/technology/l-a-school-ipad-deal-with-apple-pearson-critiqued-in-board-report/2014/08"
+    },
+    {
+      "title": "FBI Seizes LAUSD Records Related to Troubled iPad Program",
+      "publisher": "Los Angeles Times",
+      "date": "2014-12-02",
+      "report_id": "",
+      "url": "https://www.latimes.com/local/education/la-me-lausd-ipads-20141203-story.html"
+    },
+    {
+      "title": "LAUSD, Pearson Finalize $6.45 Million Settlement",
+      "publisher": "LA School Report",
+      "date": "2015-10-14",
+      "report_id": "",
+      "url": "https://www.laschoolreport.com/just-in-lausd-pearson-finalize-6-45-million-settlement/"
+    },
+    {
+      "title": "LA School District Refocuses Tech Program After Feds Drop Probe Into Botched iPad Program",
+      "publisher": "EdScoop",
+      "date": "2017-02-28",
+      "report_id": "",
+      "url": "https://edscoop.com/la-school-district-refocuses-tech-program-after-feds-drop-probe-into-botched-ipad-program/"
+    },
+    {
+      "title": "After Months of Turmoil, LA Schools Superintendent Deasy Resigns",
+      "publisher": "The Hechinger Report",
+      "date": "2014-10-17",
+      "report_id": "",
+      "url": "https://hechingerreport.org/months-turmoil-la-schools-superintendent-deasy-resigns/"
+    },
+    {
+      "title": "Report 2014-116: California Department of Consumer Affairs' BreEZe System",
+      "publisher": "California State Auditor",
+      "date": "2015-02-12",
+      "report_id": "2014-116",
+      "url": "https://information.auditor.ca.gov/reports/summary/2014-116"
+    },
+    {
+      "title": "Report 2014-116 All Recommendation Responses (DCA & CDT)",
+      "publisher": "California State Auditor",
+      "date": "2016-02-01",
+      "report_id": "2014-116",
+      "url": "https://information.auditor.ca.gov/reports/responses/2014-116/all"
+    },
+    {
+      "title": "Child Welfare Digital Services (CWDS) Project Management Plan",
+      "publisher": "California Health and Human Services / CWDS",
+      "date": "2016-03-01",
+      "report_id": "CWDS-PMP",
+      "url": "https://cwds.ca.gov/pages/CWDS_Project_Management_Plan"
+    },
+    {
+      "title": "The 2025-26 Budget: CWS-CARES",
+      "publisher": "California Legislative Analyst's Office (LAO)",
+      "date": "2025-03-05",
+      "report_id": "LAO-5006",
+      "url": "https://lao.ca.gov/Publications/Report/5006"
+    },
+    {
+      "title": "Technology and California State Government: Procurement and Delivery Reform (Report 298)",
+      "publisher": "Little Hoover Commission",
+      "date": "2026-01-01",
+      "report_id": "LHC-298",
+      "url": "https://lhc.ca.gov/wp-content/uploads/LHC-Report-298-Final-Public.pdf"
+    },
+    {
+      "title": "Report 2016-130: The University of California Office of the President — It Failed to Disclose Tens of Millions in Surplus Funds, and Its Budget Practices Are Misleading",
+      "publisher": "California State Auditor",
+      "date": "2017-04-25",
+      "report_id": "2016-130",
+      "url": "https://information.auditor.ca.gov/reports/2016-130/summary.html"
+    },
+    {
+      "title": "Report 2016-130 Full Index & Highlights",
+      "publisher": "California State Auditor",
+      "date": "2017-04-25",
+      "report_id": "2016-130",
+      "url": "https://information.auditor.ca.gov/reports/2016-130/index.html"
+    },
+    {
+      "title": "Report 2016-130 Recommendation 14 Follow-Up",
+      "publisher": "California State Auditor",
+      "date": "2020-04-01",
+      "report_id": "2016-130-R14",
+      "url": "https://information.auditor.ca.gov/reports/responses/2016-130/14"
+    },
+    {
+      "title": "Report 2016-130 Recommendation 41 Follow-Up",
+      "publisher": "California State Auditor",
+      "date": "2020-04-01",
+      "report_id": "2016-130-R41",
+      "url": "https://information.auditor.ca.gov/reports/responses/2016-130/41"
+    },
+    {
+      "title": "Independent Forensic Team Report: Oroville Dam Spillway Incident",
+      "publisher": "Independent Forensic Team (ASDSO / USSD / FERC)",
+      "date": "2018-01-05",
+      "report_id": "IFT-OROVILLE-2018",
+      "url": "https://www.friendsoftheriver.org/wp-content/uploads/2018/02/Independent-Forensic-Team-Report-Final-01-05-18.pdf"
+    },
+    {
+      "title": "Oroville Dam Service Spillway (P-2100) Oversight & Forensic Findings",
+      "publisher": "Federal Energy Regulatory Commission (FERC)",
+      "date": "2018-01-31",
+      "report_id": "FERC-P-2100",
+      "url": "https://www.ferc.gov/sites/default/files/2020-04/01-31-18Orovilledam.pdf"
+    },
+    {
+      "title": "2017 February Oroville Spillway Incident After Action Report (SB 92)",
+      "publisher": "California Governor's Office of Emergency Services (Cal OES)",
+      "date": "2018-04-01",
+      "report_id": "CALOES-OROVILLE-AAR",
+      "url": "https://www.caloes.ca.gov/wp-content/uploads/Preparedness/Documents/2017-Oroville-Dam-Incident-AAR-Approved.pdf"
+    },
+    {
+      "title": "Updated Cost for Oroville Dam Spillway Disaster: $1.1 Billion",
+      "publisher": "KQED News",
+      "date": "2018-09-05",
+      "report_id": "",
+      "url": "https://www.kqed.org/news/11690563/new-cost-for-oroville-dam-spillway-disaster-1-1-billion"
+    },
+    {
+      "title": "FEMA Reverses Itself, OKs Funds for Oroville Dam Repairs",
+      "publisher": "Los Angeles Times",
+      "date": "2020-02-21",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2020-02-21/trump-administration-approves-more-recovery-funds-for-oroville-dam"
+    },
+    {
+      "title": "Transportation Secretary LaHood Announces $171 Million for Transbay Transit Center ($1.189B Phase 1 Baseline)",
+      "publisher": "U.S. Department of Transportation / FHWA",
+      "date": "2010-01-26",
+      "report_id": "FHWA-2010-TRANSBAY",
+      "url": "https://highways.dot.gov/newsroom/transportation-secretary-lahood-announces-171-million-transbay-transit-center-san"
+    },
+    {
+      "title": "MTC Launches Expert Study of Salesforce Transit Center's Cracked Beams",
+      "publisher": "Metropolitan Transportation Commission (MTC)",
+      "date": "2018-12-13",
+      "report_id": "",
+      "url": "https://mtc.ca.gov/news/mtc-launches-expert-study-salesforce-transit-centers-cracked-beams"
+    },
+    {
+      "title": "Fact Sheet: Salesforce Transit Center ($2.2B Phase 1)",
+      "publisher": "Transbay Joint Powers Authority (TJPA)",
+      "date": "2019-10-01",
+      "report_id": "TJPA-FS-2019",
+      "url": "https://www.tjpa.org/files/2019/10/Fact-Sheet-Salesforce-Transit-Center.pdf"
+    },
+    {
+      "title": "APTA: San Francisco's Transbay Authority Has Internal Management and Project Delivery Flaws",
+      "publisher": "Construction Dive",
+      "date": "2019-05-15",
+      "report_id": "",
+      "url": "https://www.constructiondive.com/news/apta-san-francisos-transbay-authority-has-internal-management-project-de/554727/"
+    },
+    {
+      "title": "Transbay Downtown Rail Extension Project (The Portal) Engineering Profile ($8.25B Phase 2)",
+      "publisher": "Federal Transit Administration (FTA)",
+      "date": "2025-11-19",
+      "report_id": "FTA-AR26-TRANSBAY",
+      "url": "https://www.transit.dot.gov/sites/fta.dot.gov/files/2025-11/CA-San-Francisco-Transbay-Program-Downtown-Extension-Eng-Profile-AR26-11-19-25.pdf"
+    }
+  ]
+}

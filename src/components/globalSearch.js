@@ -11,6 +11,8 @@ const QUICK_SUGGESTIONS = [
   'Deloitte',
   'LAHSA',
   'High-Speed Rail',
+  'City of Bell',
+  'Beaumont',
   '2026 Governor',
   'Hospice',
   'Andrew Do',
@@ -246,6 +248,9 @@ function buildSearchIndex(dataset) {
   const itProjects = lab.payroll_and_it?.it_overrun_portfolio || [];
   const otOutliers = lab.payroll_and_it?.overtime_outliers || [];
   const behestedDonors = lab.political_nexus?.behested_overlaps?.records || [];
+  const long26 = lab.longitudinal_26yr || {};
+  const watchlistEntities = long26.local_high_risk_watchlist?.entities || [];
+  const failurePlaybooks = long26.failure_playbooks?.archetypes || [];
 
   const org990Entries = npOrgs.map((org) => {
     const isFraud = org.cohort === 'fraud_comparator';
@@ -322,6 +327,50 @@ function buildSearchIndex(dataset) {
     };
   });
 
+  const watchlistEntries = watchlistEntities.map((w) => {
+    const statusUpper = String(w.current_status || '').toUpperCase();
+    const tone = statusUpper.includes('RETAINED')
+      ? 'tone-crimson'
+      : statusUpper.includes('REMOVED')
+        ? 'tone-sage'
+        : 'tone-amber';
+    const subtitle = `${w.county} County · ${w.csa_or_agency_report_id} · ${w.current_status} · ${w.key_metric_display}`;
+    return {
+      key: `watchlist:${w.id}`,
+      category: 'forensic_lab',
+      subkind: 'watchlist_entity',
+      forensicTab: 4,
+      linkedCaseId: w.linked_case_id || null,
+      linkedCorruptionId: w.linked_corruption_id || null,
+      title: `${w.entity} — Local High-Risk Watchlist`,
+      subtitle,
+      badge: w.linked_case_id ? 'Local Watchlist · Dossier' : 'Local High-Risk Watchlist',
+      tone,
+      titleLower: `${w.entity} ${w.county} ${w.csa_or_agency_report_id}`.toLowerCase(),
+      subtitleLower: subtitle.toLowerCase(),
+      haystack: `local high-risk watchlist special district ${w.id} ${w.entity} ${w.entity_type} ${w.county} ${w.csa_or_agency_report_id} ${w.current_status} ${w.key_metric_display} ${w.core_red_flags} ${w.official_response_and_remediation || ''}`.toLowerCase(),
+      item: w,
+    };
+  });
+
+  const playbookEntries = failurePlaybooks.map((pb) => {
+    const subtitle = `${pb.case_count_total} cases (${pb.share_of_26yr_cases_pct}% of 26-yr record) · ${pb.documented_exposure_band_display}`;
+    return {
+      key: `playbook:${pb.archetype_id}`,
+      category: 'forensic_lab',
+      subkind: 'failure_playbook',
+      forensicTab: 4,
+      title: `${pb.name} — 26-Year Failure Playbook`,
+      subtitle,
+      badge: 'Failure Playbook (26-Yr)',
+      tone: 'tone-amber',
+      titleLower: `${pb.name} ${pb.short_name || ''} playbook`.toLowerCase(),
+      subtitleLower: subtitle.toLowerCase(),
+      haystack: `26-year failure playbook archetype ${pb.archetype_id} ${pb.name} ${pb.short_name || ''} ${pb.structural_mechanism || ''} ${pb.documented_exposure_band_display || ''} ${(pb.recurring_agencies_and_actors || []).join(' ')} ${pb.proven_remediation_lesson || ''}`.toLowerCase(),
+      item: pb,
+    };
+  });
+
   const moduleDiscoveries = [
     ...(lab.nonprofit_990?.headline_discoveries || []).map((d) => ({ ...d, forensicTab: 0, moduleLabel: '990 Discovery' })),
     ...(lab.payroll_and_it?.headline_discoveries || []).map((d) => ({
@@ -330,6 +379,13 @@ function buildSearchIndex(dataset) {
       moduleLabel: 'Payroll / IT Discovery',
     })),
     ...(lab.political_nexus?.headline_discoveries || []).map((d) => ({ ...d, forensicTab: 3, moduleLabel: 'Political Nexus Discovery' })),
+    ...(long26.headline_discoveries || []).map((d) => ({
+      ...d,
+      summary: d.finding || d.summary || '',
+      category: d.metric_display || d.source_short || '26-Year Longitudinal',
+      forensicTab: 4,
+      moduleLabel: '26-Year Discovery',
+    })),
   ];
 
   const discoveryEntries = moduleDiscoveries.map((disc, i) => {
@@ -345,13 +401,15 @@ function buildSearchIndex(dataset) {
       tone: disc.forensicTab === 3 ? 'tone-teal' : disc.forensicTab === 0 ? 'tone-amber' : 'tone-cobalt',
       titleLower: `${disc.title} ${disc.id || ''}`.toLowerCase(),
       subtitleLower: subtitle.toLowerCase(),
-      haystack: `forensic discovery form 803 single audit smoking gun vacancy trap ${disc.id || ''} ${disc.title} ${disc.category || ''} ${disc.summary || ''}`.toLowerCase(),
+      haystack: `forensic discovery form 803 single audit smoking gun vacancy trap 26-year longitudinal boom-bust local high-risk ${disc.id || ''} ${disc.title} ${disc.category || ''} ${disc.summary || ''}`.toLowerCase(),
       item: disc,
     };
   });
 
   const forensicEntries = [
     ...org990Entries,
+    ...watchlistEntries,
+    ...playbookEntries,
     ...discoveryEntries,
     ...itProjectEntries,
     ...behestedEntries,
@@ -361,9 +419,9 @@ function buildSearchIndex(dataset) {
   return [
     {
       id: 'forensic_lab',
-      label: 'Original Forensic Lab (990s, IT, Payroll, Form 803)',
+      label: 'Original Forensic Lab (990s, IT, Payroll, Form 803, 26-Yr Watchlist)',
       total: forensicEntries.length,
-      limit: 7,
+      limit: 8,
       entries: forensicEntries,
     },
     {
@@ -451,7 +509,7 @@ export function initGlobalSearch(dialogEl, triggerBtn, dataset, callbacks = {}) 
             type="search"
             id="global-search-input"
             class="search-input"
-            placeholder="Search cases, entities, regions, 2026 election, PACs, vendors, timeline, or primary sources…"
+            placeholder="Search cases, entities, local watchlist, regions, 2026 election, PACs, vendors, timeline, or primary sources…"
             autocomplete="off"
             spellcheck="false"
             autofocus
@@ -581,6 +639,10 @@ export function initGlobalSearch(dialogEl, triggerBtn, dataset, callbacks = {}) 
     if (entry.category === 'forensic_lab') {
       if (entry.subkind === 'org990' && callbacks.onOpenOrg990) {
         callbacks.onOpenOrg990(entry.item);
+        return;
+      }
+      if (entry.subkind === 'watchlist_entity' && entry.linkedCaseId && callbacks.onOpenCase) {
+        callbacks.onOpenCase(entry.linkedCaseId);
         return;
       }
       if (callbacks.onJumpSection) {

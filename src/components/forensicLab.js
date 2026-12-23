@@ -1,10 +1,11 @@
 /**
  * Original Forensic Data Discoveries Lab (#discoveries / #forensic-lab)
- * Integrates 3 reproducible Python forensic analyses into an accessible 4-tab broadsheet lab:
+ * Integrates 4 reproducible Python forensic analyses into an accessible 5-tab broadsheet lab:
  *  - Tab 0: IRS Form 990 & Single Audits (16 Orgs: 14 Major CA Providers + 2 DOJ Fraud Comparators)
  *  - Tab 1: State IT Overruns & Ignored Audits (12 IT Projects, 7 Vendor Rows, 148 CSA Open Recs)
  *  - Tab 2: Public Payroll Overtime Outliers (14 Verified Outliers, 7 Agency Benchmarks, LAO 4920)
  *  - Tab 3: Political Leverage, Form 803 Blind Spot & Repeat Actors (10 Arenas, 14 Form 803 Donors, 16 Actors)
+ *  - Tab 4: 26-Year Trends & Local Watchlist (27-FY Budget, 6 Failure Playbooks, 12 Local High-Risk Entities)
  *
  * Strictly follows Modern Web Guidance for accessible single-row ARIA tabs (hidden="until-found" +
  * beforematch, arrow/Home/End keyboard navigation, scrollIntoView({ container: 'nearest' })) and
@@ -16,6 +17,8 @@ import {
   renderItOverrunChart,
   renderOvertimeChart,
   renderLeverageRatioChart,
+  renderLongitudinal27YrBudgetChart,
+  renderFailurePlaybooksChart,
 } from '../charts/forensicCharts.js';
 
 function csvCell(val) {
@@ -61,6 +64,7 @@ function discoveryTabIndex(fd) {
   if (fd.module === 'nonprofit_990') return 0;
   if (fd.module === 'payroll_it') return 1;
   if (fd.module === 'political_nexus') return 3;
+  if (fd.module === 'longitudinal_26yr') return 4;
   return 0;
 }
 
@@ -74,7 +78,28 @@ function discoveryTone(fd) {
 }
 
 function discoveryTabLabel(idx) {
-  return ['Form 990 & Single Audits', 'IT Overruns & Audits', 'Payroll Overtime', 'Leverage & Form 803'][idx] || 'Forensic Lab';
+  return [
+    'Form 990 & Single Audits',
+    'IT Overruns & Audits',
+    'Payroll Overtime',
+    'Leverage & Form 803',
+    '26-Year Trends & Watchlist',
+  ][idx] || 'Forensic Lab';
+}
+
+function watchlistStatusCategory(status) {
+  const s = String(status || '').toUpperCase();
+  if (s.includes('RETAINED')) return 'retained';
+  if (s.includes('REMOVED')) return 'removed';
+  return 'enforcement';
+}
+
+function watchlistStatusTone(status) {
+  const s = String(status || '').toUpperCase();
+  if (s.includes('RETAINED')) return 'tone-crimson';
+  if (s.includes('REMOVED')) return 'tone-sage';
+  if (s.includes('CHARGED') || s.includes('GUILTY') || s.includes('SEC')) return 'tone-amber';
+  return 'tone-cobalt';
 }
 
 export function initForensicLab(container, dataset, callbacks = {}) {
@@ -119,6 +144,13 @@ export function initForensicLab(container, dataset, callbacks = {}) {
   const behestedRecords = behested.records || [];
   const mdSummary = pn.multi_domain_summary || {};
   const mdActors = pn.multi_domain_actors || [];
+  const long26 = lab.longitudinal_26yr || {};
+  const histBudget = long26.historical_budget_2000_2026 || {};
+  const histMetrics = histBudget.summary_metrics || {};
+  const playbooks = long26.failure_playbooks || {};
+  const watchlist = long26.local_high_risk_watchlist || {};
+  const watchlistEntities = watchlist.entities || [];
+  const longDisclaimer = long26.methodology_and_ethics_disclaimer || {};
 
   const orgsById = new Map(npOrgs.map((o) => [o.id, o]));
 
@@ -127,6 +159,8 @@ export function initForensicLab(container, dataset, callbacks = {}) {
   let npFilter = 'all';
   let npQuery = '';
   let actorFilter = 'all';
+  let watchlistFilter = 'all';
+  let watchlistQuery = '';
   const mountedTabs = new Set();
 
   // Compute UC combined backlog (UCOP 18 + UCSB 2 = 20) while preserving exact CSA entity rows
@@ -136,11 +170,16 @@ export function initForensicLab(container, dataset, callbacks = {}) {
     .filter((b) => String(b.entity || '').startsWith('University of California'))
     .reduce((acc, b) => acc + Number(b.unimplemented_count || 0), 0);
 
+  const retainedCount = watchlistEntities.filter((e) => watchlistStatusCategory(e.current_status) === 'retained').length;
+  const removedCount = watchlistEntities.filter((e) => watchlistStatusCategory(e.current_status) === 'removed').length;
+  const enforcementCount = watchlistEntities.filter((e) => watchlistStatusCategory(e.current_status) === 'enforcement').length;
+
   const csvTabMeta = [
-    { label: 'Download 990 Forensic CSV (16 Orgs)', filename: 'ca-audit-forensic-990-nonprofits.csv' },
-    { label: 'Download IT Overruns CSV (12 Projects)', filename: 'ca-audit-forensic-it-overruns.csv' },
-    { label: 'Download Payroll Overtime CSV (14 Outliers)', filename: 'ca-audit-forensic-overtime-outliers.csv' },
-    { label: 'Download Form 803 & Nexus CSV (14 Donors)', filename: 'ca-audit-forensic-form803-behested.csv' },
+    { label: `Download 990 Forensic CSV (${npOrgs.length} Orgs)`, filename: 'ca-audit-forensic-990-nonprofits.csv' },
+    { label: `Download IT Overruns CSV (${itProjects.length} Projects)`, filename: 'ca-audit-forensic-it-overruns.csv' },
+    { label: `Download Payroll Overtime CSV (${otOutliers.length} Outliers)`, filename: 'ca-audit-forensic-overtime-outliers.csv' },
+    { label: `Download Form 803 & Nexus CSV (${behestedRecords.length} Donors)`, filename: 'ca-audit-forensic-form803-behested.csv' },
+    { label: `Download Local Watchlist CSV (${watchlistEntities.length} Entities)`, filename: 'ca-audit-forensic-local-high-risk-watchlist.csv' },
   ];
 
   container.innerHTML = `
@@ -165,10 +204,10 @@ export function initForensicLab(container, dataset, callbacks = {}) {
       </div>
     </aside>
 
-    <!-- 8 Featured Original Discovery Cards -->
+    <!-- Featured Original Discovery Cards -->
     <div class="section-subheader" style="margin-top:0.25rem">
-      <h3 class="sub-heading">Eight Featured Original Discoveries</h3>
-      <p class="sub-caption">Cross-module empirical findings computed directly from public IRS XML, FAC Single Audits, CDT trackers, Transparent California payroll, CSA backlogs, and FPPC Form 803 records.</p>
+      <h3 class="sub-heading">${featured.length} Featured Original Discoveries</h3>
+      <p class="sub-caption">Cross-module empirical findings computed directly from public IRS XML, FAC Single Audits, CDT trackers, Transparent California payroll, CSA backlogs, FPPC Form 803 filings, and 27-FY DOF historical budgets.</p>
     </div>
     <div class="forensic-discoveries-grid" id="forensic-featured-grid">
       ${featured.map((fd) => {
@@ -197,7 +236,7 @@ export function initForensicLab(container, dataset, callbacks = {}) {
       }).join('')}
     </div>
 
-    <!-- 4 Accessible Single-Row ARIA Forensic Lab Tabs -->
+    <!-- 5 Accessible Single-Row ARIA Forensic Lab Tabs -->
     <div class="tabs-container forensic-tabs-wrap" id="forensic-tabs">
       <div class="tablist tablist-scroll" role="tablist" aria-label="Original Forensic Discoveries Lab modules">
         <button type="button" role="tab" id="ftab-990" aria-selected="true" tabindex="0">
@@ -211,6 +250,9 @@ export function initForensicLab(container, dataset, callbacks = {}) {
         </button>
         <button type="button" role="tab" id="ftab-nexus" aria-selected="false" tabindex="-1">
           Political Leverage, Form 803 &amp; Repeat Actors
+        </button>
+        <button type="button" role="tab" id="ftab-longitudinal" aria-selected="false" tabindex="-1">
+          26-Year Trends &amp; Local Watchlist
         </button>
       </div>
 
@@ -856,6 +898,112 @@ export function initForensicLab(container, dataset, callbacks = {}) {
           </section>
         </div>
       </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB 5: 26-YEAR TRENDS & LOCAL HIGH-RISK WATCHLIST               -->
+      <!-- =============================================================== -->
+      <div role="tabpanel" id="fpanel-longitudinal" aria-labelledby="ftab-longitudinal" hidden="until-found">
+        <div class="tab-panel-body">
+          <div class="framing-banner tone-cobalt">
+            <strong>26-Year Longitudinal Synthesis (FY 2000–01 → FY 2026–27) &amp; Non-Partisan Local Watchlist:</strong>
+            ${escapeHtml(longDisclaimer.ethics_and_non_partisan_notice || 'Spans Democratic and Republican administrations plus nonpartisan local districts. A CSA Local High-Risk designation identifies fiscal distress or internal-control gaps—not criminal fraud unless separately established by court or SEC/DOJ enforcement.')}
+          </div>
+
+          <div class="highlights-strip">
+            <div class="highlight-box">
+              <div class="highlight-box-val">+${Number(histMetrics.gf_26yr_growth_pct ?? 222.0).toFixed(1)}% GF</div>
+              <div class="highlight-box-label">27-FY General Fund Expansion</div>
+              <p class="highlight-box-note">$${Number(histMetrics.gf_fy2000_01_billions ?? 78.1).toFixed(1)}B (FY 00–01) → $${Number(histMetrics.gf_fy2026_27_billions ?? 251.5).toFixed(1)}B (FY 26–27; ${Number(histMetrics.gf_26yr_cagr_pct ?? 4.6).toFixed(1)}% CAGR). All Funds +${Number(histMetrics.all_funds_26yr_growth_pct ?? 268.6).toFixed(1)}% to $${Number(histMetrics.all_funds_fy2026_27_billions ?? 507.5).toFixed(1)}B.</p>
+            </div>
+            <div class="highlight-box">
+              <div class="highlight-box-val">${Number(histMetrics.yoy_gf_volatility_stdev_pct ?? 11.46).toFixed(2)}% YoY SD</div>
+              <div class="highlight-box-label">Boom-Bust Volatility &amp; Lag</div>
+              <p class="highlight-box-note">Swung from ${Number(histMetrics.largest_single_yr_gf_drop?.yoy_pct ?? -11.75).toFixed(1)}% (FY ${escapeHtml(histMetrics.largest_single_yr_gf_drop?.fiscal_year || '2008-09')}) to +${Number(histMetrics.largest_single_yr_gf_jump?.yoy_pct ?? 46.68).toFixed(1)}% (FY ${escapeHtml(histMetrics.largest_single_yr_gf_jump?.fiscal_year || '2021-22')}); every windfall preceded peak audits by 1–3 yrs.</p>
+            </div>
+            <div class="highlight-box">
+              <div class="highlight-box-val">6 Playbooks · ${playbooks.total_cases_classified ?? 58} Cases</div>
+              <div class="highlight-box-label">Recurring Structural Archetypes</div>
+              <p class="highlight-box-note">Weak Pre-Payment Controls (15 cases, 25.9%) and Local Governance Capture (12 cases, 20.7%) lead across all three historical eras.</p>
+            </div>
+            <div class="highlight-box">
+              <div class="highlight-box-val">${removedCount} Removed · ${retainedCount} Retained</div>
+              <div class="highlight-box-label">CSA Local High-Risk Divergence</div>
+              <p class="highlight-box-note">60% of audited CSA High-Risk cities (6 of 10) remediated and exited; 4 cities remain High-Risk alongside 4 profiled enclaves &amp; special districts.</p>
+            </div>
+          </div>
+
+          <div class="viz-frame" style="margin-bottom:1.5rem">
+            <div class="viz-frame-header">
+              <div>
+                <h3 class="viz-title">27-Year California Budget Trajectory &amp; Boom-Bust Oversight Lag (FY 2000–01 to FY 2026–27)</h3>
+                <p class="viz-subtitle">DOF Chart A/B actuals bridged to enacted FY 2026–27 All Funds ($507.5B) and General Fund ($251.5B), highlighting three boom-bust cycles and subsequent audit waves.</p>
+              </div>
+              <span class="badge tone-cobalt">27 Fiscal Years · DOF / LAO</span>
+            </div>
+            <div id="forensic-chart-27yr-budget" class="chart-stage"></div>
+          </div>
+
+          <div class="viz-frame" style="margin-bottom:1.5rem">
+            <div class="viz-frame-header">
+              <div>
+                <h3 class="viz-title">Six Repeat-Failure Playbooks Across 26 Years of Audited Cases (${playbooks.total_cases_classified ?? 58} Classified Cases)</h3>
+                <p class="viz-subtitle">Structural failure archetypes segmented by historical era (2000–2009, 2010–2017, 2018–2026) without summing incompatible dollar buckets.</p>
+              </div>
+              <span class="badge tone-amber">Bipartisan Structural Patterns</span>
+            </div>
+            <div id="forensic-chart-playbooks" class="chart-stage"></div>
+          </div>
+
+          <!-- California State Auditor Local High-Risk & Under-Reported Special-District Watchlist (12 Entities) -->
+          <section class="forensic-subblock" aria-labelledby="local-watchlist-heading">
+            <div class="oversight-block-header">
+              <div>
+                <h3 id="local-watchlist-heading" class="oversight-block-title">California State Auditor Local High-Risk &amp; Under-Reported Special-District Watchlist (${watchlistEntities.length} Entities)</h3>
+                <p class="mono-meta" style="margin-top:0.2rem">
+                  ${escapeHtml(longDisclaimer.non_additive_and_cross_reference_note || 'Three watchlist entities cross-link directly to full dossiers in cases[] without double-counting.')}
+                </p>
+              </div>
+              <span class="badge tone-cobalt">CSA 2024-801 · CSA 2025-801 · FCMAT · SEC</span>
+            </div>
+
+            <div class="filter-bar watchlist-filter-bar">
+              <div>
+                <span class="filter-label-text" id="watchlist-status-label">Watchlist Status</span>
+                <div class="pill-row" role="group" aria-labelledby="watchlist-status-label" id="watchlist-status-pills" style="margin:0.3rem 0 0">
+                  <button type="button" class="pill-btn is-active" data-wl-filter="all" aria-pressed="true">All ${watchlistEntities.length}</button>
+                  <button type="button" class="pill-btn" data-wl-filter="retained" aria-pressed="false">High-Risk Retained (${retainedCount})</button>
+                  <button type="button" class="pill-btn" data-wl-filter="removed" aria-pressed="false">High-Risk Removed (${removedCount})</button>
+                  <button type="button" class="pill-btn" data-wl-filter="enforcement" aria-pressed="false">Enforcement / Reorganized (${enforcementCount})</button>
+                </div>
+              </div>
+              <div class="filter-field filter-field-grow">
+                <label for="watchlist-search-input">Search city, district, county, report ID, or finding</label>
+                <input type="search" id="watchlist-search-input" placeholder="e.g., Compton, Lindsay, Beaumont, Vernon, Central Basin, 2025-801…">
+              </div>
+            </div>
+
+            <p class="mono-meta" id="watchlist-count-status" role="status" style="margin-bottom:0.85rem"></p>
+
+            <div class="table-wrapper forensic-table-wrap" tabindex="0" role="region" aria-labelledby="local-watchlist-caption">
+              <table class="forensic-table forensic-watchlist-table">
+                <caption id="local-watchlist-caption">
+                  California State Auditor Local High-Risk Cities &amp; Under-Reported Special Districts / Industrial Enclaves (12 Entities)
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Entity &amp; County</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Key Report ID</th>
+                    <th scope="col">Audit Finding &amp; Remediation</th>
+                    <th scope="col">Primary Source &amp; Dossier</th>
+                  </tr>
+                </thead>
+                <tbody id="forensic-watchlist-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
   `;
 
@@ -911,6 +1059,11 @@ export function initForensicLab(container, dataset, callbacks = {}) {
     } else if (index === 3) {
       const stage = container.querySelector('#forensic-chart-leverage');
       if (stage) renderLeverageRatioChart(stage, pn);
+    } else if (index === 4) {
+      const budgetStage = container.querySelector('#forensic-chart-27yr-budget');
+      if (budgetStage) renderLongitudinal27YrBudgetChart(budgetStage, long26);
+      const playbooksStage = container.querySelector('#forensic-chart-playbooks');
+      if (playbooksStage) renderFailurePlaybooksChart(playbooksStage, long26);
     }
   }
 
@@ -1017,7 +1170,7 @@ export function initForensicLab(container, dataset, callbacks = {}) {
       ];
       const rows = otOutliers.map((r) => headers.map((k) => r[k] ?? ''));
       downloadCsvFile(csvTabMeta[2].filename, headers, rows);
-    } else {
+    } else if (activeTabIndex === 3) {
       const headers = [
         'id', 'donor', 'sector', 'verified_form803_amount_usd', 'years',
         'soliciting_officials', 'active_state_contracts', 'medi_cal_mco_capitation',
@@ -1043,6 +1196,15 @@ export function initForensicLab(container, dataset, callbacks = {}) {
         ];
       });
       downloadCsvFile(csvTabMeta[3].filename, headers, rows);
+    } else {
+      const headers = [
+        'id', 'entity', 'entity_type', 'county', 'csa_or_agency_report_id',
+        'audit_date', 'latest_followup_date', 'current_status', 'key_metric_display',
+        'core_red_flags', 'official_response_and_remediation',
+        'linked_case_id', 'linked_corruption_id', 'primary_source_url',
+      ];
+      const rows = watchlistEntities.map((w) => headers.map((k) => w[k] ?? ''));
+      downloadCsvFile(csvTabMeta[4].filename, headers, rows);
     }
     if (csvStatus) {
       csvStatus.textContent = `Downloaded ${csvTabMeta[activeTabIndex].filename}.`;
@@ -1263,6 +1425,97 @@ export function initForensicLab(container, dataset, callbacks = {}) {
   });
 
   // =========================================================================
+  // Tab 5: Render 12-Entity Local High-Risk & Special-District Watchlist
+  // =========================================================================
+  const watchlistTbody = container.querySelector('#forensic-watchlist-tbody');
+  const watchlistPills = container.querySelector('#watchlist-status-pills');
+  const watchlistSearchInput = container.querySelector('#watchlist-search-input');
+  const watchlistCountEl = container.querySelector('#watchlist-count-status');
+
+  function renderWatchlistTable() {
+    if (!watchlistTbody) return;
+    const q = watchlistQuery.trim().toLowerCase();
+    const filtered = watchlistEntities.filter((w) => {
+      if (watchlistFilter !== 'all' && watchlistStatusCategory(w.current_status) !== watchlistFilter) {
+        return false;
+      }
+      if (q) {
+        const hay = `${w.entity} ${w.entity_type} ${w.county} ${w.csa_or_agency_report_id} ${w.current_status} ${w.key_metric_display} ${w.core_red_flags} ${w.official_response_and_remediation || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (watchlistCountEl) {
+      watchlistCountEl.textContent = `Showing ${filtered.length} of ${watchlistEntities.length} audited California local governments & special districts`;
+    }
+
+    if (filtered.length === 0) {
+      watchlistTbody.innerHTML = '<tr><td colspan="5" class="mono-meta" style="padding:1rem">No local watchlist entities match the active filter or search terms.</td></tr>';
+      return;
+    }
+
+    watchlistTbody.innerHTML = filtered.map((w) => {
+      const tone = watchlistStatusTone(w.current_status);
+      const primaryUrl = safeHttpUrl(w.primary_source_url);
+      const secondaryUrl = safeHttpUrl(w.secondary_source_url);
+      const linkedCase = w.linked_case_id ? casesById.get(w.linked_case_id) : null;
+      const linkedCorr = w.linked_corruption_id ? corruptionById.get(w.linked_corruption_id) : null;
+      const dateMeta = [w.audit_date ? `Audit ${w.audit_date}` : '', w.latest_followup_date ? `Follow-up ${w.latest_followup_date}` : '']
+        .filter(Boolean)
+        .join(' · ');
+
+      return `
+        <tr>
+          <th scope="row">
+            <div class="vendor-row-head">
+              <span class="vendor-name">${escapeHtml(w.entity)}</span>
+              <span class="vendor-sector">${escapeHtml(w.entity_type)} · ${escapeHtml(w.county)} County</span>
+            </div>
+          </th>
+          <td>
+            <span class="badge ${tone}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(w.current_status)}</span>
+          </td>
+          <td>
+            <p class="mono" style="margin:0;font-size:0.74rem;font-weight:600;color:var(--ink)">${escapeHtml(w.csa_or_agency_report_id || '—')}</p>
+            ${dateMeta ? `<p class="mono-meta" style="margin:0.2rem 0 0">${escapeHtml(dateMeta)}</p>` : ''}
+          </td>
+          <td>
+            <p class="watchlist-finding-metric">${escapeHtml(w.key_metric_display || '')}</p>
+            <p class="vendor-cell-copy">${escapeHtml(w.core_red_flags || '')}</p>
+            ${w.official_response_and_remediation ? `<p class="watchlist-remediation"><strong>Remediation / Response:</strong> ${escapeHtml(w.official_response_and_remediation)}</p>` : ''}
+          </td>
+          <td>
+            <div class="dossier-crosslinks">
+              ${primaryUrl ? `<a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip">Primary Report ↗</a>` : ''}
+              ${secondaryUrl ? `<a href="${escapeHtml(secondaryUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip">Prior Audit ↗</a>` : ''}
+              ${linkedCase ? `<button type="button" class="btn-link-chip" data-open-case="${escapeHtml(linkedCase.id)}">Inspect Dossier →</button>` : ''}
+              ${linkedCorr ? `<button type="button" class="btn-link-chip" data-open-corruption="${escapeHtml(linkedCorr.id)}">Legal Case (${escapeHtml(linkedCorr.id)}) →</button>` : ''}
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  watchlistPills?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-wl-filter]');
+    if (!btn) return;
+    watchlistFilter = btn.dataset.wlFilter;
+    for (const b of watchlistPills.querySelectorAll('[data-wl-filter]')) {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    }
+    renderWatchlistTable();
+  });
+
+  watchlistSearchInput?.addEventListener('input', () => {
+    watchlistQuery = watchlistSearchInput.value;
+    renderWatchlistTable();
+  });
+
+  // =========================================================================
   // Event Delegation for Dossier Cross-Links inside #forensic-lab
   // =========================================================================
   container.addEventListener('click', (e) => {
@@ -1294,6 +1547,7 @@ export function initForensicLab(container, dataset, callbacks = {}) {
   // Initial Renders
   renderNonprofitCards();
   renderRepeatActorsTable();
+  renderWatchlistTable();
   ensureTabChartMounted(0);
 
   return {

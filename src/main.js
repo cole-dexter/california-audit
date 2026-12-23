@@ -83,7 +83,8 @@ const dossierDialog = createDossierDialog(dialogEl, dataset, lookups);
 // ==========================================================================
 function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
   const { meta, headline_metrics, taxonomy, cases } = dataset;
-  const forensicCount = meta.stats.forensic_discoveries ?? 16;
+  const forensicCount = meta.stats.forensic_discoveries ?? 22;
+  const fyCount = meta.stats.fiscal_years_tracked ?? 27;
 
   const asofEl = document.getElementById('masthead-asof');
   if (asofEl) asofEl.textContent = `As of ${meta.as_of_date}`;
@@ -101,21 +102,21 @@ function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
   const heroDeck = document.getElementById('hero-deck');
   if (heroDeck) {
     heroDeck.textContent =
-      `A source-verified examination of ${meta.stats.total_cases} statewide and regional public spending audits across ` +
+      `A 26-year (2000–2026), source-verified examination of ${meta.stats.total_cases} statewide and regional public spending audits across ` +
       `${meta.stats.regions} California regions, ${forensicCount} original forensic data discoveries, ` +
       `${meta.stats.corruption_cases} criminal corruption and FPPC enforcement cases, ` +
-      `${meta.stats.timeline_events} accountability milestones, ${dataset.entity_directory.length} cross-audit entities, ` +
-      `a $507.5 billion FY 2026–27 All-Funds state budget, and ${meta.stats.unique_sources} verified primary sources as of ${meta.as_of_date}.`;
+      `${meta.stats.timeline_events} accountability milestones (2001–2026), ${dataset.entity_directory.length} cross-audit entities, ` +
+      `${fyCount} fiscal years (FY 2000–01 to FY 2026–27) culminating in a $507.5 billion All-Funds state budget, and ${meta.stats.unique_sources} verified primary sources as of ${meta.as_of_date}.`;
   }
 
   const statStrip = document.getElementById('hero-stat-strip');
   if (statStrip) {
     const items = [
       { num: String(meta.stats.total_cases), label: 'Audited Cases' },
-      { num: String(forensicCount), label: 'Forensic Discoveries' },
-      { num: String(meta.stats.regions), label: 'CA Regions' },
       { num: String(meta.stats.corruption_cases), label: 'Legal / FPPC Cases' },
-      { num: String(dataset.entity_directory.length), label: 'Cross-Audit Entities' },
+      { num: String(dataset.entity_directory.length), label: 'Entities' },
+      { num: String(meta.stats.timeline_events), label: 'Timeline Milestones (2001–2026)' },
+      { num: String(forensicCount), label: 'Forensic Discoveries' },
       { num: String(meta.stats.unique_sources), label: 'Verified Primary Sources' },
     ];
     statStrip.innerHTML = items
@@ -392,6 +393,7 @@ function initBudgetSection() {
 // 7. Interactive Audit Case Comparison & Explorer
 // ==========================================================================
 function initCasesExplorer() {
+  const eraSel = document.getElementById('cases-era-filter');
   const domainSel = document.getElementById('cases-domain-filter');
   const taxSel = document.getElementById('cases-taxonomy-filter');
   const searchInput = document.getElementById('cases-search-input');
@@ -404,6 +406,15 @@ function initCasesExplorer() {
 
   let scaleMode = 'log';
 
+  if (eraSel) {
+    const eraOrder = ['2018–2026', '2010–2017', '2000–2009'];
+    eraSel.innerHTML = `<option value="all">All Eras (2000–2026)</option>` +
+      eraOrder.map((era) => {
+        const cnt = dataset.cases.filter((c) => c.era === era).length;
+        return `<option value="${escapeHtml(era)}">${escapeHtml(era)} (${cnt})</option>`;
+      }).join('');
+  }
+
   const domains = [...new Set(dataset.cases.map((c) => c.domain))].sort();
   domainSel.innerHTML = `<option value="all">All Domains (${dataset.cases.length})</option>` +
     domains.map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
@@ -415,6 +426,7 @@ function initCasesExplorer() {
     caseTaxonomies.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.label)}</option>`).join('');
 
   function updateCasesView() {
+    const era = eraSel?.value || 'all';
     const domain = domainSel.value;
     const taxId = taxSel.value;
     const q = searchInput.value.trim().toLowerCase();
@@ -422,19 +434,20 @@ function initCasesExplorer() {
 
     const filtered = dataset.cases
       .filter((c) => {
+        if (era !== 'all' && c.era !== era) return false;
         if (domain !== 'all' && c.domain !== domain) return false;
         if (taxId !== 'all' && c.taxonomy_id !== taxId) return false;
         if (excludeSubsets && c.is_subset) return false;
         if (q) {
           const recip = (c.where_money_went || []).map((w) => `${w.entity} ${w.role}`).join(' ');
-          const hay = `${c.title} ${c.short_title} ${c.agency} ${c.domain} ${c.summary} ${recip}`.toLowerCase();
+          const hay = `${c.title} ${c.short_title} ${c.agency} ${c.domain} ${c.era || ''} ${c.summary} ${recip}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       })
       .sort((a, b) => (b.amount_high_usd || 0) - (a.amount_high_usd || 0));
 
-    countEl.textContent = `Displaying ${filtered.length} of ${dataset.cases.length} audited cases (${scaleMode === 'log' ? 'Logarithmic' : 'Linear'} scale)${excludeSubsets ? ' · EDD inmate subset excluded' : ''}`;
+    countEl.textContent = `Displaying ${filtered.length} of ${dataset.cases.length} audited cases (${scaleMode === 'log' ? 'Logarithmic' : 'Linear'} scale)${era !== 'all' ? ` · Era ${era}` : ''}${excludeSubsets ? ' · EDD inmate subset excluded' : ''}`;
 
     renderComparisonChart(chartStage, filtered, taxonomyMap, {
       scaleMode,
@@ -455,6 +468,7 @@ function initCasesExplorer() {
           <div>
             <div class="case-card-badges">
               <span class="badge ${toneClass}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(tax?.short_label || c.severity_label)}</span>
+              ${c.era ? `<span class="badge badge-era mono">${escapeHtml(c.era)}</span>` : ''}
               <span class="badge badge-neutral">${escapeHtml(c.domain)}</span>
               ${c.is_subset ? '<span class="badge tone-amber">Subset</span>' : ''}
             </div>
@@ -472,6 +486,7 @@ function initCasesExplorer() {
     }).join('');
   }
 
+  eraSel?.addEventListener('change', updateCasesView);
   domainSel.addEventListener('change', updateCasesView);
   taxSel.addEventListener('change', updateCasesView);
   searchInput.addEventListener('input', updateCasesView);
@@ -490,6 +505,7 @@ function initCasesExplorer() {
   });
 
   resetBtn.addEventListener('click', () => {
+    if (eraSel) eraSel.value = 'all';
     domainSel.value = 'all';
     taxSel.value = 'all';
     searchInput.value = '';
@@ -507,6 +523,7 @@ function initCasesExplorer() {
   updateCasesView();
 
   return function applyTaxonomyFilter(taxId) {
+    if (eraSel) eraSel.value = 'all';
     domainSel.value = 'all';
     taxSel.value = taxId;
     searchInput.value = '';

@@ -363,7 +363,9 @@ export function renderPoliticsExplorer(
 ) {
   let partyFilter = 'All';
   let statusFilter = 'All';
+  let eraFilter = 'all';
   let chartsMounted = false;
+  const corrEraOrder = ['2018–2026', '2010–2017', '2000–2009'];
 
   const prop40 = politics.ballot_measure_spending.find((m) => m.proposition.includes('40'));
   const prop3 = politics.ballot_measure_spending.find((m) => m.proposition.includes('Proposition 3'));
@@ -402,6 +404,16 @@ export function renderPoliticsExplorer(
           </div>
 
           <div class="filter-bar" style="align-items:center">
+            <div class="filter-field">
+              <label for="corr-era-filter">Historical Era</label>
+              <select id="corr-era-filter">
+                <option value="all">All Eras (2000–2026)</option>
+                ${corrEraOrder.map((era) => {
+                  const cnt = politics.corruption_cases.filter((c) => c.era === era).length;
+                  return `<option value="${escapeHtml(era)}">${escapeHtml(era)} (${cnt})</option>`;
+                }).join('')}
+              </select>
+            </div>
             <div>
               <span class="filter-label-text" id="corr-party-label">Party / Affiliation</span>
               <div class="pill-row" role="group" aria-labelledby="corr-party-label" id="corr-party-pills" style="margin:0.3rem 0 0">
@@ -741,6 +753,7 @@ export function renderPoliticsExplorer(
   // =========================================================================
   // Tab 1 Filtering & Rendering (Corruption & Bribery)
   // =========================================================================
+  const eraSel = container.querySelector('#corr-era-filter');
   const partyPills = container.querySelector('#corr-party-pills');
   const statusPills = container.querySelector('#corr-status-pills');
   const corrStatusEl = container.querySelector('#corr-count-status');
@@ -748,15 +761,16 @@ export function renderPoliticsExplorer(
 
   function renderCorruptionCards() {
     const filtered = politics.corruption_cases.filter((c) => {
+      if (eraFilter !== 'all' && c.era !== eraFilter) return false;
       if (!matchesParty(c.party, partyFilter)) return false;
       if (statusFilter !== 'All' && c.status_bucket !== statusFilter) return false;
       return true;
     });
 
-    corrStatusEl.textContent = `Showing ${filtered.length} of ${politics.corruption_cases.length} documented legal & enforcement cases`;
+    corrStatusEl.textContent = `Showing ${filtered.length} of ${politics.corruption_cases.length} documented legal & enforcement cases${eraFilter !== 'all' ? ` · Era ${eraFilter}` : ''}`;
 
     if (filtered.length === 0) {
-      corrGridEl.innerHTML = '<p class="mono-meta">No cases match the selected party and disposition filters.</p>';
+      corrGridEl.innerHTML = '<p class="mono-meta">No cases match the selected era, party, and disposition filters.</p>';
       return;
     }
 
@@ -777,6 +791,7 @@ export function renderPoliticsExplorer(
 
           <div class="case-card-badges" style="margin-bottom:0">
             <span class="badge badge-neutral">${escapeHtml(c.party)}</span>
+            ${c.era ? `<span class="badge badge-era mono">${escapeHtml(c.era)}</span>` : ''}
             <span class="badge badge-neutral mono">${escapeHtml(c.date)}</span>
           </div>
 
@@ -805,6 +820,11 @@ export function renderPoliticsExplorer(
       `;
     }).join('');
   }
+
+  eraSel?.addEventListener('change', () => {
+    eraFilter = eraSel.value || 'all';
+    renderCorruptionCards();
+  });
 
   partyPills.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-party]');

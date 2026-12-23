@@ -2313,3 +2313,1151 @@ export function renderLeverageRatioChart(container, politicalNexus) {
   `;
   shell.appendChild(details);
 }
+
+/* -------------------------------------------------------------------------- */
+/*  5. 27-Fiscal-Year California Budget & Boom-Bust Lag Chart (FY00–FY27)     */
+/* -------------------------------------------------------------------------- */
+
+function formatBillionsB(value, { signed = false, decimals = 1 } = {}) {
+  const n = safeNum(value);
+  if (n === null) return 'N/A';
+  const sign = n < 0 ? '−' : signed && n > 0 ? '+' : '';
+  return `${sign}$${Math.abs(n).toFixed(decimals)}B`;
+}
+
+function formatSignedPct(value, decimals = 1) {
+  const n = safeNum(value);
+  if (n === null) return 'Baseline';
+  const sign = n > 0 ? '+' : n < 0 ? '−' : '';
+  return `${sign}${Math.abs(n).toFixed(decimals)}%`;
+}
+
+/**
+ * Build a monotone cubic Hermite spline (Fritsch-Carlson) SVG path so smooth
+ * longitudinal lines never overshoot fiscal peaks or troughs.
+ *
+ * @param {Array<{ x: number, y: number }>} pts
+ * @returns {string}
+ */
+function buildMonotonePath(pts) {
+  if (!Array.isArray(pts) || pts.length === 0) return '';
+  if (pts.length === 1) return `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  if (pts.length === 2) {
+    return `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)} L ${pts[1].x.toFixed(1)} ${pts[1].y.toFixed(1)}`;
+  }
+
+  const n = pts.length;
+  const dx = new Array(n - 1);
+  const dy = new Array(n - 1);
+  const slopes = new Array(n - 1);
+  for (let i = 0; i < n - 1; i++) {
+    dx[i] = pts[i + 1].x - pts[i].x;
+    dy[i] = pts[i + 1].y - pts[i].y;
+    slopes[i] = dx[i] !== 0 ? dy[i] / dx[i] : 0;
+  }
+
+  const tangents = new Array(n);
+  tangents[0] = slopes[0];
+  tangents[n - 1] = slopes[n - 2];
+  for (let i = 1; i < n - 1; i++) {
+    if (slopes[i - 1] * slopes[i] <= 0) {
+      tangents[i] = 0;
+    } else {
+      const w1 = 2 * dx[i] + dx[i - 1];
+      const w2 = dx[i] + 2 * dx[i - 1];
+      tangents[i] = (w1 + w2) / (w1 / slopes[i - 1] + w2 / slopes[i]);
+    }
+  }
+
+  let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < n - 1; i++) {
+    const h = dx[i] / 3;
+    const c1x = pts[i].x + h;
+    const c1y = pts[i].y + tangents[i] * h;
+    const c2x = pts[i + 1].x - h;
+    const c2y = pts[i + 1].y - tangents[i + 1] * h;
+    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${pts[i + 1].x.toFixed(1)} ${pts[i + 1].y.toFixed(1)}`;
+  }
+  return d;
+}
+
+/**
+ * Render the 27-Fiscal-Year California Budget & Boom-Bust Lag Chart
+ * (FY 2000-01 -> FY 2026-27) with dual smooth area/line series for Total State
+ * Funds and General Fund, shaded vertical bands for California's 3 historic
+ * boom-bust cycles, interactive hover/focus points for all 27 fiscal years,
+ * and a collapsible WCAG semantic table.
+ *
+ * @param {HTMLElement} container
+ * @param {any} longitudinal26yr
+ */
+export function renderLongitudinal27YrBudgetChart(container, longitudinal26yr) {
+  if (!container) return;
+  ensureChartStyles();
+  container.innerHTML = '';
+
+  const budgetBlock = Array.isArray(longitudinal26yr)
+    ? { series: longitudinal26yr }
+    : longitudinal26yr?.historical_budget_2000_2026 || longitudinal26yr || {};
+
+  const series = Array.isArray(budgetBlock?.series)
+    ? budgetBlock.series.filter((row) => row && row.fiscal_year)
+    : [];
+
+  if (series.length === 0) {
+    container.innerHTML =
+      '<div class="ca-empty-state">No 27-fiscal-year longitudinal budget series available.</div>';
+    return;
+  }
+
+  const summary = budgetBlock.summary_metrics || {};
+  const cycles = Array.isArray(budgetBlock.boom_bust_cycles) ? budgetBlock.boom_bust_cycles : [];
+  const instanceId = ++forensicInstanceCounter;
+
+  const firstRow = series[0];
+  const lastRow = series[series.length - 1];
+
+  const sfStart = safeNum(summary.state_funds_fy2000_01_billions, safeNum(firstRow.total_state_funds_billions, 96.4));
+  const sfEnd = safeNum(summary.state_funds_fy2026_27_billions, safeNum(lastRow.total_state_funds_billions, 351.7));
+  const sfGrowth = safeNum(
+    summary.state_funds_26yr_growth_pct,
+    sfStart > 0 ? ((sfEnd - sfStart) / sfStart) * 100 : 264.8
+  );
+  const gfStart = safeNum(summary.gf_fy2000_01_billions, safeNum(firstRow.general_fund_billions, 78.1));
+  const gfEnd = safeNum(summary.gf_fy2026_27_billions, safeNum(lastRow.general_fund_billions, 251.5));
+  const gfGrowth = safeNum(
+    summary.gf_26yr_growth_pct,
+    gfStart > 0 ? ((gfEnd - gfStart) / gfStart) * 100 : 222.0
+  );
+  const yoyStdev = safeNum(summary.yoy_gf_volatility_stdev_pct, 11.46);
+
+  const cobalt = getColorVar('cobalt');
+  const teal = getColorVar('teal');
+  const amber = getColorVar('amber');
+
+  const shell = document.createElement('div');
+  shell.className = 'ca-chart-shell';
+  container.appendChild(shell);
+
+  const tooltip = createTooltip(shell);
+
+  // Header
+  const header = document.createElement('div');
+  header.className = 'ca-chart-header';
+  header.innerHTML = `
+    <div class="ca-chart-title-group">
+      <p class="ca-chart-kicker">27-Fiscal-Year Longitudinal Budget &amp; Boom–Bust Lag · FY ${escapeHtml(firstRow.fiscal_year)} → FY ${escapeHtml(lastRow.fiscal_year)}</p>
+      <p class="ca-chart-subtitle">Total State Funds (${escapeHtml(formatBillionsB(sfStart))} → ${escapeHtml(formatBillionsB(sfEnd))}) and General Fund (${escapeHtml(formatBillionsB(gfStart))} → ${escapeHtml(formatBillionsB(gfEnd))}) across California's three historic revenue whiplash cycles.</p>
+    </div>
+  `;
+  shell.appendChild(header);
+
+  // Editorial callout strip
+  const callout = document.createElement('div');
+  callout.className = 'ca-callout-strip';
+  callout.style.setProperty('--callout-accent', cobalt);
+  callout.innerHTML = `
+    <div>
+      <strong>Boom–Bust Oversight Lag (${series.length} Fiscal Years):</strong>
+      Total State Funds expanded <strong>+${escapeHtml(sfGrowth.toFixed(1))}%</strong> and General Fund grew <strong>+${escapeHtml(gfGrowth.toFixed(1))}%</strong>
+      with <strong>${escapeHtml(yoyStdev.toFixed(2))}%</strong> annual GF volatility (SD) — each windfall triggered rapid disbursements whose audit &amp; fraud exposures surfaced <strong>1–4 years later</strong>.
+    </div>
+    <span class="ca-callout-metric">+${escapeHtml(sfGrowth.toFixed(1))}% / +${escapeHtml(gfGrowth.toFixed(1))}%</span>
+  `;
+  shell.appendChild(callout);
+
+  // Inline legend
+  const legend = document.createElement('div');
+  legend.className = 'ca-chart-legend';
+  legend.innerHTML = `
+    <span class="ca-legend-item"><span class="ca-legend-swatch" style="background:var(--tone-cobalt)"></span>Total State Funds (${escapeHtml(formatBillionsB(sfStart))} → ${escapeHtml(formatBillionsB(sfEnd))})</span>
+    <span class="ca-legend-item"><span class="ca-legend-swatch" style="background:var(--tone-teal)"></span>General Fund (${escapeHtml(formatBillionsB(gfStart))} → ${escapeHtml(formatBillionsB(gfEnd))})</span>
+    <span class="ca-legend-item"><span class="ca-legend-swatch" style="background:var(--tint-amber, #fff7ed);border:1px solid var(--tone-amber)"></span>Historic Boom–Bust Cycle Band</span>
+    <span class="ca-legend-item ca-mono" style="margin-left:auto;font-size:0.72rem">${series.length} FISCAL YEARS ($ BILLIONS)</span>
+  `;
+  shell.appendChild(legend);
+
+  // SVG Geometry — responsive viewBox="0 0 1080 390"
+  const W = 1080;
+  const H = 390;
+  const M = { top: 56, right: 124, bottom: 46, left: 64 };
+  const plotW = W - M.left - M.right; // 892px
+  const plotH = H - M.top - M.bottom; // 288px
+  const plotBottom = M.top + plotH; // 344px
+  const n = series.length;
+
+  const maxVal = Math.max(
+    400,
+    ...series.map((s) => safeNum(s.total_state_funds_billions, 0) || 0)
+  );
+  const Y_MAX = Math.ceil(maxVal / 100) * 100; // 400
+
+  const xScale = (idx) => (n <= 1 ? M.left : M.left + (idx / (n - 1)) * plotW);
+  const yScale = (billions) => {
+    const v = Math.max(0, Math.min(Y_MAX, safeNum(billions, 0) || 0));
+    return plotBottom - (v / Y_MAX) * plotH;
+  };
+  const stepX = n > 1 ? plotW / (n - 1) : plotW;
+
+  const svgWrap = document.createElement('div');
+  svgWrap.className = 'ca-chart-svg-wrap';
+  shell.appendChild(svgWrap);
+
+  const svg = svgEl('svg', {
+    class: 'ca-chart-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': `27-fiscal-year California budget dual area and line chart from FY ${firstRow.fiscal_year} to FY ${lastRow.fiscal_year}. Total State Funds rose from ${formatBillionsB(sfStart)} to ${formatBillionsB(sfEnd)} (+${sfGrowth.toFixed(1)}%), and General Fund rose from ${formatBillionsB(gfStart)} to ${formatBillionsB(gfEnd)} (+${gfGrowth.toFixed(1)}%), with shaded bands marking the 2000–02 Dot-Com/Energy Crisis, 2008–10 Great Recession, and 2020–24 Pandemic/AI Surge cycles.`,
+  });
+  svg.appendChild(
+    svgEl(
+      'title',
+      {},
+      `27-Fiscal-Year California Budget & Boom-Bust Cycles (FY ${firstRow.fiscal_year} to FY ${lastRow.fiscal_year})`
+    )
+  );
+
+  // Gradients for smooth dual areas
+  const sfGradId = `ca-27yr-sf-grad-${instanceId}`;
+  const gfGradId = `ca-27yr-gf-grad-${instanceId}`;
+  const defs = svgEl('defs');
+
+  const sfGrad = svgEl('linearGradient', { id: sfGradId, x1: '0', y1: '0', x2: '0', y2: '1' });
+  sfGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': cobalt, 'stop-opacity': '0.20' }));
+  sfGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': cobalt, 'stop-opacity': '0.02' }));
+  defs.appendChild(sfGrad);
+
+  const gfGrad = svgEl('linearGradient', { id: gfGradId, x1: '0', y1: '0', x2: '0', y2: '1' });
+  gfGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': teal, 'stop-opacity': '0.24' }));
+  gfGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': teal, 'stop-opacity': '0.03' }));
+  defs.appendChild(gfGrad);
+
+  svg.appendChild(defs);
+
+  // Helper to map fiscal year string to index
+  const findIdx = (fy, fallback) => {
+    const i = series.findIndex((s) => s.fiscal_year === fy);
+    return i >= 0 ? i : Math.max(0, Math.min(n - 1, fallback));
+  };
+
+  // 3 Historic Boom-Bust Vertical Shaded Era Bands (strictly non-overlapping top callouts)
+  const eraBands = [
+    {
+      startIdx: findIdx('2000-01', 0),
+      endIdx: findIdx('2002-03', 2),
+      pillLabel: '2000–02 · DOT-COM / ENERGY',
+      subLabel: cycles[0]?.oversight_lag_years ? `${cycles[0].oversight_lag_years} lag` : '1–2 yr lag',
+      pillWidth: 196,
+      align: 'left',
+    },
+    {
+      startIdx: findIdx('2008-09', 8),
+      endIdx: findIdx('2010-11', 10),
+      pillLabel: '2008–10 · GREAT RECESSION',
+      subLabel: cycles[1]?.oversight_lag_years ? `${cycles[1].oversight_lag_years} lag` : '2–4 yr lag',
+      pillWidth: 184,
+      align: 'center',
+    },
+    {
+      startIdx: findIdx('2020-21', 20),
+      endIdx: findIdx('2024-25', 24),
+      pillLabel: '2020–24 · PANDEMIC / AI SURGE',
+      subLabel: cycles[2]?.oversight_lag_years ? `${cycles[2].oversight_lag_years} lag` : '1–3 yr lag',
+      pillWidth: 204,
+      align: 'center',
+    },
+  ];
+
+  const bandLayer = svgEl('g', { 'aria-hidden': 'true' });
+  eraBands.forEach((band) => {
+    const x1 = Math.max(M.left, xScale(band.startIdx) - stepX * 0.25);
+    const x2 = Math.min(M.left + plotW, xScale(band.endIdx) + stepX * 0.25);
+    const bandW = Math.max(18, x2 - x1);
+    const centerX = x1 + bandW / 2;
+
+    // Subtle shaded vertical band
+    bandLayer.appendChild(
+      svgEl('rect', {
+        x: x1.toFixed(1),
+        y: M.top,
+        width: bandW.toFixed(1),
+        height: plotH,
+        fill: 'var(--tint-amber, #fff7ed)',
+        opacity: '0.68',
+      })
+    );
+    // Crisp left & right boundary hairlines
+    bandLayer.appendChild(
+      svgEl('line', {
+        x1: x1.toFixed(1),
+        y1: M.top,
+        x2: x1.toFixed(1),
+        y2: plotBottom,
+        stroke: amber,
+        'stroke-width': 0.85,
+        'stroke-dasharray': '3 3',
+        opacity: '0.45',
+      })
+    );
+    bandLayer.appendChild(
+      svgEl('line', {
+        x1: x2.toFixed(1),
+        y1: M.top,
+        x2: x2.toFixed(1),
+        y2: plotBottom,
+        stroke: amber,
+        'stroke-width': 0.85,
+        'stroke-dasharray': '3 3',
+        opacity: '0.45',
+      })
+    );
+
+    // Top editorial callout pill (y = 6..25, well above M.top = 56)
+    let pillX =
+      band.align === 'left'
+        ? M.left
+        : Math.max(M.left, Math.min(M.left + plotW - band.pillWidth, centerX - band.pillWidth / 2));
+
+    appendBadgePill(bandLayer, {
+      x: pillX,
+      y: 6,
+      width: band.pillWidth,
+      height: 19,
+      label: band.pillLabel,
+      tone: amber,
+      tint: 'var(--tint-amber, #fff7ed)',
+    });
+
+    // Subtle lag sub-caption & connector tick to band top
+    bandLayer.appendChild(
+      svgEl(
+        'text',
+        {
+          x: (pillX + band.pillWidth / 2).toFixed(1),
+          y: 38,
+          'text-anchor': 'middle',
+          fill: 'var(--ink-muted, #4e5664)',
+          'font-size': 9.2,
+          class: 'ca-mono',
+        },
+        band.subLabel
+      )
+    );
+    bandLayer.appendChild(
+      svgEl('line', {
+        x1: centerX.toFixed(1),
+        y1: 42,
+        x2: centerX.toFixed(1),
+        y2: M.top,
+        stroke: amber,
+        'stroke-width': 0.9,
+        opacity: '0.55',
+      })
+    );
+  });
+  svg.appendChild(bandLayer);
+
+  // Gridlines & Y/X axes
+  const gridLayer = svgEl('g', { 'aria-hidden': 'true' });
+  const yTicks = [0, 100, 200, 300, Y_MAX];
+  for (const t of yTicks) {
+    const y = yScale(t);
+    gridLayer.appendChild(
+      svgEl('line', {
+        x1: M.left,
+        y1: y.toFixed(1),
+        x2: M.left + plotW,
+        y2: y.toFixed(1),
+        stroke: 'var(--rule, #dcd5c9)',
+        'stroke-width': t === 0 ? 1.25 : 0.85,
+        'stroke-dasharray': t === 0 ? null : '3 3',
+      })
+    );
+    gridLayer.appendChild(
+      svgEl(
+        'text',
+        {
+          x: M.left - 10,
+          y: (y + 3.5).toFixed(1),
+          'text-anchor': 'end',
+          fill: 'var(--ink-muted, #4e5664)',
+          'font-size': 10,
+          class: 'ca-mono',
+        },
+        t === 0 ? '$0' : `$${t}B`
+      )
+    );
+  }
+
+  // Left axis baseline
+  gridLayer.appendChild(
+    svgEl('line', {
+      x1: M.left,
+      y1: M.top,
+      x2: M.left,
+      y2: plotBottom,
+      stroke: 'var(--rule, #dcd5c9)',
+      'stroke-width': 1.15,
+    })
+  );
+
+  // X-axis ticks every 2 fiscal years (14 cleanly spaced labels, ~69px apart)
+  series.forEach((s, i) => {
+    if (i % 2 !== 0 && i !== n - 1) return;
+    const x = xScale(i);
+    gridLayer.appendChild(
+      svgEl('line', {
+        x1: x.toFixed(1),
+        y1: plotBottom,
+        x2: x.toFixed(1),
+        y2: plotBottom + 5,
+        stroke: 'var(--rule, #dcd5c9)',
+        'stroke-width': 1,
+      })
+    );
+    const shortFy = `${String(s.fiscal_year).slice(2)}`; // e.g. "00-01" -> "00-01"
+    gridLayer.appendChild(
+      svgEl(
+        'text',
+        {
+          x: x.toFixed(1),
+          y: plotBottom + 19,
+          'text-anchor': 'middle',
+          fill: 'var(--ink-muted, #4e5664)',
+          'font-size': 9.6,
+          class: 'ca-mono',
+        },
+        shortFy
+      )
+    );
+  });
+
+  // X-axis caption
+  gridLayer.appendChild(
+    svgEl(
+      'text',
+      {
+        x: (M.left + plotW / 2).toFixed(1),
+        y: H - 6,
+        'text-anchor': 'middle',
+        fill: 'var(--ink-muted, #4e5664)',
+        'font-size': 9.4,
+        class: 'ca-mono',
+      },
+      'FISCAL YEAR (FY 2000-01 THROUGH FY 2026-27 · DOF HISTORICAL ACTUALS & ENACTED BUDGETS)'
+    )
+  );
+  svg.appendChild(gridLayer);
+
+  // Compute coordinates for both series
+  const sfPoints = series.map((s, i) => ({
+    x: xScale(i),
+    y: yScale(safeNum(s.total_state_funds_billions, 0)),
+  }));
+  const gfPoints = series.map((s, i) => ({
+    x: xScale(i),
+    y: yScale(safeNum(s.general_fund_billions, 0)),
+  }));
+
+  const sfLineD = buildMonotonePath(sfPoints);
+  const gfLineD = buildMonotonePath(gfPoints);
+
+  const sfAreaD = `${sfLineD} L ${sfPoints[n - 1].x.toFixed(1)} ${plotBottom.toFixed(1)} L ${sfPoints[0].x.toFixed(1)} ${plotBottom.toFixed(1)} Z`;
+  const gfAreaD = `${gfLineD} L ${gfPoints[n - 1].x.toFixed(1)} ${plotBottom.toFixed(1)} L ${gfPoints[0].x.toFixed(1)} ${plotBottom.toFixed(1)} Z`;
+
+  const seriesLayer = svgEl('g', { 'aria-hidden': 'true' });
+
+  // Area fills
+  seriesLayer.appendChild(svgEl('path', { d: sfAreaD, fill: `url(#${sfGradId})` }));
+  seriesLayer.appendChild(svgEl('path', { d: gfAreaD, fill: `url(#${gfGradId})` }));
+
+  // Smooth strokes
+  seriesLayer.appendChild(
+    svgEl('path', {
+      d: sfLineD,
+      fill: 'none',
+      stroke: cobalt,
+      'stroke-width': 2.5,
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+    })
+  );
+  seriesLayer.appendChild(
+    svgEl('path', {
+      d: gfLineD,
+      fill: 'none',
+      stroke: teal,
+      'stroke-width': 2.5,
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+    })
+  );
+
+  // Start-point value annotations (FY 2000-01)
+  seriesLayer.appendChild(
+    svgEl(
+      'text',
+      {
+        x: (sfPoints[0].x + 5).toFixed(1),
+        y: (sfPoints[0].y - 10).toFixed(1),
+        'text-anchor': 'start',
+        fill: cobalt,
+        'font-size': 9.8,
+        'font-weight': 700,
+        class: 'ca-mono',
+      },
+      formatBillionsB(sfStart)
+    )
+  );
+  seriesLayer.appendChild(
+    svgEl(
+      'text',
+      {
+        x: (gfPoints[0].x + 5).toFixed(1),
+        y: (gfPoints[0].y + 15).toFixed(1),
+        'text-anchor': 'start',
+        fill: teal,
+        'font-size': 9.8,
+        'font-weight': 700,
+        class: 'ca-mono',
+      },
+      formatBillionsB(gfStart)
+    )
+  );
+
+  // Direct right-hand endpoint labels (FY 2026-27)
+  const sfLastPt = sfPoints[n - 1];
+  const gfLastPt = gfPoints[n - 1];
+
+  seriesLayer.appendChild(
+    svgEl(
+      'text',
+      {
+        x: (sfLastPt.x + 10).toFixed(1),
+        y: (sfLastPt.y - 3).toFixed(1),
+        'text-anchor': 'start',
+        fill: cobalt,
+        'font-size': 10.6,
+        'font-weight': 700,
+        class: 'ca-mono',
+      },
+      `State ${formatBillionsB(sfEnd)}`
+    )
+  );
+  seriesLayer.appendChild(
+    svgEl(
+      'text',
+      {
+        x: (sfLastPt.x + 10).toFixed(1),
+        y: (sfLastPt.y + 10).toFixed(1),
+        'text-anchor': 'start',
+        fill: 'var(--ink-muted, #4e5664)',
+        'font-size': 9.4,
+        class: 'ca-mono',
+      },
+      `+${sfGrowth.toFixed(1)}% (26 yr)`
+    )
+  );
+
+  seriesLayer.appendChild(
+    svgEl(
+      'text',
+      {
+        x: (gfLastPt.x + 10).toFixed(1),
+        y: (gfLastPt.y - 3).toFixed(1),
+        'text-anchor': 'start',
+        fill: teal,
+        'font-size': 10.6,
+        'font-weight': 700,
+        class: 'ca-mono',
+      },
+      `GF ${formatBillionsB(gfEnd)}`
+    )
+  );
+  seriesLayer.appendChild(
+    svgEl(
+      'text',
+      {
+        x: (gfLastPt.x + 10).toFixed(1),
+        y: (gfLastPt.y + 10).toFixed(1),
+        'text-anchor': 'start',
+        fill: 'var(--ink-muted, #4e5664)',
+        'font-size': 9.4,
+        class: 'ca-mono',
+      },
+      `+${gfGrowth.toFixed(1)}% (26 yr)`
+    )
+  );
+
+  svg.appendChild(seriesLayer);
+
+  // Interactive hover/focus columns & points for all 27 fiscal years
+  const interactiveLayer = svgEl('g');
+
+  series.forEach((s, i) => {
+    const cx = xScale(i);
+    const sfY = sfPoints[i].y;
+    const gfY = gfPoints[i].y;
+    const gfB = safeNum(s.general_fund_billions, 0);
+    const sfB = safeNum(s.total_state_funds_billions, 0);
+    const allB = safeNum(s.total_all_funds_billions, 0);
+    const fedB = safeNum(s.federal_funds_billions, 0);
+    const gfYoY = safeNum(s.yoy_gf_pct_change);
+    const sfYoY = safeNum(s.yoy_state_funds_pct_change);
+
+    const hitX = i === 0 ? M.left : cx - stepX / 2;
+    const hitW = i === 0 || i === n - 1 ? stepX / 2 : stepX;
+
+    const g = svgEl('g', {
+      class: 'ca-interactive',
+      role: 'group',
+      tabindex: '0',
+      'aria-label': `FY ${s.fiscal_year}: General Fund ${formatBillionsB(gfB)} (${formatSignedPct(gfYoY)} YoY), Total State Funds ${formatBillionsB(sfB)} (${formatSignedPct(sfYoY)} YoY), ${s.fiscal_era || ''}. ${s.major_event_note || ''}`,
+    });
+
+    // Vertical guide line (shown on hover/focus)
+    const guide = svgEl('line', {
+      x1: cx.toFixed(1),
+      y1: M.top,
+      x2: cx.toFixed(1),
+      y2: plotBottom,
+      stroke: 'var(--ink-muted, #4e5664)',
+      'stroke-width': 1,
+      'stroke-dasharray': '2 2',
+      opacity: '0',
+    });
+    g.appendChild(guide);
+
+    // Full-height transparent hit target
+    g.appendChild(
+      svgEl('rect', {
+        x: hitX.toFixed(1),
+        y: M.top,
+        width: Math.max(12, hitW).toFixed(1),
+        height: plotH,
+        fill: 'transparent',
+      })
+    );
+
+    const sfDot = svgEl('circle', {
+      cx: cx.toFixed(1),
+      cy: sfY.toFixed(1),
+      r: 3.2,
+      fill: cobalt,
+      stroke: 'var(--surface-card, #ffffff)',
+      'stroke-width': 1.2,
+    });
+    const gfDot = svgEl('circle', {
+      cx: cx.toFixed(1),
+      cy: gfY.toFixed(1),
+      r: 3.2,
+      fill: teal,
+      stroke: 'var(--surface-card, #ffffff)',
+      'stroke-width': 1.2,
+    });
+    g.appendChild(sfDot);
+    g.appendChild(gfDot);
+
+    const setActive = (active) => {
+      guide.setAttribute('opacity', active ? '0.65' : '0');
+      sfDot.setAttribute('r', active ? '5.4' : '3.2');
+      gfDot.setAttribute('r', active ? '5.4' : '3.2');
+    };
+
+    const showTip = (e, useElem) => {
+      setActive(true);
+      const phaseLabel = s.cycle_phase ? String(s.cycle_phase).toUpperCase() : '';
+      tooltip.style.setProperty('--tooltip-accent', s.cycle_phase === 'bust' ? amber : cobalt);
+      tooltip.innerHTML = `
+        <div class="ca-tooltip-kicker">FY ${escapeHtml(s.fiscal_year)} · ${escapeHtml(s.fiscal_era || 'California State Budget')}</div>
+        <div class="ca-tooltip-title">State Funds ${escapeHtml(formatBillionsB(sfB))} · General Fund ${escapeHtml(formatBillionsB(gfB))}</div>
+        <div class="ca-tooltip-value">GF YoY: ${escapeHtml(formatSignedPct(gfYoY))} · State Funds YoY: ${escapeHtml(formatSignedPct(sfYoY))}</div>
+        <div class="ca-tooltip-meta">
+          <div><strong>All Funds (incl. Federal):</strong> ${escapeHtml(formatBillionsB(allB))} (Federal: ${escapeHtml(formatBillionsB(fedB))})</div>
+          ${phaseLabel ? `<div><strong>Cycle Phase:</strong> ${escapeHtml(phaseLabel)} · <strong>Basis:</strong> ${escapeHtml(s.data_basis || 'DOF / Enacted')}</div>` : ''}
+        </div>
+        ${s.major_event_note ? `<p class="ca-tooltip-body" style="margin-top:0.35rem">${escapeHtml(s.major_event_note)}</p>` : ''}
+      `;
+      if (useElem) positionTooltipForElement(tooltip, shell, sfDot);
+      else positionTooltip(tooltip, shell, e.clientX, e.clientY);
+    };
+
+    const clearTip = () => {
+      setActive(false);
+      hideTooltip(tooltip);
+    };
+
+    g.addEventListener('pointerenter', (e) => showTip(e, false));
+    g.addEventListener('pointermove', (e) => positionTooltip(tooltip, shell, e.clientX, e.clientY));
+    g.addEventListener('pointerleave', clearTip);
+    g.addEventListener('focus', (e) => showTip(e, true));
+    g.addEventListener('blur', clearTip);
+
+    interactiveLayer.appendChild(g);
+  });
+
+  svg.appendChild(interactiveLayer);
+  svgWrap.appendChild(svg);
+
+  // Accessible collapsible WCAG 27-year table
+  const details = document.createElement('details');
+  details.className = 'sr-table-toggle';
+  details.innerHTML = `
+    <summary>View 27-fiscal-year California budget table (FY ${escapeHtml(firstRow.fiscal_year)} – FY ${escapeHtml(lastRow.fiscal_year)})</summary>
+    <div class="sr-table-wrap">
+      <table>
+        <caption>California 27-Fiscal-Year Longitudinal Budget Series (FY ${escapeHtml(firstRow.fiscal_year)} – FY ${escapeHtml(lastRow.fiscal_year)}, in $ Billions)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fiscal Year</th>
+            <th scope="col" style="text-align:right">General Fund</th>
+            <th scope="col" style="text-align:right">GF YoY %</th>
+            <th scope="col" style="text-align:right">Total State Funds</th>
+            <th scope="col" style="text-align:right">All Funds</th>
+            <th scope="col">Fiscal Era</th>
+            <th scope="col">Key Event &amp; Audit Context</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${series
+            .map(
+              (s) => `
+              <tr>
+                <td><strong>FY ${escapeHtml(s.fiscal_year)}</strong></td>
+                <td class="ca-num">${escapeHtml(formatBillionsB(s.general_fund_billions))}</td>
+                <td class="ca-num">${escapeHtml(formatSignedPct(s.yoy_gf_pct_change))}</td>
+                <td class="ca-num"><strong>${escapeHtml(formatBillionsB(s.total_state_funds_billions))}</strong></td>
+                <td class="ca-num">${escapeHtml(formatBillionsB(s.total_all_funds_billions))}</td>
+                <td>${escapeHtml(s.fiscal_era || '')}</td>
+                <td>${escapeHtml(s.major_event_note || '')}</td>
+              </tr>`
+            )
+            .join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  shell.appendChild(details);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  6. 26-Year "Repeat-Failure Playbooks" Stacked Era Bar Chart               */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Render the 26-Year "Repeat-Failure Playbooks" Horizontal Stacked Era Bar
+ * Chart across all 6 structural failure archetypes (58 classified cases),
+ * segmented by the 3 historical eras (2000-2009 slate, 2010-2017 cobalt,
+ * 2018-2026 amber) with right-hand mono totals, rich hover/focus tooltips,
+ * and a collapsible WCAG semantic table.
+ *
+ * @param {HTMLElement} container
+ * @param {any} longitudinal26yr
+ */
+export function renderFailurePlaybooksChart(container, longitudinal26yr) {
+  if (!container) return;
+  ensureChartStyles();
+  container.innerHTML = '';
+
+  const playbooksBlock = Array.isArray(longitudinal26yr)
+    ? { archetypes: longitudinal26yr }
+    : longitudinal26yr?.failure_playbooks || longitudinal26yr || {};
+
+  const rawArchetypes = Array.isArray(playbooksBlock?.archetypes)
+    ? playbooksBlock.archetypes.filter((a) => a && (a.short_name || a.name))
+    : [];
+
+  if (rawArchetypes.length === 0) {
+    container.innerHTML =
+      '<div class="ca-empty-state">No 26-year failure playbook records available.</div>';
+    return;
+  }
+
+  const archetypes = [...rawArchetypes].sort(
+    (a, b) => (safeNum(b.case_count_total, 0) || 0) - (safeNum(a.case_count_total, 0) || 0)
+  );
+
+  const totalClassified =
+    safeNum(playbooksBlock.total_cases_classified) ||
+    archetypes.reduce((acc, a) => acc + (safeNum(a.case_count_total, 0) || 0), 0);
+
+  const eraTotals = playbooksBlock.era_totals || {
+    '2000-2009': archetypes.reduce((acc, a) => acc + (safeNum(a.era_counts?.['2000-2009'], 0) || 0), 0),
+    '2010-2017': archetypes.reduce((acc, a) => acc + (safeNum(a.era_counts?.['2010-2017'], 0) || 0), 0),
+    '2018-2026': archetypes.reduce((acc, a) => acc + (safeNum(a.era_counts?.['2018-2026'], 0) || 0), 0),
+  };
+
+  const slate = getColorVar('slate');
+  const cobalt = getColorVar('cobalt');
+  const amber = getColorVar('amber');
+
+  const eras = [
+    { key: '2000-2009', label: '2000–2009', color: slate, count: safeNum(eraTotals['2000-2009'], 0) || 0 },
+    { key: '2010-2017', label: '2010–2017', color: cobalt, count: safeNum(eraTotals['2010-2017'], 0) || 0 },
+    { key: '2018-2026', label: '2018–2026', color: amber, count: safeNum(eraTotals['2018-2026'], 0) || 0 },
+  ];
+
+  const shell = document.createElement('div');
+  shell.className = 'ca-chart-shell';
+  container.appendChild(shell);
+
+  const tooltip = createTooltip(shell);
+
+  // Header
+  const header = document.createElement('div');
+  header.className = 'ca-chart-header';
+  header.innerHTML = `
+    <div class="ca-chart-title-group">
+      <p class="ca-chart-kicker">26-Year Structural Failure Taxonomy · ${archetypes.length} Playbooks · ${totalClassified} Classified Audits</p>
+      <p class="ca-chart-subtitle">Every structural failure archetype recurs across all three eras (2000–2009, 2010–2017, and 2018–2026) — counts exclude subset overlaps and exposure bands are strictly non-additive.</p>
+    </div>
+  `;
+  shell.appendChild(header);
+
+  // Inline legend for the 3 eras
+  const legend = document.createElement('div');
+  legend.className = 'ca-chart-legend';
+  legend.innerHTML = `
+    ${eras
+      .map(
+        (era) =>
+          `<span class="ca-legend-item"><span class="ca-legend-swatch" style="background:${era.color}"></span>${escapeHtml(era.label)} (${era.count} cases)</span>`
+      )
+      .join('')}
+    <span class="ca-legend-item ca-mono" style="margin-left:auto;font-size:0.72rem">TOTAL: ${totalClassified} AUDITED CASES</span>
+  `;
+  shell.appendChild(legend);
+
+  // SVG Geometry — responsive viewBox="0 0 1080 310"
+  const W = 1080;
+  const H = 310;
+  const M = { top: 28, right: 148, bottom: 34, left: 244 };
+  const plotW = W - M.left - M.right; // 688px
+  const plotH = H - M.top - M.bottom; // 248px
+  const ROW_H = plotH / archetypes.length; // ~41.33px for 6 rows
+
+  const maxTotal = Math.max(15, ...archetypes.map((a) => safeNum(a.case_count_total, 0) || 0));
+  const X_MAX = Math.ceil(maxTotal / 4) * 4; // 16
+  const xScale = (val) => M.left + (Math.max(0, safeNum(val, 0) || 0) / X_MAX) * plotW;
+
+  const svgWrap = document.createElement('div');
+  svgWrap.className = 'ca-chart-svg-wrap';
+  shell.appendChild(svgWrap);
+
+  const svg = svgEl('svg', {
+    class: 'ca-chart-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': `Horizontal stacked era bar chart of ${archetypes.length} repeat-failure playbooks across ${totalClassified} classified California audits from 2000 to 2026, segmented by 2000–2009, 2010–2017, and 2018–2026.`,
+  });
+  svg.appendChild(
+    svgEl(
+      'title',
+      {},
+      `26-Year Repeat-Failure Playbooks Stacked Era Distribution (${totalClassified} Classified Cases)`
+    )
+  );
+
+  // Vertical gridlines & ticks
+  const gridLayer = svgEl('g', { 'aria-hidden': 'true' });
+  const tickStep = X_MAX <= 16 ? 4 : Math.ceil(X_MAX / 4);
+  for (let t = 0; t <= X_MAX; t += tickStep) {
+    const x = xScale(t);
+    gridLayer.appendChild(
+      svgEl('line', {
+        x1: x.toFixed(1),
+        y1: M.top - 4,
+        x2: x.toFixed(1),
+        y2: M.top + plotH + 4,
+        stroke: 'var(--rule, #dcd5c9)',
+        'stroke-width': t === 0 ? 1.25 : 0.85,
+        'stroke-dasharray': t === 0 ? null : '3 3',
+      })
+    );
+    gridLayer.appendChild(
+      svgEl(
+        'text',
+        {
+          x: x.toFixed(1),
+          y: M.top - 10,
+          'text-anchor': 'middle',
+          fill: 'var(--ink-muted, #4e5664)',
+          'font-size': 9.6,
+          class: 'ca-mono',
+        },
+        t === 0 ? '0' : `${t}`
+      )
+    );
+    gridLayer.appendChild(
+      svgEl(
+        'text',
+        {
+          x: x.toFixed(1),
+          y: H - 10,
+          'text-anchor': 'middle',
+          fill: 'var(--ink-muted, #4e5664)',
+          'font-size': 9.6,
+          class: 'ca-mono',
+        },
+        t === 0 ? '0' : `${t} cases`
+      )
+    );
+  }
+
+  // Right column header
+  gridLayer.appendChild(
+    svgEl(
+      'text',
+      {
+        x: M.left + plotW + 14,
+        y: M.top - 10,
+        'text-anchor': 'start',
+        fill: 'var(--ink-muted, #4e5664)',
+        'font-size': 9.2,
+        'font-weight': 600,
+        class: 'ca-mono',
+      },
+      'TOTAL · SHARE'
+    )
+  );
+  svg.appendChild(gridLayer);
+
+  // Render stacked archetype rows
+  archetypes.forEach((a, idx) => {
+    const y = M.top + idx * ROW_H;
+    const barH = Math.min(22, ROW_H - 16);
+    const barY = y + (ROW_H - barH) / 2;
+
+    const c1 = safeNum(a.era_counts?.['2000-2009'], 0) || 0;
+    const c2 = safeNum(a.era_counts?.['2010-2017'], 0) || 0;
+    const c3 = safeNum(a.era_counts?.['2018-2026'], 0) || 0;
+    const total = safeNum(a.case_count_total, c1 + c2 + c3) || c1 + c2 + c3;
+    const sharePct =
+      safeNum(a.share_of_26yr_cases_pct) ??
+      (totalClassified > 0 ? (total / totalClassified) * 100 : 0);
+
+    const shortLabel = truncateText(a.short_name || a.name, 29);
+    const eraMeta = `${c1} (00–09) · ${c2} (10–17) · ${c3} (18–26)`;
+
+    const g = svgEl('g', {
+      class: 'ca-interactive',
+      role: 'group',
+      tabindex: '0',
+      'aria-label': `${a.name}: ${total} cases (${sharePct.toFixed(1)}% of 26-year total) — ${c1} in 2000–2009, ${c2} in 2010–2017, ${c3} in 2018–2026.`,
+    });
+
+    if (idx > 0) {
+      g.appendChild(
+        svgEl('line', {
+          x1: 0,
+          y1: y.toFixed(1),
+          x2: W,
+          y2: y.toFixed(1),
+          stroke: 'var(--rule, #dcd5c9)',
+          'stroke-width': 0.5,
+          opacity: '0.55',
+        })
+      );
+    }
+
+    g.appendChild(
+      svgEl('rect', {
+        class: 'ca-row-hit',
+        x: 0,
+        y: (y + 1).toFixed(1),
+        width: W,
+        height: (ROW_H - 2).toFixed(1),
+        rx: 2,
+      })
+    );
+
+    // Left axis labels
+    g.appendChild(
+      svgEl(
+        'text',
+        {
+          x: M.left - 12,
+          y: (y + ROW_H * 0.43).toFixed(1),
+          'text-anchor': 'end',
+          fill: 'var(--ink, #151921)',
+          'font-size': 11.2,
+          'font-weight': 600,
+        },
+        shortLabel
+      )
+    );
+    g.appendChild(
+      svgEl(
+        'text',
+        {
+          x: M.left - 12,
+          y: (y + ROW_H * 0.77).toFixed(1),
+          'text-anchor': 'end',
+          fill: 'var(--ink-muted, #4e5664)',
+          'font-size': 9.1,
+          class: 'ca-mono',
+        },
+        eraMeta
+      )
+    );
+
+    // Stacked horizontal era bars
+    const segs = [
+      { count: c1, color: slate },
+      { count: c2, color: cobalt },
+      { count: c3, color: amber },
+    ];
+    let running = 0;
+    segs.forEach((seg) => {
+      if (seg.count <= 0) return;
+      const sx = xScale(running);
+      const ex = xScale(running + seg.count);
+      const sw = Math.max(2, ex - sx);
+
+      g.appendChild(
+        svgEl('rect', {
+          x: sx.toFixed(1),
+          y: barY.toFixed(1),
+          width: sw.toFixed(1),
+          height: barH.toFixed(1),
+          rx: 2,
+          fill: seg.color,
+          opacity: '0.90',
+        })
+      );
+
+      // Crisp seam between stacked segments
+      if (running > 0) {
+        g.appendChild(
+          svgEl('line', {
+            x1: sx.toFixed(1),
+            y1: barY.toFixed(1),
+            x2: sx.toFixed(1),
+            y2: (barY + barH).toFixed(1),
+            stroke: 'var(--surface-card, #ffffff)',
+            'stroke-width': 1.5,
+          })
+        );
+      }
+
+      // Inside-segment count label when wide enough
+      if (sw >= 24) {
+        g.appendChild(
+          svgEl(
+            'text',
+            {
+              x: (sx + sw / 2).toFixed(1),
+              y: (barY + barH / 2 + 3.5).toFixed(1),
+              'text-anchor': 'middle',
+              fill: '#ffffff',
+              'font-size': 9.6,
+              'font-weight': 700,
+              class: 'ca-mono',
+            },
+            String(seg.count)
+          )
+        );
+      }
+
+      running += seg.count;
+    });
+
+    // Right-hand total case count + share % mono label
+    const xEnd = xScale(total);
+    g.appendChild(
+      svgEl(
+        'text',
+        {
+          x: (xEnd + 10).toFixed(1),
+          y: (barY + barH / 2 + 3.8).toFixed(1),
+          'text-anchor': 'start',
+          fill: 'var(--ink, #151921)',
+          'font-size': 10.8,
+          'font-weight': 700,
+          class: 'ca-mono',
+        },
+        `${total} cases (${sharePct.toFixed(1)}%)`
+      )
+    );
+
+    const recurringList = Array.isArray(a.recurring_agencies_and_actors)
+      ? a.recurring_agencies_and_actors.join(', ')
+      : '';
+
+    const showTip = (e, useElem) => {
+      tooltip.style.setProperty('--tooltip-accent', amber);
+      tooltip.innerHTML = `
+        <div class="ca-tooltip-kicker">Repeat-Failure Playbook · ${total} Classified Cases (${sharePct.toFixed(1)}%)</div>
+        <div class="ca-tooltip-title">${escapeHtml(a.name)}</div>
+        <div class="ca-tooltip-value">2000–09: ${c1} · 2010–17: ${c2} · 2018–26: ${c3}</div>
+        <div class="ca-tooltip-meta">
+          ${recurringList ? `<div><strong>Recurring Agencies / Vendors:</strong> ${escapeHtml(recurringList)}</div>` : ''}
+          ${a.documented_exposure_band_display ? `<div><strong>Exposure Band (non-additive):</strong> ${escapeHtml(a.documented_exposure_band_display)}</div>` : ''}
+        </div>
+        ${a.proven_remediation_lesson ? `<p class="ca-tooltip-body" style="margin-top:0.35rem"><strong>Structural Lesson:</strong> ${escapeHtml(a.proven_remediation_lesson)}</p>` : ''}
+      `;
+      if (useElem) positionTooltipForElement(tooltip, shell, g);
+      else positionTooltip(tooltip, shell, e.clientX, e.clientY);
+    };
+
+    g.addEventListener('pointerenter', (e) => showTip(e, false));
+    g.addEventListener('pointermove', (e) => positionTooltip(tooltip, shell, e.clientX, e.clientY));
+    g.addEventListener('pointerleave', () => hideTooltip(tooltip));
+    g.addEventListener('focus', (e) => showTip(e, true));
+    g.addEventListener('blur', () => hideTooltip(tooltip));
+
+    svg.appendChild(g);
+  });
+
+  svgWrap.appendChild(svg);
+
+  // Accessible collapsible WCAG semantic table
+  const details = document.createElement('details');
+  details.className = 'sr-table-toggle';
+  details.innerHTML = `
+    <summary>View 26-year repeat-failure playbooks table (${archetypes.length} archetypes, ${totalClassified} classified cases)</summary>
+    <div class="sr-table-wrap">
+      <table>
+        <caption>26-Year Structural Failure Playbooks Across Three Historical Eras (Non-Additive Exposure Bands)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Failure Playbook Archetype</th>
+            <th scope="col" style="text-align:right">2000–09</th>
+            <th scope="col" style="text-align:right">2010–17</th>
+            <th scope="col" style="text-align:right">2018–26</th>
+            <th scope="col" style="text-align:right">Total</th>
+            <th scope="col" style="text-align:right">Share</th>
+            <th scope="col">Documented Exposure Band (Non-Additive)</th>
+            <th scope="col">Structural Remediation Lesson</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${archetypes
+            .map((a) => {
+              const c1 = safeNum(a.era_counts?.['2000-2009'], 0) || 0;
+              const c2 = safeNum(a.era_counts?.['2010-2017'], 0) || 0;
+              const c3 = safeNum(a.era_counts?.['2018-2026'], 0) || 0;
+              const total = safeNum(a.case_count_total, c1 + c2 + c3) || c1 + c2 + c3;
+              const sharePct =
+                safeNum(a.share_of_26yr_cases_pct) ??
+                (totalClassified > 0 ? (total / totalClassified) * 100 : 0);
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(a.name)}</strong></td>
+                  <td class="ca-num">${c1}</td>
+                  <td class="ca-num">${c2}</td>
+                  <td class="ca-num">${c3}</td>
+                  <td class="ca-num"><strong>${total}</strong></td>
+                  <td class="ca-num">${sharePct.toFixed(1)}%</td>
+                  <td>${escapeHtml(a.documented_exposure_band_display || '')}</td>
+                  <td>${escapeHtml(a.proven_remediation_lesson || '')}</td>
+                </tr>`;
+            })
+            .join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  shell.appendChild(details);
+}
+
