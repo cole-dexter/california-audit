@@ -1,0 +1,903 @@
+{
+  "metadata": {
+    "dossier_id": "21_foster_childcare_cps_ag_hidden",
+    "title": "California State Disability Insurance (SDI) Fraud, Subsidized Child Care, Foster Care (STRTPs & County DCFS), State Hospitals (DSH/CCHCS) & Federal-State Nutrition (WIC/SNAP) Audits (2000–2026)",
+    "coverage_period": "2000–2026 (as of December 23, 2026)",
+    "as_of_date": "2026-12-23",
+    "author_agent": "county-welfare-hunter",
+    "methodology_note": "Strict evidentiary separation between court-verified DOJ federal convictions and guilty pleas (USAO-EDCA, USAO-NDCA, USAO-CDCA), pending federal indictments and criminal complaints (USAO-SDCA, USAO-EDCA, USAO-CDCA), USDA OIG Semiannual Reports to Congress, California State Auditor (CSA) and Legislative Analyst's Office (LAO) reports, Los Angeles County Auditor-Controller Fiscal Compliance Reviews, California Employment Development Department (EDD) official news releases, and major California investigative reporting. Presumption of innocence is explicitly preserved for all pending indictments and complaints. Zero duplicates against src/data/audit-dataset.json (84 existing cases and 35 corruption cases).",
+    "counts": {
+      "new_cases": 5,
+      "new_corruption_cases": 2,
+      "unique_sources": 41
+    }
+  },
+  "new_cases": [
+    {
+      "id": "edd-sdi-doctor-impersonation-fraud-wave",
+      "title": "EDD State Disability Insurance (SDI) Doctor-Impersonation & Sham-Clinic Fraud Wave (2019–2024)",
+      "short_title": "EDD SDI Doctor-Impersonation Fraud",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "estimated_fraud",
+      "severity_label": "Estimated & Charged Criminal Fraud",
+      "agency": "California Employment Development Department (EDD)",
+      "amount_low_usd": 60000000,
+      "amount_high_usd": 111000000,
+      "amount_display": "$60.0M – $111.0M DOJ-documented SDI schemes; 345,000 claims & 27,000 provider accounts frozen (98% fraudulent; total paid loss undisclosed by EDD)",
+      "amount_basis": "Aggregates verified DOJ federal California SDI fraud cases—including $53M actual / up to $99M intended loss alleged in U.S. v. Sohail Mamdani (indicted Oct. 2022, pending), $3.5M–$9.5M confirmed loss in U.S. v. Nguyen (Bay Area physician-certification ring, sentenced July 2020), $1.5M in EDCA prison-doctor impersonation charges, $900K+ actual / $1.5M intended in U.S. v. Letts (sentenced Apr. 2016), and $360K+ in EDD insider U.S. v. Gregory (sentenced Oct. 2014)—alongside EDD's Jan. 2022 freeze of 345,000 suspicious SDI claims tied to 27,000 medical provider accounts (98% unverified/fraudulent), for which EDD declined to publicly disclose total pre-freeze payouts.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2011 – 2024 (2021–2022 doctor-impersonation wave; prosecutions ongoing)",
+      "era": "2018–2026",
+      "region": "Statewide (Central Valley, Bay Area, Southern California)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Strictly distinct from EDD Pandemic Unemployment Insurance Fraud (edd-pandemic-ui-fraud), prison-inmate UI claims (edd-prison-inmate-claims), and post-pandemic UI improper payments (edd-post-pandemic-improper-payments). Targets California's worker-payroll-funded State Disability Insurance (SDI) trust fund via stolen physician credentials and bogus medical certifications.",
+      "source_dossier": "21_foster_childcare_cps_ag_hidden",
+      "summary": "After pandemic unemployment programs expired in late 2021, organized identity-theft rings pivoted aggressively to California's employee-funded State Disability Insurance (SDI) program—which pays roughly $150 million per week to disabled workers—by exploiting publicly available California Medical Board license numbers to create bogus medical-provider accounts online and certify tens of thousands of fake claims. In January 2022, EDD abruptly froze approximately 345,000 suspicious SDI claims linked to 27,000 flagged medical provider accounts; by January 27, 2022, EDD confirmed that only 485 providers had verified their identities, meaning approximately 98% of the 27,000 flagged provider accounts were likely fraudulent. EDD stated it could not quantify how much money had already been disbursed on the scam claims prior to the freeze. Separately, federal prosecutors documented tens of millions in California SDI certification fraud, including an October 2022 indictment of Merced County physician Dr. Sohail Mamdani (presumed innocent unless proven guilty) alleging over 6,000 fraudulent SDI claims causing more than $53 million in actual losses and up to $99 million in intended losses, as well as prior convictions of a Bay Area certification ring ($3.5M–$9.5M loss), an identity-theft couple ($900K+ actual loss), and an EDD insider ($360K+).",
+      "where_money_went": [
+        {
+          "entity": "Organized Physician-Impersonation & Identity-Theft Rings (2021–2022 Wave)",
+          "role": "Scraped public California Medical Board names, addresses, and license numbers to register ~26,515 fraudulent medical-provider accounts on SDI Online and certify ~345,000 suspicious claims",
+          "amount_note": "Total pre-freeze payouts not publicly disclosed by EDD; ~98% of 27,000 flagged provider accounts failed ID.me verification (EDD News Release 22-04)",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Merced County Walk-In Medical Clinic (Dr. Sohail Mamdani — Pending Indictment)",
+          "role": "Indicted Oct. 20, 2022 on federal mail fraud and money laundering charges alleging >6,000 fraudulent initial SDI certifications for unexamined claimants between Feb. 2020 and Mar. 2022 (presumed innocent unless proven guilty)",
+          "amount_note": "Over $53M alleged actual EDD loss; up to $99M alleged intended loss (DOJ USAO-EDCA)",
+          "entity_type": "Indicted Defendant (Pending)"
+        },
+        {
+          "entity": "Convicted Bay Area & Southern California SDI Fraud Rings (Nguyen, Letts, Gregory)",
+          "role": "Recruiters, complicit physicians, identity thieves, and a former EDD employee who submitted forged or paid disability certifications",
+          "amount_note": "$3.5M–$9.5M confirmed loss (U.S. v. Nguyen, 2020); $900K+ actual / $1.5M intended (U.S. v. Letts, 2016); $360K+ (EDD employee Gregory, 2014)",
+          "entity_type": "Convicted Perpetrators"
+        }
+      ],
+      "oversight_findings": [
+        "EDD News Releases 22-01 (Jan. 4, 2022), 22-02 (Jan. 13, 2022), and 22-04 (Jan. 27, 2022) confirmed EDD froze 345,000 suspicious SDI claims tied to 27,000 medical-provider accounts and found ~98% of flagged provider accounts failed identity verification (only 485 verified).",
+        "DOJ USAO-EDCA (Oct. 27, 2022) indicted Los Banos physician Dr. Sohail Mamdani for allegedly submitting >6,000 fraudulent SDI claims (Feb. 2020–Mar. 2022) with over $53M in alleged actual losses and up to $99M in intended losses (presumed innocent pending adjudication).",
+        "DOJ USAO-NDCA (July 2, 2020) sentenced Union City resident Nguyen to 2 years in federal prison after she pleaded guilty to paying a physician to sign bogus SDI certifications causing $3.5M–$9.5M in estimated losses; USAO-CDCA (Apr. 29, 2016) sentenced the Letts couple for 127 forged-doctor SDI claims ($900K+ actual loss); USAO-EDCA (Oct. 3, 2014) sentenced a former EDD employee to 2.5 years for disabling internal checks ($360K+ loss).",
+        "CA State Auditor Report 2020-502 (Nov. 19, 2020) documented that despite a March 2019 warning (Report 2018-129), EDD continued printing claimants' full Social Security numbers on 38 million UI and DI mailings between March and October 2020, fueling identity-theft exposure across both programs."
+      ],
+      "agency_response": "EDD emphasized that most California SDI claimants and medical providers were unaffected while EDD continued paying ~$150M/week to legitimate claimants, and stated it deployed ID.me identity verification for medical providers and suspended claimants, partnered with the California Medical Board and law enforcement, and declined to release detailed fraud-filter mechanics to avoid tipping off criminal rings. Legitimate claimants whose doctors' credentials were hijacked reported severe payment freezes during verification.",
+      "reforms_status": "Partially implemented. EDD mandated ID.me verification for medical providers certifying SDI Online claims beginning January 2022, expanded its Fraud Special Counsel data-analytics team (King & Spalding / McGregor Scott), and folded SDI modernization into the $1.26B EDDNext program, though EDD remained on the CA State Auditor High-Risk List through December 2025 (Report 2025-601).",
+      "sources": [
+        {
+          "title": "EDD Weeds Out Disability Insurance Scammers, Verifies Legitimate Medical Providers (News Release 22-04)",
+          "publisher": "California Employment Development Department (EDD)",
+          "date": "2022-01-27",
+          "report_id": "EDD 22-04",
+          "url": "https://edd.ca.gov/en/about_edd/archived-news-releases-2022/news-22-04/"
+        },
+        {
+          "title": "EDD Continues to Urge Californians to Guard Against Identity Theft Scams (News Release 22-01)",
+          "publisher": "California Employment Development Department (EDD)",
+          "date": "2022-01-04",
+          "report_id": "EDD 22-01",
+          "url": "https://edd.ca.gov/en/about_edd/archived-news-releases-2022/news-22-01/"
+        },
+        {
+          "title": "California freezes 345,000 'suspicious' disability insurance claims",
+          "publisher": "Los Angeles Times",
+          "date": "2022-01-17",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2022-01-17/california-freezes-345000-suspicious-disability-claims"
+        },
+        {
+          "title": "California says most halted disability claims are fraudulent",
+          "publisher": "Los Angeles Times",
+          "date": "2022-01-27",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2022-01-27/california-disability-claims-fraudulent"
+        },
+        {
+          "title": "California EDD besieged with more fraud attempts",
+          "publisher": "CalMatters",
+          "date": "2022-01-28",
+          "report_id": "",
+          "url": "https://calmatters.org/newsletters/whatmatters/2022/01/california-edd-fraud/"
+        },
+        {
+          "title": "Merced County Doctor Indicted for Multimillion Dollar Disability Insurance Fraud Scheme, Money Laundering, and Unrelated Drug Charges",
+          "publisher": "U.S. Department of Justice (USAO-EDCA)",
+          "date": "2022-10-27",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-edca/pr/merced-county-doctor-indicted-multimillion-dollar-disability-insurance-fraud-scheme"
+        },
+        {
+          "title": "Bay Area Resident Sentenced To Two Years In Prison For Conspiring To Commit Mail Fraud In Connection With Disability Fraud Scheme ($3.5M–$9.5M Loss)",
+          "publisher": "U.S. Department of Justice (USAO-NDCA)",
+          "date": "2020-07-02",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/bay-area-resident-sentenced-two-years-prison-conspiring-commit-mail-fraud-connection"
+        },
+        {
+          "title": "Couple Sentenced to Years in Prison in Scheme that Used Stolen Identities to Steal Over $900,000 in Disability Benefits",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2016-04-29",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/couple-sentenced-years-prison-scheme-used-stolen-identities-steal-over-900000"
+        },
+        {
+          "title": "Report 2020-502: Employment Development Department Follow-Up: EDD Has Not Taken Sufficient Action to Protect Claimants' Personal Information (Full SSNs on 38M Mailings)",
+          "publisher": "California State Auditor",
+          "date": "2020-11-19",
+          "report_id": "2020-502",
+          "url": "https://information.auditor.ca.gov/reports/2020-502/index.html"
+        }
+      ]
+    },
+    {
+      "id": "ca-subsidized-child-care-fraud-oversight",
+      "title": "California Subsidized Child Care & Preschool Provider Fraud Charges, Administrative Misuse & CCDF Oversight (2017–2026)",
+      "short_title": "Subsidized Child Care Fraud & Oversight",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "severity_label": "Charged Fraud & Administrative Noncompliance",
+      "agency": "California Department of Social Services (CDSS), California Department of Education (CDE) & Local Alternative Payment Agencies (CDA / YMCA / 4Cs)",
+      "amount_low_usd": 10000000,
+      "amount_high_usd": 10000000,
+      "amount_display": "$10.0M+ alleged San Diego 'ghost' home-daycare subsidy schemes (12 charged Sept. 2026, pending); 81% of 4Cs admin costs unsupported (CSA 2017-116)",
+      "amount_basis": "Anchored to $10M+ in alleged fraudulent subsidized home-daycare payments across 12 unrelated federal complaints filed Sept. 15, 2026 in San Diego County ($538K–$1.2M per defendant; defendants presumed innocent unless proven guilty), paired with CA State Auditor Report 2017-116 findings that 81% of reviewed administrative costs at Santa Clara County's 4Cs lacked supporting documentation or contained discrepancies and nearly one-third of travel charges were unallowable. Separate $5B California federal child-care/TANF/SSBG freeze by HHS in Jan. 2026 was preliminarily enjoined by a federal court on Feb. 6, 2026 for lacking substantiated evidence.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2013 – September 2026 (federal prosecutions & CCDF oversight ongoing)",
+      "era": "2018–2026",
+      "region": "San Diego County, Santa Clara County & Statewide",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from CalFresh EBT skimming (cdss-ebt-skimming-theft) and CalFresh Payment Error Rate (cdss-calfresh-payment-error-rate); covers subsidized child-care voucher billing controls, local Alternative Payment Program (APP) contractors, and federal CCDF oversight.",
+      "source_dossier": "21_foster_childcare_cps_ag_hidden",
+      "summary": "California's multi-billion-dollar subsidized child-care system—administered through state contracts with local Alternative Payment Program (APP) nonprofits and licensed home-daycare providers using federal Child Care and Development Fund (CCDF) and state funds—has faced both documented administrative-control lapses and a major 2026 federal fraud takedown. In April 2018, California State Auditor Report 2017-116 audited the Community Child Care Council of Santa Clara County (4Cs) and found 4Cs could not justify 81% of reviewed administrative costs (missing documentation or record discrepancies), charged unallowable expenses including nearly a third of reviewed travel and union-negotiation legal fees, had a 13% APP error rate in FY 2013–14, and that state annual independent audits failed to detect administrative misuse. On September 15, 2026, DOJ (USAO-SDCA and the National Fraud Enforcement Division) arrested and charged 12 individuals in San Diego County in 12 separate federal complaints alleging more than $10 million in 'ghost' home-daycare subsidy fraud ($538,000 to $1.2 million each), claiming providers submitted falsified monthly attendance sheets under penalty of perjury to Child Development Associates (CDA) and the YMCA—including billing for dates when a provider was outside the United States (all 12 defendants are presumed innocent unless proven guilty). Earlier in January 2026, HHS attempted to freeze roughly $5 billion in California federal child-care, TANF, and SSBG funds over broad fraud allegations, but U.S. District Judge Vernon Broderick granted a preliminary injunction on February 6, 2026 blocking the freeze.",
+      "where_money_went": [
+        {
+          "entity": "12 Charged San Diego County Home-Daycare Operators (Pending Federal Complaints, Sept. 2026)",
+          "role": "Licensed home child-care operators registered with Child Development Associates (CDA) and the YMCA who allegedly submitted falsified monthly attendance sheets to collect federal/state subsidies without providing care (presumed innocent unless proven guilty)",
+          "amount_note": "Over $10M combined alleged payments ($538K–$1.2M per defendant; e.g., $14,970 billed for Jan. 2024 while allegedly outside the U.S. and $300K+ in 2025 alone per DOJ USAO-SDCA)",
+          "entity_type": "Indicted / Charged Defendants (Pending)"
+        },
+        {
+          "entity": "Community Child Care Council of Santa Clara County (4Cs)",
+          "role": "Nonprofit Alternative Payment Program (APP) and California State Preschool Program (CSPP) contractor audited by CA State Auditor Report 2017-116",
+          "amount_note": "81% of reviewed administrative costs lacked documentation or had discrepancies; nearly one-third of 69 travel items unallowable (union legal fees, board meals, personal amenities)",
+          "entity_type": "Nonprofit Pass-Through Contractor"
+        },
+        {
+          "entity": "Local Alternative Payment Program (APP) Intermediaries (CDA, YMCA & Statewide APPs)",
+          "role": "Pass-through agencies administering voucher payments based on parent-and-provider-signed monthly attendance certifications",
+          "amount_note": "Relied on self-certified paper/electronic attendance logs without independent real-time presence verification",
+          "entity_type": "Nonprofit Intermediary"
+        }
+      ],
+      "oversight_findings": [
+        "DOJ OPA & USAO-SDCA (Sept. 15, 2026) announced 12 federal criminal complaints charging 12 San Diego County residents with wire fraud (and some with money laundering) over $10M+ in alleged 'ghost' home-daycare billings ($538K–$1.2M each) paid through CDA and the YMCA using falsified attendance sheets (all defendants presumed innocent unless proven guilty).",
+        "CA State Auditor Report 2017-116 (April 5, 2018) found 4Cs of Santa Clara County could not substantiate 81% of reviewed administrative costs, charged unallowable expenses on nearly one-third of reviewed travel items, lacked formal eligibility/need procedures, and previously recorded a 13% CDE APP error rate (above the 10% corrective-action threshold); CSA concluded CDE's annual audit process did not review administrative costs and failed to detect misuse.",
+        "HHS ACF Office of Child Care requires states to conduct rotational three-year CCDF case-record error-rate reviews (Form ACF-404 under 45 CFR Part 98 Subpart K) and mandates Corrective Action Plans (ACF-405) whenever improper payments exceed 10%; federal officials noted improper payment rates measure control weaknesses rather than proven criminal fraud.",
+        "On Feb. 6, 2026, U.S. District Judge Vernon Broderick granted a preliminary injunction blocking HHS's January 2026 freeze of ~$5B in California CCDF, TANF, and SSBG funds ($10B across five states), finding the federal government acted before substantiating statewide wrongdoing."
+      ],
+      "agency_response": "CDSS stated that California aggressively investigates and prosecutes child-care fraud while emphasizing that federal CCDF subsidies are essential lifelines for working families, and Attorney General Rob Bonta successfully challenged the January 2026 federal funding freeze as unlawful and unsupported by evidence. Following CSA Report 2017-116, CDE initiated a performance audit of 4Cs and California subsequently transitioned most subsidized child-care administration from CDE to CDSS in July 2021.",
+      "reforms_status": "In progress. California consolidated most subsidized child-care programs under CDSS in 2021 and maintains annual provider inspections and APP error-rate reviews, while DOJ's National Fraud Enforcement Division and IRS-CI expanded federal criminal probes into California home-daycare attendance falsification in 2026. HHS also proposed updated CCDF program-integrity rules in December 2026.",
+      "sources": [
+        {
+          "title": "Twelve Individuals Charged in $10M Home Daycare Fraud Schemes",
+          "publisher": "U.S. Department of Justice (Office of Public Affairs / USAO-SDCA)",
+          "date": "2026-09-15",
+          "report_id": "",
+          "url": "https://www.justice.gov/opa/pr/twelve-individuals-charged-10m-home-daycare-fraud-schemes"
+        },
+        {
+          "title": "Twelve People Charged in $10 Million Home Daycare Fraud Schemes",
+          "publisher": "U.S. Department of Justice (USAO-SDCA)",
+          "date": "2026-09-15",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-sdca/pr/twelve-people-charged-10-million-home-daycare-fraud-schemes"
+        },
+        {
+          "title": "Federal authorities allege $10 million in child-care payment fraud in San Diego County",
+          "publisher": "Los Angeles Times",
+          "date": "2026-09-15",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2026-09-15/federal-authorities-allege-10-million-childcare-fraud-san-diego"
+        },
+        {
+          "title": "Report 2017-116: Community Child Care Council of Santa Clara County: Because It Disadvantaged Some Families and Misused State Funds, It Could Benefit From Increased Monitoring by the California Department of Education",
+          "publisher": "California State Auditor",
+          "date": "2018-04-05",
+          "report_id": "2017-116",
+          "url": "https://information.auditor.ca.gov/pdfs/factsheets/2017-116.pdf"
+        },
+        {
+          "title": "Attorney General Bonta Defeats Trump Administration in Court Again, Continues to Block Unlawful Freeze of $10 Billion in Social Services Funding (~$5B California)",
+          "publisher": "California Office of the Attorney General (OAG)",
+          "date": "2026-02-06",
+          "report_id": "",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-defeats-trump-administration-court-again-continues"
+        },
+        {
+          "title": "Program Integrity and Accountability: Improper Payments (CCDF Error Rate Review)",
+          "publisher": "U.S. Department of Health and Human Services (ACF Office of Child Care)",
+          "date": "2025-09-23",
+          "report_id": "",
+          "url": "https://acf.gov/occ/policy-guidance/program-integrity-and-accountability-improper-payments-error-rate-review"
+        },
+        {
+          "title": "Trump freezes child-care funds, jolting providers and working families",
+          "publisher": "Los Angeles Times",
+          "date": "2026-01-07",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2026-01-06/what-battle-over-federal-childcare-funding-means-in-california"
+        }
+      ]
+    },
+    {
+      "id": "ca-foster-care-strtp-dcfs-contracting-audits",
+      "title": "California Foster Care, STRTP/Group-Home Contracting & County DCFS Oversight Audits (CDSS, LA County & Alameda County, 2011–2026)",
+      "short_title": "Foster Care STRTP & DCFS Audits",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Unverified Contract Spending & Safety Lapses",
+      "agency": "California Department of Social Services (CDSS), Los Angeles County DCFS & Alameda County DCFS",
+      "amount_low_usd": 11000000,
+      "amount_high_usd": 116000000,
+      "amount_display": "$11.0M+ LA County foster nonprofit questioned costs (~10% recovered) to $116.0M projected 5-yr CDSS FFA savings (CSA 2015-502); chronic STRTP & DCFS oversight lapses through 2025",
+      "amount_basis": "Low bound reflects >$11M in inappropriate foster-care nonprofit expenditures documented by LA County Auditor-Controller audits (2000–2010, ~10% recovered per LA Times), reinforced by later LA County Auditor-Controller reviews (e.g., $2.3M shifted to affiliates at Trinity Youth Services; 59%–82% questioned sample costs at Casa Ladera STRTP and Childhelp Inc.). High bound reflects CA State Auditor Report 2015-502's estimate that implementing unsupported Foster Family Agency (FFA) rate and placement-justification reforms would save counties $116M over five years (on top of $69M saved 2010–2014).",
+      "original_estimate_usd": null,
+      "recovered_usd": 1100000,
+      "timeframe": "2011 – 2026 (CSA 2011-101.1, 2015-502, 2018-126, 2024-108 & LA County A-C reviews)",
+      "era": "2018–2026",
+      "region": "Los Angeles County, Alameda County & Statewide",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from CWS-CARES IT procurement overruns (ca-dca-breeze-and-child-welfare-it-overruns); focuses on foster-care group-home/STRTP and FFA contract billing compliance, rate justification, and county child-welfare safety oversight.",
+      "source_dossier": "21_foster_childcare_cps_ag_hidden",
+      "summary": "Across more than a decade of state and county audits, California's privatized foster-care contracting network—transitioning from traditional group homes to Short-Term Residential Therapeutic Programs (STRTPs) and Foster Family Agencies (FFAs) under AB 403—has exhibited recurring fiscal-monitoring breakdowns and child-safety delays. In Los Angeles County, Auditor-Controller reviews documented over $11 million in inappropriate foster-care nonprofit expenditures between 2000 and 2010 (with only roughly one-tenth recovered), including funds spent on alcohol, tobacco, luxury goods, and no-show associates at contractors like Teens Happy Homes and America Care, plus $2.3 million diverted to affiliated organizations at Trinity Youth Services (2013). Even after STRTP reforms, LA County Auditor-Controller fiscal compliance reviews in 2022 found 82% ($37,365 of $45,481 reviewed) in questioned non-payroll costs at Childhelp Inc. (including interest on a board-member-linked loan and alcohol/lodging) and 59% ($96,874 of $163,244 reviewed) in unallowable/unsupported costs at Casa Ladera STRTP, which failed to submit a corrective action plan. At the state level, CA State Auditor Report 2015-502 found CDSS still lacked support for rates paid to private FFAs (estimating $116M in five-year county savings from reforms) and failed to document outcomes on 8,600 of 25,000 sex-offender address matches, while CSA Report 2018-126 (May 2019, LA County DCFS) and CSA Report 2024-108 (Sept. 2025, Alameda County DCFS) documented systemic delays in child-abuse investigations (closing 51%–75% of investigations late in Alameda County, peaking at 407 days late in FY 2021–22 amid 34% worker vacancies).",
+      "where_money_went": [
+        {
+          "entity": "Contracted LA County Group Homes & STRTP / FFA Operators (Teens Happy Homes, Trinity Youth Services, Casa Ladera, Childhelp, et al.)",
+          "role": "Private nonprofit foster-care residential and placement contractors receiving federal Title IV-E, state, and county per-child monthly rates",
+          "amount_note": ">$11M inappropriate expenditures audited in LA County (2000–2010, ~10% recovered); $2.3M affiliate transfers at Trinity Youth Services (2013); 59% questioned sample costs at Casa Ladera STRTP (2022) and 82% questioned non-payroll sample costs at Childhelp (2022)",
+          "entity_type": "Nonprofit Foster Care Contractors"
+        },
+        {
+          "entity": "Private Foster Family Agencies (FFAs) Statewide",
+          "role": "Received higher administrative-rate payments than licensed foster family homes without CDSS-verified rate justification or documented elevated-need findings",
+          "amount_note": "CSA 2015-502 estimated $69M saved (2010–2014) by reducing FFA reliance and $116M in additional 5-year savings if CDSS implemented rate/placement reforms",
+          "entity_type": "Private Foster Family Agencies"
+        },
+        {
+          "entity": "County Child Welfare Agencies (LA County DCFS & Alameda County DCFS)",
+          "role": "Administer child abuse/neglect investigations, contractor monitoring, and interagency foster-youth services",
+          "amount_note": "Alameda DCFS worker vacancy rate doubled from 17% to 34% (FY 2019–20 to FY 2024–25), driving late closures on >50% of immediate referrals (CSA 2024-108)",
+          "entity_type": "County Government"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2015-502 (July 2015, follow-up to 2011-101.1) found CDSS still had no reasonable support for rates paid to Foster Family Agencies (estimating $116M in 5-year county savings from full implementation) and initially could not provide documented outcomes for 8,600 of 25,000 sex-offender address matches.",
+        "LA County Auditor-Controller audits (documented in LA Times 2013–2015 and official CMR PDFs 2013–2022) identified >$11M in inappropriate foster nonprofit expenditures (2000–2010, ~10% recovered), $2.3M in LA foster funds transferred to affiliates by Trinity Youth Services (June 2013), 82% questioned non-payroll sample costs at Childhelp Inc. (Feb. 2022), and 59% questioned sample costs at Casa Ladera STRTP (Aug. 2022, placed in County CARD).",
+        "CA State Auditor Report 2018-126 (May 2019) found LA County DCFS failed to complete abuse/neglect investigations, safety assessments, home inspections, and Live Scan background checks timely, with inaccurate safety assessments in over one-third of reviewed cases.",
+        "CA State Auditor Report 2024-108 (Sept. 23, 2025) found Alameda County DCFS closed 51%–59% of immediate investigations and 59%–75% of non-immediate investigations past the 30-day statutory limit (averaging up to 407 days late in FY 2021–22 and 184 days late in FY 2023–24) and failed to verify timely contractor/interagency services for foster youth."
+      ],
+      "agency_response": "CDSS cited its Continuum of Care Reform (AB 403, 2015) transitioning group homes to accredited STRTPs, expanded five-year residential facility inspections (99.8% on-time by late 2015), and revised rate methodologies. LA County DCFS created a 28-position Continuous Quality Improvement (CQI) division and escalation alerts following CSA 2018-126, while Alameda County DCFS updated court-report templates and supervisor training in late 2025 following CSA 2024-108. Several audited STRTP contractors disputed questioned costs or—as in Casa Ladera's case—failed to submit a corrective action plan.",
+      "reforms_status": "Partially implemented. AB 403 (2015) replaced traditional group homes with Short-Term Residential Therapeutic Programs (STRTPs), LA County expanded its Contractor Alert Reporting Database (CARD) and Auditor-Controller fiscal reviews, and counties implemented CQI reforms; however, CSA 2024-108 (Sept. 2025) and ongoing 2022–2026 LA County Auditor-Controller STRTP compliance reviews confirm persistent vacancy, safety, and billing-control gaps.",
+      "sources": [
+        {
+          "title": "Report 2015-502: California Department of Social Services: Although Making Progress, It Could Do More to Ensure the Protection and Appropriate Placement of Foster Children",
+          "publisher": "California State Auditor",
+          "date": "2015-07-07",
+          "report_id": "2015-502",
+          "url": "https://information.auditor.ca.gov/reports/2015-502/auditresults.html"
+        },
+        {
+          "title": "Report 2018-126: Los Angeles County Department of Children and Family Services: It Has Not Adequately Ensured the Health and Safety of All Children in Its Care",
+          "publisher": "California State Auditor",
+          "date": "2019-05-01",
+          "report_id": "2018-126",
+          "url": "https://information.auditor.ca.gov/reports/2018-126/response.html"
+        },
+        {
+          "title": "Report 2024-108: Alameda County Department of Children and Family Services",
+          "publisher": "California State Auditor",
+          "date": "2025-09-23",
+          "report_id": "2024-108",
+          "url": "https://www.auditor.ca.gov/reports/2024-108/"
+        },
+        {
+          "title": "Childhelp, Inc. — A DCFS and Probation Department GH/STRTP & FFA Programs Provider — Fiscal Compliance Review (82% Questioned Non-Payroll Costs)",
+          "publisher": "Los Angeles County Department of Auditor-Controller",
+          "date": "2022-02-24",
+          "report_id": "",
+          "url": "https://file.lacounty.gov/SDSInter/auditor/cmr/1120067_2022-02-24Childhelp_Inc._ADepartmentofChildrenandFamilyServicesandProbationDepartmentProgramsProvider-FiscalComplianceReview.pdf"
+        },
+        {
+          "title": "Ladera Education Institute dba Casa Ladera — A DCFS and Probation STRTP Provider — Fiscal Compliance Review (59% Questioned Costs)",
+          "publisher": "Los Angeles County Department of Auditor-Controller",
+          "date": "2022-08-02",
+          "report_id": "",
+          "url": "https://file.lacounty.gov/SDSInter/auditor/cmr/1128125_2022-08-02LaderaEducationInstitutedbaCasaLadera-ADCFSandProbDeptSTRTPProvider-FiscalComplianceReview.pdf"
+        },
+        {
+          "title": "Trinity Youth Services — A Foster Family Agency and Group Home Contract Provider — Fiscal and Allegation Review ($2.3M Affiliate Transfers)",
+          "publisher": "Los Angeles County Department of Auditor-Controller",
+          "date": "2013-06-05",
+          "report_id": "",
+          "url": "https://file.lacounty.gov/SDSInter/auditor/cmr/1016637_2013-06-05TrinityYouthServices-AFosterFamilyAgencyandGroupHomeFosterCareContractProvider-FiscalandAllegationReview.pdf"
+        },
+        {
+          "title": "Foster care agency directors charged with embezzlement (>$11M LA County audited inappropriate costs, ~10% recovered)",
+          "publisher": "Los Angeles Times",
+          "date": "2014-09-18",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/countygovernment/la-me-foster-care-embezzle-20140919-story.html"
+        },
+        {
+          "title": "L.A. County severs ties to foster agency Teens Happy Homes",
+          "publisher": "Los Angeles Times",
+          "date": "2013-06-11",
+          "report_id": "",
+          "url": "https://www.latimes.com/local/la-xpm-2013-jun-11-la-me-teens-20130611-story.html"
+        }
+      ]
+    },
+    {
+      "id": "ca-dsh-cchcs-registry-staffing-ist-waitlist",
+      "title": "Department of State Hospitals (DSH), Prison Healthcare (CCHCS) & DDS Contract-Registry Staffing & Felony IST Waitlist Audits (2017–2026)",
+      "short_title": "DSH & CCHCS Registry Staffing & IST Crisis",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Registry Staffing Surge & Waitlist Compliance Costs",
+      "agency": "California Department of State Hospitals (DSH), California Correctional Health Care Services (CCHCS / CDCR) & Department of Developmental Services (DDS)",
+      "amount_low_usd": 239000000,
+      "amount_high_usd": 592000000,
+      "amount_display": "$239.0M contract-registry staffing spend & $592.0M unspent vacancy savings across 3 audited facilities (CSA 2024-114); $175M+/yr ongoing DSH IST waitlist solutions",
+      "amount_basis": "Low bound is $239M spent on higher-cost private contract/registry healthcare workers across just three audited state facilities—Atascadero State Hospital (DSH), Salinas Valley State Prison (CDCR/CCHCS), and Porterville Developmental Center (DDS)—from FY 2019–20 through FY 2024–25 (CSA Report 2024-114, Dec. 2025). High bound is $592M in cumulative unspent vacancy salary savings across those same three facilities ($247M Atascadero + $188M Salinas Valley + $157M Porterville) over the six-year audit period, alongside $175M+/yr in ongoing General Fund appropriations enacted to cure DSH's felony Incompetent to Stand Trial (IST) waitlist under Stiavetti v. Clendenin.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2017 – 2026 (CSA 2024-114 covers FY 2019–20 through FY 2024–25; IST litigation ongoing)",
+      "era": "2018–2026",
+      "region": "Statewide (San Luis Obispo, Monterey, Tulare Counties & County Jails Statewide)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Strictly distinct from CDCR per-inmate cost surge and correctional officer overtime (ca-cdcr-prison-cost-surge); covers clinical medical/mental-health registry contracting across DSH, CCHCS, and DDS plus DSH's felony IST forensic-bed waitlist.",
+      "source_dossier": "21_foster_childcare_cps_ag_hidden",
+      "summary": "California's state hospitals (DSH), prison healthcare system (CDCR/CCHCS), and developmental centers (DDS) have spent hundreds of millions on premium-priced private staffing registries while leaving huge shares of budgeted civil-service clinical positions vacant and failing to track whether facilities meet legally mandated shift-staffing minimums. In December 2025, California State Auditor Report 2024-114 audited three flagship facilities—Atascadero State Hospital (DSH), Salinas Valley State Prison (CDCR/CCHCS), and Porterville Developmental Center (DDS)—and found the state spent $239 million on contract workers over six years (FY 2019–20 through FY 2024–25) as contract usage jumped 79% at Atascadero, 46% at Salinas Valley, and 172% at Porterville. Nearly all contract classifications cost more per hour than civil-service employees (even including benefits) and had shorter tenures requiring repeated training. Simultaneously, FY 2023–24 clinical vacancy rates exceeded 30% at Atascadero, 36% at Porterville, and over 50% at Salinas Valley—generating $592 million in unspent vacancy salary savings ($247M Atascadero, $188M Salinas Valley, $157M Porterville) without annual staffing-need evaluations at DSH or DDS or formal shift-minimum reporting at any of the three agencies. Concurrently, DSH's felony Incompetent to Stand Trial (IST) forensic waitlist swelled from ~601 patients in Jan. 2017 to >1,700 in Dec. 2021 (average wait >100 days), prompting the Court of Appeal in Stiavetti v. Clendenin (2021) to hold DSH systematically violated constitutional due process by exceeding a 28-day limit, exposing DSH to contempt sanctions and triggering $175M+/yr in ongoing emergency IST funding and jail-based contractor programs (Wellpath / EASS) that Disability Rights California found restored fewer than 5% of participants to competency in 2024–2025.",
+      "where_money_went": [
+        {
+          "entity": "Private Healthcare Staffing Registries & Contract Clinicians (DSH, CCHCS & DDS)",
+          "role": "Supplied temporary psychiatrists, psychologists, social workers, and nurses at hourly rates exceeding civil-service total compensation",
+          "amount_note": "$239M spent across just three audited facilities (Atascadero, Salinas Valley, Porterville) from FY 2019–20 to FY 2024–25; contract worker usage rose 79%, 46%, and 172% respectively (CSA 2024-114)",
+          "entity_type": "Private Staffing Contractors"
+        },
+        {
+          "entity": "DSH Felony IST Waitlist Solutions & Jail-Based Competency Contractors (e.g., Wellpath / County Contracts)",
+          "role": "Emergency appropriations and contracted jail-based Early Access to Stabilization Services (EASS) and community restoration beds to cure Stiavetti 28-day due-process violations",
+          "amount_note": "$75M GF (FY 2021–22) + $175M/yr ongoing GF (FY 2022–23+) enacted for IST Solutions Workgroup; 2025–26 Budget Act later trimmed $119M–$166M as DSH met the 28-day timeline (LAO 4569 & 5075)",
+          "entity_type": "State & Private Behavioral Health Contractors"
+        },
+        {
+          "entity": "Unspent Budgeted Clinical Positions (DSH, CDCR/CCHCS & DDS)",
+          "role": "Authorized civil-service medical and mental-health slots left uncovered even after overtime and contract workers",
+          "amount_note": "$592M in 6-year vacancy savings ($247M Atascadero, $188M Salinas Valley, $157M Porterville) with no formal shift-minimum compliance reporting (CSA 2024-114)",
+          "entity_type": "State Agency Budget Variance"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2024-114 (Dec. 4, 2025) documented $239M in 6-year contract-worker spending across Atascadero (DSH), Salinas Valley (CDCR/CCHCS), and Porterville (DDS), with contract staffing rising +79%, +46%, and +172% while clinical vacancy rates reached >30%, >50%, and 36% in FY 2023–24 (psychiatry/mental health often >50%).",
+        "CSA 2024-114 found $592M in unspent vacancy salary savings across the three facilities (FY 2019–20 to FY 2024–25), noted neither DSH nor DDS requires annual staffing-need evaluations, and found none of the three agencies formally track whether facilities meet legally required shift-staffing minimums.",
+        "LAO Reports 3578 (2017), 4154 (2020), 4382 (2021), and 4569 (2022) tracked DSH's felony IST waitlist surging from ~350 (2013) to ~800 (2019) to >1,700 (Dec. 2021, >100-day average wait), exposing DSH to contempt sanctions and potential federal receivership after Stiavetti v. Clendenin (65 Cal. App. 5th 691, 2021) mandated a 28-day constitutional admission limit.",
+        "ACLU of Northern California's April 2024 CPRA lawsuit revealed DSH reported ~35 individuals died on the IST waitlist between Jan. 2018 and Sept. 2023, while Disability Rights California's July 2025 investigation found DSH's jail-based EASS program (contracted with Wellpath) achieved competency-restoration rates below 5% (1.6%–4.8%) in 2024–2025."
+      ],
+      "agency_response": "DSH and DDS partially agreed with CSA Report 2024-114; DSH argued COVID-19 significantly drove vacancy spikes, contended salary savings were overstated, and stated its hospitals regularly meet or exceed mandated staffing minimums while agreeing to implement many CSA recommendations. CDCR stated it is committed to providing adequate healthcare with fiscal responsibility. By late 2025, state budget summaries noted DSH had met the court-mandated 28-day Stiavetti treatment deadline, enabling $119M–$166M in FY 2025–26 IST budget reductions.",
+      "reforms_status": "Partially implemented. SB 317 (2021) ended misdemeanor competency restoration starting 2022, and DSH expanded JBCT, EASS, and community diversion to meet the 28-day Stiavetti threshold by 2025 (LAO 5075); however, CSA Report 2024-114 (Dec. 2025) recommended a centralized statewide healthcare-recruitment campaign, annual staffing-budget reviews at DSH/DDS, and mandatory shift-minimum compliance reporting across all three agencies.",
+      "sources": [
+        {
+          "title": "Report 2024-114: State Health Care Staffing Contracts (CDCR/CCHCS, DDS & DSH)",
+          "publisher": "California State Auditor",
+          "date": "2025-12-04",
+          "report_id": "2024-114",
+          "url": "https://www.auditor.ca.gov/reports/2024-114/"
+        },
+        {
+          "title": "California prison health jobs stay vacant, despite high pay",
+          "publisher": "CalMatters",
+          "date": "2025-12-15",
+          "report_id": "",
+          "url": "https://calmatters.org/health/2025/12/prison-health-jobs-vacant-state-audit/"
+        },
+        {
+          "title": "Prison health workers are among the best-paid public employees. Why are so many jobs vacant?",
+          "publisher": "Los Angeles Times",
+          "date": "2025-12-20",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2025-12-20/prison-health-workers-are-among-best-paid-public-employees-why-are-so-many-jobs-vacant"
+        },
+        {
+          "title": "Analysis of the Department of State Hospitals Budget (Report 4154)",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2020-02-11",
+          "report_id": "LAO 4154",
+          "url": "https://lao.ca.gov/Publications/Report/4154"
+        },
+        {
+          "title": "Analysis of the Governor's Major Behavioral Health Proposals (Report 4569 — Felony IST Waitlist >1,700 & Stiavetti)",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2022-03-03",
+          "report_id": "LAO 4569",
+          "url": "https://lao.ca.gov/Publications/Report/4569"
+        },
+        {
+          "title": "The 2025-26 California Spending Plan: Health (Report 5075 — DSH IST Waitlist Funding Updates)",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2025-10-16",
+          "report_id": "LAO 5075",
+          "url": "https://lao.ca.gov/Publications/Report/5075"
+        },
+        {
+          "title": "In re Chunn (Cal. Ct. App. 2022) citing Stiavetti v. Clendenin 28-Day Constitutional Limit",
+          "publisher": "California Court of Appeal (via Justia)",
+          "date": "2022-12-19",
+          "report_id": "A162583",
+          "url": "https://law.justia.com/cases/california/court-of-appeal/2022/a162583.html"
+        },
+        {
+          "title": "A Half-Measure Solution to a Long-Standing Crisis (Investigation of DSH Jail-Based EASS Program)",
+          "publisher": "Disability Rights California",
+          "date": "2025-07-07",
+          "report_id": "",
+          "url": "https://www.disabilityrightsca.org/drc-advocacy/investigations/a-half-measure-solution-to-a-long-standing-crisis"
+        }
+      ]
+    },
+    {
+      "id": "ca-wic-snap-retailer-nutrition-fraud",
+      "title": "California WIC Small-Vendor Overcharging Moratorium & SNAP Retailer Trafficking Rings (CDPH / USDA OIG / DOJ, 2011–2026)",
+      "short_title": "CA WIC Overcharging & SNAP Retailer Fraud",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Criminal Fraud & Vendor Price Abuse",
+      "agency": "California Department of Public Health (CDPH WIC), USDA Food and Nutrition Service (FNS) & USDA Office of Inspector General (OIG)",
+      "amount_low_usd": 5168000,
+      "amount_high_usd": 95168000,
+      "amount_display": "$5.17M+ Fresno bakery SNAP trafficking restitution (convicted Jan. 2026) + $90.0M+ first-year WIC overcharging savings after 2012 USDA moratorium",
+      "amount_basis": "Low bound is $5,167,999+ in federal court-ordered restitution across the El Ranchito Bakery (Fresno) SNAP cash-trafficking conviction ($3,499,999 owner Jorge Luis Rivera + $1.1M+ and $668K co-conspirators; $5M+ DOJ estimated loss, sentenced Jan. 26, 2026). High bound adds $90M+ in documented first-year savings from CDPH regulatory filings after USDA imposed a 2012 federal moratorium on new California WIC vendors and lowered 1–4 register reimbursement caps by 11%–15% to curb small-store voucher price inflation. Also documents the Aug. 6, 2026 USAO-CDCA Santa Ana/LA SNAP trafficking indictment (pending; defendants presumed innocent).",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2011 – August 2026 (WIC vendor moratorium 2011–2014; Fresno SNAP sentencing Jan. 2026; LA/OC indictments Aug. 2026)",
+      "era": "2018–2026",
+      "region": "Fresno (Central Valley), Los Angeles, Orange County & Statewide",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Strictly distinct from CalFresh/CalWORKs EBT card skimming theft (cdss-ebt-skimming-theft) and CalFresh administrative Payment Error Rate (cdss-calfresh-payment-error-rate); focuses on retail vendor WIC price-inflation abuse and retailer-operated SNAP cash-trafficking convictions.",
+      "source_dossier": "21_foster_childcare_cps_ag_hidden",
+      "summary": "California's federal-state nutrition programs—including California WIC (~$1.1 billion/year serving ~1.4 million participants) and SNAP/CalFresh retail redemptions—have experienced both structural vendor-pricing exploitation and multi-million-dollar retailer cash-trafficking rings. Between 2011 and 2014, a rapid proliferation of small 1–4 register stores (including marginal shops and liquor stores) gamed California WIC's price-less voucher system by charging inflated maximum-reimbursement prices to WIC shoppers, pushing California's monthly WIC food cost per participant up nearly 5% while other Western states fell nearly 8%. In 2012, USDA intervened with a federal moratorium blocking new California WIC vendor authorizations and ordered lower reimbursement caps (15% and 11% cuts for small-register vendors), which CDPH regulatory filings showed saved over $90 million in the first 12 months alone. On the criminal-enforcement front, on January 26, 2026, U.S. Attorney Eric Grant (USAO-EDCA) announced that Jorge Luis Rivera, owner of El Ranchito Bakery in Fresno, was sentenced to three years in federal prison and ordered to pay $3,499,999 in restitution (with two co-conspirators ordered to pay over $1.1 million and $668,000, respectively, per USDA OIG's FY 2026 Semiannual Report) for running a 2011–2018 SNAP cash-trafficking ring causing an estimated $5M+ federal loss. In August 2026, USAO-CDCA and USDA OIG also indicted a Santa Ana produce-truck owner and a downtown Los Angeles store operator on federal SNAP trafficking charges (presumed innocent unless proven guilty).",
+      "where_money_went": [
+        {
+          "entity": "El Ranchito Bakery (Jorge Luis Rivera & Co-Conspirators, Fresno)",
+          "role": "USDA-authorized SNAP retailer that exchanged SNAP EBT benefits for discounted cash and unauthorized items from 2011 to Aug. 2018",
+          "amount_note": "Estimated >$5M federal loss; Rivera sentenced Jan. 26, 2026 to 3 years prison + $3,499,999 restitution; two co-conspirators ordered to pay >$1.1M and $668K (USDA OIG FY 2026 SARC)",
+          "entity_type": "Convicted Retailer Ring"
+        },
+        {
+          "entity": "Small (1–4 Register) California WIC Vendors (2011–2014 Overcharging Wave)",
+          "role": "Marginal small stores approved on 'autopilot' that charged WIC voucher holders maximum reimbursement prices, ratcheting up peer-group averages",
+          "amount_note": "Over $90M saved in the first 12 months after USDA's 2012 moratorium and CDPH's 11%–15% reimbursement cap reductions (CDPH / California WIC Association)",
+          "entity_type": "Retail Vendors"
+        },
+        {
+          "entity": "Charged Southern California SNAP Retailers (Santa Ana / Downtown LA Escamex — Pending Indictment, Aug. 2026)",
+          "role": "Indicted Aug. 2026 on federal charges of exchanging SNAP benefits for cash (presumed innocent unless proven guilty)",
+          "amount_note": "Pending federal prosecution by USAO-CDCA, HSI, USDA OIG, and Orange County DA",
+          "entity_type": "Indicted Defendants (Pending)"
+        }
+      ],
+      "oversight_findings": [
+        "DOJ USAO-EDCA (Jan. 26, 2026) and USDA OIG FY 2026 1st Half Semiannual Report to Congress (July 2026) documented the conviction and sentencing of Fresno bakery owner Jorge Luis Rivera (3 years prison, $3,499,999 restitution) and two co-conspirators (>$1.1M and $668K restitution) for a 7-year SNAP cash-trafficking ring with >$5M estimated loss.",
+        "California WIC Association / CDPH regulatory documentation (April 2014) and SFGate (May 2014) confirmed USDA imposed a 2012 moratorium on new California WIC vendor authorizations after California WIC food costs rose ~5% while neighboring Western states fell ~8%, with CDPH's reduced 1–4 register reimbursement caps saving >$90M in the first 12 months.",
+        "DOJ USAO-CDCA (Aug. 6, 2026) announced federal indictments of a Santa Ana produce-truck owner and a downtown Los Angeles store operator (Escamex) for alleged SNAP cash trafficking investigated by HSI, USDA OIG, and the Orange County DA (presumed innocent pending trial)."
+      ],
+      "agency_response": "CDPH enacted permanent WIC vendor-authorization and peer-group cost-containment regulations in 2014 and transitioned California WIC from paper vouchers to electronic WIC Cards to strengthen point-of-sale price controls. USDA OIG, FBI, and DOJ's National Fraud Enforcement Division expanded joint retailer-trafficking enforcement across the Central Valley and Southern California in 2025–2026.",
+      "reforms_status": "Substantially strengthened for WIC; ongoing criminal enforcement for SNAP retailers. CDPH's 2014 WIC vendor rules and subsequent statewide eWIC card rollout closed the paper-voucher price-inflation loophole that prompted the 2012 federal moratorium, while USDA FNS ALERT analytics and joint USDA OIG/FBI/HSI task forces continue prosecuting retail SNAP trafficking.",
+      "sources": [
+        {
+          "title": "Fresno Baker Sentenced to 3 Years in Prison for SNAP Fraud ($3,499,999 Restitution)",
+          "publisher": "U.S. Department of Justice (USAO-EDCA)",
+          "date": "2026-01-26",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-edca/pr/fresno-baker-sentenced-3-years-prison-snap-fraud"
+        },
+        {
+          "title": "Fresno Resident Arrested for Food Stamp Trafficking Scheme at El Ranchito Bakery (>$5M Estimated Loss)",
+          "publisher": "U.S. Department of Justice (USAO-EDCA)",
+          "date": "2023-05-23",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-edca/pr/fresno-resident-arrested-food-stamp-trafficking-scheme-el-ranchito-bakery"
+        },
+        {
+          "title": "Semiannual Report to Congress — FY 2026 First Half (California Bakery SNAP Fraud Restitution Breakdown)",
+          "publisher": "U.S. Department of Agriculture Office of Inspector General (USDA OIG)",
+          "date": "2026-07-01",
+          "report_id": "USDA-OIG-SARC-FY26-H1",
+          "url": "https://www.oig.usda.gov/sites/default/files/reports/2026-07/SARC%20FY%202026%201st%20HALF_508.pdf"
+        },
+        {
+          "title": "Owner of Santa Ana-Based Fruits-and-Vegetables Food Truck Indicted on Charges She Committed Food Stamp Fraud (and Downtown LA Escamex Arrest)",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2026-08-06",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/owner-santa-ana-based-fruits-and-vegetables-food-truck-indicted-charges-she-committed"
+        },
+        {
+          "title": "California WIC Finalizes New Grocery Store Rules ($90M+ First-Year Savings After 2012 USDA Moratorium)",
+          "publisher": "California WIC Association (citing CDPH Regulatory Documents)",
+          "date": "2014-04-04",
+          "report_id": "",
+          "url": "https://calwic.org/wp-content/uploads/2018/11/Summary_of_WIC_Vendor_Rules.pdf"
+        },
+        {
+          "title": "Needy families hit roadblock to using WIC food vouchers",
+          "publisher": "SFGate",
+          "date": "2014-05-16",
+          "report_id": "",
+          "url": "https://www.sfgate.com/nation/article/needy-families-hit-roadblock-to-using-wic-food-5482223.php"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [
+    {
+      "id": "CA-CORR-WELF-01",
+      "name": "Former EDD Employee (Gregory)",
+      "role": "Former Employee, California Employment Development Department (EDD)",
+      "party": "Nonpartisan (Civil Service)",
+      "jurisdiction": "Federal (U.S. District Court, Eastern District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted & Sentenced (Oct. 3, 2014 to 2.5 years in federal prison for State Disability Insurance fraud)",
+      "amount_usd": 360000,
+      "amount_display": ">$360,000 in fraudulent EDD State Disability Insurance benefits",
+      "date": "2014-10-03",
+      "era": "2010–2017",
+      "summary": "Former California EDD employee abused internal system access to disable automated checks and balances that normally flag fraudulent State Disability Insurance (SDI) claims, matching co-conspirators with innocent Californians sharing the same name and diverting those innocent workers' legitimate wage credits to issue more than $360,000 in fraudulent SDI payments.",
+      "money_flow": "California SDI Trust Fund (EDD) -> Insider disabled fraud-detection checks & reassigned innocent workers' legitimate wage records -> Fraudulent SDI benefit disbursements (>$360,000) to co-conspirators.",
+      "sources": [
+        {
+          "title": "EDD Employee Sentenced To 2.5 Years In Prison For Disability Fraud",
+          "publisher": "U.S. Department of Justice (USAO-EDCA)",
+          "date": "2014-10-03",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-edca/pr/edd-employee-sentenced-25-years-prison-disability-fraud"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-WELF-02",
+      "name": "Former Madera County Welfare Benefits Employee (Mariscal)",
+      "role": "Former Welfare Benefits Employee, Madera County",
+      "party": "Nonpartisan (County Civil Service)",
+      "jurisdiction": "Federal (U.S. District Court, Eastern District of California)",
+      "status_bucket": "Guilty Plea",
+      "legal_status": "Guilty Plea (Jan. 20, 2026 to stealing identities and CalFresh benefits; scheduled for sentencing April 13, 2026; mandatory 2-year federal prison term)",
+      "amount_usd": 40000,
+      "amount_display": ">$40,000 stolen via 15+ hijacked resident identities (CalFresh EBT)",
+      "date": "2026-01-20",
+      "era": "2018–2026",
+      "summary": "Former Madera County welfare benefits worker pleaded guilty in federal court to stealing the personal identifying information of more than 15 county residents—including falsely warning non-citizen beneficiaries that they had to submit immigration records so they would stop using their benefits out of fear—then secretly approving CalFresh benefits, printing EBT cards in victims' names, and spending more than $40,000 for personal use.",
+      "money_flow": "Federal/State CalFresh EBT Funds -> Madera County insider secretly approved benefits & printed EBT cards in 15+ victims' names -> >$40,000 spent for personal use.",
+      "sources": [
+        {
+          "title": "Former Madera County Welfare Benefits Employee Pleads Guilty to Stealing Identities and Benefits in Years-Long Scheme",
+          "publisher": "U.S. Department of Justice (USAO-EDCA)",
+          "date": "2026-01-20",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-edca/pr/former-madera-county-welfare-benefits-employee-pleads-guilty-stealing-identities-and"
+        },
+        {
+          "title": "Former Madera County Welfare Benefits Employee Arrested for Improperly Using Other People's Identities to Steal CalFresh Benefits",
+          "publisher": "U.S. Department of Justice (USAO-EDCA)",
+          "date": "2025-12-12",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-edca/pr/former-madera-county-welfare-benefits-employee-arrested-improperly-using-other-peoples"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "EDD Weeds Out Disability Insurance Scammers, Verifies Legitimate Medical Providers (News Release 22-04)",
+      "publisher": "California Employment Development Department (EDD)",
+      "date": "2022-01-27",
+      "report_id": "EDD 22-04",
+      "url": "https://edd.ca.gov/en/about_edd/archived-news-releases-2022/news-22-04/"
+    },
+    {
+      "title": "EDD Continues to Urge Californians to Guard Against Identity Theft Scams (News Release 22-01)",
+      "publisher": "California Employment Development Department (EDD)",
+      "date": "2022-01-04",
+      "report_id": "EDD 22-01",
+      "url": "https://edd.ca.gov/en/about_edd/archived-news-releases-2022/news-22-01/"
+    },
+    {
+      "title": "California freezes 345,000 'suspicious' disability insurance claims",
+      "publisher": "Los Angeles Times",
+      "date": "2022-01-17",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2022-01-17/california-freezes-345000-suspicious-disability-claims"
+    },
+    {
+      "title": "California says most halted disability claims are fraudulent",
+      "publisher": "Los Angeles Times",
+      "date": "2022-01-27",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2022-01-27/california-disability-claims-fraudulent"
+    },
+    {
+      "title": "California EDD besieged with more fraud attempts",
+      "publisher": "CalMatters",
+      "date": "2022-01-28",
+      "report_id": "",
+      "url": "https://calmatters.org/newsletters/whatmatters/2022/01/california-edd-fraud/"
+    },
+    {
+      "title": "Merced County Doctor Indicted for Multimillion Dollar Disability Insurance Fraud Scheme, Money Laundering, and Unrelated Drug Charges",
+      "publisher": "U.S. Department of Justice (USAO-EDCA)",
+      "date": "2022-10-27",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-edca/pr/merced-county-doctor-indicted-multimillion-dollar-disability-insurance-fraud-scheme"
+    },
+    {
+      "title": "Bay Area Resident Sentenced To Two Years In Prison For Conspiring To Commit Mail Fraud In Connection With Disability Fraud Scheme ($3.5M–$9.5M Loss)",
+      "publisher": "U.S. Department of Justice (USAO-NDCA)",
+      "date": "2020-07-02",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-ndca/pr/bay-area-resident-sentenced-two-years-prison-conspiring-commit-mail-fraud-connection"
+    },
+    {
+      "title": "Couple Sentenced to Years in Prison in Scheme that Used Stolen Identities to Steal Over $900,000 in Disability Benefits",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2016-04-29",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/couple-sentenced-years-prison-scheme-used-stolen-identities-steal-over-900000"
+    },
+    {
+      "title": "Report 2020-502: Employment Development Department Follow-Up: EDD Has Not Taken Sufficient Action to Protect Claimants' Personal Information (Full SSNs on 38M Mailings)",
+      "publisher": "California State Auditor",
+      "date": "2020-11-19",
+      "report_id": "2020-502",
+      "url": "https://information.auditor.ca.gov/reports/2020-502/index.html"
+    },
+    {
+      "title": "Twelve Individuals Charged in $10M Home Daycare Fraud Schemes",
+      "publisher": "U.S. Department of Justice (Office of Public Affairs / USAO-SDCA)",
+      "date": "2026-09-15",
+      "report_id": "",
+      "url": "https://www.justice.gov/opa/pr/twelve-individuals-charged-10m-home-daycare-fraud-schemes"
+    },
+    {
+      "title": "Twelve People Charged in $10 Million Home Daycare Fraud Schemes",
+      "publisher": "U.S. Department of Justice (USAO-SDCA)",
+      "date": "2026-09-15",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-sdca/pr/twelve-people-charged-10-million-home-daycare-fraud-schemes"
+    },
+    {
+      "title": "Federal authorities allege $10 million in child-care payment fraud in San Diego County",
+      "publisher": "Los Angeles Times",
+      "date": "2026-09-15",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2026-09-15/federal-authorities-allege-10-million-childcare-fraud-san-diego"
+    },
+    {
+      "title": "Report 2017-116: Community Child Care Council of Santa Clara County: Because It Disadvantaged Some Families and Misused State Funds, It Could Benefit From Increased Monitoring by the California Department of Education",
+      "publisher": "California State Auditor",
+      "date": "2018-04-05",
+      "report_id": "2017-116",
+      "url": "https://information.auditor.ca.gov/pdfs/factsheets/2017-116.pdf"
+    },
+    {
+      "title": "Attorney General Bonta Defeats Trump Administration in Court Again, Continues to Block Unlawful Freeze of $10 Billion in Social Services Funding (~$5B California)",
+      "publisher": "California Office of the Attorney General (OAG)",
+      "date": "2026-02-06",
+      "report_id": "",
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-defeats-trump-administration-court-again-continues"
+    },
+    {
+      "title": "Program Integrity and Accountability: Improper Payments (CCDF Error Rate Review)",
+      "publisher": "U.S. Department of Health and Human Services (ACF Office of Child Care)",
+      "date": "2025-09-23",
+      "report_id": "",
+      "url": "https://acf.gov/occ/policy-guidance/program-integrity-and-accountability-improper-payments-error-rate-review"
+    },
+    {
+      "title": "Trump freezes child-care funds, jolting providers and working families",
+      "publisher": "Los Angeles Times",
+      "date": "2026-01-07",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2026-01-06/what-battle-over-federal-childcare-funding-means-in-california"
+    },
+    {
+      "title": "Report 2015-502: California Department of Social Services: Although Making Progress, It Could Do More to Ensure the Protection and Appropriate Placement of Foster Children",
+      "publisher": "California State Auditor",
+      "date": "2015-07-07",
+      "report_id": "2015-502",
+      "url": "https://information.auditor.ca.gov/reports/2015-502/auditresults.html"
+    },
+    {
+      "title": "Report 2018-126: Los Angeles County Department of Children and Family Services: It Has Not Adequately Ensured the Health and Safety of All Children in Its Care",
+      "publisher": "California State Auditor",
+      "date": "2019-05-01",
+      "report_id": "2018-126",
+      "url": "https://information.auditor.ca.gov/reports/2018-126/response.html"
+    },
+    {
+      "title": "Report 2024-108: Alameda County Department of Children and Family Services",
+      "publisher": "California State Auditor",
+      "date": "2025-09-23",
+      "report_id": "2024-108",
+      "url": "https://www.auditor.ca.gov/reports/2024-108/"
+    },
+    {
+      "title": "Childhelp, Inc. — A DCFS and Probation Department GH/STRTP & FFA Programs Provider — Fiscal Compliance Review (82% Questioned Non-Payroll Costs)",
+      "publisher": "Los Angeles County Department of Auditor-Controller",
+      "date": "2022-02-24",
+      "report_id": "",
+      "url": "https://file.lacounty.gov/SDSInter/auditor/cmr/1120067_2022-02-24Childhelp_Inc._ADepartmentofChildrenandFamilyServicesandProbationDepartmentProgramsProvider-FiscalComplianceReview.pdf"
+    },
+    {
+      "title": "Ladera Education Institute dba Casa Ladera — A DCFS and Probation STRTP Provider — Fiscal Compliance Review (59% Questioned Costs)",
+      "publisher": "Los Angeles County Department of Auditor-Controller",
+      "date": "2022-08-02",
+      "report_id": "",
+      "url": "https://file.lacounty.gov/SDSInter/auditor/cmr/1128125_2022-08-02LaderaEducationInstitutedbaCasaLadera-ADCFSandProbDeptSTRTPProvider-FiscalComplianceReview.pdf"
+    },
+    {
+      "title": "Trinity Youth Services — A Foster Family Agency and Group Home Contract Provider — Fiscal and Allegation Review ($2.3M Affiliate Transfers)",
+      "publisher": "Los Angeles County Department of Auditor-Controller",
+      "date": "2013-06-05",
+      "report_id": "",
+      "url": "https://file.lacounty.gov/SDSInter/auditor/cmr/1016637_2013-06-05TrinityYouthServices-AFosterFamilyAgencyandGroupHomeFosterCareContractProvider-FiscalandAllegationReview.pdf"
+    },
+    {
+      "title": "Foster care agency directors charged with embezzlement (>$11M LA County audited inappropriate costs, ~10% recovered)",
+      "publisher": "Los Angeles Times",
+      "date": "2014-09-18",
+      "report_id": "",
+      "url": "https://www.latimes.com/local/countygovernment/la-me-foster-care-embezzle-20140919-story.html"
+    },
+    {
+      "title": "L.A. County severs ties to foster agency Teens Happy Homes",
+      "publisher": "Los Angeles Times",
+      "date": "2013-06-11",
+      "report_id": "",
+      "url": "https://www.latimes.com/local/la-xpm-2013-jun-11-la-me-teens-20130611-story.html"
+    },
+    {
+      "title": "Report 2024-114: State Health Care Staffing Contracts (CDCR/CCHCS, DDS & DSH)",
+      "publisher": "California State Auditor",
+      "date": "2025-12-04",
+      "report_id": "2024-114",
+      "url": "https://www.auditor.ca.gov/reports/2024-114/"
+    },
+    {
+      "title": "California prison health jobs stay vacant, despite high pay",
+      "publisher": "CalMatters",
+      "date": "2025-12-15",
+      "report_id": "",
+      "url": "https://calmatters.org/health/2025/12/prison-health-jobs-vacant-state-audit/"
+    },
+    {
+      "title": "Prison health workers are among the best-paid public employees. Why are so many jobs vacant?",
+      "publisher": "Los Angeles Times",
+      "date": "2025-12-20",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2025-12-20/prison-health-workers-are-among-best-paid-public-employees-why-are-so-many-jobs-vacant"
+    },
+    {
+      "title": "Analysis of the Department of State Hospitals Budget (Report 4154)",
+      "publisher": "California Legislative Analyst's Office (LAO)",
+      "date": "2020-02-11",
+      "report_id": "LAO 4154",
+      "url": "https://lao.ca.gov/Publications/Report/4154"
+    },
+    {
+      "title": "Analysis of the Governor's Major Behavioral Health Proposals (Report 4569 — Felony IST Waitlist >1,700 & Stiavetti)",
+      "publisher": "California Legislative Analyst's Office (LAO)",
+      "date": "2022-03-03",
+      "report_id": "LAO 4569",
+      "url": "https://lao.ca.gov/Publications/Report/4569"
+    },
+    {
+      "title": "The 2025-26 California Spending Plan: Health (Report 5075 — DSH IST Waitlist Funding Updates)",
+      "publisher": "California Legislative Analyst's Office (LAO)",
+      "date": "2025-10-16",
+      "report_id": "LAO 5075",
+      "url": "https://lao.ca.gov/Publications/Report/5075"
+    },
+    {
+      "title": "In re Chunn (Cal. Ct. App. 2022) citing Stiavetti v. Clendenin 28-Day Constitutional Limit",
+      "publisher": "California Court of Appeal (via Justia)",
+      "date": "2022-12-19",
+      "report_id": "A162583",
+      "url": "https://law.justia.com/cases/california/court-of-appeal/2022/a162583.html"
+    },
+    {
+      "title": "A Half-Measure Solution to a Long-Standing Crisis (Investigation of DSH Jail-Based EASS Program)",
+      "publisher": "Disability Rights California",
+      "date": "2025-07-07",
+      "report_id": "",
+      "url": "https://www.disabilityrightsca.org/drc-advocacy/investigations/a-half-measure-solution-to-a-long-standing-crisis"
+    },
+    {
+      "title": "Fresno Baker Sentenced to 3 Years in Prison for SNAP Fraud ($3,499,999 Restitution)",
+      "publisher": "U.S. Department of Justice (USAO-EDCA)",
+      "date": "2026-01-26",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-edca/pr/fresno-baker-sentenced-3-years-prison-snap-fraud"
+    },
+    {
+      "title": "Fresno Resident Arrested for Food Stamp Trafficking Scheme at El Ranchito Bakery (>$5M Estimated Loss)",
+      "publisher": "U.S. Department of Justice (USAO-EDCA)",
+      "date": "2023-05-23",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-edca/pr/fresno-resident-arrested-food-stamp-trafficking-scheme-el-ranchito-bakery"
+    },
+    {
+      "title": "Semiannual Report to Congress — FY 2026 First Half (California Bakery SNAP Fraud Restitution Breakdown)",
+      "publisher": "U.S. Department of Agriculture Office of Inspector General (USDA OIG)",
+      "date": "2026-07-01",
+      "report_id": "USDA-OIG-SARC-FY26-H1",
+      "url": "https://www.oig.usda.gov/sites/default/files/reports/2026-07/SARC%20FY%202026%201st%20HALF_508.pdf"
+    },
+    {
+      "title": "Owner of Santa Ana-Based Fruits-and-Vegetables Food Truck Indicted on Charges She Committed Food Stamp Fraud (and Downtown LA Escamex Arrest)",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2026-08-06",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/owner-santa-ana-based-fruits-and-vegetables-food-truck-indicted-charges-she-committed"
+    },
+    {
+      "title": "California WIC Finalizes New Grocery Store Rules ($90M+ First-Year Savings After 2012 USDA Moratorium)",
+      "publisher": "California WIC Association (citing CDPH Regulatory Documents)",
+      "date": "2014-04-04",
+      "report_id": "",
+      "url": "https://calwic.org/wp-content/uploads/2018/11/Summary_of_WIC_Vendor_Rules.pdf"
+    },
+    {
+      "title": "Needy families hit roadblock to using WIC food vouchers",
+      "publisher": "SFGate",
+      "date": "2014-05-16",
+      "report_id": "",
+      "url": "https://www.sfgate.com/nation/article/needy-families-hit-roadblock-to-using-wic-food-5482223.php"
+    },
+    {
+      "title": "EDD Employee Sentenced To 2.5 Years In Prison For Disability Fraud",
+      "publisher": "U.S. Department of Justice (USAO-EDCA)",
+      "date": "2014-10-03",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-edca/pr/edd-employee-sentenced-25-years-prison-disability-fraud"
+    },
+    {
+      "title": "Former Madera County Welfare Benefits Employee Pleads Guilty to Stealing Identities and Benefits in Years-Long Scheme",
+      "publisher": "U.S. Department of Justice (USAO-EDCA)",
+      "date": "2026-01-20",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-edca/pr/former-madera-county-welfare-benefits-employee-pleads-guilty-stealing-identities-and"
+    },
+    {
+      "title": "Former Madera County Welfare Benefits Employee Arrested for Improperly Using Other People's Identities to Steal CalFresh Benefits",
+      "publisher": "U.S. Department of Justice (USAO-EDCA)",
+      "date": "2025-12-12",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-edca/pr/former-madera-county-welfare-benefits-employee-arrested-improperly-using-other-peoples"
+    }
+  ]
+}

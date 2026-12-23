@@ -34,7 +34,7 @@ We strictly separate six fundamentally different categories of public-spending r
 - **Bipartisan Coverage:** Both court-verified corruption prosecutions and legal political spending span Democrats, Republicans, nonpartisan officials, public-sector unions, corporations, utilities, healthcare plans, and real-estate/tech coalitions.
 - **Structural Context & Agency Responses:** Every audited case includes the agency's or officials' documented response alongside structural drivers (federal PUA rules, inflation, CEQA/right-of-way litigation, staffing vacancies, housing costs, and enacted reforms).
 - **No Subjective "Corruption Scores":** The Multi-Domain Repeat Actors matrix uses strictly factual, verifiable public-record boolean flags rather than arbitrary scores.
-- **Sources:** The `704` unique source URLs include direct primary records (`auditor.ca.gov`, `lao.ca.gov`, `dof.ca.gov`, `justice.gov`, `sec.gov`, `fppc.ca.gov`, `hud.gov`, `census.gov`, CDIAC / CA State Treasurer, CA State Controller `ByTheNumbers`, IRS Form 990 / ProPublica Nonprofit Explorer, Federal Audit Clearinghouse, Transparent California) and non-partisan journalism (`calmatters.org`, `latimes.com`, `laist.com`, `sfchronicle.com`, `kpbs.org`). Partisan attack blogs are excluded.
+- **Sources:** The `846` unique source URLs include direct primary records (`auditor.ca.gov`, `lao.ca.gov`, `dof.ca.gov`, `justice.gov`, `sec.gov`, `fppc.ca.gov`, `hud.gov`, `census.gov`, CDIAC / CA State Treasurer, CA State Controller `ByTheNumbers`, IRS Form 990 / ProPublica Nonprofit Explorer, Federal Audit Clearinghouse, Transparent California) and non-partisan journalism (`calmatters.org`, `latimes.com`, `laist.com`, `sfchronicle.com`, `kpbs.org`). Partisan attack blogs are excluded.
 
 ---
 

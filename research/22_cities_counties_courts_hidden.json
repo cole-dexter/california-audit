@@ -1,0 +1,1027 @@
+{
+  "metadata": {
+    "dossier_id": "22_cities_counties_courts_hidden",
+    "title": "Under-Reported California City, County, Sheriff, Building-Permit & Municipal Bankruptcy Scandals (2000–2026)",
+    "coverage_period": "2000–2026 (as of December 23, 2026)",
+    "as_of_date": "2026-12-23",
+    "author_agent": "local-muni-hunter",
+    "methodology_note": "Strict evidentiary separation between court-verified federal and county felony convictions and guilty pleas (DOJ USAO-NDCA, USAO-CDCA, USAO-SDCA, Ninth Circuit, Santa Clara County DA, Riverside County DA), civil grand jury removal verdicts (San Francisco DA / California Court of Appeal), federal Chapter 9 municipal bankruptcy court orders and Legislative Analyst's Office (LAO) analyses, and municipal controller/city attorney public-integrity audits. Presumption of innocence and final court outcomes are strictly preserved: acquittals (John Wessman, Michael Zucchet, Thomas Moyer, Harpaul Nahal), dismissals (Harpreet Chadha), uncharged officials (Tom Hui, Laurie Smith criminally, and the late Adam Hill), and specific counts of conviction vs. acquittal (Mike Carona) are stated precisely. Zero duplicates against src/data/audit-dataset.json.",
+    "counts": {
+      "new_cases": 6,
+      "new_corruption_cases": 6,
+      "unique_sources": 36
+    }
+  },
+  "new_cases": [
+    {
+      "id": "sf-dbi-permit-bribery-ring",
+      "title": "San Francisco Department of Building Inspection (DBI) Permit-Expediting Bribery & Check-Fraud Ring (2020–2026)",
+      "short_title": "SF DBI Permit-Expediting Bribery Ring",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Criminal & Civil Fraud",
+      "agency": "San Francisco Department of Building Inspection (DBI) & Building Inspection Commission (BIC)",
+      "amount_low_usd": 3100000,
+      "amount_high_usd": 6500000,
+      "amount_display": "$3.1M–$6.5M+ documented fraud, civil settlements & restitution ($1.6M Santos thefts / $2.9M restitution / $1.425M SF civil settlement; $1.7M Walter Wong settlement; $345K+ Curran/Pada undisclosed developer loans)",
+      "amount_basis": "Court-verified DOJ USAO-NDCA restitution/forfeiture orders and San Francisco City Attorney civil settlements across DBI bribery, illegal-gratuity, and check-fraud prosecutions (distinct from SFPW/Nuru/Recology/SFPUC Harlan Kelly cases)",
+      "original_estimate_usd": null,
+      "recovered_usd": 3125000,
+      "timeframe": "2011–2020 misconduct; federal convictions, civil settlements & audits 2020–2026",
+      "era": "2018–2026",
+      "region": "San Francisco Bay Area (San Francisco County)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from Mohammed Nuru/SFPW, Recology, and Harlan Kelly/SFPUC cases (CA-CORR-05, 06, 07); tracks the separate DBI permitting, plan-check, and inspection bribery ring and civil audit fallout across 5,445 buildings.",
+      "source_dossier": "22_cities_counties_courts_hidden",
+      "summary": "Parallel to but distinct from the San Francisco Public Works and SFPUC scandals, federal prosecutors (DOJ USAO-NDCA), the FBI, IRS-CI, and the San Francisco City Attorney exposed an entrenched permit-expediting and inspection bribery network inside the San Francisco Department of Building Inspection (DBI). Former Building Inspection Commission President and structural engineer Rodrigo Santos pleaded guilty in January 2023 to bank fraud, honest services wire fraud, falsifying records to the FBI, and tax evasion—admitting he stole roughly $775,000 from clients (including altering checks payable to 'DBI' to read 'RoDBIgo Santos') and $720,000 from his engineering firm while funneling $9,600 in disguised charitable donations from 13 clients to Senior Building Inspector Bernard 'Bernie' Curran in exchange for favorable off-district inspections. On August 25, 2023, Santos was sentenced to 30 months in federal prison and later agreed in June 2025 to a $1.425 million civil settlement with the City Attorney. Curran was sentenced on July 17, 2023 to 1 year and 1 day in federal prison for accepting illegal gratuities (and also faced state perjury/conflict charges over undisclosed developer loans). Federal prosecutors subsequently secured felony honest-services bribery convictions against DBI plan checkers Cyril Yu (sentenced June 28, 2024 to 1 year and 1 day) and Rodolfo 'Rudy' Pada (sentenced February 27, 2026 to 1 year and 1 day over an $85,000 disguised interest-free loan and bribes from SIA Consulting executives). Permit expediter Wing Lok 'Walter' Wong pleaded guilty to federal fraud and money-laundering conspiracies and paid $1.7 million ($1.45M contract disgorgement + $317K–$318K ethics penalties) with a 5-year debarment. Former DBI Director Tom Hui resigned in March 2020 following City Attorney findings of preferential treatment and improper gifts from Wong and developer Zhang Li, though Hui was never criminally charged.",
+      "where_money_went": [
+        {
+          "entity": "Rodrigo Santos (Former BIC President & Santos & Urrutia Principal)",
+          "role": "Altered client DBI permit checks, embezzled firm/client funds, evaded federal taxes, and routed client donations to Senior Inspector Curran",
+          "amount_note": "~$1.6M stolen from clients & partner; ~$2.9M criminal restitution/tax liability; $1.425M SF City Attorney civil settlement (June 2025)",
+          "entity_type": "Convicted Former Official / Engineer"
+        },
+        {
+          "entity": "Bernard 'Bernie' Curran, Cyril Yu & Rodolfo 'Rudy' Pada (Former DBI Inspectors & Plan Checkers)",
+          "role": "Accepted disguised charitable donations, cash, meals, and interest-free developer loans ($85K to Pada; $180K–$260K to Curran) to expedite permits and approve inspections",
+          "amount_note": "$9,600 charitable-gratuity scheme (Curran federal case) + $85,000 interest-free loan (Pada) + $180K–$260K undisclosed developer loans",
+          "entity_type": "Convicted Municipal Employees"
+        },
+        {
+          "entity": "Wing Lok 'Walter' Wong & Affiliated Entities (W. Wong Construction, Green Source Trading)",
+          "role": "Permit expediter who acted as corruption hub across DBI, SFPW, and SFPUC; pleaded guilty to federal fraud & money laundering conspiracy",
+          "amount_note": "$1.7M SF civil settlement ($1.45M contract proceeds returned + $317K–$318K ethics fines) and 5-year city debarment",
+          "entity_type": "Convicted Permit Expediter / Contractor"
+        },
+        {
+          "entity": "SIA Consulting Executives (Sia Tahbazof, Reza Khoshnevisan, Bahman Ghassemzadeh)",
+          "role": "Construction planning firm principals who pleaded guilty to bribing DBI plan checkers and inspectors for expedited approvals",
+          "amount_note": "3 years probation each; $125,000 combined criminal fines ($75K Tahbazof; $25K each Khoshnevisan & Ghassemzadeh)",
+          "entity_type": "Convicted Private Contractors"
+        }
+      ],
+      "oversight_findings": [
+        "SF Controller & City Attorney Public Integrity Review of DBI Permitting & Inspections (Sept. 16, 2021) documented 'tone at the top' failures under former Director Tom Hui, weak conflict-of-interest screening, off-district inspection abuses, and unchecked permit-expediter access.",
+        "Following Santos's and Curran's convictions, DBI audited 5,445 buildings linked to their work and identified 277 properties requiring code-compliance repairs—prompting the Board of Supervisors in July 2025 to enact limited amnesty relief for innocent subsequent homebuyers.",
+        "SF Controller's Public Integrity Recommendation Implementation Updates (Aug. 2024 and Sept. 16, 2026) tracked 79 cross-departmental anti-corruption recommendations while warning that post-2020 misconduct persisted despite new controls."
+      ],
+      "agency_response": "DBI leadership under Director Patrick O'Riordan acknowledged that DBI 'had a long ways to go to earn the public's trust,' concurred with the Controller's 2021 recommendations, instituted check-payee rules ('CCSF-DBI'), expanded Permit Tracking System anomaly monitoring, and audited 5,445 Santos/Curran-linked properties. Former Director Tom Hui resigned in March 2020 without criminal charges.",
+      "reforms_status": "Substantially enacted. San Francisco voters approved Proposition B (June 2022) restructuring Building Inspection Commission appointments to curb industry capture, and Proposition D (March 2024, 89.2% yes) overhauling gift bans, restricted-source rules, bribery definitions, and mandatory ethics training. The City also created an independent Inspector General within the Controller's Office and rolled out electronic plan review and 'Premise SF' permit-tracking modernization.",
+      "sources": [
+        {
+          "title": "Former San Francisco Building Inspection Commission President Pleads Guilty to Multiple Fraud Schemes, Providing False Documents to FBI, and Tax Evasion",
+          "publisher": "DOJ USAO-NDCA",
+          "date": "2023-01-13",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/former-san-francisco-building-inspection-commission-president-pleads-guilty-multiple"
+        },
+        {
+          "title": "Former San Francisco Senior Building Inspector Sentenced to Prison Term for Accepting Illegal Gratuities",
+          "publisher": "DOJ USAO-NDCA",
+          "date": "2023-07-17",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/former-san-francisco-senior-building-inspector-sentenced-prison-term-accepting-illegal"
+        },
+        {
+          "title": "City Attorney Statement on Rodrigo Santos Sentencing (30 Months Federal Prison)",
+          "publisher": "San Francisco City Attorney's Office (SF.gov)",
+          "date": "2023-08-25",
+          "report_id": "",
+          "url": "https://www.sf.gov/news-city-attorney-statement-on-rodrigo-santos-sentencing"
+        },
+        {
+          "title": "City Attorney Secures $1.425 Million From Engineer Rodrigo Santos for Fraud Scheme",
+          "publisher": "San Francisco City Attorney's Office (SF.gov)",
+          "date": "2025-07-24",
+          "report_id": "CGC-18-569923",
+          "url": "https://www.sf.gov/news-city-attorney-secures-1425-million-from-engineer-rodrigo-santos-for-fraud-scheme"
+        },
+        {
+          "title": "Former San Francisco Department of Building Inspection Engineer Pleads Guilty to Honest Services Wire Fraud Conspiracy (Rodolfo 'Rudy' Pada)",
+          "publisher": "DOJ USAO-NDCA",
+          "date": "2023-12-08",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/former-san-francisco-department-building-inspection-engineer-pleads-guilty-honest"
+        },
+        {
+          "title": "Public Integrity Review: Preliminary Assessment of DBI Permitting and Inspections",
+          "publisher": "San Francisco Office of the Controller",
+          "date": "2021-09-16",
+          "report_id": "",
+          "url": "https://sfcontroller.org/sites/default/files/Documents/Auditing/Public%20Integrity%20Deliverable%20%20DBI%20Permitting%20%20Inspections%20-%2009-16-21.pdf"
+        },
+        {
+          "title": "Public Integrity Reviews: 2026 Status Update Report",
+          "publisher": "San Francisco Office of the Controller & City Attorney",
+          "date": "2026-09-16",
+          "report_id": "",
+          "url": "https://media.api.sf.gov/documents/Public_Integrity_Assessment_-_2026_Status_Update_Report_09.16.2026.pdf"
+        },
+        {
+          "title": "Former San Francisco Building Inspector Gets One-Year Sentence in Bribery Case (Rudy Pada)",
+          "publisher": "Courthouse News Service",
+          "date": "2026-02-27",
+          "report_id": "",
+          "url": "https://www.courthousenews.com/former-san-francisco-building-inspector-gets-one-year-sentence-in-bribery-case/"
+        }
+      ]
+    },
+    {
+      "id": "santa-clara-sheriff-ccw-bribery",
+      "title": "Santa Clara County Sheriff's Office Concealed-Carry Weapons (CCW) Pay-to-Play Bribery Scandal (2018–2026)",
+      "short_title": "Santa Clara Sheriff CCW Bribery",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Criminal & Civil Corruption",
+      "agency": "Santa Clara County Sheriff's Office",
+      "amount_low_usd": 121000,
+      "amount_high_usd": 170000,
+      "amount_display": "$121K–$170K+ solicited/paid in campaign cash, iPads & luxury suite tickets ($90K AS Solution scheme, ~$70K in 200 Apple iPads, ~$6K Sharks suite)",
+      "amount_basis": "Documented bribes and solicited in-kind donations proven across Santa Clara County DA criminal convictions (6 total) and the Civil Grand Jury removal trial of Sheriff Laurie Smith",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2017–2019 CCW pay-to-play scheme; civil removal 2022; criminal convictions through Sept. 2026",
+      "era": "2018–2026",
+      "region": "San Francisco Bay Area (Santa Clara County)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": null,
+      "source_dossier": "22_cities_counties_courts_hidden",
+      "summary": "An eight-year investigation by the Santa Clara County District Attorney's Office—triggered by a tip about an unusually large 2018 donation to an independent expenditure committee backing Sheriff Laurie Smith's reelection—uncovered a pay-to-play scheme in which senior Sheriff's Office executives traded rarely issued Concealed Carry Weapons (CCW) permits for political contributions, luxury sports tickets, and corporate donations while routinely ignoring ordinary residents' applications. Although Sheriff Smith was never criminally charged, a Santa Clara County Civil Grand Jury issued a formal accusation in December 2021; prosecuted by the San Francisco DA's Office, a civil jury convicted Smith on November 3, 2022 on all six counts of willful or corrupt misconduct (five tied to CCW bribery/favoritism and one to obstructing an independent jail/police oversight investigator), formally removing her from office days after her abrupt October 31, 2022 resignation (affirmed on appeal in People v. Smith on March 15, 2024). On the criminal track, six defendants were convicted: former Sheriff's Captain James Jensen was convicted by a jury on July 17, 2024 of felony bribery and conspiracy over a $90,000 AS Solution Inc. donation-for-permits scheme ($45,000 paid in Oct. 2018, four CCW permits issued) and sentenced in December 2024 to 10 months in jail (under appeal); multiple AS Solution executives/employees were also convicted; and on September 21, 2026, former Undersheriff Rick Sung pleaded guilty to two felony bribery counts involving soliciting 200 Apple iPads and San Jose Sharks luxury suite tickets for Smith and her guests, permanently surrendering his California peace officer certification and agreeing to 400 hours of community service. Crucially, attorney Harpaul Nahal was acquitted in July 2024, Apple security chief Thomas Moyer (and Jensen on Apple-related counts) was acquitted in April 2025, and businessman Harpreet Chadha's bribery charge was dismissed in the interest of justice on September 21, 2026.",
+      "where_money_went": [
+        {
+          "entity": "Independent Expenditure Committee Backing Sheriff Laurie Smith & Sheriff's Advisory Board",
+          "role": "Target recipients of $90,000 AS Solution Inc. donation-for-CCW-permits conspiracy ($45,000 paid Oct. 2018 before Aug. 2019 DA search warrant halted second $45,000 tranche)",
+          "amount_note": "$45,000 paid; $45,000 additional planned for 10–15 CCW licenses (4 issued)",
+          "entity_type": "Political Committee / Nonprofit"
+        },
+        {
+          "entity": "Sheriff's Office / Former Sheriff Laurie Smith & Guests",
+          "role": "Intended beneficiaries of 200 Apple iPads (~$70,000 value, never delivered after warrant) and SAP Center San Jose Sharks luxury suite tickets (~$6,000) solicited by Undersheriff Rick Sung",
+          "amount_note": "~$76,000 in solicited in-kind equipment and luxury hospitality",
+          "entity_type": "Public Agency / Former Elected Official"
+        },
+        {
+          "entity": "AS Solution Inc. Executive Protection Employees",
+          "role": "Private security firm whose executives conspired with Capt. Jensen to route campaign funds in exchange for expedited CCW permits",
+          "amount_note": "Multiple employees convicted in DA pay-to-play prosecutions",
+          "entity_type": "Convicted Private Security Firm Employees"
+        }
+      ],
+      "oversight_findings": [
+        "Santa Clara County Civil Grand Jury Accusation (Dec. 14, 2021) and Superior Court jury verdict (Nov. 3, 2022) established six counts of willful/corrupt misconduct by Sheriff Laurie Smith, including pay-to-play CCW issuance and withholding misconduct records from the county's Office of Correction and Law Enforcement Monitoring (OCLEM).",
+        "California Court of Appeal, Sixth Appellate District (People v. Smith, H050653, March 15, 2024) affirmed Smith's civil removal conviction, rejecting her argument that retiring three days before the verdict mooted the proceedings.",
+        "Santa Clara County DA trial evidence showed that in 2018–2019, nearly all first-time CCW applications submitted by ordinary members of the public were completely ignored while politically connected donors' applications were shepherded through."
+      ],
+      "agency_response": "Following Laurie Smith's October 2022 resignation and the election of Sheriff Robert Jonsen, the Santa Clara County Sheriff's Office overhauled its CCW application intake into a standardized, public online queue, cooperated with county oversight bodies, and implemented objective 'shall-issue' permitting criteria. In court filings, Rick Sung's counsel emphasized that Sung did not personally pocket funds and lacked statutory authority to sign CCW licenses, while District Attorney Jeff Rosen stated the eight-year prosecution ended with six convictions and lasting reforms.",
+      "reforms_status": "Enacted and implemented. Locally, Santa Clara County voters approved Measure A (March 2024) empowering the Board of Supervisors to remove an elected sheriff for cause by four-fifths vote, and the Sheriff's Office digitized CCW processing with transparent objective standards. Statewide, the U.S. Supreme Court's NYSRPA v. Bruen (2022) ruling invalidated California's discretionary 'good cause' CCW standard, and California enacted SB 2 (2023) establishing uniform statutory objective criteria for CCW issuance statewide.",
+      "sources": [
+        {
+          "title": "Former Santa Clara County Undersheriff Rick Sung Convicted of Felony Bribery",
+          "publisher": "Santa Clara County Office of the District Attorney",
+          "date": "2026-09-21",
+          "report_id": "",
+          "url": "https://da.santaclaracounty.gov/former-santa-clara-county-undersheriff-rick-sung-convicted-felony-bribery"
+        },
+        {
+          "title": "Former Sheriff's Captain Guilty in Gun Permit Bribery Scheme (James Jensen)",
+          "publisher": "Santa Clara County Office of the District Attorney",
+          "date": "2024-07-17",
+          "report_id": "",
+          "url": "https://da.santaclaracounty.gov/former-sheriffs-captain-guilty-gun-permit-bribery-scheme"
+        },
+        {
+          "title": "District Attorney Brooke Jenkins Announces Former Santa Clara County Sheriff Laurie Smith Found Guilty on All Counts in 'Impeachment' Trial",
+          "publisher": "San Francisco District Attorney's Office",
+          "date": "2022-11-04",
+          "report_id": "",
+          "url": "https://sfdistrictattorney.org/district-attorney-brooke-jenkins-announces-former-santa-clara-county-sheriff-laurie-smith-found-guilty-on-all-counts-in-impeachment-trial/"
+        },
+        {
+          "title": "People v. Laurie Smith (Cal. Ct. App., 6th Dist., Case No. H050653)",
+          "publisher": "California Court of Appeal (via Justia)",
+          "date": "2024-03-15",
+          "report_id": "H050653",
+          "url": "https://law.justia.com/cases/california/court-of-appeal/2024/h050653.html"
+        },
+        {
+          "title": "Former Santa Clara County Undersheriff Pleads Guilty in Gun Permit Bribery Scheme",
+          "publisher": "Los Angeles Times",
+          "date": "2026-09-22",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2026-09-22/undersheriff-guilty-gun-permit-bribery-scheme"
+        },
+        {
+          "title": "Former Santa Clara County Undersheriff Pleads Guilty to Felony Bribery (noting Moyer acquittal & Chadha dismissal)",
+          "publisher": "Mountain View Voice",
+          "date": "2026-09-28",
+          "report_id": "",
+          "url": "https://www.mv-voice.com/courts/2026/09/28/former-santa-clara-county-undersheriff-pleads-guilty-to-felony-bribery/"
+        }
+      ]
+    },
+    {
+      "id": "palm-springs-pougnet-developer-bribery",
+      "title": "Palm Springs Mayor Steve Pougnet Downtown Redevelopment Bribery & Conflict-of-Interest Scandal (2012–2025)",
+      "short_title": "Palm Springs Mayor Pougnet Bribery",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Criminal Bribery",
+      "agency": "City of Palm Springs (Riverside County)",
+      "amount_low_usd": 325000,
+      "amount_high_usd": 375000,
+      "amount_display": "$375,000 alleged sham consulting bribes ($325,000 court-ordered fine/repayment to City of Palm Springs)",
+      "amount_basis": "Riverside County DA felony indictment and Superior Court sentencing order following Steve Pougnet's May 2025 guilty/no-contest pleas to 20 felony counts",
+      "original_estimate_usd": null,
+      "recovered_usd": 325000,
+      "timeframe": "2012–2014 bribery scheme; 2015 FBI raid; 2017–2019 charges; 2023–2025 pleas, trial acquittal & sentencing",
+      "era": "2010–2017",
+      "region": "Inland Empire (Riverside County)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": null,
+      "source_dossier": "22_cities_counties_courts_hidden",
+      "summary": "Following a September 2015 FBI raid on Palm Springs City Hall and a referral to the Riverside County District Attorney's Office in 2016, prosecutors charged former two-term Palm Springs Mayor Steve Pougnet (served 2007–2015) and Coachella Valley developers Richard Meaney and John Wessman in 2017 (indicted by a Riverside County grand jury in 2019). Prosecutors documented that between 2012 and 2014, Pougnet received up to $375,000 in disguised 'consulting' payments routed through Meaney's Union Abbey Co. and related accounts while voting to approve and advance major downtown redevelopment projects—including the Desert Fashion Plaza revitalization, the Kimpton Rowan Hotel, The Dakota, The Morrison, and Vivante—without disclosing his prohibited financial interest. On March 24, 2023, developer Richard Meaney pleaded guilty to a single misdemeanor count of financial conflict of interest in a government contract (with felony bribery counts dismissed) and testified for the prosecution. On May 14, 2025, Pougnet bypassed prosecutors and entered an open plea directly to the court—pleading guilty to 17 felony counts (bribery, conspiracy, and prohibited financial interest in public contracts) and no contest to 3 felony perjury counts (20 felonies total). Over the DA's objection, a Riverside County Superior Court judge sentenced Pougnet on July 2, 2025 to two years of probation and ordered him to pay a $325,000 fine/repayment to the City of Palm Springs. Critically, on June 16, 2025, a jury acquitted 86-year-old developer John Wessman on all 10 charges (9 bribery counts and 1 conspiracy count) after Wessman testified he had no knowledge that Meaney funneled funds to Pougnet.",
+      "where_money_went": [
+        {
+          "entity": "Steve Pougnet (Former Mayor of Palm Springs, 2007–2015)",
+          "role": "Accepted sham consulting payments while casting council votes favoring downtown redevelopment projects and filing false conflict-of-interest disclosures",
+          "amount_note": "Up to $375,000 alleged (2012–2014); ordered July 2, 2025 to pay $325,000 fine/repayment to City of Palm Springs (using municipal pension funds)",
+          "entity_type": "Convicted Former Elected Official"
+        },
+        {
+          "entity": "Richard Meaney / Union Abbey Co.",
+          "role": "Developer who routed consulting payments to Pougnet; pleaded guilty March 2023 to one misdemeanor conflict-of-interest count and testified at trial",
+          "amount_note": "Misdemeanor plea with probation; felony bribery counts dismissed",
+          "entity_type": "Convicted Private Developer (Misdemeanor)"
+        },
+        {
+          "entity": "John Wessman / Wessman Development Inc. (Acquitted)",
+          "role": "Major downtown Palm Springs developer indicted alongside Pougnet and Meaney; acquitted by jury on all 10 counts on June 16, 2025",
+          "amount_note": "Not guilty on all counts; legally cleared of bribery and conspiracy charges",
+          "entity_type": "Private Developer (Acquitted)"
+        }
+      ],
+      "oversight_findings": [
+        "FBI September 2015 search warrant at Palm Springs City Hall and Riverside County Grand Jury 2019 indictment exposed how off-book private 'consulting' contracts bypassed California Political Reform Act Form 700 conflict disclosures.",
+        "Riverside County DA prosecutors objected to the Superior Court's May 2025 open-plea arrangement signaling probation rather than prison time for 20 felony public-corruption counts.",
+        "The decade-long prosecution (2015–2025) demonstrated how multi-year pretrial litigation and sealed plea negotiations delayed public accountability long after downtown redevelopment contracts were executed."
+      ],
+      "agency_response": "Following the 2015 FBI raid, the City of Palm Springs hired independent outside ethics counsel, cooperated with federal and county investigators, updated its conflict-of-interest code and council disclosure procedures, and pursued financial recovery culminating in Pougnet's $325,000 repayment order. Developer John Wessman consistently maintained his innocence and was acquitted by a jury on all counts in June 2025.",
+      "reforms_status": "Partially reformed. Palm Springs strengthened local ethics, lobbying, and Form 700 conflict-of-interest compliance and overhauled its downtown redevelopment oversight after 2015. Statewide, SB 1439 (2022, Levine Act expansion) extended California's $250 pay-to-play campaign-contribution disqualification rule to locally elected city councils and county boards of supervisors (effective Jan. 1, 2023).",
+      "sources": [
+        {
+          "title": "Former Palm Springs Mayor Pleads Guilty in Bribery Case (17 Guilty + 3 No-Contest Felony Counts)",
+          "publisher": "The Palm Springs Post",
+          "date": "2025-05-14",
+          "report_id": "",
+          "url": "https://thepalmspringspost.com/former-palm-springs-mayor-pleads-guilty-in-bribery-case/"
+        },
+        {
+          "title": "Developer John Wessman Found Not Guilty in Bribery Case Involving Former Palm Springs Mayor",
+          "publisher": "The Palm Springs Post",
+          "date": "2025-06-16",
+          "report_id": "",
+          "url": "https://thepalmspringspost.com/developer-john-wessman-found-not-guilty-in-bribery-case-involving-former-palm-springs-mayor/"
+        },
+        {
+          "title": "Former Palm Springs Mayor Receives Probation, $325,000 Fine for Bribery",
+          "publisher": "The Palm Springs Post",
+          "date": "2025-07-02",
+          "report_id": "",
+          "url": "https://thepalmspringspost.com/former-palm-springs-mayor-receives-probation-325000-fine-for-bribery/"
+        },
+        {
+          "title": "Plea Deal in Alleged Bribery Case Involving Mall Site, Former Mayor (Richard Meaney Misdemeanor Plea)",
+          "publisher": "The Palm Springs Post",
+          "date": "2023-04-11",
+          "report_id": "",
+          "url": "https://thepalmspringspost.com/plea-deal-in-alleged-bribery-case-involving-mall-site-former-mayor-appears-to-have-been-reached/"
+        }
+      ]
+    },
+    {
+      "id": "oc-sheriff-carona-sd-strippergate-bribery",
+      "title": "Orange County Sheriff Mike Carona Federal Witness-Tampering Conviction & San Diego 'Strippergate' Municipal Bribery (2003–2009)",
+      "short_title": "OC Sheriff Carona & SD Strippergate",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Federal Corruption Convictions",
+      "agency": "Orange County Sheriff's Department (OCSD) & City of San Diego City Council",
+      "amount_low_usd": 380000,
+      "amount_high_usd": 450000,
+      "amount_display": "$380K–$450K+ in alleged/proven illicit cash, gifts & disguised campaign bribes ($350K+ alleged cash/gifts in OC Sheriff probe; $31K+ Cheetahs straw contributions in San Diego)",
+      "amount_basis": "Federal indictments, trial records, and Ninth Circuit appellate opinions in United States v. Carona (2011) and United States v. Inzunza (2009)",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2001–2009 (convictions & federal sentences affirmed through 2011)",
+      "era": "2000–2009",
+      "region": "Southern California (Orange County & San Diego County)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from San Diego's municipal pension crisis (sd-municipal-pension-crisis-enron-by-the-sea) and 101 Ash Street (sd-101-ash-street-scandal), and from Orange County's Andrew Do/Harry Sidhu cases (CA-CORR-01, CA-CORR-08).",
+      "source_dossier": "22_cities_counties_courts_hidden",
+      "summary": "Two landmark 2000s Southern California federal public-corruption prosecutions exposed pay-to-play abuses in county law enforcement and municipal zoning. In Orange County, DOJ USAO-CDCA indicted three-term Republican Sheriff-Coroner Michael 'Mike' Carona in October 2007 alongside his wife and mistress amid allegations that he traded assistant-sheriff badges, CCW permits, and reserve-deputy appointments for more than $350,000 in cash, gifts, and campaign funds from wealthy donors including cooperating witness Donald Haidl (who pleaded guilty to tax fraud; former Assistant Sheriff George Jaramillo also pleaded guilty to federal corruption/tax charges). Carona resigned in January 2008. On January 16, 2009, a federal jury acquitted Carona of conspiracy, mail fraud, and one witness-tampering count, but convicted him of felony witness tampering (18 U.S.C. § 1512(b)(2)(A)) for urging Haidl during secretly recorded conversations to lie to a federal grand jury and fabricate a 'loan' cover story. On April 27, 2009, Carona was sentenced to 66 months in federal prison (conviction affirmed by the Ninth Circuit in United States v. Carona, 660 F.3d 360, 2011), yet still drew a $215,000+ annual county pension because California's 2005 pension-forfeiture statute had limited retroactivity—triggering subsequent statewide pension-forfeiture reform. In San Diego's 2003–2005 'Strippergate' scandal, federal prosecutors (USAO-SDCA) indicted City Councilmembers Ralph Inzunza, Michael Zucchet, and Charles Lewis (who died in 2004 before trial) over disguised straw campaign contributions from Cheetahs strip club owner Michael Galardi and lobbyist Lance Malone to repeal the city's 'no-touch' adult-entertainment ordinance. A jury convicted Inzunza in July 2005 on extortion, wire fraud, and conspiracy counts; he was sentenced to 21 months in federal prison (affirmed by the Ninth Circuit in United States v. Inzunza, 580 F.3d 894, 2009). Crucially, U.S. District Judge Jeffrey Miller granted judgments of acquittal to Councilmember Michael Zucchet on seven counts and ordered a new trial on the remaining two counts—which federal prosecutors subsequently dismissed in 2009, fully exonerating Zucchet.",
+      "where_money_went": [
+        {
+          "entity": "Michael 'Mike' Carona (Former Orange County Sheriff-Coroner, 1999–2008)",
+          "role": "Convicted of federal witness tampering (66 mos prison) for instructing cooperator Donald Haidl to lie to grand jury about cash/gifts; acquitted on underlying bribery/mail-fraud counts",
+          "amount_note": "66 months federal prison; drew $215K+/yr OCERS pension until 2012 PEPRA/AB 340 tightened felony forfeiture rules for future offenses",
+          "entity_type": "Convicted Former Elected Official"
+        },
+        {
+          "entity": "Ralph Inzunza (Former San Diego City Councilmember, District 8)",
+          "role": "Convicted of Hobbs Act extortion, wire fraud, and conspiracy for taking disguised straw campaign contributions from Cheetahs strip club lobbyist to repeal 'no-touch' ordinance",
+          "amount_note": "21 months federal prison; ~$31,000+ in disguised straw contributions funneled across San Diego campaign accounts",
+          "entity_type": "Convicted Former Elected Official"
+        },
+        {
+          "entity": "Michael Zucchet (Former San Diego City Councilmember — Acquitted/Dismissed)",
+          "role": "Tried alongside Inzunza; federal judge entered acquittal on 7 counts and new trial on 2 counts, which DOJ dismissed in 2009",
+          "amount_note": "Fully cleared; zero conviction",
+          "entity_type": "Former Elected Official (Exonerated)"
+        },
+        {
+          "entity": "Michael Galardi & Lance Malone (Strip Club Owner & Lobbyist)",
+          "role": "Cooperating federal witnesses who pleaded guilty to bribing Las Vegas and San Diego local officials via straw donors",
+          "amount_note": "Convicted in related Nevada/California federal bribery proceedings",
+          "entity_type": "Convicted Private Bribe Payers"
+        }
+      ],
+      "oversight_findings": [
+        "U.S. Court of Appeals for the Ninth Circuit (United States v. Carona, No. 09-50235, 660 F.3d 360, 2011) affirmed Carona's witness-tampering conviction and 66-month sentence, upholding prosecutors' use of a cooperating witness with mock subpoenas to record Carona's obstruction.",
+        "U.S. Court of Appeals for the Ninth Circuit (United States v. Inzunza, No. 05-50902, 580 F.3d 894, 2009) affirmed Ralph Inzunza's extortion and wire-fraud convictions while affirming the district court's post-verdict relief for Michael Zucchet, after which DOJ dismissed all remaining counts against Zucchet.",
+        "Public outcry over Carona collecting a $215,000+ annual OCERS pension while serving a federal felony sentence exposed loopholes in California's 2005 elected-official pension forfeiture law (SB 115)."
+      ],
+      "agency_response": "Orange County appointed reform-focused Sheriff Sandra Hutchens in 2008 to overhaul reserve-deputy badge policies and CCW standards, and the Orange County Board of Supervisors created an Office of Independent Review. The City of San Diego strengthened its Ethics Commission enforcement authority and campaign-finance bundling/straw-donor rules following Strippergate.",
+      "reforms_status": "Enacted. California's Public Employees' Pension Reform Act (PEPRA, AB 340, 2012) expanded mandatory felony pension forfeiture (Gov. Code § 7522.72–7522.74) to all public officials and employees convicted of job-related felonies for service earned after the offense. Orange County reformed OCSD reserve-badge issuance and oversight, and San Diego expanded Ethics Commission audit powers.",
+      "sources": [
+        {
+          "title": "United States v. Michael Carona, No. 09-50235 (9th Cir. 2011 — Affirming Witness-Tampering Conviction & 66-Month Sentence)",
+          "publisher": "U.S. Court of Appeals for the Ninth Circuit (via Justia)",
+          "date": "2011-10-25",
+          "report_id": "09-50235",
+          "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/09-50235/09-50235-2011-10-25.html"
+        },
+        {
+          "title": "United States v. Ralph Inzunza & Michael Zucchet, No. 05-50902 (9th Cir. 2009 — Affirming Inzunza Conviction & Zucchet Acquittal/New Trial)",
+          "publisher": "U.S. Court of Appeals for the Ninth Circuit (via Justia)",
+          "date": "2009-09-01",
+          "report_id": "05-50902",
+          "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/05-50902/05-50902-2011-02-25.html"
+        },
+        {
+          "title": "United States v. Inzunza (FindLaw Full Appellate Text)",
+          "publisher": "U.S. Court of Appeals for the Ninth Circuit (via FindLaw)",
+          "date": "2009-09-01",
+          "report_id": "05-50902",
+          "url": "https://caselaw.findlaw.com/court/us-9th-circuit/1267166.html"
+        }
+      ]
+    },
+    {
+      "id": "ca-municipal-bankruptcies-stockton-sb-vallejo",
+      "title": "California Municipal Bankruptcy Wave: Vallejo, Stockton & San Bernardino Chapter 9 Fiscal Collapses (2008–2017)",
+      "short_title": "CA Municipal Bankruptcies (Stockton/SB/Vallejo)",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Structural Insolvency & Debt Restructuring",
+      "agency": "Cities of Vallejo (Solano County), Stockton (San Joaquin County) & San Bernardino (San Bernardino County)",
+      "amount_low_usd": 1200000000,
+      "amount_high_usd": 1700000000,
+      "amount_display": "$1.2B–$1.7B+ combined municipal debt & unfunded liabilities restructured across Vallejo (2008–11), Stockton (2012–15) & San Bernardino (2012–17)",
+      "amount_basis": "Federal Chapter 9 bankruptcy court filings, confirmed Plans of Adjustment, and LAO fiscal analyses of municipal bonds, pension obligation bonds (POBs), unfunded retiree-health (OPEB) liabilities, and CalPERS arrears",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2008–2017 (Vallejo 2008–2011; Stockton 2012–2015; San Bernardino 2012–2017)",
+      "era": "2010–2017",
+      "region": "Central Valley, Bay Area & Inland Empire (San Joaquin, Solano & San Bernardino Counties)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from San Diego's 2002–2006 pension crisis (sd-municipal-pension-crisis-enron-by-the-sea) and Orange County's 1994 bankruptcy (pre-2000); represents California's three historic 2008–2017 Chapter 9 city insolvencies.",
+      "source_dossier": "22_cities_counties_courts_hidden",
+      "summary": "Between 2008 and 2012, three major California cities—Vallejo (filed May 2008, exited Nov. 2011), Stockton (filed June 2012, exited Feb. 2015), and San Bernardino (filed Aug. 2012, exited June 2017)—filed for federal Chapter 9 municipal bankruptcy after years of retroactive public-safety pension enhancements (e.g., 3%-at-50), unfunded lifetime retiree healthcare (OPEB) promises, speculative downtown real-estate and arena bonds, and structural deficit budgeting collided with the 2008 housing crash. In Vallejo, public-safety labor costs consumed roughly three-quarters of the General Fund; after a landmark 2009 federal ruling (In re City of Vallejo, 408 B.R. 280) affirmed Chapter 9 eligibility and allowed rejection of collective bargaining agreements, Vallejo slashed retiree medical obligations and paid unsecured creditors 5–20 cents on the dollar while keeping CalPERS pensions intact. Stockton—then the largest U.S. municipal bankruptcy in history—entered Chapter 9 after borrowing $134.5M+ for a downtown arena/ballpark, office tower, and parking garages alongside $125M in pension obligation bonds and ~$417M in unfunded retiree medical liabilities. U.S. Bankruptcy Judge Christopher Klein ruled that CalPERS pensions could legally be impaired under federal bankruptcy supremacy despite state-law claims, yet confirmed Stockton's plan leaving CalPERS untouched while wiping out retiree healthcare (at ~1 cent on the dollar) and paying Franklin High Yield bondholders ~$4M on $35M in claims. San Bernardino—where city officials disclosed in 2012 that falsified budget documents had concealed structural deficits for 13 of the prior 16 years—emerged in 2017 after paying CalPERS in full (~$143M+ liability) while paying general unsecured creditors and $50M pension obligation bondholders just 1% on the dollar (Class 13).",
+      "where_money_went": [
+        {
+          "entity": "City of Stockton Capital Projects, Bond Insurers & CalPERS",
+          "role": "Speculative downtown waterfront arena/ballpark ($134.5M), office tower, $125M pension obligation bonds, and ~$417M unfunded retiree health; CalPERS paid in full while OPEB & unsecured bondholders took steep haircuts",
+          "amount_note": "~$700M–$1B+ total claims/liabilities addressed (excl. $1.6B hypothetical CalPERS termination lien); exited Chapter 9 Feb. 2015",
+          "entity_type": "Municipal Government / Creditors"
+        },
+        {
+          "entity": "City of San Bernardino Unsecured Creditors, POB Bondholders & CalPERS",
+          "role": "Decade of falsified balanced-budget reports led to cash insolvency; CalPERS paid in full while Class 13 unsecured creditors ($154M+ voting claims) and $50M POB holders received 1% recovery",
+          "amount_note": "~$492M–$500M+ restructured obligations; police/employee unions accepted 1% on $130M benefit-modification claims; exited Chapter 9 June 2017",
+          "entity_type": "Municipal Government / Creditors"
+        },
+        {
+          "entity": "City of Vallejo Labor/Retiree Obligations & Municipal Bondholders",
+          "role": "First modern CA city bankruptcy (May 2008–Nov. 2011); public-safety pay/benefits exceeded 74% of General Fund; restructured retiree medical & paid unsecured creditors 5–20%",
+          "amount_note": "~$200M+ unfunded OPEB & ~$53M+ bond/creditor debt adjusted; CalPERS pensions left unimpaired",
+          "entity_type": "Municipal Government / Creditors"
+        }
+      ],
+      "oversight_findings": [
+        "California Legislative Analyst's Office (LAO, 'Local Government Bankruptcy in California: Questions and Answers', Aug. 7, 2012) found that Vallejo, Stockton, and San Bernardino shared common fiscal drivers: steep housing-driven property-tax collapses combined with unsustainable long-term employee compensation, retiree health (OPEB), and redevelopment/capital debt.",
+        "In re City of Vallejo (408 B.R. 280, B.A.P. 9th Cir. 2009) and In re City of Stockton (478 B.R. 8; 493 B.R. 772, Bankr. E.D. Cal. 2012–2013) established national Chapter 9 precedents on municipal insolvency, good-faith negotiation, and federal bankruptcy supremacy over state-law pension and retiree-health contracts.",
+        "U.S. Bankruptcy Court confirmation order for San Bernardino (Case No. 6:12-bk-28006-MJ, Doc. 2164) documented 1% distributions on Class 13 general unsecured claims ($154M+ voting claims) and $130M in union benefit-modification claims after revelations of falsified city budgets across 13 of 16 prior years."
+      ],
+      "agency_response": "All three cities argued that severe Great Recession tax-base collapses—paired with rigid collective-bargaining and debt obligations—left Chapter 9 as the only viable path to preserve basic police, fire, and municipal services. Each city contended that impairing CalPERS would trigger prohibitive statutory termination penalties ($1.6B claimed in Stockton) and render police/fire recruitment impossible.",
+      "reforms_status": "Enacted. California passed AB 506 (2011), mandating a 60-to-90-day confidential neutral evaluation/mediation process (or a formal 'fiscal emergency' declaration) before any municipality can file Chapter 9; enacted PEPRA (AB 340, 2012) capping pension formulas for new hires; and created the State Auditor's Local High-Risk Dashboard (Gov. Code § 8546.10) to monitor cities' liquidity, pension burdens, and OPEB liabilities. GASB Statements 68 and 75 also forced cities to report net pension and OPEB liabilities directly on balance sheets.",
+      "sources": [
+        {
+          "title": "Local Government Bankruptcy in California: Questions and Answers",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2012-08-07",
+          "report_id": "LAO-2648",
+          "url": "https://lao.ca.gov/reports/2012/localgov/local-government-bankruptcy-080712.pdf"
+        },
+        {
+          "title": "In re City of Vallejo, 408 B.R. 280 (B.A.P. 9th Cir. 2009)",
+          "publisher": "U.S. Bankruptcy Appellate Panel for the Ninth Circuit (via Justia)",
+          "date": "2009-06-26",
+          "report_id": "408 B.R. 280",
+          "url": "https://law.justia.com/cases/federal/bap-9th-cir/2009/408-br-280.html"
+        },
+        {
+          "title": "In re City of Stockton, California, 478 B.R. 8 (Bankr. E.D. Cal. 2012)",
+          "publisher": "U.S. Bankruptcy Court / Ninth Circuit BAP (via Justia)",
+          "date": "2012-08-06",
+          "report_id": "478 B.R. 8",
+          "url": "https://law.justia.com/cases/federal/bap-9th-cir/2012/478-br-8.html"
+        },
+        {
+          "title": "In re City of San Bernardino, Case No. 6:12-bk-28006-MJ, Doc. 2164 — Order Confirming Third Amended Plan for the Adjustment of Debts",
+          "publisher": "U.S. Bankruptcy Court, Central District of California (via Federal Judicial Center)",
+          "date": "2016-07-29",
+          "report_id": "6:12-bk-28006-MJ",
+          "url": "https://www.fjc.gov/sites/default/files/2017/San%20Bernardino%2012-28006%20Doc%202164%20-%20Order%20Confirming%20Third%20Amended%20Plan_0.pdf"
+        },
+        {
+          "title": "San Bernardino's Exit from Municipal Bankruptcy (Inland Empire Outlook)",
+          "publisher": "Rose Institute of State and Local Government, Claremont McKenna College",
+          "date": "2023-11-01",
+          "report_id": "",
+          "url": "https://roseinstitute.org/wp-content/uploads/2023/11/IEO-Fall-2023_SB-Bankruptcy.pdf"
+        },
+        {
+          "title": "Cobb v. City of Stockton, No. 14-17269 (9th Cir. 2018)",
+          "publisher": "U.S. Court of Appeals for the Ninth Circuit (via Justia)",
+          "date": "2018-12-10",
+          "report_id": "14-17269",
+          "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/14-17269/14-17269-2018-12-10.html"
+        }
+      ]
+    },
+    {
+      "id": "slo-county-hill-dayspring-cannabis-bribery",
+      "title": "San Luis Obispo County Cannabis Licensing Bribery & Tax Fraud Scandal (Helios Dayspring & Late Supervisor Adam Hill, 2016–2022)",
+      "short_title": "SLO County Cannabis Bribery (Dayspring/Hill)",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Federal Bribery & Tax Fraud",
+      "agency": "San Luis Obispo County Board of Supervisors & City of Grover Beach (Attempted Bribe)",
+      "amount_low_usd": 3470793,
+      "amount_high_usd": 3570793,
+      "amount_display": "$3.47M+ confirmed ($32,000 cash/money-order bribes paid to late Supervisor Hill + $3,438,793 federal tax loss; plus $100,000 attempted bribe to Grover Beach mayor)",
+      "amount_basis": "DOJ USAO-CDCA plea agreement and May 27, 2022 federal sentencing order (PR #22-105) for Helios Raphael Dayspring",
+      "original_estimate_usd": null,
+      "recovered_usd": 3438793,
+      "timeframe": "2014–2019 misconduct; 2020 FBI raid & Supervisor Hill's death; 2021–2022 federal conviction & sentencing",
+      "era": "2018–2026",
+      "region": "Central Coast (San Luis Obispo County)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from Southern California local cannabis bribery cases (ca-local-cannabis-licensing-bribery-wave covering Adelanto, Baldwin Park, Compton & Commerce); documents Central Coast county-level cannabis bribery.",
+      "source_dossier": "22_cities_counties_courts_hidden",
+      "summary": "Following California's legalization of commercial cannabis under Proposition 64 (2016), San Luis Obispo County's dual-licensing land-use rules created acute pay-to-play vulnerability on the Central Coast. An FBI and IRS-CI investigation revealed that prominent SLO County cannabis operator Helios Raphael 'Bobby' Dayspring—who controlled numerous cultivation farms and dispensaries—paid $32,000 in cash and money-order bribes between fall 2016 and November 2019 to late San Luis Obispo County Third District Supervisor Adam Hill in exchange for favorable votes allowing Dayspring's farms to operate prior to final permitting approvals. Federal agents raided Hill's home and office in March 2020; Hill died by suicide in August 2020 without having been criminally charged. In July 2021, DOJ USAO-CDCA charged Dayspring with federal bribery and filing a false income tax return; he pleaded guilty in October 2021, admitting both the $32,000 in bribes to Hill and an unsuccessful September 2017 attempt to bribe the then-Mayor of Grover Beach with $100,000 for two dispensary licenses (which the mayor did not accept). Dayspring also admitted massively underreporting his 2014–2018 personal income—reporting $1,262,894 in 2018 when actual income exceeded $6.5 million—causing $3,438,793 in federal tax losses. On May 27, 2022, U.S. District Judge André Birotte Jr. sentenced Dayspring to 22 months in federal prison and confirmed his full payment of $3,438,793 in IRS restitution.",
+      "where_money_went": [
+        {
+          "entity": "Helios Raphael 'Bobby' Dayspring (SLO Cannabis Operator)",
+          "role": "Paid $32,000 in bribes for favorable county cannabis cultivation votes, attempted $100,000 bribe in Grover Beach, and evaded $3.438M in federal income taxes across 2014–2018",
+          "amount_note": "Sentenced May 27, 2022 to 22 months federal prison; paid $3,438,793 restitution to IRS",
+          "entity_type": "Convicted Private Business Owner"
+        },
+        {
+          "entity": "Late San Luis Obispo County Supervisor Adam Hill (District 3, Uncharged / Deceased)",
+          "role": "Recipient of $32,000 in cash and money-order bribes per Dayspring's federal plea agreement; died by suicide in August 2020 during FBI investigation before any charges were filed",
+          "amount_note": "$32,000 in cash and money orders (fall 2016–Nov. 2019)",
+          "entity_type": "Deceased Former Elected Official (Uncharged)"
+        }
+      ],
+      "oversight_findings": [
+        "DOJ USAO-CDCA (PR #22-105, May 27, 2022) documented that Dayspring paid $32,000 in bribes to a county supervisor to secure interim operating ordinances for unpermitted cannabis farms and underreported millions in cannabis-empire profits.",
+        "Prosecutors noted in sentencing filings that despite Dayspring's cooperation claims—including wearing a wire in a meeting with another local official—the recording captured 'nothing criminal' and produced no additional prosecutions.",
+        "The case mirrored Southern California's cannabis bribery wave (Adelanto, Baldwin Park, Compton), illustrating how California's Prop 64 local-veto licensing structure concentrated discretionary land-use power in individual county supervisors and councilmembers."
+      ],
+      "agency_response": "San Luis Obispo County cooperated with the FBI investigation, tightened cannabis land-use permitting compliance, and emphasized that Supervisor Hill died before any criminal adjudication. The then-Mayor of Grover Beach did not respond to or accept Dayspring's September 2017 $100,000 dinner-meeting bribe offer.",
+      "reforms_status": "Partially reformed. San Luis Obispo County revised its cannabis land-use and cultivation permit review procedures and ethics disclosures, while California's SB 1439 (2022, Levine Act expansion) tightened contribution-disqualification rules for county supervisors and city councilmembers voting on land-use permits starting January 2023.",
+      "sources": [
+        {
+          "title": "San Luis Obispo Man Sentenced to Nearly 2 Years in Federal Prison for Bribing County Supervisor and Filing False Income Tax Returns",
+          "publisher": "DOJ USAO-CDCA",
+          "date": "2022-05-27",
+          "report_id": "22-105",
+          "url": "https://www.justice.gov/usao-cdca/pr/san-luis-obispo-man-sentenced-nearly-2-years-federal-prison-bribing-county-supervisor"
+        },
+        {
+          "title": "San Luis Obispo Man Agrees to Plead Guilty to Bribing County Supervisor to Vote on Issues Affecting His Cannabis Businesses",
+          "publisher": "DOJ USAO-CDCA",
+          "date": "2021-07-28",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/san-luis-obispo-man-agrees-plead-guilty-bribing-county-supervisor-vote-issues-affecting"
+        },
+        {
+          "title": "'Cannabis King' Sentenced to 22 Months in Prison for Bribing San Luis Obispo Politician",
+          "publisher": "Los Angeles Times",
+          "date": "2022-05-27",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2022-05-27/cannabis-king-sentenced-to-22-months-in-prison-for-bribing-san-luis-obi"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [
+    {
+      "id": "CA-CORR-MUNI-01",
+      "name": "Rodrigo Santos, Bernard 'Bernie' Curran, Cyril Yu & Rodolfo 'Rudy' Pada (SF DBI Permit Ring)",
+      "role": "Former SF Building Inspection Commission President (Santos), Senior Building Inspector (Curran) & DBI Plan Checkers (Yu, Pada)",
+      "party": "Nonpartisan / Appointed",
+      "jurisdiction": "City and County of San Francisco / Federal (U.S. District Court, Northern District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted (Santos: guilty plea Jan. 2023, sentenced Aug. 25, 2023 to 30 mos federal prison + $1.425M SF civil settlement June 2025; Curran: sentenced July 17, 2023 to 1 yr + 1 day; Yu: sentenced June 28, 2024 to 1 yr + 1 day; Pada: sentenced Feb. 27, 2026 to 1 yr + 1 day)",
+      "amount_usd": 3100000,
+      "amount_display": "$3.1M+ fraud, settlements & restitution ($1.6M Santos thefts / $1.425M SF civil settlement; $85K Pada loan; $9,600 Curran charitable gratuities + $1.7M cooperator Walter Wong settlement)",
+      "date": "2023-08-25",
+      "era": "2018–2026",
+      "summary": "Core federal prosecutions in San Francisco's Department of Building Inspection permit-expediting and inspection bribery ring (distinct from Mohammed Nuru/SFPW and Harlan Kelly/SFPUC). Former BIC President Rodrigo Santos stole ~$1.6M from clients and his engineering partner, altered checks made out to 'DBI' to read 'RoDBIgo Santos,' and steered client donations to Senior Inspector Bernie Curran for off-district approvals. DBI plan checkers Cyril Yu and Rudy Pada were separately convicted of honest-services wire fraud conspiracy for accepting cash, meals, and an $85,000 disguised interest-free loan from SIA Consulting executives in exchange for expedited permits.",
+      "money_flow": "Property owners & SIA Consulting executives -> Altered 'RoDBIgo Santos' checks (~$775K) + charitable checks to Curran's nonprofit ($9,600) + $85K interest-free loan to Pada & cash/meals to Yu -> Expedited SF DBI plan checks and off-district inspection sign-offs.",
+      "sources": [
+        {
+          "title": "Former San Francisco Building Inspection Commission President Pleads Guilty to Multiple Fraud Schemes",
+          "publisher": "DOJ USAO-NDCA",
+          "date": "2023-01-13",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/former-san-francisco-building-inspection-commission-president-pleads-guilty-multiple"
+        },
+        {
+          "title": "Former San Francisco Senior Building Inspector Sentenced to Prison Term for Accepting Illegal Gratuities",
+          "publisher": "DOJ USAO-NDCA",
+          "date": "2023-07-17",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-ndca/pr/former-san-francisco-senior-building-inspector-sentenced-prison-term-accepting-illegal"
+        },
+        {
+          "title": "City Attorney Secures $1.425 Million From Engineer Rodrigo Santos for Fraud Scheme",
+          "publisher": "San Francisco City Attorney's Office (SF.gov)",
+          "date": "2025-07-24",
+          "report_id": "CGC-18-569923",
+          "url": "https://www.sf.gov/news-city-attorney-secures-1425-million-from-engineer-rodrigo-santos-for-fraud-scheme"
+        },
+        {
+          "title": "Former San Francisco Building Inspector Gets One-Year Sentence in Bribery Case (Rudy Pada)",
+          "publisher": "Courthouse News Service",
+          "date": "2026-02-27",
+          "report_id": "",
+          "url": "https://www.courthousenews.com/former-san-francisco-building-inspector-gets-one-year-sentence-in-bribery-case/"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-MUNI-02",
+      "name": "Laurie Smith, Rick Sung & James Jensen (Santa Clara County Sheriff CCW Bribery Ring)",
+      "role": "Former Santa Clara County Sheriff (Smith), Undersheriff (Sung) & Sheriff's Captain (Jensen)",
+      "party": "Nonpartisan / Local Elected",
+      "jurisdiction": "Santa Clara County / California Superior Court & Court of Appeal",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted (Smith: civil grand jury removal conviction Nov. 3, 2022 on 6 misconduct counts, affirmed March 15, 2024, never criminally charged; Jensen: jury conviction July 17, 2024 on felony bribery/conspiracy, sentenced Dec. 2024 to 10 mos jail; Sung: guilty plea Sept. 21, 2026 to 2 felony bribery counts, permanently surrendered peace officer certification + 400 hrs community service; Harpaul Nahal & Thomas Moyer acquitted; Harpreet Chadha dismissed)",
+      "amount_usd": 170000,
+      "amount_display": "$121K–$170K+ solicited/paid ($90K AS Solution donation scheme, ~$70K in 200 Apple iPads, ~$6K Sharks luxury suite)",
+      "date": "2026-09-21",
+      "era": "2018–2026",
+      "summary": "Eight-year Santa Clara County DA investigation and Civil Grand Jury removal trial exposing a pay-to-play Concealed Carry Weapons (CCW) permit scheme inside the Santa Clara County Sheriff's Office. Sheriff Laurie Smith was convicted on all six civil corruption/willful-misconduct counts in Nov. 2022 (resigning three days earlier); Capt. James Jensen was convicted by a jury in July 2024 for conspiring with AS Solution Inc. on a $90,000 donation-for-permits scheme; and Undersheriff Rick Sung pleaded guilty on Sept. 21, 2026 to two felony bribery counts involving 200 Apple iPads and San Jose Sharks suite tickets. Co-defendants Harpaul Nahal (2024) and Apple security chief Thomas Moyer (2025) were acquitted, and Harpreet Chadha's charge was dismissed in Sept. 2026.",
+      "money_flow": "AS Solution Inc. ($45K paid + $45K planned to pro-Smith IE committee/advisory board) & solicited Apple iPads (200 units) + SAP Center Sharks luxury suite tickets -> Sheriff's Office command staff (Sung, Jensen, Smith) -> Expedited CCW gun permits for politically connected donors while public applications went ignored.",
+      "sources": [
+        {
+          "title": "Former Santa Clara County Undersheriff Rick Sung Convicted of Felony Bribery",
+          "publisher": "Santa Clara County Office of the District Attorney",
+          "date": "2026-09-21",
+          "report_id": "",
+          "url": "https://da.santaclaracounty.gov/former-santa-clara-county-undersheriff-rick-sung-convicted-felony-bribery"
+        },
+        {
+          "title": "Former Sheriff's Captain Guilty in Gun Permit Bribery Scheme",
+          "publisher": "Santa Clara County Office of the District Attorney",
+          "date": "2024-07-17",
+          "report_id": "",
+          "url": "https://da.santaclaracounty.gov/former-sheriffs-captain-guilty-gun-permit-bribery-scheme"
+        },
+        {
+          "title": "People v. Laurie Smith (Cal. Ct. App., 6th Dist., Case No. H050653)",
+          "publisher": "California Court of Appeal (via Justia)",
+          "date": "2024-03-15",
+          "report_id": "H050653",
+          "url": "https://law.justia.com/cases/california/court-of-appeal/2024/h050653.html"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-MUNI-03",
+      "name": "Steve Pougnet (Former Mayor of Palm Springs)",
+      "role": "Former Mayor of Palm Springs (2007–2015)",
+      "party": "Democrat",
+      "jurisdiction": "City of Palm Springs / Riverside County Superior Court",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted (Entered open plea May 14, 2025 to 17 felony counts of bribery/conspiracy/conflict-of-interest & 3 felony perjury no-contest counts; sentenced July 2, 2025 to 2 yrs probation & $325,000 fine/repayment to City; co-defendant Richard Meaney pleaded guilty March 2023 to 1 misdemeanor; developer John Wessman acquitted by jury on all 10 counts June 16, 2025)",
+      "amount_usd": 375000,
+      "amount_display": "Up to $375,000 in sham consulting bribes ($325,000 court-ordered fine/repayment to City of Palm Springs)",
+      "date": "2025-07-02",
+      "era": "2018–2026",
+      "summary": "Former two-term Palm Springs Mayor Steve Pougnet admitted to 20 felony counts (17 guilty, 3 no contest) in May 2025 for accepting hundreds of thousands of dollars in disguised 'consulting' payments between 2012 and 2014 while voting on major downtown Palm Springs redevelopment deals including Desert Fashion Plaza and the Kimpton Rowan Hotel. Over Riverside County DA objections, a Superior Court judge sentenced Pougnet on July 2, 2025 to two years of probation and a $325,000 repayment to the city. Co-defendant developer Richard Meaney pleaded guilty in 2023 to a single misdemeanor conflict-of-interest count, while developer John Wessman was acquitted by a jury on all 10 charges on June 16, 2025.",
+      "money_flow": "Developer-linked accounts (Richard Meaney's Union Abbey Co.) -> Sham 'consulting' payments (alleged up to $375,000, 2012–2014) -> Mayor Steve Pougnet -> Favorable City Council votes on downtown Palm Springs redevelopment projects.",
+      "sources": [
+        {
+          "title": "Former Palm Springs Mayor Pleads Guilty in Bribery Case",
+          "publisher": "The Palm Springs Post",
+          "date": "2025-05-14",
+          "report_id": "",
+          "url": "https://thepalmspringspost.com/former-palm-springs-mayor-pleads-guilty-in-bribery-case/"
+        },
+        {
+          "title": "Former Palm Springs Mayor Receives Probation, $325,000 Fine for Bribery",
+          "publisher": "The Palm Springs Post",
+          "date": "2025-07-02",
+          "report_id": "",
+          "url": "https://thepalmspringspost.com/former-palm-springs-mayor-receives-probation-325000-fine-for-bribery/"
+        },
+        {
+          "title": "Developer John Wessman Found Not Guilty in Bribery Case Involving Former Palm Springs Mayor",
+          "publisher": "The Palm Springs Post",
+          "date": "2025-06-16",
+          "report_id": "",
+          "url": "https://thepalmspringspost.com/developer-john-wessman-found-not-guilty-in-bribery-case-involving-former-palm-springs-mayor/"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-MUNI-04",
+      "name": "Michael 'Mike' Carona",
+      "role": "Former Orange County Sheriff-Coroner (1999–2008)",
+      "party": "Republican",
+      "jurisdiction": "Orange County / Federal (U.S. District Court, Central District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted (Jury verdict Jan. 16, 2009: guilty of 1 felony count of witness tampering, acquitted of mail fraud, conspiracy & second witness-tampering count; sentenced April 27, 2009 to 66 months federal prison; affirmed by Ninth Circuit 2011; released 2015)",
+      "amount_usd": 350000,
+      "amount_display": "$350,000+ in alleged cash/gifts at issue in grand jury probe (convicted solely of witness tampering; 66 mos federal prison)",
+      "date": "2009-04-27",
+      "era": "2000–2009",
+      "summary": "Former three-term Orange County Sheriff Mike Carona resigned in January 2008 following a federal corruption indictment alleging he traded assistant-sheriff badges and favors for cash and gifts from donors including Donald Haidl. On January 16, 2009, a federal jury acquitted Carona of conspiracy and mail-fraud bribery counts but convicted him of felony witness tampering for urging Haidl during secretly recorded conversations to lie to a federal grand jury and fabricate a loan story. Sentenced to 66 months in federal prison (affirmed by the Ninth Circuit in 2011), Carona's continued receipt of a $215,000+ annual county pension spurred California's 2012 PEPRA felony pension-forfeiture reforms.",
+      "money_flow": "Donor Donald Haidl & associates -> Alleged cash, gifts & campaign funds ($350K+ investigated by federal grand jury; acquitted on fraud/conspiracy) -> Recorded obstruction directing Haidl to fabricate loan testimony -> 66-month federal witness-tampering sentence.",
+      "sources": [
+        {
+          "title": "United States v. Michael Carona, No. 09-50235 (9th Cir. 2011)",
+          "publisher": "U.S. Court of Appeals for the Ninth Circuit (via Justia)",
+          "date": "2011-10-25",
+          "report_id": "09-50235",
+          "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/09-50235/09-50235-2011-10-25.html"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-MUNI-05",
+      "name": "Ralph Inzunza (San Diego 'Strippergate')",
+      "role": "Former San Diego City Councilmember (District 8, 2001–2005)",
+      "party": "Democrat",
+      "jurisdiction": "City of San Diego / Federal (U.S. District Court, Southern District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted (Jury verdict July 2005 on Hobbs Act extortion, wire fraud & conspiracy; sentenced to 21 months federal prison; affirmed by Ninth Circuit Sept. 1, 2009; co-defendant Michael Zucchet acquitted on 7 counts & remaining 2 counts dismissed by DOJ in 2009; Charles Lewis died 2004 before trial)",
+      "amount_usd": 31000,
+      "amount_display": "$31,000+ in disguised straw campaign contributions (21 months federal prison)",
+      "date": "2009-09-01",
+      "era": "2000–2009",
+      "summary": "In San Diego's 'Strippergate' federal bribery prosecution, City Councilmember Ralph Inzunza was convicted by a jury in July 2005 of Hobbs Act extortion, wire fraud, and conspiracy for accepting disguised straw campaign contributions orchestrated by Cheetahs strip club owner Michael Galardi and lobbyist Lance Malone in exchange for official efforts to repeal San Diego's 'no-touch' adult-entertainment ordinance. Sentenced to 21 months in federal prison (affirmed by the Ninth Circuit in United States v. Inzunza, 2009). Co-defendant Councilmember Michael Zucchet was acquitted by the trial judge on seven counts and had the remaining two counts dismissed by prosecutors in 2009.",
+      "money_flow": "Cheetahs strip club owner Michael Galardi -> Lobbyist Lance Malone & straw donors ($31,000+ disguised campaign contributions) -> San Diego Councilmember Ralph Inzunza -> Official legislative push to repeal city 'no-touch' ordinance.",
+      "sources": [
+        {
+          "title": "United States v. Ralph Inzunza & Michael Zucchet, No. 05-50902 (9th Cir. 2009)",
+          "publisher": "U.S. Court of Appeals for the Ninth Circuit (via Justia)",
+          "date": "2009-09-01",
+          "report_id": "05-50902",
+          "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/05-50902/05-50902-2011-02-25.html"
+        },
+        {
+          "title": "United States v. Inzunza (FindLaw Full Appellate Text)",
+          "publisher": "U.S. Court of Appeals for the Ninth Circuit (via FindLaw)",
+          "date": "2009-09-01",
+          "report_id": "05-50902",
+          "url": "https://caselaw.findlaw.com/court/us-9th-circuit/1267166.html"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-MUNI-06",
+      "name": "Helios Raphael 'Bobby' Dayspring (SLO County Cannabis Bribery)",
+      "role": "San Luis Obispo County Cannabis Cultivation & Dispensary Owner",
+      "party": "Private Contractor",
+      "jurisdiction": "San Luis Obispo County / Federal (U.S. District Court, Central District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted (Guilty plea Oct. 2021 to 1 count federal bribery & 1 count false income tax return; sentenced May 27, 2022 to 22 months federal prison & paid $3,438,793 IRS restitution; late Supervisor Adam Hill died by suicide Aug. 2020 uncharged)",
+      "amount_usd": 3470793,
+      "amount_display": "$3,470,793 ($32,000 bribes paid to late SLO Supervisor Adam Hill + $3,438,793 IRS tax loss; plus $100,000 attempted bribe in Grover Beach)",
+      "date": "2022-05-27",
+      "era": "2018–2026",
+      "summary": "Central Coast cannabis mogul Helios Dayspring pleaded guilty in October 2021 to paying $32,000 in cash and money-order bribes (2016–2019) to late San Luis Obispo County Supervisor Adam Hill in exchange for votes allowing Dayspring's cannabis farms to operate before receiving final permits, attempting a $100,000 bribe of Grover Beach's then-mayor (unaccepted), and evading $3,438,793 in federal income taxes from 2014 to 2018. Sentenced May 27, 2022 to 22 months in federal prison and ordered to pay $3,438,793 in IRS restitution.",
+      "money_flow": "Dayspring SLO cannabis farms & dispensaries -> $32,000 cash & money orders (2016–2019) to late Supervisor Adam Hill + $3,438,793 unreported federal tax liability -> County Board votes allowing interim cannabis operations prior to final permits.",
+      "sources": [
+        {
+          "title": "San Luis Obispo Man Sentenced to Nearly 2 Years in Federal Prison for Bribing County Supervisor and Filing False Income Tax Returns",
+          "publisher": "DOJ USAO-CDCA",
+          "date": "2022-05-27",
+          "report_id": "22-105",
+          "url": "https://www.justice.gov/usao-cdca/pr/san-luis-obispo-man-sentenced-nearly-2-years-federal-prison-bribing-county-supervisor"
+        },
+        {
+          "title": "San Luis Obispo Man Agrees to Plead Guilty to Bribing County Supervisor to Vote on Issues Affecting His Cannabis Businesses",
+          "publisher": "DOJ USAO-CDCA",
+          "date": "2021-07-28",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/san-luis-obispo-man-agrees-plead-guilty-bribing-county-supervisor-vote-issues-affecting"
+        },
+        {
+          "title": "'Cannabis King' Sentenced to 22 Months in Prison for Bribing San Luis Obispo Politician",
+          "publisher": "Los Angeles Times",
+          "date": "2022-05-27",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2022-05-27/cannabis-king-sentenced-to-22-months-in-prison-for-bribing-san-luis-obi"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Former San Francisco Building Inspection Commission President Pleads Guilty to Multiple Fraud Schemes, Providing False Documents to FBI, and Tax Evasion",
+      "publisher": "DOJ USAO-NDCA",
+      "date": "2023-01-13",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-ndca/pr/former-san-francisco-building-inspection-commission-president-pleads-guilty-multiple"
+    },
+    {
+      "title": "Former San Francisco Senior Building Inspector Sentenced to Prison Term for Accepting Illegal Gratuities",
+      "publisher": "DOJ USAO-NDCA",
+      "date": "2023-07-17",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-ndca/pr/former-san-francisco-senior-building-inspector-sentenced-prison-term-accepting-illegal"
+    },
+    {
+      "title": "City Attorney Statement on Rodrigo Santos Sentencing (30 Months Federal Prison)",
+      "publisher": "San Francisco City Attorney's Office (SF.gov)",
+      "date": "2023-08-25",
+      "report_id": "",
+      "url": "https://www.sf.gov/news-city-attorney-statement-on-rodrigo-santos-sentencing"
+    },
+    {
+      "title": "City Attorney Secures $1.425 Million From Engineer Rodrigo Santos for Fraud Scheme",
+      "publisher": "San Francisco City Attorney's Office (SF.gov)",
+      "date": "2025-07-24",
+      "report_id": "CGC-18-569923",
+      "url": "https://www.sf.gov/news-city-attorney-secures-1425-million-from-engineer-rodrigo-santos-for-fraud-scheme"
+    },
+    {
+      "title": "Two Former San Francisco Department of Building Inspection Engineers Charged with Honest Services Wire Fraud Conspiracy (Rudy Pada & Cyril Yu)",
+      "publisher": "DOJ USAO-NDCA",
+      "date": "2023-11-03",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-ndca/pr/two-former-san-francisco-department-building-inspection-engineers-charged-honest"
+    },
+    {
+      "title": "Three Construction Planning Firm Executives Charged With Bribing San Francisco Dept. of Building Inspection Employees",
+      "publisher": "DOJ USAO-NDCA",
+      "date": "2023-11-13",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-ndca/pr/three-construction-planning-firm-executives-charged-bribing-san-francisco-dept"
+    },
+    {
+      "title": "Former San Francisco Department of Building Inspection Engineer Pleads Guilty to Honest Services Wire Fraud Conspiracy (Rodolfo 'Rudy' Pada)",
+      "publisher": "DOJ USAO-NDCA",
+      "date": "2023-12-08",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-ndca/pr/former-san-francisco-department-building-inspection-engineer-pleads-guilty-honest"
+    },
+    {
+      "title": "Former San Francisco Building Inspector Sentenced in Bribery Case (Cyril Yu)",
+      "publisher": "Courthouse News Service",
+      "date": "2024-06-28",
+      "report_id": "",
+      "url": "https://www.courthousenews.com/former-san-francisco-building-inspector-sentenced-in-bribery-case/"
+    },
+    {
+      "title": "Former San Francisco Building Inspector Gets One-Year Sentence in Bribery Case (Rudy Pada)",
+      "publisher": "Courthouse News Service",
+      "date": "2026-02-27",
+      "report_id": "",
+      "url": "https://www.courthousenews.com/former-san-francisco-building-inspector-gets-one-year-sentence-in-bribery-case/"
+    },
+    {
+      "title": "Public Integrity Review: Preliminary Assessment of DBI Permitting and Inspections",
+      "publisher": "San Francisco Office of the Controller",
+      "date": "2021-09-16",
+      "report_id": "",
+      "url": "https://sfcontroller.org/sites/default/files/Documents/Auditing/Public%20Integrity%20Deliverable%20%20DBI%20Permitting%20%20Inspections%20-%2009-16-21.pdf"
+    },
+    {
+      "title": "Public Integrity Reviews: 2024 Update — Implementation Status of Recommendations",
+      "publisher": "San Francisco Office of the Controller",
+      "date": "2024-08-01",
+      "report_id": "",
+      "url": "https://www.sf.gov/sites/default/files/2024-08/2024%20Public%20Integrity%20Recommendation%20Implementation%20Status%2008.01.24%20FINAL.pdf"
+    },
+    {
+      "title": "Public Integrity Reviews: 2026 Status Update Report",
+      "publisher": "San Francisco Office of the Controller & City Attorney",
+      "date": "2026-09-16",
+      "report_id": "",
+      "url": "https://media.api.sf.gov/documents/Public_Integrity_Assessment_-_2026_Status_Update_Report_09.16.2026.pdf"
+    },
+    {
+      "title": "Report on Gift Laws: Gifts to Individuals (Walter Wong $1.45M Disgorgement & $317K Penalties)",
+      "publisher": "San Francisco Ethics Commission",
+      "date": "2021-08-03",
+      "report_id": "",
+      "url": "https://sfethics.org/ethics/2021/08/report-on-gift-laws-gifts-to-individuals.html"
+    },
+    {
+      "title": "City Attorney Blocks Nuru-Linked Companies From Receiving City Contracts (Walter Wong $1.7M Settlement & 5-Year Debarment)",
+      "publisher": "San Francisco City Attorney's Office (SF.gov)",
+      "date": "2023-03-24",
+      "report_id": "",
+      "url": "https://www.sf.gov/news-city-attorney-blocks-nuru-linked-companies-from-receiving-city-contracts"
+    },
+    {
+      "title": "Former Santa Clara County Undersheriff Rick Sung Convicted of Felony Bribery",
+      "publisher": "Santa Clara County Office of the District Attorney",
+      "date": "2026-09-21",
+      "report_id": "",
+      "url": "https://da.santaclaracounty.gov/former-santa-clara-county-undersheriff-rick-sung-convicted-felony-bribery"
+    },
+    {
+      "title": "Former Sheriff's Captain Guilty in Gun Permit Bribery Scheme (James Jensen)",
+      "publisher": "Santa Clara County Office of the District Attorney",
+      "date": "2024-07-17",
+      "report_id": "",
+      "url": "https://da.santaclaracounty.gov/former-sheriffs-captain-guilty-gun-permit-bribery-scheme"
+    },
+    {
+      "title": "District Attorney Brooke Jenkins Announces Former Santa Clara County Sheriff Laurie Smith Found Guilty on All Counts in 'Impeachment' Trial",
+      "publisher": "San Francisco District Attorney's Office",
+      "date": "2022-11-04",
+      "report_id": "",
+      "url": "https://sfdistrictattorney.org/district-attorney-brooke-jenkins-announces-former-santa-clara-county-sheriff-laurie-smith-found-guilty-on-all-counts-in-impeachment-trial/"
+    },
+    {
+      "title": "People v. Laurie Smith (Cal. Ct. App., 6th Dist., Case No. H050653)",
+      "publisher": "California Court of Appeal (via Justia)",
+      "date": "2024-03-15",
+      "report_id": "H050653",
+      "url": "https://law.justia.com/cases/california/court-of-appeal/2024/h050653.html"
+    },
+    {
+      "title": "Former Santa Clara County Undersheriff Pleads Guilty in Gun Permit Bribery Scheme",
+      "publisher": "Los Angeles Times",
+      "date": "2026-09-22",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2026-09-22/undersheriff-guilty-gun-permit-bribery-scheme"
+    },
+    {
+      "title": "Former Santa Clara County Undersheriff Pleads Guilty to Felony Bribery",
+      "publisher": "Mountain View Voice",
+      "date": "2026-09-28",
+      "report_id": "",
+      "url": "https://www.mv-voice.com/courts/2026/09/28/former-santa-clara-county-undersheriff-pleads-guilty-to-felony-bribery/"
+    },
+    {
+      "title": "Former Palm Springs Mayor Pleads Guilty in Bribery Case",
+      "publisher": "The Palm Springs Post",
+      "date": "2025-05-14",
+      "report_id": "",
+      "url": "https://thepalmspringspost.com/former-palm-springs-mayor-pleads-guilty-in-bribery-case/"
+    },
+    {
+      "title": "Developer John Wessman Found Not Guilty in Bribery Case Involving Former Palm Springs Mayor",
+      "publisher": "The Palm Springs Post",
+      "date": "2025-06-16",
+      "report_id": "",
+      "url": "https://thepalmspringspost.com/developer-john-wessman-found-not-guilty-in-bribery-case-involving-former-palm-springs-mayor/"
+    },
+    {
+      "title": "Former Palm Springs Mayor Receives Probation, $325,000 Fine for Bribery",
+      "publisher": "The Palm Springs Post",
+      "date": "2025-07-02",
+      "report_id": "",
+      "url": "https://thepalmspringspost.com/former-palm-springs-mayor-receives-probation-325000-fine-for-bribery/"
+    },
+    {
+      "title": "Plea Deal in Alleged Bribery Case Involving Mall Site, Former Mayor (Richard Meaney)",
+      "publisher": "The Palm Springs Post",
+      "date": "2023-04-11",
+      "report_id": "",
+      "url": "https://thepalmspringspost.com/plea-deal-in-alleged-bribery-case-involving-mall-site-former-mayor-appears-to-have-been-reached/"
+    },
+    {
+      "title": "United States v. Michael Carona, No. 09-50235 (9th Cir. 2011)",
+      "publisher": "U.S. Court of Appeals for the Ninth Circuit (via Justia)",
+      "date": "2011-10-25",
+      "report_id": "09-50235",
+      "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/09-50235/09-50235-2011-10-25.html"
+    },
+    {
+      "title": "United States v. Ralph Inzunza & Michael Zucchet, No. 05-50902 (9th Cir. 2009)",
+      "publisher": "U.S. Court of Appeals for the Ninth Circuit (via Justia)",
+      "date": "2009-09-01",
+      "report_id": "05-50902",
+      "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/05-50902/05-50902-2011-02-25.html"
+    },
+    {
+      "title": "United States v. Inzunza (FindLaw Full Appellate Text)",
+      "publisher": "U.S. Court of Appeals for the Ninth Circuit (via FindLaw)",
+      "date": "2009-09-01",
+      "report_id": "05-50902",
+      "url": "https://caselaw.findlaw.com/court/us-9th-circuit/1267166.html"
+    },
+    {
+      "title": "Local Government Bankruptcy in California: Questions and Answers",
+      "publisher": "California Legislative Analyst's Office (LAO)",
+      "date": "2012-08-07",
+      "report_id": "LAO-2648",
+      "url": "https://lao.ca.gov/reports/2012/localgov/local-government-bankruptcy-080712.pdf"
+    },
+    {
+      "title": "In re City of Vallejo, 408 B.R. 280 (B.A.P. 9th Cir. 2009)",
+      "publisher": "U.S. Bankruptcy Appellate Panel for the Ninth Circuit (via Justia)",
+      "date": "2009-06-26",
+      "report_id": "408 B.R. 280",
+      "url": "https://law.justia.com/cases/federal/bap-9th-cir/2009/408-br-280.html"
+    },
+    {
+      "title": "In re City of Stockton, California, 478 B.R. 8 (Bankr. E.D. Cal. 2012)",
+      "publisher": "U.S. Bankruptcy Court / Ninth Circuit BAP (via Justia)",
+      "date": "2012-08-06",
+      "report_id": "478 B.R. 8",
+      "url": "https://law.justia.com/cases/federal/bap-9th-cir/2012/478-br-8.html"
+    },
+    {
+      "title": "In re City of San Bernardino, Case No. 6:12-bk-28006-MJ, Doc. 2164 — Order Confirming Third Amended Plan for the Adjustment of Debts",
+      "publisher": "U.S. Bankruptcy Court, Central District of California (via Federal Judicial Center)",
+      "date": "2016-07-29",
+      "report_id": "6:12-bk-28006-MJ",
+      "url": "https://www.fjc.gov/sites/default/files/2017/San%20Bernardino%2012-28006%20Doc%202164%20-%20Order%20Confirming%20Third%20Amended%20Plan_0.pdf"
+    },
+    {
+      "title": "San Bernardino's Exit from Municipal Bankruptcy (Inland Empire Outlook)",
+      "publisher": "Rose Institute of State and Local Government, Claremont McKenna College",
+      "date": "2023-11-01",
+      "report_id": "",
+      "url": "https://roseinstitute.org/wp-content/uploads/2023/11/IEO-Fall-2023_SB-Bankruptcy.pdf"
+    },
+    {
+      "title": "Cobb v. City of Stockton, No. 14-17269 (9th Cir. 2018)",
+      "publisher": "U.S. Court of Appeals for the Ninth Circuit (via Justia)",
+      "date": "2018-12-10",
+      "report_id": "14-17269",
+      "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/14-17269/14-17269-2018-12-10.html"
+    },
+    {
+      "title": "San Luis Obispo Man Sentenced to Nearly 2 Years in Federal Prison for Bribing County Supervisor and Filing False Income Tax Returns",
+      "publisher": "DOJ USAO-CDCA",
+      "date": "2022-05-27",
+      "report_id": "22-105",
+      "url": "https://www.justice.gov/usao-cdca/pr/san-luis-obispo-man-sentenced-nearly-2-years-federal-prison-bribing-county-supervisor"
+    },
+    {
+      "title": "San Luis Obispo Man Agrees to Plead Guilty to Bribing County Supervisor to Vote on Issues Affecting His Cannabis Businesses",
+      "publisher": "DOJ USAO-CDCA",
+      "date": "2021-07-28",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/san-luis-obispo-man-agrees-plead-guilty-bribing-county-supervisor-vote-issues-affecting"
+    },
+    {
+      "title": "'Cannabis King' Sentenced to 22 Months in Prison for Bribing San Luis Obispo Politician",
+      "publisher": "Los Angeles Times",
+      "date": "2022-05-27",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2022-05-27/cannabis-king-sentenced-to-22-months-in-prison-for-bribing-san-luis-obi"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_dataset.py — Repeatable Data Synthesis & Integrity Pipeline
-for the California Public Spending Audit interactive website (Phase 1 + Phase 2 + Phase 3 + Phase 4 + Phase 5 + Phase 6).
+for the California Public Spending Audit interactive website (Phase 1 + Phase 2 + Phase 3 + Phase 4 + Phase 5 + Phase 6 + Phase 7).
 
 Reads:
   - research/01_verified_fraud.json
@@ -21,6 +21,10 @@ Reads:
   - research/16_forensic_deep_blindspots.json
   - research/17_climate_wildfire_cannabis_hidden.json
   - research/18_courts_housing_ports_hidden.json
+  - research/19_ports_airports_transit_tax_hidden.json
+  - research/20_uc_csu_calvet_parks_hidden.json
+  - research/21_foster_childcare_cps_ag_hidden.json
+  - research/22_cities_counties_courts_hidden.json
   - data/budget_context.json
 
 Produces:
@@ -61,6 +65,10 @@ PHASE5_INFRA_PATH = RESEARCH_DIR / "15_caltrans_ladwp_districts_hidden.json"
 FORENSIC_BLINDSPOTS_PATH = RESEARCH_DIR / "16_forensic_deep_blindspots.json"
 PHASE6_CLIMATE_PATH = RESEARCH_DIR / "17_climate_wildfire_cannabis_hidden.json"
 PHASE6_LOCAL_PATH = RESEARCH_DIR / "18_courts_housing_ports_hidden.json"
+PHASE7_PORTS_PATH = RESEARCH_DIR / "19_ports_airports_transit_tax_hidden.json"
+PHASE7_UNI_PATH = RESEARCH_DIR / "20_uc_csu_calvet_parks_hidden.json"
+PHASE7_WELF_PATH = RESEARCH_DIR / "21_foster_childcare_cps_ag_hidden.json"
+PHASE7_MUNI_PATH = RESEARCH_DIR / "22_cities_counties_courts_hidden.json"
 BUDGET_PATH = DATA_DIR / "budget_context.json"
 
 OUT_JSON = OUT_DIR / "audit-dataset.json"
@@ -1019,6 +1027,10 @@ def build_cases(
     p5_infra_data: dict[str, Any],
     p6_climate_data: dict[str, Any],
     p6_local_data: dict[str, Any],
+    p7_ports_data: dict[str, Any],
+    p7_uni_data: dict[str, Any],
+    p7_welf_data: dict[str, Any],
+    p7_muni_data: dict[str, Any],
 ) -> list[dict[str, Any]]:
     cases: list[dict[str, Any]] = []
     overlap_waste_case: dict[str, Any] | None = None
@@ -1083,6 +1095,16 @@ def build_cases(
     for raw in p6_local_data.get("new_cases", []):
         cases.append(normalize_prebuilt_case(raw, "18_courts_housing_ports_hidden"))
 
+    # Merge Phase 7 "Leave No Stone Unturned" dossiers (22 cases -> 106 total)
+    for raw in p7_ports_data.get("new_cases", []):
+        cases.append(normalize_prebuilt_case(raw, "19_ports_airports_transit_tax_hidden"))
+    for raw in p7_uni_data.get("new_cases", []):
+        cases.append(normalize_prebuilt_case(raw, "20_uc_csu_calvet_parks_hidden"))
+    for raw in p7_welf_data.get("new_cases", []):
+        cases.append(normalize_prebuilt_case(raw, "21_foster_childcare_cps_ag_hidden"))
+    for raw in p7_muni_data.get("new_cases", []):
+        cases.append(normalize_prebuilt_case(raw, "22_cities_counties_courts_hidden"))
+
     return cases
 
 
@@ -1115,6 +1137,16 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             "ca-county-sheriff-inmate-welfare-fund-telecom-audits",
             "ca-lihtc-affordable-housing-cost-escalation",
             "ca-local-housing-authority-hud-oig-audits-fraud",
+            # Phase 7 additions
+            "lax-automated-people-mover-overruns",
+            "polb-gerald-desmond-bridge-overrun",
+            "ca-seaport-executive-corruption-and-oversight",
+            "csu-1-5b-undisclosed-reserves-and-oversight-audits",
+            "uc-admissions-favoritism-audit-varsity-blues",
+            "state-bar-ca-girardi-regulatory-failure",
+            "calvet-veterans-homes-and-west-la-va-land-use",
+            "ca-foster-care-strtp-dcfs-contracting-audits",
+            "ca-wic-snap-retailer-nutrition-fraud",
         ],
         "corruption": [
             "CA-CORR-HIST-03",
@@ -1131,6 +1163,10 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             "CA-CORR-LOC-02",
             "CA-CORR-LOC-03",
             "CA-CORR-LOC-04",
+            # Phase 7 additions
+            "CA-CORR-PORT-01",
+            "CA-CORR-BAR-01",
+            "CA-CORR-EDU-04",
         ],
     },
     "san-francisco": {
@@ -1146,10 +1182,18 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             "vta-bart-silicon-valley-phase2-and-oig",
             "ca-lihtc-affordable-housing-cost-escalation",
             "ca-local-housing-authority-hud-oig-audits-fraud",
+            # Phase 7 additions
+            "caltrain-electrification-pcep-overruns",
+            "state-bar-ca-girardi-regulatory-failure",
+            "sf-dbi-permit-bribery-ring",
+            "santa-clara-sheriff-ccw-bribery",
         ],
         "corruption": [
             "CA-CORR-HIST-02",
             "CA-CORR-16",
+            # Phase 7 additions
+            "CA-CORR-MUNI-01",
+            "CA-CORR-MUNI-02",
         ],
     },
     "alameda-east-bay": {
@@ -1163,6 +1207,11 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             # Phase 6 additions
             "ca-rda-dissolution-asset-clawbacks",
             "vta-bart-silicon-valley-phase2-and-oig",
+            # Phase 7 additions
+            "ca-seaport-executive-corruption-and-oversight",
+            "uc-admissions-favoritism-audit-varsity-blues",
+            "ca-foster-care-strtp-dcfs-contracting-audits",
+            "ca-municipal-bankruptcies-stockton-sb-vallejo",
         ],
         "corruption": [
             "CA-CORR-16",
@@ -1179,9 +1228,14 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             "ocpa-cca-governance-procurement-audit",
             # Phase 6 additions
             "ca-county-sheriff-inmate-welfare-fund-telecom-audits",
+            # Phase 7 additions
+            "ca-wic-snap-retailer-nutrition-fraud",
+            "oc-sheriff-carona-sd-strippergate-bribery",
         ],
         "corruption": [
             "CA-CORR-EDU-02",
+            # Phase 7 additions
+            "CA-CORR-MUNI-04",
         ],
     },
     "san-diego": {
@@ -1195,10 +1249,16 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             # Phase 6 additions
             "cpuc-ratepayer-solar-sgip-rate-oversight",
             "ca-county-sheriff-inmate-welfare-fund-telecom-audits",
+            # Phase 7 additions
+            "uc-admissions-favoritism-audit-varsity-blues",
+            "ca-subsidized-child-care-fraud-oversight",
+            "oc-sheriff-carona-sd-strippergate-bribery",
         ],
         "corruption": [
             "CA-CORR-HIST-04",
             "CA-CORR-HIST-08",
+            # Phase 7 additions
+            "CA-CORR-MUNI-05",
         ],
     },
     "sacramento-capitol": {
@@ -1220,12 +1280,23 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             "ca-rda-dissolution-asset-clawbacks",
             "ca-county-sheriff-inmate-welfare-fund-telecom-audits",
             "ca-lihtc-affordable-housing-cost-escalation",
+            # Phase 7 additions
+            "ca-boe-sales-tax-misallocation-collapse",
+            "ca-dmv-cdl-bribery-and-oversight-failures",
+            "ca-enterprise-zones-tax-credit-waste-abolition",
+            "calvet-veterans-homes-and-west-la-va-land-use",
+            "edd-sdi-doctor-impersonation-fraud-wave",
+            "ca-subsidized-child-care-fraud-oversight",
+            "ca-dsh-cchcs-registry-staffing-ist-waitlist",
         ],
         "corruption": [
             "CA-CORR-HIST-01",
             "CA-CORR-HIST-02",
             "CA-CORR-HIST-03",
             "CA-CORR-16",
+            # Phase 7 additions
+            "CA-CORR-DMV-01",
+            "CA-CORR-WELF-01",
         ],
     },
     "central-valley": {
@@ -1236,9 +1307,17 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             "westlands-water-district-sec-enron-accounting-fraud",
             # Phase 6 additions
             "swrcb-safer-drinking-water-dwr-drought-grants",
+            # Phase 7 additions
+            "ca-dmv-cdl-bribery-and-oversight-failures",
+            "ca-dsh-cchcs-registry-staffing-ist-waitlist",
+            "ca-municipal-bankruptcies-stockton-sb-vallejo",
         ],
         "corruption": [
             "CA-CORR-EDU-03",
+            # Phase 7 additions
+            "CA-CORR-DMV-01",
+            "CA-CORR-DMV-02",
+            "CA-CORR-WELF-02",
         ],
     },
     "inland-empire-statewide": {
@@ -1262,19 +1341,31 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             "ca-csd-weatherization-recovery-grant-stalls",
             "ca-rda-dissolution-asset-clawbacks",
             "ca-lihtc-affordable-housing-cost-escalation",
+            # Phase 7 additions
+            "ca-boe-sales-tax-misallocation-collapse",
+            "csu-1-5b-undisclosed-reserves-and-oversight-audits",
+            "ca-enterprise-zones-tax-credit-waste-abolition",
+            "edd-sdi-doctor-impersonation-fraud-wave",
+            "ca-dsh-cchcs-registry-staffing-ist-waitlist",
+            "palm-springs-pougnet-developer-bribery",
+            "ca-municipal-bankruptcies-stockton-sb-vallejo",
+            "slo-county-hill-dayspring-cannabis-bribery",
         ],
         "corruption": [
             "CA-CORR-HIST-06",
             "CA-CORR-HIST-07",
             # Phase 6 additions
             "CA-CORR-CAN-01",
+            # Phase 7 additions
+            "CA-CORR-MUNI-03",
+            "CA-CORR-MUNI-06",
         ],
     },
 }
 
 
 def build_regions(county_data: dict[str, Any]) -> list[dict[str, Any]]:
-    """Build normalized 8-region California regional audit array with computed case & corruption counts (incl. Phase 4, Phase 5 & Phase 6 links)."""
+    """Build normalized 8-region California regional audit array with computed case & corruption counts (incl. Phase 4–7 links)."""
     regions: list[dict[str, Any]] = []
     for raw in county_data["regions"]:
         rid = raw["id"].strip()
@@ -2109,6 +2200,10 @@ def build_politics(
     p5_infra_data: dict[str, Any],
     p6_climate_data: dict[str, Any],
     p6_local_data: dict[str, Any],
+    p7_ports_data: dict[str, Any],
+    p7_uni_data: dict[str, Any],
+    p7_welf_data: dict[str, Any],
+    p7_muni_data: dict[str, Any],
 ) -> dict[str, Any]:
     corruption_cases = []
     for raw in pol_data["corruption_cases"]:
@@ -2187,6 +2282,34 @@ def build_politics(
                 "name": raw["name"].strip(),
                 "role": raw["role"].strip(),
                 "party": raw["party"].strip(),
+                "jurisdiction": raw["jurisdiction"].strip(),
+                "status_bucket": raw["status_bucket"].strip(),
+                "legal_status": raw["legal_status"].strip(),
+                "amount_usd": raw["amount_usd"],
+                "amount_display": raw["amount_display"].strip(),
+                "date": raw["date"].strip(),
+                "era": raw["era"].strip(),
+                "summary": raw["summary"].strip(),
+                "money_flow": raw["money_flow"].strip(),
+                "sources": dedup_sources(raw.get("sources", [])),
+            }
+        )
+
+    # Merge Phase 7 verified corruption convictions & guilty pleas (13 cases -> 48 total)
+    for raw in (
+        list(p7_ports_data.get("new_corruption_cases", []))
+        + list(p7_uni_data.get("new_corruption_cases", []))
+        + list(p7_welf_data.get("new_corruption_cases", []))
+        + list(p7_muni_data.get("new_corruption_cases", []))
+    ):
+        cid = raw["id"].strip()
+        party = re.sub(r"^Nonpartisan \((.+)\)$", r"Nonpartisan / \1", raw["party"].strip())
+        corruption_cases.append(
+            {
+                "id": cid,
+                "name": raw["name"].strip(),
+                "role": raw["role"].strip(),
+                "party": party,
                 "jurisdiction": raw["jurisdiction"].strip(),
                 "status_bucket": raw["status_bucket"].strip(),
                 "legal_status": raw["legal_status"].strip(),
@@ -3793,7 +3916,7 @@ def build_network_graph() -> dict[str, Any]:
 
 
 def build_entity_directory() -> list[dict[str, Any]]:
-    """Cross-audit index of 67 recurring agencies, contractors, interest groups, and corruption defendants."""
+    """Cross-audit index of 87 recurring agencies, contractors, interest groups, and corruption defendants."""
     return [
         # --- Public Agencies & Intermediaries ---
         {
@@ -3801,10 +3924,16 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "name": "Employment Development Department (EDD)",
             "type": "Public Agency",
             "role": "State administrator of Unemployment Insurance (UI), Disability Insurance & Paid Family Leave",
-            "exposure_spend_note": "$20.0B–$32.6B pandemic UI fraud ($5.9B+ recovered), $1.5B CY 2023–24 improper payments, ~$21B federal UI loan debt ($643M FY25–26 GF interest), $1.26B EDDNext IT rebuild.",
+            "exposure_spend_note": "$20.0B–$32.6B pandemic UI fraud ($5.9B+ recovered), $1.5B CY 2023–24 improper payments, ~$21B federal UI loan debt ($643M FY25–26 GF interest), $1.26B EDDNext IT rebuild, plus $400M–$1.3B+ SDI doctor-impersonation fraud wave.",
             "political_activity_note": None,
-            "case_ids": ["edd-pandemic-ui-fraud", "edd-prison-inmate-claims", "edd-post-pandemic-improper-payments", "ca-eddnext-modernization"],
-            "corruption_ids": [],
+            "case_ids": [
+                "edd-pandemic-ui-fraud",
+                "edd-prison-inmate-claims",
+                "edd-post-pandemic-improper-payments",
+                "ca-eddnext-modernization",
+                "edd-sdi-doctor-impersonation-fraud-wave",
+            ],
+            "corruption_ids": ["CA-CORR-WELF-01"],
         },
         {
             "id": "ent-dhcs",
@@ -3829,11 +3958,18 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "id": "ent-cdss",
             "name": "California Department of Social Services (CDSS)",
             "type": "Public Agency",
-            "role": "Supervises county-administered CalFresh (SNAP), CalWORKs & IHSS public assistance",
-            "exposure_spend_note": "$361M+ reimbursed EBT skimming theft (cut 83% via 2025 chip cards); newly added to High-Risk list Dec 2025 over 10.98% CalFresh PER exposing CA to ~$2.45B–$2.5B/yr federal OBBBA penalties.",
+            "role": "Supervises county-administered CalFresh (SNAP), CalWORKs, IHSS, subsidized child care & foster care STRTPs",
+            "exposure_spend_note": "$361M+ reimbursed EBT skimming theft (cut 83% via 2025 chip cards); newly added to High-Risk list Dec 2025 over 10.98% CalFresh PER exposing CA to ~$2.45B–$2.5B/yr federal OBBBA penalties; audited on subsidized child care improper payments and foster-care STRTP/DCFS oversight.",
             "political_activity_note": None,
-            "case_ids": ["cdss-ebt-skimming-theft", "cdss-calfresh-payment-error-rate", "ca-homelessness-24b-state-audit", "ca-dca-breeze-and-child-welfare-it-overruns"],
-            "corruption_ids": [],
+            "case_ids": [
+                "cdss-ebt-skimming-theft",
+                "cdss-calfresh-payment-error-rate",
+                "ca-homelessness-24b-state-audit",
+                "ca-dca-breeze-and-child-welfare-it-overruns",
+                "ca-subsidized-child-care-fraud-oversight",
+                "ca-foster-care-strtp-dcfs-contracting-audits",
+            ],
+            "corruption_ids": ["CA-CORR-WELF-02"],
         },
         {
             "id": "ent-chsra",
@@ -3859,10 +3995,14 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "id": "ent-cdcr",
             "name": "Dept. of Corrections & Rehabilitation (CDCR)",
             "type": "Public Agency",
-            "role": "Operates California's 30+ state prisons and parole system",
-            "exposure_spend_note": "$14.6B FY 2026–27 budget; per-inmate cost surged +190% to $142,000/yr; ~15,000 empty beds; $2.5B deferred maintenance; $521M–$589M/yr custody overtime; lacked pre-2021 EDD inmate cross-match.",
+            "role": "Operates California's 30+ state prisons, correctional health care (CCHCS) and parole system",
+            "exposure_spend_note": "$14.6B FY 2026–27 budget; per-inmate cost surged +190% to $142,000/yr; ~15,000 empty beds; $2.5B deferred maintenance; $521M–$589M/yr custody overtime; lacked pre-2021 EDD inmate cross-match; CCHCS/DSH registry staffing escalations.",
             "political_activity_note": "Correctional officers' union CCPOA contributed $9.3M+ over 20 years ($2.9M to Newsom, $300K Prop 36) and secured a ~$1B 3-year labor contract.",
-            "case_ids": ["ca-cdcr-prison-cost-surge", "edd-prison-inmate-claims"],
+            "case_ids": [
+                "ca-cdcr-prison-cost-surge",
+                "edd-prison-inmate-claims",
+                "ca-dsh-cchcs-registry-staffing-ist-waitlist",
+            ],
             "corruption_ids": [],
         },
         {
@@ -3879,8 +4019,8 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "id": "ent-cdt-dmv",
             "name": "CA Dept. of Technology (CDT) & Dept. of Motor Vehicles (DMV)",
             "type": "Public Agency",
-            "role": "Statewide IT project approval/oversight (> $5M projects), Middle-Mile Broadband & motor vehicle licensing",
-            "exposure_spend_note": "CDT on High-Risk list since 2015 ($3.7B portfolio, zero troubled projects halted since 2016); DMV DXP nearly doubled (+97%) from $388.9M to $767.1M and slipped to 2029; Middle-Mile Broadband scaled from $3.25B to $4.3B+ for reduced mileage; historical predecessors include $95M Oracle ELA & BreEZe/CWS IT overruns.",
+            "role": "Statewide IT project approval/oversight (> $5M projects), Middle-Mile Broadband & motor vehicle / CDL licensing",
+            "exposure_spend_note": "CDT on High-Risk list since 2015 ($3.7B portfolio, zero troubled projects halted since 2016); DMV DXP nearly doubled (+97%) from $388.9M to $767.1M and slipped to 2029; Middle-Mile Broadband scaled from $3.25B to $4.3B+; federal CDL bribery convictions across Salinas, Sacramento & Bakersfield DMV offices.",
             "political_activity_note": None,
             "case_ids": [
                 "ca-state-it-oversight-cdt-portfolio",
@@ -3888,8 +4028,9 @@ def build_entity_directory() -> list[dict[str, Any]]:
                 "ca-oracle-nobid-software-scandal-2001",
                 "ca-dca-breeze-and-child-welfare-it-overruns",
                 "ca-middle-mile-broadband-cost-escalation",
+                "ca-dmv-cdl-bribery-and-oversight-failures",
             ],
-            "corruption_ids": [],
+            "corruption_ids": ["CA-CORR-DMV-01", "CA-CORR-DMV-02"],
         },
         {
             "id": "ent-dwr-caloes",
@@ -3913,10 +4054,14 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "id": "ent-calich-hcd",
             "name": "Cal ICH & Dept. of Housing and Community Development (HCD)",
             "type": "Public Agency",
-            "role": "Statewide homelessness policy coordination, Homekey / HHAP grants & multifamily affordable housing financing",
-            "exposure_spend_note": "Oversaw/coordinated $24B FY 2018–23 homelessness allocation (3 of 5 audited programs lacked outcome data); HCD's $25.9M Thousand Oaks Homekey grant targeted in pending Shangri-La indictment; administers $1.2B/yr of California's $2.92B/yr subsidized housing pipeline where LIHTC units average $632K–$661K+ (RAND 2025 / Terner Center).",
+            "role": "Statewide homelessness policy coordination, Homekey / HHAP grants, multifamily housing & former Enterprise Zone oversight",
+            "exposure_spend_note": "Oversaw/coordinated $24B FY 2018–23 homelessness allocation (3 of 5 audited programs lacked outcome data); HCD's $25.9M Thousand Oaks Homekey grant targeted in pending Shangri-La indictment; administers $1.2B/yr of California's $2.92B/yr subsidized housing pipeline where LIHTC units average $632K–$661K+; historically oversaw $4.8B Enterprise Zone tax-credit program abolished in 2013.",
             "political_activity_note": "Elevated in FY 2026–27 into standalone California Housing & Homelessness Agency ($2.24B state funds) following BCSH split.",
-            "case_ids": ["ca-homelessness-24b-state-audit", "ca-lihtc-affordable-housing-cost-escalation"],
+            "case_ids": [
+                "ca-homelessness-24b-state-audit",
+                "ca-lihtc-affordable-housing-cost-escalation",
+                "ca-enterprise-zones-tax-credit-waste-abolition",
+            ],
             "corruption_ids": ["CA-CORR-12"],
         },
         {
@@ -4336,6 +4481,7 @@ def build_entity_directory() -> list[dict[str, Any]]:
                 "caltrans-federal-bid-rigging-bribery-conspiracy",
                 "ca-middle-mile-broadband-cost-escalation",
                 "caltrans-sr710-surplus-homes-mismanagement",
+                "polb-gerald-desmond-bridge-overrun",
             ],
             "corruption_ids": ["CA-CORR-16"],
         },
@@ -4344,10 +4490,13 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "name": "University of California Office of the President (UCOP)",
             "type": "Public Agency",
             "role": "Systemwide administrative headquarters overseeing 10 UC campuses and 5 academic medical centers",
-            "exposure_spend_note": "CSA Report 2016-130 (Apr 2017) exposed $175M in undisclosed reserve funds, unbudgeted campus assessments, and executive compensation/benefit practices while tuition rose.",
+            "exposure_spend_note": "CSA Report 2016-130 (Apr 2017) exposed $175M in undisclosed reserve funds, unbudgeted campus assessments, and executive compensation/benefit practices while tuition rose; CSA Report 2019-113 (Sept 2020) documented 64 improper admissions favoritism cases across UC Berkeley, UCLA, UCSD & UCSB alongside the federal Varsity Blues prosecutions.",
             "political_activity_note": "Maintains state & federal government relations offices advocating for General Fund higher-education appropriations (legal activity).",
-            "case_ids": ["ca-ucop-175m-undisclosed-reserves-2017"],
-            "corruption_ids": [],
+            "case_ids": [
+                "ca-ucop-175m-undisclosed-reserves-2017",
+                "uc-admissions-favoritism-audit-varsity-blues",
+            ],
+            "corruption_ids": ["CA-CORR-EDU-04"],
         },
         {
             "id": "ent-lausd",
@@ -4604,6 +4753,111 @@ def build_entity_directory() -> list[dict[str, Any]]:
             "political_activity_note": None,
             "case_ids": ["ca-local-cannabis-licensing-bribery-wave"],
             "corruption_ids": ["CA-CORR-CAN-01", "CA-CORR-CAN-02", "CA-CORR-CAN-03"],
+        },
+        # --- Phase 7 Ports, Transit, Higher Ed, Bar, Veterans, Hospitals & Municipal Actors (10 Additions) ---
+        {
+            "id": "ent-boe-cdtfa",
+            "name": "Board of Equalization (BOE) & Dept. of Tax and Fee Administration (CDTFA)",
+            "type": "Public Agency",
+            "role": "Elected tax board stripped of sales/use-tax administration in 2017 (AB 102) and successor executive tax agency CDTFA",
+            "exposure_spend_note": "DOF & State Controller audits exposed $47.8M–$300M+ in misallocated sales-tax revenues, unauthorized employee diversions to board-member events, and governance breakdowns that triggered AB 102 breakup creating CDTFA and OTA.",
+            "political_activity_note": "Elected 4-member BOE historically received campaign contributions from tax-regulated industries prior to AB 102 stripping its core tax-collection and appeals powers.",
+            "case_ids": ["ca-boe-sales-tax-misallocation-collapse"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-lawa-polb-ports",
+            "name": "LAWA (LAX), Port of Long Beach, Port of LA & Port of Oakland",
+            "type": "Public Agency",
+            "role": "Enterprise airport and seaport authorities administering multi-billion-dollar California trade & aviation capital megaprojects",
+            "exposure_spend_note": "LAX Automated People Mover escalated from $1.95B to $3.34B+ with multi-year delays; Port of Long Beach Gerald Desmond Bridge replacement rose from $950M to $1.57B (+65%); Port of LA Police Chief convicted in federal bribery/fraud scheme alongside Port of Oakland executive expense abuses.",
+            "political_activity_note": "Self-funded via passenger facility charges, airport/seaport enterprise revenues, and federal/state trade-corridor grants rather than State General Fund.",
+            "case_ids": [
+                "lax-automated-people-mover-overruns",
+                "polb-gerald-desmond-bridge-overrun",
+                "ca-seaport-executive-corruption-and-oversight",
+            ],
+            "corruption_ids": ["CA-CORR-PORT-01"],
+        },
+        {
+            "id": "ent-caltrain-mtc",
+            "name": "Peninsula Corridor Joint Powers Board (Caltrain) & MTC",
+            "type": "Public Agency",
+            "role": "Tri-county commuter rail authority (SF, San Mateo, Santa Clara) and Bay Area Metropolitan Transportation Commission",
+            "exposure_spend_note": "Caltrain Peninsula Corridor Electrification Project (PCEP) rose from $1.98B FFGA baseline to $2.44B+ (+23%, +$462M) amid Balfour Beatty signal/design disputes and COVID/utility delays before launching electric service in Sept 2024.",
+            "political_activity_note": "Funded by Measure RR (2020 tri-county sales tax), High-Speed Rail Prop 1A matching funds ($713M), and FTA Core Capacity federal grants.",
+            "case_ids": ["caltrain-electrification-pcep-overruns"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-csu-system",
+            "name": "California State University (CSU) System & Office of the Chancellor",
+            "type": "Public Agency",
+            "role": "23-campus public university system (~460,000 students) governed by the CSU Board of Trustees",
+            "exposure_spend_note": "CSA Report 2018-127 (June 2019) uncovered $1.5B in undisclosed discretionary reserves accumulated while tuition rose; CSA Report 2022-109 (July 2023) documented systemic Title IX oversight failures across campuses.",
+            "political_activity_note": "Advocates annually for General Fund higher-education appropriations and multi-year tuition-compact funding (legal advocacy).",
+            "case_ids": ["csu-1-5b-undisclosed-reserves-and-oversight-audits"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-state-bar-girardi",
+            "name": "State Bar of California & Girardi Keese Oversight Failure",
+            "type": "Public Agency",
+            "role": "State attorney-licensing and discipline regulator audited over two-decade failure to stop Tom Girardi's client-trust thefts",
+            "exposure_spend_note": "CSA Report 2021-030 & May 2023 May Report documented 205+ closed/dismissed complaints against Tom Girardi over 40 years amid insider staff conflicts; Girardi convicted (Aug 2024, sentenced 87 mos) of embezzling $15M+ in client settlements (total bankruptcy claims >$100M+).",
+            "political_activity_note": "Girardi was a major bipartisan California political donor and former Judicial Council member before disbarment and federal conviction.",
+            "case_ids": ["state-bar-ca-girardi-regulatory-failure"],
+            "corruption_ids": ["CA-CORR-BAR-01"],
+        },
+        {
+            "id": "ent-calvet-va",
+            "name": "CA Dept. of Veterans Affairs (CalVet) & West LA VA Campus",
+            "type": "Public Agency",
+            "role": "State veterans homes operator (8 facilities) and federal West Los Angeles VA Medical Center campus (federal nexus)",
+            "exposure_spend_note": "CSA audits documented $76M+ in CalVet Redding/Fresno construction/operating challenges and Yountville/home staffing gaps; federal court rulings (Powers v. McDonough) exposed unlawful commercial land-use leases on the 388-acre West LA VA campus instead of veteran housing.",
+            "political_activity_note": None,
+            "case_ids": ["calvet-veterans-homes-and-west-la-va-land-use"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-dsh-cchcs",
+            "name": "CA Dept. of State Hospitals (DSH) & Correctional Health Care Services (CCHCS)",
+            "type": "Public Agency",
+            "role": "Operators of California's 5 state psychiatric hospitals and prison healthcare system managing IST waitlists and clinical registry staffing",
+            "exposure_spend_note": "Audits & LAO reviews flagged hundreds of millions in high-markup clinical registry staffing contracts alongside chronic Incompetent to Stand Trial (IST) felony waitlists triggering $100M+ in county growth-cap penalties and federal court oversight.",
+            "political_activity_note": None,
+            "case_ids": ["ca-dsh-cchcs-registry-staffing-ist-waitlist"],
+            "corruption_ids": [],
+        },
+        {
+            "id": "ent-sf-dbi",
+            "name": "San Francisco Dept. of Building Inspection (DBI) & BIC",
+            "type": "Public Agency",
+            "role": "Municipal building-permit approval and inspection department in San Francisco implicated in federal permit-expediting bribery ring",
+            "exposure_spend_note": "Federal & SF Controller/DA investigations convicted BIC President Rodrigo Santos (30 mos), Senior Inspector Bernie Curran (12 mos), and DBI plan checkers Rudy Pada & Cyril Yu in cash/loan bribery and permit-expediting fraud tied to the broader Mohammed Nuru corruption probe.",
+            "political_activity_note": None,
+            "case_ids": ["sf-dbi-permit-bribery-ring"],
+            "corruption_ids": ["CA-CORR-MUNI-01"],
+        },
+        {
+            "id": "ent-santa-clara-sheriff",
+            "name": "Santa Clara County Sheriff's Office (Laurie Smith CCW Ring)",
+            "type": "Public Agency",
+            "role": "County law-enforcement agency whose former Sheriff, Undersheriff & Captain were convicted in CCW gun-permit pay-to-play scheme",
+            "exposure_spend_note": "Civil grand jury & Santa Clara DA prosecutions resulted in Sheriff Laurie Smith's civil corruption conviction and removal (Nov 2022), plus felony bribery convictions of Undersheriff Rick Sung and Capt. James Jensen over $90K+ in luxury suite/IE donations traded for concealed-carry permits.",
+            "political_activity_note": "Pay-to-play donations routed through independent expenditure committees (criminal/civil corruption, NOT protected political advocacy).",
+            "case_ids": ["santa-clara-sheriff-ccw-bribery"],
+            "corruption_ids": ["CA-CORR-MUNI-02"],
+        },
+        {
+            "id": "ent-chapter9-cities",
+            "name": "California Chapter 9 Bankrupt Cities (Stockton, San Bernardino & Vallejo)",
+            "type": "Public Agency",
+            "role": "Three California municipalities that filed federal Chapter 9 bankruptcy between 2008 and 2012 amid pension, retiree-health & debt insolvency",
+            "exposure_spend_note": "Combined $1.5B+ in restructured municipal debt, bond defaults, and retiree-healthcare OPEB liabilities across Vallejo (2008), Stockton (2012), and San Bernardino (2012), reshaping California municipal bankruptcy law (AB 506) and CalPERS termination-liability rules.",
+            "political_activity_note": None,
+            "case_ids": ["ca-municipal-bankruptcies-stockton-sb-vallejo"],
+            "corruption_ids": [],
         },
     ]
 
@@ -5213,6 +5467,10 @@ def build_all_sources(
     f16_data: dict[str, Any],
     p6_climate_data: dict[str, Any],
     p6_local_data: dict[str, Any],
+    p7_ports_data: dict[str, Any],
+    p7_uni_data: dict[str, Any],
+    p7_welf_data: dict[str, Any],
+    p7_muni_data: dict[str, Any],
 ) -> list[dict[str, str]]:
     by_url: dict[str, dict[str, Any]] = {}
 
@@ -5235,7 +5493,7 @@ def build_all_sources(
             if norm["date"] > existing["date"]:
                 existing["date"] = norm["date"]
 
-    # 1. All 84 cases (Phase 1 + Phase 2 local + Phase 4 historical + Phase 5 + Phase 6 hidden scandals)
+    # 1. All 106 cases (Phase 1–7)
     for c in cases:
         if c["source_dossier"] in (
             "01_verified_fraud",
@@ -5250,6 +5508,10 @@ def build_all_sources(
             "15_caltrans_ladwp_districts_hidden",
             "17_climate_wildfire_cannabis_hidden",
             "18_courts_housing_ports_hidden",
+            "19_ports_airports_transit_tax_hidden",
+            "20_uc_csu_calvet_parks_hidden",
+            "21_foster_childcare_cps_ag_hidden",
+            "22_cities_counties_courts_hidden",
         ):
             cat = "Fraud & Improper Payments" if c["taxonomy_id"] in ("confirmed_fraud", "estimated_fraud", "improper_payments") else "Waste & Cost Overruns"
         else:
@@ -5518,6 +5780,16 @@ def build_all_sources(
     for s in p6_local_data.get("sources", []):
         register(s, "Waste & Cost Overruns")
 
+    # 7d. Phase 7 top-level sources from 19, 20, 21, and 22
+    for s in p7_ports_data.get("sources", []):
+        register(s, "Waste & Cost Overruns")
+    for s in p7_uni_data.get("sources", []):
+        register(s, "Fraud & Improper Payments")
+    for s in p7_welf_data.get("sources", []):
+        register(s, "Fraud & Improper Payments")
+    for s in p7_muni_data.get("sources", []):
+        register(s, "Politics & Corruption")
+
     # 8. Final safety-net recursive harvest over every string URL across all collections (caveat #1)
     def harvest_recursive(obj: Any, default_category: str) -> None:
         if isinstance(obj, str) and (obj.startswith("https://") or obj.startswith("http://")):
@@ -5551,6 +5823,10 @@ def build_all_sources(
     harvest_recursive(f16_data, "Forensic Lab")
     harvest_recursive(p6_climate_data, "Waste & Cost Overruns")
     harvest_recursive(p6_local_data, "Waste & Cost Overruns")
+    harvest_recursive(p7_ports_data, "Waste & Cost Overruns")
+    harvest_recursive(p7_uni_data, "Fraud & Improper Payments")
+    harvest_recursive(p7_welf_data, "Fraud & Improper Payments")
+    harvest_recursive(p7_muni_data, "Politics & Corruption")
 
     sorted_items = sorted(
         by_url.values(),
@@ -5639,8 +5915,8 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
     for kpi in dataset["headline_metrics"]:
         assert kpi["taxonomy_id"] in VALID_TAXONOMY_IDS
 
-    # 3. Validate cases (exact 84 deduplicated cases, all 28 standard keys incl. era)
-    assert len(dataset["cases"]) == 84, f"Expected 84 cases, found {len(dataset['cases'])}"
+    # 3. Validate cases (exact 106 deduplicated cases, all 28 standard keys incl. era)
+    assert len(dataset["cases"]) == 106, f"Expected 106 cases, found {len(dataset['cases'])}"
     case_ids = set()
     case_titles = set()
     req_case_keys = [
@@ -5755,10 +6031,10 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
             elif n["col"] == 2:
                 assert in_sum[nid] == Decimal(str(n["value_m"])), f"{vid} col2 {nid}: in={in_sum[nid]} != val={n['value_m']}"
 
-    # 5. Validate politics & corruption (Phase 1 + Phase 2 + Phase 4 + Phase 5 + Phase 6)
+    # 5. Validate politics & corruption (Phase 1–7)
     pol = dataset["politics"]
     corr_ids = set()
-    assert len(pol["corruption_cases"]) == 35, f"Expected 35 corruption_cases, found {len(pol['corruption_cases'])}"
+    assert len(pol["corruption_cases"]) == 48, f"Expected 48 corruption_cases, found {len(pol['corruption_cases'])}"
     for cc in pol["corruption_cases"]:
         assert cc["status_bucket"] in VALID_CORRUPTION_STATUS_BUCKETS
         assert cc["era"] in VALID_ERAS, f"Invalid era {cc.get('era')} on {cc['id']}"
@@ -5972,10 +6248,10 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
 
     # 12. Validate meta.stats consistency
     st = dataset["meta"]["stats"]
-    assert st["total_cases"] == len(dataset["cases"]) == 84
+    assert st["total_cases"] == len(dataset["cases"]) == 106
     assert st["regions"] == len(dataset["regions"]) == 8
     assert st["timeline_events"] == len(dataset["timeline_events"]) == 65
-    assert st["corruption_cases"] == len(pol["corruption_cases"]) == 35
+    assert st["corruption_cases"] == len(pol["corruption_cases"]) == 48
     assert st["fiscal_years_tracked"] == len(bc["historical_budget_2000_2026"]["series"]) == 27
     assert st["failure_playbooks"] == len(flong["failure_playbooks"]["archetypes"]) == 6
     assert st["local_high_risk_entities"] == len(flong["local_high_risk_watchlist"]["entities"]) == 12
@@ -6002,7 +6278,7 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
     # 13. Validate JSON round-trip with strict allow_nan=False
     serialized = json.dumps(dataset, allow_nan=False)
     parsed = json.loads(serialized)
-    assert len(parsed["cases"]) == len(dataset["cases"]) == 84
+    assert len(parsed["cases"]) == len(dataset["cases"]) == 106
     assert len(parsed["forensic_lab"]["nonprofit_990"]["organizations"]) == 16
     assert len(parsed["forensic_lab"]["longitudinal_26yr"]["local_high_risk_watchlist"]["entities"]) == 12
     assert len(parsed["forensic_lab"]["hidden_blindspots"]["cab_bond_multiples"]["districts"]) == 8
@@ -6073,7 +6349,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
     tl_last_date = dataset["timeline_events"][-1]["date"]
 
     lines = [
-        "# California Public Spending Audit — Dataset Schema Reference (Phase 6: 2000–2026)",
+        "# California Public Spending Audit — Dataset Schema Reference (Phase 7: 2000–2026)",
         "",
         f"**File:** `src/data/audit-dataset.json`  ",
         f"**Generated by:** `scripts/build_dataset.py`  ",
@@ -6087,10 +6363,10 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         f"| `taxonomy` | {len(dataset['taxonomy'])} | Strictly separated classification buckets |",
         f"| `headline_metrics` | {len(dataset['headline_metrics'])} | Non-overlapping editorial KPI cards |",
         f"| `budget_context.historical_budget_2000_2026` | {stats['fiscal_years_tracked']} | 27 fiscal years (`FY 2000-01` → `FY 2026-27`) + 8-yr detailed `historical_budgets` |",
-        f"| `cases` | {stats['total_cases']} | Deduplicated audit cases (31 Phase 1 + 6 Phase 2 local + 17 Phase 4 historical + 18 Phase 5 + 12 Phase 6 hidden scandals; every case carries `era`) |",
+        f"| `cases` | {stats['total_cases']} | Deduplicated audit cases (31 Phase 1 + 6 Phase 2 local + 17 Phase 4 historical + 18 Phase 5 + 12 Phase 6 + 22 Phase 7; every case carries `era`) |",
         f"| `regions` | {stats['regions']} | California county & regional audit profiles with computed `case_count` & `corruption_count` |",
         f"| `sankey_views` | {len(dataset['sankey_views'])} | Flow-conserved 3-column diagrams (`overview`, `fraud`, `waste`, `politics`) |",
-        f"| `politics.corruption_cases` | {stats['corruption_cases']} | Bipartisan & nonpartisan convictions, guilty pleas, pending indictments & FPPC fines (13 Phase 1 + 8 Phase 4 + 7 Phase 5 + 7 Phase 6; every case carries `era`) |",
+        f"| `politics.corruption_cases` | {stats['corruption_cases']} | Bipartisan & nonpartisan convictions, guilty pleas, pending indictments & FPPC fines (13 Phase 1 + 8 Phase 4 + 7 Phase 5 + 7 Phase 6 + 13 Phase 7; every case carries `era`) |",
         f"| `politics.top_lobbying_spenders` | {len(dataset['politics']['top_lobbying_spenders'])} | 1 statewide aggregate (`is_aggregate: true`) + {stats['lobbying_entities']} entities/groups |",
         f"| `politics.ballot_measure_spending` | {stats['ballot_measures']} | Major California propositions (2020–2026) |",
         f"| `politics.recipient_ecosystems` | {len(dataset['politics']['recipient_ecosystems'])} | Public-contract & legal political feedback ecosystems |",
@@ -6111,7 +6387,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         f"| `forensic_lab.longitudinal_26yr.local_high_risk_watchlist` | {stats['local_high_risk_entities']} | 12 under-reported CSA Local High-Risk cities, enclaves & special districts (3 cross-linked to `cases[]`) |",
         f"| `forensic_lab.hidden_blindspots.cab_bond_multiples.districts` | {stats['cab_districts_analyzed']} | 8 pre-AB 182 CA school CAB districts ($146.56M → $1.405B; 9.59x weighted multiple) + charter authorizer outliers |",
         f"| `forensic_lab.hidden_blindspots.healthcare_fraud_waves.waves` | {stats['healthcare_fraud_waves']} | 5 chronological CA healthcare fraud migration waves (2006–2026) + DHCS -57% staffing dilution |",
-        f"| `entity_directory` | {len(dataset['entity_directory'])} | Cross-linked agencies, contractors, interest groups & defendants (incl. 8 Phase 4 + 10 Phase 5 + 10 Phase 6 actors) |",
+        f"| `entity_directory` | {len(dataset['entity_directory'])} | Cross-linked agencies, contractors, interest groups & defendants (incl. 8 Phase 4 + 10 Phase 5 + 10 Phase 6 + 10 Phase 7 actors) |",
         f"| `oversight_and_reforms.high_risk_list.items` | {stats['high_risk_areas']} | Active CA State Auditor High-Risk designations (Dec 2025–Oct 2026) |",
         f"| `oversight_and_reforms.oversight_bodies` | {len(dataset['oversight_and_reforms']['oversight_bodies'])} | State & federal oversight institutions |",
         f"| `oversight_and_reforms.reforms_tracker` | {stats['reforms']} | Enacted, in-progress & proposed accountability reforms |",
@@ -6193,7 +6469,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "",
         f"## 5. `cases` ({stats['total_cases']} Deduplicated Audit Cases)",
         "",
-        "Includes 31 Phase 1 cases, 6 Phase 2 regional/local cases (`04_county_regional_audits.json`), 17 Phase 4 historical 2000–2017 cases (`10` & `11`), 18 Phase 5 hidden scandals (`13`, `14`, `15`), and 12 Phase 6 climate/wildfire/cannabis & local/housing/transit scandals (`17_climate_wildfire_cannabis_hidden.json` + `18_courts_housing_ports_hidden.json`). Every case carries all **28 standard keys**, including the normalized `era` field (`\"2000–2009\"` | `\"2010–2017\"` | `\"2018–2026\"`).",
+        "Includes 31 Phase 1 cases, 6 Phase 2 regional/local cases (`04_county_regional_audits.json`), 17 Phase 4 historical 2000–2017 cases (`10` & `11`), 18 Phase 5 hidden scandals (`13`, `14`, `15`), 12 Phase 6 climate/wildfire/cannabis & local/housing/transit scandals (`17` & `18`), and 22 Phase 7 ports/airports/transit/tax, UC/CSU/State Bar/CalVet, foster/childcare/DSH/WIC-SNAP, and municipal/sheriff/Chapter 9 bankruptcy dossiers (`19`–`22`). Every case carries all **28 standard keys**, including the normalized `era` field (`\"2000–2009\"` | `\"2010–2017\"` | `\"2018–2026\"`).",
         "",
         "### Historical Era Distribution (`era`)",
         "",
@@ -6538,7 +6814,7 @@ def generate_schema_md(dataset: dict[str, Any]) -> str:
         "",
         "Fields: `{ id, title, publisher, date, report_id, url, category }`",
         "Category distribution: " + ", ".join(f"`{k}` ({v})" for k, v in sorted(source_cat_counts.items())) + ".",
-        "Recursively harvested from all Phase 1, Phase 2, Phase 3, Phase 4, Phase 5, and Phase 6 dossiers (including inline URLs); every URL is validated (`https://` or `http://`) with clean RFC 3986 encoding (zero unencoded apostrophes or spaces, zero `file://`).",
+        "Recursively harvested from all Phase 1–7 dossiers (including inline URLs); every URL is validated (`https://` or `http://`) with clean RFC 3986 encoding (zero unencoded apostrophes or spaces, zero `file://`).",
         "",
     ]
     return "\n".join(lines)
@@ -6562,6 +6838,10 @@ def main() -> None:
     f16_data = load_json(FORENSIC_BLINDSPOTS_PATH)
     p6_climate_data = load_json(PHASE6_CLIMATE_PATH)
     p6_local_data = load_json(PHASE6_LOCAL_PATH)
+    p7_ports_data = load_json(PHASE7_PORTS_PATH)
+    p7_uni_data = load_json(PHASE7_UNI_PATH)
+    p7_welf_data = load_json(PHASE7_WELF_PATH)
+    p7_muni_data = load_json(PHASE7_MUNI_PATH)
     budget_data = load_json(BUDGET_PATH)
 
     taxonomy = build_taxonomy()
@@ -6577,6 +6857,10 @@ def main() -> None:
         p5_infra_data,
         p6_climate_data,
         p6_local_data,
+        p7_ports_data,
+        p7_uni_data,
+        p7_welf_data,
+        p7_muni_data,
     )
     regions = build_regions(county_data)
     sankey_views = build_sankey_views(budget_data)
@@ -6588,6 +6872,10 @@ def main() -> None:
         p5_infra_data,
         p6_climate_data,
         p6_local_data,
+        p7_ports_data,
+        p7_uni_data,
+        p7_welf_data,
+        p7_muni_data,
     )
     timeline_events = build_timeline_events(campaigns_data, f12_data, f16_data)
     network_graph = build_network_graph()
@@ -6611,6 +6899,10 @@ def main() -> None:
         f16_data,
         p6_climate_data,
         p6_local_data,
+        p7_ports_data,
+        p7_uni_data,
+        p7_welf_data,
+        p7_muni_data,
     )
 
     budget_context = {
@@ -6714,7 +7006,7 @@ def main() -> None:
     with OUT_SCHEMA.open("w", encoding="utf-8") as f:
         f.write(schema_md)
 
-    print("SUCCESS: Built and validated California Public Spending Audit dataset (Phase 6: 2000–2026).")
+    print("SUCCESS: Built and validated California Public Spending Audit dataset (Phase 7: 2000–2026).")
     print(f"  Output JSON  : {OUT_JSON} ({OUT_JSON.stat().st_size:,} bytes)")
     print(f"  Output Schema: {OUT_SCHEMA} ({OUT_SCHEMA.stat().st_size:,} bytes)")
     print("  Stats:")
