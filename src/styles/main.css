@@ -4739,6 +4739,354 @@ dialog::backdrop {
   }
 }
 
+/* ==========================================================================
+   Editorial Broadsheet Visual Polish Layer
+   ========================================================================== */
+
+/* Alternating calm archival section rhythm */
+.audit-section:nth-of-type(even) {
+  background: var(--bg-paper-alt);
+}
+
+.section-hero {
+  background: linear-gradient(
+    180deg,
+    var(--bg-paper) 0%,
+    var(--bg-paper-alt) 100%
+  );
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(3rem, 5vw, 4.25rem);
+}
+
+/* Front-page 2-column broadsheet hero */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: start;
+  margin-bottom: 2.25rem;
+}
+
+.hero-title {
+  font-size: var(--text-3xl);
+  line-height: 1.08;
+  letter-spacing: -0.026em;
+  font-optical-sizing: auto;
+  max-width: 22ch;
+}
+
+.hero-deck {
+  font-size: clamp(1.02rem, 1.3vw, 1.14rem);
+  line-height: 1.66;
+  margin-bottom: 1.5rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hero-cta-row .btn-primary,
+.hero-cta-row .btn-secondary {
+  min-height: 42px;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+}
+
+.hero-search-btn {
+  gap: 0.55rem;
+}
+
+/* Archival Edition Ledger Plate (right column of hero) */
+.hero-ledger-plate {
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.hero-ledger-plate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.8rem 1.15rem;
+  background: var(--surface-well);
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero-ledger-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.hero-ledger-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.14rem 0.45rem;
+  border-radius: var(--radius-sm);
+  background: var(--tint-sage);
+  color: var(--tone-sage);
+  border: 1px solid color-mix(in srgb, var(--tone-sage) 30%, transparent);
+}
+
+/* 2x3 hairline-divided stat ledger inside hero plate */
+.hero-ledger-plate .hero-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule-subtle);
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.hero-ledger-plate .hero-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.18rem;
+  padding: 0.95rem 1.1rem;
+  background: var(--surface-card);
+  min-width: 0;
+}
+
+.hero-ledger-plate .hero-stat-num {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hero-ledger-plate .hero-stat-label {
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+.hero-ledger-plate-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.72rem 1.15rem;
+  background: var(--surface-well);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+}
+
+.hero-ledger-plate-foot a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero-ledger-plate-foot a:hover {
+  text-decoration: underline;
+}
+
+/* Calmer, sleeker Methodology Standard Strip */
+.methodology-callout {
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+  border-left: 3.5px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2.25rem;
+}
+
+/* Double-hairline editorial chapter headers */
+.section-header {
+  border-top: 2px solid var(--rule-strong);
+  padding-top: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+.section-kicker {
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+}
+
+.section-title {
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+/* Unified Hairline Broadsheet 3x2 Benchmark Plate */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-top: 2.5px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 2.25rem;
+}
+
+.kpi-card {
+  border: 0;
+  border-top: 3px solid var(--tone, var(--accent));
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.45rem 1.5rem;
+  background: var(--surface-card);
+  transition: background-color var(--dur-fast) var(--ease-editorial);
+}
+
+.kpi-card:hover {
+  transform: none;
+  background: var(--surface-well);
+}
+
+.kpi-value {
+  font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+  letter-spacing: -0.025em;
+}
+
+/* Refined Taxonomy Strip */
+.taxonomy-strip {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 1.35rem 1.45rem;
+}
+
+.taxonomy-pill {
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial), transform var(--dur-fast) var(--ease-editorial);
+}
+
+.taxonomy-pill:hover {
+  transform: translateY(-1px);
+}
+
+/* Elevated Visualization Plates with Recessed Header Band */
+.viz-frame {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.viz-frame-header {
+  background: var(--surface-well);
+  margin: calc(clamp(0.9rem, 2.2vw, 1.5rem) * -1) calc(clamp(0.9rem, 2.2vw, 1.5rem) * -1) 1.25rem;
+  padding: 1.05rem clamp(1rem, 2.2vw, 1.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Tactile Card Elevation & Clean Corners */
+.case-card,
+.entity-card,
+.forensic-discovery-card,
+.corruption-card,
+.ecosystem-card,
+.editorial-panel,
+.nonprofit-990-card {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-fast) var(--ease-editorial), box-shadow var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.case-card:hover,
+.entity-card:hover,
+.forensic-discovery-card:hover,
+.corruption-card:hover,
+.nonprofit-990-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--ink-muted);
+}
+
+/* Recessed Archival Filter Bars */
+.filter-bar {
+  background: var(--surface-well);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+}
+
+.filter-field input,
+.filter-field select {
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+}
+
+/* Refined Tablists */
+.tab-list,
+[role="tablist"] {
+  border-bottom: 1.5px solid var(--rule);
+}
+
+/* Smooth Editorial Modal Entrance */
+@media (prefers-reduced-motion: no-preference) {
+  .dossier-dialog[open],
+  .search-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 180ms var(--ease-editorial), transform 200ms var(--ease-editorial);
+  }
+
+  @starting-style {
+    .dossier-dialog[open],
+    .search-dialog[open] {
+      opacity: 0;
+      transform: translateY(8px) scale(0.99);
+    }
+  }
+}
+
+.dossier-dialog::backdrop,
+.search-dialog::backdrop {
+  background: light-dark(rgba(20, 24, 32, 0.52), rgba(5, 8, 13, 0.72));
+  backdrop-filter: blur(3px);
+}
+
+/* Responsive adjustments for new Hero Split & KPI Plate */
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-ledger-plate .hero-stat-num {
+    font-size: 1.2rem;
+  }
+
+  .hero-cta-row .btn-primary,
+  .hero-cta-row .btn-secondary {
+    flex: 1 1 auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

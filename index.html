@@ -106,15 +106,33 @@
     <!-- SECTION 1: HERO & TAXONOMIC METHODOLOGY -->
     <section id="overview" class="section audit-section section-hero">
       <div class="container">
-        <div class="hero-header">
-          <p class="eyebrow">Independent Investigative Accounting · 2000–2026 (26-Year Audit)</p>
-          <h1 class="hero-title" id="hero-title">Where California's Public Money Goes—and Where Oversight Breaks Down</h1>
-          <p class="hero-deck" id="hero-deck">
-            A 26-year (2000–2026), source-verified examination of 106 statewide and regional public spending audits across 8 California regions,
-            27 original forensic data discoveries, 48 criminal corruption and FPPC enforcement cases, 65 accountability milestones (2001–2026),
-            87 cross-audit entities, 27 fiscal years (FY 2000–01 to FY 2026–27) culminating in a $538.9 billion All-Funds state budget, and 846 source URLs as of December 23, 2026.
-          </p>
-          <div class="hero-stat-strip" id="hero-stat-strip" aria-label="Audit scope summary"></div>
+        <div class="hero-grid">
+          <div class="hero-header">
+            <p class="eyebrow">Independent Investigative Accounting · 2000–2026 (26-Year Audit)</p>
+            <h1 class="hero-title" id="hero-title">Where California's Public Money Goes—and Where Oversight Breaks Down</h1>
+            <p class="hero-deck" id="hero-deck">
+              A 26-year (2000–2026), source-verified examination of 106 statewide and regional public spending audits across 8 California regions,
+              27 original forensic data discoveries, 48 criminal corruption and FPPC enforcement cases, 65 accountability milestones (2001–2026),
+              87 cross-audit entities, 27 fiscal years (FY 2000–01 to FY 2026–27) culminating in a $538.9 billion All-Funds state budget, and 846 source URLs as of December 23, 2026.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#flows" class="btn-primary">Follow the Money ↓</a>
+              <a href="#discoveries" class="btn-secondary">Forensic Lab</a>
+              <button type="button" class="btn-secondary hero-search-btn" onclick="document.getElementById('global-search-trigger')?.click()">Search 106 Cases <kbd class="search-kbd" aria-hidden="true">⌘K</kbd></button>
+            </div>
+          </div>
+
+          <aside class="hero-ledger-plate" aria-label="Audit edition ledger">
+            <div class="hero-ledger-plate-head">
+              <span class="hero-ledger-kicker">Edition Ledger · Dec 23, 2026</span>
+              <span class="hero-ledger-tag">Primary-Sourced</span>
+            </div>
+            <div class="hero-stat-strip" id="hero-stat-strip" aria-label="Audit scope summary"></div>
+            <div class="hero-ledger-plate-foot">
+              <span>5 Reproducible Python Audits</span>
+              <a href="#oversight">846 Source Citations →</a>
+            </div>
+          </aside>
         </div>
 
         <aside class="methodology-callout" aria-labelledby="methodology-heading">
@@ -128,7 +146,7 @@
 
         <div class="section-subheader">
           <h2 class="sub-heading">Six Non-Overlapping Benchmarks</h2>
-          <p class="sub-caption">Select any benchmark card to inspect the underlying audit dossier or jump directly to the relevant section.</p>
+          <p class="sub-caption">Select any benchmark plate to inspect the underlying audit dossier or jump directly to the relevant section.</p>
         </div>
         <div class="kpi-grid" id="kpi-grid"></div>
 

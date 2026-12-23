@@ -1,5 +1,5 @@
 /* California Public Spending Audit — Design Tokens
- * Broadsheet / Civic Ledger system with native light-dark() and meta color-scheme override
+ * Editorial Broadsheet / Civic Ledger system with native light-dark() and meta color-scheme override
  */
 
 :root {
@@ -13,23 +13,26 @@
     color-scheme: light;
   }
 
-  /* Surfaces */
-  --bg-paper: light-dark(#f7f3ec, #0f131a);
-  --surface-card: light-dark(#ffffff, #171e29);
-  --surface-well: light-dark(#efe9de, #1d2533);
-  --surface-hover: light-dark(#e6dfd2, #253042);
-  --surface-masthead: light-dark(rgba(247, 243, 236, 0.96), rgba(15, 19, 26, 0.96));
+  /* Surfaces — tactile archival ivory (light) & deep editorial obsidian (dark) */
+  --bg-paper: light-dark(#f9f6f0, #0d1117);
+  --bg-paper-alt: light-dark(#f3eee5, #111620);
+  --surface-card: light-dark(#ffffff, #151c26);
+  --surface-well: light-dark(#f0eae0, #1b2330);
+  --surface-hover: light-dark(#e7dfd2, #232e40);
+  --surface-masthead: light-dark(rgba(249, 246, 240, 0.94), rgba(13, 17, 23, 0.94));
 
-  /* Ink & Rules */
-  --ink: light-dark(#151921, #eef0f4);
-  --ink-secondary: light-dark(#2a313e, #cfd6e2);
-  --ink-muted: light-dark(#444c59, #aeb7c7);
-  --rule: light-dark(#d8d0c3, #2b3547);
-  --rule-strong: light-dark(#151921, #55647c);
+  /* Ink & Hairline Rules */
+  --ink: light-dark(#141820, #f1efe9);
+  --ink-secondary: light-dark(#2a313e, #d2d8e3);
+  --ink-muted: light-dark(#444d5c, #aeb8c8);
+  --rule: light-dark(#dcd4c6, #263143);
+  --rule-subtle: light-dark(#e8e1d5, #1e2736);
+  --rule-strong: light-dark(#141820, #64758f);
 
   /* Editorial Accent */
-  --accent: light-dark(#1a365d, #7da8e0);
-  --accent-soft: light-dark(rgba(26, 54, 93, 0.08), rgba(125, 168, 224, 0.14));
+  --accent: light-dark(#1a365d, #7eb0eb);
+  --accent-hover: light-dark(#122745, #9ec4f2);
+  --accent-soft: light-dark(rgba(26, 54, 93, 0.08), rgba(126, 176, 235, 0.14));
 
   /* Strict Taxonomy Palette (shared with src/charts/*) */
   --tone-crimson: light-dark(#b42318, #f06a5f);
@@ -60,21 +63,42 @@
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
-  --text-2xl: 1.875rem;
-  --text-3xl: clamp(2rem, 3.8vw, 3.1rem);
+  --text-2xl: 1.95rem;
+  --text-3xl: clamp(2.15rem, 4.1vw, 3.4rem);
 
   /* Layout & Geometry */
   --container-max: 1280px;
-  --gutter: clamp(1rem, 3vw, 2rem);
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
 
-  /* Elevation (restraint-first editorial shadows) */
-  --shadow-sm: light-dark(0 1px 2px rgba(21, 25, 33, 0.05), 0 1px 2px rgba(0, 0, 0, 0.32));
-  --shadow-modal: light-dark(0 20px 50px rgba(21, 25, 33, 0.22), 0 24px 60px rgba(0, 0, 0, 0.65));
+  /* Elevation (restraint-first layered editorial shadows) */
+  --shadow-sm: light-dark(
+    0 1px 2px rgba(20, 24, 32, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.35)
+  );
+  --shadow-card: light-dark(
+    0 1px 2px rgba(20, 24, 32, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.32)
+  ), light-dark(
+    0 6px 20px rgba(20, 24, 32, 0.045),
+    0 8px 24px rgba(0, 0, 0, 0.28)
+  );
+  --shadow-hover: light-dark(
+    0 2px 6px rgba(20, 24, 32, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.4)
+  ), light-dark(
+    0 12px 28px rgba(20, 24, 32, 0.08),
+    0 14px 32px rgba(0, 0, 0, 0.42)
+  );
+  --shadow-modal: light-dark(
+    0 24px 60px rgba(20, 24, 32, 0.24),
+    0 28px 70px rgba(0, 0, 0, 0.72)
+  );
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 140ms;
-  --dur-med: 220ms;
+  --dur-fast: 150ms;
+  --dur-med: 240ms;
 }
