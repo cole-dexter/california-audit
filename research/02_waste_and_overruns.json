@@ -1,0 +1,1255 @@
+{
+  "metadata": {
+    "domain": "Waste, Cost Overruns, Scrapped Projects & Unaccounted Spending",
+    "auditor_role": "waste-auditor",
+    "coverage_period": "2018-2026 (with historic IT benchmarks from 2002-2016 where directly linked to current successor projects)",
+    "last_verified_date": "2026-12-23",
+    "methodology_note": "Strictly distinguishes Unverified/Unaccounted Spending, Cost Overruns & Schedule Delays, Scrapped/Failed Projects, and Oversight Weaknesses. None of these categories should be conflated with proven criminal fraud. Totals across cases are NOT directly additive because of overlapping local/state funding streams (e.g., LAHSA/SF receiving state HHAP/Homekey grants included in the $24B statewide homelessness allocation) and multi-decade projected capital budgets vs. cumulative cash expenditures."
+  },
+  "key_metrics": {
+    "total_cases_documented": 17,
+    "severity_breakdown_counts": {
+      "Unverified/Unaccounted Spending": 2,
+      "Cost Overruns & Schedule Delays": 6,
+      "Scrapped/Failed Projects": 2,
+      "Oversight Weaknesses": 7
+    },
+    "headline_verified_figures": {
+      "homelessness_state_allocated_fy18_23_usd": 24000000000,
+      "homelessness_programs_audited_cost_effective_ratio": "2 of 5 (Homekey and CalWORKs Housing Support likely cost-effective; HHAP, SRAP, ERF lacked sufficient outcome data)",
+      "lahsa_audited_city_funding_usd": 2400000000,
+      "lahsa_unrecovered_measure_h_advances_usd": 48300000,
+      "lahsa_annual_county_funding_withdrawn_usd": 350000000,
+      "la_prop_hhh_peak_per_unit_cost_usd": 837000,
+      "hsr_original_2008_estimate_usd": 33000000000,
+      "hsr_2026_phase1_optimized_estimate_usd": 126100000000,
+      "hsr_2026_phase1_original_scope_estimate_usd": 231300000000,
+      "hsr_2026_merced_bakersfield_reduced_estimate_usd": 35700000000,
+      "hsr_cumulative_spent_through_aug_2026_usd": 15884000000,
+      "hsr_federal_grants_terminated_2025_usd": 4175000000,
+      "scrapped_it_direct_sunk_spend_usd": 754000000,
+      "active_major_it_modernization_portfolio_usd": 4329000000,
+      "pandemic_emergency_nobid_contracts_initial_usd": 3700000000,
+      "cdcr_fy26_27_annual_cost_per_inmate_usd": 142000,
+      "cdcr_fy26_27_enacted_budget_usd": 14600000000,
+      "cdcr_annual_custody_overtime_fy23_24_usd": 521037272,
+      "delta_conveyance_estimated_cost_usd": 20120000000,
+      "jurisdictional_dam_repair_backlog_usd": 28000000000,
+      "calfresh_potential_annual_federal_penalty_exposure_usd": 2500000000
+    },
+    "non_additivity_warning": "Do not sum all case amounts into a single waste figure. Specifically: (1) LAHSA ($2.3B-$2.4B) and SF HSH ($846M/yr) include state homelessness pass-through grants already counted in the $24B statewide homelessness allocation; (2) High-Speed Rail ($126.1B-$231.3B) and Delta Conveyance ($20.1B) are multi-decade projected total capital costs rather than money already spent ($15.88B spent on HSR through Aug 2026); (3) CDCR ($14.6B) is an annual operating budget for active prison operations, not pure waste; (4) Unverified outcome data means cost-effectiveness could not be proven—not that all funds were stolen or produced zero services."
+  },
+  "cases": [
+    {
+      "id": "ca-homelessness-24b-state-audit",
+      "title": "Statewide Homelessness Spending ($24 Billion Allocated Without Consistent Outcome Tracking)",
+      "agency": "California Interagency Council on Homelessness (Cal ICH) & 9 State Agencies (HCD, CDSS, DHCS, etc.)",
+      "category": "Homelessness",
+      "severity_type": "Unverified/Unaccounted Spending",
+      "amount_low_usd": 24000000000,
+      "amount_high_usd": 24000000000,
+      "amount_display": "$24.0B allocated (FY 2018-19 to FY 2022-23)",
+      "timeframe": "FY 2018-19 to FY 2022-23 (audited April 2024; reforms through 2027)",
+      "summary": "According to the Legislative Analyst's Office and California State Auditor Report 2023-102.1 (April 2024), California allocated nearly $24 billion across more than 30 homelessness and housing programs administered by nine state agencies over five fiscal years—while the state's homeless population rose to over 181,000 in 2023 (a 53% increase since 2013). Auditors concluded the state did not consistently track spending or outcomes, rendering it unable to verify cost-effectiveness for three of five major programs reviewed. Companion Report 2023-102.2 found San José and San Diego also lacked centralized spending tracking and consistent provider evaluations.",
+      "where_money_went": [
+        {
+          "entity": "44 Continuums of Care (CoCs), 58 Counties & Major Cities",
+          "role": "Primary local grant recipients and pass-through administrators",
+          "amount_note": "HHAP Rounds 1-5 totaled $3.95B ($650M R1, $300M R2, $1B R3, $1B R4, $1B R5); Homekey Rounds 1-3 totaled ~$3.61B",
+          "type": "Local Government / CoC"
+        },
+        {
+          "entity": "Nonprofit Homelessness Service Providers & Subcontractors",
+          "role": "Shelter operations, street outreach, rapid re-housing, case management",
+          "amount_note": "Approximately half of HHAP Round 1 spent on emergency shelters and operating subsidies as of Dec 2022",
+          "type": "Nonprofit Contractor"
+        },
+        {
+          "entity": "Landlords & Households via State Rental Assistance Program (SRAP)",
+          "role": "Pandemic rental and utility arrears relief",
+          "amount_note": "Served 370,000+ households averaging nearly $12,000 per household (~$4.4B+)",
+          "type": "Direct Assistance / Landlords"
+        },
+        {
+          "entity": "Motel/Hotel Sellers & Affordable Housing Developers (Homekey)",
+          "role": "Acquisition and conversion of existing buildings into interim/permanent housing",
+          "amount_note": "Homekey Rounds 1-3 ($846M, $1.95B, $817.3M) found likely cost-effective vs. new construction",
+          "type": "Property Acquisition / Developers"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2023-102.1 (April 9, 2024): Cal ICH ceased tracking statewide homelessness funding after a one-time 2023 assessment covering only FY 2018-19 through FY 2020-21, leaving billions in later appropriations unaggregated.",
+        "Only 2 of 5 audited programs—HCD's Homekey and CDSS's CalWORKs Housing Support Program ($95M-$285M/yr across 55 counties)—had sufficient data showing they were likely cost-effective.",
+        "Auditors could not determine cost-effectiveness for 3 major programs due to missing outcome data: HHAP ($3.95B across 5 rounds authorized without evaluating Round 1), SRAP (did not track whether recipients later faced eviction), and Encampment Resolution Funding (ERF, $700M+).",
+        "State Homeless Data Integration System (HDIS) contained severe data quality defects: Santa Clara County submitted deleted records treated as valid; 100+ fictitious test entries (e.g., 'Mickey Mouse', 'Super Woman') went undetected; one shelter reported ~1,100 people enrolled in fewer than 300 beds.",
+        "Companion Report 2023-102.2 (April 9, 2024): Neither San José nor San Diego could definitively identify all homelessness revenues and expenditures (e.g., commingled funds like BeautifySJ), nor had either city evaluated the effectiveness of tens of millions in nonprofit service contracts. San José lacked a city-specific homelessness implementation plan until January 2024."
+      ],
+      "agency_response": "Cal ICH agreed with the State Auditor's recommendations and cited leadership turnover and statutory changes while noting that the Legislature's transfer of grant administration to HCD would let Cal ICH refocus on oversight. State and local housing officials—supported by the June 2023 UCSF Benioff Homelessness and Housing Initiative study—emphasized that California's acute housing shortage, high rents, and economic inflow into homelessness outpaced exits even as programs served nearly 316,000 people across 44 CoCs in 2022.",
+      "reforms_status": "Effective July 1, 2024, the Legislature transferred HHAP and ERF grant administration from Cal ICH to HCD. On September 19, 2024, Governor Newsom signed AB 799 (Chapter 263, Statutes of 2024), empowering Cal ICH to mandate annual fiscal and outcome reporting from state homelessness agencies starting February 1, 2027, with a public fiscal dashboard due by June 1, 2027. HHAP Rounds 3-5 added measurable outcome goals, though spending deadlines extend into 2026-2027.",
+      "location_region": "Statewide (with deep-dive audits in San José and San Diego)",
+      "sources": [
+        {
+          "title": "Homelessness in California: The State Must Do More to Assess the Cost-Effectiveness of Its Homelessness Programs",
+          "publisher": "California State Auditor",
+          "date": "2024-04-09",
+          "report_id": "2023-102.1",
+          "url": "https://www.auditor.ca.gov/reports/2023-102-1/"
+        },
+        {
+          "title": "Homelessness in California: San José and San Diego Must Do More to Plan and Evaluate Their Efforts to Reduce Homelessness",
+          "publisher": "California State Auditor",
+          "date": "2024-04-09",
+          "report_id": "2023-102.2",
+          "url": "https://www.auditor.ca.gov/reports/2023-102-2/"
+        },
+        {
+          "title": "Report 2023-102.1 Recommendation Responses (AB 799 Implementation Status)",
+          "publisher": "California State Auditor",
+          "date": "2024-11-01",
+          "report_id": "2023-102.1",
+          "url": "https://www.auditor.ca.gov/reports/responses-2023-102-1-all/"
+        },
+        {
+          "title": "Audit: California fails to track its homelessness spending, outcomes",
+          "publisher": "CalMatters",
+          "date": "2024-04-09",
+          "report_id": "",
+          "url": "https://calmatters.org/housing/homelessness/2024/04/california-homelessness-spending/"
+        }
+      ]
+    },
+    {
+      "id": "la-lahsa-oversight-breakdown",
+      "title": "Los Angeles Homeless Services Authority (LAHSA) Fiscal Controls Collapse, County Pullout & Federal HUD Severance",
+      "agency": "Los Angeles Homeless Services Authority (LAHSA) / City & County of Los Angeles",
+      "category": "Homelessness",
+      "severity_type": "Unverified/Unaccounted Spending",
+      "amount_low_usd": 2300000000,
+      "amount_high_usd": 2400000000,
+      "amount_display": "$2.3B–$2.4B audited LA spending ($50.8M unrecovered advances; ~$350M/yr County pullout)",
+      "timeframe": "FY 2017-18 to November 2026",
+      "summary": "Successive audits by the LA County Auditor-Controller (November 2024) and court-appointed firm Alvarez & Marsal (March 2025) exposed systemic breakdowns in financial controls, contract monitoring, cash-advance recovery, and bed/outcome tracking at LAHSA (~$647M annual revenue) across $2.3B–$2.4B in City of Los Angeles homelessness funding. The findings triggered the dismantling of LAHSA's core role: LA County voted in April 2025 to pull nearly $350M/year into a new county department (effective July 1, 2026), and in November 2026 HUD reached a federal settlement permanently severing LAHSA from ~$150M+ in federal homelessness funding by end of 2027.",
+      "where_money_went": [
+        {
+          "entity": "LAHSA Subrecipient Nonprofit Service Providers",
+          "role": "Shelter operations, outreach, interim housing, rapid re-housing under Measure H and City contracts",
+          "amount_note": "Received $50.8M in Measure H working-capital cash advances since FY 2017-18 without repayment agreements; only $2.5M (5%) recouped by July 2024",
+          "type": "Nonprofit Contractor"
+        },
+        {
+          "entity": "Los Angeles Homeless Services Authority (LAHSA)",
+          "role": "Joint powers authority intermediary (~$647M annual revenue from County, City, State, HUD)",
+          "amount_note": "Administered bulk of $2.3B-$2.4B City homelessness funding (4-year audit window) and ~$300M-$350M/yr County Measure H funds",
+          "type": "Joint Powers Authority"
+        },
+        {
+          "entity": "Alvarez & Marsal Public Sector Services",
+          "role": "Federal court-appointed independent forensic auditor",
+          "amount_note": "Engaged for $2.8M–$4.2M under U.S. District Judge David O. Carter's order",
+          "type": "Audit / Consulting Firm"
+        }
+      ],
+      "oversight_findings": [
+        "LA County Auditor-Controller Review (Nov 19, 2024, Board Agenda Item 4): LAHSA awarded $50.8M in Measure H multi-year working-capital cash advances starting FY 2017-18 without formal repayment agreements and had recovered only $2.5M (5%) by July 8, 2024; also flagged commingled cash accounts across government funders and weak contract monitoring.",
+        "Federal Court-Ordered Alvarez & Marsal Audit (March 6, 2025, ordered by U.S. District Judge David O. Carter): Reviewed $2.3B–$2.4B in City of LA homelessness appropriations, commitments, and spending over 4 years; concluded systems were 'extremely broken', exposing untraceable spending, missing documentation, flawed invoicing between the City and LAHSA, inaccurate bed counts, and failure to verify whether providers delivered contracted services.",
+        "Judge David O. Carter (March 27, 2025 hearing) blasted LA homelessness spending as a 'train wreck' and initiated federal contempt-of-court proceedings in November 2025 over repeated City data delays.",
+        "HUD Notice of Suspension (June 11, 2026, HUD No. 26-048) cited the Nov 2024 County audit and March 2025 Alvarez & Marsal review to suspend LAHSA's federal funding pending investigation into alleged mismanagement and misuse of funds."
+      ],
+      "agency_response": "LAHSA acknowledged accounting backlogs and legacy system limitations while arguing that chronic underfunding of administrative overhead, fragmented funding rules across City, County, State, and federal sources, and delayed reimbursements from funders forced reliance on cash advances to keep nonprofit shelters solvent. LAHSA sued HUD in June 2026 to protect housing for over 11,000 Angelenos and won a preliminary injunction in August 2026 (upheld by the 9th Circuit in September 2026) before negotiating the November 2026 transition settlement.",
+      "reforms_status": "On April 1, 2025, the LA County Board of Supervisors voted 4-1 to withdraw nearly $350M/year from LAHSA and establish the new LA County Department of Homeless Services and Housing (HSH), which officially assumed control of county homelessness funds on July 1, 2026. On November 17, 2026, LAHSA and HUD reached a settlement (HUD No. 26-093) avoiding formal debarment while transferring ~$150M in federal CoC funding and permanent lead responsibility to LA County by end of 2027. LA City Council had explored leaving LAHSA in April 2025 but had not finalized a full city exit as of mid-2026.",
+      "location_region": "Los Angeles County & City of Los Angeles",
+      "sources": [
+        {
+          "title": "LAHSA Finance, Contracts, Risk Management, and Grants Management Review (Board Agenda Item 4)",
+          "publisher": "Los Angeles County Auditor-Controller",
+          "date": "2024-11-19",
+          "report_id": "Board Agenda Item 4 (Feb 27, 2024)",
+          "url": "https://file.lacounty.gov/SDSInter/auditor/cmr/1170598_2024-11-19LAHSA-Finance_Contracts_RiskManagement_andGrantsManagementReview_February27_2024_BoardAgendaItem4_.pdf"
+        },
+        {
+          "title": "Searing audit finds city of LA has failed to properly track homelessness spending",
+          "publisher": "LAist",
+          "date": "2025-03-07",
+          "report_id": "",
+          "url": "https://laist.com/news/housing-homelessness/audit-homeless-carter-lahsa"
+        },
+        {
+          "title": "LA County takes control of its homeless spending from LAHSA",
+          "publisher": "LAist",
+          "date": "2026-07-01",
+          "report_id": "",
+          "url": "https://laist.com/news/housing-homelessness/la-county-homeless-spending-lahsa-hsh"
+        },
+        {
+          "title": "HUD Permanently Offloads Fraud-Filled Los Angeles Homelessness Authority",
+          "publisher": "U.S. Department of Housing and Urban Development (HUD)",
+          "date": "2026-11-17",
+          "report_id": "HUD No. 26-093",
+          "url": "https://www.hud.gov/news/hud-no-26-093"
+        },
+        {
+          "title": "LAHSA And HUD Reach Settlement to Resolve Federal Litigation",
+          "publisher": "Los Angeles Homeless Services Authority (LAHSA)",
+          "date": "2026-11-17",
+          "report_id": "",
+          "url": "https://www.lahsa.org/news?article=1088-lahsa-and-hud-reach-settlement-to-resolve-federal-litigation"
+        }
+      ]
+    },
+    {
+      "id": "la-prop-hhh-per-unit-cost-overruns",
+      "title": "Los Angeles Proposition HHH Supportive Housing Bond Per-Unit Cost Escalation",
+      "agency": "Los Angeles Housing Department (LAHD) / City of Los Angeles",
+      "category": "Homelessness",
+      "severity_type": "Cost Overruns & Schedule Delays",
+      "amount_low_usd": 1200000000,
+      "amount_high_usd": 1200000000,
+      "amount_display": "$1.2B bond (avg $596K/unit; up to $837K/unit)",
+      "original_estimate_usd": 1200000000,
+      "timeframe": "2016–2026",
+      "summary": "Los Angeles voters approved the $1.2 billion Proposition HHH bond in November 2016 to finance 10,000 units of permanent supportive housing. Three successive audits by the LA City Controller (2019, 2020, February 2022) documented steep total development cost escalation—reaching an average of $596,486 per unit, with 14% of units under construction exceeding $700,000 per unit and one pre-development project estimated at nearly $837,000 per unit—alongside multi-year delivery timelines.",
+      "where_money_went": [
+        {
+          "entity": "Affordable & Supportive Housing Developers / Construction Contractors",
+          "role": "Land acquisition, architectural/soft costs, and construction of HHH-subsidized apartment developments",
+          "amount_note": "Prop HHH loans averaged $132K–$150K per unit; layered with state/federal Low-Income Housing Tax Credits, county funds, and loans to total $596K–$837K/unit",
+          "type": "Housing Developers & Builders"
+        },
+        {
+          "entity": "Los Angeles County Development Authority (Mixed-Use Partner)",
+          "role": "Lead agency on the highest-cost pre-development project cited in the 2022 audit",
+          "amount_note": "Pre-development project reached $837,000/unit due to workforce agreements, parking, and infrastructure upgrades",
+          "type": "Local Public Agency"
+        }
+      ],
+      "oversight_findings": [
+        "LA City Controller Audit (Feb 23, 2022, 'The Problems and Progress of Prop. HHH'): Average total development cost rose to $596,486 per unit; 14% of units under construction exceeded $700,000/unit.",
+        "One pre-development HHH project reached an estimated $837,000 per unit before final construction bids were locked in.",
+        "Prior 2020 Controller audit ('Meeting the Moment') found more than 28% of units in construction exceeded $600,000/unit and noted slow production relative to street homelessness growth.",
+        "RAND analysis (Nov 2022) noted complex multi-layered financing, prevailing-wage/PLA rules, parking mandates, and soft costs drove subsidized unit costs above comparable market-rate apartments."
+      ],
+      "agency_response": "The Los Angeles Housing Department (LAHD) disputed framing HHH as wasteful, emphasizing that HHH city bond funds averaged only $132,000–$150,000 per unit (leveraging 3x–4x in non-city federal/state tax credits and loans), that LA is one of the highest-cost real estate markets in the U.S., and that pandemic lumber/material spikes, workforce agreements, parking, and infrastructure upgrades drove total development costs. LAHD also noted the pipeline was on track to exceed 8,000–10,000 total units across completed and in-progress projects.",
+      "reforms_status": "City created an HHH Housing Challenge pilot to test lower-cost modular/alternative housing designs and launched a public HHH Progress Dashboard (updated through Nov 2026); however, voters subsequently passed Measure ULA (2022) with similar prevailing-wage and affordability mandates.",
+      "location_region": "City of Los Angeles",
+      "sources": [
+        {
+          "title": "The Problems and Progress of Prop. HHH",
+          "publisher": "Office of the Los Angeles City Controller",
+          "date": "2022-02-23",
+          "report_id": "Prop HHH 3rd Annual Audit",
+          "url": "https://controller.lacity.gov/audits/problems-and-progress-of-prop-hhh"
+        },
+        {
+          "title": "Los Angeles Housing Department (LAHD) Response to the LA City Controller's Third Annual Proposition HHH Audit",
+          "publisher": "Los Angeles Housing Department",
+          "date": "2022-03-01",
+          "report_id": "",
+          "url": "https://housing.lacity.gov/highlights/los-angeles-housing-department-lahd-response-to-the-la-city-controllers-third-annual-proposition-hhh-audit"
+        },
+        {
+          "title": "Did LA's Supportive Housing Bond Fail?",
+          "publisher": "Shelterforce",
+          "date": "2022-08-02",
+          "report_id": "",
+          "url": "https://shelterforce.org/2022/08/02/did-las-supportive-housing-bond-fail/"
+        },
+        {
+          "title": "HHH Progress Dashboard",
+          "publisher": "Los Angeles Housing Department",
+          "date": "2026-11-19",
+          "report_id": "",
+          "url": "https://housing.lacity.gov/housing/hhh-progress-dashboard"
+        }
+      ]
+    },
+    {
+      "id": "sf-homelessness-nonprofit-contract-oversight",
+      "title": "San Francisco HSH No-Bid Contracting & Nonprofit Provider Mismanagement (HomeRise, Urban Alchemy)",
+      "agency": "San Francisco Department of Homelessness and Supportive Housing (HSH)",
+      "category": "Homelessness",
+      "severity_type": "Oversight Weaknesses",
+      "amount_low_usd": 650000000,
+      "amount_high_usd": 846000000,
+      "amount_display": "$650M–$846M/yr HSH budget ($4.5M+ HomeRise misallocations)",
+      "timeframe": "2019–2026",
+      "summary": "San Francisco's Department of Homelessness and Supportive Housing (HSH), operating an $846M FY 2024-25 budget ($1.3B+ two-year budget), relied heavily on 159 no-bid contracts across 52 nonprofits under a 2019 competitive-bidding waiver. Audits by the SF Controller (2024–2025) and a June 2026 Civil Grand Jury investigation documented gross financial mismanagement at major supportive housing provider HomeRise, contract overspending and output-tracking failures at Urban Alchemy, and persistent gaps in contract oversight by HSH and its voter-created Homelessness Oversight Commission (HOC).",
+      "where_money_went": [
+        {
+          "entity": "Community Housing Partnership (d/b/a HomeRise)",
+          "role": "Permanent supportive housing nonprofit operator",
+          "amount_note": "Improperly transferred $2.0M from restricted accounts, borrowed $2.5M from property operating accounts ($2.1M unpaid as of Aug 2023), and charged >$200K unbudgeted staff bonuses and >$100K unbudgeted rentals",
+          "type": "Nonprofit Contractor"
+        },
+        {
+          "entity": "Urban Alchemy",
+          "role": "Shelter operator, street outreach, and HEART street response contractor",
+          "amount_note": "Received $53M+/yr in SF contracts (2022 baseline); placed on City nonprofit watchlist Sept 2025 after cash-flow problems and knowingly overspending 711 Post Street contract",
+          "type": "Nonprofit Contractor"
+        },
+        {
+          "entity": "52+ San Francisco Homelessness Nonprofits",
+          "role": "Permanent supportive housing (10,199 units) and shelter operations (2,858 beds)",
+          "amount_note": "$610M in HSH grants and $106M in programmatic projects in FY 2024-25; 159 contracts awarded under no-bid waiver",
+          "type": "Nonprofit Contractors"
+        }
+      ],
+      "oversight_findings": [
+        "SF Controller City Services Auditor Report (April 2, 2024): HomeRise demonstrated gross financial mismanagement—improperly moving $2.0M from restricted accounts without approval, borrowing $2.5M from property operating accounts for corporate payroll, and charging unallowable/unbudgeted expenses (>$200K bonuses, >$100K temporary rentals, $96K staff salaries, $12.5K social event) while supportive housing units sat vacant.",
+        "SF Controller Nonprofit Monitoring (Sept 2025): Placed Urban Alchemy on the city's nonprofit watchlist citing 'serious' concerns over cash-flow problems and inadequate tracking of employee output; Board of Supervisors budget analyst testified Urban Alchemy had 'knowingly overspent' its 711 Post Street contract.",
+        "SF Civil Grand Jury Report ('At Scale, At Risk', June 23, 2026): Found that despite surging budgets, HSH recorded only 5,756 successful exits to stable housing out of 15,292 total outflow in 2024; criticized HSH for lacking safety/incident dashboards and for bypassing HOC review of contract renewals and extensions.",
+        "FY25 Citywide Nonprofit Monitoring Annual Report (Dec 8, 2025): 28% of 178 monitored SF nonprofits still finished the annual fiscal monitoring cycle with unresolved findings (72% met standards or received waivers)."
+      ],
+      "agency_response": "HSH and MOHCD noted they proactively requested the HomeRise audit from the Controller's Office, emphasized that San Francisco's 2019 bidding waiver accelerated rapid shelter and supportive housing expansion (over 10,000 PSH units), and highlighted ongoing launch of an updated Homelessness Response performance dashboard with the Controller's Office in September 2025. Urban Alchemy acknowledged overspending on 711 Post Street while citing high operational demands in the Tenderloin.",
+      "reforms_status": "Voters created the Homelessness Oversight Commission (HOC) in 2022 (67% approval); in May 2026 the Board of Supervisors advanced Administrative Code reforms (File No. 260217) on first reading, and the June 2026 Civil Grand Jury set December 2026–June 2027 deadlines for HSH to publish monthly coded safety/performance dashboards and return contract renewals to HOC.",
+      "location_region": "San Francisco / Bay Area",
+      "sources": [
+        {
+          "title": "Audit Finds One of City's Providers of Housing for Unhoused Residents (HomeRise) Had Serious Financial Shortfalls Compounded by Wasteful Spending",
+          "publisher": "San Francisco Office of the Controller (City Services Auditor)",
+          "date": "2024-04-02",
+          "report_id": "HSH-MOHCD HomeRise Audit",
+          "url": "https://www.sf.gov/news--audit-finds-one-citys-providers-housing-unhoused-residents-had-serious-financial-shortfalls"
+        },
+        {
+          "title": "Urban Alchemy on nonprofit watchlist after city finds 'serious' concerns",
+          "publisher": "The San Francisco Standard",
+          "date": "2025-09-04",
+          "report_id": "",
+          "url": "https://sfstandard.com/2025/09/04/san-francisco-nonprofit-audit-urban-alchemy-controller/"
+        },
+        {
+          "title": "At Scale, At Risk: Homelessness Oversight in San Francisco",
+          "publisher": "San Francisco Civil Grand Jury",
+          "date": "2026-06-23",
+          "report_id": "2025-26 Civil Grand Jury Report",
+          "url": "https://civilgrandjury.org/reports/4a808ad1-9c2b-4eff-a8f9-30aef54e863a"
+        },
+        {
+          "title": "Citywide Nonprofit Monitoring and Capacity Building Program FY25 Annual Report",
+          "publisher": "San Francisco Office of the Controller",
+          "date": "2025-12-08",
+          "report_id": "FY25 Annual Report",
+          "url": "https://media.api.sf.gov/documents/FY25_Nonprofit_Monitoring_Program_Annual_Report_-_Final.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ca-high-speed-rail-cost-overruns",
+      "title": "California High-Speed Rail (CHSRA) Cost Escalation, Change Orders, Federal Grant Revocations & OIG Watchdog Findings",
+      "agency": "California High-Speed Rail Authority (CHSRA)",
+      "category": "Transportation Infrastructure",
+      "severity_type": "Cost Overruns & Schedule Delays",
+      "amount_low_usd": 126100000000,
+      "amount_high_usd": 231300000000,
+      "amount_display": "$126.1B–$231.3B Phase 1 est. ($15.88B spent through Aug 2026)",
+      "original_estimate_usd": 33000000000,
+      "timeframe": "2008–2026 (Merced-Bakersfield target 2033–2034; Phase 1 unscheduled)",
+      "summary": "Approved by voters under Proposition 1A in 2008 at an estimated $33 billion (2008 dollars) for a San Francisco-to-Los Angeles line operational by 2020, California High-Speed Rail's projected cost escalated to $88.5B–$127.9B in the 2024 Business Plan and $126.1B (optimized) to $231.3B (original full Phase 1 design) in the June 2026 Final Business Plan (+282% to +601% nominal growth). Through August 31, 2026, $15.884 billion has been spent with zero mainline high-speed track laid. Even the scaled-back, single-track Merced-to-Bakersfield early operating segment is now estimated at $35.7B ($42.3B–$45.3B per the OIG; $47.65B for statutory 171-mile dual-track). In 2025–2026, the FRA terminated $4.18B in federal grants, the OIG warned of a December 2027 cash crunch, and OIG probes uncovered wasteful legal/travel spending leading to CEO Ian Choudri's October 2026 resignation.",
+      "where_money_went": [
+        {
+          "entity": "Dragados / Flatiron Joint Venture (CP 2-3)",
+          "role": "Design-build contractor for 65-mile Fresno-to-Bakersfield Central Valley segment",
+          "amount_note": "Original $1.23B–$1.3B contract (2015) surged over 3x to $4.5B across 597 design changes, including a $537.3M settlement approved Feb 2026",
+          "type": "Heavy Civil Design-Build Contractor"
+        },
+        {
+          "entity": "Tutor Perini / Zachry / Parsons Joint Venture (CP 1)",
+          "role": "Design-build contractor for 32-mile Madera-to-Fresno segment",
+          "amount_note": "Original ~$1.0B contract (2013) ballooned past $2.1B+ via change orders and delay settlements",
+          "type": "Heavy Civil Design-Build Contractor"
+        },
+        {
+          "entity": "California Rail Builders (Ferrovial Agroman US Corp.) (CP 4)",
+          "role": "Design-build contractor for 22-mile Wasco-to-Poplar Ave segment",
+          "amount_note": "First construction package to reach substantial civil completion (2023-2024) after substantial cost growth and delay change orders",
+          "type": "Heavy Civil Design-Build Contractor"
+        },
+        {
+          "entity": "WSP USA (formerly Parsons Brinckerhoff) & HNTB",
+          "role": "Rail Delivery Partner (program management/engineering) and CP4 Project & Construction Management",
+          "amount_note": "WSP USA team won initial $700M+ Rail Delivery Partner oversight contract (2015) with major subsequent extensions; HNTB leads CP4 PCM",
+          "type": "Engineering & Program Management Consultants"
+        },
+        {
+          "entity": "Siemens Mobility",
+          "role": "Initial high-speed trainset supplier (Contract HSR23-18)",
+          "amount_note": "Notice to proceed issued Oct 30, 2026: $772.1M not-to-exceed contract for 3 initial trainsets + 10-year maintenance/spares (delivery 2030)",
+          "type": "Rolling Stock Manufacturer"
+        },
+        {
+          "entity": "Legal & Financial Advisers (Nossaman LLP / KPMG)",
+          "role": "External legal counsel and financial advisory subcontractors",
+          "amount_note": "OIG Dec 2026 investigation flagged $2.2M+ in questionable legal/adviser spending, including $1.3M to a friend of CEO Choudri and $126K KPMG overbilling (refunded by KPMG)",
+          "type": "Legal & Financial Consultants"
+        }
+      ],
+      "oversight_findings": [
+        "Cost & Scope Escalation (2024 & June 2026 Business Plans): Full Phase 1 rose from $33B (2008) to $88.5B–$127.9B (2024) and $126.1B optimized / $231.3B original design (June 2026). Scaled-back single-track Merced-Bakersfield segment is estimated at $35.7B ($35.86B Oct 2026 baseline) vs. $47.65B for statutory SB 198 171-mile dual-track scope.",
+        "Physical Progress vs. Spend (Oct 2026 Finance & Audit Committee): $15.884B spent through Aug 31, 2026; 92 of 119 Central Valley guideway miles earthwork complete and 70 of 92 structures complete, but zero mainline high-speed track laid as of Nov 2026.",
+        "Change Orders & Settlements: Over 1,100 change orders approved across Central Valley packages; CP2-3 (Dragados/Flatiron) tripled from $1.3B to $4.5B with 597 design changes and a closed-session $537.3M settlement in Feb 2026.",
+        "FRA Grant Revocations (July & Aug 2025): Following a 315-page FRA compliance review finding no viable path to complete Merced-Bakersfield by 2033, USDOT terminated $4.0B in federal grants in July 2025 plus ~$175M for four related projects in August 2025; CHSRA withdrew its federal lawsuit on Dec 23, 2025.",
+        "CHSRA OIG Cash-Flow & Waste Warnings (July–Dec 2026): OIG calculated true Merced-Bakersfield cost at $42.3B–$45.3B, warned CHSRA could run out of cash by December 2027 due to a $2.20B FY 2027-28 cash-flow gap ($9.56B cumulative through FY 2031-32), projected completion slipping to Sept 2034, and exposed $680,500 in unallowable consultant travel and $2.2M+ in legal/adviser contract violations."
+      ],
+      "agency_response": "CHSRA and project supporters argue cost growth reflects 16+ years of heavy-civil inflation, forced early construction starts under 2009 federal ARRA grant deadlines prior to land acquisition, protracted utility/freight-railroad/CEQA litigation, and piecemeal rather than upfront capital funding. Supporters emphasize that all 494 miles of Phase 1 are now environmentally cleared, construction has generated ~15,000 good-paying Central Valley union jobs, and electrified rail will deliver long-term emissions reductions and regional connectivity (including Caltrain electrification and Southern California grade separations).",
+      "reforms_status": "In September 2025, the California Legislature extended Cap-and-Invest and pledged $1 billion/year ($20B total) through 2045 to stabilize state funding (though OIG warns annual installments arrive too slowly for peak 2027-2031 construction needs). Following OIG travel and legal-contract scandals, CEO Ian Choudri resigned in October 2026, KPMG refunded $126K in overbillings, and lawmakers introduced bills (e.g., AB 6008) to expand OIG audit authority.",
+      "location_region": "Statewide / Central Valley (Merced–Fresno–Bakersfield IOS)",
+      "sources": [
+        {
+          "title": "California High-Speed Rail 2026 Final Business Plan",
+          "publisher": "California High-Speed Rail Authority",
+          "date": "2026-06-01",
+          "report_id": "2026 Business Plan",
+          "url": "https://hsr.ca.gov/communications-outreach/reports/business-plans/2026-business-plan/"
+        },
+        {
+          "title": "High-Speed Rail Draft 2026 Business Plan Analysis",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2026-04-27",
+          "report_id": "LAO Handout 042726",
+          "url": "https://lao.ca.gov/handouts/transportation/2026/High-Speed-Rail-Draft-2026-Business-Plan-042726.pdf"
+        },
+        {
+          "title": "Transportation Secretary Sean P. Duffy Pulls the Plug on $4B for California High-Speed Rail",
+          "publisher": "U.S. Department of Transportation / FRA",
+          "date": "2025-07-16",
+          "report_id": "FRA Compliance Review",
+          "url": "https://www.transportation.gov/briefing-room/trumps-transportation-secretary-sean-p-duffy-pulls-plug-4b-california-high-speed"
+        },
+        {
+          "title": "California high-speed rail could run out of money by December 2027, inspector general warns",
+          "publisher": "CBS News",
+          "date": "2026-08-11",
+          "report_id": "CHSRA OIG July 2026 Review",
+          "url": "https://www.cbsnews.com/news/california-high-speed-rail-run-out-of-money-2027-inspector-general/"
+        },
+        {
+          "title": "California high-speed rail paid $1.3 million to attorney with personal ties to CEO",
+          "publisher": "CalMatters",
+          "date": "2026-12-07",
+          "report_id": "CHSRA OIG Dec 2026 Investigation",
+          "url": "https://calmatters.org/politics/2026/12/high-speed-rail-attorney-investigation-report/"
+        },
+        {
+          "title": "California High-Speed Rail — Project Watch (Expenditure & Status Tracker)",
+          "publisher": "American Factory Tracker",
+          "date": "2026-11-06",
+          "report_id": "",
+          "url": "https://americanfactorytracker.com/project-watch/california-high-speed-rail"
+        }
+      ]
+    },
+    {
+      "id": "ca-fiscal-accounting-overruns",
+      "title": "FI$Cal (Financial Information System for California) Cost Overruns, 20-Year Rollout & Chronic State Financial Statement Delays",
+      "agency": "Department of FISCal / State Controller's Office (SCO) / Department of Finance (DOF)",
+      "category": "State IT Modernization",
+      "severity_type": "Cost Overruns & Schedule Delays",
+      "amount_low_usd": 1063000000,
+      "amount_high_usd": 1200000000,
+      "amount_display": "$1.06B–$1.2B+ development ($113M+/yr ongoing O&M; 20-yr rollout)",
+      "original_estimate_usd": 617000000,
+      "timeframe": "2005–2032 (statutory roadmap deadline July 1, 2032)",
+      "summary": "Launched in 2005–2006 to unify California's budgeting, accounting, cash management, and procurement across state agencies, FI$Cal underwent eight Special Project Reports (SPRs) that ballooned its post-procurement development baseline from $617M (SPR 4, 2012, targeting July 2016) to $1.063 billion (SPR 8, 2019–2020)—excluding tens of millions in departmental and post-2020 enhancement costs and $113M+/yr in ongoing operations. Despite being declared 'complete' as an MVP in 2022, California's Annual Comprehensive Financial Report (ACFR) remained chronically late on the State Auditor's High-Risk list from 2020 through 2026, 8 major agencies remain deferred until up to 2032, and post-transition reconciliation bugs persisted in late 2026.",
+      "where_money_went": [
+        {
+          "entity": "Accenture LLP",
+          "role": "Primary System Integrator (Oracle/PeopleSoft ERP customization and implementation)",
+          "amount_note": "Primary SI across multi-year SPR 4–SPR 8 development plus post-2020 enhancement contracts ($6M+ in 2021-22 alone for deferred features)",
+          "type": "IT Systems Integrator"
+        },
+        {
+          "entity": "Department of FISCal & Four Partner Control Agencies",
+          "role": "Internal state IT staffing, operations & maintenance, departmental onboarding",
+          "amount_note": "SPR 8 documented $1.063B ($583M General Fund) through FY 2020-21; Department of FISCal operating budget ~$113M+/yr with 244+ positions",
+          "type": "State Agency Operations"
+        },
+        {
+          "entity": "KPMG LLP",
+          "role": "External performance auditor hired by State Auditor for ACFR delay root-cause audit",
+          "amount_note": "Conducted 2025-602 ACFR delay performance audit published July 31, 2026",
+          "type": "Audit / Consulting Firm"
+        }
+      ],
+      "oversight_findings": [
+        "LAO SPR 8 Report (Jan 8, 2020): Project cost rose from $617M (2012 SPR 4, July 2016 deadline) to $1.063B (SPR 8, July 2020), while redefining 'completion' as a Minimum Viable Product (MVP) that pushed 37,487 hours of unfinished work out of official project cost tracking.",
+        "CA State Auditor Report 2021-039 (Jan 4, 2022): Warned the 2020 SPR obscured the full cost of FI$Cal and that continuing ACFR delays risked damaging California's credit rating.",
+        "CA State Auditor High-Risk Report 2025-602 (July 31, 2026, KPMG audit): California's ACFR has been on the State High-Risk list since 2020 (e.g., FY 2024 ACFR filed 5.5 months late without a clean opinion); identified unclear SCO/DOF roles, lack of centralized GAAP authority/training, and late departmental submissions.",
+        "CA State Auditor Report 2026-039 (Dec 10, 2026): While SCO and FISCal met the July 1, 2026 target to transition the accounting book of record to FI$Cal, scope was reduced, post-deployment bugs caused month-end reconciliation inaccuracies at EDD, CDE, DDS, and CCCCO through Oct 2026, statewide capital asset reporting remains manual outside FI$Cal, and 8 major deferred agencies (Caltrans, CDCR, DMV, DWR, DOJ, Lottery, CalSTRS, CALPIA) have yet to onboard (statutory deadline July 1, 2032)."
+      ],
+      "agency_response": "The Department of FISCal and SCO emphasized that over 150 state entities (more than 90% of state agencies/business units) now operate on FI$Cal, replacing over 2,500 legacy departmental applications, and noted that transitioning the State's daily accounting book of record on July 1, 2026 was a historic milestone. SCO agreed with all four December 2026 State Auditor recommendations to resolve reconciliation variances and document risk controls ahead of the FY 2026-27 ACFR.",
+      "reforms_status": "Accounting book of record transitioned to FI$Cal in July 2026; a Parallel Validation project runs Oct 2026–July 2027 ahead of the first FI$Cal-generated ACFR (FY 2026-27, targeted March 2028). DOJ onboarding is targeted June 2027, Caltrans July 2028, and Lottery June 2029; CalSTRS's constitutional exemption dispute awaits an Attorney General opinion as of Nov 2026.",
+      "location_region": "Statewide (Sacramento HQ)",
+      "sources": [
+        {
+          "title": "FI$Cal IT Project Update—Special Project Report 8",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2020-01-08",
+          "report_id": "LAO Report 4132",
+          "url": "https://lao.ca.gov/Publications/Report/4132"
+        },
+        {
+          "title": "2021-039 FI$Cal Annual Monitoring Report",
+          "publisher": "California State Auditor",
+          "date": "2022-01-04",
+          "report_id": "2021-039",
+          "url": "https://information.auditor.ca.gov/reports/2021-039/index.html"
+        },
+        {
+          "title": "2025-602 State High Risk: State of California's Late Financial Reporting",
+          "publisher": "California State Auditor",
+          "date": "2026-07-31",
+          "report_id": "2025-602",
+          "url": "https://www.auditor.ca.gov/reports/2025-602/"
+        },
+        {
+          "title": "2026-039 FI$Cal Annual Monitoring Letter Report",
+          "publisher": "California State Auditor",
+          "date": "2026-12-10",
+          "report_id": "2026-039",
+          "url": "https://www.auditor.ca.gov/reports/2026-039/"
+        }
+      ]
+    },
+    {
+      "id": "ca-mycalpays-scrapped-and-csps",
+      "title": "MyCalPAYS ($254M Scrapped Payroll System) & $1.24B California State Payroll System (CSPS) Successor",
+      "agency": "State Controller's Office (SCO) & California Department of Human Resources (CalHR)",
+      "category": "State IT Modernization",
+      "severity_type": "Scrapped/Failed Projects",
+      "amount_low_usd": 254000000,
+      "amount_high_usd": 1240698857,
+      "amount_display": "$254M scrapped (MyCalPAYS; $59M recouped) + $1.24B successor (CSPS)",
+      "original_estimate_usd": 371000000,
+      "timeframe": "2004–2031 (MyCalPAYS scrapped 2013; CSPS 2016–2031)",
+      "summary": "California's first attempt to replace its nearly 50-year-old Uniform State Payroll System (an amalgam of 12 legacy systems paying ~294,000 state employees)—the 21st Century Project / MyCalPAYS—was terminated in February 2013 after $254 million was spent and the project fell five years behind schedule. A June 2016 settlement recouped $59M from contractor SAP Public Services, leaving ~$195M net sunk cost. Its successor, the California State Payroll System (CSPS), spent $88.3M on planning through January 2025 before securing approval at a massive $1.241 billion baseline cost over six years, with primary contract award immediately challenged in court.",
+      "where_money_went": [
+        {
+          "entity": "SAP Public Services & BearingPoint (MyCalPAYS)",
+          "role": "Fired system integrators on scrapped 21st Century / MyCalPAYS project",
+          "amount_note": "BearingPoint fired prior to 2010; SAP terminated Feb 2013 after $254M total project spend (~$50M+ direct to SAP); SAP paid $59M settlement in June 2016 and dropped $23M in counterclaims",
+          "type": "IT Systems Integrator"
+        },
+        {
+          "entity": "CGI Technologies and Solutions Inc. (CSPS)",
+          "role": "Primary Solution Integrator awarded CSPS contract in March 2025",
+          "amount_note": "Lead vendor for $1.241B ($1,240,698,857) 6-year CSPS implementation across 158 civil service departments",
+          "type": "IT Systems Integrator"
+        },
+        {
+          "entity": "SCO, CalHR & Planning/Ancillary IT Consultants (CSPS)",
+          "role": "Project Approval Lifecycle (PAL) Stages 1–4 planning (2016–2025) and departmental readiness teams (DARTs)",
+          "amount_note": "$88.3M spent on CSPS planning through Jan 2025 out of $128.7M budgeted through June 2025",
+          "type": "State Agencies & Consultants"
+        }
+      ],
+      "oversight_findings": [
+        "Senate Office of Oversight and Outcomes ('Crash Course', Aug 12, 2013): Faulted SCO for failing to properly monitor the $371M–$373M MyCalPAYS payroll upgrade; pilot tests revealed severe payroll errors, forcing termination after $254M spent and five years of delays.",
+        "LAO Report 5011 (March 7, 2025): Flagged CSPS as one of the costliest ($1.241B) and most complex IT projects in California's portfolio, warning that departmental change-management costs across 158 departments are NOT fully captured in the $1.24B baseline and that collective bargaining rules (including moving state workers to biweekly pay) pose major schedule/cost risks.",
+        "Procurement Litigation (April 2025): Losing bidder Workday (partnered with Accenture) sued the state in April 2025 alleging procurement flaws after SCO/CDT eliminated their bid in Sept 2024 and awarded the contract to CGI Technologies and Solutions in March 2025."
+      ],
+      "agency_response": "SCO and CalHR emphasized that CSPS followed the state's rigorous four-stage Project Approval Lifecycle (PAL) specifically designed after MyCalPAYS to reduce failure risk, established Department/Agency Readiness Teams (DARTs) across agencies, and argued replacing 50-year-old legacy systems is essential to avoid payroll calculation errors and labor litigation.",
+      "reforms_status": "CSPS received PAL Stage 4 approval in January/May 2025, awarded its SI contract to CGI in March 2025, and completed initial Project Planning (July 2025) and Design Planning (October 2025) milestones to enter Design, Development, Configuration, and Implementation (FY 2026-27 BCP 9253). Phased rollout across four waves begins targeted May 2028.",
+      "location_region": "Statewide (Sacramento HQ)",
+      "sources": [
+        {
+          "title": "Crash Course: Lessons From the Failed MyCalPAYS Payroll Project",
+          "publisher": "California Senate Office of Oversight and Outcomes",
+          "date": "2013-08-12",
+          "report_id": "SOOO Crash Course",
+          "url": "https://sooo.senate.ca.gov/sites/sooo.senate.ca.gov/files/crash%20course%2008%2012%2013%20FINAL.pdf"
+        },
+        {
+          "title": "The 2025-26 Budget: The California State Payroll System IT Project",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2025-03-07",
+          "report_id": "LAO Report 5011",
+          "url": "https://lao.ca.gov/Publications/Report/5011"
+        },
+        {
+          "title": "California State Payroll System Project (CSPS) Project Tracking Details ($1,240,698,857)",
+          "publisher": "California Department of Technology (CDT)",
+          "date": "2025-05-01",
+          "report_id": "CSPS Project Tracker",
+          "url": "https://dev.projecttracking.technology.ca.gov/Home/Details?id=df43f6ce-d793-4452-8913-3f40f2a348cd"
+        },
+        {
+          "title": "Workday sues state after losing out on payroll system contract (awarded to CGI)",
+          "publisher": "Pleasanton Weekly",
+          "date": "2025-04-15",
+          "report_id": "",
+          "url": "https://www.pleasantonweekly.com/courts/2025/04/15/workday-sues-state-after-losing-out-on-payroll-system-contract/"
+        },
+        {
+          "title": "FY 2026-27 Budget Change Proposal: California State Payroll System (CSPS) Project",
+          "publisher": "California Department of Finance / SCO",
+          "date": "2026-05-14",
+          "report_id": "FY2627_ORG0840_BCP9253",
+          "url": "https://bcp.dof.ca.gov/2627/FY2627_ORG0840_BCP9253.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ca-eddnext-modernization",
+      "title": "EDDNext Unemployment & Disability IT Modernization Portfolio ($1.26B Cost & Oversight Risks)",
+      "agency": "Employment Development Department (EDD)",
+      "category": "State IT Modernization",
+      "severity_type": "Oversight Weaknesses",
+      "amount_low_usd": 1258000000,
+      "amount_high_usd": 1258000000,
+      "amount_display": "$1.258B estimated portfolio cost (as of Jan 2025)",
+      "timeframe": "FY 2022-23 to FY 2026-27+",
+      "summary": "Launched in 2022 after EDD's decades-old COBOL benefits systems buckled under 34.1 million pandemic unemployment claims ($202B paid through May 2025), the EDDNext modernization portfolio reached an estimated total cost of $1.258 billion as of January 2025 (~50% General Fund). Both the Legislative Analyst's Office (Feb 2025) and the California State Auditor (Dec 2025 High-Risk report) flagged procurement delays, large internal fund reallocations, inadequate legislative oversight mechanisms, and persistent federal UI performance failures.",
+      "where_money_went": [
+        {
+          "entity": "Salesforce & Amazon Web Services (AWS)",
+          "role": "Core cloud, customer portal, contact center, and case-management technology platforms",
+          "amount_note": "Major cloud/SaaS platform vendors powering EDDNext rebuild across UI, Disability Insurance, and Paid Family Leave",
+          "type": "Cloud / Enterprise Software Vendors"
+        },
+        {
+          "entity": "Systems Integrators & Transformation Office Contractors (incl. Deloitte historically on UI Online)",
+          "role": "IT integration, legacy data migration, project management, and fraud analytics",
+          "amount_note": "Part of $1.258B portfolio; $141M approved in FY 2024-25 for core ICMS/IDM claims engine procurement",
+          "type": "IT Systems Integrators"
+        }
+      ],
+      "oversight_findings": [
+        "LAO Report 4985 (Feb 25, 2025): Estimated total EDDNext portfolio cost reached $1.258 billion; found the administration's legislative oversight mechanisms (quarterly reports and expenditure plans) inadequate as the portfolio entered its riskiest phase—replacing core UI, DI, and PFL claims systems via the ICMS/IDM project.",
+        "LAO documented procurement delays on ICMS/IDM (despite $141M approved in FY 2024-25) and found EDD reallocated $105 million of the $198 million approved in FY 2023-24 across IT and non-IT projects due to scope consolidation and Transformation Office underspending.",
+        "CA State Auditor High-Risk Report 2025-601 (Dec 11, 2025): Retained EDD on the State High-Risk list, noting EDD still suffered high improper/fraudulent UI payment rates, frequent eligibility reversals on appeal, and failed acceptable standards on more than half of federal UI performance metrics in its 2025 assessment."
+      ],
+      "agency_response": "EDD emphasizes that EDDNext is delivering incremental, customer-facing improvements (such as unified myEDD login, modernized contact centers, and multilingual applications) rather than a risky 'big bang' cutover, while managing $20B+ in annual benefit payouts across UI, DI, and PFL.",
+      "reforms_status": "Ongoing multi-year implementation (Year 5 funding requested in Jan 2026 BCP 8707). LAO recommended removing extended encumbrance deadlines and adding mandatory Joint Legislative Budget Committee notification periods before major ICMS/IDM disbursements.",
+      "location_region": "Statewide (Sacramento HQ)",
+      "sources": [
+        {
+          "title": "The 2025-26 Budget: EDDNext",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2025-02-25",
+          "report_id": "LAO Report 4985",
+          "url": "https://lao.ca.gov/Publications/Report/4985"
+        },
+        {
+          "title": "2025-601 State High-Risk Audit Program (EDD Assessment)",
+          "publisher": "California State Auditor",
+          "date": "2025-12-11",
+          "report_id": "2025-601",
+          "url": "https://www.auditor.ca.gov/reports/2025-601/"
+        },
+        {
+          "title": "FY 2026-27 Budget Change Proposal: EDDNext Modernization",
+          "publisher": "California Department of Finance / EDD",
+          "date": "2026-01-10",
+          "report_id": "FY2627_ORG7100_BCP8707",
+          "url": "https://bcp.dof.ca.gov/2627/FY2627_ORG7100_BCP8707.pdf"
+        },
+        {
+          "title": "California's billion-dollar bet on EDDNext unemployment reform",
+          "publisher": "CalMatters",
+          "date": "2023-11-07",
+          "report_id": "",
+          "url": "https://calmatters.org/economy/2023/11/california-unemployment-reform-eddnext/"
+        }
+      ]
+    },
+    {
+      "id": "ca-dmv-dxp-overruns",
+      "title": "DMV Digital eXperience Platform (DXP) Cost Doubling (+97%) & Three-Year Schedule Slippage",
+      "agency": "California Department of Motor Vehicles (DMV) & California Department of Technology (CDT)",
+      "category": "State IT Modernization",
+      "severity_type": "Cost Overruns & Schedule Delays",
+      "amount_low_usd": 767138511,
+      "amount_high_usd": 767138511,
+      "amount_display": "$767.1M (nearly double $388.9M baseline; delayed from 2026 to 2029)",
+      "original_estimate_usd": 388900000,
+      "timeframe": "2021–2029 (originally scheduled 2021–2026)",
+      "summary": "The DMV's three-phase Digital eXperience Platform (DXP)—intended to replace decades-old legacy systems for occupational licensing, vehicle registration, and driver licensing for 34M+ Californians—was originally estimated at $388.9 million in 2020 with a June 2026 completion date. By 2025–2026, official CDT project tracking showed total cost nearly doubled to $767.14 million (+97%) and completion pushed nearly three years to March 30, 2029. State Auditor Report 2022-114 previously flagged systemic weakness in CDT's oversight across 29 state IT projects totaling $3.7B.",
+      "where_money_went": [
+        {
+          "entity": "Deloitte Consulting LLP",
+          "role": "Phase 2 Vehicle Registration System Integrator (plus prior $46M legacy DMV code modernization)",
+          "amount_note": "Primary SI for DXP Phase 2 vehicle registration migration; key recipient of Motor Vehicle Account IT contracting",
+          "type": "IT Systems Integrator"
+        },
+        {
+          "entity": "Salesforce",
+          "role": "Platform-as-a-Service (PaaS) cloud foundation for DXP",
+          "amount_note": "Core licensing and platform architecture underlying DMV's occupational licensing and DXP phases",
+          "type": "Enterprise Software Vendor"
+        },
+        {
+          "entity": "California DMV Project Staff & Ancillary Vendors",
+          "role": "Legacy system maintenance, data conversion, and business process integration",
+          "amount_note": "Funded via Motor Vehicle Account (MVA); additional $53M May 2025 augmentation and $32.3M FY 2026-27 reappropriation requested",
+          "type": "State Agency Operations"
+        }
+      ],
+      "oversight_findings": [
+        "FY 2025-26 BCP (ORG2740_BCP8281, May 14, 2025) & CDT Project Tracker (ID 2740-227): DXP total approved cost jumped from its 2020 estimate of $388.9M to $767,138,511 (+97%), with completion sliding from June 30, 2026 to March 30, 2029.",
+        "CA State Auditor High-Risk Report 2023-601 (Aug 24, 2023): Noted that while Phase 1 (Occupational Licensing) succeeded, Phase 2 risks required executive escalation by CDT.",
+        "CA State Auditor Report 2022-114 (April 20, 2023): Reviewing CDT's oversight of 29 active IT projects across 20 agencies totaling $3.7B (as of Nov 2022), auditors found CDT had not suspended or terminated a single troubled IT project since 2016 despite recurring audit warnings over a 10-year period."
+      ],
+      "agency_response": "DMV cited the immense technical complexity of disentangling decades-old legacy vehicle registration and driver licensing COBOL databases serving 34M+ residents while maintaining uninterrupted daily operations, and noted Phase 1 (occupational licensing) launched successfully. CDT defended its collaborative, iterative oversight approach and implemented updated oversight procedures (PS-027) in response to Report 2022-114.",
+      "reforms_status": "DXP remains active in Phase 2/Phase 3 with a March 2029 target completion date; DMV requested a $32.3M MVA reappropriation in March 2026 (BCP 8990). Several statutory DMV policy changes have been delayed until DXP replaces legacy systems.",
+      "location_region": "Statewide (Sacramento HQ)",
+      "sources": [
+        {
+          "title": "Digital Experience Platform (DXP) Project Tracking Record (2740-227)",
+          "publisher": "California Department of Technology (CDT)",
+          "date": "2025-06-01",
+          "report_id": "Project 2740-227",
+          "url": "https://dev.projecttracking.technology.ca.gov/Home/Details?id=ebf1735c-cfee-4ce4-8273-7a36ea32d1b1"
+        },
+        {
+          "title": "FY 2025-26 Budget Change Proposal: DMV Digital eXperience Platform (DXP) Project",
+          "publisher": "California Department of Finance / DMV",
+          "date": "2025-05-14",
+          "report_id": "FY2526_ORG2740_BCP8281",
+          "url": "https://bcp.dof.ca.gov/2526/FY2526_ORG2740_BCP8281.pdf"
+        },
+        {
+          "title": "Report 2022-114: California Department of Technology Weaknesses in Strategic Planning, Information Security, and Project Oversight",
+          "publisher": "California State Auditor",
+          "date": "2023-04-20",
+          "report_id": "2022-114",
+          "url": "https://information.auditor.ca.gov/reports/2022-114/index.html"
+        },
+        {
+          "title": "FY 2026-27 Budget Change Proposal: DMV DXP Reappropriation ($32.3M)",
+          "publisher": "California Department of Finance / DMV",
+          "date": "2026-03-13",
+          "report_id": "FY2627_ORG2740_BCP8990",
+          "url": "https://bcp.dof.ca.gov/2627/FY2627_ORG2740_BCP8990.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ca-ccms-scrapped-court-it",
+      "title": "California Court Case Management System (CCMS) — $500M Scrapped Historic IT Benchmark",
+      "agency": "Judicial Council of California / Administrative Office of the Courts (AOC)",
+      "category": "State IT Modernization",
+      "severity_type": "Scrapped/Failed Projects",
+      "amount_low_usd": 500000000,
+      "amount_high_usd": 500000000,
+      "amount_display": "~$500M spent & scrapped (projected $1.9B–$2.0B lifetime cost)",
+      "original_estimate_usd": 260000000,
+      "timeframe": "2002–2012 (historic benchmark for state IT governance)",
+      "summary": "Initiated in 2002 to unify case management across all 58 California county superior courts, the California Court Case Management System (CCMS) became the state's signature scrapped IT disaster. After a scathing February 2011 State Auditor report exposed spiraling lifetime cost estimates of $1.9B–$2.0B and weak oversight of contractor Deloitte Consulting, the Judicial Council formally abandoned CCMS in March 2012 after spending nearly $500 million (plus $8.6M to wind it down), with the system installed in only a handful of courts.",
+      "where_money_went": [
+        {
+          "entity": "Deloitte Consulting LLP",
+          "role": "Primary software development and systems integration contractor",
+          "amount_note": "Primary development vendor across multiple versions of CCMS; subject to sharp criticism from trial judges and State Auditor over escalating fees and change orders",
+          "type": "IT Systems Integrator"
+        },
+        {
+          "entity": "Administrative Office of the Courts (AOC) & Trial Court Trust Funds",
+          "role": "Internal judicial branch project management and wind-down",
+          "amount_note": "Nearly $500M total spent over 10 years plus $8.6M termination/wind-down allocation in 2012",
+          "type": "Judicial Branch Agency"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2010-102 (Feb 8, 2011): Found the AOC failed to accurately track or report full CCMS costs, failed to secure binding buy-in from the 58 county trial courts (including Los Angeles Superior Court), and oversaw poorly structured vendor contracts as lifetime costs soared to $1.9B.",
+        "Independent assessment warned deploying CCMS statewide would require hundreds of millions more while California courts faced recession budget cuts.",
+        "Terminated in March 2012 with virtually no statewide deployment achieved."
+      ],
+      "agency_response": "Judicial Council leadership cited severe Great Recession budget cuts to the judicial branch that eliminated funding for statewide deployment, while acknowledging the need to pivot toward local, off-the-shelf court case management systems.",
+      "reforms_status": "Project permanently scrapped in 2012; California subsequently decentralized court IT procurement to individual county superior courts and instituted biennial California State Auditor audits of judicial branch contracting (e.g., Reports 2022-301 and 2023-302).",
+      "location_region": "Statewide (58 County Superior Courts)",
+      "sources": [
+        {
+          "title": "Administrative Office of the Courts: The Statewide Case Management Project Faces Significant Challenges Due to Poor Project Management",
+          "publisher": "California State Auditor",
+          "date": "2011-02-08",
+          "report_id": "2010-102",
+          "url": "https://www.bsa.ca.gov/pdfs/reports/2010-102.pdf"
+        },
+        {
+          "title": "California abandons $2 billion court management system",
+          "publisher": "ZDNET",
+          "date": "2012-04-02",
+          "report_id": "",
+          "url": "https://www.zdnet.com/article/california-abandons-2-billion-court-management-system/"
+        },
+        {
+          "title": "Judicial Council Scraps Shaky $2B CCMS Project",
+          "publisher": "Daily Journal",
+          "date": "2012-04-13",
+          "report_id": "",
+          "url": "https://www.dailyjournal.com/articles/309594-judicial-council-scraps-shaky-2b-ccms-project"
+        }
+      ]
+    },
+    {
+      "id": "ca-pandemic-nobid-procurement",
+      "title": "COVID-19 Emergency No-Bid Contracts: BYD Masks, PerkinElmer Valencia Lab, OptumServe & Blue Shield",
+      "agency": "Governor's Office of Emergency Services (Cal OES), Department of General Services (DGS) & California Department of Public Health (CDPH)",
+      "category": "Pandemic Procurement",
+      "severity_type": "Oversight Weaknesses",
+      "amount_low_usd": 3700000000,
+      "amount_high_usd": 4000000000,
+      "amount_display": "$3.7B+ emergency no-bid contracts ($1.7B Valencia Lab, $1B BYD, $1B OptumServe)",
+      "timeframe": "2020–2022",
+      "summary": "Under Governor Newsom's COVID-19 emergency declaration, California suspended competitive bidding and committed over $3.7 billion in no-bid contracts within the first two months alone—and billions more across testing and vaccination networks. Major procurement breakdowns included a $1.7B no-bid PerkinElmer COVID lab that processed only 1%–8% of statewide tests before early closure; a $1B BYD mask deal requiring a $247M refund after missed federal certification deadlines; collapsed $800M and $457M mask deals with untested/politically connected brokers; up to $1B in no-bid OptumServe contracts criticized by counties; and a CalVax IT contract that swelled 25x from $6.9M to $173.2M.",
+      "where_money_went": [
+        {
+          "entity": "PerkinElmer Inc. (Valencia Branch Laboratory)",
+          "role": "No-bid operator of California's centralized COVID-19 testing laboratory",
+          "amount_note": "$1.7B no-bid annual contract (Aug 2020; renewed Nov 2021); processed only 1%–8% of CA tests in first 10 months; canceled early April 2022",
+          "type": "Diagnostics Contractor"
+        },
+        {
+          "entity": "BYD Global / BYD North America",
+          "role": "No-bid PPE supplier (300M N95 & 100M surgical masks at $3.30/N95)",
+          "amount_note": "$1.0B initial contract (April 2020) with $495M advance; forced to refund $247M after missing NIOSH deadline before obtaining June 2020 certification and renegotiated extension",
+          "type": "Foreign Manufacturer"
+        },
+        {
+          "entity": "OptumServe / Logistics Health Inc. (UnitedHealth Group)",
+          "role": "No-bid COVID-19 community testing and vaccination site operator",
+          "amount_note": "Three no-bid contracts totaling up to $1.0B ($838M testing, $221M vaccination); $282.5M+ paid for testing by May 2021; parent UnitedHealth donated $131K to Newsom committees",
+          "type": "Healthcare Services Contractor"
+        },
+        {
+          "entity": "Blue Shield of California",
+          "role": "No-bid third-party administrator of statewide vaccine distribution network",
+          "amount_note": "$15M no-bid administrative contract overseeing network projected up to $1B in state delivery costs; major Newsom campaign donor",
+          "type": "Health Insurer / Administrator"
+        },
+        {
+          "entity": "Collapsed Broker Deals (Bear Mountain / Blue Flame Medical)",
+          "role": "Attempted no-bid mask brokers",
+          "amount_note": "$800M Bear Mountain contract collapsed for non-delivery (no advance paid); $457M Blue Flame Medical wire canceled at last minute",
+          "type": "Brokers (Canceled)"
+        }
+      ],
+      "oversight_findings": [
+        "CalMatters & CDPH Inspection Reports (Dec 2021–April 2022): PerkinElmer's $1.7B no-bid Valencia Branch Laboratory processed only 1%–8% of California's COVID tests in its first 10 months and was cited for dozens of significant lab deficiencies before California closed it early in April 2022.",
+        "BYD Mask Deal Oversight (May–June 2020): State wired $495M upfront to a Chinese automaker with no prior NIOSH N95 certification at $3.30/mask; missed April 30 and May 31 deadlines forced a $247M refund and legislative oversight hearings.",
+        "No-Bid Contract Amendments & Political Donor Scrutiny (CapRadio / CalMatters / GovReport, 2021–2022): CDPH's no-bid CalVax contract ballooned from $6.9M (Dec 2020) to $173.2M after five amendments; counties criticized OptumServe vaccination clinic execution; watchdogs raised conflict-of-interest concerns over no-bid awards to major gubernatorial donors (UnitedHealth, Blue Shield).",
+        "CA State Auditor Report 2020-612 (April 1, 2021): Reviewed ~$467M in federal ELC COVID-19 testing and contact tracing funds and found CDPH lacked adequate performance tracking for testing disparities and outcomes."
+      ],
+      "agency_response": "Cal OES Director Mark Ghilarducci and GovOps Deputy Secretary Krista Canellakis defended emergency no-bid contracting as necessary during an unprecedented global supply panic where delays cost lives and buyers had little leverage. Officials noted contract safeguards protected taxpayers by recouping $247M from BYD, halting the $457M Blue Flame wire before funds cleared, paying zero advances on the collapsed $800M Bear Mountain deal, and eventually delivering hundreds of millions of NIOSH-certified masks at lower renegotiated prices.",
+      "reforms_status": "California terminated the PerkinElmer lab contract in April 2022 and unwound pandemic emergency procurement waivers when the COVID-19 State of Emergency ended in February 2023. Lawmakers introduced reform bills (e.g., SCA 7 and SB 947 in 2022) to require legislative approval for $25M+ no-bid renewals and extend whistleblower protections to private contractors, though broad permanent no-bid statutory caps remained limited.",
+      "location_region": "Statewide",
+      "sources": [
+        {
+          "title": "Report 2020-612: COVID-19 Testing and Contact Tracing Programs",
+          "publisher": "California State Auditor",
+          "date": "2021-04-01",
+          "report_id": "2020-612",
+          "url": "https://information.auditor.ca.gov/reports/2020-612/index.html"
+        },
+        {
+          "title": "California will close its central COVID-19 lab, cancel $1.7 billion contract with PerkinElmer",
+          "publisher": "CapRadio",
+          "date": "2022-04-20",
+          "report_id": "",
+          "url": "https://www.capradio.org/articles/2022/04/20/california-will-close-its-central-covid-19-lab-cancel-17-billion-contract-with-perkinelmer/"
+        },
+        {
+          "title": "Newsom Administration Defends Actions on Mask Deals ($1B BYD, $247M Refund, $800M & $457M Canceled Deals)",
+          "publisher": "KQED",
+          "date": "2020-05-11",
+          "report_id": "",
+          "url": "https://www.kqed.org/news/11817642/newsom-administration-defends-actions-on-mask-deals"
+        },
+        {
+          "title": "OptumServe criticized for COVID vaccination problems ($1B in no-bid contracts)",
+          "publisher": "CalMatters",
+          "date": "2021-05-25",
+          "report_id": "",
+          "url": "https://calmatters.org/health/coronavirus/2021/05/counties-criticized-optumserve-for-vaccine-clinic-problems/"
+        },
+        {
+          "title": "Two Bills Aim to Tackle No-Bid Contracts in California Government (CalVax $6.9M to $173.2M)",
+          "publisher": "GovReport",
+          "date": "2022-02-17",
+          "report_id": "",
+          "url": "https://www.govreport.net/two-bills-aim-to-tackle-no-bid-contracts-in-california-government/"
+        }
+      ]
+    },
+    {
+      "id": "ca-cdcr-prison-cost-surge",
+      "title": "CDCR Per-Inmate Cost Surge ($142K/Yr), Empty Prison Beds & Half-Billion Annual Overtime",
+      "agency": "California Department of Corrections and Rehabilitation (CDCR)",
+      "category": "Corrections",
+      "severity_type": "Cost Overruns & Schedule Delays",
+      "amount_low_usd": 13600000000,
+      "amount_high_usd": 14600000000,
+      "amount_display": "$14.6B FY 26-27 budget ($142K/inmate/yr; $521M–$589M/yr overtime)",
+      "timeframe": "FY 2010-11 to FY 2026-27",
+      "summary": "Despite dramatic declines in California's prison population and the deactivation of four state prisons plus termination of the state's last private prison lease (California City, March 2024), CDCR's enacted budget remains $14.6 billion in FY 2026-27 ($13.6B in FY 2025-26). Per the Legislative Analyst's Office (Dec 2026), California's annual average cost to incarcerate one person surged 190% since FY 2010-11 to $142,000/year (up from $127,800 in FY 2025-26 and ~$132,860 in FY 2023-24). Meanwhile, CDCR operates ~15,000 empty beds, faces $2.5B in deferred prison maintenance, and spent $521M–$589M/year on custody staff overtime.",
+      "where_money_went": [
+        {
+          "entity": "CDCR Custody Security & Correctional Staff (CCPOA Unit 6)",
+          "role": "Prison security, guard salaries, benefits, and overtime (~58,100 total CDCR positions proposed for FY 26-27)",
+          "amount_note": "$60,190/inmate/yr in security costs; $588.7M (FY 22-23) and $521.0M (FY 23-24) in custody overtime (4.6M–7.1M hours/yr); $600M CCPOA contract struck June 2025",
+          "type": "Public Workforce & Bargaining Unit"
+        },
+        {
+          "entity": "California Correctional Health Care Services (CCHCS) & Medical Vendors",
+          "role": "Federal court-mandated prison medical, mental health, and pharmaceutical care",
+          "amount_note": "$45,029/inmate/yr ($28,534 medical, $8,860 mental health, $5,529 pharmaceuticals); $1.1B spent on prison COVID-19 health care through FY 23-24",
+          "type": "State Health Receivership & Contractors"
+        },
+        {
+          "entity": "Aging State Prison Infrastructure & Deferred Maintenance",
+          "role": "Facility operations, utilities ($184M/yr), ADA retrofits, and roof/capital repairs",
+          "amount_note": "46 deferred maintenance/capital outlay projects across 25 prisons estimated at $2.5B as of Dec 2025",
+          "type": "Capital Outlay & Facility Operations"
+        }
+      ],
+      "oversight_findings": [
+        "LAO Inmate Cost Tracker (updated Dec 15, 2026): Average annual cost per incarcerated person hit $142,000 in enacted FY 2026-27—a +$93,100 (+190%) increase since FY 2010-11 (+$36,000 security, +$30,600 healthcare), compared to a marginal per-person cost of just $23,800 when facilities stay open.",
+        "LAO Budget Analyses (2024–2026, Reports 4852, 4986, 5137): Documented ~15,000 empty prison beds in FY 2024-25 (projected to reach ~19,000 by 2028, enough to close ~5 additional prisons and save ~$1B+/yr) while warning CDCR risks wasting capital funds on aging prisons that should be closed.",
+        "CDCR FY 2024-25 Annual Performance Measures Report: Recorded $588,681,786 in custody overtime in FY 2022-23 and $521,037,272 in FY 2023-24 (4.64M–7.07M annual correctional officer overtime hours).",
+        "CalMatters (Nov 21, 2025): Reported unplanned spending in overtime, workers' compensation, and food put CDCR on track to exceed its budget despite legislative cuts; LAO Report 4986 also flagged methodology flaws causing CDCR to be overbudgeted by millions to tens of millions."
+      ],
+      "agency_response": "CDCR and the Newsom administration emphasize they have already closed four full state prisons, deactivated numerous yards, and terminated California's last private prison contract (California City) in March 2024. Officials note that fixed facility staffing, federal court receivership mandates for inmate health/mental health care, collective bargaining obligations, and projected prison population increases from voter-approved Proposition 36 (2024) limit how quickly spending can fall.",
+      "reforms_status": "Four full prisons closed and partial yard deactivations implemented since 2021; however, the administration has resisted LAO recommendations to schedule additional full prison closures, citing Prop 36 (2024) population projections and rural economic impacts.",
+      "location_region": "Statewide (30+ state prison institutions)",
+      "sources": [
+        {
+          "title": "California's Annual Average Cost to Incarcerate a Person ($142,000 in FY 2026-27)",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2026-12-15",
+          "report_id": "LAO CJ Inmate Cost",
+          "url": "https://www.lao.ca.gov/policyareas/cj/6_cj_inmatecost"
+        },
+        {
+          "title": "The 2026-27 Budget: California Department of Corrections and Rehabilitation",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2026-02-23",
+          "report_id": "LAO Report 5137",
+          "url": "https://lao.ca.gov/Publications/Report/5137"
+        },
+        {
+          "title": "The 2026-27 California Spending Plan: Judiciary and Criminal Justice ($14.6B CDCR)",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2026-09-25",
+          "report_id": "LAO Report 5201",
+          "url": "https://lao.ca.gov/Publications/Report/5201"
+        },
+        {
+          "title": "Fiscal Year 2024-2025 Annual Performance Measures Report (Custody Overtime Totals)",
+          "publisher": "California Department of Corrections and Rehabilitation (CDCR)",
+          "date": "2025-03-01",
+          "report_id": "FY24-25 APM Report",
+          "url": "https://www.cdcr.ca.gov/research/wp-content/uploads/sites/174/2026/06/Fiscal-Year-2024-2025-APM-Report.pdf"
+        },
+        {
+          "title": "Unplanned spending puts California prisons over budget despite cuts",
+          "publisher": "CalMatters",
+          "date": "2025-11-21",
+          "report_id": "",
+          "url": "https://calmatters.org/justice/2025/11/prisons-budget-overspending/"
+        }
+      ]
+    },
+    {
+      "id": "ca-water-dams-levees-and-delta-conveyance",
+      "title": "State High-Risk Water Infrastructure: $28B Dam Repair Backlog, Failing Levees & $20.1B Delta Tunnel Cost Growth",
+      "agency": "California Department of Water Resources (DWR), Cal OES & Delta Conveyance Design & Construction Authority (DCA)",
+      "category": "Water & High-Risk Oversight",
+      "severity_type": "Cost Overruns & Schedule Delays",
+      "amount_low_usd": 20120000000,
+      "amount_high_usd": 28000000000,
+      "amount_display": "$20.1B Delta Tunnel (+25%) & $28B dam repair backlog (+$165M/yr levee gap)",
+      "original_estimate_usd": 16000000000,
+      "timeframe": "2018–2026 (High-Risk water designation since 2013)",
+      "summary": "California's water infrastructure faces dual fiscal and oversight risks documented in 2024–2026. First, the proposed single-tunnel Delta Conveyance Project escalated by over $4 billion—from $16.0B (2020) to $20.12 billion (2024–2026)—amid disputes over DWR's benefit-cost assumptions. Second, California State Auditor High-Risk Report 2025-603 (October 13, 2026) found the number of jurisdictional dams in poor or unsatisfactory condition nearly doubled from 30 (2023) to 57 (May 2026)—including 40 high/extremely high hazard dams threatening up to 1.5 million people—with a $28 billion repair backlog, zero punitive enforcement actions by DWR, and unacceptable levee maintenance across nearly one-third of local maintaining agencies.",
+      "where_money_went": [
+        {
+          "entity": "Delta Conveyance Design & Construction Authority (DCA) & Engineering Consultants",
+          "role": "Planning, geotechnical studies, design, and environmental permitting for Delta Tunnel",
+          "amount_note": "Funded by participating State Water Project contractors (e.g., MWD approved $141.6M Dec 2024; Valley Water approved additional planning funds Dec 2026) toward $20.12B projected project",
+          "type": "Water Agencies & Engineering Firms"
+        },
+        {
+          "entity": "Public & Private Dam Owners / Local Levee Maintaining Agencies (102 LMAs)",
+          "role": "Operation and maintenance of 1,222 state-regulated dams and State Plan of Flood Control levees",
+          "amount_note": "DWR received $464M in 2023 for dam safety/climate resilience grants vs. $28B estimated total repair backlog ($18.5B immediate + $9.4B over 5 years); $165M/yr additional needed for levees over 30 years",
+          "type": "Local Water/Levee Districts & Private Owners"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor High-Risk Report 2025-603 (Oct 13, 2026): Dams in poor/unsatisfactory condition nearly doubled from 30 (2023) to 57 (May 2026), including 40 high/extremely high hazard dams whose failure could endanger up to 1.5M people and cause $265B+ in economic damage (one single poor-condition dam threatens 400,000+ people and ~$92B).",
+        "DWR has never taken punitive enforcement action (fines up to $1,000/day, liens) against noncompliant dam owners despite authority granted in 2017; Cal OES has yet to approve Emergency Action Plans (EAPs) for 245 dams (including 199 high/extremely high hazard dams).",
+        "Nearly one-third of 102 levee LMAs rated 'unacceptable' in 2025 (and 78% rated less-than-acceptable in 2024), yet DWR refused to follow state law requiring it to form state-managed maintenance areas to take over neglected levees.",
+        "Delta Conveyance Project Cost & Benefit Dispute (May–June 2024): DCA's updated cost rose from $16.0B (2020) to $20.12B (2023/2024 dollars); independent review by University of the Pacific CBPR (June 2024) found DWR's $2.20-per-$1 benefit-cost ratio relied on overstated urban water valuations 4x–6x higher than market transfer prices."
+      ],
+      "agency_response": "DWR defended the Delta Conveyance Project as ratepayer-funded (not General Fund) and vital to protect water supplies for 27M Californians and 750,000+ acres of farmland against seismic and climate threats, launching a $200M Delta community accountability plan in August 2025. On Report 2025-603, Cal OES and the Central Valley Flood Protection Board agreed with auditor recommendations, while DWR disagreed with many recommendations, citing limited enforcement budgets and stating that taking over local levee maintenance would divert resources from larger systemwide flood projects.",
+      "reforms_status": "DWR closed public comment on its $464M dam safety grant guidelines in August 2026 (a fraction of the $28B backlog). State Auditor recommended legislation requiring dam owners to establish maintenance reserve funds and broadening DWR pre-emergency enforcement authority. Delta Conveyance remains in permitting/preconstruction with MWD and Valley Water approving incremental planning outlays through December 2026.",
+      "location_region": "Statewide / Sacramento-San Joaquin Delta & Central Valley",
+      "sources": [
+        {
+          "title": "2025-603 State High-Risk Program: Poorly Maintained Dams and Levees Continue to Pose a Risk to Public Safety",
+          "publisher": "California State Auditor",
+          "date": "2026-10-13",
+          "report_id": "2025-603",
+          "url": "https://www.auditor.ca.gov/reports/2025-603/"
+        },
+        {
+          "title": "Total Project Cost Summary Memorandum — Delta Conveyance Project ($20.12B)",
+          "publisher": "Delta Conveyance Design & Construction Authority (DCA)",
+          "date": "2024-05-14",
+          "report_id": "2023 Bethany Cost Estimate",
+          "url": "https://www.dcdca.org/wp-content/uploads/2024/05/2023-Bethany-Total-Project-Cost-Estimate.pdf"
+        },
+        {
+          "title": "Review of Delta Conveyance Project Benefit-Cost Analysis",
+          "publisher": "University of the Pacific Center for Business and Policy Research",
+          "date": "2024-06-24",
+          "report_id": "",
+          "url": "https://www.pacificcbpr.org/wp-content/uploads/2024/06/DCP-BCA-review-062424.pdf"
+        },
+        {
+          "title": "Valley Water approves additional funding for planning and preconstruction ($20.12B Delta Conveyance)",
+          "publisher": "Santa Clara Valley Water District",
+          "date": "2026-12-17",
+          "report_id": "",
+          "url": "https://www.valleywater.org/news/valley-water-approves-additional-funding-planning-and-preconstruction"
+        }
+      ]
+    },
+    {
+      "id": "ca-high-risk-oversight-2025-2026",
+      "title": "2025–2026 State High-Risk Program Escalations: CalFresh Error Exposure ($2.5B/Yr) & Medi-Cal Provider Payment Oversight",
+      "agency": "California Department of Social Services (CDSS) & Department of Health Care Services (DHCS)",
+      "category": "Water & High-Risk Oversight",
+      "severity_type": "Oversight Weaknesses",
+      "amount_low_usd": 2500000000,
+      "amount_high_usd": 2500000000,
+      "amount_display": "Up to ~$2.5B/yr potential CalFresh error cost-shift + High-Risk Medi-Cal payment gaps",
+      "timeframe": "2025–2027",
+      "summary": "In its latest biennial State High-Risk Audit Program updates (December 2025 and October 2026), the California State Auditor newly designated the Department of Social Services (CDSS) as a high-risk agency because high CalFresh (SNAP) payment error rates could expose California to nearly $2.5 billion annually in federal cost-sharing penalties starting FFY 2027. Simultaneously, in October 2026 (Report 2025-605), the Auditor expanded the Department of Health Care Services' (DHCS) long-standing high-risk status to cover insufficient oversight of Medi-Cal provider payments, citing high likelihood of waste, fraud, or abuse.",
+      "where_money_went": [
+        {
+          "entity": "CalFresh (SNAP) Benefit Disbursements via 58 County Welfare Departments",
+          "role": "Federally funded food assistance administered at county level under CDSS supervision",
+          "amount_note": "High administrative/eligibility payment error rate triggers up to 15% state cost-share (~$2.5B/yr based on SFY 2024-25 volume) starting Oct 1, 2026 under federal OBBBA law",
+          "type": "County-Administered Public Benefits"
+        },
+        {
+          "entity": "Medi-Cal Providers & Managed Care Plans",
+          "role": "Healthcare delivery paid through DHCS Medi-Cal program",
+          "amount_note": "Auditor concluded DHCS lacks adequate payment oversight controls and corrective actions across multibillion-dollar provider payments",
+          "type": "Healthcare Providers"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2025-601 (Dec 11, 2025): Newly added CDSS to the State High-Risk list, projecting that under federal OBBBA rules taking effect FFY 2027 (Oct 1, 2026), California's elevated CalFresh payment error rate could increase the state's share of CalFresh costs by nearly $2.5 billion annually.",
+        "CA State Auditor Report 2025-605 (Oct 15, 2026): Updated DHCS's high-risk designation (on the list since 2007 for Medi-Cal eligibility problems) to add provider payment oversight, concluding DHCS's insufficient oversight creates a 'high likelihood of fraud, waste, or abuse' without adequate corrective action.",
+        "CA State Auditor Recommendations Tracker (Aug 12, 2026): Continues to flag dozens of audit recommendations statewide left unimplemented more than one year after issuance."
+      ],
+      "agency_response": "CDSS and DHCS cite California's decentralized county-administered eligibility architecture (58 counties operating CalFresh and Medi-Cal intake), massive pandemic-era caseload surges followed by unwinding redeterminations, and recent federal statutory changes (OBBBA) that abruptly penalized historical error margins.",
+      "reforms_status": "State Auditor's Jan 2026–Dec 2027 High-Risk Audit Plan schedules dedicated in-depth audits of CDSS CalFresh error reduction, DHCS Medi-Cal eligibility (Report 2025-604 pending), and DHCS provider payment practices (2025-605 follow-up).",
+      "location_region": "Statewide",
+      "sources": [
+        {
+          "title": "2025-601 State High-Risk Audit Program: Updated Assessment of Issues and Agencies",
+          "publisher": "California State Auditor",
+          "date": "2025-12-11",
+          "report_id": "2025-601",
+          "url": "https://www.auditor.ca.gov/reports/2025-601/"
+        },
+        {
+          "title": "2025-605 State High-Risk Program: DHCS Oversight of Provider Payments for Medi-Cal",
+          "publisher": "California State Auditor",
+          "date": "2026-10-15",
+          "report_id": "2025-605",
+          "url": "https://www.auditor.ca.gov/reports/2025-605/"
+        },
+        {
+          "title": "Report 2025-601 State High Risk Audit Program, Audit Plan (2026–2027)",
+          "publisher": "California State Auditor",
+          "date": "2026-01-15",
+          "report_id": "2025-601 Audit Plan",
+          "url": "https://www.auditor.ca.gov/2025-601-auditplan/"
+        }
+      ]
+    },
+    {
+      "id": "ca-cpuc-pge-wildfire-oversight",
+      "title": "CPUC / Investor-Owned Utility Ratepayer Oversight & 2025 Wildfire Emergency Infrastructure Audits",
+      "agency": "California Public Utilities Commission (CPUC), Office of Energy Infrastructure Safety & Local/State Fire/Water Agencies",
+      "category": "Water & High-Risk Oversight",
+      "severity_type": "Oversight Weaknesses",
+      "amount_low_usd": 456000000,
+      "amount_high_usd": 456000000,
+      "amount_display": "$456M interim PG&E rate hike (Nov 2026); $13M+ prohibited political costs barred",
+      "timeframe": "2024–2026",
+      "summary": "Oversight of California's investor-owned utility spending and wildfire preparedness drew heightened legislative and audit scrutiny in 2025–2026. Lawmakers enacted AB 1167 and AB 2065 (2026) after finding utilities sought to charge ratepayers for prohibited political/advertising expenses ($13M+ removed from PG&E rates), while CPUC approved another $456M interim PG&E revenue hike in November 2026 amid multi-billion-dollar wildfire mitigation cost recovery. Separately, State Auditor Report 2025-114 (December 1, 2026) documented emergency-alert and water-system planning failures during the January 2025 Palisades and Eaton fires.",
+      "where_money_went": [
+        {
+          "entity": "Pacific Gas & Electric (PG&E) & Investor-Owned Utilities (SCE, SDG&E)",
+          "role": "Regulated electric utilities recovering wildfire mitigation and infrastructure costs via ratepayer bills",
+          "amount_note": "$456M interim PG&E rate increase approved Nov 19, 2026 (effective Jan 1, 2027) ahead of 2027–2030 general rate case; $13M+ prohibited expenses stripped under AB 1167",
+          "type": "Investor-Owned Utility"
+        },
+        {
+          "entity": "State Parks, Local Emergency Alert & Water Infrastructure Operators",
+          "role": "Wildfire resiliency and emergency evacuation/water-demand management",
+          "amount_note": "Audited in Reports 2025-121 (Chino Hills wildfire resiliency) and 2025-114 (Palisades & Eaton Fires)",
+          "type": "State & Local Public Agencies"
+        }
+      ],
+      "oversight_findings": [
+        "Ratepayer Protection Oversight (AB 1167 & AB 2065, 2026): Watchdogs and CPUC Public Advocates Office flagged utility efforts to pass political/public-influence costs onto customers; AB 1167 removed $13M+ in PG&E expenses, and AB 2065 (2026) mandated 1x–3x financial penalties for repeat prohibited cost-recovery attempts.",
+        "Assembly Utilities & Energy Oversight Hearing (March 5, 2025) & Energy Safety Audits (March & July 2026): Audited PG&E's 2023–2025 Wildfire Mitigation Plan QA/QC and SCE's 2024 vegetation management amid escalating utility bills.",
+        "CA State Auditor Report 2025-114 (Dec 1, 2026): Audited Wireless Emergency Alert/evacuation communications and emergency water-system demand modeling during the catastrophic January 7, 2025 Palisades and Eaton fires in Los Angeles County.",
+        "CA State Auditor Report 2025-121 (2026): Found California State Parks' wildfire resiliency efforts faced few binding requirements and limited interagency coordination."
+      ],
+      "agency_response": "PG&E maintained it already excluded political-influence costs from rates and argued rate increases fund necessary grid hardening and undergrounding to prevent catastrophic wildfires. CPUC highlighted its statutory SB 695 cost-tracking reviews and new AB 2065 enforcement tools.",
+      "reforms_status": "AB 2065 enacted in 2026 establishing up to 3x penalties on utilities attempting prohibited ratepayer cost recovery; CPUC's full 2027–2030 PG&E general rate case decision is scheduled for Q2 2027; local agencies received recommendations from Report 2025-114 in December 2026 for emergency water modeling and alert protocols.",
+      "location_region": "Statewide (Northern/Central CA PG&E territory & Los Angeles County)",
+      "sources": [
+        {
+          "title": "New Law Protects PG&E Ratepayers From $13 Million in Costs (AB 1167, AB 2065 & Nov 2026 $456M Interim Hike)",
+          "publisher": "Energy and Policy Institute",
+          "date": "2026-12-03",
+          "report_id": "",
+          "url": "https://energyandpolicy.org/ratepayer-protection-act-pge/"
+        },
+        {
+          "title": "2025-114 The Palisades and Eaton Fires",
+          "publisher": "California State Auditor",
+          "date": "2026-12-01",
+          "report_id": "2025-114",
+          "url": "https://www.auditor.ca.gov/reports/2025-114/"
+        },
+        {
+          "title": "Energy Affordability: Wildfire Spending Oversight Hearing Background",
+          "publisher": "California State Assembly Committee on Utilities and Energy",
+          "date": "2025-03-05",
+          "report_id": "",
+          "url": "https://autl.assembly.ca.gov/system/files/2025-03/03.05_wildfire-spending-oversight-hearing-background.pdf"
+        },
+        {
+          "title": "2024 QA/QC Program Audit of PG&E's Approved 2023-2025 Wildfire Mitigation Plan",
+          "publisher": "California Office of Energy Infrastructure Safety",
+          "date": "2026-07-23",
+          "report_id": "2024 QA/QC Audit",
+          "url": "https://energysafety.ca.gov/news/category/content-types/page/3/"
+        }
+      ]
+    },
+    {
+      "id": "ca-state-it-oversight-cdt-portfolio",
+      "title": "California Department of Technology (CDT) Systemic IT Project Oversight Weaknesses ($3.7B Portfolio)",
+      "agency": "California Department of Technology (CDT)",
+      "category": "State IT Modernization",
+      "severity_type": "Oversight Weaknesses",
+      "amount_low_usd": 3700000000,
+      "amount_high_usd": 3700000000,
+      "amount_display": "$3.7B state IT portfolio across 29 projects (zero project halts since 2016)",
+      "timeframe": "2013–2025",
+      "summary": "Across a decade of repeated audits culminating in California State Auditor Report 2022-114 (April 2023), auditors found that the California Department of Technology (CDT)—tasked with approving and overseeing all state IT projects over $5 million—failed to exercise its enforcement authority despite overseeing 29 major IT projects across 20 agencies totaling $3.7 billion (as of November 2022). CDT had not suspended or terminated a single troubled IT project since 2016, allowing scope creep, baseline resets via Special Project Reports, and billion-dollar overruns to recur across FI$Cal, DMV DXP, EDDNext, and CSPS.",
+      "where_money_went": [
+        {
+          "entity": "Major Enterprise Systems Integrators (Deloitte, Accenture, CGI, SAP, IBM, Salesforce, AWS)",
+          "role": "Primary IT modernization contractors across 20 state agencies",
+          "amount_note": "Major beneficiaries of California's $3.7B+ tracked IT project portfolio (subset overlaps FI$Cal, DXP, EDDNext, and CSPS listed separately)",
+          "type": "IT Systems Integrators & Cloud Vendors"
+        },
+        {
+          "entity": "California Department of Technology (CDT) Office of Statewide Project Delivery",
+          "role": "Statewide IT project approval (PAL) and independent project oversight",
+          "amount_note": "Oversees all state IT projects >$5M across 20+ agencies",
+          "type": "State Oversight Agency"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2022-114 (April 20, 2023): Despite identifying major problems in state IT projects, CDT had not used its statutory authority to suspend or terminate any project since 2016.",
+        "CDT's Project Approval Lifecycle (PAL) omitted critical planning-stage risk checks, and multiple State Auditor reviews over a 10-year period repeatedly flagged the same leadership, accountability, information security, and independence gaps.",
+        "Auditors recommended legislative intervention to strengthen the independence and effectiveness of California's IT project oversight."
+      ],
+      "agency_response": "CDT stated its oversight model emphasizes collaborative, iterative, and incremental risk remediation rather than abrupt project terminations, and adopted updated statewide oversight standards (Procedure/Standard PS-027) and a revised strategic plan following Report 2022-114.",
+      "reforms_status": "California State Auditor marked several CDT procedural recommendations (e.g., Recs 11, 12, 13) as fully implemented in 1-year follow-ups, though large cost and schedule escalations subsequently continued at DMV DXP ($388.9M to $767.1M) and CSPS ($1.24B baseline).",
+      "location_region": "Statewide (Sacramento HQ)",
+      "sources": [
+        {
+          "title": "Report 2022-114: California Department of Technology — Weaknesses in Strategic Planning, Information Security, and Project Oversight",
+          "publisher": "California State Auditor",
+          "date": "2023-04-20",
+          "report_id": "2022-114",
+          "url": "https://information.auditor.ca.gov/reports/2022-114/index.html"
+        },
+        {
+          "title": "Report 2022-114 Recommendation Follow-Up Status",
+          "publisher": "California State Auditor",
+          "date": "2024-05-01",
+          "report_id": "2022-114",
+          "url": "https://information.auditor.ca.gov/reports/responses/2022-114/all"
+        }
+      ]
+    },
+    {
+      "id": "ca-hsr-oig-governance-waste-2026",
+      "title": "CHSRA Executive Travel & Legal Adviser Contract Violations (2026 OIG Investigations)",
+      "agency": "California High-Speed Rail Authority (CHSRA)",
+      "category": "Transportation Infrastructure",
+      "severity_type": "Oversight Weaknesses",
+      "amount_low_usd": 2200000,
+      "amount_high_usd": 2900000,
+      "amount_display": "$2.9M+ questioned ($2.2M legal/adviser violations + $680.5K unallowable travel)",
+      "timeframe": "2024–2026",
+      "summary": "Even as the California High-Speed Rail Authority faced an imminent 2027 cash-flow crisis and lost $4B in federal grants, two late-2026 investigations by the Authority's independent Office of the Inspector General (OIG) documented acute internal spending abuses under CEO Ian Choudri (appointed 2024; resigned October 2026). The OIG uncovered $680,500 in unallowable consultant travel expenses (including entertainment venues) and over $2.2 million in legal and financial-adviser contract violations, including $1.3 million paid to an attorney with close personal ties to Choudri who billed above contract rate caps.",
+      "where_money_went": [
+        {
+          "entity": "External Legal Counsel (Nossaman LLP / Attorney Brent Butzin)",
+          "role": "Added to existing CHSRA legal contract and later subcontracted under financial adviser KPMG",
+          "amount_note": "Paid $1.3M overall (part of $2.2M+ in questioned legal/adviser expenses); billed $517K via KPMG at $589/hr vs. $440–$460/hr subcontractor cap ($126K overbilling refunded by KPMG)",
+          "type": "Legal & Financial Consultant"
+        },
+        {
+          "entity": "CHSRA Consulting Vendors (Travel & Entertainment Reimbursements)",
+          "role": "Program and advisory consultants billing travel expenses",
+          "amount_note": "$680,500 in unallowable consultant travel expenses identified by OIG (Sept–Oct 2026), including trips to escape rooms, tiki bars, and cigar lounges",
+          "type": "Consultants"
+        }
+      ],
+      "oversight_findings": [
+        "CHSRA OIG Audit (Sept–Oct 2026): Questioned over $2M in consultant expenses during a fiscal crisis, specifically exposing $680,500 in unallowable consultant travel expenses covering leisure/entertainment outings.",
+        "CHSRA OIG Investigation (Dec 7, 2026): Documented 'waste and abuse' exceeding $2.2 million in legal and financial-adviser contract violations, finding CEO Ian Choudri bypassed procurement norms to hire a personal friend ($1.3M paid) who became a 'de facto executive team member' helping direct the record $537M Dragados/Flatiron settlement.",
+        "Attorney billed the state through KPMG before official approval and exceeded maximum contractual hourly rates ($589/hr vs. $440–$460/hr cap), generating $126,000 in excess charges."
+      ],
+      "agency_response": "CEO Ian Choudri resigned on October 29, 2026 amid the travel-expense scandal. Financial adviser KPMG stated it voluntarily refunded the $126,000 rate-cap overcharge without admitting wrongdoing, while CHSRA Board leadership pledged tighter invoice verification and executive contracting controls.",
+      "reforms_status": "CEO resigned October 2026; KPMG reimbursed $126,000; state lawmakers advanced legislation (e.g., AB 6008) in 2026 to strengthen CHSRA Inspector General subpoena and audit oversight powers.",
+      "location_region": "Statewide (Sacramento HQ)",
+      "sources": [
+        {
+          "title": "California high-speed rail paid $1.3 million to attorney with personal ties to CEO",
+          "publisher": "CalMatters",
+          "date": "2026-12-07",
+          "report_id": "CHSRA OIG Dec 2026 Investigation",
+          "url": "https://calmatters.org/politics/2026/12/high-speed-rail-attorney-investigation-report/"
+        },
+        {
+          "title": "Head of California High-Speed Rail Agency Resigns Amid Travel Expenses Scandal",
+          "publisher": "KQED",
+          "date": "2026-10-29",
+          "report_id": "",
+          "url": "https://www.kqed.org/news/12107243/head-of-california-high-speed-rail-agency-resigns-amid-travel-expenses-scandal"
+        },
+        {
+          "title": "California High-Speed Rail Authority CEO Ian Choudri resigns amid $680,500 unallowable travel audit",
+          "publisher": "FOX 11 Los Angeles",
+          "date": "2026-10-29",
+          "report_id": "",
+          "url": "https://www.foxla.com/news/california-high-speed-rail-ceo-ian-choudri-resigns-audit-spending"
+        },
+        {
+          "title": "'Waste and abuse' alleged in California High-Speed Rail watchdog report ($2.2M)",
+          "publisher": "Smart Cities Dive",
+          "date": "2026-12-11",
+          "report_id": "",
+          "url": "https://www.smartcitiesdive.com/news/california-high-speed-rail-authority-wasted-state-funds-oig-report/877047/"
+        }
+      ]
+    }
+  ]
+}

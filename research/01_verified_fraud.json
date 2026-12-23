@@ -1,0 +1,1013 @@
+{
+  "audit_metadata": {
+    "dossier_id": "01_verified_fraud",
+    "title": "California Public Spending Audit: Verified Fraud & Improper Payments (2018–2026)",
+    "as_of_date": "2026-12-23",
+    "coverage_period": "2018–2026",
+    "auditor_role": "Verified Fraud & Improper Payments Auditor",
+    "methodology_note": "Strictly separates Confirmed Fraud (convictions, guilty pleas, final criminal/civil restitution judgments, and verified electronic benefit thefts reimbursed by the State), Estimated Fraud (official agency fraud estimates, State Auditor flagged fraud risk, and active criminal indictments pending adjudication), and Improper Payments (overpayments, underpayments, and insufficient-documentation errors measured under federal/state compliance standards such as CMS PERM, USDA SNAP PER, and DOL PIIA, which are NOT solely criminal fraud). Subset cases (such as EDD prison inmate claims) and private-insurer components (such as the $1.6B EKRA portion of the Oct. 2026 LA healthcare takedown) are explicitly flagged to prevent double-counting or conflation with California public-fund losses."
+  },
+  "key_metrics": {
+    "confirmed_criminal_fraud_public_programs_low_usd": 1904846556,
+    "confirmed_criminal_fraud_public_programs_high_usd": 2067280829,
+    "confirmed_criminal_fraud_note": "Excludes EDD pandemic convictions/recoveries (counted inside the EDD Estimated Fraud bucket to prevent double-counting). Comprises CA DOJ DMFEA/MFCU verified recoveries FY 2021–2025 ($1.16B+) and Oct. 2026 IHSS sweep ($4.5M), CDSS reimbursed EBT skimming theft ($361M Sep 2021–Aug 2024), Medi-Cal Rx Randall pharmacy fraud ($178.7M paid / $269.1M billed), CalRecycle CRV judgments/major cases ($140.5M–$165.1M), A3 Education charter fraud ($50M–$80M funneled), verified 2026 CA SBA/COVID relief convictions & FCA settlements ($15.3M–$27.0M), and verified 2025–2026 LA wildfire FEMA fraud cases ($240K–$250K).",
+    "estimated_suspected_fraud_public_programs_low_usd": 20572000000,
+    "estimated_suspected_fraud_public_programs_high_usd": 33172000000,
+    "estimated_suspected_fraud_note": "Public-program totals exclude the EDD prison-inmate subset ($400M–$810M, already inside EDD's $20B–$32.6B range) and the $1.6B private-insurer EKRA portion of the Oct. 2026 LA takedown. Comprises EDD pandemic UI fraud ($20.0B–$32.6B), Operation Skip Trace LA Medi-Cal hospice indictment ($267M), federal Medicare portion of Oct. 2026 LA healthcare takedown ($272M), and CCC reported ghost-student financial aid losses ($33M+, noted as underreported by State Auditor).",
+    "improper_payments_non_fraud_and_mixed_low_usd": 4820000000,
+    "improper_payments_non_fraud_and_mixed_high_usd": 19140000000,
+    "improper_payments_note": "Includes post-pandemic EDD CY 2023–2024 improper payments ($1.5B, of which >$500M was estimated fraud in 2024), Medi-Cal identified provider overpayments ($2.0B cumulative FY 2020–21 to FY 2024–25) up to annualized PERM improper-payment exposure (~$16B at ~8% Cycle 2 rate on ~$200B total spending, ~77% documentation/administrative errors), and annualized CalFresh improper payments ($1.32B–$1.64B at 10.98% FFY 2024 PER). Note: EDD also separately identified $8.9B in 2020–2021 unverified/ineligible pandemic UI benefits (non-fraud or unverified eligibility), tracked within EDD pandemic notes to avoid overlapping with the $32.6B upper bound.",
+    "verified_recoveries_and_restitution": {
+      "edd_pandemic_ui_recovered_usd": 5900000000,
+      "dmfea_medi_cal_recoveries_fy2021_fy2025_usd": 1159100000,
+      "dhcs_medi_cal_collections_5yr_usd": 4000000000,
+      "a3_education_public_funds_recovered_usd": 240000000,
+      "a3_education_fines_collected_usd": 37500000,
+      "calrecycle_rsa_judgment_usd": 140500000
+    },
+    "verified_enforcement_counts": {
+      "edd_pandemic_investigations": 2384,
+      "edd_pandemic_arrests": 986,
+      "edd_pandemic_convictions": 733,
+      "dmfea_hospice_convictions_bonta_tenure": 51,
+      "dmfea_hospice_cases_filed_bonta_tenure": 119,
+      "dmfea_ihss_cases_filed_oct_2026": 103,
+      "ebt_skimming_arrests_since_feb_2023": 190,
+      "calrecycle_crv_fraud_arrests_since_2010": 377
+    },
+    "fiscal_risk_triggers_2027_2029": {
+      "calfresh_obbba_annual_state_cost_shift_usd": 2448000000,
+      "calfresh_obbba_effective_year": "FFY 2027 (admin share +$603M) and FFY 2028 (15% benefit share +$1.845B if PER >= 10%)",
+      "medi_cal_obbba_perm_penalty_threshold": "Federal Medicaid matching reductions beginning October 1, 2029 for states exceeding 3% PERM eligibility error rate"
+    },
+    "total_cases_documented": 15,
+    "cases_by_severity": {
+      "Confirmed Fraud": 7,
+      "Estimated Fraud": 5,
+      "Improper Payments": 3
+    },
+    "subset_cases_excluded_from_totals": [
+      "edd-prison-inmate-claims"
+    ]
+  },
+  "cases": [
+    {
+      "id": "edd-pandemic-ui-fraud",
+      "title": "EDD Pandemic Unemployment Insurance Fraud (PUA & Regular UI)",
+      "agency": "California Employment Development Department (EDD)",
+      "category": "Unemployment Insurance",
+      "severity_type": "Estimated Fraud",
+      "amount_low_usd": 20000000000,
+      "amount_high_usd": 32600000000,
+      "amount_display": "$20.0B – $32.6B (EDD confirmed likely fraud floor to external high estimate; $5.9B+ recovered)",
+      "timeframe": "March 2020 – September 2021 (prosecutions & recoveries ongoing through 2026)",
+      "summary": "During the COVID-19 pandemic, California EDD disbursed roughly $177 billion in unemployment benefits across more than 17 million claims in 2020–2021. In October 2021, EDD confirmed approximately $20 billion (~11% of total benefits paid) as likely fraudulent—the vast majority in the temporary, federally funded Pandemic Unemployment Assistance (PUA) program, which allowed self-certification for gig and self-employed workers without employer wage records. In October 2022 (News Release 22-34), EDD additionally identified ~$8.9 billion in 2020–2021 benefits paid to claimants who did not verify eligibility (ineligible/unverified, not necessarily criminal fraud), bringing EDD's combined pandemic fraudulent and unverified payments to ~$28.9 billion. External fraud analysts, notably LexisNexis Risk Solutions Government CEO Haywood Talcove, estimated total California pandemic UI fraud at ~$32.6 billion, citing a September 2022 U.S. Department of Labor audit finding a 36.6% improper payment rate during the first six months of the pandemic. As of 2026, EDD reports recovering more than $5.9 billion in stolen pandemic unemployment funds, with 2,384 investigations initiated, 986 arrests, and 733 convictions.",
+      "where_money_went": [
+        {
+          "entity": "Transnational & Domestic Identity-Theft Rings",
+          "role": "Primary fraud perpetrators using stolen SSNs/PII from dark-web markets to file mass PUA claims (including fictitious names and stolen identities of public officials)",
+          "amount_note": "Majority of the $20B+ confirmed likely fraud; bulk never recovered per Special Counsel McGregor Scott",
+          "type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Incarcerated Individuals & Outside Conspirators (Subset)",
+          "role": "Prison/jail inmate claim rings exploiting lack of correctional cross-matching",
+          "amount_note": "~$810M across ~45,000 claimants (subset of the $20B–$32.6B total; tracked separately in edd-prison-inmate-claims)",
+          "type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Bank of America",
+          "role": "Exclusive prepaid unemployment debit card contractor during the pandemic",
+          "amount_note": "Generated nearly $500M in card revenue Mar 2020–Dec 2022 (paying ~1/3, including $22.5M+ early on, to EDD); BofA reported a $178M net loss in 2020 due to card fraud and call center costs; froze 344,000 accounts in Sept 2020 at EDD's direction",
+          "type": "Private Contractor / Payment Vendor"
+        },
+        {
+          "entity": "Deloitte Consulting",
+          "role": "Primary IT systems contractor for UI Online/PUA buildout and pandemic call center operations",
+          "amount_note": "Tech project budget tripled to $152M+ alongside a $55M no-bid call center contract; Deloitte stated pandemic failures involved legacy EDD systems outside its maintenance scope",
+          "type": "IT & Consulting Contractor"
+        },
+        {
+          "entity": "ID.me / Socure / Accenture / Thomson Reuters / King & Spalding",
+          "role": "Identity verification, fraud analytics, and Fraud Special Counsel (McGregor Scott) contractors brought in to stem fraud and aid prosecutions",
+          "amount_note": "EDD and ID.me report ID.me blocked >$125B in attempted identity-theft fraud after Oct 2020 launch; $10M+ state grants to local DAs",
+          "type": "Anti-Fraud Vendors & Legal Counsel"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2020-628.2 (Jan. 28, 2021) found EDD paid ~$10.4B in potentially fraudulent claims from March–December 2020 out of $111B paid (and had $19.5B more across 1.2M unverified claimants pending review).",
+        "EDD inadvertently removed a critical identity-verification payment safeguard for more than four months (April–August 2020), resulting in $1 billion paid on almost 77,000 suspicious claims—often for backdated weeks.",
+        "EDD failed to block high-volume suspicious addresses (including one address tied to >1,700 claims and >572,000 claims across >30,000 suspect addresses) and relied on just two staff manually reviewing daily reports until July 2020.",
+        "In September 2020, EDD directed Bank of America to freeze 344,000 debit card accounts without a plan to selectively unfreeze legitimate claimants' accounts, causing severe financial harm to lawful workers.",
+        "U.S. Department of Labor OIG audit (Sept. 2022) found California's UI improper payment rate reached 36.6% during the first six months of the pandemic."
+      ],
+      "agency_response": "EDD and the Newsom administration emphasize that the vast majority of pandemic fraud occurred in the temporary federal PUA program—designed under the 2020 CARES Act with self-certification rules and no employer wage-record cross-check—while EDD faced an unprecedented 13-fold monthly surge in claims (over 17 million claims in 2020). EDD notes that once ID.me and automated filters were deployed in late 2020, it blocked over $125 billion in attempted fraud, recovered over $5.9 billion in stolen pandemic funds (including $1.1B swept from 780,000 inactivated cards by June 2022), appointed former U.S. Attorney McGregor Scott as Fraud Special Counsel, and sought federal blanket waivers for non-fraud overpayments.",
+      "reforms_status": "Substantially overhauled but still on State Auditor High-Risk List. EDD replaced Bank of America with Money Network chip-enabled debit cards and direct deposit options (2024–2025), deployed layered ID.me and Socure verification in myEDD, stopped printing SSNs on mail, implemented incarceration cross-matching, and is executing the $1.2B multi-year EDDNext IT modernization. However, CA State Auditor Report 2025-601 (Dec. 2025) retained EDD as High-Risk due to elevated post-pandemic improper payments.",
+      "location_region": "Statewide (plus out-of-state and international fraud rings)",
+      "sources": [
+        {
+          "title": "Report 2020-628.2: Employment Development Department: Significant Weaknesses in EDD's Approach to Fraud Prevention Have Led to Billions of Dollars in Improper Benefit Payments",
+          "publisher": "California State Auditor",
+          "date": "2021-01-28",
+          "report_id": "2020-628.2",
+          "url": "https://information.auditor.ca.gov/reports/2020-628.2/summary.html"
+        },
+        {
+          "title": "Report 2020-628.2 Audit Results: EDD's Fraud Prevention Approach During the Pandemic Was Marked by Significant Missteps and Inaction",
+          "publisher": "California State Auditor",
+          "date": "2021-01-28",
+          "report_id": "2020-628.2",
+          "url": "https://information.auditor.ca.gov/reports/2020-628.2/sections.html"
+        },
+        {
+          "title": "News Release No. 22-34: Employment Development Department Issues Unemployment Insurance Program Updates",
+          "publisher": "California Employment Development Department (EDD)",
+          "date": "2022-10-07",
+          "report_id": "EDD NR 22-34",
+          "url": "https://edd.ca.gov/siteassets/files/pdf/news-22-34.pdf"
+        },
+        {
+          "title": "Our Response to Criminal Fraud (Live Enforcement & Recovery Dashboard)",
+          "publisher": "California Employment Development Department (EDD)",
+          "date": "2026-06-30",
+          "report_id": "EDD Fraud Response",
+          "url": "https://edd.ca.gov/en/about_edd/fraud-response/"
+        },
+        {
+          "title": "Pandemic-Related Fraud Totaled Billions. California Is Trying to Get Some of It Back",
+          "publisher": "KQED / NPR",
+          "date": "2022-10-19",
+          "report_id": "N/A",
+          "url": "https://www.kqed.org/news/11929471/pandemic-related-fraud-totaled-billions-california-is-trying-to-get-some-of-it-back"
+        },
+        {
+          "title": "How California's COVID Unemployment System Failed Its Residents",
+          "publisher": "CalMatters",
+          "date": "2023-11-07",
+          "report_id": "N/A",
+          "url": "https://calmatters.org/economy/2023/11/california-unemployment-covid/"
+        },
+        {
+          "title": "Cost of Deloitte's EDD Phone Center Balloons to $55M, As Millions of Calls Go Unanswered",
+          "publisher": "CapRadio",
+          "date": "2021-03-11",
+          "report_id": "N/A",
+          "url": "https://www.capradio.org/articles/2021/03/11/cost-of-deloittes-edd-phone-center-balloons-to-55m-as-millions-of-calls-go-unanswered/"
+        },
+        {
+          "title": "EDD Recovers $1.1 Billion in Unemployment Insurance Funds, with More Investigations and Recoveries to Come",
+          "publisher": "Office of Governor Gavin Newsom",
+          "date": "2022-06-21",
+          "report_id": "Gov NR 2022-06-21",
+          "url": "https://www.gov.ca.gov/2022/06/21/edd-recovers-1-1-billion-in-unemployment-insurance-funds-with-more-investigations-and-recoveries-to-come/"
+        }
+      ]
+    },
+    {
+      "id": "edd-prison-inmate-claims",
+      "title": "EDD Pandemic Incarcerated-Individual Unemployment Claims (Subset of Pandemic UI Fraud)",
+      "agency": "California Employment Development Department (EDD) & CDCR",
+      "category": "Unemployment Insurance",
+      "severity_type": "Estimated Fraud",
+      "is_subset_of": "edd-pandemic-ui-fraud",
+      "amount_low_usd": 400000000,
+      "amount_high_usd": 810000000,
+      "amount_display": "$400M – $810M (~45,000 inmate-matched claims; subset of EDD $20B–$32.6B total)",
+      "timeframe": "January 2020 – November 2020 (prosecutions continuing through 2025–2026)",
+      "summary": "Between January and November 2020, EDD paid an estimated $810 million in unemployment benefits to roughly 45,000 claimants whose identifying information matched individuals incarcerated in state prisons and local jails nationwide, according to California State Auditor Report 2020-628.2. Earlier, in November 2020, nine county district attorneys and federal investigators flagged ~35,000 claims matched specifically to California state prison inmates (including death-row inmates), of which ~21,000 claims received ~$400 million in payouts. Because EDD had never built an automated cross-match between UI claims and correctional facility rolls—despite telling the Legislature for years it was considering one—inmates using contraband cell phones and outside accomplices systematically filed PUA claims. Prosecutions continue years later, such as the February 2025 Sacramento County sentencing of Cedric Daniels and Allison Illahi to 6 years in state prison with $533,282 in restitution.",
+      "where_money_went": [
+        {
+          "entity": "California State Prison Inmates & Outside Accomplices",
+          "role": "Filed ~35,000 claims (21,000 paid) using inmate PII and contraband cellphones",
+          "amount_note": "~$400M paid March–August 2020 per CA Labor & Workforce Development Agency / District Attorneys",
+          "type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "County Jail & Out-of-State Incarcerated Claimants / Identity Thieves",
+          "role": "Additional claims matched via December 2020 private-vendor cross-match against national/local correctional records (some involving identity theft of inmates' PII)",
+          "amount_note": "Brings total inmate-matched payouts to ~$810M across ~45,000 claims (Jan–Nov 2020)",
+          "type": "Criminal Perpetrators"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2020-628.2 found EDD had told the Legislature for years it was considering cross-matching UI claims against incarceration records, but failed to implement the control prior to the pandemic—unlike other states already cross-matching jail/prison data.",
+        "Most fraudulent inmate claims exploited the federal PUA program, which lacked employer wage verification.",
+        "County district attorneys publicly exposed the prison fraud ring in November 2020 after U.S. DOL OIG data matches."
+      ],
+      "agency_response": "EDD noted that prior state law restricted routine sharing of certain incarceration data, that some matched inmates were themselves victims of identity theft by outside rings, and that EDD collaborated immediately with CDCR, county DAs, and a private data vendor in late 2020 to halt ongoing payments and support criminal prosecutions.",
+      "reforms_status": "Implemented. Following SB 39 (2021) and State Auditor recommendations, EDD established recurring cross-matching between incoming UI claims and state/county incarceration databases (CDCR and local jails) to block ineligible inmate claims before payment.",
+      "location_region": "Statewide (California State Prisons & County Jails)",
+      "sources": [
+        {
+          "title": "Report 2020-628.2: EDD's Fraud Prevention Approach During the Pandemic (Incarcerated Individual Claims Section)",
+          "publisher": "California State Auditor",
+          "date": "2021-01-28",
+          "report_id": "2020-628.2",
+          "url": "https://information.auditor.ca.gov/reports/2020-628.2/sections.html"
+        },
+        {
+          "title": "Fact Sheet: Report 2020-628.2 — Employment Development Department Fraud Prevention",
+          "publisher": "California State Auditor",
+          "date": "2021-01-28",
+          "report_id": "2020-628.2",
+          "url": "https://information.auditor.ca.gov/pdfs/factsheets/2020-628.2.pdf"
+        },
+        {
+          "title": "Defendants Convicted of EDD Fraud (Cedric Daniels & Allison Illahi — $533,282 Inmate Scheme)",
+          "publisher": "Sacramento County District Attorney's Office",
+          "date": "2025-02-10",
+          "report_id": "Case #21FE014558",
+          "url": "https://www.sacda.org/2025/02/defendants-convicted-of-edd-fraud/"
+        }
+      ]
+    },
+    {
+      "id": "edd-post-pandemic-improper-payments",
+      "title": "Post-Pandemic EDD Unemployment Improper Payments & Persistent Fraud (CY 2023–2024)",
+      "agency": "California Employment Development Department (EDD)",
+      "category": "Unemployment Insurance",
+      "severity_type": "Improper Payments",
+      "amount_low_usd": 1500000000,
+      "amount_high_usd": 1500000000,
+      "amount_display": "~$1.5B (CY 2023–2024 UI improper payments; >$500M estimated fraud in 2024 alone)",
+      "timeframe": "Calendar Years 2023–2024 (audited December 2025)",
+      "summary": "Even years after the temporary federal PUA program ended, California State Auditor Report 2025-601 (December 11, 2025) found that EDD's regular Unemployment Insurance improper payment rate remained above the federal acceptable threshold of 10% in both calendar years 2023 and 2024, totaling approximately $1.5 billion in estimated improper payments over the two-year period. Notably, the State Auditor found that EDD's estimated rate of fraudulent payments remained higher than its pre-pandemic 2019 baseline, indicating more than $500 million in estimated UI fraud in 2024 alone. This audit finding contrasts sharply with EDD's public fraud-response messaging in 2026 stating that organized 'criminal fraud' represents less than 0.1% of total benefits paid, reflecting a methodological gap between criminal-syndicate identity theft and broader claimant misrepresentation/overpayments measured under federal Payment Integrity Information Act (PIIA) audits.",
+      "where_money_went": [
+        {
+          "entity": "Ineligible or Misreporting UI Claimants (Benefit Year Earnings / Eligibility Errors)",
+          "role": "Recipients receiving overpayments due to unreported earnings, separation-issue errors, or claimant fraud",
+          "amount_note": "~$1.5B total improper payments across CY 2023–2024 (including >$500M estimated fraud in CY 2024 per CSA Report 2025-601)",
+          "type": "Individual Overpayments / Claimant Fraud"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2025-601 (Dec. 11, 2025) retained EDD on the State High-Risk List, concluding EDD's efforts to reduce unacceptably high improper and fraudulent UI payments are 'not yet adequate.'",
+        "In CY 2023 and CY 2024, EDD exceeded the federal <10% improper payment benchmark, accruing ~$1.5B in estimated improper payments.",
+        "EDD's estimated fraud rate in CY 2024 exceeded its pre-pandemic 2019 level, equating to >$500M in fraud in 2024 alone.",
+        "EDD's corrective plans failed to clearly pinpoint root causes or specify how existing anti-fraud tools would bring improper payment rates below federal limits."
+      ],
+      "agency_response": "EDD distinguishes between organized 'criminal fraud' (which it states accounts for <0.1% of current benefits paid, with $289.2M in attempted fraud blocked in the 12 months ending June 30, 2026) and identity-verified claimants who submit inaccurate eligibility or earnings information, which EDD pursues via administrative overpayment recovery. EDD points to ongoing EDDNext modernization and layered Socure/ID.me filters as long-term fixes.",
+      "reforms_status": "Ongoing / High-Risk Retained. EDDNext modernization ($1.2B+ multi-year project) is in progress through FY 2026–27+, and the State Auditor continues active high-risk monitoring.",
+      "location_region": "Statewide",
+      "sources": [
+        {
+          "title": "Report 2025-601: State High-Risk Audit Program — The California State Auditor's Updated Assessment of Issues and Agencies That Pose a High Risk to the State",
+          "publisher": "California State Auditor",
+          "date": "2025-12-11",
+          "report_id": "2025-601",
+          "url": "https://www.auditor.ca.gov/reports/2025-601/"
+        },
+        {
+          "title": "Our Response to Criminal Fraud (FY 2025–26 Blocked Attempted Fraud Metrics)",
+          "publisher": "California Employment Development Department (EDD)",
+          "date": "2026-06-30",
+          "report_id": "EDD Fraud Response",
+          "url": "https://edd.ca.gov/en/about_edd/fraud-response/"
+        }
+      ]
+    },
+    {
+      "id": "medical-pharmacy-fraud-randall",
+      "title": "Medi-Cal Rx $269M Bogus Prescription Drug Fraud Scheme (U.S. v. Paul Randall)",
+      "agency": "California Department of Health Care Services (DHCS / Medi-Cal)",
+      "category": "Healthcare / Medi-Cal",
+      "severity_type": "Confirmed Fraud",
+      "amount_low_usd": 178746556,
+      "amount_high_usd": 269120829,
+      "amount_display": "$178.7M paid ($269.1M billed) — Guilty plea & 30-year federal prison sentence (Sept. 2026)",
+      "timeframe": "2022 – 2024 (charged June 2025; guilty plea April 2026; sentenced Sept. 2026)",
+      "summary": "In one of the largest confirmed criminal frauds ever perpetrated directly against California's Medi-Cal program, Orange County resident Paul Randall exploited a temporary transition policy in Medi-Cal's prescription drug reimbursement system (Medi-Cal Rx) to submit approximately $269,120,829 in bogus pharmacy claims for medications purportedly prescribed by co-conspirator prescribers. Medi-Cal actually paid out at least $178,746,556 on those fraudulent claims. Proceeds were laundered through third parties to pay illegal kickbacks and conceal the scheme. Following a joint HHS-OIG, FBI, and California DOJ investigation, Randall pleaded guilty in April 2026 and was sentenced on September 9, 2026, to 30 years in federal prison; co-conspirator Mekail previously pleaded guilty in August 2024, and additional co-conspirators were indicted through October 2026.",
+      "where_money_went": [
+        {
+          "entity": "Paul Randall & Co-Conspirator Pharmacies/Entities",
+          "role": "Orchestrated wire submission of $269.1M in bogus Medi-Cal pharmacy claims and laundered illicit proceeds",
+          "amount_note": "$178,746,556 directly paid by Medi-Cal; federal asset forfeiture proceedings underway",
+          "type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Co-Conspirator Prescribers & Third-Party Laundering Intermediaries",
+          "role": "Wrote fraudulent prescriptions and routed kickback payments",
+          "amount_note": "Funded via laundered portion of the $178.7M Medi-Cal payouts",
+          "type": "Criminal Perpetrators"
+        }
+      ],
+      "oversight_findings": [
+        "Federal prosecutors documented that Randall specifically exploited a temporary transition window in Medi-Cal's prescription drug reimbursement system when prior-authorization controls were relaxed.",
+        "Nearly $179 million was disbursed by Medi-Cal before the multi-agency HHS-OIG, FBI, and CA DOJ investigation halted the scheme."
+      ],
+      "agency_response": "DHCS and CA DOJ collaborated with federal prosecutors (USAO CDCA, DOJ Fraud Section, HHS-OIG, FBI) to dismantle the ring, pursue asset forfeiture, and reinstate tighter Medi-Cal Rx edits and prepayment utilization controls.",
+      "reforms_status": "Convictions secured (30-year prison sentence for ringleader in Sept. 2026); temporary Medi-Cal Rx transition waivers ended and DHCS expanded pharmacy data-mining and prepayment suspension protocols.",
+      "location_region": "Orange County / Southern California",
+      "sources": [
+        {
+          "title": "Orange County Man Sentenced to 30 Years in Federal Prison for Orchestrating Massive Health Care Fraud That Submitted Nearly $270 Million in Bogus Claims",
+          "publisher": "U.S. Attorney's Office, Central District of California (DOJ)",
+          "date": "2026-09-09",
+          "report_id": "USAO-CDCA PR",
+          "url": "https://www.justice.gov/usao-cdca/pr/orange-county-man-sentenced-30-years-federal-prison-orchestrating-massive-health-care"
+        },
+        {
+          "title": "Orange County Man Pleads Guilty to Orchestrating Fraud Scheme That Submitted Nearly $270 Million in Bogus Claims to Medi-Cal",
+          "publisher": "U.S. Attorney's Office, Central District of California (DOJ)",
+          "date": "2026-04-07",
+          "report_id": "USAO-CDCA PR",
+          "url": "https://www.justice.gov/usao-cdca/pr/orange-county-man-pleads-guilty-orchestrating-fraud-scheme-submitted-nearly-270"
+        },
+        {
+          "title": "Los Angeles Health Care Fraud Takedown Results in Charges Against 15 Defendants, Including 6 Medical Professionals, Nearly $2 Billion in Loss",
+          "publisher": "HHS Office of Inspector General / U.S. DOJ",
+          "date": "2026-10-22",
+          "report_id": "HHS-OIG Enforcement",
+          "url": "https://oig.hhs.gov/fraud/enforcement/los-angeles-health-care-fraud-takedown-results-in-charges-against-15-defendants-including-6-medical-professionals-nearly-2-billion-in-loss/"
+        }
+      ]
+    },
+    {
+      "id": "medical-hospice-fraud-la",
+      "title": "Los Angeles County Hospice Fraud Explosion & 'Operation Skip Trace' ($267M Ring)",
+      "agency": "California Department of Public Health (CDPH), DHCS (Medi-Cal) & CA DOJ (DMFEA)",
+      "category": "Healthcare / Medi-Cal",
+      "severity_type": "Estimated Fraud",
+      "amount_low_usd": 267000000,
+      "amount_high_usd": 267000000,
+      "amount_display": "$267M alleged Medi-Cal ring (21 charged Apr. 2026) amid 1,589% LA hospice surge (1,841 agencies)",
+      "timeframe": "2010–2026 (Audit 2022; Operation Skip Trace charges April 2026)",
+      "summary": "California State Auditor Report 2021-123 (March 29, 2022) exposed an explosive proliferation of for-profit hospice agencies in Los Angeles County—surging 1,589% from 109 agencies in 2010 to 1,841 in 2021 (more than half of California's 2,836 licensed hospices and >6.5x the national per-capita average)—while LA County's aged population grew only 56%. A single office building in Van Nuys was listed as the address for more than 150 licensed hospice and home health agencies. Medicare paid >$3 billion in California for hospice in 2020 and Medi-Cal fee-for-service paid ~$150 million (with at least $3.1M in likely 2019 FFS overbilling; managed care hospice spend was untracked). On April 9, 2026, California Attorney General Rob Bonta and DHCS announced 'Operation Skip Trace,' filing felony charges against 21 suspects across 14 straw-owned Los Angeles hospice companies that allegedly purchased dark-web PII of out-of-state residents, enrolled them in Medi-Cal via Covered California, and billed ~$267 million for hospice services that were never rendered. Across AG Bonta's tenure through April 2026, CA DOJ DMFEA conducted 294 hospice investigations, filed 119 criminal cases, and secured 51 hospice convictions.",
+      "where_money_went": [
+        {
+          "entity": "14 Straw-Owned Los Angeles Hospice Companies ('Operation Skip Trace' Ring)",
+          "role": "Purchased dark-web PII of non-California residents, enrolled them in Medi-Cal via Covered California, and billed for zero rendered services",
+          "amount_note": "~$267M in alleged fraudulent Medi-Cal billing (21 suspects charged April 9, 2026; >$757,000 cash and 2 handguns seized in raids)",
+          "type": "Alleged Criminal Perpetrators"
+        },
+        {
+          "entity": "Proliferating For-Profit LA County Hospice Shell Agencies",
+          "role": "Concentrated in Van Nuys, Burbank, Glendale, and North Hollywood; averaged 4.6 daily patients per agency vs. 56.3 in the rest of CA",
+          "amount_note": "Enrolled non-terminal patients or used stolen medical-director identities to bill routine home care (~$122K/month per 20 patients)",
+          "type": "Fraudulent / High-Risk Healthcare Providers"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2021-123 (March 29, 2022) found CDPH had never adopted hospice licensing regulations despite holding statutory authority since 1991, and had never suspended a hospice license (and revoked only one) since 2015.",
+        "LA County hospice agencies surged 1,589% (109 to 1,841 between 2010 and 2021), with 210 active hospices within one mile in Van Nuys and >150 licensed agencies registered to a single building.",
+        "From Jan. 2019 to Aug. 2021, CDPH received >3,500 new hospice license applications (75% in LA County)—double the previous 18 years combined—and granted licenses even after spotting possible fraud indicators.",
+        "CDPH complaint investigations averaged >5 months—nearly the entire 6-month life expectancy of legitimate hospice patients—and CDPH, DHCS, and DOJ failed to coordinate risk assessments.",
+        "CA State Auditor Report 2025-605 (Oct. 2026) found persistent gaps: one hospice ('Provider F') billed $5.5M in FY 2024–25 after DHCS closed an earlier managed-care referral, and 'Provider I' billed $1.3M in FY 2024–25 despite CDPH revoking its hospice license in late 2020."
+      ],
+      "agency_response": "DHCS Director Michelle Baass stated in April 2026 that DHCS safeguards 'worked as designed' in Operation Skip Trace by flagging irregularities early, suspending providers, disenrolling fraudulent accounts, and referring the ring to CA DOJ DMFEA. CDPH cited statutory limitations prior to 2022 and highlighted subsequent compliance reviews, licensing moratorium enforcement, and inter-agency Hospice Fraud Task Force coordination.",
+      "reforms_status": "Partially implemented; enforcement intensified in 2025–2026. The Legislature imposed a statewide moratorium on new hospice licenses effective Jan. 1, 2022, and enacted AB 2673 (2022) requiring CDPH emergency licensing regulations, personnel identity/work-history verification, nurse-to-patient ratios, and concurrent-management limits. CA DOJ launched a 2025 public Hospice Fraud Initiative and executed major takedowns in 2026, though Auditor Report 2025-605 flagged continuing CDPH-to-DHCS automated license-revocation data gaps.",
+      "location_region": "Los Angeles County (concentrated in Van Nuys, Glendale, Burbank, North Hollywood)",
+      "sources": [
+        {
+          "title": "Report 2021-123: California Hospice Licensure and Oversight — The State's Weak Oversight of Hospice Agencies Has Created Opportunities for Large-Scale Fraud and Abuse",
+          "publisher": "California State Auditor",
+          "date": "2022-03-29",
+          "report_id": "2021-123",
+          "url": "https://information.auditor.ca.gov/reports/2021-123/index.html"
+        },
+        {
+          "title": "Report 2021-123 Recommendation Responses & AB 2673 Legislative Action",
+          "publisher": "California State Auditor",
+          "date": "2024-03-29",
+          "report_id": "2021-123",
+          "url": "https://information.auditor.ca.gov/reports/responses/2021-123/all"
+        },
+        {
+          "title": "Attorney General Bonta Dismantles Los Angeles Hospice Fraud Ring Responsible for $267 Million in Fraud, 21 Charged",
+          "publisher": "California Department of Justice (Office of the Attorney General)",
+          "date": "2026-04-09",
+          "report_id": "CA DOJ PR 2026-04-09",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-dismantles-los-angeles-hospice-fraud-ring-responsible-267"
+        },
+        {
+          "title": "Report 2025-605: State High-Risk Program — Assessment of Department of Health Care Services Oversight of Medi-Cal Provider Payments",
+          "publisher": "California State Auditor",
+          "date": "2026-10-15",
+          "report_id": "2025-605",
+          "url": "https://www.auditor.ca.gov/reports/2025-605/"
+        }
+      ]
+    },
+    {
+      "id": "medical-dmfea-ihss-enforcement",
+      "title": "CA DOJ DMFEA Medi-Cal Fraud Recoveries & Statewide IHSS Enforcement (FY 2021–2026)",
+      "agency": "California DOJ Division of Medi-Cal Fraud & Elder Abuse (DMFEA) & DHCS",
+      "category": "Healthcare / Medi-Cal",
+      "severity_type": "Confirmed Fraud",
+      "amount_low_usd": 1159100000,
+      "amount_high_usd": 1164800000,
+      "amount_display": "$1.16B+ verified DMFEA/MFCU recoveries (FY 2021–2025) + $4.5M IHSS sweep (Oct. 2026)",
+      "timeframe": "FY 2021 – October 2026",
+      "summary": "California's federally certified Medicaid Fraud Control Unit—the CA DOJ Division of Medi-Cal Fraud & Elder Abuse (DMFEA, formerly BMFEA)—operates the nation's largest MFCU (290 staff, $74.4M FY 2025 budget, rising to $114.5M in FFY 2027, 75% federally funded). According to HHS-OIG inspection and annual reports, DMFEA recovered $544 million across FY 2021–2023 (180 indictments, 221 convictions, 65 civil settlements/judgments), $513 million in criminal recoveries in FY 2024 (4th nationally), and $102.1 million in FY 2025 ($70.9M criminal, $31.2M civil; 43 convictions, 25 civil settlements; 1,052 open investigations), totaling $1.16 billion+ in verified recoveries over five fiscal years. Notable recent actions include sentencing Southern California clinic operator Oscar B. Abrons III in a >$20M Medi-Cal prescription diversion scheme, joining the June 2026 National Health Care Fraud Takedown (12 CA Medi-Cal defendants / >$1.2M), and an October 22, 2026 statewide In-Home Supportive Services (IHSS) enforcement sweep filing 103 felony criminal cases across 17 counties alleging >$4.5 million in fraudulent Medi-Cal billing for caregiver hours while beneficiaries were admitted to hospitals or skilled nursing facilities.",
+      "where_money_went": [
+        {
+          "entity": "Convicted / Settling Medi-Cal Providers, Clinics & Pharmacies",
+          "role": "Submitted false claims, prescription diversion (e.g., Oscar B. Abrons III >$20M), kickbacks, and phantom care billing",
+          "amount_note": "$1.16B+ in criminal and civil recoveries ordered/collected FY 2021–FY 2025 per HHS-OIG MFCU reports",
+          "type": "Fraudulent Healthcare Providers"
+        },
+        {
+          "entity": "103 Charged IHSS Caregivers (17 California Counties)",
+          "role": "Allegedly submitted timesheets billing Medi-Cal for in-home care while recipients were hospitalized or in skilled nursing facilities",
+          "amount_note": ">$4.5M across 103 felony cases announced Oct. 22, 2026 (within a ~$28.5B–$30B annual IHSS budget serving 800K–900K Californians)",
+          "type": "Alleged Criminal Perpetrators"
+        }
+      ],
+      "oversight_findings": [
+        "HHS-OIG's 2023 Inspection of California's MFCU (published June 2, 2025) found strong recovery performance ($544M FY21–23) but flagged low fraud referral volumes from DHCS and managed care organizations, months-long delays obtaining Medi-Cal claims data from DHCS, staffing retention challenges, and grant fiscal-control issues.",
+        "HHS-OIG reported in July 2026 that data-access and referral bottlenecks were largely resolved after DMFEA gained direct referrals from managed care plans and direct access to a portion of Medi-Cal claims data.",
+        "A separate September 8, 2026 HHS-OIG audit found California did not timely report and return all federal Medicaid overpayments stemming from MFCU cases in FFY 2023."
+      ],
+      "agency_response": "AG Rob Bonta and DHCS note that the 103 IHSS cases represent a tiny fraction (<0.02%) of California's $28.5B–$30B IHSS program, which saves taxpayers ~$100,000–$107,000 per beneficiary annually compared to skilled nursing facilities (~$137K/yr vs. ~$30K/yr for IHSS). DHCS highlighted that credible-allegation-of-fraud referrals to DMFEA surged from 36 (FY 2023–24) to 66 (FY 2024–25) to 111 (FY 2025–26, naming 317 individuals).",
+      "reforms_status": "Active expansion. DMFEA funding rose to $114.5M for FFY 2027 ($85.9M federal / $28.6M state); electronic IHSS timesheets signed under penalty of perjury and automated hospital-stay cross-matching drove the 2026 sweep.",
+      "location_region": "Statewide (17 counties in Oct. 2026 IHSS sweep from Butte to San Diego)",
+      "sources": [
+        {
+          "title": "California Medicaid Fraud Control Unit: 2023 Inspection",
+          "publisher": "U.S. HHS Office of Inspector General (OIG)",
+          "date": "2025-06-02",
+          "report_id": "HHS-OIG CA MFCU Inspection",
+          "url": "https://oig.hhs.gov/reports/all/2025/california-medicaid-fraud-control-unit-2023-inspection/"
+        },
+        {
+          "title": "Medicaid Fraud Control Units Annual Report: Fiscal Year 2025",
+          "publisher": "U.S. HHS Office of Inspector General (OIG)",
+          "date": "2026-03-20",
+          "report_id": "OEI-09-26-00140",
+          "url": "https://oig.hhs.gov/reports/all/2026/medicaid-fraud-control-units-annual-report-fiscal-year-2025/"
+        },
+        {
+          "title": "Protecting Medi-Cal: Program Integrity & FY 2025 MFCU Statistics",
+          "publisher": "California Department of Health Care Services (DHCS)",
+          "date": "2026-06-01",
+          "report_id": "DHCS Program Integrity",
+          "url": "https://www.dhcs.ca.gov/program-integrity/protecting-medi-cal/"
+        },
+        {
+          "title": "Attorney General Bonta: 103 Criminal Cases Filed in Statewide Medi-Cal Fraud Enforcement Efforts",
+          "publisher": "California Department of Justice (Office of the Attorney General)",
+          "date": "2026-10-22",
+          "report_id": "CA DOJ PR 2026-10-22",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-103-criminal-cases-filed-statewide-medi-cal-fraud"
+        },
+        {
+          "title": "California Did Not Report and Return All Medicaid Overpayments for the State's Medicaid Fraud Control Unit Cases",
+          "publisher": "U.S. HHS Office of Inspector General (OIG)",
+          "date": "2026-09-08",
+          "report_id": "HHS-OIG 2026 Audit",
+          "url": "https://oig.hhs.gov/reports/all/2026/california-did-not-report-and-return-all-medicaid-overpayments-for-the-states-medicaid-fraud-control-unit-cases/"
+        }
+      ]
+    },
+    {
+      "id": "medical-perm-improper-payments",
+      "title": "Medi-Cal Improper Payments (CMS PERM), NEMT Upcoding & High-Risk Provider Oversight",
+      "agency": "California Department of Health Care Services (DHCS)",
+      "category": "Healthcare / Medi-Cal",
+      "severity_type": "Improper Payments",
+      "amount_low_usd": 2000000000,
+      "amount_high_usd": 16000000000,
+      "amount_display": "$2.0B identified provider overpayments (FY21–25) to ~$16B/yr PERM improper-payment exposure (~8% rate; ~77% documentation error)",
+      "timeframe": "FY 2020–21 through FY 2025–26 (audited October 2026)",
+      "summary": "Medi-Cal covers more than 14 million Californians with an annual budget of ~$200B–$220B (combined federal and state funds; 95% delivered via managed care plans). Under CMS's 3-year rotating Payment Error Rate Measurement (PERM) program, California is a Cycle 2 state; CMS's 2023 Cycle 2 audit estimated an ~8% (8.1% Cycle 2) improper payment rate (compared to the 6.1% / $37.39B federal national rolling Medicaid rate in 2025). Crucially, CMS and KFF emphasize that PERM is NOT a fraud rate: 77.2% of national Medicaid improper payments in 2025 resulted from insufficient documentation or administrative steps, while 22.8% represented actual monetary loss. Separately, DHCS identified >$2.0 billion in cumulative Medi-Cal provider overpayments from FY 2020–21 through FY 2024–25 ($300M unrecovered). On October 15, 2026, California State Auditor Report 2025-605 added DHCS's oversight of provider payments to the State High-Risk List (expanding DHCS's existing 2007 High-Risk designation for eligibility errors), finding that DHCS failed to investigate >26,000 of its own top-10% highest-risk providers billing at least $12 billion in FY 2024–25, allowed ~$31 million in FY 2024–25 nonemergency medical transportation (NEMT) mileage overcharges, and paid $1.6 million to two excluded/revoked providers.",
+      "where_money_went": [
+        {
+          "entity": "Medi-Cal Ground Transportation / NEMT Providers",
+          "role": "Upcoded mileage for taxicabs and wheelchair vans at higher nonemergency ambulance rates (nearly 3x nonmedical rates)",
+          "amount_note": "Nearly $31M overcharged in FY 2024–25 per CA State Auditor Report 2025-605",
+          "type": "Improper Billing / Upcoding"
+        },
+        {
+          "entity": "Uninvestigated High-Risk Medi-Cal Providers (Top-Decile Risk Scores)",
+          "role": "26,000+ providers flagged by DHCS's own risk model (e.g., billing 7+ 20-minute office visits/hour) without DHCS referral or investigation",
+          "amount_note": "Accounted for >=$12B in FY 2024–25 Medi-Cal services (not all fraudulent; Auditor noted even 1% = $120M and ~8% CMS rate = ~$1B)",
+          "type": "Unreviewed High-Risk Billing"
+        },
+        {
+          "entity": "Excluded / License-Revoked Providers & Suspended-Referral Gaps",
+          "role": "Two ineligible providers billed managed care plans after CDPH hospice revocation (2020) and DEA revocation (FY21–22); another overprescribed for 5 months post-DOJ referral",
+          "amount_note": "~$1.6M billed by two ineligible providers in FY 2024–25 + $200,000 in prescriptions during missed suspension window",
+          "type": "Ineligible Providers"
+        },
+        {
+          "entity": "Administrative & Documentation-Deficient Claims (CMS PERM)",
+          "role": "County eligibility file documentation gaps, provider screening paperwork, and missing medical-necessity records",
+          "amount_note": "~77.2% of national Medicaid PERM errors in 2025 were insufficient documentation rather than proven ineligible outlays",
+          "type": "Administrative / Documentation Errors"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2025-605 (Oct. 15, 2026) expanded DHCS's High-Risk status to provider payment oversight, finding DHCS investigates <15% of the ~2,000 fraud/waste/abuse referrals it receives monthly.",
+        "DHCS's investigative staffing stagnated over 11 years (137 staff in 2016 vs. 141 in 2026) while Medi-Cal spending doubled, cutting investigative staff per $1B spent by 57% (from 1.69 to 0.73).",
+        "Three providers billed >$11M cumulatively in FY 2024–25 after managed care plans identified prior inappropriate billing and DHCS closed referrals without action.",
+        "Under the 2025 federal reconciliation law (OBBBA), beginning October 1, 2029, HHS must cut federal Medicaid matching funds for states exceeding a 3% PERM eligibility error rate."
+      ],
+      "agency_response": "In its February 17, 2026 Program Integrity Action Plan to CMS and its Protecting Medi-Cal dashboard, DHCS emphasized that it is one of only two states employing armed sworn peace officers in its Medicaid agency, achieved an 8.6-to-1 return on investment ($835M/year average over 5 years), collected >$4 billion and achieved >$2 billion in program integrity savings over 5 years, and saw managed care plans recover $1.22–$1.24 per member per month (nearly 3x the $0.45 national average). DHCS noted that high risk-tool scores cast a wide net and do not automatically indicate fraud, and that it is building automated license-revocation data feeds with CDPH.",
+      "reforms_status": "High-Risk Expanded (Oct. 2026). DHCS implemented updated provider-suspension rules in April 2025, increased CAF referrals to DMFEA to 111 in FY 2025–26, and is subject to new June 2026 federal electronic eligibility recordkeeping rules and upcoming State Auditor in-depth high-risk audits.",
+      "location_region": "Statewide",
+      "sources": [
+        {
+          "title": "Report 2025-605: State High-Risk Program — Assessment of Department of Health Care Services Oversight of Medi-Cal Provider Payments",
+          "publisher": "California State Auditor",
+          "date": "2026-10-15",
+          "report_id": "2025-605",
+          "url": "https://www.auditor.ca.gov/reports/2025-605/"
+        },
+        {
+          "title": "California's Response to CMS' Request for Program Integrity Action Plan",
+          "publisher": "California Department of Health Care Services (DHCS)",
+          "date": "2026-02-17",
+          "report_id": "DHCS CMS Response 2026",
+          "url": "https://www.dhcs.ca.gov/file/california27s-response-to-cms27-program-integrity-request-pdf/"
+        },
+        {
+          "title": "A Look at the Medicaid Payment Error Rate Measurement (PERM) Program and Upcoming Changes and Impacts",
+          "publisher": "KFF (Kaiser Family Foundation)",
+          "date": "2026-02-13",
+          "report_id": "KFF Policy Brief",
+          "url": "https://www.kff.org/medicaid/a-look-at-the-medicaid-payment-error-rate-measurement-perm-program-and-upcoming-changes-and-impacts/"
+        },
+        {
+          "title": "PERM Error Rate Findings and Reports",
+          "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+          "date": "2026-12-08",
+          "report_id": "CMS PERM",
+          "url": "https://www.cms.gov/data-research/monitoring-programs/improper-payment-measurement-programs/payment-error-rate-measurement-perm/perm-error-rate-findings-and-reports"
+        }
+      ]
+    },
+    {
+      "id": "ccc-ghost-student-financial-aid",
+      "title": "California Community Colleges 'Ghost Student' / Bot Financial Aid Fraud",
+      "agency": "California Community Colleges Chancellor's Office (CCCCO) & 116 Local Colleges",
+      "category": "Higher Education",
+      "severity_type": "Estimated Fraud",
+      "amount_low_usd": 33000000,
+      "amount_high_usd": 33000000,
+      "amount_display": "~$33M+ reported (AY 2021–22 to 2025–26; State Auditor warns of substantial underreporting)",
+      "timeframe": "2021 – 2026 (State Auditor Report December 17, 2026)",
+      "summary": "Following the pandemic shift to online courses, bots and organized fraud rings ('Pell runners') targeted California's open-access 116-campus community college system to steal federal Pell Grants (up to $7,395/yr) and state/local financial aid (amplified by California College Promise Grant fee waivers that leave nearly the entire Pell Grant as direct cash disbursement). According to California State Auditor Report 2025-119 (released December 17, 2026), fraudulent applications flagged by the CCC Technology Center surged nearly 8-fold from 280,000 in 2021 to ~2.2 million in 2025 (peaking at 54% of all applications in Q2 2025, and >3.5 million cumulative suspected fraudulent applications since 2021). Colleges reported ~$33 million in total financial aid lost to fraud from AY 2021–22 through AY 2025–26 (including $5.6M federal and >$900K state aid in Q1 2025 alone, dropping to $1.5M federal and ~$330K state in Spring 2026). The State Auditor cautioned that $33 million likely understates actual losses: at one small audited college that reported $26,000 in losses, auditors uncovered an additional $529,000 paid to students with fraud restrictions. Cal Grant losses were lower than Pell losses due to Cal Grant's verified-GPA requirement.",
+      "where_money_went": [
+        {
+          "entity": "Organized 'Pell Runner' Fraud Rings & Bot Operators (Domestic & International)",
+          "role": "Submitted millions of synthetic/stolen-identity applications through CCCApply, enrolled in fully online no-prerequisite courses, used AI to fake initial attendance, and collected Pell/state grant disbursements within 14 days",
+          "amount_note": "~$33M+ reported disbursed (majority federal Pell Grants; smaller share state/local aid); <0.2% to <1% of California's >$4B annual CCC financial aid pool",
+          "type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Anti-Fraud & EdTech Vendors (ID.me, N2N Services Inc., Socure, CCCStart contractor)",
+          "role": "Identity verification and AI fraud-scoring software procured by Chancellor's Office and districts",
+          "amount_note": "Legislature provided $175M (FY22–23 to FY25–26) for CCC technology/cybersecurity ($74.7M retained by Chancellor's Office; audited districts spent local shares on general cybersecurity rather than enrollment fraud)",
+          "type": "Technology & Security Vendors"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2025-119 (Dec. 17, 2026) found CCCCO relied on ~24 fragmented memos instead of centralized guidance, gave unclear monthly fraud reporting instructions, and failed until recently to analyze the fraud data it collected.",
+        "Fraudulent enrollments displaced legitimate students at least 4,000 times across just three audited colleges, forced class cancellations, and slightly inflated state Student Centered Funding Formula (SCFF) allocations (<0.25%) at two of three colleges.",
+        "Blunt fraud filters caused high collateral damage: false-positive rates 'regularly exceeded 10% and often exceeded 20% since 2022,' disproportionately burdening legitimate dual-enrollment minors and undocumented students.",
+        "Smaller colleges suffered disproportionately high shares of flagged applications and lacked dedicated fraud-mitigation staff or written procedures."
+      ],
+      "agency_response": "CCCCO Executive Vice Chancellor Chris Ferguson agreed to implement all audit recommendations, noting that even at peak levels fraudulent disbursements represented less than 1% of the >$4B in annual CCC financial aid and that mandatory identity verification (implemented October 2026) and upgraded filters cut flagged fraudulent applications down to ~8% by October 2026. CCCCO also disputed a separate 2026 U.S. Department of Education claim that federal interim guidance prevented $171M in California aid fraud.",
+      "reforms_status": "Major rollout underway. Mandatory applicant ID verification (via ID.me or DMV Mobile Wallet) took effect October 2026 (16 months after the May 2025 Board vote); MFA required for all logins; AI-based filters deployed in 2025; full transition from CCCApply to the new contractor-managed CCCStart portal is scheduled by June 2027.",
+      "location_region": "Statewide (116 community colleges across 73 districts; severe spikes in Los Rios/Sacramento, LA, and San Diego districts)",
+      "sources": [
+        {
+          "title": "Report 2025-119: California Community Colleges — The Chancellor's Office's Inadequate Fraud Guidance Has Negatively Affected Students and Allowed Fraud to Persist",
+          "publisher": "California State Auditor",
+          "date": "2026-12-17",
+          "report_id": "2025-119",
+          "url": "https://www.auditor.ca.gov/reports/2025-119/"
+        },
+        {
+          "title": "Financial Aid Scams May Be Costing California Community Colleges More Than Reported",
+          "publisher": "KQED / CalMatters",
+          "date": "2026-12-20",
+          "report_id": "N/A",
+          "url": "https://www.kqed.org/news/12115089/financial-aid-scams-may-be-costing-california-community-colleges-more-than-reported"
+        },
+        {
+          "title": "California Community Colleges Crack Down on Fake Students Stealing Financial Aid",
+          "publisher": "CalMatters",
+          "date": "2026-05-19",
+          "report_id": "N/A",
+          "url": "https://calmatters.org/education/2026/05/financial-aid-fraud-california/"
+        },
+        {
+          "title": "Financial Aid Fraud Persists at California's Community Colleges",
+          "publisher": "CalMatters",
+          "date": "2024-04-01",
+          "report_id": "N/A",
+          "url": "https://calmatters.org/education/higher-education/2024/04/financial-aid-fraud/"
+        }
+      ]
+    },
+    {
+      "id": "a3-education-charter-fraud",
+      "title": "A3 Education Online Charter School 'Ghost Student' Fraud Conspiracy",
+      "agency": "California Department of Education (CDE) / Local Charter Authorizers (Dehesa Elementary SD et al.)",
+      "category": "K-12 Charter Education",
+      "severity_type": "Confirmed Fraud",
+      "amount_low_usd": 50000000,
+      "amount_high_usd": 80000000,
+      "amount_display": "$50M – $80M funneled to insider firms (~$400M total state funding; ~$240M recovered, $37.5M+ fines)",
+      "timeframe": "2015 – 2019 (prosecutions & settlements 2019–2022; task force guidance through 2024)",
+      "summary": "In one of the largest K-12 charter school frauds in U.S. history, Sean McManus and Jason Schrock operated A3 Education and a network of 19 California online charter schools—initially authorized by tiny districts such as Dehesa Elementary School District (~150 traditional students)—collecting roughly $400 million in state public education funds between 2015 and 2019. Prosecutors led by San Diego County District Attorney Summer Stephan proved that A3 enrolled thousands of 'ghost students' who never took classes, paying commissions and 'donations' to youth summer athletic programs and struggling private schools to temporarily place their students on A3 attendance rolls, while falsifying teacher-salary records to satisfy state audits. McManus and Schrock funneled $50 million to $80 million into companies they personally controlled. All 11 defendants (including an accountant and two former superintendents) were prosecuted; McManus and Schrock pleaded guilty, paid ~$37.5 million+ in fines (~$18.75M–$19M each), and prosecutors recovered roughly $240 million in public funds for K-12 education—though neither ringleader served prison time after receiving credit for house arrest.",
+      "where_money_went": [
+        {
+          "entity": "Sean McManus & Jason Schrock (A3 Education & 4 Insider Business Entities)",
+          "role": "Ringleaders who controlled 19 online charter schools and siphoned state per-pupil funding via related-party contracts",
+          "amount_note": "~$50M–$80M funneled to insider companies out of ~$400M total state charter revenue; paid ~$37.5M+ in fines and forfeited assets",
+          "type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Youth Summer Athletic Programs, Private Schools & Enrollment Recruiters",
+          "role": "Received kickback 'donations' and enrollment bonuses to sign master agreements enrolling non-attending students",
+          "amount_note": "Used to inflate average daily attendance (ADA) claims paid by the State",
+          "type": "Complicit Third Parties / Recruiters"
+        },
+        {
+          "entity": "Complicit District Officials & Consultants (e.g., Steven Van Zant, Nancy Hauer)",
+          "role": "Charter brokering (3% revenue cut to Van Zant) and excessive authorizer oversight fees at Dehesa Unified",
+          "amount_note": "Van Zant ordered to pay $500,000 in fines/restitution; accountant Robert Williams ordered to pay $300,000",
+          "type": "Public Officials / Consultants"
+        }
+      ],
+      "oversight_findings": [
+        "Tiny school districts with minimal administrative capacity were legally able to authorize massive multi-county online charter networks in exchange for oversight fees, creating severe financial conflicts of interest.",
+        "Independent charter auditors failed to detect falsified teacher-salary ratios and fabricated summer attendance rolls until insider tips triggered criminal investigation.",
+        "Public criticism followed sentencing outcomes in June 2022 when McManus (monitored on house arrest in Australia) and Schrock (1,506 days on ankle monitor) received full time-served credit on 4-year sentences, resulting in zero days in state prison."
+      ],
+      "agency_response": "The San Diego County District Attorney's Office defended the plea agreements as just given statutory white-collar sentencing structures and emphasized the 'unprecedented return of more than $240 million' to California K-12 public education plus >$37 million in fines collected by San Diego County.",
+      "reforms_status": "Implemented via legislation and audit reforms. California enacted AB 1505 (2019), AB 1507 (tightening out-of-district charter siting), and AB 1316 / charter audit guide reforms; the state's Charter School Fraud Task Force expanded audit guidance across California public education through 2024.",
+      "location_region": "San Diego County & Statewide (19 online charter schools across adjacent counties)",
+      "sources": [
+        {
+          "title": "In One of the Largest Charter School Scams in History, No One Will Serve Jail Time",
+          "publisher": "Voice of San Diego",
+          "date": "2022-06-13",
+          "report_id": "N/A",
+          "url": "https://voiceofsandiego.org/2022/06/13/in-one-of-the-largest-charter-school-scams-in-history-no-one-will-serve-jail-time/"
+        },
+        {
+          "title": "Guilty Pleas in A3 Charter School Case Leads to Return of Over $240 Million",
+          "publisher": "San Diego County District Attorney's Office",
+          "date": "2021-02-26",
+          "report_id": "SDCDA PR 2021-02-26",
+          "url": "https://www.sdcda.org/Office/newsroom/GetNewsroomFile?UID=560efe3c-10b6-4487-adaf-14e7487e4af0"
+        },
+        {
+          "title": "Former CEO Ordered to Pay $37 Million in Fines in Charter School Fraud Case",
+          "publisher": "San Diego County District Attorney's Office",
+          "date": "2021-09-10",
+          "report_id": "SDCDA PR 2021-09-10",
+          "url": "https://www.sdcda.org/Office/newsroom/GetNewsroomFile?UID=7e8ffc25-71c5-4140-b87b-642d6fc6323d"
+        }
+      ]
+    },
+    {
+      "id": "cdss-ebt-skimming-theft",
+      "title": "CalFresh & CalWORKs EBT Card Skimming & Electronic Benefit Theft",
+      "agency": "California Department of Social Services (CDSS) & County Welfare Departments",
+      "category": "Public Assistance / EBT",
+      "severity_type": "Confirmed Fraud",
+      "amount_low_usd": 361000000,
+      "amount_high_usd": 361000000,
+      "amount_display": "$361M+ reimbursed (Sept. 2021–Aug. 2024; peaked at $20.9M/mo in Jan. 2024; cut 83% by Nov. 2025)",
+      "timeframe": "July 2021 – 2026 (major theft surge 2022–2024; chip-card & ML turnaround 2025)",
+      "summary": "Because California's Electronic Benefits Transfer (EBT) cards relied on outdated magnetic-stripe technology without EMV microchips, organized skimming syndicates implanted card-reading overlays at retailers and ATMs to clone cards and drain low-income families' CalWORKs cash aid and CalFresh food benefits. According to CDSS data reported by CalMatters, in the three-year period ending August 2024 alone, low-income Californians reported $242 million in stolen CalWORKs cash aid and $119 million in stolen CalFresh food benefits—$361 million total—peaking at ~$20.9 million reimbursed in a single month (January 2024). While underlying benefits are heavily federal, California taxpayers bore massive General Fund reimbursement costs (particularly for CalWORKs cash aid and CalFresh replacements outside federal reimbursement windows). Following a delayed start, California became the first state in the nation to issue chip-and-tap EBT cards (~4 million cards deployed Feb.–Apr. 2025), paired with an Office of Data and Innovation (ODI) machine-learning fraud detector, forced PIN resets for ~100,000 compromised accounts, and the ebtEDGE freeze app—driving reported EBT theft down 83% overall by November 2025.",
+      "where_money_went": [
+        {
+          "entity": "Organized Domestic & Transnational EBT Skimming Rings",
+          "role": "Installed hidden skimmers/PIN cameras on POS terminals and ATMs; withdrew cloned CalWORKs cash and resold bulk CalFresh goods",
+          "amount_note": "$242M CalWORKs cash + $119M CalFresh food reported stolen (3 yrs ending Aug. 2024); >$181M stolen June 2022–Feb. 2024 per SDCA DOJ; 190 arrests since Feb. 2023",
+          "type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "California Taxpayers (Victim Reimbursement Costs)",
+          "role": "State General Fund and partial federal USDA/FNS funds reimbursed verified theft victims",
+          "amount_note": "State budgeted ~$178M/yr in reimbursements at peak; federal Consolidated Appropriations Act temporarily reimbursed SNAP theft",
+          "type": "Public Reimbursement Burden"
+        },
+        {
+          "entity": "Fidelity Information Services (FIS) / California EBT Project",
+          "role": "EBT card processor and vendor deploying chip-and-tap cards and ebtEDGE mobile app",
+          "amount_note": "Deployed ~4 million chip-and-tap EBT cards between Feb. and Apr. 2025",
+          "type": "Payment Systems Contractor"
+        }
+      ],
+      "oversight_findings": [
+        "CalMatters investigative reporting (Nov. 2023 & Sept. 2024) documented that CDSS knew of unprotected magnetic-stripe EBT risks at least two years before the 2021 theft surge, yet shelved a $565,000 EBT theft investigation plan in 2020 and did not revive it until April 2022—after monthly theft had already hit ~$2M/month.",
+        "California Office of Data and Innovation (ODI) documented that CDSS previously suffered a two-month lag measuring EBT cash theft (~$13M/month stolen; $236M in CalWORKs cash lost over 2.5 years) before ML tooling cut detection lag to 72 hours.",
+        "Even after chip-and-tap cards were issued in spring 2025, full skimming immunity remains constrained by the pace at which private EBT retailers upgrade point-of-sale terminal software."
+      ],
+      "agency_response": "Governor Newsom, CalHHS Secretary Kim Johnson, and CDSS Director Jennifer Troia highlighted in January 2026 that California led the nation by deploying 4 million chip-and-tap EBT cards, cutting overall EBT theft by 83% (and CalWORKs cash theft by 77% via ODI's ML model, which detects theft with 82% precision), executing 9.5M+ card freezes via ebtEDGE, and supporting 190 criminal arrests since February 2023. CDSS also noted that CVV deployment in 2022 cut social-engineering scamming by >90%.",
+      "reforms_status": "Substantially implemented with verified 83% theft reduction by November 2025 (84% drop in San Diego County). Ongoing work includes private retailer POS chip-terminal upgrades and continuous forced PIN resets for compromised cardholders.",
+      "location_region": "Statewide (heavily concentrated in Los Angeles, San Diego, and Southern California counties)",
+      "sources": [
+        {
+          "title": "California Reduces Theft of Food and Cash Benefits by 83% with State-of-the-Art Technology",
+          "publisher": "Office of Governor Gavin Newsom / CDSS",
+          "date": "2026-01-16",
+          "report_id": "Gov NR 2026-01-16",
+          "url": "https://www.gov.ca.gov/2026/01/16/california-reduces-theft-of-food-and-cash-benefits-by-83-with-state-of-the-art-technology/"
+        },
+        {
+          "title": "EBT Theft: When Will Cards with Security Chips Arrive? ($242M Cash + $119M Food Stolen)",
+          "publisher": "CalMatters",
+          "date": "2024-09-16",
+          "report_id": "N/A",
+          "url": "https://calmatters.org/california-divide/2024/09/ebt-theft-california-security-chips/"
+        },
+        {
+          "title": "A Data-Driven Approach to Detecting Cash Benefit Theft ($236M CalWORKs Cash Stolen)",
+          "publisher": "California Office of Data and Innovation (ODI)",
+          "date": "2026-01-20",
+          "report_id": "ODI Case Study",
+          "url": "https://innovation.ca.gov/our-work/projects/data-driven-approach-detecting-cash-benefit-theft/"
+        },
+        {
+          "title": "Seven Charged in Theft of California Benefits for Low-Income Families (>$181M Stolen)",
+          "publisher": "U.S. Attorney's Office, Southern District of California (DOJ)",
+          "date": "2024-04-04",
+          "report_id": "USAO-SDCA PR",
+          "url": "https://www.justice.gov/usao-sdca/pr/seven-charged-theft-california-benefits-low-income-families"
+        }
+      ]
+    },
+    {
+      "id": "cdss-calfresh-payment-error-rate",
+      "title": "CalFresh (SNAP) Payment Error Rate & $2.45B Federal Cost-Shift Exposure",
+      "agency": "California Department of Social Services (CDSS) & County Welfare Departments",
+      "category": "Public Assistance / Food Aid",
+      "severity_type": "Improper Payments",
+      "amount_low_usd": 1320000000,
+      "amount_high_usd": 1640000000,
+      "amount_display": "~$1.32B – $1.64B/yr improper payments (10.98% FFY24 PER; risks $2.45B/yr state cost-shift by FFY28)",
+      "timeframe": "FFY 2017 – FFY 2024 (High-Risk designation December 11, 2025; penalties begin FFY 2027–2028)",
+      "summary": "In December 2025 (Report 2025-601), the California State Auditor added the California Department of Social Services (CDSS) as a new State High-Risk Agency due to persistent CalFresh (SNAP) eligibility and benefit calculation errors. In Federal Fiscal Year 2024, California's USDA SNAP Payment Error Rate (PER)—which measures both overpayments and underpayments—reached nearly 11% (10.98%), well above the 6% federal Corrective Action Plan threshold, on a ~$12 billion federal CalFresh benefit base ($14.9B all funds including CFAP). Critically, these errors are predominantly administrative and income-reporting mistakes (inaccurate household wages/salaries at intake or recertification), NOT criminal fraud. However, under the July 2025 federal One Big Beautiful Bill Act (OBBBA), states with a PER of 10% or higher must begin paying 15% of SNAP benefit allotments in FFY 2028 (~$1.845B/yr for California) plus an increased 75% share of administrative costs in FFY 2027 (+$603M/yr)—creating nearly $2.45 billion in new annual California budget liability unless CDSS sharply cuts its error rate.",
+      "where_money_went": [
+        {
+          "entity": "CalFresh Overpayments & Underpayments (Administrative/Income Calculation Errors)",
+          "role": "County eligibility workers failing to capture total earned income or households failing to report wage changes accurately",
+          "amount_note": "10.98% FFY 2024 PER (~$1.32B on $12B federal CalFresh benefits; ~$1.64B on $14.9B total food-aid base); includes BOTH overpayments and underpayments to eligible families",
+          "type": "Administrative / Eligibility Error"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2025-601 (Dec. 11, 2025) newly designated CDSS as a High-Risk Agency, noting California has failed to drop below the 6% federal PER threshold since FFY 2017.",
+        "Even if CDSS reduces its PER to the 8%–10% tier, California would still owe 10% of SNAP benefit costs (~$1.2B/yr) beginning FFY 2028 amidst a projected $20B FY 2026–27 state operating deficit.",
+        "The Auditor concluded CDSS is underprepared for OBBBA timelines because key accuracy initiatives had not yet begun by late 2025 and FFY 2028 penalties will be assessed on California's FFY 2025 or FFY 2026 PER."
+      ],
+      "agency_response": "CDSS noted that California's ~11% PER closely tracks the national average for large states (only 9 states were under 6% in FFY 2024), reflects complex wage-reporting dynamics rather than fraud, and requires time to hire staff, consult counties, integrate third-party income verification data, and launch its multi-year accuracy improvement initiative starting in FFY 2026.",
+      "reforms_status": "Early stage / High-Risk Added (Dec. 2025). CDSS's 2025 Corrective Action Plan proposes third-party wage verification, payment-verification system integration, and monthly quality-control reviews, while the State Auditor plans an in-depth high-risk audit.",
+      "location_region": "Statewide (58 county welfare departments)",
+      "sources": [
+        {
+          "title": "Report 2025-601: State High-Risk Audit Program — New High-Risk Agency: California Department of Social Services (CalFresh Benefit Obligations)",
+          "publisher": "California State Auditor",
+          "date": "2025-12-11",
+          "report_id": "2025-601",
+          "url": "https://www.auditor.ca.gov/reports/2025-601/"
+        },
+        {
+          "title": "The 2025-26 Budget: Food Assistance Programs",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2025-02-19",
+          "report_id": "LAO 4971",
+          "url": "https://lao.ca.gov/Publications/Report/4971"
+        },
+        {
+          "title": "The 2024-25 California Spending Plan: Human Services",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2024-10-02",
+          "report_id": "LAO 4933",
+          "url": "https://lao.ca.gov/Publications/Report/4933/3"
+        }
+      ]
+    },
+    {
+      "id": "calrecycle-crv-container-fraud",
+      "title": "CalRecycle CRV Out-of-State Container Smuggling & Fabricated Weight-Ticket Fraud",
+      "agency": "California Department of Resources Recycling and Recovery (CalRecycle) & CA DOJ",
+      "category": "Environmental / Recycling",
+      "severity_type": "Confirmed Fraud",
+      "amount_low_usd": 140500000,
+      "amount_high_usd": 165100000,
+      "amount_display": "$140.5M – $165.1M in major documented judgments/cases (377 arrests since 2010)",
+      "timeframe": "2015 – 2026 (major rulings & arrests 2022–2025)",
+      "summary": "California's Beverage Container Recycling Program pays California Refund Value (CRV) deposits funded by California beverage purchases, making it a perennial target for interstate smuggling rings that haul used bottles and cans from non-deposit states (primarily Arizona and Nevada) into California for illegal redemption, or fabricate scale weight tickets. On February 20, 2024, CalRecycle issued a final decision ordering Sacramento-based Recycling Services Alliance, Inc. (RSA) and its operations manager to pay $140.5 million in combined restitution, interest, and penalties ($86.6M administrative restitution/interest on thousands of fabricated weight tickets plus $53.9M in prior criminal damages). Additional major CA DOJ Recycle Fraud Team prosecutions include a $10 million Arizona interstate smuggling ring (2022–2023 arrests), a $7.6 million Riverside County family ring ('Golden Empire') that smuggled 178 tons of cans/bottles from Arizona in eight months (July 2023 charges; June 2025 guilty pleas; $1.06M seized/forfeited), and a $7M+ Las Vegas casino container ring ('West Coast Waste', fugitive extradited from Spain in November 2025). Since 2010, interagency enforcement has logged 377 recycling fraud arrests (including 20 arrests in 2025).",
+      "where_money_went": [
+        {
+          "entity": "Recycling Services Alliance, Inc. (RSA) & Operations Manager (Sacramento)",
+          "role": "Fabricated thousands of CRV weight tickets and redeemed ineligible out-of-state containers",
+          "amount_note": "Ordered to pay $140.5M total ($86.6M administrative restitution/interest + $53.9M criminal damages judgment, Feb. 2024)",
+          "type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Golden Empire / Riverside County Family Ring (8 Defendants)",
+          "role": "Smuggled 178 tons of aluminum/plastic containers from Arizona into undocumented Riverside lots over 8 months",
+          "amount_note": "$7.6M unlawfully redeemed; $1,061,499 seized and forfeited as restitution (guilty pleas June–July 2025)",
+          "type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Arizona Interstate Ring ($10M) & West Coast Waste / Las Vegas Casino Ring ($7M+)",
+          "role": "Cross-border trafficking of non-CRV containers from Arizona and Nevada casinos",
+          "amount_note": "$10M AZ case (2022–2023 arrests); $7M+ Nevada case (fugitive extradited from Madrid, Spain in Nov. 2025)",
+          "type": "Criminal Perpetrators"
+        }
+      ],
+      "oversight_findings": [
+        "Border states without bottle-deposit programs (Arizona, Nevada) create persistent arbitrage incentives for organized smuggling into California's CRV fund.",
+        "CalRecycle rejected an Administrative Law Judge's proposal to slash RSA's administrative restitution from $86.6M to $8.6M, enforcing statutory full-ticket restitution.",
+        "Interagency border stops by CDFA agricultural inspection stations, CHP, and DOJ Recycle Fraud Team remain essential to intercepting out-of-state loads before redemption."
+      ],
+      "agency_response": "CalRecycle Director Rachel Machi Wagoner emphasized that the $140.5M RSA order sends an unmistakable deterrence message while protecting a program that has recycled >491 billion containers since 1986. CalRecycle funds dedicated interagency enforcement agreements with CA DOJ, CDFA, and CHP (expanded in 2024).",
+      "reforms_status": "Active ongoing enforcement. In 2024–2025, CalRecycle expanded CHP highway interdiction partnerships, strict daily load-weight limits, risk-based processor audits, and international extradition enforcement.",
+      "location_region": "Statewide (especially Sacramento, Riverside/Inland Empire, San Bernardino, Los Angeles, and AZ/NV border corridors)",
+      "sources": [
+        {
+          "title": "Press Release #2024-02: Recycling Fraud Convicts Ordered to Pay California $140 Million for Bottle and Can Smuggling Scheme",
+          "publisher": "CalRecycle",
+          "date": "2024-02-20",
+          "report_id": "CalRecycle PR 2024-02",
+          "url": "https://calrecycle.ca.gov/2024/02/20/press-release-24-02/"
+        },
+        {
+          "title": "Attorney General Bonta and CalRecycle Announce Charges and Seizures in $7.6 Million Riverside County Recycling Fraud Scheme",
+          "publisher": "California Department of Justice (Office of the Attorney General)",
+          "date": "2023-07-25",
+          "report_id": "CA DOJ PR 2023-07-25",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-and-calrecycle-announce-charges-seizures-riverside-county"
+        },
+        {
+          "title": "Attorney General Bonta and CalRecycle Announce Felony Arrests in $10M Recycling Fraud Scheme",
+          "publisher": "California Department of Justice (Office of the Attorney General)",
+          "date": "2022-05-25",
+          "report_id": "CA DOJ PR 2022-05-25",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-and-calrecycle-announce-felony-arrests-10m-recycling"
+        },
+        {
+          "title": "2025 CalRecycle Enforcement Report (DOJ Recycle Fraud Team 2025 Arrests, Golden Empire Pleas & Interpol Extradition)",
+          "publisher": "CalRecycle",
+          "date": "2026-01-01",
+          "report_id": "CalRecycle 2025 Enforcement Report",
+          "url": "https://storymaps.arcgis.com/stories/46818ca04708427899a8b2a29d2c2029"
+        }
+      ]
+    },
+    {
+      "id": "la-healthcare-takedown-2026",
+      "title": "2026 DOJ Los Angeles Health Care Fraud Takedown (Medicare Hospice/Atherectomy & $1.6B SUD EKRA Scheme)",
+      "agency": "U.S. Department of Justice (CDCA / Fraud Division), HHS-OIG & CMS",
+      "category": "Healthcare / Federal-State Ecosystem",
+      "severity_type": "Estimated Fraud",
+      "amount_low_usd": 272000000,
+      "amount_high_usd": 1872000000,
+      "amount_display": "$272M Medicare fraud ($1.87B+ total including $1.6B private-insurer SUD scheme; indicted Oct. 2026)",
+      "timeframe": "2021 – 2026 (indictments unsealed October 22, 2026)",
+      "summary": "On October 22, 2026, the U.S. Department of Justice and the U.S. Attorney's Office for the Central District of California announced criminal charges against 15 defendants—including six medical professionals—in Los Angeles-based healthcare fraud schemes totaling more than $1.8 billion in alleged false claims. For public-program accounting, $272 million directly targeted federal Medicare: over $138 million billed across three Los Angeles hospice schemes for non-terminally ill patients, plus $134 million billed for medically unnecessary atherectomy procedures that injured patients. The remaining $1.6 billion—the largest substance abuse treatment / sober-home fraud prosecution in DOJ history—charged father-and-son operators David and Nathan Young and associates under EKRA for running a shell network of 20 California addiction-treatment facilities (18 with sham nominee owners), using body brokers to lure vulnerable/homeless individuals with drugs and cash kickbacks and recycling them to bill private insurers. (The takedown also noted an additional indictment tied to the separate $270M Medi-Cal Randall pharmacy case.)",
+      "where_money_went": [
+        {
+          "entity": "Three LA Hospice Fraud Networks & Atherectomy Providers",
+          "role": "Billed federal Medicare for ineligible hospice care and medically unnecessary vascular procedures",
+          "amount_note": ">$138M Medicare hospice + $134M Medicare atherectomy = $272M+ direct public-program (Medicare) claims",
+          "type": "Alleged Criminal Perpetrators"
+        },
+        {
+          "entity": "Sham Substance Use Disorder (SUD) Shell Network (20 CA Facilities / Body Brokers)",
+          "role": "Controlled by father-and-son operators via 18 nominee-owned LLCs; paid kickbacks (cash, flights, drugs) to recruit and recycle patients",
+          "amount_note": ">$1.6B billed primarily to private health insurers (EKRA violation — excluded from public-fund totals)",
+          "type": "Alleged Criminal Perpetrators"
+        }
+      ],
+      "oversight_findings": [
+        "Federal indictments exposed systemic shell-company and nominee-ownership vulnerabilities in California's licensed behavioral health, sober-home, and hospice sectors.",
+        "In April 2026, DOJ's newly established National Fraud Enforcement Division launched a dedicated West Coast Health Care Fraud Strike Force covering Northern California, Arizona, and Nevada to supplement the existing Los Angeles Strike Force."
+      ],
+      "agency_response": "DOJ and HHS-OIG emphasized intensified whole-of-government data-driven enforcement across California (following the June 2025 $14.6B and June 2026 $6.5B National Health Care Fraud Takedowns). Note: All charges announced October 22, 2026 are allegations; defendants are presumed innocent unless proven guilty.",
+      "reforms_status": "Active federal prosecution and West Coast Strike Force deployment (launched April 30, 2026); CMS simultaneously suspended 1,079 providers and revoked 1,403 billing privileges nationwide in the June 2026 takedown.",
+      "location_region": "Los Angeles / Southern California (with West Coast Strike Force extending to Northern California)",
+      "sources": [
+        {
+          "title": "Los Angeles Health Care Fraud Takedown Results in Charges Against 15 Defendants, Including 6 Medical Professionals, Nearly $2 Billion in Loss",
+          "publisher": "HHS Office of Inspector General / U.S. DOJ (CDCA)",
+          "date": "2026-10-22",
+          "report_id": "HHS-OIG Enforcement 2026-10-22",
+          "url": "https://oig.hhs.gov/fraud/enforcement/los-angeles-health-care-fraud-takedown-results-in-charges-against-15-defendants-including-6-medical-professionals-nearly-2-billion-in-loss/"
+        },
+        {
+          "title": "The Fraud Division Launches West Coast Strike Force to Target Health Care Fraud Schemes Across Arizona, Nevada, and Northern California",
+          "publisher": "U.S. Department of Justice",
+          "date": "2026-04-30",
+          "report_id": "DOJ OPA PR 2026-04-30",
+          "url": "https://www.justice.gov/opa/pr/fraud-division-launches-west-coast-strike-force-target-health-care-fraud-schemes-across"
+        },
+        {
+          "title": "DOJ Announces Record $1.6 Billion EKRA Prosecution in California Health Care Fraud Takedown",
+          "publisher": "BakerHostetler Legal Analysis",
+          "date": "2026-10-28",
+          "report_id": "N/A",
+          "url": "https://www.bakerlaw.com/insights/doj-announces-record-1-6-billion-ekra-prosecution-in-california-health-care-fraud-takedown/"
+        }
+      ]
+    },
+    {
+      "id": "ca-sba-covid-loan-fraud-2025-2026",
+      "title": "California COVID-19 Small Business & Healthcare Relief Fraud Prosecutions (2025–2026 Surge)",
+      "agency": "U.S. Small Business Administration (SBA / SBA-OIG), DOJ (NDCA/CDCA) & HRSA",
+      "category": "Pandemic Business & Health Relief",
+      "severity_type": "Confirmed Fraud",
+      "amount_low_usd": 15260000,
+      "amount_high_usd": 27010000,
+      "amount_display": "$15.3M – $27.0M verified 2025–2026 CA convictions/settlements (within $245M national 2026 DOJ/SBA surge)",
+      "timeframe": "2020 – 2022 fraud; 2025 – 2026 federal convictions, sentencings & FCA settlements",
+      "summary": "Federal prosecutors in Northern and Central California continued major enforcement of pandemic-era relief fraud into 2026, participating in the DOJ National Fraud Enforcement Division and SBA-OIG's summer 2026 'Operation No Doze' surge takedown (160 defendants and ~$245M intended loss nationally, alongside 870,000 SBA borrower suspensions tied to $39B in suspected national PPP/EIDL fraud). Confirmed 2026 California criminal convictions and civil False Claims Act (FCA) settlements verified in DOJ press releases include: Dory Lindsay Ford / Aqua Terra Culinary (Monterey, Aug. 2026 guilty plea, $3.31M SBA Restaurant Revitalization Fund fraud); Raouf Bouzidi / Chez BeeSen (San Francisco, Aug. 2026 sentence, $1.28M EIDL/RRF misappropriation into real-estate flipping and a Mercedes, >$1M seized); a Culver City restaurateur (May 2026 sentence to 41 months prison for >$4.0M in fraudulent COVID business loans); SoftBank Robotics America (San Francisco, July 2026 FCA settlement, $3.5M+); and IGEL Technology Corp. (San Francisco, July 2026 FCA settlement, $3.17M). Separately in June 2025, San Jose operator Vincent Thayer (My Community Testing) was indicted for $68.2M in bogus Medicare/Medi-Cal/HRSA COVID claims ($11.75M paid).",
+      "where_money_went": [
+        {
+          "entity": "California SBA Relief Fraudsters (Aqua Terra Culinary, Chez BeeSen, Culver City Hospitality)",
+          "role": "Falsified business eligibility or diverted RRF/EIDL/PPP funds into personal luxury vehicles and Marin County house flipping",
+          "amount_note": "$8.59M+ confirmed across three 2026 California federal criminal convictions/sentencings",
+          "type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Corporate PPP False Claims Act Settling Entities (SoftBank Robotics America, IGEL Technology Corp.)",
+          "role": "Resolved federal civil FCA allegations of ineligible PPP loan claims",
+          "amount_note": "$6.67M+ combined civil FCA recoveries in Northern District of California (July 2026)",
+          "type": "Civil FCA Settlements"
+        },
+        {
+          "entity": "My Community Testing / Patient Payment Agent (Vincent Thayer, San Jose)",
+          "role": "Indicted June 2025 for misappropriating a physician's identity to bill Medicare, Medi-Cal, and HRSA for phantom COVID office visits",
+          "amount_note": "$68.2M billed / $11.75M paid (alleged, pending adjudication)",
+          "type": "Alleged Criminal Perpetrators"
+        }
+      ],
+      "oversight_findings": [
+        "Rapid self-certified pandemic SBA lending (PPP, EIDL, RRF) enabled fabricated operational certifications and post-disbursement diversion into non-business real estate and luxury assets.",
+        "Federal asset forfeiture (e.g., >$1M seized from Bouzidi's flipped Novato property) and civil FCA whistleblower enforcement continue recovering funds 4–6 years post-disbursement."
+      ],
+      "agency_response": "DOJ NDCA U.S. Attorney Craig Missakian, SBA-OIG, and DOJ's National Fraud Enforcement Division pledged sustained prosecutions well past initial pandemic sunset dates, pairing criminal indictments with SBA borrower suspensions and Treasury debt collection.",
+      "reforms_status": "Active federal enforcement surge ('Operation No Doze' 2026); pandemic loan programs ended, with 10-year federal statute of limitations enabling ongoing prosecutions through 2030–2031.",
+      "location_region": "Northern & Southern California (San Francisco, Monterey, San Jose, Culver City/LA)",
+      "sources": [
+        {
+          "title": "U.S. Attorney's Office Joins DOJ Fraud Division, SBA, and SBA OIG in Surge Takedown Exceeding $245 Million in COVID-Era Loan Fraud",
+          "publisher": "U.S. Attorney's Office, Northern District of California (DOJ)",
+          "date": "2026-09-15",
+          "report_id": "USAO-NDCA PR 2026-09-15",
+          "url": "https://www.justice.gov/usao-ndca/pr/us-attorneys-office-joins-doj-fraud-division-sba-and-sba-oig-surge-takedown-exceeding"
+        },
+        {
+          "title": "2025 National Health Care Fraud Takedown — Case Summaries (U.S. v. Vincent Thayer, San Jose)",
+          "publisher": "U.S. Department of Justice",
+          "date": "2025-06-30",
+          "report_id": "DOJ 2025 HCF Summaries",
+          "url": "https://www.justice.gov/fraud/2025-national-hcf-case-summaries"
+        }
+      ]
+    },
+    {
+      "id": "la-wildfire-fema-fraud-2025-2026",
+      "title": "2025 Los Angeles Wildfires (Eaton & Palisades) FEMA Disaster Relief Fraud",
+      "agency": "FEMA / DHS-OIG, U.S. Attorney's Office (CDCA) & Los Angeles County District Attorney",
+      "category": "Disaster Relief",
+      "severity_type": "Confirmed Fraud",
+      "amount_low_usd": 240000,
+      "amount_high_usd": 250000,
+      "amount_display": "~$240K+ verified across 2025–2026 federal & county prosecutions (ongoing)",
+      "timeframe": "January 2025 – June 2026",
+      "summary": "Following the catastrophic January 7, 2025 Eaton and Palisades wildfires in Los Angeles County (which burned ~60,000 acres, destroyed >16,000 structures, and killed 30 people), scammers rapidly exploited expedited FEMA disaster assistance by submitting fabricated residency claims and fake utility bills using destroyed Pacific Palisades and Altadena addresses—in some cases hijacking claims before actual displaced homeowners applied. Between April 2025 and June 2026, federal prosecutors (USAO CDCA / DHS-OIG / HSI) and the Los Angeles County DA filed felony disaster-fraud charges against at least 11 individuals across named releases, securing early guilty pleas and prison sentences: Jaime Arturo Carrillo (guilty plea Apr. 2025, $2,280 hotel/lodging), Hedeshia Robertson (guilty plea May 2025, $24,899), five defendants arrested April 25, 2025 (~$158,445 combined, including $64,138 to one claimant using a Pacific Palisades homeowner's address), three defendants charged by LA County DA Sept. 29, 2025 (~$35K+), and a Texas woman sentenced June 17, 2026 to 21 months in federal prison for >$28,000 in Eaton Fire FEMA fraud plus COVID unemployment fraud.",
+      "where_money_went": [
+        {
+          "entity": "Fraudulent Individual FEMA Applicants (In-State & Out-of-State: CA, AZ, TX, LA)",
+          "role": "Filed false FEMA displacement/property claims using real destroyed Palisades/Altadena addresses or nonexistent apartments, diverting emergency grants and hotel vouchers",
+          "amount_note": "~$240K+ verified across named federal and LA County DA filings (individual payouts ranged from $2,280 to $64,138)",
+          "type": "Criminal Perpetrators"
+        }
+      ],
+      "oversight_findings": [
+        "Expedited emergency FEMA payouts ($750 immediate relief plus up to $43,600 other-needs assistance and hotel vouchers) allowed fraudsters to claim destroyed properties before legitimate owners filed—blocking or delaying real victims' claims.",
+        "Rapid task-force coordination (DHS-OIG, HSI El Camino Real Financial Crimes Task Force, SBA-OIG, and LA County DA Cyber Crime Division) resulted in arrests within 3 months of the fires."
+      ],
+      "agency_response": "Federal and LA County prosecutors stressed zero tolerance for stealing relief meant for displaced wildfire survivors, pursuing felony disaster-fraud charges carrying up to 30 years in federal prison and extraditing out-of-state defendants (e.g., from Louisiana and Arizona).",
+      "reforms_status": "Active investigations and prosecutions continuing through 2026; FEMA cross-verifies property ownership/residency after duplicate-address alerts.",
+      "location_region": "Los Angeles County (Pacific Palisades & Altadena fire zones)",
+      "sources": [
+        {
+          "title": "5 Defendants Arrested on Complaints Alleging They Submitted Fraudulent Claims Seeking FEMA Funds for Wildfire Disaster Relief (and 2 Guilty Pleas)",
+          "publisher": "U.S. Attorney's Office, Central District of California (DOJ)",
+          "date": "2025-04-25",
+          "report_id": "USAO-CDCA PR 25-114",
+          "url": "https://www.justice.gov/usao-cdca/pr/5-defendants-arrested-complaints-alleging-they-submitted-fraudulent-claims-seeking"
+        },
+        {
+          "title": "Three Charged With FEMA Fraud During LA Wildfire Recovery",
+          "publisher": "Los Angeles County District Attorney's Office",
+          "date": "2025-09-29",
+          "report_id": "LADA PR 2025-09-29",
+          "url": "https://lacounty.gov/2025/09/29/three-charged-with-fema-fraud-during-la-wildfire-recovery/"
+        }
+      ]
+    }
+  ]
+}

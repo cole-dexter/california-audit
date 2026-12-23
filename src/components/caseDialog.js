@@ -1,0 +1,619 @@
+/**
+ * Native <dialog> Editorial Dossier Modal
+ * Supports Audit Case Dossiers, Corruption Case Dossiers, Entity Cross-Audit Profiles,
+ * Sankey Flow Details, Lobbying Spender Details, and Ballot Measure Details.
+ */
+
+export function escapeHtml(value) {
+  if (value === null || value === undefined) return '';
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+export function formatUsdCompact(num) {
+  if (num === null || num === undefined || Number.isNaN(Number(num))) return '—';
+  const n = Number(num);
+  const abs = Math.abs(n);
+  const sign = n < 0 ? '-' : '';
+  if (abs >= 1e9) {
+    const v = abs / 1e9;
+    return `${sign}$${v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)}B`;
+  }
+  if (abs >= 1e6) {
+    const v = abs / 1e6;
+    return `${sign}$${v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)}M`;
+  }
+  if (abs >= 1e3) {
+    return `${sign}$${(abs / 1e3).toFixed(0)}K`;
+  }
+  return `${sign}$${abs.toLocaleString('en-US')}`;
+}
+
+export function formatRangeShort(low, high) {
+  if (low == null && high == null) return '—';
+  if (low != null && high != null && low !== high) {
+    return `${formatUsdCompact(low)}–${formatUsdCompact(high)}`;
+  }
+  return formatUsdCompact(high ?? low);
+}
+
+function renderSourcesList(sources) {
+  if (!Array.isArray(sources) || sources.length === 0) {
+    return '<p class="mono-meta">No direct primary sources attached.</p>';
+  }
+  const items = sources.map((src) => {
+    const safeUrl = typeof src.url === 'string' && /^https?:\/\//i.test(src.url) ? src.url : '#';
+    const metaParts = [src.publisher, src.date, src.report_id ? `Report ${src.report_id}` : '']
+      .filter(Boolean)
+      .map(escapeHtml)
+      .join(' · ');
+    return `
+      <li>
+        <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(src.title)}</a>
+        ${metaParts ? `<span class="dossier-sources-meta">${metaParts}</span>` : ''}
+      </li>
+    `;
+  });
+  return `<ul class="dossier-sources">${items.join('')}</ul>`;
+}
+
+function renderMoneyFlowSteps(flowText) {
+  if (!flowText) return '';
+  const parts = String(flowText).split(/\s*->\s*/).filter(Boolean);
+  if (parts.length <= 1) {
+    return `<div class="money-flow-chain"><span class="money-flow-label">Documented Money Flow</span><div>${escapeHtml(flowText)}</div></div>`;
+  }
+  const stepsHtml = parts
+    .map((step, i) => `${i > 0 ? '<span class="flow-arrow" aria-hidden="true">→</span>' : ''}<span class="flow-step">${escapeHtml(step)}</span>`)
+    .join('');
+  return `
+    <div class="money-flow-chain">
+      <span class="money-flow-label">Documented Money Flow</span>
+      <div class="flow-steps">${stepsHtml}</div>
+    </div>
+  `;
+}
+
+export function createDossierDialog(dialogEl, dataset, lookups) {
+  const kickerEl = dialogEl.querySelector('#dossier-dialog-kicker');
+  const titleEl = dialogEl.querySelector('#dossier-dialog-title');
+  const bodyEl = dialogEl.querySelector('#dossier-dialog-body');
+  const closeBtn = dialogEl.querySelector('#dossier-close-btn');
+
+  closeBtn.addEventListener('click', () => {
+    dialogEl.close('close-button');
+  });
+
+  dialogEl.addEventListener('close', () => {
+    dialogEl.returnValue = '';
+  });
+
+  // Fallback for browsers without native <dialog closedby="any"> (per Modern Web Guidance)
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutside = (e) => {
+      const r = dialogEl.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialogEl.addEventListener('pointerdown', (e) => {
+      pressedOutside = isOutside(e);
+    });
+    dialogEl.addEventListener('pointerup', (e) => {
+      if (pressedOutside && isOutside(e)) dialogEl.close('backdrop');
+      pressedOutside = false;
+    });
+  }
+
+  function showModalWithContent(kickerHtml, titleText, bodyHtml) {
+    kickerEl.innerHTML = kickerHtml;
+    titleEl.textContent = titleText;
+    bodyEl.innerHTML = bodyHtml;
+    bodyEl.scrollTop = 0;
+
+    if (!dialogEl.open) {
+      dialogEl.showModal();
+    }
+    closeBtn.focus();
+  }
+
+  // Event delegation for cross-linking inside the dialog body
+  bodyEl.addEventListener('click', (e) => {
+    const caseBtn = e.target.closest('[data-open-case]');
+    if (caseBtn) {
+      const targetCase = lookups.casesById.get(caseBtn.dataset.openCase);
+      if (targetCase) openCase(targetCase);
+      return;
+    }
+    const entityBtn = e.target.closest('[data-open-entity]');
+    if (entityBtn) {
+      const targetEntity = lookups.entitiesById.get(entityBtn.dataset.openEntity);
+      if (targetEntity) openEntity(targetEntity);
+      return;
+    }
+    const corrBtn = e.target.closest('[data-open-corruption]');
+    if (corrBtn) {
+      const targetCorr = lookups.corruptionById.get(corrBtn.dataset.openCorruption);
+      if (targetCorr) openCorruptionCase(targetCorr);
+    }
+  });
+
+  function openCase(caseItem) {
+    if (!caseItem) return;
+    const tax = lookups.taxonomyMap.get(caseItem.taxonomy_id);
+    const toneClass = tax ? `tone-${tax.color_key}` : 'tone-slate';
+
+    const kickerHtml = `
+      <span class="badge ${toneClass}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(tax ? tax.label : caseItem.severity_label)}</span>
+      <span class="badge badge-neutral">${escapeHtml(caseItem.domain)}</span>
+      ${caseItem.is_subset ? '<span class="badge tone-amber">Subset Case — Do Not Double-Count</span>' : ''}
+      ${caseItem.private_insurer_excluded ? '<span class="badge tone-amber">Private-Insurer Portion Excluded</span>' : ''}
+    `;
+
+    const notices = [];
+    if (caseItem.is_subset && caseItem.subset_of) {
+      const parent = lookups.casesById.get(caseItem.subset_of);
+      notices.push(`
+        <div class="presumption-notice">
+          <strong>Non-Additive Subset Notice:</strong> This case is a verified subset of
+          ${parent ? `<button type="button" class="btn-link-chip" data-open-case="${escapeHtml(parent.id)}">${escapeHtml(parent.short_title)}</button>` : escapeHtml(caseItem.subset_of)}.
+          Exclude when summing fraud figures.
+        </div>
+      `);
+    }
+    if (caseItem.private_insurer_excluded && caseItem.private_insurer_excluded_note) {
+      notices.push(`
+        <div class="presumption-notice">
+          <strong>Public vs. Private Boundary:</strong> ${escapeHtml(caseItem.private_insurer_excluded_note)}
+        </div>
+      `);
+    }
+    if (caseItem.overlap_note) {
+      notices.push(`
+        <div class="framing-banner tone-slate" style="margin-bottom:0">
+          <strong>Scope &amp; Overlap Note:</strong> ${escapeHtml(caseItem.overlap_note)}
+        </div>
+      `);
+    }
+
+    const recipientsHtml = Array.isArray(caseItem.where_money_went) && caseItem.where_money_went.length > 0
+      ? `<div class="dossier-recipient-list">${caseItem.where_money_went.map((r) => `
+          <div class="dossier-recipient">
+            <div class="dossier-recipient-head">
+              <span class="dossier-recipient-name">${escapeHtml(r.entity)}</span>
+              ${r.entity_type ? `<span class="dossier-recipient-type">${escapeHtml(r.entity_type)}</span>` : ''}
+            </div>
+            <p>${escapeHtml(r.role)}</p>
+            ${r.amount_note ? `<p class="dossier-recipient-amount">${escapeHtml(r.amount_note)}</p>` : ''}
+          </div>
+        `).join('')}</div>`
+      : '<p>No itemized recipient breakdown available.</p>';
+
+    const findingsHtml = Array.isArray(caseItem.oversight_findings) && caseItem.oversight_findings.length > 0
+      ? `<ul class="editorial-list">${caseItem.oversight_findings.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`
+      : '<p>No itemized findings listed.</p>';
+
+    const linkedEntities = dataset.entity_directory.filter((ent) =>
+      Array.isArray(ent.case_ids) && ent.case_ids.includes(caseItem.id)
+    );
+
+    const bodyHtml = `
+      ${notices.join('')}
+
+      <div class="dossier-facts-grid">
+        <div>
+          <div class="dossier-fact-label">Verified Amount / Range</div>
+          <div class="dossier-fact-value mono">${escapeHtml(formatRangeShort(caseItem.amount_low_usd, caseItem.amount_high_usd))}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Primary Agency</div>
+          <div class="dossier-fact-value">${escapeHtml(caseItem.agency)}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Timeframe</div>
+          <div class="dossier-fact-value">${escapeHtml(caseItem.timeframe)}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Region</div>
+          <div class="dossier-fact-value">${escapeHtml(caseItem.region)}</div>
+        </div>
+        ${caseItem.original_estimate_usd != null ? `
+          <div>
+            <div class="dossier-fact-label">Original Estimate</div>
+            <div class="dossier-fact-value mono">${escapeHtml(formatUsdCompact(caseItem.original_estimate_usd))}</div>
+          </div>
+        ` : ''}
+        ${caseItem.recovered_usd != null ? `
+          <div>
+            <div class="dossier-fact-label">Verified Recovery</div>
+            <div class="dossier-fact-value mono" style="color:var(--tone-sage)">${escapeHtml(formatUsdCompact(caseItem.recovered_usd))}</div>
+          </div>
+        ` : ''}
+      </div>
+
+      <section class="dossier-section">
+        <h3>Dollar Basis &amp; Evidentiary Summary</h3>
+        <p><strong>Full Figure:</strong> ${escapeHtml(caseItem.amount_display)}</p>
+        <p><strong>Basis:</strong> ${escapeHtml(caseItem.amount_basis)}</p>
+        <p>${escapeHtml(caseItem.summary)}</p>
+      </section>
+
+      <section class="dossier-section">
+        <h3>Where the Money Went</h3>
+        ${recipientsHtml}
+      </section>
+
+      <section class="dossier-section">
+        <h3>Audit &amp; Oversight Findings</h3>
+        ${findingsHtml}
+      </section>
+
+      ${caseItem.agency_response ? `
+        <section class="dossier-section">
+          <h3>Agency &amp; Administration Response</h3>
+          <p>${escapeHtml(caseItem.agency_response)}</p>
+        </section>
+      ` : ''}
+
+      ${caseItem.reforms_status ? `
+        <section class="dossier-section">
+          <h3>Current Reforms &amp; Remediation Status</h3>
+          <p>${escapeHtml(caseItem.reforms_status)}</p>
+        </section>
+      ` : ''}
+
+      ${linkedEntities.length > 0 ? `
+        <section class="dossier-section">
+          <h3>Cross-Audit Entities Linked to This Case</h3>
+          <div class="dossier-crosslinks">
+            ${linkedEntities.map((ent) => `
+              <button type="button" class="btn-link-chip" data-open-entity="${escapeHtml(ent.id)}">
+                ${escapeHtml(ent.name)} (${escapeHtml(ent.type)})
+              </button>
+            `).join('')}
+          </div>
+        </section>
+      ` : ''}
+
+      <section class="dossier-section">
+        <h3>Primary Sources (${caseItem.sources?.length ?? 0})</h3>
+        ${renderSourcesList(caseItem.sources)}
+      </section>
+    `;
+
+    showModalWithContent(kickerHtml, caseItem.title, bodyHtml);
+  }
+
+  function openCorruptionCase(corrItem) {
+    if (!corrItem) return;
+    const isPending = corrItem.status_bucket === 'Pending Indictment';
+    const isFppc = corrItem.status_bucket === 'FPPC Civil Fine';
+    const toneClass = isPending ? 'tone-amber' : isFppc ? 'tone-ochre' : 'tone-crimson';
+
+    const kickerHtml = `
+      <span class="badge ${toneClass}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(corrItem.status_bucket)}</span>
+      <span class="badge badge-neutral">${escapeHtml(corrItem.party)}</span>
+      <span class="badge badge-neutral mono">${escapeHtml(corrItem.id)}</span>
+    `;
+
+    const linkedEntities = dataset.entity_directory.filter((ent) =>
+      Array.isArray(ent.corruption_ids) && ent.corruption_ids.includes(corrItem.id)
+    );
+
+    const bodyHtml = `
+      ${isPending ? `
+        <div class="presumption-notice">
+          <strong>Presumption of Innocence:</strong> An indictment or criminal complaint is an accusation only. All defendants in pending proceedings are presumed innocent unless and until proven guilty in a court of law.
+        </div>
+      ` : ''}
+
+      <div class="dossier-facts-grid">
+        <div>
+          <div class="dossier-fact-label">Role / Office</div>
+          <div class="dossier-fact-value">${escapeHtml(corrItem.role)}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Jurisdiction</div>
+          <div class="dossier-fact-value">${escapeHtml(corrItem.jurisdiction)}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Key Date</div>
+          <div class="dossier-fact-value mono">${escapeHtml(corrItem.date)}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Amount Involved</div>
+          <div class="dossier-fact-value mono">${escapeHtml(corrItem.amount_usd ? formatUsdCompact(corrItem.amount_usd) : 'See breakdown')}</div>
+        </div>
+      </div>
+
+      <section class="dossier-section">
+        <h3>Legal Status &amp; Dollar Scope</h3>
+        <p><strong>Disposition:</strong> ${escapeHtml(corrItem.legal_status)}</p>
+        <p><strong>Amount Detail:</strong> ${escapeHtml(corrItem.amount_display)}</p>
+        <p>${escapeHtml(corrItem.summary)}</p>
+      </section>
+
+      ${corrItem.money_flow ? `
+        <section class="dossier-section">
+          <h3>Traced Payment Chain</h3>
+          ${renderMoneyFlowSteps(corrItem.money_flow)}
+        </section>
+      ` : ''}
+
+      ${linkedEntities.length > 0 ? `
+        <section class="dossier-section">
+          <h3>Linked Directory Profiles</h3>
+          <div class="dossier-crosslinks">
+            ${linkedEntities.map((ent) => `
+              <button type="button" class="btn-link-chip" data-open-entity="${escapeHtml(ent.id)}">${escapeHtml(ent.name)}</button>
+            `).join('')}
+          </div>
+        </section>
+      ` : ''}
+
+      <section class="dossier-section">
+        <h3>Primary Legal &amp; Enforcement Sources (${corrItem.sources?.length ?? 0})</h3>
+        ${renderSourcesList(corrItem.sources)}
+      </section>
+    `;
+
+    showModalWithContent(kickerHtml, corrItem.name, bodyHtml);
+  }
+
+  function openEntity(entity) {
+    if (!entity) return;
+    const typeTone = {
+      'Public Agency': 'tone-cobalt',
+      'Private Contractor': 'tone-ochre',
+      'Interest Group & Utility': 'tone-teal',
+      'Corruption / Fraud Defendant': 'tone-crimson',
+    }[entity.type] || 'tone-slate';
+
+    const kickerHtml = `
+      <span class="badge ${typeTone}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(entity.type)}</span>
+      <span class="badge badge-neutral">Cross-Audit Entity Profile</span>
+    `;
+
+    const linkedCases = (entity.case_ids || [])
+      .map((id) => lookups.casesById.get(id))
+      .filter(Boolean);
+    const linkedCorr = (entity.corruption_ids || [])
+      .map((id) => lookups.corruptionById.get(id))
+      .filter(Boolean);
+
+    const bodyHtml = `
+      <section class="dossier-section">
+        <h3>Institutional Role</h3>
+        <p>${escapeHtml(entity.role)}</p>
+      </section>
+
+      <section class="dossier-section">
+        <h3>Public Spending, Contracts &amp; Audit Exposure</h3>
+        <p>${escapeHtml(entity.exposure_spend_note)}</p>
+      </section>
+
+      ${entity.political_activity_note ? `
+        <section class="dossier-section">
+          <h3>Political &amp; Regulatory Footprint (Strictly Separated)</h3>
+          <p>${escapeHtml(entity.political_activity_note)}</p>
+        </section>
+      ` : ''}
+
+      ${linkedCases.length > 0 ? `
+        <section class="dossier-section">
+          <h3>Linked Audit Cases (${linkedCases.length})</h3>
+          <div class="dossier-recipient-list">
+            ${linkedCases.map((c) => {
+              const tax = lookups.taxonomyMap.get(c.taxonomy_id);
+              return `
+                <div class="dossier-recipient">
+                  <div class="dossier-recipient-head">
+                    <span class="dossier-recipient-name">${escapeHtml(c.title)}</span>
+                    <span class="badge tone-${escapeHtml(tax?.color_key || 'slate')}">${escapeHtml(tax?.short_label || c.severity_label)}</span>
+                  </div>
+                  <p class="dossier-recipient-amount">${escapeHtml(c.amount_display)}</p>
+                  <div style="margin-top:0.5rem">
+                    <button type="button" class="btn-link-chip" data-open-case="${escapeHtml(c.id)}">Open Case Dossier →</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      ` : ''}
+
+      ${linkedCorr.length > 0 ? `
+        <section class="dossier-section">
+          <h3>Linked Legal / Corruption Proceedings (${linkedCorr.length})</h3>
+          <div class="dossier-recipient-list">
+            ${linkedCorr.map((cc) => `
+              <div class="dossier-recipient">
+                <div class="dossier-recipient-head">
+                  <span class="dossier-recipient-name">${escapeHtml(cc.name)}</span>
+                  <span class="badge tone-crimson">${escapeHtml(cc.status_bucket)}</span>
+                </div>
+                <p>${escapeHtml(cc.amount_display)}</p>
+                <div style="margin-top:0.5rem">
+                  <button type="button" class="btn-link-chip" data-open-corruption="${escapeHtml(cc.id)}">Open Legal Dossier →</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      ` : ''}
+    `;
+
+    showModalWithContent(kickerHtml, entity.name, bodyHtml);
+  }
+
+  function openSankeyDetail(kind, item, view) {
+    if (!item) return;
+    const colorKey = item.color_key || lookups.taxonomyMap.get(item.taxonomy_id)?.color_key || 'cobalt';
+    const kickerHtml = `
+      <span class="badge tone-${escapeHtml(colorKey)}"><span class="badge-dot" aria-hidden="true"></span>${kind === 'node' ? 'Flow Node' : 'Flow Ribbon'}</span>
+      <span class="badge badge-neutral">${escapeHtml(view?.title || 'Money Flow')}</span>
+    `;
+
+    const linkedCases = (item.case_ids || [])
+      .map((id) => lookups.casesById.get(id))
+      .filter(Boolean);
+    const linkedCorr = (item.case_ids || [])
+      .map((id) => lookups.corruptionById.get(id))
+      .filter(Boolean);
+
+    const bodyHtml = `
+      <div class="dossier-facts-grid">
+        <div>
+          <div class="dossier-fact-label">Displayed Flow</div>
+          <div class="dossier-fact-value mono">${escapeHtml(item.display_value || formatUsdCompact((item.value_m || 0) * 1e6))}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Exact Diagram Value</div>
+          <div class="dossier-fact-value mono">$${Number(item.value_m || 0).toLocaleString('en-US')}M</div>
+        </div>
+        ${item.sublabel ? `
+          <div>
+            <div class="dossier-fact-label">Context</div>
+            <div class="dossier-fact-value">${escapeHtml(item.sublabel)}</div>
+          </div>
+        ` : ''}
+      </div>
+
+      <section class="dossier-section">
+        <h3>Flow Explanation</h3>
+        <p>${escapeHtml(item.description || item.note || 'Flow component in the conserved diagram.')}</p>
+        ${view?.unit_note ? `<p class="mono-meta">${escapeHtml(view.unit_note)}</p>` : ''}
+      </section>
+
+      ${linkedCases.length > 0 ? `
+        <section class="dossier-section">
+          <h3>Inspect Linked Audit Case Dossiers (${linkedCases.length})</h3>
+          <div class="dossier-recipient-list">
+            ${linkedCases.map((c) => {
+              const tax = lookups.taxonomyMap.get(c.taxonomy_id);
+              return `
+                <div class="dossier-recipient">
+                  <div class="dossier-recipient-head">
+                    <span class="dossier-recipient-name">${escapeHtml(c.title)}</span>
+                    <span class="badge tone-${escapeHtml(tax?.color_key || 'slate')}">${escapeHtml(tax?.short_label || c.severity_label)}</span>
+                  </div>
+                  <p class="dossier-recipient-amount">${escapeHtml(c.amount_display)}</p>
+                  <div style="margin-top:0.5rem">
+                    <button type="button" class="btn-link-chip" data-open-case="${escapeHtml(c.id)}">Open Full Case Dossier →</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      ` : ''}
+
+      ${linkedCorr.length > 0 ? `
+        <section class="dossier-section">
+          <h3>Inspect Linked Corruption Dossiers (${linkedCorr.length})</h3>
+          <div class="dossier-crosslinks">
+            ${linkedCorr.map((cc) => `
+              <button type="button" class="btn-link-chip" data-open-corruption="${escapeHtml(cc.id)}">${escapeHtml(cc.name)} (${escapeHtml(cc.status_bucket)})</button>
+            `).join('')}
+          </div>
+        </section>
+      ` : ''}
+    `;
+
+    showModalWithContent(kickerHtml, item.label || 'Flow Detail', bodyHtml);
+  }
+
+  function openSpender(spender) {
+    if (!spender) return;
+    const kickerHtml = `
+      <span class="badge tone-teal"><span class="badge-dot" aria-hidden="true"></span>Legal Lobbying Spend</span>
+      <span class="badge badge-neutral">${escapeHtml(spender.sector)}</span>
+    `;
+
+    const bodyHtml = `
+      <div class="framing-banner tone-teal" style="margin-bottom:0">
+        <strong>Lawful Political Activity:</strong> Registered lobbying disclosures filed with the California Secretary of State (CAL-ACCESS) represent constitutionally protected advocacy—not criminal fraud or bribery.
+      </div>
+      <div class="dossier-facts-grid">
+        <div>
+          <div class="dossier-fact-label">Reported Spend</div>
+          <div class="dossier-fact-value mono">${escapeHtml(formatUsdCompact(spender.amount_usd))}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Session / Period</div>
+          <div class="dossier-fact-value">${escapeHtml(spender.session_period)}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Sector</div>
+          <div class="dossier-fact-value">${escapeHtml(spender.sector)}</div>
+        </div>
+      </div>
+      <section class="dossier-section">
+        <h3>Public Budget &amp; Regulatory Nexus</h3>
+        <p><strong>Disclosure Detail:</strong> ${escapeHtml(spender.amount_display)}</p>
+        <p>${escapeHtml(spender.public_budget_nexus)}</p>
+      </section>
+      <section class="dossier-section">
+        <h3>Primary Sources (${spender.sources?.length ?? 0})</h3>
+        ${renderSourcesList(spender.sources)}
+      </section>
+    `;
+
+    showModalWithContent(kickerHtml, spender.entity, bodyHtml);
+  }
+
+  function openMeasure(measure) {
+    if (!measure) return;
+    const passed = measure.outcome_bucket === 'Passed';
+    const kickerHtml = `
+      <span class="badge tone-teal"><span class="badge-dot" aria-hidden="true"></span>Ballot Measure Campaign</span>
+      <span class="badge ${passed ? 'tone-sage' : 'tone-slate'}">${escapeHtml(measure.outcome_bucket)}</span>
+    `;
+
+    const bodyHtml = `
+      <div class="dossier-facts-grid">
+        <div>
+          <div class="dossier-fact-label">Total Reported Spending</div>
+          <div class="dossier-fact-value mono">${escapeHtml(formatUsdCompact(measure.total_spent_usd))}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Election Date</div>
+          <div class="dossier-fact-value mono">${escapeHtml(measure.election_date)}</div>
+        </div>
+        <div>
+          <div class="dossier-fact-label">Outcome</div>
+          <div class="dossier-fact-value">${escapeHtml(measure.outcome)}</div>
+        </div>
+      </div>
+      <section class="dossier-section">
+        <h3>Policy Issue &amp; Spending Total</h3>
+        <p><strong>Topic:</strong> ${escapeHtml(measure.topic)}</p>
+        <p><strong>Spending Breakdown:</strong> ${escapeHtml(measure.total_spent_display)}</p>
+      </section>
+      ${Array.isArray(measure.top_funders) && measure.top_funders.length > 0 ? `
+        <section class="dossier-section">
+          <h3>Top Campaign Funders</h3>
+          <ul class="editorial-list">${measure.top_funders.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
+        </section>
+      ` : ''}
+      <section class="dossier-section">
+        <h3>Primary Sources (${measure.sources?.length ?? 0})</h3>
+        ${renderSourcesList(measure.sources)}
+      </section>
+    `;
+
+    showModalWithContent(kickerHtml, measure.proposition, bodyHtml);
+  }
+
+  return {
+    openCase,
+    openCorruptionCase,
+    openEntity,
+    openSankeyDetail,
+    openSpender,
+    openMeasure,
+  };
+}

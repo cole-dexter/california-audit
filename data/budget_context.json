@@ -1,0 +1,784 @@
+{
+  "metadata": {
+    "title": "California State Budget Context, Oversight Ecosystem, and Accountability Reforms",
+    "as_of_date": "2026-12-23",
+    "fiscal_years_covered": "FY 2019-20 through FY 2026-27 (Enacted) with FY 2027-28 to FY 2029-30 LAO Outlook",
+    "currency": "USD",
+    "units_note": "Dollar figures in billions unless explicitly labeled _millions or _dollars",
+    "primary_sources": [
+      "California Department of Finance (DOF), eBudget Enacted Budget Overviews & Schedule 9 (FY 2019-20 through FY 2026-27)",
+      "California Legislative Analyst's Office (LAO), Annual California Spending Plan Overviews (Reports 4448, 4616, 4788, 4922, 5079, 5197) and 2027-28 Fiscal Outlook (Report 5214, Nov 2026)",
+      "California State Auditor (CSA), State High-Risk Audit Program (Report 2025-601, Dec 2025), Late Financial Reporting (2025-602, Jul 2026), Dams & Levees (2025-603, Oct 2026), Medi-Cal Provider Payments (2025-605, Oct 2026), FI$Cal (2026-039, Dec 2026), Whistleblower Investigations (I2025-1, Dec 2025)"
+    ]
+  },
+  "macro_context": {
+    "gdp_2024_trillions": 4.10,
+    "gdp_2025_trillions": 4.50,
+    "global_economy_rank": 4,
+    "global_economy_note": "Surpassed Japan ($4.02T) in 2024 nominal GDP per BEA/IMF (announced April 2025) and remained world's 4th-largest economy behind U.S., China, and Germany after crossing $4.5T in 2025 (BEA Oct 2026).",
+    "population": {
+      "july_2024": 39367765,
+      "july_2025": 39349413,
+      "july_2026": 39234686,
+      "yoy_change_2025_2026": -114727,
+      "yoy_pct_change_2025_2026": -0.29,
+      "components_2025_2026": {
+        "natural_increase": 107704,
+        "net_international_migration": 18984,
+        "net_domestic_migration": -241415
+      },
+      "source": "California Department of Finance, E-2 Population Estimates (released Dec 17, 2026)"
+    },
+    "governance_fragmentation": {
+      "counties": 58,
+      "cities": 482,
+      "special_districts_total_approx": 3000,
+      "independent_special_districts_approx": 2000,
+      "k12_school_districts_approx": 1000,
+      "community_college_districts": 72,
+      "continuums_of_care_homelessness": 44,
+      "state_agencies_on_fiscal_approx": 150,
+      "state_agencies_deferred_from_fiscal": 8
+    },
+    "per_capita_and_gdp_ratios": {
+      "fy2024_25_enacted": {
+        "general_fund_per_capita_dollars": 5372,
+        "total_state_funds_per_capita_dollars": 7567,
+        "all_funds_incl_federal_per_capita_dollars": 11459,
+        "state_funds_pct_of_2024_gdp": 7.27,
+        "all_funds_pct_of_2024_gdp": 11.00
+      },
+      "fy2025_26_enacted": {
+        "general_fund_per_capita_dollars": 5804,
+        "total_state_funds_per_capita_dollars": 8160,
+        "all_funds_incl_federal_per_capita_dollars": 12368,
+        "state_funds_pct_of_2025_gdp": 7.14,
+        "all_funds_pct_of_2025_gdp": 10.82
+      },
+      "fy2026_27_enacted": {
+        "general_fund_per_capita_dollars": 6410,
+        "total_state_funds_per_capita_dollars": 8964,
+        "all_funds_incl_federal_per_capita_dollars": 12935,
+        "state_funds_pct_of_2025_gdp": 7.82,
+        "all_funds_pct_of_2025_gdp": 11.28
+      }
+    },
+    "scale_benchmarks": {
+      "one_pct_of_fy2025_26_general_fund_billions": 2.28,
+      "one_pct_of_fy2025_26_all_funds_billions": 4.87,
+      "one_pct_of_fy2026_27_all_funds_billions": 5.08,
+      "medi_cal_annual_all_funds_fy2026_27_billions": 220.0,
+      "edd_pandemic_fraud_low_pct_of_fy2025_26_gf": 8.8,
+      "edd_pandemic_fraud_high_pct_of_fy2025_26_gf": 14.3,
+      "homelessness_5yr_24b_pct_of_one_yr_fy2025_26_gf": 10.5
+    }
+  },
+  "historical_budgets": [
+    {
+      "fiscal_year": "2019-20",
+      "enacted_date": "2019-06-27",
+      "general_fund_billions": 147.8,
+      "special_funds_billions": 61.1,
+      "bond_funds_billions": 5.9,
+      "total_state_funds_billions": 214.8,
+      "federal_funds_billions": 149.0,
+      "total_all_funds_billions": 363.8,
+      "gf_revenues_before_bsa_billions": 146.0,
+      "bsa_transfer_billions": -2.2,
+      "ending_bsa_reserve_billions": 17.4,
+      "fiscal_position": "Surplus (~$21.5B pre-pandemic)",
+      "surplus_or_deficit_billions": 21.5,
+      "notes": "Pre-COVID baseline; federal funds reflect revised 2019-20 LAO Spending Plan figure."
+    },
+    {
+      "fiscal_year": "2020-21",
+      "enacted_date": "2020-06-26",
+      "general_fund_billions": 133.9,
+      "special_funds_billions": 62.1,
+      "bond_funds_billions": 6.1,
+      "total_state_funds_billions": 202.1,
+      "federal_funds_billions": 277.2,
+      "total_all_funds_billions": 479.3,
+      "gf_revenues_before_bsa_billions": 129.4,
+      "bsa_transfer_billions": 8.3,
+      "ending_bsa_reserve_billions": 12.3,
+      "fiscal_position": "Deficit (-$54.3B COVID shock projected)",
+      "surplus_or_deficit_billions": -54.3,
+      "notes": "Closed $54.3B COVID-19 shortfall via $8.3B BSA withdrawal, deferrals, and federal aid; federal funds surged to $277.2B (revised) due to CARES Act/UI."
+    },
+    {
+      "fiscal_year": "2021-22",
+      "enacted_date": "2021-06-28",
+      "general_fund_billions": 196.4,
+      "special_funds_billions": 61.2,
+      "bond_funds_billions": 4.9,
+      "total_state_funds_billions": 262.6,
+      "federal_funds_billions": 193.0,
+      "total_all_funds_billions": 455.6,
+      "gf_revenues_before_bsa_billions": 178.8,
+      "bsa_transfer_billions": -3.4,
+      "ending_bsa_reserve_billions": 15.8,
+      "fiscal_position": "Surplus (+$75.6B operating surplus)",
+      "surplus_or_deficit_billions": 75.6,
+      "notes": "Capital gains surged to a record $349B (11.6% of CA personal income); revised 2021-22 federal spending reached $318.9B incl. ARPA."
+    },
+    {
+      "fiscal_year": "2022-23",
+      "enacted_date": "2022-06-30",
+      "general_fund_billions": 234.4,
+      "special_funds_billions": 69.1,
+      "bond_funds_billions": 4.4,
+      "total_state_funds_billions": 307.9,
+      "federal_funds_billions": 143.6,
+      "total_all_funds_billions": 451.5,
+      "gf_revenues_before_bsa_billions": 222.7,
+      "bsa_transfer_billions": -3.0,
+      "ending_bsa_reserve_billions": 23.3,
+      "fiscal_position": "Historic Surplus (+$97.5B total / +$55B GF discretionary)",
+      "surplus_or_deficit_billions": 97.5,
+      "notes": "Peak surplus ($97.5B May Revision headline; LAO scored $55B overall GF surplus + $33.8B Prop 98 surplus); BSA hit 10% constitutional cap; $9.5B Middle Class Tax Refund and major multi-year expansions enacted."
+    },
+    {
+      "fiscal_year": "2023-24",
+      "enacted_date": "2023-06-27",
+      "general_fund_billions": 225.9,
+      "special_funds_billions": 82.0,
+      "bond_funds_billions": 2.9,
+      "total_state_funds_billions": 310.8,
+      "federal_funds_billions": 143.9,
+      "total_all_funds_billions": 454.7,
+      "gf_revenues_before_bsa_billions": 208.7,
+      "bsa_transfer_billions": 0.0,
+      "ending_bsa_reserve_billions": 22.3,
+      "fiscal_position": "Deficit (-$26.5B LAO / -$31.5B DOF)",
+      "surplus_or_deficit_billions": -31.5,
+      "notes": "Abrupt swing to deficit as capital gains fell from 11.6% to 5.2% of personal income; solved via $13B spending reductions/delays, $10B cost shifts, and $3.6B MCO tax without drawing BSA; IRS storm filing extension masked deeper 2023 revenue drop."
+    },
+    {
+      "fiscal_year": "2024-25",
+      "enacted_date": "2024-06-29",
+      "general_fund_billions": 211.5,
+      "special_funds_billions": 84.0,
+      "bond_funds_billions": 2.4,
+      "total_state_funds_billions": 297.9,
+      "federal_funds_billions": 153.2,
+      "total_all_funds_billions": 451.1,
+      "gf_revenues_before_bsa_billions": 207.2,
+      "bsa_transfer_billions": 4.9,
+      "ending_bsa_reserve_billions": 17.6,
+      "fiscal_position": "Deficit (-$46.8B DOF / -$55.0B LAO post-early-action / -$68B to -$71B pre-action)",
+      "surplus_or_deficit_billions": -55.0,
+      "notes": "Two-year budget deal enacted $71B in combined April/June solutions (only ~8% ongoing per SRFO); withdrew $4.9B BSA, $900M Safety Net Reserve, and $8.2B Prop 98 reserve; suspended business NOLs & capped tax credits ($6B); enacted 7.95% ops cut & 10,000 vacancy sweep (later revised down)."
+    },
+    {
+      "fiscal_year": "2025-26",
+      "enacted_date": "2025-06-27",
+      "general_fund_billions": 228.4,
+      "special_funds_billions": 88.8,
+      "bond_funds_billions": 3.9,
+      "total_state_funds_billions": 321.1,
+      "federal_funds_billions": 165.6,
+      "total_all_funds_billions": 486.7,
+      "gf_revenues_before_bsa_billions": 208.6,
+      "bsa_transfer_billions": 7.1,
+      "ending_bsa_reserve_billions": 11.2,
+      "fiscal_position": "Deficit (-$11.8B DOF / -$15.0B LAO new shortfall + $7.1B planned BSA draw)",
+      "surplus_or_deficit_billions": -15.0,
+      "notes": "GF spending rose +$16.9B over 2024-25 enacted (+22% in HHS alone) driven by Medi-Cal expansion overruns; closed $15B LAO shortfall heavily via internal borrowing ($7.4B-$7.8B), $7.1B BSA withdrawal (leaving $11.2B), fund shifts, and Medi-Cal enrollment freeze for undocumented adults starting Jan 2026."
+    },
+    {
+      "fiscal_year": "2026-27",
+      "enacted_date": "2026-06-29",
+      "general_fund_billions": 251.5,
+      "special_funds_billions": 95.1,
+      "bond_funds_billions": 5.1,
+      "total_state_funds_billions": 351.7,
+      "federal_funds_billions": 155.8,
+      "total_all_funds_billions": 507.5,
+      "gf_revenues_before_bsa_billions": 236.7,
+      "bsa_transfer_billions": -3.6,
+      "ending_bsa_reserve_billions": 14.3,
+      "fiscal_position": "Deficit (-$14.6B LAO budget problem despite +$42B AI/equity revenue surge)",
+      "surplus_or_deficit_billions": -14.6,
+      "notes": "AI-fueled stock market surge lifted 3-year revenues >$42B, enabling $3.6B BSA deposit + $6.4B Temporary Surplus Holding Account; however, LAO (Report 5197) still identified a $14.6B budget problem solved with $8.4B cost shifts & $5.3B reductions, and projects -$2B shortfall in 2027-28 and >$15B+/yr structural deficits from 2028-29 (Report 5214, Nov 2026)."
+    }
+  ],
+  "outyear_fiscal_outlook": {
+    "source": "LAO, The 2027-28 Budget: California's Fiscal Outlook (Report 5214, Nov 18, 2026)",
+    "fy2027_28_projected_deficit_billions": -2.0,
+    "fy2027_28_solutions_needed_for_4b_sfeu_billions": 6.0,
+    "fy2028_29_onward_annual_structural_deficits_billions": "15.0+ annually (narrowed from ~$35B projected in Nov 2025 due to AI stock surge and 2026 ongoing cuts, but structural imbalance remains unresolved)",
+    "key_downside_risks": [
+      "AI/equity market correction: PIT collections heavily exposed to capital gains and stock-based compensation",
+      "Federal H.R. 1 / OBBBA cost shifts: up to $2.5B/yr in CalFresh SNAP benefit & admin costs starting FFY 2027-28 unless payment error rate drops below 10%/6%",
+      "Expiration of one-time solutions (state employee personal leave offsets ending 2027-28, >$1B ongoing raises) and scheduled repayment of internal loans/Prop 98 deferrals",
+      "Above-average program cost growth in CalFIRE (~10%/yr) and Health & Human Services"
+    ]
+  },
+  "spending_by_category_5area_general_fund": [
+    {
+      "fiscal_year": "2019-20",
+      "k12_education_billions": 58.3,
+      "health_and_human_services_billions": 41.9,
+      "higher_education_billions": 17.5,
+      "corrections_and_rehabilitation_billions": 12.8,
+      "other_billions": 17.2,
+      "total_general_fund_billions": 147.8
+    },
+    {
+      "fiscal_year": "2020-21",
+      "k12_education_billions": 48.1,
+      "health_and_human_services_billions": 44.8,
+      "higher_education_billions": 15.8,
+      "corrections_and_rehabilitation_billions": 13.4,
+      "other_billions": 11.9,
+      "total_general_fund_billions": 133.9
+    },
+    {
+      "fiscal_year": "2021-22",
+      "k12_education_billions": 65.5,
+      "health_and_human_services_billions": 57.5,
+      "higher_education_billions": 21.2,
+      "corrections_and_rehabilitation_billions": 13.9,
+      "other_billions": 38.3,
+      "total_general_fund_billions": 196.4
+    },
+    {
+      "fiscal_year": "2022-23",
+      "k12_education_billions": 78.4,
+      "health_and_human_services_billions": 68.0,
+      "higher_education_billions": 23.6,
+      "corrections_and_rehabilitation_billions": 14.7,
+      "other_billions": 49.5,
+      "total_general_fund_billions": 234.4
+    },
+    {
+      "fiscal_year": "2023-24",
+      "k12_education_billions": 79.3,
+      "health_and_human_services_billions": 74.0,
+      "higher_education_billions": 22.7,
+      "corrections_and_rehabilitation_billions": 14.8,
+      "other_billions": 35.2,
+      "total_general_fund_billions": 225.9
+    },
+    {
+      "fiscal_year": "2024-25",
+      "k12_education_billions": 81.5,
+      "health_and_human_services_billions": 71.7,
+      "higher_education_billions": 23.5,
+      "corrections_and_rehabilitation_billions": 14.2,
+      "other_billions": 20.7,
+      "total_general_fund_billions": 211.5
+    },
+    {
+      "fiscal_year": "2025-26",
+      "k12_education_billions": 80.5,
+      "health_and_human_services_billions": 87.4,
+      "higher_education_billions": 22.7,
+      "corrections_and_rehabilitation_billions": 13.4,
+      "other_billions": 24.3,
+      "total_general_fund_billions": 228.4
+    },
+    {
+      "fiscal_year": "2026-27",
+      "k12_education_billions": 91.1,
+      "health_and_human_services_billions": 93.7,
+      "higher_education_billions": 26.7,
+      "corrections_and_rehabilitation_billions": 14.4,
+      "other_billions": 25.6,
+      "total_general_fund_billions": 251.5
+    }
+  ],
+  "spending_by_agency_detailed_gf": {
+    "source": "California Department of Finance data (compiled via Senate Fiscal Office Enacted Budget Reports, June 2024 & June 2025) and eBudget 2025-26 Total State Funds",
+    "fy2024_25_enacted_total_millions": 211504,
+    "fy2025_26_enacted_total_millions": 228366,
+    "categories": [
+      {
+        "agency": "Health and Human Services",
+        "fy2024_25_gf_millions": 71193,
+        "fy2024_25_gf_share_pct": 33.7,
+        "fy2025_26_gf_millions": 86869,
+        "fy2025_26_gf_share_pct": 38.0,
+        "yoy_gf_change_millions": 15676,
+        "yoy_gf_change_pct": 22.0,
+        "fy2025_26_total_state_funds_billions": 132.9,
+        "notes": "Overtook K-12 as #1 GF category in FY 2025-26; accounts for 41.4% of Total State Funds ($132.9B) and ~$220B All Funds for Medi-Cal alone in FY 2026-27."
+      },
+      {
+        "agency": "TK-14 Education (Proposition 98)",
+        "fy2024_25_gf_millions": 82612,
+        "fy2024_25_gf_share_pct": 39.1,
+        "fy2025_26_gf_millions": 80738,
+        "fy2025_26_gf_share_pct": 35.4,
+        "yoy_gf_change_millions": -1875,
+        "yoy_gf_change_pct": -2.3,
+        "fy2025_26_total_state_funds_billions": null,
+        "notes": "Constitutional minimum guarantee met via GF + local property taxes ($115B total Prop 98 guarantee in 2025-26; $18,534 Prop 98 / $25,155 all-funds per pupil)."
+      },
+      {
+        "agency": "Higher Education (Non-Prop. 98)",
+        "fy2024_25_gf_millions": 20170,
+        "fy2024_25_gf_share_pct": 9.5,
+        "fy2025_26_gf_millions": 19134,
+        "fy2025_26_gf_share_pct": 8.4,
+        "yoy_gf_change_millions": -1036,
+        "yoy_gf_change_pct": -5.1,
+        "fy2025_26_total_state_funds_billions": null,
+        "notes": "UC, CSU, Student Aid Commission (Cal Grant & Middle Class Scholarship); 3% UC/CSU base cuts converted to deferrals + cash-flow loans."
+      },
+      {
+        "agency": "Corrections and Rehabilitation (CDCR)",
+        "fy2024_25_gf_millions": 13749,
+        "fy2024_25_gf_share_pct": 6.5,
+        "fy2025_26_gf_millions": 12994,
+        "fy2025_26_gf_share_pct": 5.7,
+        "yoy_gf_change_millions": -755,
+        "yoy_gf_change_pct": -5.5,
+        "fy2025_26_total_state_funds_billions": 17.5,
+        "notes": "Declining inmate population allowed deactivation of prisons/yards; includes $4.5B+ in special/realignment funds."
+      },
+      {
+        "agency": "General Government",
+        "fy2024_25_gf_millions": 821,
+        "fy2024_25_gf_share_pct": 0.4,
+        "fy2025_26_gf_millions": 6715,
+        "fy2025_26_gf_share_pct": 2.9,
+        "yoy_gf_change_millions": 5894,
+        "yoy_gf_change_pct": 717.9,
+        "fy2025_26_total_state_funds_billions": 14.2,
+        "notes": "Includes statewide unallocated adjustments, tax relief, CPUC, CDFA, Veterans Affairs, FPPC, and State Auditor; 2024-25 netted large unallocated 7.95% ops/vacancy reductions."
+      },
+      {
+        "agency": "Debt Service (GO Bonds)",
+        "fy2024_25_gf_millions": 5856,
+        "fy2024_25_gf_share_pct": 2.8,
+        "fy2025_26_gf_millions": 5992,
+        "fy2025_26_gf_share_pct": 2.6,
+        "yoy_gf_change_millions": 136,
+        "yoy_gf_change_pct": 2.3,
+        "fy2025_26_total_state_funds_billions": null,
+        "notes": "General Fund debt service on voter-approved General Obligation bonds."
+      },
+      {
+        "agency": "Legislative and Executive",
+        "fy2024_25_gf_millions": 4367,
+        "fy2024_25_gf_share_pct": 2.1,
+        "fy2025_26_gf_millions": 4794,
+        "fy2025_26_gf_share_pct": 2.1,
+        "yoy_gf_change_millions": 427,
+        "yoy_gf_change_pct": 9.8,
+        "fy2025_26_total_state_funds_billions": 13.3,
+        "notes": "Includes Legislature, Governor's Office, Cal OES, DOJ, SCO, SOS, Treasurer, OIG (CDCR); Total State Funds figure reflects Schedule 9 LJE incl. Judicial ($13.29B)."
+      },
+      {
+        "agency": "Judicial Branch / Courts",
+        "fy2024_25_gf_millions": 3222,
+        "fy2024_25_gf_share_pct": 1.5,
+        "fy2025_26_gf_millions": 3318,
+        "fy2025_26_gf_share_pct": 1.5,
+        "yoy_gf_change_millions": 97,
+        "yoy_gf_change_pct": 3.0,
+        "fy2025_26_total_state_funds_billions": 5.3,
+        "notes": "Trial courts, Courts of Appeal, Supreme Court, Judicial Council ($5.34B Total State Funds per Schedule 9)."
+      },
+      {
+        "agency": "Natural Resources",
+        "fy2024_25_gf_millions": 3786,
+        "fy2024_25_gf_share_pct": 1.8,
+        "fy2025_26_gf_millions": 2690,
+        "fy2025_26_gf_share_pct": 1.2,
+        "yoy_gf_change_millions": -1096,
+        "yoy_gf_change_pct": -28.9,
+        "fy2025_26_total_state_funds_billions": 8.0,
+        "notes": "CalFIRE, DWR, State Parks, Energy Commission; GF drop reflects >$1B CalFIRE shift to GGRF (Cap-and-Invest) and $3.3B front-loading of Prop 4 climate bond."
+      },
+      {
+        "agency": "Government Operations",
+        "fy2024_25_gf_millions": 2467,
+        "fy2024_25_gf_share_pct": 1.2,
+        "fy2025_26_gf_millions": 2465,
+        "fy2025_26_gf_share_pct": 1.1,
+        "yoy_gf_change_millions": -2,
+        "yoy_gf_change_pct": -0.1,
+        "fy2025_26_total_state_funds_billions": null,
+        "notes": "CDT, DGS, FTB, CDTFA, CalHR, Dept. of FISCal."
+      },
+      {
+        "agency": "Labor and Workforce Development",
+        "fy2024_25_gf_millions": 949,
+        "fy2024_25_gf_share_pct": 0.4,
+        "fy2025_26_gf_millions": 958,
+        "fy2025_26_gf_share_pct": 0.4,
+        "yoy_gf_change_millions": 10,
+        "yoy_gf_change_pct": 1.1,
+        "fy2025_26_total_state_funds_billions": 2.2,
+        "notes": "EDD, DIR, ALRB; includes $643M GF interest payment on ~$21B federal UI loan in 2025-26 ($484M in 2024-25)."
+      },
+      {
+        "agency": "Business, Consumer Services, and Housing (BCSH)",
+        "fy2024_25_gf_millions": 1324,
+        "fy2024_25_gf_share_pct": 0.6,
+        "fy2025_26_gf_millions": 720,
+        "fy2025_26_gf_share_pct": 0.3,
+        "yoy_gf_change_millions": -604,
+        "yoy_gf_change_pct": -45.6,
+        "fy2025_26_total_state_funds_billions": 2.8,
+        "notes": "HCD, CalHFA, Cal ICH, DCA, DFPI, DRE, DCC; GF fell as HHAP Round 7 was deferred to 2026-27. Split in FY 2026-27 into Housing & Homelessness Agency ($2.24B state funds) and Business & Consumer Services ($1.33B state funds)."
+      },
+      {
+        "agency": "Capital Outlay",
+        "fy2024_25_gf_millions": 567,
+        "fy2024_25_gf_share_pct": 0.3,
+        "fy2025_26_gf_millions": 683,
+        "fy2025_26_gf_share_pct": 0.3,
+        "yoy_gf_change_millions": 116,
+        "yoy_gf_change_pct": 20.5,
+        "fy2025_26_total_state_funds_billions": null,
+        "notes": "General Fund capital outlay across agencies."
+      },
+      {
+        "agency": "Transportation",
+        "fy2024_25_gf_millions": 209,
+        "fy2024_25_gf_share_pct": 0.1,
+        "fy2025_26_gf_millions": 166,
+        "fy2025_26_gf_share_pct": 0.1,
+        "yoy_gf_change_millions": -43,
+        "yoy_gf_change_pct": -20.6,
+        "fy2025_26_total_state_funds_billions": 19.8,
+        "notes": "Overwhelmingly Special Fund financed via gas/diesel taxes (61.2 cpg gasoline / 46.6 cpg diesel in July 2025), DMV fees, and Cap-and-Invest ($17.1B Special Funds / $17.97B-$19.8B State Funds + $6.8B Federal in 2025-26). Includes Caltrans, CHP, DMV, and High-Speed Rail Authority."
+      },
+      {
+        "agency": "Environmental Protection (CalEPA)",
+        "fy2024_25_gf_millions": 214,
+        "fy2024_25_gf_share_pct": 0.1,
+        "fy2025_26_gf_millions": 132,
+        "fy2025_26_gf_share_pct": 0.1,
+        "yoy_gf_change_millions": -82,
+        "yoy_gf_change_pct": -38.3,
+        "fy2025_26_total_state_funds_billions": null,
+        "notes": "CARB, SWRCB, DTSC, CalRecycle; heavily financed via Special Funds and GGRF."
+      }
+    ]
+  },
+  "revenue_structure": {
+    "source": "California Department of Finance, eBudget Enacted Overviews (FY 2024-25, FY 2025-26, FY 2026-27)",
+    "years": [
+      {
+        "fiscal_year": "2024-25",
+        "personal_income_tax_billions": 116.6,
+        "personal_income_tax_pct": 56.3,
+        "corporation_tax_billions": 42.6,
+        "corporation_tax_pct": 20.6,
+        "sales_and_use_tax_billions": 34.0,
+        "sales_and_use_tax_pct": 16.4,
+        "other_revenues_billions": 14.1,
+        "other_revenues_pct": 6.8,
+        "total_gf_revenues_billions": 207.2
+      },
+      {
+        "fiscal_year": "2025-26",
+        "personal_income_tax_billions": 126.0,
+        "personal_income_tax_pct": 60.4,
+        "corporation_tax_billions": 35.6,
+        "corporation_tax_pct": 17.1,
+        "sales_and_use_tax_billions": 34.9,
+        "sales_and_use_tax_pct": 16.7,
+        "other_revenues_billions": 12.2,
+        "other_revenues_pct": 5.8,
+        "total_gf_revenues_billions": 208.6
+      },
+      {
+        "fiscal_year": "2026-27",
+        "personal_income_tax_billions": 145.6,
+        "personal_income_tax_pct": 61.5,
+        "corporation_tax_billions": 45.2,
+        "corporation_tax_pct": 19.1,
+        "sales_and_use_tax_billions": 35.6,
+        "sales_and_use_tax_pct": 15.0,
+        "other_revenues_billions": 10.3,
+        "other_revenues_pct": 4.4,
+        "total_gf_revenues_billions": 236.7
+      }
+    ],
+    "volatility_drivers": {
+      "top_1_pct_pit_share_approx_pct": "40-50%",
+      "capital_gains_realizations_2021_peak_billions": 349.0,
+      "capital_gains_share_of_personal_income_2021_pct": 11.6,
+      "capital_gains_share_of_personal_income_2022_pct": 5.2,
+      "capital_gains_share_of_personal_income_2023_est_pct": 4.5,
+      "big_three_growth_2019_20_to_2021_22_pct": 55.0,
+      "top_marginal_pit_rate_pct": 13.3,
+      "domestic_outmigration_annual_tax_loss_est_billions": 7.0
+    }
+  },
+  "state_high_risk_list": {
+    "source": "California State Auditor, Report 2025-601 (Dec 11, 2025) and subsequent 2026 High-Risk Updates (2025-602, 2025-603, 2025-605)",
+    "total_active_designations": 8,
+    "other_area_monitored_not_yet_designated": {
+      "area": "Accountability Over Homelessness Spending and Program Outcomes (Cal ICH)",
+      "status": "Under review / Not yet formally designated",
+      "reason": "State Auditor concluded in Dec 2025 (Report 2025-601) that formal designation was premature while new 2024 legislative reporting mandates (AB 799, AB 166) take effect, but expressed serious concern over Cal ICH's implementation."
+    },
+    "items": [
+      {
+        "agency_or_issue": "Department of Health Care Services (DHCS) — Medi-Cal Eligibility & Provider Payment Oversight",
+        "on_list_since": 2007,
+        "status_2026": "Retained & Expanded (Oct 2026, Report 2025-605)",
+        "key_metrics": "Medi-Cal covers >14M Californians (~$220B in FY 2026-27). County-state eligibility discrepancies remain near the level tied to $1.9B in questionable payments (2021). Oct 2026 assessment found >26,000 of 28,000 top-10% high-risk providers ($12B in FY 2024-25 billings) went uninvestigated; DHCS identified >$2B in overpayments (FY 2020-21 to 2024-25, $300M unrecovered); investigative staff per $1B fell 57% (1.69 in 2016 to 0.73 in 2026) despite $8.60-to-$1 ROI; $31M in ground-transport upcoding in FY 2024-25.",
+        "reports": ["2025-601", "2025-605", "2020-613"]
+      },
+      {
+        "agency_or_issue": "Information Security (Statewide / CDT)",
+        "on_list_since": 2013,
+        "status_2026": "Retained",
+        "key_metrics": "Despite expanded CDT audit capacity and Cal-Secure / Cal-Secure 2.0 (July 2026), reporting entities' cybersecurity maturity remains below state standard and many non-reporting entities fail to comply with security requirements.",
+        "reports": ["2025-601", "2022-114"]
+      },
+      {
+        "agency_or_issue": "Water Infrastructure and Availability (DWR / Cal OES)",
+        "on_list_since": 2013,
+        "status_2026": "Retained; Follow-Up Audit Issued (Oct 13, 2026, Report 2025-603)",
+        "key_metrics": "57 of 1,222 state-regulated dams rated poor or unsatisfactory (+73% since 2023); 726 high/extremely high hazard dams lack mandatory maintenance/decommissioning financial reserves; Cal OES has not approved Emergency Action Plans for 245 dams (199 high/extremely high hazard); two-thirds of inspected Central Valley levees in less-than-acceptable condition.",
+        "reports": ["2025-601", "2025-603"]
+      },
+      {
+        "agency_or_issue": "California Department of Technology (CDT) — State IT Project Oversight",
+        "on_list_since": 2015,
+        "status_2026": "Retained",
+        "key_metrics": "Protracted Project Approval Lifecycle (PAL) delays critical IT execution and impairs service delivery; CDT replacing PAL with Project Delivery Lifecycle (PDL) in July 2026 without proven outcomes yet.",
+        "reports": ["2025-601"]
+      },
+      {
+        "agency_or_issue": "State's Financial Reporting and Accountability (Late ACFR / FI$Cal Transition)",
+        "on_list_since": 2020,
+        "status_2026": "Retained; External KPMG Audit Issued (Jul 31, 2026, Report 2025-602) & FI$Cal Report (Dec 10, 2026, 2026-039)",
+        "key_metrics": "Chronic ACFR delays since FY 2017-18 (FY 2021-22 issued Mar 2024, FY 2022-23 Dec 2024, FY 2023-24 Sep 2025; EDD delayed 5-11 months). SCO migrated daily accounting book of record to FI$Cal in July 2026, 20 years after launch, but reconciliation bugs hit EDD/CDE/DDS/CCC, capital asset reporting remains manual, and 8 large agencies (incl. Caltrans, CDCR, DMV, DWR, CalSTRS) remain deferred until 2032.",
+        "reports": ["2025-601", "2025-602", "2026-039"]
+      },
+      {
+        "agency_or_issue": "State's Management of Federal COVID-19 Funds (DOF / Administering Agencies)",
+        "on_list_since": 2020,
+        "status_2026": "Retained",
+        "key_metrics": "Approximately $2B in federal COVID-19 awards remained unspent as of Dec 2025 at risk of expiration or noncompliance; 20 of 85 (nearly 24%) State Auditor recommendations across 11 prior COVID-19 audits remained unimplemented.",
+        "reports": ["2025-601"]
+      },
+      {
+        "agency_or_issue": "Employment Development Department (EDD) — UI Improper Payments, Service & Appeals",
+        "on_list_since": 2023,
+        "status_2026": "Retained",
+        "key_metrics": "~$1.5B in estimated improper UI payments in CY 2023-2024 (>10% federal threshold), including >$500M in fraud in 2024 alone; failed >50% of federal performance metrics in 2025; met federal first-payment timeliness standard in only 1 month since Jan 2013; >43% of denied UI claims overturned on appeal; <4% of appeals resolved within 30 days (vs. 60% federal standard).",
+        "reports": ["2025-601", "2020-128/628.1"]
+      },
+      {
+        "agency_or_issue": "California Department of Social Services (CDSS) — CalFresh (SNAP) Payment Error Rate",
+        "on_list_since": 2025,
+        "status_2026": "Newly Added (Dec 11, 2025, Report 2025-601)",
+        "key_metrics": "FFY 2024 CalFresh Payment Error Rate (PER) of 10.98%. Under federal H.R. 1 / OBBBA (July 2025), California faces 15% benefit cost-sharing (>$1.8B/yr) plus 75% admin share (>$600M/yr) — nearly $2.5B/yr in new state costs starting FFY 2028 unless PER drops below 10%/6%.",
+        "reports": ["2025-601"]
+      }
+    ]
+  },
+  "oversight_ecosystem": [
+    {
+      "entity": "California State Auditor (CSA)",
+      "branch_or_type": "Independent State Agency (Gov. Code §8543+)",
+      "leader_2026": "Grant Parks",
+      "annual_budget_approx_millions": 21.6,
+      "budget_note": "$21.6M GF state operations (+ reimbursements/special funds for total ~$40M+ budget)",
+      "core_mandate": "Performance audits (via JLAC), self-initiated State & Local High-Risk audits, annual FI$Cal monitoring, Whistleblower Protection Act investigations (2,636 cases reviewed Jan 2024–Oct 2025), SB 1452 recommendation tracking.",
+      "key_limitations": "Zero direct enforcement or sanction authority; agencies routinely leave recommendations unimplemented for years and stay on the High-Risk list for 10–19 years."
+    },
+    {
+      "entity": "Legislative Analyst's Office (LAO)",
+      "branch_or_type": "Nonpartisan Legislative Advisor (Est. 1941)",
+      "leader_2026": "Gabriel Petek",
+      "annual_budget_approx_millions": 12.0,
+      "budget_note": "Funded within Legislative budget (~50–60 professional fiscal/policy analysts)",
+      "core_mandate": "Independent revenue and budget forecasting, annual Fiscal Outlook & Spending Plan analyses, ballot proposition fiscal estimates, programmatic policy evaluations.",
+      "key_limitations": "Strictly advisory; no audit subpoena, investigative, or enforcement powers; budget proposals often diverge from LAO sustainability warnings."
+    },
+    {
+      "entity": "State Controller's Office (SCO)",
+      "branch_or_type": "Independently Elected Constitutional Officer",
+      "leader_2026": "Malia Cohen",
+      "annual_budget_approx_millions": 207.0,
+      "budget_note": "$207.0M Total State Funds in FY 2025-26 est. ($182.4M FY 2026-27 BA per Schedule 9)",
+      "core_mandate": "Chief Fiscal Officer; pre-audit and disbursement of state funds, statewide payroll, ACFR compilation, local government/agency financial audits, unclaimed property, board seats (CalPERS, CalSTRS, FTB).",
+      "key_limitations": "Chronically late ACFR issuance since FY 2017-18; overlapping/unclear GAAP authority with DOF (KPMG Report 2025-602); post-July 2026 FI$Cal reconciliation bugs and manual capital asset processes."
+    },
+    {
+      "entity": "Little Hoover Commission (LHC)",
+      "branch_or_type": "Independent Bipartisan Oversight Agency (13 members, Est. 1962)",
+      "leader_2026": "Commission Board (5 Gov., 4 Leg. citizen appointees + 4 legislators)",
+      "annual_budget_approx_millions": 1.6,
+      "budget_note": "Small independent commission under General Government",
+      "core_mandate": "Evaluates state organizational structure, executive reorganization plans (e.g., 2025 BCSH split), and systemic governance reforms (e.g., Report #298 IT Procurement, Oct 2026; Report #300 Future Challenges, Nov 2026).",
+      "key_limitations": "Advisory only; very small staff/budget limits audit depth."
+    },
+    {
+      "entity": "Fair Political Practices Commission (FPPC)",
+      "branch_or_type": "Independent 5-Member Commission (Prop 9, 1974)",
+      "leader_2026": "5-member bipartisan commission",
+      "annual_budget_approx_millions": 18.3,
+      "budget_note": "$18.3M GF state operations (FY 2025-26 Governor's Budget Summary)",
+      "core_mandate": "Administers and enforces the Political Reform Act (campaign finance, lobbying, Form 700 conflicts of interest, behested payments). Assessed $802,238 in fines in 2024.",
+      "key_limitations": "Jurisdiction limited to political ethics/campaign disclosures (not programmatic spending waste/fraud); legacy CAL-ACCESS disclosure platform delayed ~10 years before CARS rollout (late 2026)."
+    },
+    {
+      "entity": "Sector-Specific Inspectors General (CDCR OIG & HSR OIG)",
+      "branch_or_type": "Independent Statutory Offices",
+      "leader_2026": "Appointed Inspectors General",
+      "annual_budget_approx_millions": 52.4,
+      "budget_note": "CDCR OIG $48.1M GF (FY 2025-26 BA; $53.9M FY 2026-27) + High-Speed Rail OIG $4.3M SF (FY 2025-26 BA; $4.7M FY 2026-27)",
+      "core_mandate": "Dedicated real-time monitoring, audits, and investigations for state prisons (CDCR) and High-Speed Rail Authority (created 2022).",
+      "key_limitations": "Severe coverage gaps: no standalone Inspector General exists for Medi-Cal/DHCS ($220B/yr), EDD, or Homelessness/Housing despite being California's largest fiscal exposure areas."
+    },
+    {
+      "entity": "Federal Oversight Bodies (DOJ, DOL-OIG, HHS-OIG, CMS, USDA-FNS)",
+      "branch_or_type": "Federal Law Enforcement & Grant Oversight",
+      "leader_2026": "Federal Inspectors General & U.S. Attorneys",
+      "annual_budget_approx_millions": null,
+      "budget_note": "Oversees ~$156B–$175B/yr in federal pass-through funds flowing through California's budget",
+      "core_mandate": "Criminal fraud prosecution (COVID/EDD rings, Medicaid fraud), program integrity reviews (CMS/HHS-OIG), and federal payment-error financial penalties (USDA-FNS / OBBBA).",
+      "key_limitations": "Reactive post-hoc prosecution (recovers fraction of stolen funds); federal fiscal clawbacks/penalties ultimately hit California state taxpayers."
+    }
+  ],
+  "structural_root_causes": [
+    {
+      "id": "fragmented-governance",
+      "title": "Fragmented Multi-Tier Governance & Weak Local Accountability",
+      "summary": "Billions in state appropriations flow through 58 counties, 482 cities, ~3,000 special districts, ~1,000 school districts, and 44 Continuums of Care with inconsistent reporting, siloed eligibility systems, and minimal state clawback enforcement."
+    },
+    {
+      "id": "legacy-it-procurement",
+      "title": "Legacy IT Systems & Chronic Modernization Failures",
+      "summary": "Core state operations rely on decades-old mainframes while multi-billion-dollar replacements stall: FI$Cal took 20 years to reach daily book-of-record migration (with 8 major agencies deferred to 2032), CDT's PAL approval process remains High-Risk since 2015, and EDDNext exceeds $1.08B across core sub-projects."
+    },
+    {
+      "id": "emergency-controls-waived",
+      "title": "Emergency Spending Without Pre-Payment Verification Controls",
+      "summary": "During COVID-19, suspending cross-matches and identity verification at EDD and suspending Medi-Cal eligibility redeterminations unlocked tens of billions in improper payments and left $1.9B+ in county-state Medi-Cal eligibility discrepancies unresolved into 2025-26."
+    },
+    {
+      "id": "boom-bust-volatility",
+      "title": "Boom-Bust Revenue Volatility & Pro-Cyclical Expansions",
+      "summary": "Reliance on PIT (~60-62% of GF) and top-1% capital gains drove a $129B+ two-year fiscal swing (+$97.5B surplus in 2022 to -$31.5B/-$71B deficits in 2023-24). Windfalls funded ongoing expansions without performance gates, while downturns starved oversight units (DHCS fraud investigators per $1B fell 57%)."
+    },
+    {
+      "id": "toothless-oversight",
+      "title": "Advisory Oversight Without Enforcement Teeth",
+      "summary": "The State Auditor, LAO, and Little Hoover Commission cannot compel compliance or withhold appropriations. Agencies linger on the High-Risk list for up to 19 years (DHCS since 2007), and hundreds of audit recommendations remain unimplemented past statutory 1-year benchmarks."
+    }
+  ],
+  "reforms_tracker": [
+    {
+      "name": "AB 799 (Luz Rivas) & AB 166 (Budget Trailer) — Homelessness Accountability & Grant Transfer",
+      "year": 2024,
+      "domain": "Homelessness & Housing",
+      "status": "Enacted (Signed Sept 19, 2024, Ch. 263; AB 166 Ch. 48)",
+      "summary": "Requires Cal ICH to track homelessness spending and outcomes, mandates monthly HHAP and annual ERG outcome reporting, and shifts grant administration to HCD. Governor simultaneously vetoed AB 2903 (standardized agency-wide cost/outcome reporting).",
+      "assessment": "Partial progress. In Dec 2025 (Report 2025-601), State Auditor declined to add Cal ICH to High-Risk list yet as premature, but flagged ongoing implementation concerns; standardized cost-effectiveness tracking across all 30+ state programs remains incomplete."
+    },
+    {
+      "name": "Executive Order N-1-24 & May 2025 Model Encampment Ordinance + accountability.ca.gov",
+      "year": 2024,
+      "domain": "Homelessness & Housing",
+      "status": "Enacted (EO Jul 25, 2024; Model Ordinance May 12, 2025)",
+      "summary": "Post-Grants Pass directive ordering state agencies to clear dangerous encampments (>16,000 cleared on state right-of-way Jul 2021–May 2025), releasing model local ordinance paired with $3.3B Prop 1 funding and launching accountability.ca.gov dashboard.",
+      "assessment": "Increased visibility and encampment clearances, but local compliance remains uneven and homelessness accountability still lacks automatic statutory clawbacks across non-performing regions."
+    },
+    {
+      "name": "AB 130 & SB 131 (CEQA & Housing Infill Reform) + SB 7 (2024) + AB 1732 (2026)",
+      "year": 2025,
+      "domain": "Housing & Permitting",
+      "status": "Enacted (June 30, 2025 budget trailer bills; AB 1732 Sept 2026)",
+      "summary": "Historic statutory CEQA exemptions for qualifying urban infill housing, Housing Element rezoning, and essential infrastructure, paired with acutely low-income RHNA tiers (SB 7, 2024).",
+      "assessment": "Directly targets structural permitting delays that drive $600k–$1M+ subsidized housing unit costs; long-term production impact will materialize across 2026–2030 housing cycles."
+    },
+    {
+      "name": "California Housing and Homelessness Agency Reorganization (BCSH Split)",
+      "year": 2025,
+      "domain": "Homelessness & Governance",
+      "status": "Enacted (2025-26 Budget; operational FY 2026-27)",
+      "summary": "Splits BCSH into a standalone Housing and Homelessness Agency (Org 0516, $2.24B state funds in 2026-27) and Business and Consumer Services Agency ($1.33B state funds).",
+      "assessment": "Elevates cabinet-level focus, but critics and legislative analysts note it adds administrative overhead ($4M-$6M/yr) without consolidating homelessness programs housed in HHS/DHCS/CDSS/Caltrans."
+    },
+    {
+      "name": "EDDNext Modernization & Identity Verification Controls",
+      "year": 2024,
+      "domain": "Unemployment Insurance & IT",
+      "status": "In Progress (Multi-year through FY 2026-27+)",
+      "summary": "Over $1.08B across three core reportable IT projects (Integrated Claims Management $834.6M, Shared Customer Portal $144.4M, Document Management $106.2M) plus ID.me verification and fraud analytics.",
+      "assessment": "Insufficient to exit High-Risk status: Report 2025-601 found ~$1.5B in improper UI payments in CY 2023-24 (>$500M fraud in 2024), >43% appeal overturn rate, and persistent failure on federal timeliness standards."
+    },
+    {
+      "name": "CDSS Chip-and-Tap EBT Cards (CalFresh/CalWORKs)",
+      "year": 2025,
+      "domain": "Social Services Fraud Prevention",
+      "status": "Implemented (2025)",
+      "summary": "Statewide rollout of chip-and-tap EBT cards and security controls to combat electronic benefit skimming theft (which peaked at >$20M/month in early 2024).",
+      "assessment": "Clear operational win: reduced reported EBT benefit theft by ~83% by late 2025/early 2026. However, underlying CalFresh eligibility error rate (10.98%) triggered High-Risk designation in Dec 2025."
+    },
+    {
+      "name": "Proposition 2 (ACA 20) — Rainy Day Fund & Gann Limit Constitutional Reform",
+      "year": 2026,
+      "domain": "Fiscal Stabilization",
+      "status": "Enacted by Voters (Approved Nov 3, 2026)",
+      "summary": "Doubles BSA Rainy Day Fund cap from 10% to 20% of GF tax revenues, increases capital gains deposits (>10% weighted at 150%), extends 50/50 debt paydown to 2039-40, adds federal UI Trust Fund loans to eligible debts, and excludes BSA/TSHA deposits from the Gann Limit.",
+      "assessment": "Major structural fiscal reform directly addressing California's boom-bust volatility and $20B+ federal UI debt; effectiveness depends on disciplined legislative execution starting FY 2027-28."
+    },
+    {
+      "name": "FI$Cal Book of Record Migration & CDT Project Delivery Lifecycle (PDL)",
+      "year": 2026,
+      "domain": "Financial Reporting & IT Oversight",
+      "status": "Partially Implemented (July 2026 milestones; FI$Cal roadmap to 2032)",
+      "summary": "SCO migrated daily accounting book of record to FI$Cal on July 1, 2026 (first FI$Cal ACFR planned for FY 2026-27 in March 2028); CDT launched PDL to replace protracted PAL IT approval process.",
+      "assessment": "High execution risk remains: Report 2026-039 documented post-go-live reconciliation errors across major agencies, deferred manual capital-asset processes, and 8 deferred agencies (Caltrans, CDCR, DMV, DWR, CalSTRS) still off-system."
+    },
+    {
+      "name": "CAL-ACCESS Replacement System (CARS) & AB 808 (2025)",
+      "year": 2026,
+      "domain": "Campaign Finance & Lobbying Transparency",
+      "status": "In Rollout (Target Public Launch Nov 2026)",
+      "summary": "Replaces 1990s form-based CAL-ACCESS campaign finance and lobbying database with a fully electronic, data-driven portal mandated by SB 1349 (2016).",
+      "assessment": "Overdue 10-year modernization; once certified, eliminates paper filings and unlocks statutory disclosure reforms tied to CARS certification."
+    },
+    {
+      "name": "Medi-Cal Program Integrity & Cost-Containment Measures (2025-26 & 2026-27 Budgets)",
+      "year": 2025,
+      "domain": "Healthcare / Medi-Cal",
+      "status": "Enacted / Ongoing",
+      "summary": "Froze new undocumented adult Medi-Cal enrollments (Jan 2026), enacted $30/mo UIS premiums (July 2027), reinstated county eligibility CAPs, granted DOJ direct access to Medi-Cal claims/referrals, and updated provider suspension rules.",
+      "assessment": "Slowed projected annual Medi-Cal GF growth from >7% to ~4.1% (LAO), but Oct 2026 High-Risk Report 2025-605 exposed severe under-investment in fraud investigators ($8.60 ROI left on the table) and 26,000 uninvestigated high-risk providers ($12B billings)."
+    },
+    {
+      "name": "Proposed: Dedicated HHS/Medi-Cal & Homelessness Inspector General + Audit Enforcement Teeth",
+      "year": 2026,
+      "domain": "Systemic Oversight Reform",
+      "status": "Proposed / Recommended",
+      "summary": "Create independent Inspectors General for Medi-Cal/DHCS ($220B/yr) and Housing/Homelessness, expand DHCS fraud investigators to restore pre-2016 staffing ratios, enact statutory single GAAP authority (KPMG 2025-602), and tie conditional budget appropriations to clearing 1-year+ unimplemented State Auditor recommendations.",
+      "assessment": "Highest-leverage governance reforms identified across CSA, LAO, KPMG, and Little Hoover Commission findings."
+    }
+  ],
+  "sources": [
+    {"id": "dof-ebudget-2025-26", "title": "California Department of Finance — 2025-26 Enacted State Budget Overview & Schedule 9", "url": "https://ebudget.ca.gov/budget/e/2025-26/BudgetOverview", "date": "2025-06-27"},
+    {"id": "dof-ebudget-2026-27", "title": "California Department of Finance — 2026-27 Enacted State Budget Overview & Schedule 9", "url": "https://ebudget.ca.gov/budget/e/2026-27/BudgetOverview", "date": "2026-06-29"},
+    {"id": "dof-ebudget-2021-22", "title": "California Department of Finance — 2021-22 & 2020-21 Enacted State Budget Overviews", "url": "https://ebudget.ca.gov/budget/e/2021-22/BudgetOverview", "date": "2021-06-28"},
+    {"id": "dof-pop-2026", "title": "California Department of Finance — July 1, 2026 Population Estimates (E-2 Press Release)", "url": "https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/July_2026_Press_Release.pdf", "date": "2026-12-17"},
+    {"id": "lao-4922", "title": "LAO — The 2024-25 California Spending Plan: Overview", "url": "https://lao.ca.gov/Publications/Report/4922", "date": "2024-09-12"},
+    {"id": "lao-5079", "title": "LAO — The 2025-26 California Spending Plan: Overview", "url": "https://lao.ca.gov/Publications/Report/5079", "date": "2025-10-16"},
+    {"id": "lao-5197", "title": "LAO — The 2026-27 California Spending Plan: Overview", "url": "https://lao.ca.gov/Publications/Report/5197", "date": "2026-08-26"},
+    {"id": "lao-5214", "title": "LAO — The 2027-28 Budget: California's Fiscal Outlook", "url": "https://lao.ca.gov/Publications/Report/5214", "date": "2026-11-18"},
+    {"id": "csa-2025-601", "title": "California State Auditor — Report 2025-601: State High-Risk Audit Program", "url": "https://www.auditor.ca.gov/reports/2025-601/", "date": "2025-12-11"},
+    {"id": "csa-2025-602", "title": "California State Auditor / KPMG — Report 2025-602: State of California's Late Financial Reporting", "url": "https://www.auditor.ca.gov/reports/2025-602/", "date": "2026-07-31"},
+    {"id": "csa-2025-603", "title": "California State Auditor — Report 2025-603: Poorly Maintained Dams and Levees", "url": "https://www.auditor.ca.gov/reports/2025-603/", "date": "2026-10-13"},
+    {"id": "csa-2025-605", "title": "California State Auditor — Report 2025-605: DHCS Oversight of Medi-Cal Provider Payments", "url": "https://www.auditor.ca.gov/reports/2025-605/", "date": "2026-10-15"},
+    {"id": "csa-2026-039", "title": "California State Auditor — Report 2026-039: FI$Cal Annual Monitoring", "url": "https://www.auditor.ca.gov/reports/2026-039/", "date": "2026-12-10"},
+    {"id": "csa-i2025-1", "title": "California State Auditor — Report I2025-1: Whistleblower Investigations", "url": "https://www.auditor.ca.gov/reports/i2025-1/", "date": "2025-12-12"},
+    {"id": "lhc-298", "title": "Little Hoover Commission — Report #298: IT Project Delivery & Procurement", "url": "https://lhc.ca.gov/wp-content/uploads/LHC-Report-298-Final-Public.pdf", "date": "2026-10-01"},
+    {"id": "gov-gdp-2025", "title": "Office of the Governor — California Becomes 4th Largest Economy ($4.1T 2024; >$4.5T 2025)", "url": "https://www.gov.ca.gov/2026/10/05/californias-economy-continues-to-dominate-topping-4-5-t-in-economic-output-and-remains-the-worlds-fourth-largest-economy/", "date": "2026-10-05"},
+    {"id": "ballotpedia-prop2-2026", "title": "Ballotpedia — California Proposition 2 (Nov 3, 2026): BSA Cap Increase & Gann Limit Amendment (Approved)", "url": "https://ballotpedia.org/California_Proposition_2,_Budget_Stabilization_Account_Cap_Increase_and_Gann_Limit_Changes_Amendment_(2026)", "date": "2026-11-04"},
+    {"id": "fppc-2024", "title": "Fair Political Practices Commission — 2024 Annual Report", "url": "https://www.fppc.ca.gov/siteassets/documents/reports/annual/2024_Annual_Report.pdf", "date": "2025-03-01"}
+  ]
+}

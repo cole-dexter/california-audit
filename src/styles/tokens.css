@@ -1,0 +1,80 @@
+/* California Public Spending Audit — Design Tokens
+ * Broadsheet / Civic Ledger system with native light-dark() and meta color-scheme override
+ */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Surfaces */
+  --bg-paper: light-dark(#faf7f2, #11151c);
+  --surface-card: light-dark(#ffffff, #181e28);
+  --surface-well: light-dark(#f2ede4, #1e2633);
+  --surface-hover: light-dark(#ece6da, #242e3e);
+  --surface-masthead: light-dark(rgba(250, 247, 242, 0.96), rgba(17, 21, 28, 0.96));
+
+  /* Ink & Rules */
+  --ink: light-dark(#151921, #eceef2);
+  --ink-secondary: light-dark(#2e3542, #c8d0dc);
+  --ink-muted: light-dark(#4e5664, #a0a9b8);
+  --rule: light-dark(#dcd5c9, #2b3445);
+  --rule-strong: light-dark(#151921, #505d73);
+
+  /* Editorial Accent */
+  --accent: light-dark(#1a365d, #7da8e0);
+  --accent-soft: light-dark(rgba(26, 54, 93, 0.08), rgba(125, 168, 224, 0.14));
+
+  /* Strict Taxonomy Palette (shared with src/charts/*) */
+  --tone-crimson: light-dark(#b42318, #f06a5f);
+  --tone-amber: light-dark(#b54708, #f59e42);
+  --tone-ochre: light-dark(#9a6700, #e6b84c);
+  --tone-slate: light-dark(#475467, #98a2b3);
+  --tone-cobalt: light-dark(#1d4ed8, #60a5fa);
+  --tone-teal: light-dark(#0f6b74, #4fd1c5);
+  --tone-sage: light-dark(#1f6f4a, #52c48c);
+
+  /* Soft Taxonomy Tints */
+  --tint-crimson: light-dark(#fef2f2, rgba(240, 106, 95, 0.13));
+  --tint-amber: light-dark(#fff7ed, rgba(245, 158, 66, 0.13));
+  --tint-ochre: light-dark(#fefce8, rgba(230, 184, 76, 0.13));
+  --tint-slate: light-dark(#f2f4f7, rgba(152, 162, 179, 0.14));
+  --tint-cobalt: light-dark(#eff6ff, rgba(96, 165, 250, 0.13));
+  --tint-teal: light-dark(#f0fdfa, rgba(79, 209, 197, 0.13));
+  --tint-sage: light-dark(#ecfdf5, rgba(82, 196, 140, 0.13));
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: clamp(2rem, 3.8vw, 3.1rem);
+
+  /* Layout & Geometry */
+  --container-max: 1280px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Elevation (restraint-first editorial shadows) */
+  --shadow-sm: light-dark(0 1px 2px rgba(21, 25, 33, 0.05), 0 1px 2px rgba(0, 0, 0, 0.32));
+  --shadow-modal: light-dark(0 20px 50px rgba(21, 25, 33, 0.22), 0 24px 60px rgba(0, 0, 0, 0.65));
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 220ms;
+}
