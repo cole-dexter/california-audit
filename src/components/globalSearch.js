@@ -6,6 +6,8 @@
 import { escapeHtml, formatRangeShort } from './caseDialog.js';
 
 const QUICK_SUGGESTIONS = [
+  'LADWP',
+  'Poway CABs',
   'Urban Alchemy',
   'Form 803',
   'Deloitte',
@@ -251,6 +253,9 @@ function buildSearchIndex(dataset) {
   const long26 = lab.longitudinal_26yr || {};
   const watchlistEntities = long26.local_high_risk_watchlist?.entities || [];
   const failurePlaybooks = long26.failure_playbooks?.archetypes || [];
+  const hiddenBlindspots = lab.hidden_blindspots || {};
+  const cabDistricts = hiddenBlindspots.cab_bond_multiples?.districts || [];
+  const healthcareWaves = hiddenBlindspots.healthcare_fraud_waves?.waves || [];
 
   const org990Entries = npOrgs.map((org) => {
     const isFraud = org.cohort === 'fraud_comparator';
@@ -371,6 +376,44 @@ function buildSearchIndex(dataset) {
     };
   });
 
+  const cabEntries = cabDistricts.map((d, i) => {
+    const mult = Number(d.computed_multiple || 0).toFixed(2);
+    const subtitle = `${d.county} County (${d.sale_year}) · ${formatRangeShort(d.principal_usd, d.principal_usd)} → ${formatRangeShort(d.total_repayment_usd, d.total_repayment_usd)} (${mult}× · ${d.term_years}y term)`;
+    return {
+      key: `cab:${i}`,
+      category: 'forensic_lab',
+      subkind: 'cab_district',
+      forensicTab: 5,
+      title: `${d.district} — School CAB (${mult}×)`,
+      subtitle,
+      badge: 'School CAB · Pre-AB 182',
+      tone: Number(d.computed_multiple) >= 13 ? 'tone-crimson' : 'tone-amber',
+      titleLower: `${d.district} cab cabs capital appreciation bond ${d.county}`.toLowerCase(),
+      subtitleLower: subtitle.toLowerCase(),
+      haystack: `hidden blind spots school bond cab cabs capital appreciation bonds ab 182 ${d.district} ${d.county} ${d.sale_year} ${d.callable_note || ''} ${d.source_label || ''}`.toLowerCase(),
+      item: d,
+    };
+  });
+
+  const hcWaveEntries = healthcareWaves.map((w) => {
+    const subtitle = `Wave ${w.wave_number} (${w.timeframe}) · ${w.estimated_scale_display}`;
+    return {
+      key: `hcwave:${w.wave_id}`,
+      category: 'forensic_lab',
+      subkind: 'healthcare_wave',
+      forensicTab: 5,
+      linkedCaseId: Array.isArray(w.linked_case_ids) && w.linked_case_ids.length > 0 ? w.linked_case_ids[0] : null,
+      title: `Wave ${w.wave_number}: ${w.sector}`,
+      subtitle,
+      badge: 'Healthcare Fraud Wave',
+      tone: w.wave_number >= 4 ? 'tone-crimson' : 'tone-amber',
+      titleLower: `wave ${w.wave_number} ${w.sector} ${w.timeframe}`.toLowerCase(),
+      subtitleLower: subtitle.toLowerCase(),
+      haystack: `hidden blind spots healthcare fraud migration whack-a-mole medi-cal workers comp dhcs ${w.wave_id} ${w.sector} ${w.timeframe} ${w.estimated_scale_display} ${w.trigger_mechanism} ${w.enforcement_response} ${w.source_label || ''}`.toLowerCase(),
+      item: w,
+    };
+  });
+
   const moduleDiscoveries = [
     ...(lab.nonprofit_990?.headline_discoveries || []).map((d) => ({ ...d, forensicTab: 0, moduleLabel: '990 Discovery' })),
     ...(lab.payroll_and_it?.headline_discoveries || []).map((d) => ({
@@ -386,6 +429,13 @@ function buildSearchIndex(dataset) {
       forensicTab: 4,
       moduleLabel: '26-Year Discovery',
     })),
+    ...(hiddenBlindspots.headline_discoveries || []).map((d) => ({
+      ...d,
+      summary: d.finding || d.summary || '',
+      category: d.metric_display || d.source_short || 'Hidden Blind Spots',
+      forensicTab: 5,
+      moduleLabel: 'Blind Spot Discovery',
+    })),
   ];
 
   const discoveryEntries = moduleDiscoveries.map((disc, i) => {
@@ -398,16 +448,18 @@ function buildSearchIndex(dataset) {
       title: disc.title,
       subtitle,
       badge: disc.moduleLabel,
-      tone: disc.forensicTab === 3 ? 'tone-teal' : disc.forensicTab === 0 ? 'tone-amber' : 'tone-cobalt',
+      tone: disc.forensicTab === 3 ? 'tone-teal' : disc.forensicTab === 0 || disc.forensicTab === 5 ? 'tone-amber' : 'tone-cobalt',
       titleLower: `${disc.title} ${disc.id || ''}`.toLowerCase(),
       subtitleLower: subtitle.toLowerCase(),
-      haystack: `forensic discovery form 803 single audit smoking gun vacancy trap 26-year longitudinal boom-bust local high-risk ${disc.id || ''} ${disc.title} ${disc.category || ''} ${disc.summary || ''}`.toLowerCase(),
+      haystack: `forensic discovery form 803 single audit smoking gun vacancy trap 26-year longitudinal boom-bust local high-risk hidden blind spots cab cabs special districts healthcare waves ${disc.id || ''} ${disc.title} ${disc.category || ''} ${disc.summary || ''}`.toLowerCase(),
       item: disc,
     };
   });
 
   const forensicEntries = [
     ...org990Entries,
+    ...cabEntries,
+    ...hcWaveEntries,
     ...watchlistEntries,
     ...playbookEntries,
     ...discoveryEntries,
@@ -419,7 +471,7 @@ function buildSearchIndex(dataset) {
   return [
     {
       id: 'forensic_lab',
-      label: 'Original Forensic Lab (990s, IT, Payroll, Form 803, 26-Yr Watchlist)',
+      label: 'Original Forensic Lab (990s, IT, Payroll, Form 803, 26-Yr, Blind Spots)',
       total: forensicEntries.length,
       limit: 8,
       entries: forensicEntries,

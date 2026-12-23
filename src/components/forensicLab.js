@@ -1,11 +1,12 @@
 /**
  * Original Forensic Data Discoveries Lab (#discoveries / #forensic-lab)
- * Integrates 4 reproducible Python forensic analyses into an accessible 5-tab broadsheet lab:
+ * Integrates 5 reproducible Python forensic analyses into an accessible 6-tab broadsheet lab:
  *  - Tab 0: IRS Form 990 & Single Audits (16 Orgs: 14 Major CA Providers + 2 DOJ Fraud Comparators)
  *  - Tab 1: State IT Overruns & Ignored Audits (12 IT Projects, 7 Vendor Rows, 148 CSA Open Recs)
  *  - Tab 2: Public Payroll Overtime Outliers (14 Verified Outliers, 7 Agency Benchmarks, LAO 4920)
  *  - Tab 3: Political Leverage, Form 803 Blind Spot & Repeat Actors (10 Arenas, 14 Form 803 Donors, 16 Actors)
  *  - Tab 4: 26-Year Trends & Local Watchlist (27-FY Budget, 6 Failure Playbooks, 12 Local High-Risk Entities)
+ *  - Tab 5: Hidden Blind Spots (8 School CABs, 5 Healthcare Fraud Waves, $92B Special Districts Oversight Gap)
  *
  * Strictly follows Modern Web Guidance for accessible single-row ARIA tabs (hidden="until-found" +
  * beforematch, arrow/Home/End keyboard navigation, scrollIntoView({ container: 'nearest' })) and
@@ -19,6 +20,7 @@ import {
   renderLeverageRatioChart,
   renderLongitudinal27YrBudgetChart,
   renderFailurePlaybooksChart,
+  renderCabMultiplesChart,
 } from '../charts/forensicCharts.js';
 
 function csvCell(val) {
@@ -65,6 +67,7 @@ function discoveryTabIndex(fd) {
   if (fd.module === 'payroll_it') return 1;
   if (fd.module === 'political_nexus') return 3;
   if (fd.module === 'longitudinal_26yr') return 4;
+  if (fd.module === 'hidden_blindspots') return 5;
   return 0;
 }
 
@@ -84,6 +87,7 @@ function discoveryTabLabel(idx) {
     'Payroll Overtime',
     'Leverage & Form 803',
     '26-Year Trends & Watchlist',
+    'Hidden Blind Spots',
   ][idx] || 'Forensic Lab';
 }
 
@@ -152,6 +156,21 @@ export function initForensicLab(container, dataset, callbacks = {}) {
   const watchlistEntities = watchlist.entities || [];
   const longDisclaimer = long26.methodology_and_ethics_disclaimer || {};
 
+  const hb = lab.hidden_blindspots || {};
+  const cabBlock = hb.cab_bond_multiples || {};
+  const cabDistricts = cabBlock.districts || [];
+  const cabSummary = cabBlock.portfolio_summary || {};
+  const charterBlindSpot = cabBlock.charter_authorizer_blind_spot || {};
+  const charterOutliers = charterBlindSpot.small_district_authorizer_outliers || [];
+  const hcBlock = hb.healthcare_fraud_waves || {};
+  const hcWaves = hcBlock.waves || [];
+  const dhcsDilution = hcBlock.dhcs_oversight_dilution_metrics || {};
+  const sdBlock = hb.special_district_oversight_gap || {};
+  const sdScale = sdBlock.structural_scale || {};
+  const sdBreakdown = sdScale.sco_fy2022_revenue_breakdown_usd || {};
+  const sdCases = sdBlock.documented_collusion_and_oversight_cases || [];
+  const hbDisclaimer = hb.methodology_and_ethics_disclaimer || {};
+
   const orgsById = new Map(npOrgs.map((o) => [o.id, o]));
 
   let activeTabIndex = 0;
@@ -180,6 +199,7 @@ export function initForensicLab(container, dataset, callbacks = {}) {
     { label: `Download Payroll Overtime CSV (${otOutliers.length} Outliers)`, filename: 'ca-audit-forensic-overtime-outliers.csv' },
     { label: `Download Form 803 & Nexus CSV (${behestedRecords.length} Donors)`, filename: 'ca-audit-forensic-form803-behested.csv' },
     { label: `Download Local Watchlist CSV (${watchlistEntities.length} Entities)`, filename: 'ca-audit-forensic-local-high-risk-watchlist.csv' },
+    { label: `Download School CABs CSV (${cabDistricts.length} Districts)`, filename: 'ca-audit-forensic-school-cabs.csv' },
   ];
 
   container.innerHTML = `
@@ -207,7 +227,7 @@ export function initForensicLab(container, dataset, callbacks = {}) {
     <!-- Featured Original Discovery Cards -->
     <div class="section-subheader" style="margin-top:0.25rem">
       <h3 class="sub-heading">${featured.length} Featured Original Discoveries</h3>
-      <p class="sub-caption">Cross-module empirical findings computed directly from public IRS XML, FAC Single Audits, CDT trackers, Transparent California payroll, CSA backlogs, FPPC Form 803 filings, and 27-FY DOF historical budgets.</p>
+      <p class="sub-caption">Cross-module empirical findings computed directly from public IRS XML, FAC Single Audits, CDT trackers, Transparent California payroll, CSA backlogs, FPPC Form 803 filings, 27-FY DOF budgets, CDIAC school CABs, and SCO special-district filings.</p>
     </div>
     <div class="forensic-discoveries-grid" id="forensic-featured-grid">
       ${featured.map((fd) => {
@@ -236,7 +256,7 @@ export function initForensicLab(container, dataset, callbacks = {}) {
       }).join('')}
     </div>
 
-    <!-- 5 Accessible Single-Row ARIA Forensic Lab Tabs -->
+    <!-- 6 Accessible Single-Row ARIA Forensic Lab Tabs -->
     <div class="tabs-container forensic-tabs-wrap" id="forensic-tabs">
       <div class="tablist tablist-scroll" role="tablist" aria-label="Original Forensic Discoveries Lab modules">
         <button type="button" role="tab" id="ftab-990" aria-selected="true" tabindex="0">
@@ -253,6 +273,9 @@ export function initForensicLab(container, dataset, callbacks = {}) {
         </button>
         <button type="button" role="tab" id="ftab-longitudinal" aria-selected="false" tabindex="-1">
           26-Year Trends &amp; Local Watchlist
+        </button>
+        <button type="button" role="tab" id="ftab-blindspots" aria-selected="false" tabindex="-1">
+          Hidden Blind Spots
         </button>
       </div>
 
@@ -1004,6 +1027,235 @@ export function initForensicLab(container, dataset, callbacks = {}) {
           </section>
         </div>
       </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB 6: HIDDEN BLIND SPOTS (CABs, 5-WAVE HEALTHCARE & $92B SDs)  -->
+      <!-- =============================================================== -->
+      <div role="tabpanel" id="fpanel-blindspots" aria-labelledby="ftab-blindspots" hidden="until-found">
+        <div class="tab-panel-body">
+          <div class="framing-banner tone-cobalt">
+            <strong>Structural Blind Spots — Strict Separation of Lawful Debt, Private-Insurer Fraud &amp; Public-Program Losses:</strong>
+            ${escapeHtml(hbDisclaimer.non_additive_and_scope_note || 'School CAB repayment totals ($1.405B) represent lawful voter-authorized multi-decade debt prior to AB 182 (2013), not stolen funds. Workers’ compensation lien-mill fraud primarily affected private/employer insurers and is separated from state General Fund losses.')}
+            ${hbDisclaimer.ethics_and_non_partisan_notice ? ` ${escapeHtml(hbDisclaimer.ethics_and_non_partisan_notice)}` : ''}
+          </div>
+
+          <div class="highlights-strip">
+            <div class="highlight-box">
+              <div class="highlight-box-val">${Number(cabSummary.weighted_avg_multiple ?? 9.59).toFixed(2)}× Weighted</div>
+              <div class="highlight-box-label">8 Pre-AB 182 School CABs</div>
+              <p class="highlight-box-note">${escapeHtml(formatUsdCompact(cabSummary.total_principal_usd))} principal → ${escapeHtml(formatUsdCompact(cabSummary.total_repayment_usd))} repayment (${Number(cabSummary.interest_share_of_repayment_pct ?? 89.6).toFixed(1)}% interest; +${escapeHtml(formatUsdCompact(cabSummary.total_excess_above_ab182_4to1_cap_usd))} above AB 182 4:1 cap).</p>
+            </div>
+            <div class="highlight-box">
+              <div class="highlight-box-val">${hcWaves.length} Waves (2006–26)</div>
+              <div class="highlight-box-label">Healthcare Fraud Migration</div>
+              <p class="highlight-box-note">Sequential "whack-a-mole" migration from ADHC → Drug Medi-Cal → Workers' Comp Liens → LA Hospice → NEMT/Medi-Cal Rx.</p>
+            </div>
+            <div class="highlight-box">
+              <div class="highlight-box-val">${Number(dhcsDilution.uninvestigated_top_decile_share_pct ?? 92.9).toFixed(1)}% Uninvestigated</div>
+              <div class="highlight-box-label">DHCS Staffing Dilution (CSA 2025-605)</div>
+              <p class="highlight-box-note">${Number(dhcsDilution.top_decile_risk_providers_uninvestigated ?? 26000).toLocaleString('en-US')} of ${Number(dhcsDilution.top_decile_risk_providers_flagged ?? 28000).toLocaleString('en-US')} top-risk providers (${escapeHtml(formatUsdCompact(dhcsDilution.uninvestigated_providers_fy2024_25_billing_floor_usd))}+ FY24–25 billing) uninvestigated.</p>
+            </div>
+            <div class="highlight-box">
+              <div class="highlight-box-val">${escapeHtml(formatUsdCompact(sdScale.sco_fy2023_total_expenditures_usd))}/yr · &lt;0.5%</div>
+              <div class="highlight-box-label">Special Districts Oversight Gap</div>
+              <p class="highlight-box-note">${Number(sdScale.sco_reporting_entities_incl_jpas_nonprofits ?? 4800).toLocaleString('en-US')}+ SCO reporting entities (${escapeHtml(formatUsdCompact(sdScale.sco_fy2022_total_revenues_usd))} FY22 rev; +${Number(sdScale.sco_expenditures_fy22_to_fy23_growth_pct ?? 9.73).toFixed(1)}% FY23 exp) vs. &lt;0.5% annual CSA audit rate.</p>
+            </div>
+          </div>
+
+          <!-- 1. School CABs Chart + Small-District Charter Authorizer Outliers -->
+          <div class="viz-frame" style="margin-bottom:1.25rem">
+            <div class="viz-frame-header">
+              <div>
+                <h3 class="viz-title">Pre-AB 182 California School District Capital Appreciation Bonds (${cabDistricts.length} Verified Districts)</h3>
+                <p class="viz-subtitle">Compounding repayment multiples compared against California's 4.0× AB 182 statutory cap (enacted 2013). Hover or focus any district for interest cost, term years, and excess above cap.</p>
+              </div>
+              <span class="badge tone-crimson">Lawful Pre-AB 182 Debt · 8 of 8 Exceed 4:1 Cap</span>
+            </div>
+            <div id="forensic-chart-cab" class="chart-stage"></div>
+          </div>
+
+          <section class="forensic-subblock" aria-labelledby="charter-outliers-heading">
+            <div class="oversight-block-header">
+              <div>
+                <h3 id="charter-outliers-heading" class="oversight-block-title">Small-District Charter Authorizer Outliers (${charterOutliers.length} Documented Districts · CSA 2016-141)</h3>
+                <p class="mono-meta" style="margin-top:0.2rem">Tiny rural districts authorizing thousands of out-of-district nonclassroom-based charter pupils (${Number(charterBlindSpot.statewide_charter_context?.out_of_district_charter_schools_csa_2016_141 ?? 165)} out-of-district charters across ${Number(charterBlindSpot.statewide_charter_context?.out_of_district_charter_locations_csa_2016_141 ?? 495)} locations statewide).</p>
+              </div>
+              ${safeHttpUrl(charterBlindSpot.legislative_source_url) ? `<a href="${escapeHtml(charterBlindSpot.legislative_source_url)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip">SB 414 / AB 84 Analysis ↗</a>` : ''}
+            </div>
+
+            <div class="blindspot-outliers-grid">
+              ${charterOutliers.map((co) => {
+                const srcUrl = safeHttpUrl(co.source_url);
+                const linkedCases = (co.linked_case_ids || []).map((id) => casesById.get(id)).filter(Boolean);
+                const statText = co.charter_to_district_ratio != null
+                  ? `${Number(co.charter_to_district_ratio).toFixed(1)}×`
+                  : '$6.13M';
+                const subEnroll = co.traditional_district_enrollment != null && co.authorized_charter_enrollment != null
+                  ? `${Number(co.traditional_district_enrollment).toLocaleString('en-US')} local vs. ${Number(co.authorized_charter_enrollment).toLocaleString('en-US')} charter pupils`
+                  : 'FY 2015–16 charter revenue managed';
+                return `
+                  <article class="ot-benchmark-card">
+                    <div class="ot-bench-top">
+                      <span class="badge badge-neutral">${escapeHtml(co.county)} County</span>
+                      <span class="mono ot-bench-val">${escapeHtml(statText)}</span>
+                    </div>
+                    <h4 class="ot-bench-agency">${escapeHtml(co.district)}</h4>
+                    <p class="mono-meta" style="margin:0">${escapeHtml(subEnroll)}</p>
+                    <p class="ot-bench-metric">${escapeHtml(co.financial_oversight_finding)}</p>
+                    <div class="dossier-crosslinks" style="margin-top:auto;padding-top:0.45rem">
+                      ${linkedCases.map((c) => `<button type="button" class="btn-link-chip" data-open-case="${escapeHtml(c.id)}">Inspect Case →</button>`).join('')}
+                      ${srcUrl ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip">Source ↗</a>` : ''}
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+            ${charterBlindSpot.legislative_reform_note ? `<p class="mono-meta" style="margin-top:0.75rem"><strong>Legislative Context:</strong> ${escapeHtml(charterBlindSpot.legislative_reform_note)}</p>` : ''}
+          </section>
+
+          <!-- 2. 5-Wave Medi-Cal & Workers' Comp "Whack-a-Mole" Fraud Migration (2006–2026) -->
+          <section class="forensic-subblock" aria-labelledby="healthcare-waves-heading">
+            <div class="oversight-block-header">
+              <div>
+                <h3 id="healthcare-waves-heading" class="oversight-block-title">5-Wave Medi-Cal &amp; Workers' Comp "Whack-a-Mole" Fraud Migration (2006–2026)</h3>
+                <p class="mono-meta" style="margin-top:0.2rem">How enforcement crackdowns in one billing category repeatedly shifted organized fraud operators into adjacent low-barrier licensing regimes.</p>
+              </div>
+              <span class="badge tone-crimson">Public Programs Strictly Separated from Private Insurers</span>
+            </div>
+
+            <aside class="roi-metric-card tone-crimson" style="margin-bottom:1rem" aria-label="CSA Report 2025-605 DHCS staffing dilution finding">
+              <div class="roi-metric-top">
+                <span class="badge tone-crimson">CSA Report 2025-605 (Oct 15, 2026) · DHCS Audits &amp; Investigations</span>
+                <span class="mono roi-big-val">${Number(dhcsDilution.uninvestigated_top_decile_share_pct ?? 92.9).toFixed(1)}% Uninvestigated · ${Number(dhcsDilution.investigators_per_billion_drop_pct ?? -57).toFixed(0)}% Investigator Density</span>
+              </div>
+              <p>
+                While Medi-Cal more than doubled between 2016 and 2026, DHCS investigative staffing stayed flat
+                (<strong>${dhcsDilution.dhcs_investigative_staff_2016 ?? 137} → ${dhcsDilution.dhcs_investigative_staff_2026 ?? 141}</strong>, +${Number(dhcsDilution.staff_headcount_change_pct ?? 2.9).toFixed(1)}%),
+                cutting investigator density <strong>57%</strong> to <strong>${Number(dhcsDilution.investigators_per_billion_2026 ?? 0.73).toFixed(2)} per $1B</strong> —
+                leaving <strong>${Number(dhcsDilution.top_decile_risk_providers_uninvestigated ?? 26000).toLocaleString('en-US')}</strong> of
+                <strong>${Number(dhcsDilution.top_decile_risk_providers_flagged ?? 28000).toLocaleString('en-US')}</strong> top-risk providers
+                (<strong>${escapeHtml(formatUsdCompact(dhcsDilution.uninvestigated_providers_fy2024_25_billing_floor_usd))}+</strong> FY24–25 billing) uninvestigated despite
+                a documented <strong>$${Number(dhcsDilution.dhcs_reported_roi_per_dollar_spent ?? 8.6).toFixed(2)}:$1 ROI</strong> and
+                <strong>${escapeHtml(formatUsdCompact(dhcsDilution.cumulative_identified_overpayments_fy2020_25_usd))}</strong> in identified FY20–25 overpayments
+                (<strong>${escapeHtml(formatUsdCompact(dhcsDilution.unrecovered_overpayments_usd))}</strong> unrecovered).
+              </p>
+              ${safeHttpUrl(dhcsDilution.source_url) ? `<a href="${escapeHtml(dhcsDilution.source_url)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip">CSA Report 2025-605 ↗</a>` : ''}
+            </aside>
+
+            <ol class="healthcare-waves-grid" aria-label="Five chronological California healthcare fraud migration waves">
+              ${hcWaves.map((w) => {
+                const srcUrl = safeHttpUrl(w.source_url);
+                const linkedCases = (w.linked_case_ids || []).map((id) => casesById.get(id)).filter(Boolean);
+                const waveTone = w.wave_number >= 4 ? 'tone-crimson' : w.wave_number === 3 ? 'tone-amber' : 'tone-ochre';
+                return `
+                  <li class="healthcare-wave-card ${waveTone}">
+                    <div class="wave-card-head">
+                      <span class="badge ${waveTone} mono">Wave ${w.wave_number} · ${escapeHtml(w.timeframe)}</span>
+                      <span class="mono-meta" style="font-weight:600">${escapeHtml(w.source_label || '')}</span>
+                    </div>
+                    <h4 class="wave-card-title">${escapeHtml(w.sector)}</h4>
+                    <p class="wave-card-scale mono">${escapeHtml(w.estimated_scale_display)}</p>
+                    <p class="wave-card-body"><strong>Trigger / Blind Spot:</strong> ${escapeHtml(w.trigger_mechanism)}</p>
+                    <p class="wave-card-body"><strong>Enforcement Response:</strong> ${escapeHtml(w.enforcement_response)}</p>
+                    <div class="dossier-crosslinks" style="margin-top:auto;padding-top:0.5rem">
+                      ${linkedCases.map((c) => `<button type="button" class="btn-link-chip" data-open-case="${escapeHtml(c.id)}">Inspect Case: ${escapeHtml(c.short_title)} →</button>`).join('')}
+                      ${srcUrl ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip">Source ↗</a>` : ''}
+                    </div>
+                  </li>
+                `;
+              }).join('')}
+            </ol>
+            ${hcBlock.ethics_and_scope_note ? `<p class="mono-meta" style="margin-top:0.75rem">${escapeHtml(hcBlock.ethics_and_scope_note)}</p>` : ''}
+          </section>
+
+          <!-- 3. $92.03B/yr California Special Districts Oversight Gap (<0.5% Annual CSA Audit Rate) -->
+          <section class="forensic-subblock" aria-labelledby="special-districts-gap-heading">
+            <div class="oversight-block-header">
+              <div>
+                <h3 id="special-districts-gap-heading" class="oversight-block-title">$92.03B/yr California Special Districts &amp; JPA Oversight Gap (&lt;0.5% Annual CSA Audit Rate)</h3>
+                <p class="mono-meta" style="margin-top:0.2rem">SCO ByTheNumbers FY 2022–2023 financial filings across ${Number(sdScale.sco_reporting_entities_incl_jpas_nonprofits ?? 4800).toLocaleString('en-US')}+ special districts &amp; JPAs vs. Little Hoover Commission #239 oversight benchmarks.</p>
+              </div>
+              <div class="dossier-crosslinks">
+                ${(sdScale.sources || []).map((s) => safeHttpUrl(s.url) ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip">${escapeHtml(s.label.includes('SCO') || s.label.includes('Controller') ? 'SCO ByTheNumbers ↗' : 'Little Hoover #239 ↗')}</a>` : '').join('')}
+              </div>
+            </div>
+
+            <div class="audit-backlog-grid" style="margin-bottom:1.15rem">
+              <article class="editorial-panel">
+                <h3>FY 2022–2023 Special District &amp; JPA Revenue Composition</h3>
+                <p class="editorial-panel-source">FY22 Total Revenues: <strong>${escapeHtml(formatUsdCompact(sdScale.sco_fy2022_total_revenues_usd))}</strong> · FY23 Expenditures: <strong>${escapeHtml(formatUsdCompact(sdScale.sco_fy2023_total_expenditures_usd))}</strong> (+${Number(sdScale.sco_expenditures_fy22_to_fy23_growth_pct ?? 9.73).toFixed(2)}% YoY).</p>
+                <div class="backlog-bars">
+                  ${[
+                    { label: 'Joint Powers Authorities (JPAs)', usd: sdBreakdown.joint_powers_authority_usd ?? 36731623858, pct: sdScale.sco_fy2022_jpa_share_pct ?? 40.6, color: 'var(--tone-cobalt)' },
+                    { label: 'Independent Special Districts (2,071)', usd: sdBreakdown.independent_special_districts_usd ?? 28922036392, pct: sdScale.sco_fy2022_independent_share_pct ?? 31.97, color: 'var(--tone-amber)' },
+                    { label: 'Dependent Special Districts', usd: sdBreakdown.dependent_special_districts_usd ?? 23906534125, pct: 26.43, color: 'var(--tone-teal)' },
+                    { label: 'Nonprofit Corporations', usd: sdBreakdown.nonprofit_corporations_usd ?? 904970753, pct: 1.0, color: 'var(--tone-slate)' },
+                  ].map((row) => `
+                    <div class="backlog-bar-row">
+                      <div class="backlog-bar-head">
+                        <span class="backlog-entity">${escapeHtml(row.label)}</span>
+                        <span class="mono backlog-count">${escapeHtml(formatUsdCompact(row.usd))} <span class="mono-meta">(${Number(row.pct).toFixed(1)}%)</span></span>
+                      </div>
+                      <div class="revenue-track" aria-hidden="true">
+                        <div class="revenue-fill" style="width:${Math.max(4, Math.round(Number(row.pct)))}%;background:${row.color}"></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+                <p class="mono-meta" style="margin-top:0.85rem">
+                  <strong>Annual CSA Audit Rate Benchmark:</strong>
+                  ${Number(sdScale.estimated_annual_csa_special_district_audit_rate_pct?.vs_2071_independent_districts ?? 0.24).toFixed(2)}% of 2,071 independent districts (${Number(sdScale.estimated_annual_csa_special_district_audit_rate_pct?.vs_3400_traditional_districts ?? 0.15).toFixed(2)}% of ~3,400 traditional districts). Most rely on self-hired CPA audits and county LAFCO reviews.
+                </p>
+              </article>
+
+              <article class="editorial-panel">
+                <h3>Top County Concentration &amp; Structural Risk Profile</h3>
+                <p class="editorial-panel-source">Los Angeles County alone accounts for <strong>${Number(sdScale.top_county_concentration_fy2022?.los_angeles_share_pct ?? 23.18).toFixed(1)}%</strong> (${escapeHtml(formatUsdCompact(sdScale.top_county_concentration_fy2022?.los_angeles_revenues_usd))}) of statewide special-district revenues.</p>
+                <div class="vacancy-compare-strip" style="margin-top:0.5rem">
+                  ${[
+                    { county: 'Los Angeles', usd: sdScale.top_county_concentration_fy2022?.los_angeles_revenues_usd ?? 20970000000 },
+                    { county: 'San Bernardino', usd: sdScale.top_county_concentration_fy2022?.san_bernardino_revenues_usd ?? 9460000000 },
+                    { county: 'Sacramento', usd: sdScale.top_county_concentration_fy2022?.sacramento_revenues_usd ?? 7610000000 },
+                    { county: 'Alameda', usd: sdScale.top_county_concentration_fy2022?.alameda_revenues_usd ?? 7460000000 },
+                    { county: 'San Diego', usd: sdScale.top_county_concentration_fy2022?.san_diego_revenues_usd ?? 5940000000 },
+                  ].map((ct) => `
+                    <div class="vacancy-box">
+                      <span class="dossier-fact-label">${escapeHtml(ct.county)} County</span>
+                      <span class="mono vacancy-num">${escapeHtml(formatUsdCompact(ct.usd))}</span>
+                      <span class="mono-meta">FY22 special-district rev</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </article>
+            </div>
+
+            <div class="blindspot-cases-grid">
+              ${sdCases.map((sc) => {
+                const srcUrl = safeHttpUrl(sc.source_url);
+                const linkedCases = (sc.linked_case_ids || []).map((id) => casesById.get(id)).filter(Boolean);
+                const linkedCorr = (sc.linked_corruption_ids || []).map((id) => corruptionById.get(id)).filter(Boolean);
+                const hasCrim = linkedCorr.length > 0;
+                return `
+                  <article class="ot-benchmark-card" style="border-top-color:${hasCrim ? 'var(--tone-crimson)' : 'var(--tone-amber)'}">
+                    <div class="ot-bench-top">
+                      <span class="badge ${hasCrim ? 'tone-crimson' : 'tone-amber'}">${escapeHtml(sc.entity_type)}</span>
+                      <span class="mono-meta">${escapeHtml(sc.timeframe)}</span>
+                    </div>
+                    <h4 class="ot-bench-agency">${escapeHtml(sc.case_label)}</h4>
+                    <p class="mono" style="margin:0;font-size:0.76rem;font-weight:600;color:var(--accent)">${escapeHtml(sc.financial_scale_display)}</p>
+                    <p class="ot-bench-metric">${escapeHtml(sc.mechanism)}</p>
+                    <div class="dossier-crosslinks" style="margin-top:auto;padding-top:0.5rem">
+                      ${linkedCases.map((c) => `<button type="button" class="btn-link-chip" data-open-case="${escapeHtml(c.id)}">Inspect Dossier →</button>`).join('')}
+                      ${linkedCorr.map((cc) => `<button type="button" class="btn-link-chip" data-open-corruption="${escapeHtml(cc.id)}">${escapeHtml(cc.id)} →</button>`).join('')}
+                      ${srcUrl ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip">Primary Source ↗</a>` : ''}
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
   `;
 
@@ -1064,6 +1316,9 @@ export function initForensicLab(container, dataset, callbacks = {}) {
       if (budgetStage) renderLongitudinal27YrBudgetChart(budgetStage, long26);
       const playbooksStage = container.querySelector('#forensic-chart-playbooks');
       if (playbooksStage) renderFailurePlaybooksChart(playbooksStage, long26);
+    } else if (index === 5) {
+      const cabStage = container.querySelector('#forensic-chart-cab');
+      if (cabStage) renderCabMultiplesChart(cabStage, hb);
     }
   }
 
@@ -1196,7 +1451,7 @@ export function initForensicLab(container, dataset, callbacks = {}) {
         ];
       });
       downloadCsvFile(csvTabMeta[3].filename, headers, rows);
-    } else {
+    } else if (activeTabIndex === 4) {
       const headers = [
         'id', 'entity', 'entity_type', 'county', 'csa_or_agency_report_id',
         'audit_date', 'latest_followup_date', 'current_status', 'key_metric_display',
@@ -1205,6 +1460,15 @@ export function initForensicLab(container, dataset, callbacks = {}) {
       ];
       const rows = watchlistEntities.map((w) => headers.map((k) => w[k] ?? ''));
       downloadCsvFile(csvTabMeta[4].filename, headers, rows);
+    } else {
+      const headers = [
+        'district', 'county', 'sale_year', 'principal_usd', 'total_repayment_usd',
+        'total_interest_usd', 'computed_multiple', 'ab182_4to1_cap_usd',
+        'excess_above_ab182_cap_usd', 'multiple_of_ab182_cap', 'term_years',
+        'callable_note', 'source_label', 'source_url',
+      ];
+      const rows = cabDistricts.map((d) => headers.map((k) => d[k] ?? ''));
+      downloadCsvFile(csvTabMeta[5].filename, headers, rows);
     }
     if (csvStatus) {
       csvStatus.textContent = `Downloaded ${csvTabMeta[activeTabIndex].filename}.`;

@@ -84,7 +84,7 @@ const dossierDialog = createDossierDialog(dialogEl, dataset, lookups);
 // ==========================================================================
 function renderHeroSection(politicsApi, applyCasesTaxonomyFilter) {
   const { meta, headline_metrics, taxonomy, cases } = dataset;
-  const forensicCount = meta.stats.forensic_discoveries ?? 22;
+  const forensicCount = meta.stats.forensic_discoveries ?? 27;
   const fyCount = meta.stats.fiscal_years_tracked ?? 27;
 
   const asofEl = document.getElementById('masthead-asof');

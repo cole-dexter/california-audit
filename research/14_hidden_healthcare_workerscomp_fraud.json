@@ -1,0 +1,919 @@
+{
+  "metadata": {
+    "dossier_id": "14_hidden_healthcare_workerscomp_fraud",
+    "title": "Under-Reported California Healthcare, Workers' Compensation, Sober-Living Rehab, Compounding Pharmacy & Behavioral Health Fraud Rings (2004–2026)",
+    "coverage_period": "2004–2026 (verified criminal convictions, guilty pleas, civil False Claims Act settlements, state/federal audits, and legislative reforms as of December 23, 2026)",
+    "as_of_date": "2026-12-23",
+    "author_agent": "health-fraud-hunter",
+    "methodology_note": "Strict evidentiary separation between court-verified criminal convictions/guilty pleas, civil False Claims Act settlements, and state/federal oversight audits. Presumption of innocence is strictly preserved for fugitive defendants and any indicted co-defendants without a verified conviction. Private-insurer and commercial workers' compensation exposure is explicitly separated from direct public Medi-Cal, Medicare, and TRICARE program funds using private_insurer_excluded flags and notes. Zero duplicate IDs or titles with existing src/data/audit-dataset.json cases (excludes la-hospice-operation-skip-trace/medical-hospice-fraud-la, la-healthcare-takedown-2026, medical-pharmacy-fraud-randall, medical-dmfea-ihss-enforcement, medical-perm-improper-payments, and pacific-hospital-operation-spinal-cap).",
+    "counts": {
+      "new_cases": 6,
+      "unique_sources": 40
+    }
+  },
+  "new_cases": [
+    {
+      "id": "ca-drug-medi-cal-rehab-riviera-fraud",
+      "title": "California Drug Medi-Cal (DMC) Phantom-Clinic Fraud & 'Rehab Riviera' Sober-Living Body-Brokering Rings (2013–2024)",
+      "short_title": "Drug Medi-Cal & Rehab Riviera Fraud",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Fraud",
+      "agency": "California Department of Health Care Services (DHCS) / U.S. DOJ (USAO-CDCA) / Orange County District Attorney",
+      "amount_low_usd": 18530927,
+      "amount_high_usd": 93700000,
+      "amount_display": "$18.53M confirmed criminal Drug Medi-Cal fraud (ARS) to $93.7M CSA high-risk DMC claims (excludes ~$50M paid / ~$600M billed private & workers' comp OCDA 'Rehab Riviera' body-brokering case)",
+      "amount_basis": "Lower bound reflects court-verified fraudulent Drug Medi-Cal claims ($18,530,927 billed; $17,640,325 actual Medi-Cal loss) in U.S. v. Ciampa / Atlantic Recovery Services (19 federal convictions). Upper bound reflects California State Auditor Report 2013-119's identification of $93.7M in authorized Drug Medi-Cal outpatient payments potentially indicative of fraud across >2.6M claims. Separate private/workers' comp 'Rehab Riviera' body-brokering convictions (OCDA Dr. Randy Rosen: ~$600M billed, ~$50M paid, $38M charged theft) are excluded from the public Medi-Cal dollar range.",
+      "original_estimate_usd": null,
+      "recovered_usd": 26740325,
+      "timeframe": "2009–2024 (2013–2014 Drug Medi-Cal crackdown & CSA audit; federal & OCDA convictions through 2022–2024)",
+      "era": "2010–2017",
+      "region": "Los Angeles County & Orange County ('Rehab Riviera') / Statewide",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Orange County DA's 'Rehab Riviera' sober-living body-brokering prosecutions—most notably Dr. Randy Rosen (~$600M billed, ~$50M paid out, $9.1M restitution, $22.35M workers' comp liens lifted)—targeted primarily commercial health insurers and workers' compensation carriers; those private-insurer figures are excluded from amount_low_usd and amount_high_usd, which reflect public Drug Medi-Cal program exposure only.",
+      "overlap_note": "Distinct from la-healthcare-takedown-2026 (which covers the October 2026 DOJ $1.6B private-insurer EKRA SUD indictment) and medical-dmfea-ihss-enforcement (FY 2021–2026 aggregate DMFEA recoveries).",
+      "source_dossier": "14_hidden_healthcare_workerscomp_fraud",
+      "summary": "Following July 2013 CNN and Center for Investigative Reporting ('Rehab Racket') exposés of phantom addiction clinics in Southern California, California State Auditor Report 2013-119 (August 2014) found that DHCS and the former Department of Alcohol and Drug Programs authorized $93.7 million in Drug Medi-Cal outpatient claims showing fraud indicators, approved nearly $1 million to potentially ineligible clinics, and paid 323 claims for services purportedly rendered to deceased beneficiaries. In parallel federal prosecutions, 19 defendants at Long Beach nonprofit Atlantic Recovery Services (ARS) were convicted of billing Drug Medi-Cal $18.53 million ($17.64 million paid) for fabricated middle- and high-school counseling sessions, with ex-CEO Richard Mark Ciampa sentenced in September 2021 to 7 years in federal prison and $17.64 million in restitution; two Inglewood Drug Medi-Cal clinic operators (TNYC) were also sentenced to federal prison in April 2021. Separately, in Orange County's 'Rehab Riviera,' private sober-living body-brokering rings exploited commercial and workers' comp insurance: in August 2022, Beverly Hills surgeon Dr. Randy Rosen was sentenced to 10 years in state prison—the longest provider prison term in California workers' comp fraud history—with $9.1 million in restitution and $22.35 million in liens extinguished after billing insurers ~$600 million (~$50 million paid) for unnecessary procedures on brokered sober-living residents.",
+      "where_money_went": [
+        {
+          "entity": "Atlantic Recovery Services (ARS / Atlantic Health Services) & Richard Mark Ciampa",
+          "role": "Long Beach nonprofit Drug Medi-Cal provider that falsified student counseling records and forged sign-in sheets across LA County schools (19 federal convictions)",
+          "amount_note": "$18,530,927 fraudulent Drug Medi-Cal claims; $17,640,325 actual Medi-Cal loss and restitution ordered (Ciampa sentenced to 84 months federal prison, Sept. 2021)",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "The New You Center (TNYC) — Erlinda Abella & Mesbel Mohamoud",
+          "role": "Inglewood Drug Medi-Cal substance-abuse clinic operators convicted of billing Medi-Cal for non-qualifying and fabricated counseling",
+          "amount_note": "$527,313 admitted fraudulent claims ($260,101 paid); both sentenced to federal prison in April 2021",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Dr. Randy Rosen, Liza Visamanos & Sober-Living Body Brokers (OCDA Cases 20CF1682/1675/1685)",
+          "role": "Beverly Hills surgeon and co-conspirators who paid body brokers to recruit Orange County/SoCal sober-living residents for unnecessary Naltrexone implants, cortisone shots, and self-referred lab tests",
+          "amount_note": "~$600M billed / ~$50M paid primarily by commercial & workers' comp insurers (excluded from Medi-Cal totals); Rosen sentenced Aug. 2022 to 10 years prison, $9.1M restitution, $22.35M liens lifted",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Unverified / High-Risk Drug Medi-Cal Outpatient Clinics Statewide (CSA 2013-119)",
+          "role": "Clinics with missing patient charts, missing group sign-in sheets, or billing for deceased beneficiaries flagged across four years of Drug Medi-Cal claims",
+          "amount_note": "$93.7M in authorized Drug Medi-Cal payments potentially indicative of fraud; 10 of 16 audited clinics failed to support sampled claims",
+          "entity_type": "High-Risk Providers"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2013-119 (Aug. 2014) identified $93.7M in authorized Drug Medi-Cal payments across >2.6M outpatient services potentially indicative of fraud, ~$1M approved to potentially ineligible clinics, and 323 instances ($10,000+) billed for deceased beneficiaries.",
+        "CSA 2013-119 found serious deficiencies in all 25 reviewed provider-applicant files (and 5 of 30 sampled applicant files were missing altogether), with DHCS/ADP failing to run required exclusion database checks or enforce 5-year federal recertification until mandated.",
+        "USAO-CDCA & CA DOJ DMFEA secured 19 federal convictions in the Atlantic Recovery Services Drug Medi-Cal fraud ring (including 3 trial convictions in May 2022 after Ciampa's Sept. 2021 7-year sentence).",
+        "USAO-CDCA also indicted an Orange County sober-living homes owner (Raffa) in April 2024 under federal anti-kickback law for allegedly paying $174,600 to body brokers (pending; defendant presumed innocent unless proven guilty)."
+      ],
+      "agency_response": "DHCS concurred with CSA Report 2013-119, suspended or terminated contracts with suspect Southern California Drug Medi-Cal clinics beginning in 2013, and designated newly certifying, enrolling, and revalidating non-governmental Drug Medi-Cal clinics as 'High' categorical risk requiring DOJ/FBI Live Scan fingerprint criminal background checks effective October 11, 2014. DHCS also launched county-monitored Drug Medi-Cal Organized Delivery System (DMC-ODS) reforms.",
+      "reforms_status": "Substantially strengthened for licensed facilities, though unlicensed sober-living homes remain an enforcement gap. Enacted statutes include SB 1339 (2014, DMC high-risk screening), SB 1228 (Lara, Ch. 792, Stats. 2018, prohibiting patient brokering/remuneration for SUD referrals), AB 3162 (Friedman, Ch. 775, Stats. 2018, 1-year provisional residential treatment licenses and higher civil penalties), and SB 992 (Hernandez, Ch. 784, Stats. 2018, requiring disclosure of business ties to recovery residences). Legislative efforts to expand local site-visit authority over unlicensed sober-living homes (e.g., SB 913 in 2024) continued through 2024–2026.",
+      "sources": [
+        {
+          "title": "Report 2013-119: California Department of Health Care Services: Its Failure to Properly Administer the Drug Medi-Cal Treatment Program Created Opportunities for Fraud",
+          "publisher": "California State Auditor",
+          "date": "2014-08-19",
+          "report_id": "2013-119",
+          "url": "https://information.auditor.ca.gov/reports/summary/2013-119"
+        },
+        {
+          "title": "Ex-President and CEO of Long Beach Substance Abuse Treatment Provider Sentenced to 7 Years in Prison for Health Care Fraud",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2021-09-02",
+          "report_id": "21-177",
+          "url": "https://www.justice.gov/usao-cdca/pr/ex-president-and-ceo-long-beach-substance-abuse-treatment-provider-sentenced-7-years"
+        },
+        {
+          "title": "3 Found Guilty of Participating in Scheme to Submit Millions of Dollars in Fraudulent Bills for Substance Abuse Treatment for Teens",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2022-05-09",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/3-found-guilty-participating-scheme-submit-millions-dollars-fraudulent-bills-substance"
+        },
+        {
+          "title": "Two Inglewood Women Get Prison Sentences for Health Care Fraud and Fraudulently Billing Drug Medi-Cal",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2021-04-28",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/two-inglewood-women-get-prison-sentences-health-care-fraud-and-fraudulently-billing"
+        },
+        {
+          "title": "Beverly Hills Body Broker Charged with Stealing Nearly $38 Million While Preying on Sober Living Patients Sentenced to 10 Years in Prison",
+          "publisher": "Orange County District Attorney",
+          "date": "2022-08-16",
+          "report_id": "20CF1682",
+          "url": "https://ocdistrictattorney.gov/press/beverly-hills-body-broker-charged-with-stealing-nearly-38-million-while-preying-on-sober-living-patients-sentenced-to-10-years-in-prison/"
+        },
+        {
+          "title": "Orange County Sober Living Homes Owner Indicted for Allegedly Paying Nearly $175,000 in Kickbacks to 'Body Brokers'",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2024-04-29",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/orange-county-sober-living-homes-owner-indicted-allegedly-paying-nearly-175000"
+        },
+        {
+          "title": "Informational Bulletin Regarding Medi-Cal Requirement to Submit Fingerprints for a Criminal Background Check (High Categorical Risk: DMC, HHA, DME)",
+          "publisher": "California Department of Health Care Services (DHCS)",
+          "date": "2015-09-11",
+          "report_id": "W&I Code 14043.38",
+          "url": "https://mcweb.apps.prd.cammis.medi-cal.ca.gov/page/informational-bulletin-regarding-medi-cal-requirement-to-submit-fingerprints-for-a-criminal-background-check"
+        },
+        {
+          "title": "Senate Judiciary Committee Analysis of SB 913 (Summarizing Enacted SB 1228, AB 3162 & SB 992 of 2018)",
+          "publisher": "California State Senate Judiciary Committee",
+          "date": "2024-04-23",
+          "report_id": "SB 913 / SB 1228 / AB 3162",
+          "url": "https://sjud.senate.ca.gov/sites/sjud.senate.ca.gov/files/sb_913_umberg_sjud_analysis.pdf"
+        }
+      ]
+    },
+    {
+      "id": "la-uwaydah-frontline-workers-comp-fraud",
+      "title": "Munir Uwaydah & Frontline Medical Associates $150M+ Workers' Compensation 'Ghost-Doctor' & Unlicensed-Surgery Ring (Los Angeles, 2006–2025)",
+      "short_title": "Frontline Medical $150M Workers' Comp Ring",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Fraud",
+      "agency": "Los Angeles County District Attorney / California Department of Industrial Relations (DIR/DWC)",
+      "amount_low_usd": 150000000,
+      "amount_high_usd": 150000000,
+      "amount_display": "$150M+ fraudulent workers' compensation billings (Paul Turley felony guilty plea Dec. 2018; Munir Uwaydah fugitive in Lebanon)",
+      "amount_basis": "Los Angeles County DA indictments (2015, refiled 2017) documented $150M+ in fraudulent workers' compensation claims billed through Frontline Medical Associates and Firstline Health Inc. Chiropractor and Frontline co-owner Paul Turley pleaded guilty in December 2018 to felony insurance fraud conspiracy, unlawful patient referrals, and mayhem, executing a sworn factual statement confirming the scheme. Munir Uwaydah remains a fugitive in Lebanon (presumed innocent of unadjudicated criminal counts); thousands of Frontline/Firstline workers' comp liens were stayed under Labor Code § 4615.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2006–2015 (indictments unsealed Sept. 2015; refiled March 2017; Turley guilty plea Dec. 2018; civil/lien litigation through May 2025)",
+      "era": "2010–2017",
+      "region": "Los Angeles County / Southern California",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "The $150M+ fraudulent billing total spans both private workers' compensation insurance carriers and self-insured/public-agency workers' comp pools in California; because prosecutors did not publish a public-agency-only breakdown, this amount must not be summed with direct Medi-Cal or State General Fund totals.",
+      "overlap_note": "Distinct from pacific-hospital-operation-spinal-cap ($580M–$900M Long Beach spinal-surgery kickback ring) and riverside-heidary-workers-comp-lien-mill-fraud ($150M Riverside/OC lien mill), though all three catalyzed California's SB 1160 / AB 1244 workers' comp anti-fraud reforms.",
+      "source_dossier": "14_hidden_healthcare_workerscomp_fraud",
+      "summary": "In September 2015, the Los Angeles County District Attorney unsealed two grand jury indictments (132 felony counts across 15 defendants, later refiled in March 2017 as cases BA455469, BA455470, and BA455473) exposing a $150 million+ workers' compensation fraud conspiracy centered on Frontline Medical Associates and Firstline Health Inc. Prosecutors alleged that orthopedic surgeon Dr. Munir Uwaydah—who fled the United States to Lebanon in June 2010—and his associates paid marketers and attorneys up to $10,000/month in illegal patient-referral kickbacks, billed insurers for phantom office visits, fake MRIs from a trailer behind the clinic, and inflated prescriptions, and had physician assistant Peter Nelson (who never attended medical school) perform surgeries on at least 21 patients without Uwaydah present, leaving patients scarred and requiring corrective procedures. In December 2018, Uwaydah's business partner and chiropractor Paul Turley pleaded guilty to felony conspiracy to commit insurance fraud, insurance fraud, unlawful patient referrals, and mayhem, filing a sworn factual statement detailing Uwaydah's secret control of Frontline/Firstline and massive receivables. Uwaydah remains a fugitive in Lebanon (confirmed in March 2024 LA Times reporting and a May 2025 California Court of Appeal decision affirming dismissal of Frontline's $2.25M civil malpractice suit over discovery misconduct). Presumption of innocence applies to Uwaydah and any co-defendants (including Kelly Soo Park, previously acquitted of a 2008 murder charge in 2013, and Peter Nelson) on any unresolved criminal counts.",
+      "where_money_went": [
+        {
+          "entity": "Frontline Medical Associates & Firstline Health Inc. (Munir Uwaydah / Paul Turley)",
+          "role": "Southern California workers' compensation clinics and lien-filing entities that billed $150M+ for unnecessary surgeries, phantom visits, and trailer MRIs",
+          "amount_note": "$150M+ billed to California workers' comp insurers and self-insured employers; Paul Turley pleaded guilty Dec. 2018; Uwaydah fugitive in Lebanon since 2010",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Patient Marketers, Cappers & Affiliate Entities (YDG Marketing, California MRI)",
+          "role": "Paid up to $10,000/month in alleged kickbacks to steer 20–30 injured workers per month into Frontline clinics and an exclusive trailer MRI facility",
+          "amount_note": "Charged in LA County DA indictments (BA425397 / BA435339 / refiled 2017); presumption of innocence applies to any unadjudicated defendants",
+          "entity_type": "Marketers & Intermediaries"
+        },
+        {
+          "entity": "Real Estate & Shell Holding Entities (Notre Dame Properties)",
+          "role": "Beverly Hills mansion deeded by Turley to a Uwaydah-linked LLC prior to indictment; targeted by a 2021 California 'freeze and seize' restitution trustee order",
+          "amount_note": "Asset subject to 2021 freeze-and-seize order for victim restitution (later embroiled in LLC resale and 2024 eviction litigation per LA Times)",
+          "entity_type": "Asset-Holding Entities"
+        }
+      ],
+      "oversight_findings": [
+        "Two Los Angeles County grand juries heard testimony from 102 witnesses before returning 132 felony counts in 2015 (refiled in March 2017 after a judge dismissed initial aggravated mayhem counts for insufficient evidence).",
+        "In December 2018, co-owner Paul Turley pleaded guilty to felony conspiracy to commit insurance fraud, insurance fraud, unlawful referrals, and mayhem, and submitted a sworn factual statement confirming Uwaydah's de facto control of Frontline/Firstline.",
+        "Workers' Compensation Appeals Board (WCAB) judges stayed Firstline/Frontline medical liens under Labor Code § 4615 after finding de facto control by criminally charged providers Uwaydah and Turley.",
+        "In May 2025, the California Court of Appeal affirmed terminating sanctions dismissing Frontline Medical Associates' $2.25M civil malpractice suit, citing Uwaydah's fugitive status since 2010 and Frontline's 'mockery of the judicial process.'"
+      ],
+      "agency_response": "The California Department of Industrial Relations (DIR) and Division of Workers' Compensation (DWC) issued a January 2017 anti-fraud white paper explicitly noting that prior law allowed criminally charged and even convicted providers to continue collecting on WCAB liens, and created a dedicated Anti-Fraud Unit and Special Adjudication Unit (SAU) to freeze and consolidate tainted liens.",
+      "reforms_status": "Enacted and actively enforced statewide. California enacted SB 1160 (Labor Code § 4615, effective Jan. 1, 2017) automatically staying liens of criminally charged providers, AB 1244 (Labor Code § 139.21, effective Jan. 1, 2017) mandating suspension of convicted providers and special lien-dismissal proceedings, and AB 1422 (2017) closing timing gaps. By March 2018, DIR reported 157 criminally charged providers and 465,000+ liens stayed under § 4615 and 227 providers suspended under § 139.21, with SAU lien-consolidation rulings continuing in 2026.",
+      "sources": [
+        {
+          "title": "California Surgeon Accused of Leading $150 Million Insurance Scam",
+          "publisher": "Reveal / Center for Investigative Reporting",
+          "date": "2015-09-16",
+          "report_id": "BA425397",
+          "url": "https://revealnews.org/article/california-surgeon-accused-of-leading-150-million-insurance-scam/"
+        },
+        {
+          "title": "Los Angeles Prosecutors Refile Charges in $150M Workers' Comp Fraud Case",
+          "publisher": "Insurance Journal",
+          "date": "2017-03-20",
+          "report_id": "BA455469",
+          "url": "https://www.insurancejournal.com/news/west/2017/03/20/445067.htm"
+        },
+        {
+          "title": "Party-Throwing Squatters Evicted from Mansion Near LeBron James (Documenting Uwaydah Fugitive Status, Turley Conviction & 2021 Freeze-and-Seize Order)",
+          "publisher": "Los Angeles Times",
+          "date": "2024-03-29",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2024-03-29/lebron-james-concerned-about-party-throwing-squatters-near-his-beverly-grove-home-report-says"
+        },
+        {
+          "title": "Factual Statement of Paul Turley (Filed Dec. 3, 2018 in Los Angeles County Superior Court)",
+          "publisher": "WorkCompCentral (Court Filing)",
+          "date": "2018-12-03",
+          "report_id": "BA455469",
+          "url": "https://ww3.workcompcentral.com/fileupload/uploads/2018-12-06-0539252018%20Factual%20Statement%20PTurley%20Filed%201232018.pdf"
+        },
+        {
+          "title": "Munir Uwaydah Entity Loses $2.25M Legal Malpractice Case (Summarizing May 2025 Appellate Dismissal & Dec. 2018 Turley Guilty Plea)",
+          "publisher": "WorkCompAcademy",
+          "date": "2025-06-02",
+          "report_id": "",
+          "url": "https://www.workcompacademy.com/2025/06/munir-uwaydah-entity-loses-2-25m-legal-malpractice-case/"
+        },
+        {
+          "title": "Report on Anti-Fraud Efforts in the California Workers' Compensation System (SB 1160 & AB 1244 White Paper)",
+          "publisher": "California Department of Industrial Relations (DIR)",
+          "date": "2017-01-18",
+          "report_id": "SB 1160 / AB 1244",
+          "url": "https://www.dir.ca.gov/fraud_prevention/fraud-white-paper.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ca-compounding-pharmacy-tricare-kickback-rings",
+      "title": "Southern California Compounding Pharmacy & TRICARE / Federal Health Plan Kickback Rings (San Diego & Los Angeles, 2014–2024)",
+      "short_title": "SoCal Compounding Pharmacy Kickback Rings",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Fraud",
+      "agency": "U.S. Department of Justice (USAO-SDCA & USAO-CDCA) / Defense Criminal Investigative Service (DCIS) / NCIS / California Department of Insurance",
+      "amount_low_usd": 155334450,
+      "amount_high_usd": 405000000,
+      "amount_display": "$155.3M confirmed across four SoCal federal compounding convictions ($405M+ incl. $250M TYY Consulting CDCA indictment; $106.9M+ criminal restitution ordered)",
+      "amount_basis": "Lower bound sums four verified Southern California federal criminal convictions: Choice MD / The Medicine Shoppe (USAO-SDCA: $65,679,512 TRICARE reimbursements in SDCA out of $89.7M billed), Haeoyou Pharmacy / James Chen (USAO-CDCA: $62,654,938 TRICARE claims), TC Medical Pharmacy / Thu Van Le (USAO-CDCA: $13,000,000+ TRICARE & AmPlan claims), and West L.A. Compounding Pharmacy / Vahedi (USAO-CDCA: $14,000,000 paid). Upper bound adds the $250M+ TYY Consulting Southern California/Nevada compounding kickback conspiracy unsealed by USAO-CDCA in June 2018 (indictment allegations only; all unadjudicated defendants are presumed innocent unless proven guilty in court).",
+      "original_estimate_usd": null,
+      "recovered_usd": 106964603,
+      "timeframe": "2014–2024 (peak compounded-drug billing 2014–2016; federal sentencings completed through April 12, 2024)",
+      "era": "2010–2017",
+      "region": "San Diego County, Orange County & Los Angeles County",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from medical-pharmacy-fraud-randall ($269M Medi-Cal Rx diversion scheme) and pacific-hospital-operation-spinal-cap (Long Beach workers' comp surgical kickbacks).",
+      "source_dossier": "14_hidden_healthcare_workerscomp_fraud",
+      "summary": "Between 2014 and 2016, coordinated compounding pharmacy and marketer kickback networks across San Diego, Orange, and Los Angeles counties exploited federal TRICARE military health care and public employee benefit plans by mass-producing assembly-line pain creams, scar gels, and vitamin compounds billed at $10,000 to $194,707 per prescription. In the Southern District of California, Choice MD owners Jimmy and Ashley Collins—working with recruiters including former U.S. Marines and Sailors around Camp Pendleton and San Diego—paid service members ~$300/month kickbacks to accept unneeded creams filled by The Medicine Shoppe in Utah, draining $65.68 million from TRICARE in six months; Jimmy Collins received 10 years in federal prison (Jan. 2024), $65.68 million in restitution was ordered, and the final two recruiters were sentenced in April 2024 after authorities seized an 82-foot yacht, two Aston Martins, gold and silver bars, and real estate. In the Central District of California, federal prosecutors convicted Commerce pharmacy owner James Chen (Haeoyou Pharmacy: $62.65M billed to TRICARE; 34 months prison, $28.28M restitution, Aug. 2020), Corona/Pomona pharmacist Thu Van Le (TC Medical Pharmacy: $13M+ billed to TRICARE & Amtrak's AmPlan; 70 months prison, $11.75M restitution, Oct. 2021), and a West L.A. compounding pharmacy owner ($14M paid; 2.5 years prison, Feb. 2022), alongside a June 2018 CDCA indictment alleging a $250M+ compounding kickback ring centered on TYY Consulting (an indictment contains allegations only, and any unadjudicated defendants are presumed innocent unless and until proven guilty beyond a reasonable doubt).",
+      "where_money_went": [
+        {
+          "entity": "Choice MD (Jimmy & Ashley Collins), The Medicine Shoppe (CFK Inc.) & San Diego Military Recruiters",
+          "role": "Multi-level kickback ring targeting Southern California Marines/Sailors ($300/mo straw-patient bribes; 3%–7% recruiter commissions; $45.7M in pharmacy kickbacks to Collinses)",
+          "amount_note": "$65,679,512.71 TRICARE loss & restitution ordered ($89.7M total billed); Jimmy Collins sentenced to 10 yrs prison (Jan. 2024); recruiters Joshua Morgan (21 mos) & Kyle Adams (15 mos) sentenced April 2024",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Haeoyou Pharmacy / Clevis Management Inc. (James Chen) & Trestles RX LLC",
+          "role": "Commerce compounding pharmacy and Mission Viejo marketers operating sham telemedicine site Healtharchy.com, paying >50% kickbacks and billing up to $194,707 for a single prescription",
+          "amount_note": "$62,654,938 billed to TRICARE in five months; Chen sentenced Aug. 2020 to 34 months prison and $28,283,844 restitution",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "TC Medical Pharmacy (Thu Van Le) & West L.A. Compounding Pharmacy (Vahedi / Kieffer)",
+          "role": "Corona/Pomona and West L.A. compounding pharmacies paying up to 50% kickbacks to marketers soliciting TRICARE and Amtrak AmPlan beneficiaries",
+          "amount_note": "$27M+ combined fraudulent claims/payments; Thu Van Le sentenced Oct. 2021 (70 months, $11,751,247 restitution); Vahedi sentenced Feb. 2022 (30 months) & Kieffer ($1.25M restitution)",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "TYY Consulting & Affiliated Southern California/Nevada Compounding Pharmacies",
+          "role": "Alleged compounding prescription kickback intermediary disguised under 'marketing' contracts unsealed in June 2018 USAO-CDCA sweep",
+          "amount_note": "$250M+ in alleged fraudulent compounded claims (indictment allegations; presumption of innocence applies to any unadjudicated defendants)",
+          "entity_type": "Charged Defendants / Intermediaries"
+        }
+      ],
+      "oversight_findings": [
+        "DOJ USAO-SDCA court filings documented that compounding fraud schemes nationwide triggered a $2 billion explosion in TRICARE compounded-drug liability before TRICARE halted blanket reimbursements on May 9, 2015—a crisis U.S. Attorney Tara McGrath said 'almost put TRICARE into bankruptcy.'",
+        "In the San Diego Choice MD ring, average compounded prescriptions were billed at >$13,000 for a 30-day supply (peaking at ~$25,000), while Commerce-based Haeoyou Pharmacy extracted $194,707 from TRICARE on a single compounded prescription.",
+        "Multi-agency investigations (DCIS, NCIS, FBI, IRS-CI, HHS-OIG, Amtrak OIG, OPM OIG, DOL EBSA, and CA Department of Insurance) confirmed that pharmacies routinely waived mandatory co-payments and formulated creams purely to maximize reimbursement rather than medical necessity."
+      ],
+      "agency_response": "The Defense Health Agency (TRICARE) instituted strict ingredient-level screening and halted automatic reimbursement for compounded medications on May 9, 2015. Federal prosecutors in SDCA and CDCA partnered with DCIS, NCIS, and California CDI to pursue decade-long criminal prosecutions and civil asset forfeitures through 2024.",
+      "reforms_status": "TRICARE's May 2015 reimbursement overhaul eliminated the primary compounding-cream arbitrage loophole, and federal/state prosecutions established severe prison and asset-forfeiture precedents through April 2024. However, DOJ's 2024–2026 national takedowns show kickback marketers have pivoted from compounded pain creams to amniotic allografts, DME braces, and telehealth prescriptions.",
+      "sources": [
+        {
+          "title": "Husband and Wife Sentenced for $65 Million TRICARE Fraud",
+          "publisher": "U.S. Department of Justice (USAO-SDCA)",
+          "date": "2024-01-25",
+          "report_id": "18-CR-0432-JLS",
+          "url": "https://www.justice.gov/usao-sdca/pr/husband-and-wife-sentenced-65-million-tricare-fraud"
+        },
+        {
+          "title": "Final Defendants Sentenced in $65 Million TRICARE Fraud",
+          "publisher": "U.S. Department of Justice (USAO-SDCA)",
+          "date": "2024-04-12",
+          "report_id": "18-CR-1027-JLS",
+          "url": "https://www.justice.gov/usao-sdca/pr/final-defendants-sentenced-65-million-tricare-fraud"
+        },
+        {
+          "title": "Tennessee Doctors Sentenced in $65 Million TRICARE Fraud ($89.7M Total Billed)",
+          "publisher": "U.S. Department of Justice (USAO-SDCA)",
+          "date": "2020-09-18",
+          "report_id": "18-CR-1850-JLS",
+          "url": "https://www.justice.gov/usao-sdca/pr/tennessee-doctors-sentenced-65-million-tricare-fraud"
+        },
+        {
+          "title": "Monterey Park Man Sentenced to Nearly 3 Years in Prison for Role in $62 Million Compounded Medication Scam that Targeted TRICARE",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2020-08-26",
+          "report_id": "20-156",
+          "url": "https://www.justice.gov/usao-cdca/pr/monterey-park-man-sentenced-nearly-3-years-prison-role-62-million-compounded-medication"
+        },
+        {
+          "title": "Pharmacist Sentenced to Nearly 6 Years in Prison for Multimillion-Dollar Compounded Medicine Scam that Defrauded Health Care Plans",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2021-10-05",
+          "report_id": "21-208",
+          "url": "https://www.justice.gov/usao-cdca/pr/pharmacist-sentenced-nearly-6-years-prison-multimillion-dollar-compounded-medicine-scam"
+        },
+        {
+          "title": "West L.A. Compounding Pharmacy Owner Sentenced to 2½ Years in Federal Prison for Running $14 Million Health Care Fraud Scheme",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2022-02-07",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/west-la-compounding-pharmacy-owner-sentenced-2-years-federal-prison-running-14-million"
+        },
+        {
+          "title": "As Part of National Healthcare Fraud Sweep, Los Angeles-Based Prosecutors Filed 16 Cases Alleging $660 Million in Fraudulent Bills (TYY Consulting $250M+ Indictment)",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2018-06-28",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/part-national-healthcare-fraud-sweep-los-angeles-based-prosecutors-filed-16-cases"
+        }
+      ]
+    },
+    {
+      "id": "la-adhc-home-health-dme-fraud-wave",
+      "title": "Los Angeles Adult Day Health Care (ADHC) Moratorium, CBAS Restructuring & Home Health / DME Medicare–Medi-Cal Fraud Wave (2004–2023)",
+      "short_title": "LA ADHC, Home Health & DME Fraud Wave",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Fraud",
+      "agency": "California Department of Health Care Services (DHCS) / HHS-OIG / U.S. DOJ Medicare Fraud Strike Force (USAO-CDCA)",
+      "amount_low_usd": 72800000,
+      "amount_high_usd": 130000000,
+      "amount_display": "$72.8M+ confirmed in core LA Strike Force DME & home-health convictions (up to $130M+ incl. related LA home-health kickback cases; plus statewide ADHC→CBAS program overhaul)",
+      "amount_basis": "Lower bound sums verified Los Angeles-area DOJ Medicare/Medi-Cal Strike Force DME and home-health convictions: East Hollywood clinic/recruiter ring ($33.0M billed, $22.0M paid), Motley Action/Kaja power-wheelchair DME ring ($24.5M billed, $13.11M paid), GreatCare Home Health ($5.0M Medicare fraud, $14.9M treble civil judgment), Star Home Health ($4.4M paid), Long Beach DME firms ($2.6M + $1.5M), and Van Nuys ITC Medical Supply ($1.8M) = $72.8M. Upper bound incorporates the broader $58M LA home-health kickback indictment (June 2018) and statewide ADHC Medi-Cal program-integrity restructuring.",
+      "original_estimate_usd": null,
+      "recovered_usd": 30048232,
+      "timeframe": "2004–2023 (2004–2007 ADHC moratorium; 2011–2012 ADHC→CBAS conversion; 2006–2023 LA DME/home-health Strike Force convictions)",
+      "era": "2000–2009",
+      "region": "Los Angeles County & Southern California",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from medical-hospice-fraud-la (2018–2025 hospice explosion & Operation Skip Trace) and la-healthcare-takedown-2026 (Oct. 2026 hospice/atherectomy sweep), documenting the earlier 2004–2016 ADHC, home-health, and power-wheelchair DME fraud wave that preceded the LA hospice surge.",
+      "source_dossier": "14_hidden_healthcare_workerscomp_fraud",
+      "summary": "Long before Los Angeles County's post-2018 hospice fraud explosion, Southern California experienced a decade-long Medi-Cal and Medicare fraud wave across Adult Day Health Care (ADHC) centers, home health agencies, and durable medical equipment (DME) suppliers. Rapid proliferation of ADHC clinics and Medi-Cal billing abuse prompted California to impose an enrollment moratorium on new ADHC facilities in the mid-2000s (documented in 2005 Assembly Budget hearings and the 2007 LAO Medi-Cal analysis), freeze rates in 2009, and—following 2011 budget elimination (AB 97) and a late-2011 legal settlement—restructure ADHC effective April 1, 2012 into Community-Based Adult Services (CBAS) under Medi-Cal Managed Care Plans with 100% participant eligibility reviews. Yet HHS-OIG Report A-09-18-02002 subsequently found 23 of 24 reviewed California CBAS providers still failed federal/state health and safety standards (175 violations), while CMS's FY 2014 California Focused Program Integrity Review cited DHCS for failing to reject claims lacking ordering/referring provider NPIs. Simultaneously, the DOJ/HHS-OIG Medicare Fraud Strike Force in Los Angeles prosecuted dozens of home-health and power-wheelchair DME phantom-billing rings—including Tamara Motley's $24.5 million Hawthorne/Ventura power-wheelchair and phantom-repair ring (sentenced Dec. 2023 to 15 years prison and $13.11M restitution), a $33 million East Hollywood kickback ring (convicted June 2019), GreatCare Home Health ($14.9M treble civil judgment and nearly 5-year prison term), and Star Home Health in La Verne ($4.1M–$4.4M kickback convictions).",
+      "where_money_went": [
+        {
+          "entity": "Action Medical Equipment (Hawthorne) & Kaja Medical (Ventura) — Tamara Yvonne Motley",
+          "role": "Enrolled DME suppliers under out-of-state relatives' names, paid marketers/corrupt doctors for unnecessary power wheelchairs, then pivoted after 2011 Medicare rule changes to phantom $3,000–$4,000 wheelchair 'repairs'",
+          "amount_note": "$24.5M billed to Medicare ($18.2M Action + $6.3M Kaja); $13,107,422 paid & ordered in restitution; Motley sentenced Dec. 2023 to 15 years federal prison",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "East Hollywood Clinic & Patient Recruiter Ring (Avetisyan, Minasyan & Co-Defendants)",
+          "role": "Los Angeles Medicare Fraud Strike Force kickback and phantom-billing conspiracy across home-health and outpatient services",
+          "amount_note": "$33M fraudulent Medicare claims submitted ($22M paid); trial convictions June 2019",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "GreatCare Home Health Agency & Star Home Health Resources (La Verne)",
+          "role": "Los Angeles-area home health agencies paying cash kickbacks to physicians and patient recruiters for medically unnecessary home health certifications",
+          "amount_note": "$5.0M GreatCare criminal fraud ($14.9M treble FCA judgment + $2.04M doctor settlements); $4.1M–$4.4M Star Home Health kickback convictions (2017–2018)",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Noncompliant ADHC / CBAS Centers & Storefront DME Suppliers (Van Nuys / Long Beach)",
+          "role": "Storefront power-wheelchair suppliers (ITC Medical Supply $1.8M; Long Beach DME $4.1M) and ADHC/CBAS centers flagged in state moratoria and HHS-OIG inspections",
+          "amount_note": "23 of 24 sampled California CBAS centers noncompliant in HHS-OIG A-09-18-02002; ADHC shifted to managed-care CBAS in April 2012",
+          "entity_type": "High-Risk Providers"
+        }
+      ],
+      "oversight_findings": [
+        "California Legislative Analyst's Office (2007 Medi-Cal Analysis) and May 2005 Assembly Budget hearings documented the state's moratorium on new ADHC facilities and Medi-Cal anti-fraud interventions.",
+        "HHS-OIG Audit A-09-18-02002 found that 23 of 24 reviewed California CBAS/ADHC providers failed to comply with federal Section 1115 waiver and state health/safety requirements, citing 175 total deficiencies.",
+        "CMS's March 2016 California Focused Program Integrity Review (FY 2014) found California out of compliance with federal ordering/referring provider (ORP) NPI edit requirements, exposing Medi-Cal to claims ordered by unscreened providers.",
+        "DOJ/HHS-OIG Los Angeles Strike Force convictions documented how fraud rings adapted rapidly to payment reforms—such as Motley pivoting from upfront power-wheelchair billing to $3,000–$4,000 phantom repairs after Medicare's January 2011 rule change."
+      ],
+      "agency_response": "DHCS imposed the mid-2000s ADHC moratorium, transitioned ADHC into managed-care CBAS effective April 1, 2012 under a Section 1115 waiver requiring 100% participant reassessment, and designated prospective Home Health Agencies and DME suppliers as 'High' categorical risk requiring Live Scan fingerprinting effective October 11, 2014. DHCS, CDPH, and CDA committed to strengthening joint CBAS inspections following HHS-OIG A-09-18-02002.",
+      "reforms_status": "ADHC was permanently replaced by CBAS under Medi-Cal Managed Care Plans, and federal/state ACA high-risk screening rules now apply to newly enrolling HHA and DME providers. However, as CA State Auditor Report 2025-605 (Oct. 2026) and the post-2018 LA hospice boom demonstrated, mobile/home-based fraud rings repeatedly migrated into adjacent loosely screened Medi-Cal/Medicare benefit categories (such as hospice and mobile wound care).",
+      "sources": [
+        {
+          "title": "LAO 2007-08 Budget Analysis: Medi-Cal (4260) — ADHC Moratorium & Anti-Fraud Efforts",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2007-02-21",
+          "report_id": "LAO 2007-08",
+          "url": "https://lao.ca.gov/analysis_2007/health_ss/hss_04_4260_anl07.aspx"
+        },
+        {
+          "title": "California Needs To Improve Oversight of Community-Based Adult Services Providers (A-09-18-02002)",
+          "publisher": "U.S. Department of Health and Human Services Office of Inspector General (HHS-OIG)",
+          "date": "2019-12-01",
+          "report_id": "A-09-18-02002",
+          "url": "https://oig.hhs.gov/oas/reports/region9/91802002.pdf"
+        },
+        {
+          "title": "California Focused Program Integrity Review Final Report (FY 2014)",
+          "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+          "date": "2016-03-24",
+          "report_id": "CA-FY14-PIR",
+          "url": "https://www.cms.gov/Medicare-Medicaid-Coordination/Fraud-Prevention/FraudAbuseforProfs/Downloads/CAfy14.pdf"
+        },
+        {
+          "title": "Redondo Beach Woman Sentenced to 15 Years in Prison for Leading $24 Million Scam that Billed Medicare for Unneeded Wheelchair Fixes",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2023-12-06",
+          "report_id": "23-267",
+          "url": "https://www.justice.gov/usao-cdca/pr/redondo-beach-woman-sentenced-15-years-prison-leading-24-million-scam-billed-medicare"
+        },
+        {
+          "title": "East Hollywood-Based Doctor and Patient Recruiter Found Guilty in $33 Million Medicare Fraud Scheme",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2019-06-07",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/east-hollywood-based-doctor-and-patient-recruiter-found-guilty-33-million-medicare"
+        },
+        {
+          "title": "Owner of Home Health Agency Sentenced to Nearly Five Years for Bilking Medicare Out of $5 Million in Health Care Fraud Scheme",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2014-07-29",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/owner-home-health-agency-sentenced-nearly-five-years-bilking-medicare-out-5-million"
+        },
+        {
+          "title": "Owner of Home Health Agency That Defrauded Medicare Ordered to Pay $14.9 Million — Three Times the Losses Caused by Scheme",
+          "publisher": "U.S. Department of Justice (USAO-CDCA)",
+          "date": "2013-09-18",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/owner-home-health-agency-defrauded-medicare-ordered-pay-149-million-three-times-losses"
+        }
+      ]
+    },
+    {
+      "id": "ca-dds-regional-centers-behavioral-health-telehealth",
+      "title": "California Behavioral Health Telehealth Fraud (Done Global $90M Scheme), Medi-Cal Autism ABA Settlements & DDS Regional Center Oversight Gaps (2018–2026)",
+      "short_title": "CA Behavioral Health, ABA & DDS Oversight",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Fraud",
+      "agency": "U.S. DOJ (USAO-NDCA & USAO-SDCA) / California DOJ DMFEA / California Department of Developmental Services (DDS) / DHCS",
+      "amount_low_usd": 12950000,
+      "amount_high_usd": 90650000,
+      "amount_display": "$12.95M insurer/Medi-Cal loss ($12.3M Done Global + $650K Prism ABA) to $90.65M total criminal telehealth/ABA scheme scale (separate from $6.5B DDS Regional Center oversight audit)",
+      "amount_basis": "Lower bound combines verified insurer/public-program payments in Silicon Valley's Done Global behavioral-health telehealth fraud (>$12.3M paid by Medicare, Medicaid & commercial insurers) and Prism Behavioral Solutions' $650,000 Medi-Cal autism ABA False Claims Act settlement. Upper bound reflects DOJ's $90M Done Global criminal scheme valuation (July 7, 2026 sentencing) plus the $650K Prism settlement. DDS's $6.5B FY 2021–22 Regional Center budget audited in CSA Report 2021-107 is an oversight/caseload governance finding—not criminal fraud—and is excluded from the fraud range.",
+      "original_estimate_usd": null,
+      "recovered_usd": 2650000,
+      "timeframe": "2016–2026 (2022 Prism ABA settlement & CSA 2021-107 DDS audit; 2023 CSA 2023-115 behavioral health audit; July–Oct. 2026 Done Global sentencings & CSA 2025-605)",
+      "era": "2018–2026",
+      "region": "San Francisco Bay Area / Southern California / Statewide",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Done Global's $90M criminal scheme combined consumer subscription fees with >$12.3M paid jointly by Medicare, Medicaid, and commercial insurers (DOJ did not publish a public-only disaggregation). Prism Behavioral Solutions ($650,000) is 100% public Medi-Cal. DDS's $6.5B FY 2021–22 Regional Center allocation (CSA 2021-107) represents audited public program spending with oversight gaps, not criminal fraud.",
+      "overlap_note": "Complements medical-perm-improper-payments (citing CSA 2025-605's October 2026 finding of flat DHCS investigative staffing) without duplicating its PERM improper-payment figures.",
+      "source_dossier": "14_hidden_healthcare_workerscomp_fraud",
+      "summary": "Rapid expansion of California's behavioral health, autism Applied Behavior Analysis (ABA), and digital telehealth sectors outpaced state oversight between 2018 and 2026, producing landmark federal convictions alongside major State Auditor warnings. In the Northern District of California, Silicon Valley digital mental health company Done Global Inc. / Done Health P.C. operated a $90 million 'subscription for prescription' scheme distributing over 37 million Adderall pills and submitting fraudulent prior authorizations that caused Medicare, Medicaid, and commercial insurers to pay over $12.3 million; on July 7, 2026—the first sentencing under DOJ's new West Coast Strike Force—Founder/CEO Ruthia He was sentenced to 6 years (72 months) in federal prison and a $1 million fine (including obstruction of justice for deleting records and moving operations to China), Clinical President David Brody received 2 years and a $1 million fine, and a prescriber (Jonathan Decker) was convicted in October 2026. In Medi-Cal autism services, Woodland Hills-based Prism Behavioral Solutions paid $650,000 in May 2022 (USAO-SDCA & CA DOJ DMFEA, without admission of liability) to resolve False Claims Act allegations of billing Medi-Cal for cancelled ABA therapy sessions. Structurally, California State Auditor Report 2021-107 (June 2022) found that DDS's $6.5 billion network of 21 private nonprofit regional centers serving >380,000 consumers with developmental disabilities routinely violated caseload caps and lacked electronic records (CERMS) to track timely services; CSA Report 2023-115 (Nov. 2023) found DHCS failed to verify timely behavioral health access for 5.7 million Medi-Cal children; and CSA Report 2025-605 (Oct. 2026) warned that DHCS investigative staffing remained flat (137 in 2016 vs. 141 in 2026) while Medi-Cal's budget more than doubled.",
+      "where_money_went": [
+        {
+          "entity": "Done Global Inc. / Done Health P.C. (Ruthia He & David Brody)",
+          "role": "California digital mental-health startup that spent >$40M on social media ads, paid clinicians up to $60K/mo for 30-second Adderall auto-refills, and falsified insurer prior authorizations",
+          "amount_note": "$90M criminal scheme distributing >37M Adderall pills; >$12.3M paid by Medicare, Medicaid & commercial insurers; He sentenced July 7, 2026 to 6 yrs prison + $1M fine; Brody 2 yrs + $1M fine",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Prism Behavioral Solutions / Prism Autism Foundation (Woodland Hills)",
+          "role": "Southern California ABA autism therapy provider accused in a qui tam False Claims Act suit of billing Medi-Cal for cancelled/unrendered sessions (2016–2019)",
+          "amount_note": "$650,000 civil FCA settlement (May 9, 2022; $130,000 whistleblower share; resolved without admission of liability)",
+          "entity_type": "Civil Settlement Entity"
+        },
+        {
+          "entity": "California DDS & 21 Nonprofit Regional Centers (CSA 2021-107)",
+          "role": "Private nonprofit corporations administering $6.5B (FY 2021–22) in Lanterman Act developmental disability and autism vendor services under DDS oversight",
+          "amount_note": "Oversight/caseload-compliance audit finding (not fraud): most regional centers exceeded statutory caseload ratios for years without consumer-level timely-access tracking",
+          "entity_type": "Public Program Intermediaries"
+        }
+      ],
+      "oversight_findings": [
+        "DOJ OPA & USAO-NDCA (July 7, 2026) secured landmark federal prison sentences against Done Global CEO Ruthia He (72 months) and Clinical President David Brody (24 months) for a $90M behavioral-health telehealth fraud and controlled-substance conspiracy (>37M Adderall pills; >$12.3M insurer losses).",
+        "USAO-SDCA & CA DOJ DMFEA (May 9, 2022) recovered $650,000 from Prism Behavioral Solutions for allegedly billing Medi-Cal for cancelled autism ABA sessions.",
+        "CA State Auditor Report 2021-107 (June 28, 2022) found most of California's 21 regional centers ($6.5B FY 2021–22 allocation) exceeded maximum service-coordinator caseload ratios for years and DDS lacked an electronic records system (CERMS) to verify timely service delivery.",
+        "CA State Auditor Report 2023-115 (Nov. 28, 2023) found DHCS did not verify timely behavioral-health appointment access for children across county mental health and Drug Medi-Cal plans, and Report 2025-605 (Oct. 15, 2026) documented DHCS closing fraud referrals on providers with >2,000% billing spikes amid stagnant investigative staffing (141 staff in 2026 vs. 137 in 2016)."
+      ],
+      "agency_response": "DDS agreed with most CSA Report 2021-107 recommendations, began phasing in Regional Center Performance Measures and Quality Incentive Program metrics (starting with Early Start ages 0–3 in 2024), and cited development of the Consumer Electronic Records Management System (CERMS) to close data gaps, while disagreeing on annual core staffing formula updates. DHCS agreed to pilot 'secret shopper' timely-access audits for behavioral health plans in 2025–2026 and submitted a Program Integrity Action Plan to CMS in February 2026.",
+      "reforms_status": "Partially implemented and actively contested. DOJ established the West Coast Health Care Fraud Strike Force (NDCA/AZ/NV) and National Fraud Enforcement Division in 2026 to target tech-driven telehealth fraud. At the state level, DDS's CERMS rollout and DHCS's secret-shopper behavioral health audits remain in progress, while CSA Report 2025-605 (Oct. 2026) kept DHCS Medi-Cal oversight on California's State High-Risk List.",
+      "sources": [
+        {
+          "title": "Founder/CEO and Clinical President of Digital Health Company Sentenced to 72 Months and 24 Months, Respectively, for $90 Million Scheme to Distribute over 37 Million Pills of Adderall",
+          "publisher": "U.S. Department of Justice (Office of Public Affairs / USAO-NDCA)",
+          "date": "2026-07-07",
+          "report_id": "26-744",
+          "url": "https://www.justice.gov/opa/pr/founderceo-and-clinical-president-digital-health-company-sentenced-8-years-90-million-scheme"
+        },
+        {
+          "title": "Doctor Convicted for Conspiring to Distribute Over 2 Million Stimulant Pills (Done Global Prescriber Jonathan Decker)",
+          "publisher": "U.S. Department of Justice (Office of Public Affairs)",
+          "date": "2026-10-02",
+          "report_id": "",
+          "url": "https://www.justice.gov/opa/pr/doctor-convicted-conspiring-distribute-over-2-million-stimulant-pills"
+        },
+        {
+          "title": "Southern California Center for Autistic Children Pays $650,000 to Resolve Allegations of Fraudulent Billing",
+          "publisher": "U.S. Department of Justice (USAO-SDCA)",
+          "date": "2022-05-09",
+          "report_id": "19-CV-0043-W",
+          "url": "https://www.justice.gov/usao-sdca/pr/southern-california-center-autistic-children-pays-650000-resolve-allegations-fraudulent"
+        },
+        {
+          "title": "Attorney General Bonta Announces Settlement Resolving Medi-Cal Fraud Allegations (Prism Autism / DMFEA)",
+          "publisher": "California Department of Justice (Office of the Attorney General)",
+          "date": "2022-05-09",
+          "report_id": "",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-settlement-resolving-medi-cal-fraud-allegations"
+        },
+        {
+          "title": "Report 2021-107: Department of Developmental Services: Its Failure to Adequately Address Regional Center Caseload Ratios and Monitor Service Delivery Puts Consumers at Risk",
+          "publisher": "California State Auditor",
+          "date": "2022-06-28",
+          "report_id": "2021-107",
+          "url": "https://information.auditor.ca.gov/reports/2021-107/index.html"
+        },
+        {
+          "title": "Report 2023-115: Medi-Cal Behavioral Health Services for Children",
+          "publisher": "California State Auditor",
+          "date": "2023-11-28",
+          "report_id": "2023-115",
+          "url": "https://information.auditor.ca.gov/reports/2023-115/index.html"
+        },
+        {
+          "title": "Report 2025-605: State High-Risk Program: Assessment of Department of Health Care Services Medi-Cal Oversight",
+          "publisher": "California State Auditor",
+          "date": "2026-10-15",
+          "report_id": "2025-605",
+          "url": "https://www.auditor.ca.gov/wp-content/uploads/2026/10/2025-605-Report.pdf"
+        }
+      ]
+    },
+    {
+      "id": "riverside-heidary-workers-comp-lien-mill-fraud",
+      "title": "Peyman Heidary Southern California $150M Workers' Compensation Sham Law-Firm & Clinic Lien Mill (Riverside/Orange/LA Counties, 2009–2024)",
+      "short_title": "Heidary $150M Workers' Comp Lien Mill",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Fraud",
+      "agency": "Riverside County District Attorney / California Department of Insurance (CDI) / DIR Division of Workers' Compensation (DWC)",
+      "amount_low_usd": 98000000,
+      "amount_high_usd": 150000000,
+      "amount_display": "$98M indicted to $150M proven at trial (54 years, 8 months state prison; $23M+ criminal fines/restitution ordered April 2024)",
+      "amount_basis": "Initial Riverside County indictment (RIF1670175) charged $98 million in workers' compensation insurance fraud; evidence presented at Heidary's 2024 jury trial—including his own testimony—established total fraud damages of approximately $150 million. Heidary was convicted on 68 felony counts in January 2024 and sentenced April 12, 2024 to 54 years, 8 months in state prison and $23M+ in fines/restitution.",
+      "original_estimate_usd": null,
+      "recovered_usd": 23000000,
+      "timeframe": "2009–2024 (criminal enterprise 2009–2014; charged 2014/2016; jury conviction Jan. 2024; sentenced April 12, 2024)",
+      "era": "2010–2017",
+      "region": "Inland Empire (Riverside County), Orange County & Los Angeles County",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "The $98M–$150M workers' compensation fraud targeted commercial workers' compensation insurers and California's broader workers' compensation system (which encompasses public/self-insured employers and the State Compensation Insurance Fund); because the court did not publish a public-agency-only loss split, this figure is excluded from direct Medi-Cal and State General Fund totals.",
+      "overlap_note": "Distinct from pacific-hospital-operation-spinal-cap and la-uwaydah-frontline-workers-comp-fraud; together these three Southern California workers' comp rings drove California's SB 1160 / AB 1244 lien-stay and provider-suspension reforms.",
+      "source_dossier": "14_hidden_healthcare_workerscomp_fraud",
+      "summary": "Between at least 2009 and 2014, former Riverside chiropractor Peyman Heidary—operating under aliases including 'Brian Heidary,' 'Number One,' and 'The Godfather'—secretly owned and controlled a vertically integrated network of sham law firms (including Orange County Law Group Inc.) and cookie-cutter health clinics across Riverside, Orange, and Los Angeles counties. Using straw owners to conceal his control, Heidary paid cappers $100 per referral to recruit thousands of legitimately injured workers, funneled them through unnecessary tests and specialist referrals to generate inflated medical bills, and filed mass Workers' Compensation Appeals Board (WCAB) liens to pressure insurers into settlements—while leaving injured workers without effective medical care. Originally charged in July 2014 and indicted by a Riverside County grand jury in 2016 (Case No. RIF1670175, alongside co-defendants including attorney Cary David Abramowitz, Ana Solis, and Gladys Ross), Heidary was convicted by a Riverside County jury in January 2024 on 68 felony counts of insurance fraud, conspiracy, and money laundering. Although initially indicted for $98 million, trial evidence—including Heidary's testimony—established $150 million in total fraud damages. On April 12, 2024, Judge Charles Koosed sentenced Heidary to 54 years and 8 months in California state prison and ordered more than $23 million in fines/restitution; the full sentence remains standing as of 2026.",
+      "where_money_went": [
+        {
+          "entity": "Peyman Heidary & Secretly Controlled Southern California Clinic Network",
+          "role": "Architect of a vertically integrated workers' compensation lien mill using straw owners and cookie-cutter chiropractic/specialist referrals",
+          "amount_note": "$150M proven fraud damages at trial ($98M initially indicted); convicted Jan. 2024 on 68 felony counts; sentenced April 12, 2024 to 54 years, 8 months state prison and $23M+ fines/restitution",
+          "entity_type": "Criminal Perpetrators"
+        },
+        {
+          "entity": "Sham Law Firms & Capping Network (Orange County Law Group Inc. / Cary David Abramowitz)",
+          "role": "Recruited injured workers via $100/patient cappers and filed mass WCAB liens to force insurer settlements",
+          "amount_note": "Liens of Orange County Law Group Inc. & Cary Abramowitz stayed by DIR under Labor Code § 4615; presumption of innocence preserved for any co-defendant counts without verified conviction",
+          "entity_type": "Legal / Lien Intermediaries"
+        }
+      ],
+      "oversight_findings": [
+        "Riverside County Superior Court jury (Jan. 2024, Case RIF1670175) convicted Heidary on 68 felony counts after trial evidence expanded proven fraud damages from $98M to $150M.",
+        "Published appellate decision Heidary v. Superior Court (Cal. Ct. App., 4th Dist., Div. 2, Aug. 14, 2018, E068607) upheld prosecution of the multi-county workers' compensation fraud enterprise in Riverside County.",
+        "California Department of Industrial Relations (DIR) issued formal Labor Code § 4615 lien-stay documentation blocking collection on Orange County Law Group Inc. / Cary Abramowitz liens tied to RIF1670175.",
+        "Trial testimony from injured workers (including certified nursing assistant Denise Rivera) documented how Heidary's clinics prioritized repetitive billing over actual recovery, releasing patients with untreated injuries."
+      ],
+      "agency_response": "Riverside County District Attorney Mike Hestrin, the California Department of Insurance (CDI), and the National Insurance Crime Bureau (NICB) pursued the decade-long prosecution to verdict, securing one of the longest white-collar state prison sentences in California history (54 years, 8 months). DIR deployed Labor Code § 4615 automatic lien stays and § 139.21 provider suspensions to prevent indicted and convicted operators from monetizing pending WCAB liens.",
+      "reforms_status": "SB 1160 (Labor Code § 4615), AB 1244 (Labor Code § 139.21), and AB 1422 (2017) substantially curtailed fraudulent WCAB lien mills by automatically staying liens upon criminal indictment and shifting the burden of proof onto suspended providers in Special Adjudication Unit (SAU) consolidation hearings. DIR's March 2018 progress report documented 465,000+ stayed liens across 157 criminally charged providers, and SAU enforcement remains active in 2026.",
+      "sources": [
+        {
+          "title": "Former Chiropractor Sentenced to More Than 54 Years in State Prison for $150 Million Workers' Compensation Fraud Scheme (Riverside County DA Announcement)",
+          "publisher": "National Insurance Crime Bureau (NICB) / Riverside County District Attorney",
+          "date": "2024-04-12",
+          "report_id": "RIF1670175",
+          "url": "https://www.nicb.org/news/regional-news/former-chiropractor-sentenced-more-54-years-state-prison-150-million-workers"
+        },
+        {
+          "title": "California Chiropractor Sentenced to 54 Years for $150M Workers' Comp Fraud",
+          "publisher": "Insurance Journal",
+          "date": "2024-04-16",
+          "report_id": "RIF1670175",
+          "url": "https://www.insurancejournal.com/news/west/2024/04/16/770041.htm"
+        },
+        {
+          "title": "Heidary v. Superior Court (Cal. Ct. App., 4th Dist., Div. 2, E068607)",
+          "publisher": "California Court of Appeal (via Justia Law)",
+          "date": "2018-08-14",
+          "report_id": "E068607",
+          "url": "https://law.justia.com/cases/california/court-of-appeal/2018/e068607.html"
+        },
+        {
+          "title": "Labor Code Section 4615 Lien-Stay Documentation: Orange County Law Group, Inc. & Cary David Abramowitz (People v. Peyman Heidary et al.)",
+          "publisher": "California Department of Industrial Relations (DIR)",
+          "date": "2017-01-01",
+          "report_id": "LC 4615 / RIF1670175",
+          "url": "https://www.dir.ca.gov/fraud_prevention/4615-Documentation/4615_Orange_County_Law_Group_Inc_&_Cary_David_Abramowitz.pdf"
+        },
+        {
+          "title": "DWC Special Adjudication Unit (SAU) — Labor Code § 4615 & § 139.21 Enforcement Calendar",
+          "publisher": "California Department of Industrial Relations (DIR / DWC)",
+          "date": "2026-01-27",
+          "report_id": "SB 1160 / AB 1244",
+          "url": "https://www.dir.ca.gov/dwc/sb1160-ab1244/special-adjudication-unit-calendar.htm"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Report 2013-119: California Department of Health Care Services: Its Failure to Properly Administer the Drug Medi-Cal Treatment Program Created Opportunities for Fraud",
+      "publisher": "California State Auditor",
+      "date": "2014-08-19",
+      "report_id": "2013-119",
+      "url": "https://information.auditor.ca.gov/reports/summary/2013-119"
+    },
+    {
+      "title": "Ex-President and CEO of Long Beach Substance Abuse Treatment Provider Sentenced to 7 Years in Prison for Health Care Fraud",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2021-09-02",
+      "report_id": "21-177",
+      "url": "https://www.justice.gov/usao-cdca/pr/ex-president-and-ceo-long-beach-substance-abuse-treatment-provider-sentenced-7-years"
+    },
+    {
+      "title": "3 Found Guilty of Participating in Scheme to Submit Millions of Dollars in Fraudulent Bills for Substance Abuse Treatment for Teens",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2022-05-09",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/3-found-guilty-participating-scheme-submit-millions-dollars-fraudulent-bills-substance"
+    },
+    {
+      "title": "Two Inglewood Women Get Prison Sentences for Health Care Fraud and Fraudulently Billing Drug Medi-Cal",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2021-04-28",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/two-inglewood-women-get-prison-sentences-health-care-fraud-and-fraudulently-billing"
+    },
+    {
+      "title": "Beverly Hills Body Broker Charged with Stealing Nearly $38 Million While Preying on Sober Living Patients Sentenced to 10 Years in Prison",
+      "publisher": "Orange County District Attorney",
+      "date": "2022-08-16",
+      "report_id": "20CF1682",
+      "url": "https://ocdistrictattorney.gov/press/beverly-hills-body-broker-charged-with-stealing-nearly-38-million-while-preying-on-sober-living-patients-sentenced-to-10-years-in-prison/"
+    },
+    {
+      "title": "Orange County Sober Living Homes Owner Indicted for Allegedly Paying Nearly $175,000 in Kickbacks to 'Body Brokers'",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2024-04-29",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/orange-county-sober-living-homes-owner-indicted-allegedly-paying-nearly-175000"
+    },
+    {
+      "title": "Informational Bulletin Regarding Medi-Cal Requirement to Submit Fingerprints for a Criminal Background Check (High Categorical Risk: DMC, HHA, DME)",
+      "publisher": "California Department of Health Care Services (DHCS)",
+      "date": "2015-09-11",
+      "report_id": "W&I Code 14043.38",
+      "url": "https://mcweb.apps.prd.cammis.medi-cal.ca.gov/page/informational-bulletin-regarding-medi-cal-requirement-to-submit-fingerprints-for-a-criminal-background-check"
+    },
+    {
+      "title": "Senate Judiciary Committee Analysis of SB 913 (Summarizing Enacted SB 1228, AB 3162 & SB 992 of 2018)",
+      "publisher": "California State Senate Judiciary Committee",
+      "date": "2024-04-23",
+      "report_id": "SB 913 / SB 1228 / AB 3162",
+      "url": "https://sjud.senate.ca.gov/sites/sjud.senate.ca.gov/files/sb_913_umberg_sjud_analysis.pdf"
+    },
+    {
+      "title": "California Surgeon Accused of Leading $150 Million Insurance Scam",
+      "publisher": "Reveal / Center for Investigative Reporting",
+      "date": "2015-09-16",
+      "report_id": "BA425397",
+      "url": "https://revealnews.org/article/california-surgeon-accused-of-leading-150-million-insurance-scam/"
+    },
+    {
+      "title": "Los Angeles Prosecutors Refile Charges in $150M Workers' Comp Fraud Case",
+      "publisher": "Insurance Journal",
+      "date": "2017-03-20",
+      "report_id": "BA455469",
+      "url": "https://www.insurancejournal.com/news/west/2017/03/20/445067.htm"
+    },
+    {
+      "title": "Party-Throwing Squatters Evicted from Mansion Near LeBron James (Documenting Uwaydah Fugitive Status, Turley Conviction & 2021 Freeze-and-Seize Order)",
+      "publisher": "Los Angeles Times",
+      "date": "2024-03-29",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2024-03-29/lebron-james-concerned-about-party-throwing-squatters-near-his-beverly-grove-home-report-says"
+    },
+    {
+      "title": "Factual Statement of Paul Turley (Filed Dec. 3, 2018 in Los Angeles County Superior Court)",
+      "publisher": "WorkCompCentral (Court Filing)",
+      "date": "2018-12-03",
+      "report_id": "BA455469",
+      "url": "https://ww3.workcompcentral.com/fileupload/uploads/2018-12-06-0539252018%20Factual%20Statement%20PTurley%20Filed%201232018.pdf"
+    },
+    {
+      "title": "Munir Uwaydah Entity Loses $2.25M Legal Malpractice Case (Summarizing May 2025 Appellate Dismissal & Dec. 2018 Turley Guilty Plea)",
+      "publisher": "WorkCompAcademy",
+      "date": "2025-06-02",
+      "report_id": "",
+      "url": "https://www.workcompacademy.com/2025/06/munir-uwaydah-entity-loses-2-25m-legal-malpractice-case/"
+    },
+    {
+      "title": "Report on Anti-Fraud Efforts in the California Workers' Compensation System (SB 1160 & AB 1244 White Paper)",
+      "publisher": "California Department of Industrial Relations (DIR)",
+      "date": "2017-01-18",
+      "report_id": "SB 1160 / AB 1244",
+      "url": "https://www.dir.ca.gov/fraud_prevention/fraud-white-paper.pdf"
+    },
+    {
+      "title": "Husband and Wife Sentenced for $65 Million TRICARE Fraud",
+      "publisher": "U.S. Department of Justice (USAO-SDCA)",
+      "date": "2024-01-25",
+      "report_id": "18-CR-0432-JLS",
+      "url": "https://www.justice.gov/usao-sdca/pr/husband-and-wife-sentenced-65-million-tricare-fraud"
+    },
+    {
+      "title": "Final Defendants Sentenced in $65 Million TRICARE Fraud",
+      "publisher": "U.S. Department of Justice (USAO-SDCA)",
+      "date": "2024-04-12",
+      "report_id": "18-CR-1027-JLS",
+      "url": "https://www.justice.gov/usao-sdca/pr/final-defendants-sentenced-65-million-tricare-fraud"
+    },
+    {
+      "title": "Tennessee Doctors Sentenced in $65 Million TRICARE Fraud ($89.7M Total Billed)",
+      "publisher": "U.S. Department of Justice (USAO-SDCA)",
+      "date": "2020-09-18",
+      "report_id": "18-CR-1850-JLS",
+      "url": "https://www.justice.gov/usao-sdca/pr/tennessee-doctors-sentenced-65-million-tricare-fraud"
+    },
+    {
+      "title": "Monterey Park Man Sentenced to Nearly 3 Years in Prison for Role in $62 Million Compounded Medication Scam that Targeted TRICARE",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2020-08-26",
+      "report_id": "20-156",
+      "url": "https://www.justice.gov/usao-cdca/pr/monterey-park-man-sentenced-nearly-3-years-prison-role-62-million-compounded-medication"
+    },
+    {
+      "title": "Pharmacist Sentenced to Nearly 6 Years in Prison for Multimillion-Dollar Compounded Medicine Scam that Defrauded Health Care Plans",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2021-10-05",
+      "report_id": "21-208",
+      "url": "https://www.justice.gov/usao-cdca/pr/pharmacist-sentenced-nearly-6-years-prison-multimillion-dollar-compounded-medicine-scam"
+    },
+    {
+      "title": "West L.A. Compounding Pharmacy Owner Sentenced to 2½ Years in Federal Prison for Running $14 Million Health Care Fraud Scheme",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2022-02-07",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/west-la-compounding-pharmacy-owner-sentenced-2-years-federal-prison-running-14-million"
+    },
+    {
+      "title": "As Part of National Healthcare Fraud Sweep, Los Angeles-Based Prosecutors Filed 16 Cases Alleging $660 Million in Fraudulent Bills (TYY Consulting $250M+ Indictment)",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2018-06-28",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/part-national-healthcare-fraud-sweep-los-angeles-based-prosecutors-filed-16-cases"
+    },
+    {
+      "title": "LAO 2007-08 Budget Analysis: Medi-Cal (4260) — ADHC Moratorium & Anti-Fraud Efforts",
+      "publisher": "California Legislative Analyst's Office (LAO)",
+      "date": "2007-02-21",
+      "report_id": "LAO 2007-08",
+      "url": "https://lao.ca.gov/analysis_2007/health_ss/hss_04_4260_anl07.aspx"
+    },
+    {
+      "title": "California Needs To Improve Oversight of Community-Based Adult Services Providers (A-09-18-02002)",
+      "publisher": "U.S. Department of Health and Human Services Office of Inspector General (HHS-OIG)",
+      "date": "2019-12-01",
+      "report_id": "A-09-18-02002",
+      "url": "https://oig.hhs.gov/oas/reports/region9/91802002.pdf"
+    },
+    {
+      "title": "California Focused Program Integrity Review Final Report (FY 2014)",
+      "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+      "date": "2016-03-24",
+      "report_id": "CA-FY14-PIR",
+      "url": "https://www.cms.gov/Medicare-Medicaid-Coordination/Fraud-Prevention/FraudAbuseforProfs/Downloads/CAfy14.pdf"
+    },
+    {
+      "title": "Redondo Beach Woman Sentenced to 15 Years in Prison for Leading $24 Million Scam that Billed Medicare for Unneeded Wheelchair Fixes",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2023-12-06",
+      "report_id": "23-267",
+      "url": "https://www.justice.gov/usao-cdca/pr/redondo-beach-woman-sentenced-15-years-prison-leading-24-million-scam-billed-medicare"
+    },
+    {
+      "title": "East Hollywood-Based Doctor and Patient Recruiter Found Guilty in $33 Million Medicare Fraud Scheme",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2019-06-07",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/east-hollywood-based-doctor-and-patient-recruiter-found-guilty-33-million-medicare"
+    },
+    {
+      "title": "Owner of Home Health Agency Sentenced to Nearly Five Years for Bilking Medicare Out of $5 Million in Health Care Fraud Scheme",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2014-07-29",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/owner-home-health-agency-sentenced-nearly-five-years-bilking-medicare-out-5-million"
+    },
+    {
+      "title": "Owner of Home Health Agency That Defrauded Medicare Ordered to Pay $14.9 Million — Three Times the Losses Caused by Scheme",
+      "publisher": "U.S. Department of Justice (USAO-CDCA)",
+      "date": "2013-09-18",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/owner-home-health-agency-defrauded-medicare-ordered-pay-149-million-three-times-losses"
+    },
+    {
+      "title": "Founder/CEO and Clinical President of Digital Health Company Sentenced to 72 Months and 24 Months, Respectively, for $90 Million Scheme to Distribute over 37 Million Pills of Adderall",
+      "publisher": "U.S. Department of Justice (Office of Public Affairs / USAO-NDCA)",
+      "date": "2026-07-07",
+      "report_id": "26-744",
+      "url": "https://www.justice.gov/opa/pr/founderceo-and-clinical-president-digital-health-company-sentenced-8-years-90-million-scheme"
+    },
+    {
+      "title": "Doctor Convicted for Conspiring to Distribute Over 2 Million Stimulant Pills (Done Global Prescriber Jonathan Decker)",
+      "publisher": "U.S. Department of Justice (Office of Public Affairs)",
+      "date": "2026-10-02",
+      "report_id": "",
+      "url": "https://www.justice.gov/opa/pr/doctor-convicted-conspiring-distribute-over-2-million-stimulant-pills"
+    },
+    {
+      "title": "Southern California Center for Autistic Children Pays $650,000 to Resolve Allegations of Fraudulent Billing",
+      "publisher": "U.S. Department of Justice (USAO-SDCA)",
+      "date": "2022-05-09",
+      "report_id": "19-CV-0043-W",
+      "url": "https://www.justice.gov/usao-sdca/pr/southern-california-center-autistic-children-pays-650000-resolve-allegations-fraudulent"
+    },
+    {
+      "title": "Attorney General Bonta Announces Settlement Resolving Medi-Cal Fraud Allegations (Prism Autism / DMFEA)",
+      "publisher": "California Department of Justice (Office of the Attorney General)",
+      "date": "2022-05-09",
+      "report_id": "",
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-settlement-resolving-medi-cal-fraud-allegations"
+    },
+    {
+      "title": "Report 2021-107: Department of Developmental Services: Its Failure to Adequately Address Regional Center Caseload Ratios and Monitor Service Delivery Puts Consumers at Risk",
+      "publisher": "California State Auditor",
+      "date": "2022-06-28",
+      "report_id": "2021-107",
+      "url": "https://information.auditor.ca.gov/reports/2021-107/index.html"
+    },
+    {
+      "title": "Report 2023-115: Medi-Cal Behavioral Health Services for Children",
+      "publisher": "California State Auditor",
+      "date": "2023-11-28",
+      "report_id": "2023-115",
+      "url": "https://information.auditor.ca.gov/reports/2023-115/index.html"
+    },
+    {
+      "title": "Report 2025-605: State High-Risk Program: Assessment of Department of Health Care Services Medi-Cal Oversight",
+      "publisher": "California State Auditor",
+      "date": "2026-10-15",
+      "report_id": "2025-605",
+      "url": "https://www.auditor.ca.gov/wp-content/uploads/2026/10/2025-605-Report.pdf"
+    },
+    {
+      "title": "Former Chiropractor Sentenced to More Than 54 Years in State Prison for $150 Million Workers' Compensation Fraud Scheme (Riverside County DA Announcement)",
+      "publisher": "National Insurance Crime Bureau (NICB) / Riverside County District Attorney",
+      "date": "2024-04-12",
+      "report_id": "RIF1670175",
+      "url": "https://www.nicb.org/news/regional-news/former-chiropractor-sentenced-more-54-years-state-prison-150-million-workers"
+    },
+    {
+      "title": "California Chiropractor Sentenced to 54 Years for $150M Workers' Comp Fraud",
+      "publisher": "Insurance Journal",
+      "date": "2024-04-16",
+      "report_id": "RIF1670175",
+      "url": "https://www.insurancejournal.com/news/west/2024/04/16/770041.htm"
+    },
+    {
+      "title": "Heidary v. Superior Court (Cal. Ct. App., 4th Dist., Div. 2, E068607)",
+      "publisher": "California Court of Appeal (via Justia Law)",
+      "date": "2018-08-14",
+      "report_id": "E068607",
+      "url": "https://law.justia.com/cases/california/court-of-appeal/2018/e068607.html"
+    },
+    {
+      "title": "Labor Code Section 4615 Lien-Stay Documentation: Orange County Law Group, Inc. & Cary David Abramowitz (People v. Peyman Heidary et al.)",
+      "publisher": "California Department of Industrial Relations (DIR)",
+      "date": "2017-01-01",
+      "report_id": "LC 4615 / RIF1670175",
+      "url": "https://www.dir.ca.gov/fraud_prevention/4615-Documentation/4615_Orange_County_Law_Group_Inc_&_Cary_David_Abramowitz.pdf"
+    },
+    {
+      "title": "DWC Special Adjudication Unit (SAU) — Labor Code § 4615 & § 139.21 Enforcement Calendar",
+      "publisher": "California Department of Industrial Relations (DIR / DWC)",
+      "date": "2026-01-27",
+      "report_id": "SB 1160 / AB 1244",
+      "url": "https://www.dir.ca.gov/dwc/sb1160-ab1244/special-adjudication-unit-calendar.htm"
+    }
+  ]
+}

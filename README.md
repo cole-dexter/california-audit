@@ -2,7 +2,7 @@
 
 [![Live Explorer](https://img.shields.io/badge/Live%20Site-california.co--dex.io-1a365d?style=flat-square)](https://california.co-dex.io/)
 [![Coverage](https://img.shields.io/badge/Coverage-2000%E2%80%932026%20(26%20Years)-0f6b74?style=flat-square)](#dataset-coverage-srcdataaudit-datasetjson)
-[![Source URLs](https://img.shields.io/badge/Source%20URLs-516-1f6f4a?style=flat-square)](./METHODOLOGY.md)
+[![Source URLs](https://img.shields.io/badge/Source%20URLs-634-1f6f4a?style=flat-square)](./METHODOLOGY.md)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-475467?style=flat-square)](./LICENSE)
 
 **Live Interactive Explorer:** [https://california.co-dex.io](https://california.co-dex.io/)
@@ -24,9 +24,10 @@ This project strictly separates **six non-additive evidentiary categories** and 
 
 ## Dataset Coverage (`src/data/audit-dataset.json`)
 
-- **54** deduplicated audit cases across 6 domains and three historical eras (**`2000–2009`: 5**, **`2010–2017`: 13**, **`2018–2026`: 36**) with Historical Era filters across `#cases`, `#ledger`, and `#politics`, plus subset, regional pass-through, and private-insurer exclusion guards to prevent double-counting
-- **Original Forensic Discoveries Lab (`#discoveries`)** (`forensicCharts.js`, `forensicLab.js`) — **22** original, reproducible Python forensic discoveries across four independent public-record datasets and **5** interactive tabs:
-  - **26-Year Trends & Local Watchlist** *(new 5th Forensic Lab tab)* — **27** fiscal years of California state budgets (`FY 2000–01` → `FY 2026–27`) tracking boom-bust revenue volatility across five governors, **6** cross-decade repeat-failure playbooks, and **12** California State Auditor (CSA) Local High-Risk & special-district watchlist audits
+- **72** deduplicated audit cases across 6 domains and three historical eras (**`2000–2009`: 6**, **`2010–2017`: 23**, **`2018–2026`: 43**) with Historical Era filters across `#cases`, `#ledger`, and `#politics`, plus subset, regional pass-through, and private-insurer exclusion guards to prevent double-counting
+- **Original Forensic Discoveries Lab (`#discoveries`)** (`forensicCharts.js`, `forensicLab.js`) — **27** original, reproducible Python forensic discoveries across **5** independent public-record scripts and **6** interactive tabs:
+  - **Hidden Blind Spots** *(new 6th Forensic Lab tab)* — **8** verified pre-AB 182 California school district Capital Appreciation Bonds (`$146.56M → $1.405B`, `9.59×` weighted multiple, `+$818.7M` above AB 182's `4:1` statutory cap) + tiny-district charter authorizer outliers (`CSA 2016-141`), **5** sequential Medi-Cal & workers' comp healthcare fraud migration waves (`2006–2026`) alongside `CSA 2025-605` DHCS staffing dilution (`92.9%` / `26,000` top-risk providers uninvestigated), and California's **`$92.03B/yr`** special districts & JPA oversight gap (`<0.5%` annual CSA audit rate; Caltrans, LADWP, Westlands Water, Central Basin MWD)
+  - **26-Year Trends & Local Watchlist** — **27** fiscal years of California state budgets (`FY 2000–01` → `FY 2026–27`) tracking boom-bust revenue volatility across five governors, **6** cross-decade repeat-failure playbooks, and **12** California State Auditor (CSA) Local High-Risk & special-district watchlist audits
   - **IRS Form 990 & Single Audits** — **16** California IRS Form 990 nonprofits analyzed (`14` major homelessness/housing providers strictly separated from `2` DOJ-verified criminal fraud comparators: *Abundant Blessings Inc.* and *Viet America Society*), including Part VIII Line 1e government-grant shares (`83.18%` direct / `87.96%` incl. public housing fees), Federal Single Audit compliance flags (`5/14` flagged), the SSG→Abundant Blessings `$3.91M` cross-schedule IRS 990 mismatch, and a 6-indicator Fraud-vs-Legitimate forensic fingerprint
   - **State IT Overruns & CSA Backlog** — **12** California state/local IT overrun projects (`$4.19B` baseline → `$7.82B` current/final, `+$3.63B` / `103.7%` median overrun, `55` cumulative slip years; Deloitte + Accenture = `79.5%` of dollar overruns) paired with the August 2026 California State Auditor backlog (`148` recommendations open `>1` year) and oversight ROI metrics
   - **Public Payroll Overtime** — **14** verified public payroll overtime outliers (`2024–2025`, up to `$653,485` OT / `2.80×` base) paired with **7** agency overtime benchmarks and balanced LAO Report `4920` structural vacancy-trap economics (`1.76×` fully-loaded benefit cost)
@@ -34,17 +35,17 @@ This project strictly separates **six non-additive evidentiary categories** and 
 - **8** California regions mapped across an interactive regional choropleth and county/municipal breakdown (`californiaMap.js`, `regionalExplorer.js`)
 - **4** flow-conserved 3-column interactive Sankey diagrams (`overview`, `fraud`, `waste`, `politics`)
 - **40**-node / **68**-edge interactive Relationship Network linking agencies, vendors, political committees, and audited programs (`networkGraph.js`)
-- **50**-milestone Chronological Timeline spanning `2001–2026` with track and sort filters (`timelineExplorer.js`)
-- **Global Instant Audit Search** (`⌘K`) querying indexed records across Forensic Lab discoveries/playbooks/local watchlist/990 orgs/IT projects/payroll outliers/Form 803 donors, cases, entities, regions, timeline milestones, corruption cases, PACs/IEs, vendors, and primary sources (`globalSearch.js`)
+- **65**-milestone Chronological Timeline spanning `2001–2026` with track and sort filters (`timelineExplorer.js`)
+- **Global Instant Audit Search** (`⌘K`) querying indexed records across Forensic Lab discoveries/CABs/healthcare waves/playbooks/local watchlist/990 orgs/IT projects/payroll outliers/Form 803 donors, cases, entities, regions, timeline milestones, corruption cases, PACs/IEs, vendors, and primary sources (`globalSearch.js`)
 - **Upgraded 5-tab Politics Explorer** (`politicsExplorer.js`):
-  - **21** court-verified bipartisan political corruption, bribery, and FPPC enforcement cases across party lines, eras (`2000–2009`, `2010–2017`, `2018–2026`), and jurisdictions
+  - **28** court-verified bipartisan political corruption, bribery, and FPPC enforcement cases across party lines, eras (`2000–2009`, `2010–2017`, `2018–2026`), and jurisdictions
   - **16** California lobbying spender records (including the `$1.025B` 2023–24 session benchmark) and **11** major ballot measures (`2020–2026`)
   - **2026 California Governor's Race & Top 12 PACs/IEs** (certified Nov 3, 2026 results, ad-spend surge, candidate/IE committees, party comparison, and searchable Top 12 PACs/IEs clearly badged as legal political activity)
   - **12 State Vendors vs. Political Footprint Matrix** comparing public contracts, audited overruns/settlements, and disclosed legal political footprints
   - **6** public-budget-to-politics recipient ecosystems & FPPC Form 803 behested payment analysis
-- **57** cross-audit entity profiles (agencies, contractors, interest groups, utilities, political committees, defendants)
+- **67** cross-audit entity profiles (agencies, contractors, interest groups, utilities, political committees, defendants)
 - **8** active California State Auditor High-Risk designations, **7** oversight bodies, **5** structural root causes, and **11** accountability reforms
-- **516** unique source URLs (California State Auditor, LAO, DOJ, IRS Form 990 / ProPublica, FAC Single Audits, Transparent California, HUD, CMS, FPPC, CAL-ACCESS, county/city auditors, CalMatters, LAist, etc.)
+- **634** unique source URLs (California State Auditor, LAO, DOJ, SEC, CDIAC, SCO, IRS Form 990 / ProPublica, FAC Single Audits, Transparent California, HUD, CMS, FPPC, CAL-ACCESS, county/city auditors, CalMatters, LAist, etc.)
 
 ## Project Structure
 
@@ -64,14 +65,19 @@ california-audit/
 │   ├── 09_forensic_political_nexus.{json,md}
 │   ├── 10_historical_2000_2017_fraud_corruption.{json,md}
 │   ├── 11_historical_2000_2017_waste_overruns.{json,md}
-│   └── 12_forensic_26yr_discoveries.{json,md}
+│   ├── 12_forensic_26yr_discoveries.{json,md}
+│   ├── 13_school_bonds_charters_hidden.{json,md}
+│   ├── 14_hidden_healthcare_workerscomp_fraud.{json,md}
+│   ├── 15_caltrans_ladwp_districts_hidden.{json,md}
+│   └── 16_forensic_deep_blindspots.{json,md}
 ├── data/budget_context.json             # FY 2019–20 to FY 2026–27 budget series
 ├── scripts/
 │   ├── build_dataset.py                 # Reproducible data synthesis & validator
 │   ├── forensic_990_audit.py            # Reproducible IRS Form 990 & FAC Single Audit script
 │   ├── forensic_contracts_payroll.py    # Reproducible CA IT overruns, payroll OT & CSA backlog script
 │   ├── forensic_political_nexus.py      # Reproducible scale-leverage, Form 803 & repeat-actors script
-│   └── forensic_longitudinal_2000_2026.py # Reproducible 27-FY budget, playbooks & local watchlist script
+│   ├── forensic_longitudinal_2000_2026.py # Reproducible 27-FY budget, playbooks & local watchlist script
+│   └── forensic_deep_blindspots.py      # Reproducible School CABs, 5-wave healthcare & $92B special-district script
 └── src/
     ├── main.js                          # App controller, era/domain filters, scrollspy, theme
     ├── data/
@@ -88,17 +94,17 @@ california-audit/
     │   ├── politicsCharts.js            # Lobbying spenders & ballot measures
     │   ├── californiaMap.js             # Interactive 8-region California SVG map
     │   ├── networkGraph.js              # 40-node / 68-edge interactive Relationship Network
-    │   └── forensicCharts.js            # 6 pure-SVG Forensic Lab charts (27-FY, playbooks, 990s, IT, OT, leverage)
+    │   └── forensicCharts.js            # 7 pure-SVG Forensic Lab charts (CABs, 27-FY, playbooks, 990s, IT, OT, leverage)
     └── components/
         ├── caseDialog.js                # Native <dialog> case, entity, network & 990 dossiers
-        ├── forensicLab.js               # 5-tab Original Forensic Discoveries Lab (#discoveries) + CSV export
-        ├── masterLedger.js              # Accessible 54-case sortable table w/ Era filters + CSV export
+        ├── forensicLab.js               # 6-tab Original Forensic Discoveries Lab (#discoveries) + CSV export
+        ├── masterLedger.js              # Accessible 72-case sortable table w/ Era filters + CSV export
         ├── regionalExplorer.js          # 8-region interactive explorer & map controller
-        ├── politicsExplorer.js          # 5-tab ARIA explorer w/ Era filters (21 corruption/lobbying/2026 & PACs/vendors/nexus)
-        ├── timelineExplorer.js          # 50-milestone chronological timeline (2001–2026)
+        ├── politicsExplorer.js          # 5-tab ARIA explorer w/ Era filters (28 corruption/lobbying/2026 & PACs/vendors/nexus)
+        ├── timelineExplorer.js          # 65-milestone chronological timeline (2001–2026)
         ├── globalSearch.js              # ⌘K instant audit search across all dataset & forensic records
-        ├── entityDirectory.js           # 57 cross-linked entity profiles
-        └── oversightTracker.js          # High-Risk list, reforms & 516-source archive
+        ├── entityDirectory.js           # 67 cross-linked entity profiles
+        └── oversightTracker.js          # High-Risk list, reforms & 634-source archive
 ```
 
 ## Local Development
@@ -110,13 +116,14 @@ npm run build     # Build production bundle into dist/
 npm run preview   # Preview production build
 ```
 
-To reproduce all forensic analyses (Phases 3 & 4) and regenerate `src/data/audit-dataset.json` from the underlying research dossiers:
+To reproduce all 5 forensic analyses (Phases 3, 4 & 5) and regenerate `src/data/audit-dataset.json` from the underlying research dossiers:
 
 ```bash
 python3 scripts/forensic_990_audit.py
 python3 scripts/forensic_contracts_payroll.py
 python3 scripts/forensic_political_nexus.py
 python3 scripts/forensic_longitudinal_2000_2026.py
+python3 scripts/forensic_deep_blindspots.py
 python3 scripts/build_dataset.py
 ```
 

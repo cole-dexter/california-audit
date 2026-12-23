@@ -1,0 +1,936 @@
+{
+  "metadata": {
+    "dossier_id": "15_caltrans_ladwp_districts_hidden",
+    "title": "Under-Reported California Infrastructure Bid-Rigging, Municipal Utility Collusion, Broadband Overruns & Special District Scandals (2000–2026)",
+    "coverage_period": "2000–2026 (as of December 23, 2026)",
+    "as_of_date": "2026-12-23",
+    "author_agent": "infra-district-hunter",
+    "methodology_note": "Strict evidentiary separation between court-verified federal felony convictions/guilty pleas (DOJ USAO-CDCA, DOJ Antitrust Division / USAO-EDCA), SEC administrative securities-fraud enforcement orders, California State Auditor (CSA) performance audits, and Legislative Analyst's Office (LAO) budget evaluations. Every dollar amount, sentence, restitution order, statutory reform, and https:// URL is primary-sourced. Zero duplicate case IDs or corruption IDs with existing src/data/audit-dataset.json records.",
+    "counts": {
+      "new_cases": 6,
+      "new_corruption_cases": 4,
+      "unique_sources": 33
+    }
+  },
+  "new_cases": [
+    {
+      "id": "ladwp-billing-collusive-lawsuit-bribery",
+      "title": "LADWP Billing System Meltdown, Collusive $67M Settlement & Federal Bribery Ring (2013–2024)",
+      "short_title": "LADWP Billing & Bribery Ring",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Criminal Fraud",
+      "agency": "Los Angeles Department of Water and Power (LADWP) / Los Angeles City Attorney's Office",
+      "amount_low_usd": 67000000,
+      "amount_high_usd": 117500000,
+      "amount_display": "$67.0M collusive ratepayer settlement ($117.5M+ combined exposure incl. $30M Aventador, $6.03M PLG, $10M+ Ardent/SCPPA contracts & $2.5M PwC discovery sanctions)",
+      "amount_basis": "Court-verified $67.0M Jones v. City of Los Angeles collusive ratepayer settlement (incl. $13M–$19M plaintiffs' fees and $2.175M secret kickback to Paul Paradis), plus $30.0M no-bid Aventador Utility Services contract, $6.03M Paradis Law Group no-bid remediation contracts ($1.30M + $4.73M), $10M+ Ardent/SCPPA rigged cybersecurity contracts ($17M SCPPA award), and $2.5M discovery sanctions upheld by California Supreme Court (Aug 2024). Separate from LA City's abandoned $300M+ PwC damages claim.",
+      "original_estimate_usd": null,
+      "recovered_usd": 1825000,
+      "timeframe": "2013 – 2024 (State Bar attorney disciplinary proceedings continuing into late 2026)",
+      "era": "2018–2026",
+      "region": "Los Angeles County (City of Los Angeles)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from LA City Hall CD-14 RICO (Huizar/Chan) and LAHSA homelessness cases; covers LADWP billing-system litigation, utility procurement bribery, and City Attorney extortion cover-up.",
+      "source_dossier": "15_caltrans_ladwp_districts_hidden",
+      "summary": "After LADWP's September 2013 rollout of a PricewaterhouseCoopers (PwC)-designed customer billing system overcharged hundreds of thousands of Los Angeles ratepayers, senior LADWP executives and outside special counsel hired by the Los Angeles City Attorney's Office orchestrated a multi-layered federal bribery, collusive-litigation, and extortion conspiracy. Outside Special Counsel Paul O. Paradis simultaneously represented the City against PwC and secretly represented ratepayer plaintiff Antwon Jones, recruiting Ohio attorney Jack Landskroner and local counsel Michael Libman to file a sham class action (Jones v. City of Los Angeles, April 2015) designed to settle all ratepayer claims on city-favored terms without adversarial discovery for $67 million—generating a secret $2.175 million kickback to Paradis. Paradis also bribed LADWP General Manager David H. Wright with a promised $1 million/year CEO job and a luxury Mercedes to push a $30 million no-bid remediation contract for Paradis's newly formed company, Aventador Utility Services LLC, while LADWP cybersecurity chief David F. Alexander rigged a $17 million Southern California Public Power Authority (SCPPA) cybersecurity bid for Paradis's firm and lied to the FBI. When a former employee of co-counsel Paul Kiesel threatened to expose the collusive lawsuit in late 2017, Civil Litigation Chief Thomas H. Peters threatened to fire Kiesel unless he paid an $800,000 extortion demand. Following July 2019 FBI raids, four officials and lawyers were convicted of federal felonies, the City dismissed its PwC lawsuit with prejudice (Sept 2019), and the California Supreme Court unanimously upheld $2.5 million in discovery sanctions against Los Angeles (Aug 2024).",
+      "where_money_went": [
+        {
+          "entity": "Paul O. Paradis / Paradis Law Group / Aventador Utility Services LLC",
+          "role": "City Special Counsel who drafted the collusive Jones v. City complaint, took a secret 20% kickback from plaintiffs' fees, and received no-bid LADWP remediation contracts",
+          "amount_note": "$2,175,000 secret kickback from Ohio counsel; $6,029,765 in no-bid PLG contracts ($1.304M Oct 2015 + $4.726M May 2016); $30.0M no-bid Aventador contract (approved June 2017, canceled March 2019)",
+          "entity_type": "Private Contractor / Outside Counsel"
+        },
+        {
+          "entity": "Jack Landskroner & Michael Libman (Plaintiffs' Counsel in Jones v. City)",
+          "role": "Recruited by Paradis to file and settle the collusive ratepayer class action without discovery",
+          "amount_note": "$13M–$19M in court-approved plaintiffs' legal fees under the $67M settlement; Libman ordered to disgorge $1,650,000 (affirmed Dec 2023)",
+          "entity_type": "Private Counsel"
+        },
+        {
+          "entity": "David H. Wright (Former LADWP General Manager) & David F. Alexander (Former LADWP CISO)",
+          "role": "Steered $30M Aventador no-bid contract, advocated $10M+ Ardent follow-on contract, and rigged $17M SCPPA scoring in exchange for promised executive roles and perks",
+          "amount_note": "Wright promised $1M/yr CEO salary, Mercedes, and $600K–$1.2M sign-on bonus (sentenced to 6 yrs prison, $75K fine); Alexander sought executive package & lied to FBI (4 yrs prison, $50K fine)",
+          "entity_type": "Public Officials (Convicted)"
+        },
+        {
+          "entity": "PricewaterhouseCoopers LLP (PwC) — Discovery Sanctions",
+          "role": "Defendant in City v. PwC whose counsel exposed the collusive Jones lawsuit and years of city discovery abuse",
+          "amount_note": "$2,500,000 monetary discovery sanctions awarded against City of Los Angeles (affirmed by CA Supreme Court, Aug 22, 2024)",
+          "entity_type": "Private Litigation Counterparty"
+        }
+      ],
+      "oversight_findings": [
+        "DOJ USAO-CDCA secured four federal felony convictions: David H. Wright (72 months prison, $75,000 fine, Apr 25, 2022), David F. Alexander (48 months prison, $50,000 fine, June 7, 2022), Thomas H. Peters (9 months home detention, 3 years probation, $50,000 fine, May 9, 2023), and Paul O. Paradis (33 months prison, Nov 7, 2023).",
+        "DOJ court filings established that Paradis ghostwrote the May 5, 2017 'Independent Monitor' report used by Wright on June 6, 2017 to persuade the LADWP Board to approve the $30M no-bid Aventador contract without disclosing Wright's secret CEO deal.",
+        "In City of Los Angeles v. PricewaterhouseCoopers, LLP (S277211, Aug 22, 2024), the California Supreme Court unanimously affirmed $2.5M in monetary sanctions against the City for a multi-year pattern of discovery abuse concealing the collusive lawsuit.",
+        "California Court of Appeal (Dec 15, 2023) upheld complete forfeiture of Michael Libman's $1.65M attorney fee; the California State Bar filed formal disciplinary charges against multiple attorneys involved in the scheme (including Libman, former LADWP Commissioner Bill Funderburk, and Paul Kiesel, with Kiesel's State Bar proceedings active into Nov 2026)."
+      ],
+      "agency_response": "Following the July 2019 FBI raids, Mayor Eric Garcetti removed GM David Wright and the LADWP Board terminated the Aventador contract. The City dismissed its lawsuit against PwC with prejudice in September 2019 and sought fee disgorgement from plaintiffs' counsel. Former City Attorney Mike Feuer denied any personal knowledge or wrongdoing and was never criminally charged. LADWP stated that the $67M settlement still returned overbilled funds to ratepayers and pledged strengthened procurement and ethics controls.",
+      "reforms_status": "Partially Reformed. In April 2022, LADWP appointed its first-ever independent Inspector General (Sergio Perez) to audit procurement, ethics, and whistleblower complaints. However, LA Times reporting in January 2024 revealed recorded private contract discussions between two LADWP commissioners and Ardent executives, and State Bar disciplinary proceedings against attorneys tied to the scandal remained ongoing into November 2026.",
+      "sources": [
+        {
+          "title": "Former Head of LADWP Sentenced to Six Years in Federal Prison",
+          "publisher": "DOJ USAO-CDCA",
+          "date": "2022-04-25",
+          "report_id": "PR 22-080",
+          "url": "https://www.justice.gov/usao-cdca/pr/former-head-ladwp-sentenced-six-years-federal-prison"
+        },
+        {
+          "title": "Ex-L.A. Special Counsel Agrees to Plead Guilty to Accepting Nearly $2.2 Million Kickback for Arranging Collusive Lawsuit Against LADWP",
+          "publisher": "DOJ USAO-CDCA",
+          "date": "2021-11-29",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/ex-la-special-counsel-agrees-plead-guilty-accepting-nearly-22-million-kickback"
+        },
+        {
+          "title": "Former Los Angeles City Attorney's Official in Charge of Civil Litigation Agrees to Plead Guilty to Extortion Charge",
+          "publisher": "DOJ USAO-CDCA",
+          "date": "2022-01-10",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/former-los-angeles-city-attorney-s-official-charge-civil-litigation-agrees-plead-guilty"
+        },
+        {
+          "title": "City of Los Angeles v. PricewaterhouseCoopers, LLP (S277211 — Affirming $2.5M Discovery Sanctions)",
+          "publisher": "Supreme Court of California (via Justia)",
+          "date": "2024-08-22",
+          "report_id": "S277211",
+          "url": "https://law.justia.com/cases/california/supreme-court/2024/s277211.html"
+        },
+        {
+          "title": "Lawyer at center of LA city attorney's collusive lawsuit gets 33 months",
+          "publisher": "Courthouse News Service",
+          "date": "2023-11-07",
+          "report_id": "",
+          "url": "https://www.courthousenews.com/lawyer-at-center-of-la-city-attorneys-collusive-lawsuit-gets-33-months/"
+        },
+        {
+          "title": "Former LADWP cybersecurity chief gets 4 years in prison",
+          "publisher": "Los Angeles Times",
+          "date": "2022-06-07",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2022-06-07/former-cyber-security-head-at-dwp-sentenced-to-4-years"
+        },
+        {
+          "title": "DWP, mired in scandal, has its first inspector general",
+          "publisher": "Los Angeles Times",
+          "date": "2022-04-12",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2022-04-12/los-angeles-ladwp-first-inspector-general"
+        },
+        {
+          "title": "State Bar fights Kiesel's bid for more records in DWP disciplinary case",
+          "publisher": "California Courts Newsroom",
+          "date": "2026-11-03",
+          "report_id": "",
+          "url": "https://newsroom.courts.ca.gov/news/state-bar-fights-kiesels-bid-more-records-dwp-disciplinary-case-0"
+        }
+      ]
+    },
+    {
+      "id": "caltrans-federal-bid-rigging-bribery-conspiracy",
+      "title": "Caltrans Highway Maintenance & Repair Federal Bid-Rigging and Bribery Conspiracy (2015–2023)",
+      "short_title": "Caltrans Bid-Rigging & Bribery",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Criminal Fraud",
+      "agency": "California Department of Transportation (Caltrans — Districts 4 & 1)",
+      "amount_low_usd": 8000000,
+      "amount_high_usd": 15000000,
+      "amount_display": "$8.0M+ rigged contracts ($984,700 documented bribes & court-ordered restitution; plea restitution cap $15M)",
+      "amount_basis": "DOJ Antitrust Division sentencing memoranda document $8M+ in rigged Caltrans District 4 maintenance-facility and bridge-toll-building repair contracts (plus $600K in rigged District 1 contracts) from Feb 2015–Dec 2019, with $984,699.53 in verified bribes tracked on Yong's spreadsheet and ordered as joint-and-several restitution to Caltrans (plea agreements stipulated restitution range $800K–$15M).",
+      "original_estimate_usd": null,
+      "recovered_usd": 984700,
+      "timeframe": "February 2015 – December 2019 (federal sentencings April 2023)",
+      "era": "2018–2026",
+      "region": "Bay Area / Northern California (Caltrans District 4 & District 1; prosecuted in Sacramento EDCA)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from Bay Bridge Eastern Span cost overruns and SR-710 surplus-homes management; prosecutes criminal antitrust bid-rigging and bribery on state maintenance-facility repair contracts.",
+      "source_dossier": "15_caltrans_ladwp_districts_hidden",
+      "summary": "From February 2015 through December 2019, Caltrans Senior Transportation Engineer and Contract Manager Choon Foo 'Keith' Yong (earning $145,000/yr overseeing maintenance facilities and bridge toll buildings in Bay Area District 4) conspired with Sanger construction contractor Bill R. Miller (BRM Construction) and contractor William D. Opp to rig competitive bidding on millions of dollars in federally funded state highway-facility repair and improvement contracts. Yong leaked confidential competitors' bid information and steered awards to Miller and Opp—who created a separate construction firm nominally headed by Opp's wife and recruited Miller's cousin to submit intentionally inflated 'sham' cover bids. In return, Miller and Opp paid Yong roughly 10% kickbacks totaling $984,699.53 in cash envelopes, over $130,000 in free home-remodeling labor by Miller's crew, cases of fine wine, and furniture—all meticulously logged by Yong on a personal bribe spreadsheet. Miller also rigged two additional $600,000 contracts in Caltrans District 1 along California's North Coast. Prosecuted by the DOJ Antitrust Division's San Francisco Office and the Procurement Collusion Strike Force in U.S. District Court (EDCA), all three pleaded guilty to Sherman Act bid-rigging (15 U.S.C. § 1) and federal-program bribery (18 U.S.C. § 666) and were sentenced in April 2023 to multi-year federal prison terms totaling 14 years and 4 months.",
+      "where_money_went": [
+        {
+          "entity": "Bill R. Miller (BRM Construction, Sanger, CA)",
+          "role": "Primary contractor who orchestrated sham cover bids across Caltrans Districts 4 and 1 and funded bribes to Yong",
+          "amount_note": "Won millions in inflated Caltrans repair contracts ($8M+ scheme; $600K additional District 1 contracts); sentenced to 78 months prison & $984,699.53 restitution (Apr 17, 2023)",
+          "entity_type": "Private Contractor (Convicted)"
+        },
+        {
+          "entity": "William D. Opp (Shell Construction Firm)",
+          "role": "Formed a sham competing firm with his wife as nominal president to submit cover bids and deliver cash kickbacks",
+          "amount_note": "Involved in $797,940.73 of the bribes paid to Yong; sentenced to 45 months prison & $797,940.73 joint/several restitution (Apr 24, 2023)",
+          "entity_type": "Private Contractor (Convicted)"
+        },
+        {
+          "entity": "Choon Foo 'Keith' Yong (Former Caltrans Senior Transportation Engineer & Contract Manager)",
+          "role": "Leaked competitor bids, manipulated solicitation lists, and approved inflated awards in Caltrans District 4",
+          "amount_note": "Received $984,699.53 in cash, $130,000+ home remodeling, wine, and furniture; sentenced to 49 months prison & $984,699.53 restitution (Apr 24, 2023)",
+          "entity_type": "Public Official (Convicted)"
+        }
+      ],
+      "oversight_findings": [
+        "DOJ Antitrust Division & Procurement Collusion Strike Force (U.S. v. Yong, 2:22-cr-0053; U.S. v. Opp, 2:22-cr-00144; U.S. v. Miller, 2:22-cr-00206) proved a nearly five-year bid-rigging and bribery conspiracy exploiting Caltrans's small- and minor-contract informal bidding thresholds.",
+        "Yong's own seized spreadsheet itemized $984,699.53 in bribes across rigged District 4 contracts ($797,940.73 involving both Miller and Opp; $186,758.80 involving Miller alone), including $130,000+ in home renovations (2015–2017) and single cash drops of $40,100 and $37,300.",
+        "DOJ sentencing filings warned that Miller's separate $600,000 bid-rigging in Caltrans District 1 (Sept 2018) demonstrated systemic procurement-control vulnerabilities across multiple Caltrans districts as billions in new federal IIJA infrastructure funds flowed into California."
+      ],
+      "agency_response": "Caltrans cooperated with the DOJ Antitrust Division, FBI, and Caltrans Independent Office of Audits and Investigations (IOAI) once the federal investigation surfaced; Yong separated from state employment and the court ordered full joint-and-several restitution of $984,699.53 returned to Caltrans.",
+      "reforms_status": "Enforced via Federal Prosecution & Procurement Collusion Strike Force. Caltrans tightened bid-solicitation segregation and conflict-of-interest auditing on minor-B and maintenance contracts, while DOJ's Procurement Collusion Strike Force expanded proactive bid-data analytics screening across federally funded California transportation projects.",
+      "sources": [
+        {
+          "title": "Former Public Official and California Contractor Sentenced for Bid Rigging and Bribery",
+          "publisher": "DOJ Office of Public Affairs / Antitrust Division",
+          "date": "2023-04-24",
+          "report_id": "",
+          "url": "https://www.justice.gov/archives/opa/pr/former-public-official-and-california-contractor-sentenced-bid-rigging-and-bribery"
+        },
+        {
+          "title": "Construction Company Owner Sentenced to 78 Months in Prison and Ordered to Pay Nearly $1 Million in Restitution for Rigging Bids and Bribing a Public Official",
+          "publisher": "DOJ USAO-EDCA / Antitrust Division",
+          "date": "2023-04-17",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-edca/pr/construction-company-owner-sentenced-78-months-prison-and-ordered-pay-nearly-1-million"
+        },
+        {
+          "title": "United States' Sentencing Memorandum: U.S. v. Choon Foo Yong (2:22-cr-0053-KJM)",
+          "publisher": "DOJ Antitrust Division",
+          "date": "2023-04-17",
+          "report_id": "2:22-cr-0053-KJM",
+          "url": "https://www.justice.gov/atr/media/1341486/dl"
+        },
+        {
+          "title": "United States' Sentencing Memorandum: U.S. v. Bill R. Miller (2:22-cr-00206-KJM)",
+          "publisher": "DOJ Antitrust Division",
+          "date": "2023-04-10",
+          "report_id": "2:22-cr-00206-KJM",
+          "url": "https://www.justice.gov/atr/media/1341696/dl"
+        },
+        {
+          "title": "United States' Sentencing Memorandum: U.S. v. William D. Opp (2:22-cr-00144-KJM)",
+          "publisher": "DOJ Antitrust Division",
+          "date": "2023-04-17",
+          "report_id": "2:22-cr-00144-KJM",
+          "url": "https://www.justice.gov/atr/media/1341711/dl"
+        }
+      ]
+    },
+    {
+      "id": "ca-middle-mile-broadband-cost-escalation",
+      "title": "California Middle-Mile Broadband Initiative (MMBI) Cost Escalation, Scope Cut & Deployment Delays (2021–2026)",
+      "short_title": "CA Middle-Mile Broadband Overruns",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Cost Escalation & Scope Reduction",
+      "agency": "California Department of Technology (CDT) / Caltrans / GoldenStateNet (CENIC)",
+      "amount_low_usd": 3873000000,
+      "amount_high_usd": 5373000000,
+      "amount_display": "$3.25B initial → $3.87B funded → $5.37B projected full cost (+65.3% escalation; scope cut 10,513 → ~8,209 miles)",
+      "amount_basis": "Initial SB 156 (July 2021) appropriation was $3.25B (federal ARP funds) for a ~10,000-mile open-access fiber network by Dec 31, 2026. SB 189 (2022) and SB 104 (2023) raised total funding to $3.873B ($1.437B GF + $2.436B FF). In Jan 2024, the Governor proposed an additional $1.50B GF ($250M FY24-25 + $1.25B FY25-26) to reach $5.373B (+$2.123B over SB 156) for 10,513 miles. After the Legislature declined the $1.5B augmentation following LAO Report 4867, CDT reduced the funded network to ~8,209 miles.",
+      "original_estimate_usd": 3250000000,
+      "recovered_usd": null,
+      "timeframe": "July 2021 – December 2026 (permitting delays extending full activation beyond Dec 2026)",
+      "era": "2018–2026",
+      "region": "Statewide (All 58 California counties along state highway rights-of-way)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Covers the state-owned Middle-Mile Broadband Network (MMBI) administered by CDT, Caltrans, and GoldenStateNet; separate from CPUC's $2.0B last-mile Federal Funding Account and $1.86B federal BEAD grants.",
+      "source_dossier": "15_caltrans_ladwp_districts_hidden",
+      "summary": "Enacted in July 2021 under SB 156 with $3.25 billion in federal American Rescue Plan (ARP) funds (part of a headline $6 billion broadband package), California's Middle-Mile Broadband Initiative (MMBI) promised to build a 10,000-mile state-owned, open-access fiber-optic backbone along state highways by the December 31, 2026 federal ARP liquidation deadline. Rapid inflation in standalone Caltrans highway construction, environmental/CEQA permitting bottlenecks, and incomplete engineering estimates drove projected costs sharply upward: the state added $550 million General Fund (SB 189) and $73 million federal IIJA funds (SB 104) to reach $3.873 billion, and in January 2024 the Governor's budget requested another $1.50 billion General Fund to reach $5.373 billion (+65.3% above SB 156) for a 10,513-mile map. In February 2024, the Legislative Analyst's Office (LAO Report 4867) recommended rejecting the $1.5 billion request, warning that CDT lacked basic project-level cost visibility on standalone Caltrans builds and that nearly $1.5 billion in prior broadband General Fund appropriations sat unencumbered and unexpended. After the 2024–25 Enacted Budget omitted the $1.5 billion expansion, CDT contracted the funded scope by ~22% to ~8,209 miles (relying heavily on commercial leases and joint builds). By May 2026—just seven months before the original Dec 2026 target—CDT reported only 423 miles operational/ready to connect (3,381 miles fiber completed, 1,617 in construction, and 2,787 still in preconstruction) and acknowledged permitting delays would push full completion beyond 2026.",
+      "where_money_went": [
+        {
+          "entity": "Caltrans Standalone Highway Fiber Construction",
+          "role": "Pre-construction engineering, CEQA/environmental permitting, and direct highway fiber trenching",
+          "amount_note": "$950M estimated across ~1,800 initial standalone miles (LAO 4867), with high per-mile costs driving the $1.5B augmentation request",
+          "entity_type": "State Agency"
+        },
+        {
+          "entity": "Private Fiber Lease & Joint-Build Partners (CVIN, Lumen, Arcadian, Zayo, Boldyn, Siskiyou Tel, etc.)",
+          "role": "Indefeasible Rights of Use (IRU) fiber leases and joint-build construction replacing costlier Caltrans standalone segments",
+          "amount_note": "CVIN lease $715M (2,522 mi); Arcadian joint builds $487M across 5 contracts; Lumen joint build & lease $398M (1,896 mi); Boldyn $79M; Siskiyou Tel $52M (LAO 4867)",
+          "entity_type": "Private Telecom Vendors"
+        },
+        {
+          "entity": "GoldenStateNet (CENIC) & Skyline Technology Solutions",
+          "role": "Third-party network administrator (GoldenStateNet) and newly selected network operator (Skyline, Apr 2026)",
+          "amount_note": "$250M administration + $234M conduit/fiber/vaults + $215M electronics + $69M network huts (136 planned huts)",
+          "entity_type": "Nonprofit Administrator / Private Operator"
+        }
+      ],
+      "oversight_findings": [
+        "LAO Report 4867 (Feb 28, 2024) recommended rejecting the Governor's $1.5B General Fund augmentation (which would have lifted MMBI from $3.25B to $5.373B), citing lack of standalone Caltrans construction cost detail and finding that out of $2.3B in General Fund appropriated across state broadband programs through FY23-24, ~$1.5B remained unencumbered and only $30M had been expended.",
+        "CalMatters (Oct 19, 2023) documented that cost overruns led CDT to temporarily push lower-income communities (such as Southeast LA cities like Paramount) into an unfunded 'Phase 2' while wealthier corridors were already leased, drawing sharp criticism from local officials over transparency.",
+        "Following rejection of the $1.5B augmentation in the 2024–25 budget, CDT Deputy Director Mark Monroe acknowledged the state could not cover all 10,000 miles within the $3.873B budget, trimming the active network map to ~8,209 miles.",
+        "CDT's June 2026 Broadband for All Update (data as of May 2026) showed that of 8,209 miles, 423 miles were ready to connect/operational, 3,381 miles of fiber were completed, 1,617 miles were in construction, and 2,787 miles remained in preconstruction—with CDT confirming permitting delays would extend completion past the original December 2026 deadline."
+      ],
+      "agency_response": "CDT and the Newsom administration state that global supply-chain inflation, rock-heavy rural highway terrain, and complex federal/state environmental permitting increased construction costs, and emphasize that pivoting to commercial IRU leases, joint builds (via RFI2), and bulk procurement of conduit/huts allowed the state to contract 8,000+ miles within the $3.873B budget while connecting anchor communities and 59+ last-mile Federal Funding Account grantees.",
+      "reforms_status": "In Progress. AB 102 (2023) mandated biannual legislative reports from CDT starting March 2024, AB 127 (2023) required 60-day public map updates and speed-parity standards for leased fiber, and the 2024–25 budget conditioned any additional $250M augmentation on legislative reporting. CDT selected Skyline Technology Solutions as network operator in April 2026, though long-term operating self-sufficiency via the State Middle-Mile Broadband Enterprise Fund remains unproven (GoldenStateNet warned LAO that revenue forecasting is 'extremely challenging').",
+      "sources": [
+        {
+          "title": "The 2024-25 Budget: Broadband Infrastructure",
+          "publisher": "Legislative Analyst's Office (LAO)",
+          "date": "2024-02-28",
+          "report_id": "LAO 4867",
+          "url": "https://lao.ca.gov/Publications/Report/4867"
+        },
+        {
+          "title": "The 2023-24 Budget: Broadband Infrastructure",
+          "publisher": "Legislative Analyst's Office (LAO)",
+          "date": "2023-03-20",
+          "report_id": "LAO 4747",
+          "url": "https://lao.ca.gov/Publications/Report/4747"
+        },
+        {
+          "title": "The 2021-22 Spending Plan: Broadband Infrastructure",
+          "publisher": "Legislative Analyst's Office (LAO)",
+          "date": "2021-10-27",
+          "report_id": "LAO 4467",
+          "url": "https://lao.ca.gov/Publications/Report/4467"
+        },
+        {
+          "title": "Broadband For All Update June 2026 (Network Readiness & May 2026 Construction Breakdown)",
+          "publisher": "California Department of Technology (CDT)",
+          "date": "2026-06-30",
+          "report_id": "",
+          "url": "https://broadbandforall.cdt.ca.gov/2026/06/09/broadband-for-all-update-june-2026/"
+        },
+        {
+          "title": "Middle-Mile Broadband Initiative Annual Legislative Report (Program Year 2024/2025)",
+          "publisher": "California Department of Technology (CDT)",
+          "date": "2025-03-15",
+          "report_id": "",
+          "url": "https://www.cdt.ca.gov/wp-content/uploads/2026/03/Middle-Mile-Broadband-Initiative-MMBI-Annual-Report-2025.pdf"
+        },
+        {
+          "title": "CA broadband plan deprioritized low-income communities",
+          "publisher": "CalMatters",
+          "date": "2023-10-19",
+          "report_id": "",
+          "url": "https://calmatters.org/california-divide/2023/10/california-broadband/"
+        }
+      ]
+    },
+    {
+      "id": "caltrans-sr710-surplus-homes-mismanagement",
+      "title": "Caltrans SR-710 Corridor Surplus Homes Mismanagement, Below-Market Rentals & Delayed Disposal (2000–2026)",
+      "short_title": "Caltrans SR-710 Surplus Homes",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Long-Term Asset Mismanagement",
+      "agency": "California Department of Transportation (Caltrans District 7) / Department of General Services (DGS)",
+      "amount_low_usd": 22000000,
+      "amount_high_usd": 44500000,
+      "amount_display": "$22.0M foregone rent (2007–2011) + $22.5M unverified repair spend ($279M portfolio across ~460 properties)",
+      "amount_basis": "California State Auditor Report 2011-120 quantified ~$22.0M in foregone rental income (July 2007–Dec 2011) and $22.5M in repair outlays vs. $12.8M net rent collected (July 2008–Dec 2011) across 460 state-owned SR-710 corridor properties valued at $279M in 2012. Ongoing multi-year vacancy, blight, and disposal delays through 2026 prompted a second CSA audit (2026-133) approved March 24, 2026.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2000 – 2026 (properties acquired since 1954; 2nd CSA audit 2026-133 approved March 24, 2026)",
+      "era": "2010–2017",
+      "region": "Los Angeles County (El Sereno, Pasadena, South Pasadena)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from Caltrans criminal bid-rigging (Districts 4 & 1) and LA Metro Measure A capital overruns; covers Caltrans District 7 residential landlord mismanagement and DGS repair contracting.",
+      "source_dossier": "15_caltrans_ladwp_districts_hidden",
+      "summary": "Beginning in 1954, Caltrans acquired roughly 460 residential and commercial properties across El Sereno (Los Angeles), Pasadena, and South Pasadena for a proposed 4.5-mile State Route 710 freeway extension that was never built. In August 2012, California State Auditor Report 2011-120 exposed decades of severe landlord and contracting mismanagement: Caltrans passed up ~$22 million in rental income over 4.5 years (2007–2011) by charging 345 tenants an average 57% of outdated market rents—including 15 state employees receiving untaxed below-market housing in violation of constitutional gift-of-public-funds rules—and failed to verify annual income eligibility for 58 affordable-rent tenants ($940,000/yr subsidy). Simultaneously, Caltrans spent $22.5 million on repairs against $12.8 million in net rental income (2008–2011), could not substantiate that 18 of 30 sampled repair projects were necessary, and transferred $4.7 million/year to the Department of General Services (DGS) for over a decade without an interagency agreement—where DGS's construction unit paid related-party small businesses 35% markups on Home Depot retail goods and mischarged ~330 casual-labor hours. Even after SB 7 (2019) formally killed the freeway and SB 381 (2021) and SB 959 (2022) created local disposition frameworks, roughly 100 homes remained vacant into 2024–2026, tenants sued Caltrans in 2025 over opaque affordability pricing formulas, and the Joint Legislative Audit Committee approved a second State Auditor investigation (2026-133) on March 24, 2026.",
+      "where_money_went": [
+        {
+          "entity": "Department of General Services (DGS) Direct Construction Unit & Small-Business Subcontractors",
+          "role": "Performed property repairs on SR-710 homes via ~$4.7M/yr transfers from Caltrans without an interagency agreement for >10 years",
+          "amount_note": "$22.5M total repair spending (FY 2008–2011); $300K+ paid to 5 small businesses (July 2011–May 2012) including related-party bidders charging 35% retail markups on Home Depot goods",
+          "entity_type": "State Agency & Small-Business Vendors"
+        },
+        {
+          "entity": "Below-Market SR-710 Residential Tenants (incl. 15 State Employees)",
+          "role": "Occupied state-owned homes at an average 57% of outdated market rent determinations (and 26% under unverified 1981 affordable-rent rules)",
+          "amount_note": "~$22.0M foregone rental revenue (2007–2011; ~$3.8M/yr market gap + $940K/yr affordable-rent subsidy)",
+          "entity_type": "Residential Tenants / State Employees"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2011-120 (Aug 16, 2012) found Caltrans forewent ~$22M in rent (July 2007–Dec 2011), spent $22.5M on repairs vs. $12.8M net rental income (July 2008–Dec 2011), and could not prove repairs were necessary or cost-effective on 18 of 30 reviewed projects (20 of 30 required >3 years of rent to recover repair costs).",
+        "CSA 2011-120 determined that renting 345 properties below market without documented public purpose—including to 15 state employees without reporting taxable fringe benefits to IRS/FTB—constituted an unconstitutional gift of public funds.",
+        "CSA 2011-120 uncovered DGS procurement abuses: >10 years operating without an interagency agreement, unsubstantiated $50/hr burden rates, ~330 potentially improper casual-laborer hours, related-party small businesses bidding against one another, and 35% markups on Home Depot retail purchases.",
+        "On March 24, 2026, JLAC approved a second California State Auditor investigation (Audit 2026-133) into Caltrans's SR-710 Affordable Sales Program, appraisals, real estate agents, rent accounting, and maintenance/pest-control contracts after tenants sued in 2025 and roughly 100 homes remained vacant."
+      ],
+      "agency_response": "In 2012, Caltrans cited a 2002 former director's freeze on rent increases and agreed to update market-rent determinations, notify state-employee tenants of tax implications, and study third-party property management; DGS agreed to improve construction-unit procurement controls. In 2024–2026, Caltrans stated it adopted emergency and permanent Roberti Act regulations, leased 26 vacant homes to HACLA for transitional housing, and sold vacant properties to Pasadena (which resold 13 homes for $19.6M to fund affordable housing).",
+      "reforms_status": "Under Renewed Audit (2026-133). Statutory reforms—SB 7 (2019, canceling the 710 freeway), SB 381 (2021, South Pasadena historic property purchase pathway), and SB 959 (2022, Pasadena/corridor disposition)—enabled partial sales, but tenant litigation (2025), persistent vacancies, and deferred-maintenance complaints triggered JLAC's March 2026 authorization of CSA Audit 2026-133.",
+      "sources": [
+        {
+          "title": "Report 2011-120: California Department of Transportation — Its Poor Management of State Route 710 Extension Project Properties Costs the State Millions of Dollars Annually",
+          "publisher": "California State Auditor",
+          "date": "2012-08-16",
+          "report_id": "2011-120",
+          "url": "https://information.auditor.ca.gov/reports/summary/2011-120"
+        },
+        {
+          "title": "Audit 2026-133 Scope & Objectives: Department of Transportation — State Route 710 Extension Project",
+          "publisher": "California State Auditor",
+          "date": "2026-03-24",
+          "report_id": "2026-133",
+          "url": "https://www.auditor.ca.gov/reports-coming-soon/2026-133/"
+        },
+        {
+          "title": "State Audit Approved for Caltrans' Handling of Hundreds of 710 Corridor Homes",
+          "publisher": "Pasadena Now",
+          "date": "2026-03-26",
+          "report_id": "",
+          "url": "https://pasadenanow.com/main/state-audit-approved-for-caltrans-handling-of-hundreds-of-710-corridor-homes"
+        },
+        {
+          "title": "Caltrans shuts out some LA residents from homes sales",
+          "publisher": "CalMatters",
+          "date": "2024-09-23",
+          "report_id": "",
+          "url": "https://calmatters.org/commentary/2024/09/caltrans-homes-sales-los-angeles/"
+        },
+        {
+          "title": "710's Vacant Homes: Caltrans Public Hearing to Sell Vacant Homes Along 710 Extension Corridor",
+          "publisher": "LAist",
+          "date": "2024-04-25",
+          "report_id": "",
+          "url": "https://laist.com/brief/news/caltrans-public-hearing-sell-vacant-homes-710-extension-corridor"
+        }
+      ]
+    },
+    {
+      "id": "westlands-water-district-sec-enron-accounting-fraud",
+      "title": "Westlands Water District SEC 'Enron Accounting' Municipal Bond Fraud Order (2010–2016)",
+      "short_title": "Westlands Water SEC Bond Fraud",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed SEC Securities Fraud Order",
+      "agency": "Westlands Water District (Fresno & Kings Counties Special District)",
+      "amount_low_usd": 77000000,
+      "amount_high_usd": 77000000,
+      "amount_display": "$77.0M misleading municipal bond offering ($195,000 SEC civil penalties: $125K district, $50K GM, $20K Asst. GM)",
+      "amount_basis": "SEC Administrative Order 33-10053 / Press Release 2016-43 (March 9, 2016) charged Westlands Water District, GM Thomas W. Birmingham, and former Asst. GM Louie David Ciapponi with violating Section 17(a)(2) of the Securities Act of 1933 in connection with Westlands' $77.0M 2012 municipal bond offering.",
+      "original_estimate_usd": null,
+      "recovered_usd": 195000,
+      "timeframe": "2010 – March 2016 (SEC cease-and-desist order & civil penalties March 9, 2016)",
+      "era": "2010–2017",
+      "region": "Central Valley (Fresno & Kings Counties)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from Central Basin MWD governance audit and statewide dam/levee oversight; marks the first SEC financial penalty against a California water district for municipal securities fraud.",
+      "source_dossier": "15_caltrans_ladwp_districts_hidden",
+      "summary": "In 2010, severe drought and curtailed Central Valley Project water deliveries prevented Westlands Water District—the largest agricultural water district in the United States, governed by a board of its own landowner-growers—from generating sufficient net revenue to satisfy the 1.25 debt-service coverage ratio promised to prior municipal bondholders. Rather than raise water rates on its grower customers, Westlands management executed undisclosed extraordinary accounting transactions that reclassified reserve funds as current revenue, which General Manager Thomas W. Birmingham jokingly described to the board as 'a little Enron accounting.' When Westlands subsequently issued a $77 million municipal bond offering in 2012, its offering documents falsely represented to investors that the district had met or exceeded the 1.25 coverage ratio in each of the prior five years—concealing both the 2010 reserve reclassifications and 2012 accounting adjustments that would have revealed an actual 2010 coverage ratio of just 0.11. On March 9, 2016 (SEC Release 2016-43; Order 33-10053), the SEC charged Westlands, Birmingham, and former Assistant General Manager Louie David Ciapponi under Section 17(a)(2) of the Securities Act of 1933, imposing $125,000, $50,000, and $20,000 civil penalties respectively—making Westlands only the second municipal issuer in U.S. history (and the first water district) fined by the SEC.",
+      "where_money_went": [
+        {
+          "entity": "Westlands Water District Landowner-Growers (Ratepayers & Board)",
+          "role": "Benefited from avoided water-rate increases in 2010 while bond investors were kept in the dark about true debt-service coverage",
+          "amount_note": "True 2010 debt-service coverage ratio was 0.11 vs. 1.25 represented to buyers of the $77.0M 2012 bond issue",
+          "entity_type": "Special District / Landowner Ratepayers"
+        },
+        {
+          "entity": "U.S. Securities and Exchange Commission (Civil Penalties)",
+          "role": "Collected civil monetary penalties under settled cease-and-desist order (33-10053)",
+          "amount_note": "$195,000 total penalties: $125,000 Westlands Water District, $50,000 GM Thomas W. Birmingham, $20,000 former Asst. GM Louie David Ciapponi",
+          "entity_type": "Federal Regulator"
+        }
+      ],
+      "oversight_findings": [
+        "SEC Order 33-10053 (March 9, 2016) found Westlands, Birmingham, and Ciapponi violated Section 17(a)(2) of the Securities Act of 1933 by omitting extraordinary 2010 reserve reclassifications and 2012 adjustments from the $77M bond official statement, masking a 0.11 true coverage ratio behind a reported 1.25.",
+        "SEC Enforcement Director Andrew Ceresney highlighted Birmingham's recorded 'a little Enron accounting' remark to the customer-elected board as demonstrating intent to benefit district customers at the expense of bond-investor transparency.",
+        "Following the SEC action, Moody's placed roughly $200M in bonds issued by Westlands and a neighboring district on negative credit watch (LA Times, March 14, 2016)."
+      ],
+      "agency_response": "Westlands Water District, Thomas Birmingham, and Louie David Ciapponi settled the SEC administrative proceeding without admitting or denying the findings, agreed to cease-and-desist orders, and paid the $195,000 in combined civil penalties.",
+      "reforms_status": "Enforced via SEC Cease-and-Desist Order. Westlands adopted formal municipal-bond disclosure policies and independent financial-reporting controls as part of SEC compliance, though critics (including the Los Angeles Times) noted the district paid a modest $125K penalty without admitting liability and retained its landowner-weighted voting governance structure.",
+      "sources": [
+        {
+          "title": "Press Release 2016-43: California Water District to Pay Penalty for Misleading Investors",
+          "publisher": "U.S. Securities and Exchange Commission (SEC)",
+          "date": "2016-03-09",
+          "report_id": "SEC 2016-43",
+          "url": "https://www.sec.gov/newsroom/press-releases/2016-43"
+        },
+        {
+          "title": "Order Instituting Cease-and-Desist Proceedings: Westlands Water District, Thomas W. Birmingham, and Louie David Ciapponi",
+          "publisher": "U.S. Securities and Exchange Commission (SEC)",
+          "date": "2016-03-09",
+          "report_id": "33-10053",
+          "url": "https://www.sec.gov/files/litigation/admin/2016/33-10053.pdf"
+        },
+        {
+          "title": "A huge water district cooks its books—and gets a wrist-slap from the SEC",
+          "publisher": "Los Angeles Times",
+          "date": "2016-03-14",
+          "report_id": "",
+          "url": "https://www.latimes.com/business/hiltzik/la-fi-hiltzik-westlands-snap-htmlstory.html"
+        }
+      ]
+    },
+    {
+      "id": "ocpa-cca-governance-procurement-audit",
+      "title": "Orange County Power Authority (OCPA) Noncompetitive Contracting, $1B+ Power Oversight Gap & CPUC Fine (2020–2024)",
+      "short_title": "Orange County Power Authority Audit",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Governance & Procurement Control Failure",
+      "agency": "Orange County Power Authority (OCPA — Joint Powers Community Choice Aggregator)",
+      "amount_low_usd": 5660000,
+      "amount_high_usd": 36400000,
+      "amount_display": "$5.66M+ direct audit/fine/shortfall exposure ($1.8M no-bid contracts, $1.96M CPUC fine, $3.4M budget miss; $36.4M FY21–22 spend overseeing $1B+ PPAs)",
+      "amount_basis": "California State Auditor Report 2022-120 (Feb 28, 2023) documented $1.8M in noncompetitive/policy-violating marketing and financial contracts, a $3.4M FY21–22 net income shortfall, $36.4M in FY21–22 total expenditures, and $1B+ in power purchase commitments lacking an in-house Power Resources Director; separately, CPUC levied a $1.96M resource-adequacy fine (2022–2023) and OCPA paid $450,000 to terminate CEO Brian Probolsky (May 2023).",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "November 2020 – 2024 (CSA Report 2022-120 released Feb 28, 2023; CEO fired Apr 19, 2023)",
+      "era": "2018–2026",
+      "region": "Orange County (Irvine, Buena Park, Fullerton, Huntington Beach)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from OC Supervisor Andrew Do COVID bribery and CalOptima Medi-Cal audit; covers Orange County's regional public clean-energy JPA utility.",
+      "source_dossier": "15_caltrans_ladwp_districts_hidden",
+      "summary": "Formed in November 2020 as a joint-powers Community Choice Aggregator (CCA) serving Irvine, Buena Park, Fullerton, and Huntington Beach (and initially unincorporated Orange County), the Orange County Power Authority (OCPA) quickly drew an Orange County Grand Jury rebuke (June 2022), county/city audits, a $1.96 million CPUC penalty for failing to procure adequate resource-adequacy electricity, and a scathing California State Auditor investigation (Report 2022-120, Feb 28, 2023). The State Auditor found OCPA engaged in a pattern of noncompetitive contracting that repeatedly circumvented and violated its own board policies—including contract splitting and uncompetitive amendments across $1.8 million in marketing and financial consulting agreements—while committing ratepayers to more than $1 billion in power purchase agreements without hiring a Power Resources Director or filling 11 of 20 budgeted staff positions. Weak financial forecasting caused OCPA to miss FY 2021–22 net income projections by $3.4 million, residential participation plunged to 77% (far below its 95% feasibility assumption), and Orange County withdrew in December 2022. Following the state audit, OCPA's board fired CEO Brian Probolsky without cause in April 2023 (paying a $450,000 severance settlement) and implemented CSA-recommended contracting, PPA transparency, and risk-oversight reforms.",
+      "where_money_went": [
+        {
+          "entity": "External Marketing, Financial & Power Procurement Consultants",
+          "role": "Received professional services contracts via repeated amendments and bypassed competitive bidding, plus outsourced management of $1B+ in power purchases",
+          "amount_note": "$1.8M in marketing & financial contracts flagged for noncompetitive/policy-violating practices; 7.1% ($2.58M) of FY21–22 $36.4M operating budget spent on contract services",
+          "entity_type": "Private Consultants"
+        },
+        {
+          "entity": "California Public Utilities Commission (CPUC Resource Adequacy Penalty)",
+          "role": "Assessed regulatory citation against OCPA for failing to procure sufficient electricity capacity for summer reliability",
+          "amount_note": "$1.96M CPUC fine levied against OCPA",
+          "entity_type": "State Regulator"
+        },
+        {
+          "entity": "Brian Probolsky (Former OCPA CEO)",
+          "role": "Hired without prior energy-utility executive experience; terminated without cause in April 2023 after state and local audits",
+          "amount_note": "$450,000 separation/severance settlement approved unanimously by OCPA Board (May 2023)",
+          "entity_type": "Former Public Utility Executive"
+        }
+      ],
+      "oversight_findings": [
+        "CA State Auditor Report 2022-120 (Feb 28, 2023) found OCPA repeatedly circumvented its own contracting policies through noncompetitive awards and serial amendments across $1.8M in marketing and financial services contracts.",
+        "CSA 2022-120 warned that OCPA had executed $1B+ in power purchase agreements while relying on external consultants and leaving its Power Resources Director and 11 of 20 budgeted positions vacant as of Jan 2023, and could not show its Risk Oversight Committee fulfilled its mandate.",
+        "CSA 2022-120 documented a $3.4M FY21–22 net income miss, inadequate Public Records Act and Brown Act recordkeeping, and a 77% residential participation rate (23% opt-out) versus 95% projected—trailing peer California CCAs (90%–97%).",
+        "Orange County Grand Jury (June 2022) and Orange County's two independent audits (Dec 2022) flagged inexperienced leadership and lack of transparency, culminating in the Orange County Board of Supervisors voting to withdraw unincorporated county areas in December 2022."
+      ],
+      "agency_response": "In its formal response to CSA 2022-120, OCPA stated it did not agree with all audit conclusions (without specifying areas of disagreement) but committed to an Improvement Plan. Former CEO Brian Probolsky defended his tenure as building a $300M-revenue clean-energy provider and $1B renewable portfolio from scratch.",
+      "reforms_status": "Substantially Implemented. OCPA fired CEO Brian Probolsky (Apr 19, 2023), General Counsel Ryan Baron resigned (Feb 2023), and the OCPA Board adopted Policy #22 (Member Access to Confidential Information / unredacted PPAs, Apr 2023) and Policy #23 (default-rate change limits, May 2023)—verified as Fully Implemented by the California State Auditor at the 6-month follow-up.",
+      "sources": [
+        {
+          "title": "Report 2022-120: Orange County Power Authority — Increased Board Oversight Is Needed to Improve Its Operations",
+          "publisher": "California State Auditor",
+          "date": "2023-02-28",
+          "report_id": "2022-120",
+          "url": "https://information.auditor.ca.gov/reports/2022-120/index.html"
+        },
+        {
+          "title": "Report 2022-120 Recommendation 8 & 10 Agency Responses (CSA 6-Month Verification)",
+          "publisher": "California State Auditor",
+          "date": "2023-08-28",
+          "report_id": "2022-120",
+          "url": "https://information.auditor.ca.gov/reports/responses/2022-120/8"
+        },
+        {
+          "title": "Orange County Power Authority fires embattled CEO Brian Probolsky",
+          "publisher": "Los Angeles Times / Daily Pilot",
+          "date": "2023-04-19",
+          "report_id": "",
+          "url": "https://www.latimes.com/socal/daily-pilot/news/story/2023-04-19/orange-county-power-authority-fires-embattled-ceo-brian-probolsky"
+        },
+        {
+          "title": "Legislators Respond to Audit of Orange County Power Authority (citing $1.96M CPUC fine)",
+          "publisher": "California State Senate (SD 34)",
+          "date": "2023-02-28",
+          "report_id": "",
+          "url": "https://sd34.senate.ca.gov/news/legislators-respond-audit-orange-county-power-authority"
+        },
+        {
+          "title": "OC's Green Power Agency Fires CEO In Attempt To Save Clean Energy Program",
+          "publisher": "LAist",
+          "date": "2023-04-19",
+          "report_id": "",
+          "url": "https://laist.com/news/climate-environment/orange-county-power-authority-ocpa-considers-firing-ceo-green-energy"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [
+    {
+      "id": "CA-CORR-13",
+      "name": "David H. Wright",
+      "role": "Former General Manager, Los Angeles Department of Water and Power (LADWP, 2016–2019)",
+      "party": "Nonpartisan (Appointed Municipal Utility Executive)",
+      "jurisdiction": "City of Los Angeles / Federal (U.S. District Court, Central District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted (Guilty plea Jan 25, 2022 to federal bribery; sentenced Apr 25, 2022 to 72 months / 6 years federal prison and $75,000 fine)",
+      "amount_usd": 30000000,
+      "amount_display": "$30.0M no-bid Aventador contract + $10M+ Ardent pitch (in exchange for $1M/yr CEO job, Mercedes & $600K–$1.2M bonus)",
+      "date": "2022-04-25",
+      "era": "2018–2026",
+      "summary": "As General Manager of the nation's largest municipal utility, David H. Wright secretly agreed to accept a $1 million-per-year CEO position, a luxury Mercedes, and later a $600,000–$1.2 million sign-on bonus from outside counsel Paul O. Paradis in exchange for lobbying the LADWP Board to award a $30 million no-bid remediation contract to Paradis's company, Aventador Utility Services LLC, in June 2017—relying on a May 2017 'Independent Monitor' report secretly ghostwritten by Paradis. After Aventador was canceled in March 2019, Wright destroyed physical evidence, urged Paradis to wipe incriminating messages, pushed a $10M+ follow-on contract for successor firm Ardent Cyber Solutions, and lied to the FBI.",
+      "money_flow": "LADWP Ratepayer Funds ($30.0M no-bid Aventador contract + $10M+ Ardent proposal) -> Paul O. Paradis / Aventador Utility Services LLC -> Secretly promised $1M/yr CEO salary, luxury Mercedes, equity stake & $600K–$1.2M sign-on bonus to LADWP GM David H. Wright.",
+      "sources": [
+        {
+          "title": "Former Head of LADWP Sentenced to Six Years in Federal Prison",
+          "publisher": "DOJ USAO-CDCA",
+          "date": "2022-04-25",
+          "report_id": "PR 22-080",
+          "url": "https://www.justice.gov/usao-cdca/pr/former-head-ladwp-sentenced-six-years-federal-prison"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-14",
+      "name": "David F. Alexander",
+      "role": "Former Chief Information Security Officer & Chief Cyber Risk Officer, LADWP (2017–2019)",
+      "party": "Nonpartisan (Appointed Municipal Utility Executive)",
+      "jurisdiction": "City of Los Angeles / Federal (U.S. District Court, Central District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted (Guilty plea Feb 8, 2022 to felony false statements to FBI; sentenced June 7, 2022 to 48 months / 4 years federal prison and $50,000 fine)",
+      "amount_usd": 17000000,
+      "amount_display": "$17.0M rigged SCPPA cybersecurity contract (secretly solicited executive job & early-retirement payout from Paul Paradis)",
+      "date": "2022-06-07",
+      "era": "2018–2026",
+      "summary": "While serving as LADWP's Chief Information Security Officer and vice chair of the Southern California Public Power Authority (SCPPA) cybersecurity working group, David F. Alexander manipulated the scoring committee and persuaded evaluators to award a $17 million cybersecurity contract in April 2019 to a firm tied to Paul O. Paradis while secretly soliciting an executive salary, sign-on bonus, and early-retirement offset from Paradis (who was covertly recording him for the FBI). Following the July 22, 2019 FBI raid, Alexander repeatedly lied to federal investigators about his job negotiations.",
+      "money_flow": "Southern California Public Power Authority (SCPPA / LADWP member utilities) ($17.0M cybersecurity contract) -> Paul Paradis-affiliated cybersecurity firm -> Secretly solicited executive salary & retirement-offset package for LADWP CISO David F. Alexander.",
+      "sources": [
+        {
+          "title": "Former LADWP cybersecurity chief gets 4 years in prison",
+          "publisher": "Los Angeles Times",
+          "date": "2022-06-07",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2022-06-07/former-cyber-security-head-at-dwp-sentenced-to-4-years"
+        },
+        {
+          "title": "Former Head of LADWP Sentenced to Six Years in Federal Prison (confirming Alexander Feb 8, 2022 guilty plea)",
+          "publisher": "DOJ USAO-CDCA",
+          "date": "2022-04-25",
+          "report_id": "PR 22-080",
+          "url": "https://www.justice.gov/usao-cdca/pr/former-head-ladwp-sentenced-six-years-federal-prison"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-15",
+      "name": "Paul O. Paradis & Thomas H. Peters (LA City Attorney Collusive-Lawsuit & Extortion Scheme)",
+      "role": "Former Special Counsel to LA City Attorney (Paradis); Former Chief of Civil Litigation Branch, LA City Attorney's Office (Peters)",
+      "party": "Nonpartisan (Outside Special Counsel & Senior Civil Litigator under Democratic City Attorney Mike Feuer)",
+      "jurisdiction": "City of Los Angeles / Federal (U.S. District Court, Central District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted (Paradis: guilty plea Jan 28, 2022 to bribery, sentenced Nov 7, 2023 to 33 months prison; Peters: guilty plea Apr 5, 2022 to aiding & abetting extortion, sentenced May 9, 2023 to 9 months home detention, 3 years probation & $50,000 fine)",
+      "amount_usd": 67000000,
+      "amount_display": "$67.0M collusive ratepayer settlement ($2.175M secret kickback to Paradis; $800K extortion hush-money cover-up directed by Peters)",
+      "date": "2023-11-07",
+      "era": "2018–2026",
+      "summary": "Acting simultaneously as Special Counsel for the City of Los Angeles and secret counsel to ratepayer Antwon Jones, Paul O. Paradis drafted the collusive April 2015 Jones v. City of Los Angeles class action and recruited Ohio attorney Jack Landskroner to front the case—securing a $67 million settlement on city-favored terms without discovery and collecting a concealed $2.175 million kickback through shell entities. When a former employee of co-counsel Paul Kiesel threatened in late 2017 to expose documents proving the city's collusion unless paid over $1 million, LA City Attorney Civil Litigation Chief Thomas H. Peters threatened to fire Kiesel as Special Counsel unless he paid the $800,000 extortion demand to keep the scandal hidden.",
+      "money_flow": "LADWP $67.0M Jones v. City Settlement -> $13M–$19M Plaintiffs' Attorney Fees (Ohio counsel Landskroner & local counsel Libman) -> $2,175,000 concealed kickback via shell companies to City Special Counsel Paul O. Paradis; separately, $800,000 extortion payoff by Paul Kiesel coerced by Civil Litigation Chief Thomas H. Peters.",
+      "sources": [
+        {
+          "title": "Ex-L.A. Special Counsel Agrees to Plead Guilty to Accepting Nearly $2.2 Million Kickback for Arranging Collusive Lawsuit Against LADWP",
+          "publisher": "DOJ USAO-CDCA",
+          "date": "2021-11-29",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/ex-la-special-counsel-agrees-plead-guilty-accepting-nearly-22-million-kickback"
+        },
+        {
+          "title": "Former Los Angeles City Attorney's Official in Charge of Civil Litigation Agrees to Plead Guilty to Extortion Charge",
+          "publisher": "DOJ USAO-CDCA",
+          "date": "2022-01-10",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-cdca/pr/former-los-angeles-city-attorney-s-official-charge-civil-litigation-agrees-plead-guilty"
+        },
+        {
+          "title": "Lawyer at center of LA city attorney's collusive lawsuit gets 33 months",
+          "publisher": "Courthouse News Service",
+          "date": "2023-11-07",
+          "report_id": "",
+          "url": "https://www.courthousenews.com/lawyer-at-center-of-la-city-attorneys-collusive-lawsuit-gets-33-months/"
+        },
+        {
+          "title": "Former top city attorney gets 9 months of home detention in DWP corruption case",
+          "publisher": "Los Angeles Times",
+          "date": "2023-05-09",
+          "report_id": "",
+          "url": "https://www.latimes.com/california/story/2023-05-09/former-top-city-attorney-gets-9-months-of-home-detention-in-dwp-corruption-case"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-16",
+      "name": "Choon Foo 'Keith' Yong, Bill R. Miller & William D. Opp (Caltrans Bid-Rigging & Bribery Ring)",
+      "role": "Former Caltrans Senior Transportation Engineer & Contract Manager (Yong); Construction Contractors (Miller, Opp)",
+      "party": "Nonpartisan (State Civil Service Engineer & Private Contractors)",
+      "jurisdiction": "Statewide / Caltrans Districts 4 & 1 / Federal (U.S. District Court, Eastern District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted (All 3 pleaded guilty to 15 U.S.C. § 1 bid-rigging & 18 U.S.C. § 666 bribery; sentenced Apr 2023: Miller 78 mos + $984,700 restitution; Yong 49 mos + $984,700 restitution; Opp 45 mos + $797,941 restitution)",
+      "amount_usd": 8000000,
+      "amount_display": "$8.0M+ rigged Caltrans repair contracts ($984,699.53 verified cash, remodel & wine bribes / joint-and-several restitution)",
+      "date": "2023-04-24",
+      "era": "2018–2026",
+      "summary": "Between February 2015 and December 2019, Caltrans District 4 Contract Manager Choon Foo 'Keith' Yong leaked confidential competitors' bid prices and rigged solicitations for state highway maintenance-facility and bridge toll-building repair contracts in favor of contractors Bill R. Miller (BRM Construction) and William D. Opp, who submitted sham cover bids through shell and family-owned companies (with Miller separately rigging $600,000 in District 1 contracts). Yong logged $984,699.53 in cash, $130,000+ in home remodeling, wine, and furniture bribes on a personal spreadsheet. Prosecuted by the DOJ Antitrust Division and Procurement Collusion Strike Force, all three received multi-year federal prison sentences in April 2023.",
+      "money_flow": "Caltrans Highway Maintenance & Repair Funds ($8M+ rigged District 4 & District 1 contracts) -> BRM Construction (Bill R. Miller) & William D. Opp shell firm -> $984,699.53 in cash envelopes, $130K+ home remodeling, fine wine & furniture kicked back to Caltrans Contract Manager Choon Foo 'Keith' Yong.",
+      "sources": [
+        {
+          "title": "Former Public Official and California Contractor Sentenced for Bid Rigging and Bribery",
+          "publisher": "DOJ Office of Public Affairs / Antitrust Division",
+          "date": "2023-04-24",
+          "report_id": "",
+          "url": "https://www.justice.gov/archives/opa/pr/former-public-official-and-california-contractor-sentenced-bid-rigging-and-bribery"
+        },
+        {
+          "title": "Construction Company Owner Sentenced to 78 Months in Prison and Ordered to Pay Nearly $1 Million in Restitution for Rigging Bids and Bribing a Public Official",
+          "publisher": "DOJ USAO-EDCA / Antitrust Division",
+          "date": "2023-04-17",
+          "report_id": "",
+          "url": "https://www.justice.gov/usao-edca/pr/construction-company-owner-sentenced-78-months-prison-and-ordered-pay-nearly-1-million"
+        },
+        {
+          "title": "United States' Sentencing Memorandum: U.S. v. Choon Foo Yong",
+          "publisher": "DOJ Antitrust Division",
+          "date": "2023-04-17",
+          "report_id": "2:22-cr-0053-KJM",
+          "url": "https://www.justice.gov/atr/media/1341486/dl"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Former Head of LADWP Sentenced to Six Years in Federal Prison",
+      "publisher": "DOJ USAO-CDCA",
+      "date": "2022-04-25",
+      "report_id": "PR 22-080",
+      "url": "https://www.justice.gov/usao-cdca/pr/former-head-ladwp-sentenced-six-years-federal-prison"
+    },
+    {
+      "title": "Ex-L.A. Special Counsel Agrees to Plead Guilty to Accepting Nearly $2.2 Million Kickback for Arranging Collusive Lawsuit Against LADWP",
+      "publisher": "DOJ USAO-CDCA",
+      "date": "2021-11-29",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/ex-la-special-counsel-agrees-plead-guilty-accepting-nearly-22-million-kickback"
+    },
+    {
+      "title": "Former Los Angeles City Attorney's Official in Charge of Civil Litigation Agrees to Plead Guilty to Extortion Charge",
+      "publisher": "DOJ USAO-CDCA",
+      "date": "2022-01-10",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-cdca/pr/former-los-angeles-city-attorney-s-official-charge-civil-litigation-agrees-plead-guilty"
+    },
+    {
+      "title": "City of Los Angeles v. PricewaterhouseCoopers, LLP (S277211 — Affirming $2.5M Discovery Sanctions)",
+      "publisher": "Supreme Court of California (via Justia)",
+      "date": "2024-08-22",
+      "report_id": "S277211",
+      "url": "https://law.justia.com/cases/california/supreme-court/2024/s277211.html"
+    },
+    {
+      "title": "Lawyer at center of LA city attorney's collusive lawsuit gets 33 months",
+      "publisher": "Courthouse News Service",
+      "date": "2023-11-07",
+      "report_id": "",
+      "url": "https://www.courthousenews.com/lawyer-at-center-of-la-city-attorneys-collusive-lawsuit-gets-33-months/"
+    },
+    {
+      "title": "Former LADWP cybersecurity chief gets 4 years in prison",
+      "publisher": "Los Angeles Times",
+      "date": "2022-06-07",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2022-06-07/former-cyber-security-head-at-dwp-sentenced-to-4-years"
+    },
+    {
+      "title": "Former top city attorney gets 9 months of home detention in DWP corruption case",
+      "publisher": "Los Angeles Times",
+      "date": "2023-05-09",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2023-05-09/former-top-city-attorney-gets-9-months-of-home-detention-in-dwp-corruption-case"
+    },
+    {
+      "title": "DWP, mired in scandal, has its first inspector general",
+      "publisher": "Los Angeles Times",
+      "date": "2022-04-12",
+      "report_id": "",
+      "url": "https://www.latimes.com/california/story/2022-04-12/los-angeles-ladwp-first-inspector-general"
+    },
+    {
+      "title": "State Bar fights Kiesel's bid for more records in DWP disciplinary case",
+      "publisher": "California Courts Newsroom",
+      "date": "2026-11-03",
+      "report_id": "",
+      "url": "https://newsroom.courts.ca.gov/news/state-bar-fights-kiesels-bid-more-records-dwp-disciplinary-case-0"
+    },
+    {
+      "title": "Former Public Official and California Contractor Sentenced for Bid Rigging and Bribery",
+      "publisher": "DOJ Office of Public Affairs / Antitrust Division",
+      "date": "2023-04-24",
+      "report_id": "",
+      "url": "https://www.justice.gov/archives/opa/pr/former-public-official-and-california-contractor-sentenced-bid-rigging-and-bribery"
+    },
+    {
+      "title": "Construction Company Owner Sentenced to 78 Months in Prison and Ordered to Pay Nearly $1 Million in Restitution for Rigging Bids and Bribing a Public Official",
+      "publisher": "DOJ USAO-EDCA / Antitrust Division",
+      "date": "2023-04-17",
+      "report_id": "",
+      "url": "https://www.justice.gov/usao-edca/pr/construction-company-owner-sentenced-78-months-prison-and-ordered-pay-nearly-1-million"
+    },
+    {
+      "title": "United States' Sentencing Memorandum: U.S. v. Choon Foo Yong (2:22-cr-0053-KJM)",
+      "publisher": "DOJ Antitrust Division",
+      "date": "2023-04-17",
+      "report_id": "2:22-cr-0053-KJM",
+      "url": "https://www.justice.gov/atr/media/1341486/dl"
+    },
+    {
+      "title": "United States' Sentencing Memorandum: U.S. v. Bill R. Miller (2:22-cr-00206-KJM)",
+      "publisher": "DOJ Antitrust Division",
+      "date": "2023-04-10",
+      "report_id": "2:22-cr-00206-KJM",
+      "url": "https://www.justice.gov/atr/media/1341696/dl"
+    },
+    {
+      "title": "United States' Sentencing Memorandum: U.S. v. William D. Opp (2:22-cr-00144-KJM)",
+      "publisher": "DOJ Antitrust Division",
+      "date": "2023-04-17",
+      "report_id": "2:22-cr-00144-KJM",
+      "url": "https://www.justice.gov/atr/media/1341711/dl"
+    },
+    {
+      "title": "The 2024-25 Budget: Broadband Infrastructure",
+      "publisher": "Legislative Analyst's Office (LAO)",
+      "date": "2024-02-28",
+      "report_id": "LAO 4867",
+      "url": "https://lao.ca.gov/Publications/Report/4867"
+    },
+    {
+      "title": "The 2023-24 Budget: Broadband Infrastructure",
+      "publisher": "Legislative Analyst's Office (LAO)",
+      "date": "2023-03-20",
+      "report_id": "LAO 4747",
+      "url": "https://lao.ca.gov/Publications/Report/4747"
+    },
+    {
+      "title": "The 2021-22 Spending Plan: Broadband Infrastructure",
+      "publisher": "Legislative Analyst's Office (LAO)",
+      "date": "2021-10-27",
+      "report_id": "LAO 4467",
+      "url": "https://lao.ca.gov/Publications/Report/4467"
+    },
+    {
+      "title": "Broadband For All Update June 2026 (Network Readiness & May 2026 Construction Breakdown)",
+      "publisher": "California Department of Technology (CDT)",
+      "date": "2026-06-30",
+      "report_id": "",
+      "url": "https://broadbandforall.cdt.ca.gov/2026/06/09/broadband-for-all-update-june-2026/"
+    },
+    {
+      "title": "Middle-Mile Broadband Initiative Annual Legislative Report (Program Year 2024/2025)",
+      "publisher": "California Department of Technology (CDT)",
+      "date": "2025-03-15",
+      "report_id": "",
+      "url": "https://www.cdt.ca.gov/wp-content/uploads/2026/03/Middle-Mile-Broadband-Initiative-MMBI-Annual-Report-2025.pdf"
+    },
+    {
+      "title": "CA broadband plan deprioritized low-income communities",
+      "publisher": "CalMatters",
+      "date": "2023-10-19",
+      "report_id": "",
+      "url": "https://calmatters.org/california-divide/2023/10/california-broadband/"
+    },
+    {
+      "title": "Report 2011-120: California Department of Transportation — Its Poor Management of State Route 710 Extension Project Properties Costs the State Millions of Dollars Annually",
+      "publisher": "California State Auditor",
+      "date": "2012-08-16",
+      "report_id": "2011-120",
+      "url": "https://information.auditor.ca.gov/reports/summary/2011-120"
+    },
+    {
+      "title": "Audit 2026-133 Scope & Objectives: Department of Transportation — State Route 710 Extension Project",
+      "publisher": "California State Auditor",
+      "date": "2026-03-24",
+      "report_id": "2026-133",
+      "url": "https://www.auditor.ca.gov/reports-coming-soon/2026-133/"
+    },
+    {
+      "title": "State Audit Approved for Caltrans' Handling of Hundreds of 710 Corridor Homes",
+      "publisher": "Pasadena Now",
+      "date": "2026-03-26",
+      "report_id": "",
+      "url": "https://pasadenanow.com/main/state-audit-approved-for-caltrans-handling-of-hundreds-of-710-corridor-homes"
+    },
+    {
+      "title": "Caltrans shuts out some LA residents from homes sales",
+      "publisher": "CalMatters",
+      "date": "2024-09-23",
+      "report_id": "",
+      "url": "https://calmatters.org/commentary/2024/09/caltrans-homes-sales-los-angeles/"
+    },
+    {
+      "title": "710's Vacant Homes: Caltrans Public Hearing to Sell Vacant Homes Along 710 Extension Corridor",
+      "publisher": "LAist",
+      "date": "2024-04-25",
+      "report_id": "",
+      "url": "https://laist.com/brief/news/caltrans-public-hearing-sell-vacant-homes-710-extension-corridor"
+    },
+    {
+      "title": "Press Release 2016-43: California Water District to Pay Penalty for Misleading Investors",
+      "publisher": "U.S. Securities and Exchange Commission (SEC)",
+      "date": "2016-03-09",
+      "report_id": "SEC 2016-43",
+      "url": "https://www.sec.gov/newsroom/press-releases/2016-43"
+    },
+    {
+      "title": "Order Instituting Cease-and-Desist Proceedings: Westlands Water District, Thomas W. Birmingham, and Louie David Ciapponi",
+      "publisher": "U.S. Securities and Exchange Commission (SEC)",
+      "date": "2016-03-09",
+      "report_id": "33-10053",
+      "url": "https://www.sec.gov/files/litigation/admin/2016/33-10053.pdf"
+    },
+    {
+      "title": "A huge water district cooks its books—and gets a wrist-slap from the SEC",
+      "publisher": "Los Angeles Times",
+      "date": "2016-03-14",
+      "report_id": "",
+      "url": "https://www.latimes.com/business/hiltzik/la-fi-hiltzik-westlands-snap-htmlstory.html"
+    },
+    {
+      "title": "Report 2022-120: Orange County Power Authority — Increased Board Oversight Is Needed to Improve Its Operations",
+      "publisher": "California State Auditor",
+      "date": "2023-02-28",
+      "report_id": "2022-120",
+      "url": "https://information.auditor.ca.gov/reports/2022-120/index.html"
+    },
+    {
+      "title": "Report 2022-120 Recommendation 8 & 10 Agency Responses (CSA 6-Month Verification)",
+      "publisher": "California State Auditor",
+      "date": "2023-08-28",
+      "report_id": "2022-120",
+      "url": "https://information.auditor.ca.gov/reports/responses/2022-120/8"
+    },
+    {
+      "title": "Orange County Power Authority fires embattled CEO Brian Probolsky",
+      "publisher": "Los Angeles Times / Daily Pilot",
+      "date": "2023-04-19",
+      "report_id": "",
+      "url": "https://www.latimes.com/socal/daily-pilot/news/story/2023-04-19/orange-county-power-authority-fires-embattled-ceo-brian-probolsky"
+    },
+    {
+      "title": "Legislators Respond to Audit of Orange County Power Authority (citing $1.96M CPUC fine)",
+      "publisher": "California State Senate (SD 34)",
+      "date": "2023-02-28",
+      "report_id": "",
+      "url": "https://sd34.senate.ca.gov/news/legislators-respond-audit-orange-county-power-authority"
+    },
+    {
+      "title": "OC's Green Power Agency Fires CEO In Attempt To Save Clean Energy Program",
+      "publisher": "LAist",
+      "date": "2023-04-19",
+      "report_id": "",
+      "url": "https://laist.com/news/climate-environment/orange-county-power-authority-ocpa-considers-firing-ceo-green-energy"
+    }
+  ]
+}

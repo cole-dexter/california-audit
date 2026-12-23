@@ -3461,3 +3461,427 @@ export function renderFailurePlaybooksChart(container, longitudinal26yr) {
   shell.appendChild(details);
 }
 
+/* -------------------------------------------------------------------------- */
+/*  7. School District Capital Appreciation Bonds (CAB) Repayment Multiples   */
+/* -------------------------------------------------------------------------- */
+
+function shortenCabDistrict(name) {
+  return String(name || '')
+    .replace('Elementary School District', 'Elementary SD')
+    .replace('Unified School District', 'USD')
+    .replace('Union High School District', 'Union High SD')
+    .replace('Union School District', 'Union SD');
+}
+
+/**
+ * Render pure-SVG horizontal bar chart of the 8 verified California School
+ * District pre-AB 182 Capital Appreciation Bonds (CABs) with a vertical dashed
+ * statutory cap reference line at 4.0x (AB 182, 2013), right-hand mono labels,
+ * bounded hover/focus tooltip, and collapsible WCAG semantic table.
+ *
+ * @param {HTMLElement} container
+ * @param {any} hiddenBlindspots
+ */
+export function renderCabMultiplesChart(container, hiddenBlindspots) {
+  if (!container) return;
+  ensureChartStyles();
+  container.innerHTML = '';
+
+  const cabBlock = hiddenBlindspots?.cab_bond_multiples || hiddenBlindspots || {};
+  const rawDistricts = Array.isArray(cabBlock.districts) ? cabBlock.districts : [];
+  if (rawDistricts.length === 0) {
+    container.innerHTML = '<div class="ca-empty-state">No school district CAB bond records available.</div>';
+    return;
+  }
+
+  const summary = cabBlock.portfolio_summary || {};
+  const districts = [...rawDistricts].sort(
+    (a, b) => (safeNum(b.computed_multiple, 0) || 0) - (safeNum(a.computed_multiple, 0) || 0)
+  );
+
+  const totalPrincipal =
+    safeNum(summary.total_principal_usd) ??
+    districts.reduce((s, d) => s + (safeNum(d.principal_usd, 0) || 0), 0);
+  const totalRepayment =
+    safeNum(summary.total_repayment_usd) ??
+    districts.reduce((s, d) => s + (safeNum(d.total_repayment_usd, 0) || 0), 0);
+  const totalInterest =
+    safeNum(summary.total_interest_usd) ?? Math.max(0, totalRepayment - totalPrincipal);
+  const interestSharePct =
+    safeNum(summary.interest_share_of_repayment_pct) ??
+    (totalRepayment > 0 ? (totalInterest / totalRepayment) * 100 : 0);
+  const weightedMult =
+    safeNum(summary.weighted_avg_multiple) ??
+    (totalPrincipal > 0 ? totalRepayment / totalPrincipal : 0);
+  const medianMult =
+    safeNum(summary.median_multiple) ??
+    (computeMedian(districts.map((d) => d.computed_multiple)) || 0);
+  const excessAboveCap =
+    safeNum(summary.total_excess_above_ab182_4to1_cap_usd) ??
+    districts.reduce((s, d) => s + (safeNum(d.excess_above_ab182_cap_usd, 0) || 0), 0);
+
+  const shell = document.createElement('div');
+  shell.className = 'ca-chart-shell';
+  container.appendChild(shell);
+
+  const tooltip = createTooltip(shell);
+
+  const crimson = getColorVar('crimson');
+  const amber = getColorVar('amber');
+  const cobalt = getColorVar('cobalt');
+  const teal = getColorVar('teal');
+
+  // Header callout strip
+  const callout = document.createElement('div');
+  callout.className = 'ca-callout-strip';
+  callout.style.setProperty('--callout-accent', crimson);
+  callout.innerHTML = `
+    <div>
+      <strong>${districts.length} Verified Pre-AB 182 School CABs:</strong>
+      <strong>${escapeHtml(formatCurrencyShort(totalPrincipal))}</strong> principal →
+      <strong>${escapeHtml(formatCurrencyShort(totalRepayment))}</strong> total repayment
+      (<strong>${interestSharePct.toFixed(1)}%</strong> interest; <strong>${weightedMult.toFixed(2)}×</strong> weighted ·
+      <strong>${medianMult.toFixed(2)}×</strong> median; <strong>+${escapeHtml(formatCurrencyShort(excessAboveCap))}</strong> above AB 182's 4:1 statutory cap).
+    </div>
+    <span class="ca-callout-metric">${weightedMult.toFixed(2)}× Weighted</span>
+  `;
+  shell.appendChild(callout);
+
+  // Inline legend
+  const legend = document.createElement('div');
+  legend.className = 'ca-chart-legend';
+  legend.innerHTML = `
+    <span class="ca-legend-item"><span class="ca-legend-swatch" style="background:var(--tone-crimson)"></span>Extreme Compounding (&ge;13×)</span>
+    <span class="ca-legend-item"><span class="ca-legend-swatch" style="background:var(--tone-amber)"></span>High Compounding (9×–13×)</span>
+    <span class="ca-legend-item"><span class="ca-legend-swatch" style="background:var(--tone-cobalt)"></span>Above 4:1 Cap (4×–9×)</span>
+    <span class="ca-legend-item"><span class="ca-legend-swatch" style="background:transparent;border-left:2px dashed var(--tone-teal);width:4px;border-radius:0"></span>4.0× AB 182 Statutory Cap (2013)</span>
+  `;
+  shell.appendChild(legend);
+
+  // SVG Dimensions
+  const W = 1040;
+  const ROW_H = 44;
+  const M = { top: 44, right: 264, bottom: 32, left: 244 };
+  const plotW = W - M.left - M.right; // 532px
+  const plotH = districts.length * ROW_H;
+  const H = M.top + plotH + M.bottom;
+
+  const maxMult = Math.max(...districts.map((d) => safeNum(d.computed_multiple, 0) || 0), 15.25);
+  const X_MAX = Math.ceil(maxMult / 2) * 2; // 16x
+  const AB182_CAP = 4.0;
+  const xScale = (mult) => M.left + (Math.max(0, Number(mult) || 0) / X_MAX) * plotW;
+
+  const svgWrap = document.createElement('div');
+  svgWrap.className = 'ca-chart-svg-wrap';
+  shell.appendChild(svgWrap);
+
+  const svg = svgEl('svg', {
+    class: 'ca-chart-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': `Horizontal bar chart of ${districts.length} California school district Capital Appreciation Bond repayment multiples, ranging from ${districts[districts.length - 1]?.computed_multiple}x to ${districts[0]?.computed_multiple}x, compared against California's 4.0x AB 182 statutory cap enacted in 2013.`,
+  });
+  svg.appendChild(
+    svgEl(
+      'title',
+      {},
+      `California School District Capital Appreciation Bond Repayment Multiples vs. AB 182 4.0× Statutory Cap (${districts.length} Verified Districts)`
+    )
+  );
+
+  // Vertical gridlines & axis labels
+  const gridLayer = svgEl('g', { 'aria-hidden': 'true' });
+  for (let t = 0; t <= X_MAX; t += 4) {
+    const x = xScale(t);
+    gridLayer.appendChild(
+      svgEl('line', {
+        x1: x.toFixed(1),
+        y1: M.top - 4,
+        x2: x.toFixed(1),
+        y2: M.top + plotH + 4,
+        stroke: 'var(--rule, #dcd5c9)',
+        'stroke-width': t === 0 ? 1.25 : 0.85,
+        'stroke-dasharray': t === 0 ? null : '3 3',
+      })
+    );
+    gridLayer.appendChild(
+      svgEl(
+        'text',
+        {
+          x: x.toFixed(1),
+          y: H - 10,
+          'text-anchor': 'middle',
+          fill: 'var(--ink-muted, #4e5664)',
+          'font-size': 9.6,
+          class: 'ca-mono',
+        },
+        `${t}×`
+      )
+    );
+  }
+
+  // Right column header
+  gridLayer.appendChild(
+    svgEl(
+      'text',
+      {
+        x: M.left + plotW + 14,
+        y: M.top - 12,
+        'text-anchor': 'start',
+        fill: 'var(--ink-muted, #4e5664)',
+        'font-size': 9.2,
+        'font-weight': 600,
+        class: 'ca-mono',
+      },
+      'PRINCIPAL → REPAYMENT (MULTIPLE)'
+    )
+  );
+  svg.appendChild(gridLayer);
+
+  // Render 8 district rows
+  districts.forEach((d, idx) => {
+    const y = M.top + idx * ROW_H;
+    const barH = 20;
+    const barY = y + (ROW_H - barH) / 2;
+
+    const mult = safeNum(d.computed_multiple, 0) || 0;
+    const principal = safeNum(d.principal_usd, 0) || 0;
+    const repayment = safeNum(d.total_repayment_usd, 0) || 0;
+    const interest = safeNum(d.total_interest_usd, Math.max(0, repayment - principal)) || 0;
+    const excess = safeNum(d.excess_above_ab182_cap_usd, 0) || 0;
+    const termYrs = safeNum(d.term_years, 0) || 0;
+    const intPct = repayment > 0 ? (interest / repayment) * 100 : 0;
+
+    const barColor = mult >= 13 ? crimson : mult >= 9 ? amber : cobalt;
+    const shortName = truncateText(shortenCabDistrict(d.district), 30);
+    const metaSub = `${d.county || 'CA'} · ${d.sale_year || ''} · ${termYrs.toFixed(1)}y term`;
+    const rightLabel = `${formatCurrencyShort(principal)} → ${formatCurrencyShort(repayment)} (${mult.toFixed(2)}×)`;
+
+    const g = svgEl('g', {
+      class: 'ca-interactive',
+      role: 'group',
+      tabindex: '0',
+      'aria-label': `${d.district} (${d.county} County, ${d.sale_year}): ${formatCurrencyShort(principal)} principal to ${formatCurrencyShort(repayment)} total repayment (${mult.toFixed(2)}x multiple, ${formatCurrencyShort(interest)} interest over ${termYrs} years).`,
+    });
+
+    if (idx > 0) {
+      g.appendChild(
+        svgEl('line', {
+          x1: 0,
+          y1: y.toFixed(1),
+          x2: W,
+          y2: y.toFixed(1),
+          stroke: 'var(--rule, #dcd5c9)',
+          'stroke-width': 0.5,
+          opacity: '0.55',
+        })
+      );
+    }
+
+    g.appendChild(
+      svgEl('rect', {
+        class: 'ca-row-hit',
+        x: 0,
+        y: (y + 1).toFixed(1),
+        width: W,
+        height: (ROW_H - 2).toFixed(1),
+        rx: 2,
+      })
+    );
+
+    // Left district labels
+    g.appendChild(
+      svgEl(
+        'text',
+        {
+          x: M.left - 12,
+          y: (y + ROW_H * 0.43).toFixed(1),
+          'text-anchor': 'end',
+          fill: 'var(--ink, #151921)',
+          'font-size': 11.2,
+          'font-weight': 600,
+        },
+        shortName
+      )
+    );
+    g.appendChild(
+      svgEl(
+        'text',
+        {
+          x: M.left - 12,
+          y: (y + ROW_H * 0.77).toFixed(1),
+          'text-anchor': 'end',
+          fill: 'var(--ink-muted, #4e5664)',
+          'font-size': 9.1,
+          class: 'ca-mono',
+        },
+        metaSub
+      )
+    );
+
+    // Horizontal bar (full multiple)
+    const barW = Math.max(4, xScale(mult) - M.left);
+    g.appendChild(
+      svgEl('rect', {
+        x: M.left.toFixed(1),
+        y: barY.toFixed(1),
+        width: barW.toFixed(1),
+        height: barH.toFixed(1),
+        rx: 2,
+        fill: barColor,
+        opacity: '0.88',
+      })
+    );
+
+    // Subtle overlay marking portion within the 4:1 statutory cap
+    const capW = Math.min(barW, xScale(AB182_CAP) - M.left);
+    if (capW > 2) {
+      g.appendChild(
+        svgEl('rect', {
+          x: M.left.toFixed(1),
+          y: barY.toFixed(1),
+          width: capW.toFixed(1),
+          height: barH.toFixed(1),
+          rx: 2,
+          fill: 'var(--surface-card, #ffffff)',
+          opacity: '0.22',
+        })
+      );
+    }
+
+    // Right-hand mono label in dedicated right margin
+    g.appendChild(
+      svgEl(
+        'text',
+        {
+          x: (M.left + plotW + 14).toFixed(1),
+          y: (barY + barH / 2 + 3.8).toFixed(1),
+          'text-anchor': 'start',
+          fill: mult >= 13 ? crimson : 'var(--ink, #151921)',
+          'font-size': 10.4,
+          'font-weight': 700,
+          class: 'ca-mono',
+        },
+        rightLabel
+      )
+    );
+
+    const showTip = (e, useElem) => {
+      tooltip.style.setProperty('--tooltip-accent', barColor);
+      tooltip.innerHTML = `
+        <div class="ca-tooltip-kicker">Pre-AB 182 School CAB · ${escapeHtml(d.county || '')} County (${escapeHtml(String(d.sale_year || ''))})</div>
+        <div class="ca-tooltip-title">${escapeHtml(d.district)}</div>
+        <div class="ca-tooltip-value">${escapeHtml(formatCurrencyShort(principal))} → ${escapeHtml(formatCurrencyShort(repayment))} (${mult.toFixed(2)}×)</div>
+        <div class="ca-tooltip-meta">
+          <div><strong>Total Interest Cost:</strong> ${escapeHtml(formatCurrencyShort(interest))} (${intPct.toFixed(1)}% of repayment)</div>
+          <div><strong>Term Length:</strong> ${termYrs.toFixed(1)} years (AB 182 cap: 25 yrs)</div>
+          <div><strong>Excess Above AB 182 (4:1 Cap):</strong> +${escapeHtml(formatCurrencyShort(excess))} (${Number(d.multiple_of_ab182_cap || mult / 4).toFixed(2)}× cap)</div>
+        </div>
+        ${d.callable_note ? `<p class="ca-tooltip-body" style="margin-top:0.35rem">${escapeHtml(d.callable_note)}</p>` : ''}
+        ${d.source_label ? `<div class="ca-tooltip-meta" style="margin-top:0.3rem;opacity:0.85">Source: ${escapeHtml(d.source_label)}</div>` : ''}
+      `;
+      if (useElem) positionTooltipForElement(tooltip, shell, g);
+      else positionTooltip(tooltip, shell, e.clientX, e.clientY);
+    };
+
+    g.addEventListener('pointerenter', (e) => showTip(e, false));
+    g.addEventListener('pointermove', (e) => positionTooltip(tooltip, shell, e.clientX, e.clientY));
+    g.addEventListener('pointerleave', () => hideTooltip(tooltip));
+    g.addEventListener('focus', (e) => showTip(e, true));
+    g.addEventListener('blur', () => hideTooltip(tooltip));
+
+    svg.appendChild(g);
+  });
+
+  // Crisp vertical dashed reference line at 4.0x (AB 182 Statutory Cap, 2013)
+  const capX = xScale(AB182_CAP);
+  const capLayer = svgEl('g', { 'aria-hidden': 'true' });
+  capLayer.appendChild(
+    svgEl('line', {
+      x1: capX.toFixed(1),
+      y1: M.top - 10,
+      x2: capX.toFixed(1),
+      y2: M.top + plotH + 6,
+      stroke: teal,
+      'stroke-width': 2,
+      'stroke-dasharray': '5 4',
+    })
+  );
+  capLayer.appendChild(
+    svgEl('rect', {
+      x: (capX - 6).toFixed(1),
+      y: (M.top - 34).toFixed(1),
+      width: 214,
+      height: 19,
+      rx: 3,
+      fill: 'var(--tint-teal, #eef6f7)',
+      stroke: teal,
+      'stroke-width': 1,
+    })
+  );
+  capLayer.appendChild(
+    svgEl(
+      'text',
+      {
+        x: (capX + 2).toFixed(1),
+        y: (M.top - 21).toFixed(1),
+        'text-anchor': 'start',
+        fill: teal,
+        'font-size': 9.6,
+        'font-weight': 700,
+        class: 'ca-mono',
+      },
+      '4.0× AB 182 Statutory Cap (2013)'
+    )
+  );
+  svg.appendChild(capLayer);
+
+  svgWrap.appendChild(svg);
+
+  // Accessible collapsible WCAG semantic table
+  const details = document.createElement('details');
+  details.className = 'sr-table-toggle';
+  details.innerHTML = `
+    <summary>View school district CAB repayment table (${districts.length} verified districts)</summary>
+    <div class="sr-table-wrap">
+      <table>
+        <caption>Eight Verified Pre-AB 182 California School District Capital Appreciation Bonds vs. AB 182 4:1 Statutory Cap (2013)</caption>
+        <thead>
+          <tr>
+            <th scope="col">School District</th>
+            <th scope="col">County</th>
+            <th scope="col" style="text-align:right">Sale Year</th>
+            <th scope="col" style="text-align:right">Principal</th>
+            <th scope="col" style="text-align:right">Total Repayment</th>
+            <th scope="col" style="text-align:right">Total Interest</th>
+            <th scope="col" style="text-align:right">Multiple</th>
+            <th scope="col" style="text-align:right">Excess &gt; 4:1 Cap</th>
+            <th scope="col" style="text-align:right">Term (Yrs)</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${districts
+            .map((d) => {
+              const mult = safeNum(d.computed_multiple, 0) || 0;
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(d.district)}</strong></td>
+                  <td>${escapeHtml(d.county || '')}</td>
+                  <td class="ca-num">${escapeHtml(String(d.sale_year || ''))}</td>
+                  <td class="ca-num">${escapeHtml(formatUsdExact(d.principal_usd))}</td>
+                  <td class="ca-num"><strong>${escapeHtml(formatUsdExact(d.total_repayment_usd))}</strong></td>
+                  <td class="ca-num">${escapeHtml(formatUsdExact(d.total_interest_usd))}</td>
+                  <td class="ca-num"><strong>${mult.toFixed(2)}×</strong></td>
+                  <td class="ca-num">+${escapeHtml(formatUsdExact(d.excess_above_ab182_cap_usd))}</td>
+                  <td class="ca-num">${Number(d.term_years || 0).toFixed(1)}</td>
+                </tr>`;
+            })
+            .join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  shell.appendChild(details);
+}
+
+
