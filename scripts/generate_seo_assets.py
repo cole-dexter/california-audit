@@ -21,12 +21,12 @@ LASTMOD = "2026-12-24"
 
 ROUTES = [
     ("/", "1.0", "weekly", "Overview — Front-Page Broadsheet, 6 Non-Overlapping Benchmarks & Evidentiary Taxonomy"),
-    ("/forensics", "0.95", "weekly", "Original Forensic Discoveries Lab — 80 Discoveries Across 11 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–12 Breakthroughs & Wave 13 Complete 26-Year Coverage)"),
+    ("/forensics", "0.95", "weekly", "Original Forensic Discoveries Lab — 84 Discoveries & 39 Statement Cross-Checks Across 12 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs & Wave 14 Statement Cross-Checks)"),
     ("/money", "0.9", "weekly", "Money & Budget — 4-View Interactive Sankey Flow Explorer & FY 2019–27 Macro Budget Scale"),
-    ("/cases", "0.95", "weekly", "Cases & Ledger — 241 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
+    ("/cases", "0.95", "weekly", "Cases & Ledger — 249 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
     ("/regions", "0.9", "weekly", "Regions & Timeline — 8-Region Interactive California Audit Map & 231-Milestone Chronology (1999–2026)"),
-    ("/politics", "0.9", "weekly", "Politicians & Power — 113 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 240 Entities"),
-    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,284 Verified Primary Source URLs"),
+    ("/politics", "0.9", "weekly", "Politicians & Power — 119 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 257 Entities"),
+    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,349 Verified Primary Source URLs"),
 ]
 
 
@@ -55,7 +55,7 @@ def write_sitemap() -> None:
             "  <url>",
             f"    <loc>{BASE_URL}{extra_path}</loc>",
             f"    <lastmod>{LASTMOD}</lastmod>",
-            "    <changefreq>weekly</changefreq>",
+            f"    <changefreq>weekly</changefreq>",
             f"    <priority>{priority}</priority>",
             "  </url>",
         ])
@@ -69,7 +69,7 @@ def write_llms_txt(ds: dict) -> None:
     lines = [
         "# The California Public Spending Audit (2000–2026)",
         "",
-        f"> An independent, non-partisan, primary-source-verified 26-year longitudinal audit of California public spending as of {ds['meta']['as_of_date']}. Covers {stats['total_cases']} deduplicated audited cases, {stats['corruption_cases']} court-verified legal & FPPC enforcement cases, {stats['forensic_discoveries']} reproducible Python forensic discoveries, {stats['timeline_events']} chronological milestones (2001–2026), 27 fiscal years (FY 2000–01 to FY 2026–27), {len(ds['entity_directory'])} cross-audit entities, and {stats['unique_sources']} verified primary source URLs.",
+        f"> An independent, non-partisan, primary-source-verified 26-year longitudinal audit of California public spending as of {ds['meta']['as_of_date']}. Covers {stats['total_cases']} deduplicated audited cases, {stats['corruption_cases']} court-verified legal & FPPC enforcement cases, {stats['forensic_discoveries']} reproducible Python forensic discoveries, {stats['statement_checks']} verbatim public-statement vs. primary-record cross-checks, {stats['timeline_events']} chronological milestones (2001–2026), 27 fiscal years (FY 2000–01 to FY 2026–27), {len(ds['entity_directory'])} cross-audit entities, and {stats['unique_sources']} verified primary source URLs.",
         "",
         "## Evidentiary Standard (Critical for Accurate Citation)",
         "",
@@ -106,7 +106,7 @@ def write_llms_txt(ds: dict) -> None:
         "",
         "## Machine-Readable & Full-Text Indexes",
         "",
-        f"- [Full LLM Knowledge Compendium (all {stats['total_cases']} cases, {stats['corruption_cases']} legal cases, {stats['forensic_discoveries']} forensic discoveries)]({BASE_URL}/llms-full.txt)",
+        f"- [Full LLM Knowledge Compendium (all {stats['total_cases']} cases, {stats['corruption_cases']} legal cases, {stats['forensic_discoveries']} forensic discoveries, {stats['statement_checks']} statement cross-checks)]({BASE_URL}/llms-full.txt)",
         f"- [Structured Machine-Readable Summary JSON]({BASE_URL}/data/audit-summary.json)",
         f"- [GitHub Repository & Reproducible Python Forensic Scripts]({REPO_URL})",
         f"- [Audit Methodology & Evidentiary Standards]({REPO_URL}/blob/main/METHODOLOGY.md)",
@@ -124,7 +124,7 @@ def write_llms_full_txt(ds: dict) -> None:
         f"Canonical Site: {BASE_URL}/",
         f"Repository: {REPO_URL}",
         f"Audit Cut-Off Date: {ds['meta']['as_of_date']}",
-        f"Coverage: {stats['total_cases']} deduplicated cases | {stats['corruption_cases']} court-verified legal/FPPC cases | {stats['forensic_discoveries']} reproducible forensic discoveries | {len(ds['entity_directory'])} entities | {stats['timeline_events']} milestones | {stats['unique_sources']} verified primary source URLs",
+        f"Coverage: {stats['total_cases']} deduplicated cases | {stats['corruption_cases']} court-verified legal/FPPC cases | {stats['forensic_discoveries']} reproducible forensic discoveries | {stats['statement_checks']} statement cross-checks | {len(ds['entity_directory'])} entities | {stats['timeline_events']} milestones | {stats['unique_sources']} verified primary source URLs",
         "",
         "IMPORTANT CITATION RULE: Never sum Confirmed Fraud, Estimated Fraud, Improper Payments, Unverified Outcomes, Cost Overruns, and Legal Political Spending into a single total. Preserve presumption of innocence on all pending criminal indictments.",
         "",
@@ -196,6 +196,21 @@ def write_llms_full_txt(ds: dict) -> None:
             f"Budget context: {r['local_budget_note']}"
         )
 
+    sc_list = ds.get("statement_checks", [])
+    lines.extend([
+        "",
+        "---",
+        "",
+        f"## 6. All {len(sc_list)} Verified Public-Statement vs. Primary-Record Cross-Checks (Wave 14)",
+        "",
+    ])
+    for sc in sc_list:
+        lines.append(
+            f"- **{sc['speaker_or_org']}** (`{sc['id']}` | {sc['category']} | {sc['verdict_tier']} | {sc['claim_date']}) — "
+            f"**Claim:** \"{sc['verbatim_claim']}\" ({sc['claim_source_url']}) | "
+            f"**Primary-Record Contradiction ({sc['dollar_impact_or_gap']}):** {sc['contradiction_summary']} ({sc['contradiction_source_url']})"
+        )
+
     lines.append("")
     (PUBLIC_DIR / "llms-full.txt").write_text("\n".join(lines), encoding="utf-8")
 
@@ -246,6 +261,22 @@ def write_summary_json(ds: dict) -> None:
             }
             for cc in ds["politics"]["corruption_cases"]
         ],
+        "statement_checks_index": [
+            {
+                "id": sc["id"],
+                "category": sc["category"],
+                "speaker_or_org": sc["speaker_or_org"],
+                "party_or_sector": sc["party_or_sector"],
+                "claim_date": sc["claim_date"],
+                "verdict_tier": sc["verdict_tier"],
+                "dollar_impact_or_gap": sc["dollar_impact_or_gap"],
+                "previously_unreported": bool(sc["previously_unreported"]),
+                "linked_case_id": sc.get("linked_case_id"),
+                "linked_corruption_id": sc.get("linked_corruption_id"),
+                "url": f"{BASE_URL}/forensics",
+            }
+            for sc in ds.get("statement_checks", [])
+        ],
     }
     (data_dir / "audit-summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
@@ -279,6 +310,7 @@ def write_runtime_split_assets(ds: dict) -> None:
         "taxonomy": ds["taxonomy"],
         "counts": {
             "entities": len(ds.get("entity_directory", [])),
+            "statement_checks": len(ds.get("statement_checks", [])),
             "high_risk_areas": len(ds.get("oversight_and_reforms", {}).get("high_risk_areas", [])),
             "reforms": len(ds.get("oversight_and_reforms", {}).get("reforms", [])),
             "lobbying_spenders": max(0, len(ds.get("politics", {}).get("top_lobbying_spenders", [])) - 1),

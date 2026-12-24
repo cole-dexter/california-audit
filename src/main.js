@@ -112,7 +112,7 @@ function ensureDatasetLoaded() {
 // ==========================================================================
 function renderHeroSection(actions) {
   const { meta, headline_metrics, taxonomy, counts } = overviewLite;
-  const forensicCount = meta.stats.forensic_discoveries ?? 80;
+  const forensicCount = meta.stats.forensic_discoveries ?? 84;
   const latestBudgetVal = counts.latest_budget_billions ?? 538.9;
   const latestBudgetDisplay = formatBillions(latestBudgetVal);
 
@@ -1148,7 +1148,7 @@ const SPA_ROUTES = [
     aliases: ['/overview'],
     title: 'The California Public Spending Audit (2000–2026) — Overview',
     description:
-      'Independent 26-year (2000–2026) primary-source audit of California public spending: 241 cases, 113 legal/FPPC cases, 80 forensic discoveries, $538.9B FY 2026–27 budget context, and 1,284 sources.',
+      'Independent 26-year (2000–2026) primary-source audit of California public spending: 249 cases, 119 legal/FPPC cases, 84 forensic discoveries, 39 statement cross-checks, $538.9B FY 2026–27 budget context, and 1,349 sources.',
     primarySection: 'overview',
   },
   {
@@ -1156,7 +1156,7 @@ const SPA_ROUTES = [
     path: '/forensics',
     title: 'Original Forensic Discoveries Lab | California Public Spending Audit',
     description:
-      'Eleven reproducible Python forensic audits (80 discoveries) of California IRS Form 990 nonprofits, $3.63B state IT overruns, payroll overtime, FPPC Form 803 overlaps, school CABs, $114.7B special districts, Wave 8–12 breakthroughs & convictions, and Wave 13 complete 26-year coverage.',
+      'Twelve reproducible Python forensic audits (84 discoveries + 39 Wave 14 public-statement cross-checks) of California IRS Form 990 nonprofits, $3.63B state IT overruns, payroll overtime, FPPC Form 803 overlaps, school CABs, $114.7B special districts, and Wave 8–14 breakthroughs.',
     primarySection: 'discoveries',
   },
   {
@@ -1170,9 +1170,9 @@ const SPA_ROUTES = [
   {
     id: 'cases',
     path: '/cases',
-    title: '241 Audited Cases & Sortable Master Ledger (2000–2026) | California Audit',
+    title: '249 Audited Cases & Sortable Master Ledger (2000–2026) | California Audit',
     description:
-      'Compare all 241 audited California fraud, improper payment, unverified outcome, and cost overrun cases (2000–2026) with Era/Domain filters, Log/Linear scale, and CSV export.',
+      'Compare all 249 audited California fraud, improper payment, unverified outcome, and cost overrun cases (2000–2026) with Era/Domain filters, Log/Linear scale, and CSV export.',
     primarySection: 'cases',
   },
   {
@@ -1186,17 +1186,17 @@ const SPA_ROUTES = [
   {
     id: 'politics',
     path: '/politics',
-    title: 'Politicians, 113 Legal/Corruption Cases, Lobbying & Power Network | California Audit',
+    title: 'Politicians, 119 Legal/Corruption Cases, Lobbying & Power Network | California Audit',
     description:
-      'Explore 113 court-verified bipartisan California corruption, civil fraud & FPPC cases, $1.025B lobbying spend, 2026 Governor race & PACs, 12 state vendors, a 40-node relationship network, and 240 entities.',
+      'Explore 119 court-verified bipartisan California corruption, civil fraud & FPPC cases, $1.025B lobbying spend, 2026 Governor race & PACs, 12 state vendors, a 40-node relationship network, and 257 entities.',
     primarySection: 'politics',
   },
   {
     id: 'oversight',
     path: '/oversight',
-    title: 'Oversight Ecosystem, Reforms & 1,284 Primary Sources | California Audit',
+    title: 'Oversight Ecosystem, Reforms & 1,349 Primary Sources | California Audit',
     description:
-      'California State Auditor High-Risk list, 7 oversight agencies, structural root causes, legislative reforms tracker, and searchable archive of all 1,284 verified primary source URLs.',
+      'California State Auditor High-Risk list, 7 oversight agencies, structural root causes, legislative reforms tracker, and searchable archive of all 1,349 verified primary source URLs.',
     primarySection: 'oversight',
   },
 ];

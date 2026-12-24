@@ -1,0 +1,496 @@
+{
+  "metadata": {
+    "title": "Wave 14 Public-Statement vs. Primary-Record Cross-Checks (2000–2026): NGOs, Agencies, Public Officials, Ballot Measures, Bonds & Contractors",
+    "as_of_date": "2026-12-24",
+    "generated_at_utc": "2026-12-24T12:28:08Z",
+    "generator_script": "scripts/forensic_wave14_statement_crosschecks.py",
+    "counts": {
+      "headline_discoveries": 4,
+      "statement_checks": 39,
+      "previously_unreported_statement_checks": 31,
+      "by_category": {
+        "ngo": 9,
+        "government_agency": 10,
+        "public_official": 10,
+        "ballot_bond_contractor": 10
+      },
+      "by_verdict_tier": {
+        "primary_data_discrepancy": 9,
+        "audit_contradicted": 14,
+        "court_or_enforcement_verified": 16
+      },
+      "public_official_partisan_balance": {
+        "Democratic": 4,
+        "Republican": 4,
+        "Nonpartisan": 2
+      },
+      "wave14_new_cases": 8,
+      "wave14_new_corruption_cases": 6,
+      "wave14_new_entities": 17
+    },
+    "ethics_disclaimer": "Strict evidentiary separation is enforced across all 39 Wave 14 statement cross-checks: (1) Three distinct verdict tiers separate court/enforcement-verified findings (16) from audit-contradicted claims (14) and primary-data discrepancies (9); (2) Civil SEC municipal-bond settlements and California False Claims Act procurement settlements entered without admitting or denying liability are classified as improper_payments, never confirmed_fraud; (3) Public-official checks maintain strict non-partisan balance (4 Democratic, 4 Republican, 2 Nonpartisan); and (4) Primary-data discrepancies (e.g., IRS Form 990 accounting vs. marketing ratios or macro budget-projection divergences) document verifiable numerical gaps without alleging criminal fraud."
+  },
+  "headline_discoveries": [
+    {
+      "id": "fd-wave14-ngo-statement-vs-990-gap",
+      "module": "nonprofit_990",
+      "kicker": "Wave 14 Live Public-Statement vs. IRS Form 990 Cross-Check",
+      "stat_display": "9 CA NGOs | $2.63B Rev | -$92.1M Deficits",
+      "title": "The Charity Claims Gap: Live Cross-Check of 9 California NGOs Exposes 3.9–8.9 Pt Program-Ratio Gaps, $55.8M Lobbying Booked as Program Spend & -$92.1M in Multi-Year Deficits",
+      "summary": "Live cross-checking of verbatim public financial and compliance claims from 9 prominent California nonprofits ($2.63B combined annual revenue) against their latest IRS Form 990 filings (FY2024–FY2025), Federal Audit Clearinghouse Single Audits, and municipal enforcement records reveals systemic divergence between donor-facing narratives and sworn tax/audit filings: (1) Three major charities advertising 84%–96% program efficiency showed materially lower non-lobbying or functional program ratios (OCRM 75.12% vs. 84% claimed; LAFH 86.12% vs. 90% claimed; AHF Out of the Closet 3.61% net inventory margin and $55.77M lobbying booked 100% as program expense); (2) Seven NGOs proclaiming fiscal stability, compliance, or accurate reporting accumulated -$92.10M in multi-year operating deficits (-$75.16M across 6 taxpayer-funded NGOs: LAFH -$28.89M, SFPA -$28.11M, Fresno EOC -$16.51M, Providence -$0.76M, HomeRise -$0.61M, Urban Alchemy -$0.28M; plus BLMGNF -$16.94M) and triggered SF Controller watchlists, forensic audits, wind-downs, or a $1.0M civil fraud settlement.",
+      "ethics_tag": "Public-Statement vs. Primary-Record Cross-Check",
+      "source_url": "https://projects.propublica.org/nonprofits/",
+      "source_label": "IRS Form 990 (FY2024–FY2025), Federal Audit Clearinghouse, SF City Attorney & SF Controller",
+      "reproducible_data": {
+        "cohort_size": 9,
+        "combined_latest_annual_revenue_usd": 2625576611,
+        "program_ratio_claim_vs_990": [
+          {
+            "org": "Orange County Rescue Mission",
+            "ein": "95-2479552",
+            "tax_year": 2025,
+            "claimed_program_pct": 84.0,
+            "form990_part9_program_pct": 75.12,
+            "form990_program_pct_of_revenue": 69.7,
+            "gap_percentage_points": -8.88,
+            "gap_dollars_usd": 1953836
+          },
+          {
+            "org": "LA Family Housing Corporation",
+            "ein": "95-3920560",
+            "tax_year": 2025,
+            "claimed_program_pct": 90.0,
+            "form990_part9_program_pct": 86.12,
+            "form990_program_pct_of_revenue": 88.05,
+            "gap_percentage_points": -3.88,
+            "gap_dollars_usd": 4774070
+          },
+          {
+            "org": "AIDS Healthcare Foundation (Out of the Closet & Overall)",
+            "ein": "95-4112121",
+            "tax_year": 2024,
+            "claimed_program_pct": 96.0,
+            "out_of_the_closet_net_margin_pct": 3.61,
+            "non_lobbying_program_pct_of_revenue": 90.02,
+            "lobbying_booked_as_program_usd": 55766847
+          },
+          {
+            "org": "Black Lives Matter Global Network Foundation",
+            "ein": "82-4862489",
+            "tax_year": 2024,
+            "form990_part9_program_pct": 56.97,
+            "form990_mgmt_and_fundraising_pct": 43.03,
+            "overhead_usd": 3922773,
+            "domestic_grants_usd": 2525195
+          }
+        ],
+        "multi_year_deficits_flagged_usd": {
+          "LA_Family_Housing_FY2023_FY2025": -28893420,
+          "SF_Parks_Alliance_FY2020_FY2024": -28105600,
+          "BLM_Global_Network_FY2022_FY2024": -16940000,
+          "Fresno_EOC_FY2021_FY2025": -16506000,
+          "Providence_Foundation_SF_FY2025": -760000,
+          "HomeRise_CHP_FY2024": -613343,
+          "Urban_Alchemy_FY2025": -278333,
+          "total_taxpayer_funded_6_orgs_usd": -75156696,
+          "total_all_7_deficit_orgs_usd": -92096696
+        },
+        "verdict_tier_counts": {
+          "court_or_enforcement_verified": 1,
+          "audit_contradicted": 4,
+          "primary_data_discrepancy": 4
+        }
+      }
+    },
+    {
+      "id": "fd-wave14-agency-self-report-vs-audit-reality",
+      "module": "payroll_it",
+      "kicker": "Wave 14 Forensic Cross-Check • Agency Public Claims vs. Primary Audit & Court Records",
+      "stat_display": "148 Overdue Recs (>1 Yr) Across 38 Entities • Top 3 State Agencies = 50.5% • 30.2% Local vs. 18.1% State Non-Implementation Rate",
+      "title": "The Compliance Credibility Gap: 148 Overdue State Auditor Recommendations and Systemic Contradictions Between California Agency Self-Certifications and Primary Audit/Court Records",
+      "summary": "Cross-checking California State Auditor (CSA) Omnibus Audit Accountability Act compliance tables (Report 2023-041 and the August 12, 2026 update) alongside 10 live agency public-statement verifications exposes a quantifiable gap between agency self-reporting and independent verification. As of August 12, 2026, 148 CSA recommendations older than one year remain unimplemented across 38 public entities (97 across 21 state agencies; 51 across 17 local/nonstate entities), with just three state agencies — UC (18), Community Colleges Chancellor's Office (16), and DHCS (15) — accounting for 50.5% (49 of 97) of all overdue state recommendations. Historically (CSA 2023-041), local/nonstate entities failed to implement 30.2% (191/632) of audit recommendations after one year — 1.67x the 18.1% (254/1,400) non-implementation rate of state agencies. Meanwhile, across 10 major California agencies examined in Wave 14, official press releases, SLAA internal-control certifications, and 'Fully Implemented' self-certifications were directly contradicted by federal court contempt/settlement orders (2), CSA/OIG-HSR audit rejections (6), and LAO primary fiscal analyses (2).",
+      "ethics_tag": "Primary-Source Quantitative Audit Cross-Match (CSA SB 1452 Tracker, Court Orders & LAO Reports, 2021–2026)",
+      "source_url": "https://www.auditor.ca.gov/reports/recommendationsnotfullyimplemented/",
+      "source_label": "California State Auditor — Recommendations Not Fully Implemented After One Year (Aug. 12, 2026) & Report 2023-041",
+      "reproducible_data": {
+        "csa_aug_2026_overdue_snapshot": {
+          "source_url": "https://www.auditor.ca.gov/reports/recommendationsnotfullyimplemented/",
+          "published_date": "2026-08-12",
+          "audit_window": "Reports issued June 2022 through June 2025 (excluding High-Risk 'Will Not Implement' items)",
+          "state_entities_count": 21,
+          "state_overdue_recommendations": 97,
+          "nonstate_entities_count": 17,
+          "nonstate_overdue_recommendations": 51,
+          "combined_entities_count": 38,
+          "combined_overdue_recommendations": 148,
+          "top_5_state_agencies_by_overdue_recs": [
+            {
+              "agency": "University of California (Systemwide)",
+              "overdue_recs": 18,
+              "share_of_state_pct": 18.6,
+              "oldest_age_years": 2
+            },
+            {
+              "agency": "California Community Colleges Chancellor's Office",
+              "overdue_recs": 16,
+              "share_of_state_pct": 16.5,
+              "oldest_age_years": 3
+            },
+            {
+              "agency": "Department of Health Care Services (DHCS)",
+              "overdue_recs": 15,
+              "share_of_state_pct": 15.5,
+              "oldest_age_years": 3
+            },
+            {
+              "agency": "Department of Developmental Services (DDS)",
+              "overdue_recs": 7,
+              "share_of_state_pct": 7.2,
+              "oldest_age_years": 4
+            },
+            {
+              "agency": "California Labor Commissioner's Office (LCO) & CDPH (tied)",
+              "overdue_recs": 7,
+              "share_of_state_pct": 7.2,
+              "oldest_age_years": 3
+            }
+          ],
+          "top_3_state_agencies_combined_recs": 49,
+          "top_3_state_agencies_share_pct": 50.5,
+          "top_3_nonstate_entities_by_overdue_recs": [
+            {
+              "entity": "Santa Clara Valley Transportation Authority (VTA)",
+              "overdue_recs": 7,
+              "oldest_age_years": 2
+            },
+            {
+              "entity": "City of Oakland",
+              "overdue_recs": 5,
+              "oldest_age_years": 1
+            },
+            {
+              "entity": "City of San Jose",
+              "overdue_recs": 5,
+              "oldest_age_years": 2
+            }
+          ]
+        },
+        "csa_2023_041_longitudinal_baseline": {
+          "source_url": "https://information.auditor.ca.gov/reports/sb1452/2023-041",
+          "audit_window": "State: Nov 2016–Oct 2022 (173 reports); Nonstate: Nov 2017–Oct 2022 (63 reports)",
+          "state_total_recommendations": 1400,
+          "state_fully_implemented": 1146,
+          "state_not_fully_implemented_over_1yr": 254,
+          "state_non_implementation_rate_pct": 18.1,
+          "nonstate_total_recommendations": 632,
+          "nonstate_not_fully_implemented_over_1yr": 191,
+          "nonstate_non_implementation_rate_pct": 30.2,
+          "combined_total_recommendations": 2032,
+          "combined_not_fully_implemented_over_1yr": 445,
+          "combined_non_implementation_rate_pct": 21.9,
+          "local_to_state_non_implementation_ratio": 1.67
+        },
+        "wave14_statement_check_breakdown": {
+          "total_agencies_checked": 10,
+          "verdict_distribution": {
+            "court_or_enforcement_verified": 2,
+            "audit_contradicted": 6,
+            "primary_data_discrepancy": 2
+          },
+          "agencies_covered": [
+            "CDCR",
+            "LAHSA",
+            "CHSRA",
+            "BSCC",
+            "Department of FISCal / SCO",
+            "DHCS",
+            "CARB",
+            "DMV",
+            "EDD",
+            "Cal ICH"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fd-wave14-official-claims-vs-ledgers",
+      "module": "political_nexus",
+      "kicker": "Wave 14 Bipartisan Statement Cross-Check • 2004–2026 Primary-Record Audit",
+      "stat_display": "10 Verified Discrepancies (4 D / 4 R / 2 NP) • $74.29B Unsanctioned Macro-Fiscal/Program Gaps vs. $192K Fines & 41 Months Prison on Sworn Filings",
+      "title": "The Disclosure-to-Ledger Accountability Gap: California Enforces Sworn Personal/Campaign Filings With Fines and Prison While $74.29B in Bipartisan Macro-Fiscal and Program Claims Carry Zero Statutory Sanction",
+      "summary": "Cross-checking 10 strictly bipartisan and nonpartisan California public official statements and sworn filings (4 Democratic, 4 Republican, 2 Nonpartisan; 2004–2026) against primary-source ledgers, nonpartisan audits, FPPC enforcement orders, and federal/state court records exposes a stark structural asymmetry in California public accountability. Across 4 macro-fiscal and municipal program discrepancies—Governor Gavin Newsom's $37.86B vs. LAO's $58B/$68B 2024–25 deficit framing, Governor Arnold Schwarzenegger's 2004 Prop 57 'without raising taxes' ballot pledge vs. his 2009 $12.5B temporary tax hikes and $41.7B gap, Los Angeles Mayor Karen Bass's 'inside for good' claims vs. the City Controller's <20% permanent-housing / $218M unused-bed audit and $2.3B A&M accounting gap, and San Diego Mayor Kevin Faulconer's 101 Ash Street review defense vs. City Auditor OCA-22-002's $136M repair overrun—the combined non-overlapping fiscal and program divergence totals $74.29 billion ($74,285,400,000), yet carries $0 in statutory fines or legal sanctions against the officials. By contrast, all 6 sworn-filing and investigative false-statement cases (McCarty, Brough, Sidhu, Wright, Baca, Ottoboni) involved far smaller direct personal/campaign sums (~$1.7M–$1.8M) but triggered 100% of formal enforcement penalties: $137,000 in FPPC fines across 30 counts, $55,000 in federal criminal fines, 41 months of combined incarceration, and 1 lifetime public-office ban.",
+      "reproducible_data": {
+        "total_statement_checks": 10,
+        "era_span": "2004–2026",
+        "party_breakdown": {
+          "Democratic": 4,
+          "Republican": 4,
+          "Nonpartisan": 2
+        },
+        "verdict_tier_breakdown": {
+          "court_or_enforcement_verified": 6,
+          "audit_contradicted": 2,
+          "primary_data_discrepancy": 2
+        },
+        "macro_fiscal_and_program_group": {
+          "count": 4,
+          "officials": [
+            "Gavin Newsom (D)",
+            "Arnold Schwarzenegger (R)",
+            "Karen Bass (D)",
+            "Kevin Faulconer (R)"
+          ],
+          "party_split": "2 Democratic / 2 Republican",
+          "combined_fiscal_or_program_gap_usd": 74285400000,
+          "component_gaps_usd": {
+            "newsom_2024_lao_fiscal_outlook_gap": 30140000000,
+            "schwarzenegger_2009_two_year_budget_gap": 41700000000,
+            "bass_la_homelessness_unquantified_am_pool": 2300000000,
+            "bass_la_controller_unused_beds_subset": 218000000,
+            "faulconer_101_ash_repair_overrun_plus_undisclosed_fees": 145400000,
+            "note": "Exact non-overlapping sum = $30.14B (Newsom vs. LAO $68B) + $41.70B (Schwarzenegger FY 2008–10 gap) + $2.30B (LA unquantified homelessness pool, excluding $218M Controller unused-bed subset to avoid double-counting) + $136M (101 Ash repair overrun) + $9.4M (undisclosed Hughes broker fees) = $74,285,400,000 ($74.29B)."
+          },
+          "direct_statutory_fines_usd": 0,
+          "incarceration_months": 0
+        },
+        "sworn_filing_and_investigative_group": {
+          "count": 6,
+          "officials": [
+            "Kevin McCarty (D)",
+            "William 'Bill' Brough (R)",
+            "Harry Sidhu (R)",
+            "Roderick 'Rod' Wright (D)",
+            "Leroy 'Lee' Baca (NP)",
+            "Brendan Ottoboni (NP)"
+          ],
+          "party_split": "2 Democratic / 2 Republican / 2 Nonpartisan",
+          "fppc_enforcement_cases": 3,
+          "fppc_total_counts": 30,
+          "fppc_total_fines_usd": 137000,
+          "fppc_fines_by_case_usd": {
+            "kevin_mccarty_22_434": 29500,
+            "bill_brough_19_963": 100000,
+            "brendan_ottoboni_23_717": 7500
+          },
+          "criminal_conviction_cases": 3,
+          "criminal_fines_usd": 55000,
+          "combined_incarceration_months": 41,
+          "incarceration_by_case_months": {
+            "harry_sidhu_cdca": 2,
+            "rod_wright_lasc": 3,
+            "lee_baca_cdca": 36
+          },
+          "lifetime_office_bans": 1
+        }
+      },
+      "ethics_tag": "Non-Partisan Primary-Record Cross-Check (4D / 4R / 2NP)",
+      "source_url": "https://www.fppc.ca.gov/enforcement/enforcement-decisions.html",
+      "source_label": "LAO, California DOF, FPPC Enforcement Decisions & U.S. DOJ / Court Records (2009–2025)"
+    },
+    {
+      "id": "fd-wave14-ballot-and-bond-promise-divergence",
+      "module": "hidden_blindspots",
+      "kicker": "WAVE 14 FORENSIC CROSS-CHECK — BALLOT GUIDES, BOND OFFICIAL STATEMENTS & CONTRACTOR CERTIFICATIONS",
+      "stat_display": "0.019% SEC Penalty-to-Bond Ratio ($470.5K on $2.508B) & -34% to +136% Ballot-Promise Drift",
+      "title": "The California Disclosure & Ballot-Promise Divergence: $2.508B in SEC-Sanctioned Bond Disclosures Yielded Only $470.5K in Civil Penalties (0.019%), While Flagship Ballot Measures Missed Cost, Unit & Job Targets by 34%–136%",
+      "summary": "Cross-checking 10 verbatim California public promises and official certifications (2002–2022) against primary SEC enforcement orders, Citizens Oversight Board reports, LA City Controller audits, LAO spending plans, and CA OAG False Claims Act settlements exposes a structural accountability gap across both capital markets and direct democracy. Across 6 California SEC municipal-bond enforcement actions covering $2.508 billion in municipal debt ($218M in single-offering principal across Montebello USD, Westlands Water District, Sweetwater UHSD, and Victorville/SCLA, plus $2.29B in San Diego continuing-disclosure bond volume), combined SEC civil penalties totaled just $470,500—0.019% of exposed bond volume (0.216% of single-offering principal)—with 5 of 6 municipal issuers settling without admitting or denying findings (only Montebello CBO Ruben Rojas admitted wrongdoing in federal court). Parallel cross-checks of 3 major California ballot measures show severe voter-guide-to-outcome divergence: Prop 1A Phase 1 costs escalated +136.0% from the 2008 LAO-cited $45.0B full-system estimate to $106.2B P50 (with Prop 1A's admin cap doubled +100% from $225M to $450M); Prop 39 delivered 19,812 total estimated jobs vs. 'as many as 40,000' (-50.5%, with direct jobs at 8,157 through 2017 and job-data/COB audit mandates left unfunded); and LA Prop HHH produced 6,578 supportive units in pipeline vs. its 10,000 goal (-34.2%) with only 1,142 units open after 5+ years at $596,846 average ($837,000 peak) per-unit cost.",
+      "ethics_tag": "primary_record_verified",
+      "source_url": "https://www.sec.gov/files/litigation/admin/2021/33-10981.pdf",
+      "source_label": "SEC Orders (33-8751, 33-10053, 33-10405/06, 33-10691, 33-10981, LR-24227/25580), CA SOS Voter Guides, COB 2022 Report & LA Controller HHH Audit",
+      "reproducible_data": {
+        "sec_municipal_bond_enforcement_cohort": {
+          "case_count": 6,
+          "single_offering_principal_sum_usd": 218000000,
+          "single_offering_breakdown_usd": {
+            "montebello_usd_2016": 100000000,
+            "westlands_water_district_2012": 77000000,
+            "sweetwater_uhsd_2018": 28000000,
+            "victorville_scla_2008": 13000000
+          },
+          "san_diego_continuing_disclosure_bond_volume_usd": 2290000000,
+          "total_exposed_municipal_bond_volume_usd": 2508000000,
+          "explicit_sec_civil_penalties_sum_usd": 470500,
+          "explicit_sec_civil_penalties_breakdown_usd": {
+            "ocsi_beaumont_underwriter": 150000,
+            "westlands_water_district": 125000,
+            "thomas_birmingham_westlands": 50000,
+            "ruben_rojas_montebello": 50000,
+            "alan_kapanicas_beaumont": 37500,
+            "karen_michel_sweetwater": 28000,
+            "louie_ciapponi_westlands": 20000,
+            "anthony_martinez_montebello": 10000
+          },
+          "penalty_to_total_exposed_bond_volume_pct": 0.0188,
+          "penalty_to_single_offering_principal_pct": 0.2158,
+          "issuers_settling_without_admitting_or_denying": 6,
+          "individuals_admitting_wrongdoing_in_federal_court": 1,
+          "underwriter_entities_found_liable_by_court": 1
+        },
+        "ballot_measure_promise_vs_outcome_cohort": {
+          "prop_1a_hsr": {
+            "2008_lao_cited_full_system_estimate_usd": 45000000000,
+            "2024_business_plan_p50_phase1_usd": 106200000000,
+            "cost_escalation_pct_to_p50": 136.0,
+            "prop_1a_admin_cap_original_usd": 225000000,
+            "prop_1a_admin_cap_2024_usd": 450000000,
+            "admin_cap_increase_pct": 100.0
+          },
+          "prop_39_clean_energy_jobs": {
+            "voter_guide_max_jobs_cited": 40000,
+            "cob_2022_total_estimated_jobs_through_2018": 19812,
+            "cwdb_direct_jobs_through_2017": 8157,
+            "total_job_shortfall_pct": -50.47,
+            "direct_job_shortfall_pct_through_2017": -79.61,
+            "five_year_appropriations_usd": 2065000000
+          },
+          "la_prop_hhh_homeless_housing": {
+            "bond_authorized_usd": 1200000000,
+            "stated_supportive_unit_goal": 10000,
+            "hhh_pipeline_supportive_units_dec_2021": 6578,
+            "supportive_unit_shortfall_pct": -34.22,
+            "units_ready_for_occupancy_dec_2021": 1142,
+            "total_hhh_pipeline_units_dec_2021": 8091,
+            "ready_for_occupancy_pct_at_5_years": 14.11,
+            "avg_per_unit_cost_in_construction_2021_usd": 596846,
+            "max_per_unit_cost_predev_2021_usd": 837000
+          }
+        },
+        "cmas_gsa_contractor_fca_cohort": {
+          "vmware_2020_recovery_usd": 4000000,
+          "workrite_2021_recovery_usd": 488000,
+          "combined_ca_fca_recoveries_usd": 4488000
+        }
+      }
+    }
+  ],
+  "statement_checks_summary": {
+    "total_statement_checks": 39,
+    "previously_unreported_count": 31,
+    "previously_unreported_pct": 79.5,
+    "by_category": {
+      "ngo": 9,
+      "government_agency": 10,
+      "public_official": 10,
+      "ballot_bond_contractor": 10
+    },
+    "by_verdict_tier": {
+      "primary_data_discrepancy": 9,
+      "audit_contradicted": 14,
+      "court_or_enforcement_verified": 16
+    },
+    "public_official_partisan_balance": {
+      "Democratic": 4,
+      "Republican": 4,
+      "Nonpartisan": 2
+    },
+    "linked_to_audit_case_count": 28,
+    "linked_to_corruption_case_count": 9
+  },
+  "ngo_statement_vs_990_analytics": {
+    "cohort_size": 9,
+    "combined_latest_annual_revenue_usd": 2625576611,
+    "total_taxpayer_funded_6_orgs_deficits_usd": -75156696,
+    "total_all_7_deficit_orgs_usd": -92096696,
+    "program_ratio_claim_vs_990": [
+      {
+        "org": "Orange County Rescue Mission",
+        "ein": "95-2479552",
+        "tax_year": 2025,
+        "claimed_program_pct": 84.0,
+        "form990_part9_program_pct": 75.12,
+        "form990_program_pct_of_revenue": 69.7,
+        "gap_percentage_points": -8.88,
+        "gap_dollars_usd": 1953836
+      },
+      {
+        "org": "LA Family Housing Corporation",
+        "ein": "95-3920560",
+        "tax_year": 2025,
+        "claimed_program_pct": 90.0,
+        "form990_part9_program_pct": 86.12,
+        "form990_program_pct_of_revenue": 88.05,
+        "gap_percentage_points": -3.88,
+        "gap_dollars_usd": 4774070
+      },
+      {
+        "org": "AIDS Healthcare Foundation (Out of the Closet & Overall)",
+        "ein": "95-4112121",
+        "tax_year": 2024,
+        "claimed_program_pct": 96.0,
+        "out_of_the_closet_net_margin_pct": 3.61,
+        "non_lobbying_program_pct_of_revenue": 90.02,
+        "lobbying_booked_as_program_usd": 55766847
+      },
+      {
+        "org": "Black Lives Matter Global Network Foundation",
+        "ein": "82-4862489",
+        "tax_year": 2024,
+        "form990_part9_program_pct": 56.97,
+        "form990_mgmt_and_fundraising_pct": 43.03,
+        "overhead_usd": 3922773,
+        "domestic_grants_usd": 2525195
+      }
+    ],
+    "verdict_tier_counts": {
+      "court_or_enforcement_verified": 1,
+      "audit_contradicted": 4,
+      "primary_data_discrepancy": 4
+    }
+  },
+  "agency_compliance_credibility_gap": {
+    "csa_aug_2026_combined_entities": 38,
+    "csa_aug_2026_combined_overdue_recs": 148,
+    "csa_aug_2026_state_overdue_recs": 97,
+    "csa_aug_2026_nonstate_overdue_recs": 51,
+    "top_3_state_agencies_combined_recs": 49,
+    "top_3_state_agencies_share_pct": 50.5,
+    "csa_2023_041_state_non_implementation_pct": 18.1,
+    "csa_2023_041_nonstate_non_implementation_pct": 30.2,
+    "csa_2023_041_combined_non_implementation_pct": 21.9,
+    "local_to_state_non_implementation_ratio": 1.67,
+    "wave14_agencies_checked": 10,
+    "wave14_verdict_distribution": {
+      "court_or_enforcement_verified": 2,
+      "audit_contradicted": 6,
+      "primary_data_discrepancy": 2
+    }
+  },
+  "official_accountability_asymmetry": {
+    "total_officials_checked": 10,
+    "partisan_balance": {
+      "Democratic": 4,
+      "Republican": 4,
+      "Nonpartisan": 2
+    },
+    "unsanctioned_macro_group_count": 4,
+    "unsanctioned_macro_combined_gap_usd": 74285400000,
+    "unsanctioned_macro_direct_fines_usd": 0,
+    "sworn_filing_group_count": 6,
+    "fppc_enforcement_cases": 3,
+    "fppc_total_counts": 30,
+    "fppc_total_fines_usd": 137000,
+    "criminal_conviction_cases": 3,
+    "criminal_fines_usd": 55000,
+    "combined_fines_usd": 192000,
+    "combined_incarceration_months": 41,
+    "lifetime_office_bans": 1
+  },
+  "ballot_bond_contractor_divergence": {
+    "sec_bond_cases": 6,
+    "single_offering_principal_sum_usd": 218000000,
+    "total_exposed_municipal_bond_volume_usd": 2508000000,
+    "explicit_sec_civil_penalties_sum_usd": 470500,
+    "penalty_to_total_exposed_bond_volume_pct": 0.0188,
+    "penalty_to_single_offering_principal_pct": 0.2158,
+    "prop_1a_cost_escalation_pct_to_p50": 136.0,
+    "prop_39_total_job_shortfall_pct": -50.47,
+    "la_prop_hhh_supportive_unit_shortfall_pct": -34.22,
+    "la_prop_hhh_ready_for_occupancy_pct_at_5_years": 14.11,
+    "combined_ca_fca_contractor_recoveries_usd": 4488000
+  },
+  "methodology_and_ethics_disclaimer": {
+    "methodology": "All 39 Wave 14 statement cross-checks and 4 quantitative discoveries are deterministically normalized and assertion-verified in `scripts/forensic_wave14_statement_crosschecks.py` directly from `research/wave14_*.json`. Every record pairs a dated verbatim or official public claim (with primary claim_source_url) against a contradictory primary government, court, regulatory, IRS Form 990, or audit record (with contradiction_source_url).",
+    "non_additive_and_scope_note": "Dollar gaps across macro budget forecasts ($74.29B), municipal bond volumes ($2.508B), multi-year NGO operating deficits (-$92.10M), ballot-measure appropriations ($2.065B Prop 39), and civil/criminal fines ($470.5K SEC; $192K official FPPC/criminal; $4.49M CA FCA) measure distinct fiscal categories and are strictly non-additive.",
+    "ethics_and_non_partisan_notice": "Public-official cross-checks are strictly balanced (4 Democratic / 4 Republican / 2 Nonpartisan). Civil no-admission settlements (SEC, CA FCA) are explicitly labeled as such and never classified as confirmed criminal fraud."
+  }
+}

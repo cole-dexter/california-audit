@@ -192,6 +192,35 @@ function watchlistStatusTone(status) {
   return 'tone-cobalt';
 }
 
+const STATEMENT_CATEGORIES = [
+  { id: 'all', label: 'All' },
+  { id: 'public_official', label: 'Public Officials' },
+  { id: 'government_agency', label: 'Government Agencies' },
+  { id: 'ngo', label: 'NGOs & Nonprofits' },
+  { id: 'ballot_bond_contractor', label: 'Ballot, Bond & Contractors' },
+];
+
+const STATEMENT_VERDICTS = [
+  { id: 'all', label: 'All Verdicts' },
+  { id: 'court_or_enforcement_verified', label: 'Court / Enforcement Verified', tone: 'tone-crimson' },
+  { id: 'audit_contradicted', label: 'Audit Contradicted', tone: 'tone-amber' },
+  { id: 'primary_data_discrepancy', label: 'Primary-Data Discrepancy', tone: 'tone-cobalt' },
+];
+
+function statementCategoryLabel(cat) {
+  return STATEMENT_CATEGORIES.find((c) => c.id === cat)?.label || String(cat || 'General');
+}
+
+function statementVerdictMeta(tier) {
+  return (
+    STATEMENT_VERDICTS.find((v) => v.id === tier) || {
+      id: tier || 'unknown',
+      label: String(tier || 'Verified Record'),
+      tone: 'tone-cobalt',
+    }
+  );
+}
+
 export function initForensicLab(container, dataset, callbacks = {}) {
   if (!container) return { activateTab() {} };
   const lab = dataset?.forensic_lab;
@@ -279,6 +308,23 @@ export function initForensicLab(container, dataset, callbacks = {}) {
   const removedCount = watchlistEntities.filter((e) => watchlistStatusCategory(e.current_status) === 'removed').length;
   const enforcementCount = watchlistEntities.filter((e) => watchlistStatusCategory(e.current_status) === 'enforcement').length;
 
+  const statementChecks = Array.isArray(dataset?.statement_checks) ? dataset.statement_checks : [];
+  const stmtVerdictCounts = {
+    court_or_enforcement_verified: statementChecks.filter((s) => s.verdict_tier === 'court_or_enforcement_verified').length,
+    audit_contradicted: statementChecks.filter((s) => s.verdict_tier === 'audit_contradicted').length,
+    primary_data_discrepancy: statementChecks.filter((s) => s.verdict_tier === 'primary_data_discrepancy').length,
+  };
+  const stmtCategoryCounts = {
+    all: statementChecks.length,
+    public_official: statementChecks.filter((s) => s.category === 'public_official').length,
+    government_agency: statementChecks.filter((s) => s.category === 'government_agency').length,
+    ngo: statementChecks.filter((s) => s.category === 'ngo').length,
+    ballot_bond_contractor: statementChecks.filter((s) => s.category === 'ballot_bond_contractor').length,
+  };
+  let stmtCategoryFilter = 'all';
+  let stmtVerdictFilter = 'all';
+  let stmtSearchQuery = '';
+
   const csvTabMeta = [
     { label: `Download 990 Forensic CSV (${npOrgs.length} Orgs)`, filename: 'ca-audit-forensic-990-nonprofits.csv' },
     { label: `Download IT Overruns CSV (${itProjects.length} Projects)`, filename: 'ca-audit-forensic-it-overruns.csv' },
@@ -355,6 +401,91 @@ export function initForensicLab(container, dataset, callbacks = {}) {
       </div>
       <div id="forensic-chart-breakthroughs" class="chart-stage"></div>
     </div>
+    ${statementChecks.length > 0 ? `
+    <!-- Public Statement vs. Primary Record Cross-Checks -->
+    <section class="statement-checks-section" id="statement-checks" aria-labelledby="statement-checks-heading">
+      <div class="stmt-section-header">
+        <div>
+          <h3 id="statement-checks-heading" class="sub-heading">Public Statement vs. Primary Record Cross-Checks</h3>
+          <p class="stmt-methodology-note">Every entry pairs a verbatim public statement against a primary-source government, tax, audit, or court record.</p>
+        </div>
+      </div>
+
+      <div class="highlights-strip stmt-summary-strip">
+        <div class="highlight-box">
+          <div class="highlight-box-val">${statementChecks.length}</div>
+          <div class="highlight-box-label">Verified Statement Checks</div>
+          <p class="highlight-box-note">Cross-checked across officials, state &amp; local agencies, nonprofits, and bond/contract disclosures.</p>
+        </div>
+        <div class="highlight-box">
+          <div class="highlight-box-val">${stmtVerdictCounts.court_or_enforcement_verified}</div>
+          <div class="highlight-box-label">Court / Enforcement Verified</div>
+          <p class="highlight-box-note">Established by federal/state court orders, DOJ/SEC enforcement, or criminal judgments.</p>
+        </div>
+        <div class="highlight-box">
+          <div class="highlight-box-val">${stmtVerdictCounts.audit_contradicted}</div>
+          <div class="highlight-box-label">Audit Contradicted</div>
+          <p class="highlight-box-note">Directly contradicted by California State Auditor, federal OIG, or inspector general findings.</p>
+        </div>
+        <div class="highlight-box">
+          <div class="highlight-box-val">${stmtVerdictCounts.primary_data_discrepancy}</div>
+          <div class="highlight-box-label">Primary-Data Discrepancy</div>
+          <p class="highlight-box-note">Contradicted by IRS Form 990 filings, LAO budget analyses, or statutory public data ledgers.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar stmt-filter-bar">
+        <div class="stmt-filter-group">
+          <span class="filter-label-text" id="stmt-category-label">Category</span>
+          <div class="pill-row" role="group" aria-labelledby="stmt-category-label" id="stmt-category-pills">
+            ${STATEMENT_CATEGORIES.map((cat, i) => `
+              <button
+                type="button"
+                class="pill-btn${i === 0 ? ' is-active' : ''}"
+                data-stmt-category="${escapeHtml(cat.id)}"
+                aria-pressed="${i === 0 ? 'true' : 'false'}"
+              >
+                ${escapeHtml(cat.label)} (${stmtCategoryCounts[cat.id] ?? 0})
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="stmt-filter-group">
+          <span class="filter-label-text" id="stmt-verdict-label">Verdict Tier</span>
+          <div class="pill-row" role="group" aria-labelledby="stmt-verdict-label" id="stmt-verdict-pills">
+            ${STATEMENT_VERDICTS.map((v, i) => `
+              <button
+                type="button"
+                class="pill-btn${i === 0 ? ' is-active' : ''}"
+                data-stmt-verdict="${escapeHtml(v.id)}"
+                aria-pressed="${i === 0 ? 'true' : 'false'}"
+              >
+                ${escapeHtml(v.label)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="filter-field filter-field-grow stmt-search-field">
+          <label for="stmt-search-input">Search speaker, organization, verbatim claim, or primary record evidence</label>
+          <input
+            type="search"
+            id="stmt-search-input"
+            placeholder="e.g., CDCR, Newsom, Sweetwater, LAHSA, Form 990, SEC, contempt…"
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <div class="stmt-status-bar">
+        <p class="mono-meta" id="stmt-count-status" role="status"></p>
+        <button type="button" id="stmt-reset-btn" class="btn-link-chip" hidden>Reset Filters</button>
+      </div>
+
+      <div class="stmt-cards-list" id="stmt-cards-mount"></div>
+    </section>
+    ` : ''}
     <!-- 6 Accessible ARIA Forensic Lab Tabs -->
     <div class="tabs-container forensic-tabs-wrap" id="forensic-tabs">
       <div class="analysis-heading">
@@ -2102,7 +2233,181 @@ export function initForensicLab(container, dataset, callbacks = {}) {
     }
   });
 
+  // =========================================================================
+  // Public Statement vs. Primary Record Cross-Checks (39 Verified Records)
+  // =========================================================================
+  const stmtMountEl = container.querySelector('#stmt-cards-mount');
+  const stmtCountEl = container.querySelector('#stmt-count-status');
+  const stmtResetBtn = container.querySelector('#stmt-reset-btn');
+  const stmtCategoryPillsEl = container.querySelector('#stmt-category-pills');
+  const stmtVerdictPillsEl = container.querySelector('#stmt-verdict-pills');
+  const stmtSearchEl = container.querySelector('#stmt-search-input');
+
+  function renderStatementChecks() {
+    if (!stmtMountEl) return;
+    const q = stmtSearchQuery.trim().toLowerCase();
+    const filtered = statementChecks.filter((item) => {
+      if (stmtCategoryFilter !== 'all' && item.category !== stmtCategoryFilter) return false;
+      if (stmtVerdictFilter !== 'all' && item.verdict_tier !== stmtVerdictFilter) return false;
+      if (q) {
+        const hay = `${item.id || ''} ${item.speaker_or_org || ''} ${item.role_or_affiliation || ''} ${item.party_or_sector || ''} ${item.claim_date || ''} ${item.verbatim_claim || ''} ${item.claim_context || ''} ${item.contradiction_summary || ''} ${item.primary_record_evidence || ''} ${item.dollar_impact_or_gap || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const isFiltered = stmtCategoryFilter !== 'all' || stmtVerdictFilter !== 'all' || Boolean(q);
+    if (stmtCountEl) {
+      stmtCountEl.textContent = `Showing ${filtered.length} of ${statementChecks.length} verified statement cross-checks`;
+    }
+    if (stmtResetBtn) {
+      stmtResetBtn.hidden = !isFiltered;
+    }
+
+    if (filtered.length === 0) {
+      stmtMountEl.innerHTML = `
+        <div class="stmt-empty-state">
+          <p class="mono-meta">No statement cross-checks match the active category, verdict tier, or search terms.</p>
+          <button type="button" class="btn-link-chip" data-stmt-reset-inline>Reset All Filters</button>
+        </div>
+      `;
+      return;
+    }
+
+    stmtMountEl.innerHTML = filtered.map((item) => {
+      const verdict = statementVerdictMeta(item.verdict_tier);
+      const catLabel = statementCategoryLabel(item.category);
+      const claimUrl = safeHttpUrl(item.claim_source_url);
+      const contraUrl = safeHttpUrl(item.contradiction_source_url);
+      const linkedCase = item.linked_case_id ? casesById.get(item.linked_case_id) : null;
+      const linkedCorr = item.linked_corruption_id ? corruptionById.get(item.linked_corruption_id) : null;
+
+      return `
+        <article
+          class="stmt-card ${verdict.tone}"
+          data-stmt-id="${escapeHtml(item.id)}"
+          data-stmt-category="${escapeHtml(item.category)}"
+          data-stmt-verdict="${escapeHtml(item.verdict_tier)}"
+        >
+          <header class="stmt-card-header">
+            <div class="stmt-card-identity">
+              <div class="stmt-card-badges">
+                <span class="badge ${verdict.tone}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(verdict.label)}</span>
+                <span class="badge badge-neutral">${escapeHtml(catLabel)}</span>
+                ${item.party_or_sector ? `<span class="badge badge-neutral">${escapeHtml(item.party_or_sector)}</span>` : ''}
+                ${item.claim_date ? `<span class="badge badge-neutral mono">${escapeHtml(item.claim_date)}</span>` : ''}
+              </div>
+              <h4 class="stmt-speaker">${escapeHtml(item.speaker_or_org)}</h4>
+              ${item.role_or_affiliation ? `<p class="stmt-role">${escapeHtml(item.role_or_affiliation)}</p>` : ''}
+            </div>
+            ${item.dollar_impact_or_gap ? `
+              <div class="stmt-impact-pill">
+                <span class="stmt-impact-label">Dollar Impact / Gap</span>
+                <span class="stmt-impact-val">${escapeHtml(item.dollar_impact_or_gap)}</span>
+              </div>
+            ` : ''}
+          </header>
+
+          <div class="stmt-compare-grid">
+            <div class="stmt-col stmt-col-claim">
+              <div class="stmt-col-kicker">Verbatim Public Claim</div>
+              <blockquote class="stmt-quote">“${escapeHtml(item.verbatim_claim)}”</blockquote>
+              ${item.claim_context ? `<p class="stmt-context">${escapeHtml(item.claim_context)}</p>` : ''}
+              ${claimUrl ? `
+                <div class="stmt-source-row">
+                  <a href="${escapeHtml(claimUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip stmt-source-link">
+                    ${escapeHtml(item.claim_source_title || 'Claim Primary Source')} ↗
+                  </a>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="stmt-col stmt-col-record">
+              <div class="stmt-col-kicker">Primary-Source Record</div>
+              <p class="stmt-summary">${escapeHtml(item.contradiction_summary)}</p>
+              ${item.primary_record_evidence ? `<p class="stmt-evidence">${escapeHtml(item.primary_record_evidence)}</p>` : ''}
+              ${contraUrl ? `
+                <div class="stmt-source-row">
+                  <a href="${escapeHtml(contraUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip stmt-source-link">
+                    ${escapeHtml(item.contradiction_source_title || 'Primary Contradicting Record')} ↗
+                  </a>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <footer class="stmt-card-footer">
+            <span class="mono-meta">${escapeHtml(item.id)}</span>
+            <div class="dossier-crosslinks">
+              ${linkedCase ? `<button type="button" class="btn-link-chip" data-open-case="${escapeHtml(linkedCase.id)}">View Linked Audit Case →</button>` : ''}
+              ${linkedCorr ? `<button type="button" class="btn-link-chip" data-open-corruption="${escapeHtml(linkedCorr.id)}">View Linked Legal Case (${escapeHtml(linkedCorr.id)}) →</button>` : ''}
+            </div>
+          </footer>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function resetStatementFilters() {
+    stmtCategoryFilter = 'all';
+    stmtVerdictFilter = 'all';
+    stmtSearchQuery = '';
+    if (stmtSearchEl) stmtSearchEl.value = '';
+    if (stmtCategoryPillsEl) {
+      for (const b of stmtCategoryPillsEl.querySelectorAll('[data-stmt-category]')) {
+        const active = b.dataset.stmtCategory === 'all';
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      }
+    }
+    if (stmtVerdictPillsEl) {
+      for (const b of stmtVerdictPillsEl.querySelectorAll('[data-stmt-verdict]')) {
+        const active = b.dataset.stmtVerdict === 'all';
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      }
+    }
+    renderStatementChecks();
+  }
+
+  stmtCategoryPillsEl?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-stmt-category]');
+    if (!btn) return;
+    stmtCategoryFilter = btn.dataset.stmtCategory || 'all';
+    for (const b of stmtCategoryPillsEl.querySelectorAll('[data-stmt-category]')) {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    }
+    renderStatementChecks();
+  });
+
+  stmtVerdictPillsEl?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-stmt-verdict]');
+    if (!btn) return;
+    stmtVerdictFilter = btn.dataset.stmtVerdict || 'all';
+    for (const b of stmtVerdictPillsEl.querySelectorAll('[data-stmt-verdict]')) {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    }
+    renderStatementChecks();
+  });
+
+  stmtSearchEl?.addEventListener('input', () => {
+    stmtSearchQuery = stmtSearchEl.value;
+    renderStatementChecks();
+  });
+
+  stmtResetBtn?.addEventListener('click', resetStatementFilters);
+  stmtMountEl?.addEventListener('click', (e) => {
+    if (e.target.closest('[data-stmt-reset-inline]')) {
+      resetStatementFilters();
+    }
+  });
+
   // Initial Renders
+  renderStatementChecks();
   renderNonprofitCards();
   renderRepeatActorsTable();
   renderWatchlistTable();

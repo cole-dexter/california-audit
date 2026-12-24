@@ -1,0 +1,454 @@
+{
+  "metadata": {
+    "hunter": "ngo-claim-checker",
+    "wave": 14,
+    "date": "2026-12-24",
+    "focus": "California NGO & taxpayer-funded nonprofit public statements cross-checked against live IRS Form 990 filings (FY2024–FY2025), Federal Audit Clearinghouse Single Audits, local Controller/forensic audits, and civil enforcement settlements",
+    "summary_stats": {
+      "total_statement_checks": 9,
+      "previously_unreported_count": 9,
+      "verdict_breakdown": {
+        "court_or_enforcement_verified": 1,
+        "audit_contradicted": 4,
+        "primary_data_discrepancy": 4
+      },
+      "new_cases_added": 2,
+      "new_entities_added": 7,
+      "combined_fy_revenue_screened_usd": 2625576611,
+      "combined_cumulative_deficits_flagged_usd": 92096696
+    }
+  },
+  "statement_checks": [
+    {
+      "id": "STMT-W14-NGO-01",
+      "category": "ngo",
+      "speaker_or_org": "AIDS Healthcare Foundation (AHF)",
+      "role_or_affiliation": "Los Angeles-based 501(c)(3) healthcare, pharmacy, thrift-store, and housing nonprofit (EIN 95-4112121)",
+      "party_or_sector": "nonprofit",
+      "claim_date": "2025-10-03",
+      "verbatim_claim": "Out of the Closet is decidedly the world's most fabulous thrift store. Known to regulars as 'the best-kept secret in town,' 96 cents of every dollar made goes back into HIV and AIDS services, in your community and around the world. ... At AHF Pharmacy, your prescription saves lives. 96 cents of every dollar made at our facilities goes into providing specialty HIV care, here and around the world.",
+      "claim_context": "Live public marketing claims on AHF's 'Putting People Over Profit' webpage and repeated in AHF's October 3, 2025 35th-anniversary press release ('$0.96 cents of every dollar earned is invested back into HIV/AIDS education, awareness and prevention programs').",
+      "claim_source_url": "https://www.aidshealth.org/putting-people-over-profit/",
+      "claim_source_title": "AHF • Putting People Over Profit — AIDS Healthcare Foundation",
+      "contradiction_summary": "AHF's FY2024 IRS Form 990 (filed July 10, 2026) shows Out of the Closet thrift-store inventory sales generated only 3.61 cents of net income per gross dollar ($611,210 net on $16,911,300 gross sales after $16,300,090 COGS). Organization-wide, AHF's 97.19% Form 990 program ratio relies on booking $55,766,847 in Lobbying Fees (100% of Part IX Line 11d) and $17,268,938 in Advertising & Promotion as 'program services' while retaining $104,443,839 in FY2024 net surplus ($264.4M in FY2025). Excluding lobbying fees and retained surplus, non-lobbying program spending equals 90.02% of total revenue, and Federal Single Audits reported 18 findings in FY2024 and 8 findings including a significant deficiency in internal controls in FY2025.",
+      "primary_record_evidence": "IRS Form 990 FY2024 (EIN 95-4112121, filed July 10, 2026): Part VIII Line 10a Gross sales of inventory = $16,911,300; Line 10b Cost of goods sold = $16,300,090; Line 10c Net income from inventory sales = $611,210 (3.61% of gross sales). Part VIII Line 1e Government grants = $45,755,703; Line 12 Total revenue = $2,193,782,492. Part IX Line 11d Lobbying fees = $55,766,847 (100% allocated to Column B Program Services); Line 12 Advertising & promotion = $17,526,112 ($17,268,938 to Programs); Line 25 Total functional expenses = $2,089,338,653 (Programs $2,030,567,394; M&G $52,699,000; Fundraising $6,072,259). Part I Line 19 Revenue less expenses = +$104,443,839 (FY2025 surplus +$264.4M; Net assets $1.31B FY2024 / $1.5B FY2025). Non-lobbying program spending ($1,974,800,547) / Total revenue ($2,193,782,492) = 90.02%. Federal Audit Clearinghouse Single Audits: FY2024 ($45.8M federal spend) = 18 audit findings; FY2025 ($54.8M federal spend) = 8 findings including a significant deficiency in internal controls.",
+      "contradiction_source_url": "https://philanthropy.org/990/report/954112121/aids-healthcare-foundation/2024",
+      "contradiction_source_title": "AIDS Healthcare Foundation FY2024 IRS Form 990 & Single Audit Summary (EIN 95-4112121)",
+      "verdict_tier": "primary_data_discrepancy",
+      "dollar_impact_or_gap": "$55,766,847 lobbying booked as program services; 3.61% ($611,210 of $16,911,300) net margin on Out of the Closet inventory sales",
+      "previously_unreported": true,
+      "linked_case_id": null
+    },
+    {
+      "id": "STMT-W14-NGO-02",
+      "category": "ngo",
+      "speaker_or_org": "Orange County Rescue Mission, Inc. (OCRM)",
+      "role_or_affiliation": "Tustin, CA 501(c)(3) homeless shelter and transitional housing nonprofit (EIN 95-2479552)",
+      "party_or_sector": "nonprofit",
+      "claim_date": "2026-12-24",
+      "verbatim_claim": "At Orange County Rescue Mission, a full 84 cents of every dollar given goes directly to help the homeless.",
+      "claim_context": "Live 'Financial Accountability' section on OCRM's About page (which simultaneously displays 'Direct Assistance to the Homeless 81¢ / Communications & Fundraising 14¢ / Administrative 5¢' elsewhere on the same page, and states 'Eighty-one percent of the total budget is delivered directly to beneficiaries for program services' in its FY2025 Form 990 Part III Line 4b narrative).",
+      "claim_source_url": "https://www.rescuemission.org/about/",
+      "claim_source_title": "About — Financial Accountability | Orange County Rescue Mission",
+      "contradiction_summary": "OCRM's live FY2025 IRS Form 990 (year ended September 2025, filed May 22, 2026) shows only 75.12% of functional expenses went to program services — an 8.88 percentage-point ($1,953,836) shortfall below its 84¢/dollar public claim and 5.88 points below its own Part III narrative of 81%. Fundraising consumed 17.79% ($3.91M, vs. 14¢ claimed) and Management & General consumed 7.09% ($1.56M, vs. 5¢ claimed); measured against total revenue ($23.71M), program spending was 69.70% while OCRM booked its 6th straight annual surplus ($81.17M net assets).",
+      "primary_record_evidence": "IRS Form 990 FY2025 (EIN 95-2479552, year ending Sept 2025, filed May 22, 2026): Part I Line 12 Total revenue = $23,713,550 (Contributions $22,495,573); Line 18 Total expenses = $22,002,587; Line 19 Surplus = +$1,710,963 (6 consecutive surpluses, FY2020–FY2025 avg $5.8M/yr; Part X Line 32 Net assets = $81,170,844; Cash & savings = $21,166,728). Part IX Line 25 Total functional expenses = $22,002,587: Column B Program services = $16,528,337 (75.12% of expenses; 69.70% of total revenue), Column C Management & General = $1,559,542 (7.09%), Column D Fundraising = $3,914,708 (17.79%, including Line 12 Advertising & promotion $1,426,908 and Line 11e Professional fundraising fees $599,135). Part IX Line 5 Pay of officers/key staff = $1,834,476 (Part VII includes President Bryan Crain $343,129 and Former President Jim Palmer $325,192 at 0 hrs/wk).",
+      "contradiction_source_url": "https://philanthropy.org/990/report/952479552/orange-county-rescue-mission-inc",
+      "contradiction_source_title": "Orange County Rescue Mission Inc. FY2025 IRS Form 990 (EIN 95-2479552)",
+      "verdict_tier": "primary_data_discrepancy",
+      "dollar_impact_or_gap": "$1,953,836 annual program-spending gap (75.12% actual vs. 84% claimed; 69.70% of total revenue)",
+      "previously_unreported": true,
+      "linked_case_id": null
+    },
+    {
+      "id": "STMT-W14-NGO-03",
+      "category": "ngo",
+      "speaker_or_org": "LA Family Housing Corporation (LAFH)",
+      "role_or_affiliation": "North Hollywood, CA 501(c)(3) homeless services and supportive housing provider (EIN 95-3920560)",
+      "party_or_sector": "nonprofit",
+      "claim_date": "2026-12-24",
+      "verbatim_claim": "90% of our funds go directly to programs and services benefiting our participants. ... Together, our diverse income streams support a balanced business model that will sustain the organization for years to come.",
+      "claim_context": "Live 'Financial Sustainability' page on LA Family Housing's website (whose linked audit archive stops at 2020).",
+      "claim_source_url": "https://lafh.org/financial-sustainability",
+      "claim_source_title": "Financial Sustainability | LA Family Housing",
+      "contradiction_summary": "LAFH's FY2025 IRS Form 990 shows 86.12% of expenses went to program services — a 3.88 percentage-point ($4.77M) shortfall below its 90% public claim — with 12.47% ($15.35M) going to management and general overhead. Contradicting its claim of a 'balanced business model,' LAFH posted three consecutive operating deficits totaling -$28.89M (FY2023–FY2025), eroding net assets from $56.6M to $37.13M with 72.5% debt-to-asset leverage and 0.4 months of cash reserves, while Federal Single Audits flagged 16 findings (including a material weakness) in FY2022, 8 findings in FY2023, and internal-control weaknesses in FY2024.",
+      "primary_record_evidence": "IRS Form 990 FY2025 (EIN 95-3920560, year ending Dec 2025): Part VIII Line 1e Government grants = $69,255,097; Line 12 Total revenue = $120,406,493. Part IX Line 25 Total functional expenses = $123,103,841: Column B Program services = $106,019,387 (86.12%, $4,774,070 below 90%), Column C Management & General = $15,351,392 (12.47%), Column D Fundraising = $1,733,062 (1.41%). Part I Line 19 Operating deficits: FY2023 -$19,300,000 ($70.7M rev vs $90.0M exp), FY2024 -$6,896,072 ($96,153,773 rev vs $103,049,845 exp), FY2025 -$2,697,348 ($120,406,493 rev vs $123,103,841 exp) = -$28,893,420 cumulative 3-year deficit. Part X: Assets $135,139,568; Liabilities $98,013,079 (72.5% leverage); Cash & savings $3,896,307 (0.4 months spending); Net assets fell from $56.6M (FY2022) to $37,126,489 (FY2025). Federal Audit Clearinghouse Single Audits: FY2022 ($47.5M federal spend, mainly via LAHSA) = 16 findings & material weakness; FY2023 ($26.0M) = 8 findings; FY2024 ($18.5M) = weakness in money controls.",
+      "contradiction_source_url": "https://philanthropy.org/990/report/953920560/l-a-family-housing-corporation",
+      "contradiction_source_title": "L A Family Housing Corporation FY2025 IRS Form 990 & Single Audits (EIN 95-3920560)",
+      "verdict_tier": "primary_data_discrepancy",
+      "dollar_impact_or_gap": "$4,774,070 program-ratio gap (86.12% vs. 90% claimed) & -$28.89M cumulative 3-year deficits (FY2023–FY2025)",
+      "previously_unreported": true,
+      "linked_case_id": null
+    },
+    {
+      "id": "STMT-W14-NGO-04",
+      "category": "ngo",
+      "speaker_or_org": "Urban Alchemy (Spokesperson Jess Montejano)",
+      "role_or_affiliation": "San Francisco-based 501(c)(3) street-ambassador and homelessness contractor (EIN 82-5408579)",
+      "party_or_sector": "nonprofit",
+      "claim_date": "2025-11-13",
+      "verbatim_claim": "We want to make abundantly clear that we have never misreported any data or invoices for reimbursement for the services provided at this site. These issues are more a reflection of LAHSA's disorganization and management.",
+      "claim_context": "Public statement to LAist responding to federal court scrutiny over LAHSA paying Urban Alchemy in full for an LA Safe Sleep site whose capacity had been halved since April 2024 (~$63,900 per person/year).",
+      "claim_source_url": "https://laist.com/news/housing-homelessness/fraud-safe-sleep-encampment-campground-urban-alchemy-lahsa-capacity-carter-homelessness",
+      "claim_source_title": "Judge blasts city of LA for 'fraud' over safe sleep site funding — LAist (Nov 13, 2025)",
+      "contradiction_summary": "Less than three months earlier, on August 21, 2025, the San Francisco Controller's Office placed Urban Alchemy on the city's nonprofit watchlist for 'serious fiscal or programmatic' concerns after finding it failed to properly track employee output and time allocation across city contracts for two consecutive years and experienced cash-flow issues. Urban Alchemy's FY2025 IRS Form 990 (filed May 14, 2026) corroborates fiscal strain alongside 97.33% government-grant dependency ($98.69M of $101.40M revenue), 15.91% management overhead ($16.17M), its first operating deficit (-$278K), 0.6 months of cash, and secured debt jumping 80% ($5.0M to $9.0M).",
+      "primary_record_evidence": "San Francisco Controller's Office August 21, 2025 elevated-concern watchlist letter (reported Sept 4, 2025 by SF Standard): found 'serious fiscal or programmatic' deficiencies including two consecutive years of failing to maintain adequately detailed records tracking how employees allocated time across city programs, plus cash-flow issues. IRS Form 990 FY2025 (EIN 82-5408579, year ended June 2025, filed May 14, 2026): Part VIII Line 1e Government grants = $98,691,476 (97.33% of $101,395,587 total revenue); Part IX Line 25 Total functional expenses = $101,673,920 (Program services $84,667,958 / 83.27%; Management & General $16,172,615 / 15.91%; Fundraising $833,347 / 0.82%); Part I Line 19 Deficit = -$278,333; Part X Cash = $5,127,892 (0.6 months spending); Line 23 Secured mortgages/notes payable rose from $5,000,000 to $9,000,000; Liabilities = $20,781,446 (71.8% of $28,943,184 assets).",
+      "contradiction_source_url": "https://sfstandard.com/2025/09/04/san-francisco-nonprofit-audit-urban-alchemy-controller/",
+      "contradiction_source_title": "Urban Alchemy on nonprofit watchlist after city finds 'serious' concerns — SF Standard & FY2025 Form 990 (EIN 82-5408579)",
+      "verdict_tier": "audit_contradicted",
+      "dollar_impact_or_gap": "$98,691,476 annual taxpayer grants (97.33% of revenue), $16,172,615 M&G overhead, and ~$63,900/person/yr LA Safe Sleep billing",
+      "previously_unreported": true,
+      "linked_case_id": "sf-homelessness-nonprofit-contract-oversight"
+    },
+    {
+      "id": "STMT-W14-NGO-05",
+      "category": "ngo",
+      "speaker_or_org": "Community Housing Partnership d/b/a HomeRise",
+      "role_or_affiliation": "San Francisco 501(c)(3) permanent supportive housing operator (EIN 94-3112338)",
+      "party_or_sector": "nonprofit",
+      "claim_date": "2025-11-14",
+      "verbatim_claim": "Currently 98% of our residents are maintaining stable housing. ... Despite their many challenges, an amazing 98% of current and former residents are remaining housed and permanently breaking the cycle of homelessness.",
+      "claim_context": "Sworn program-accomplishment representation in HomeRise's FY2024 IRS Form 990 (Part III Lines 4b–4c, filed November 14, 2025), paired with its live website compliance page highlighting 'HomeRise's commitment to compliance, ethical standards' (https://homerisesf.org/compliance/).",
+      "claim_source_url": "https://philanthropy.org/990/report/943112338/community-housing-partnership",
+      "claim_source_title": "Community Housing Partnership (HomeRise) FY2024 Form 990 Part III (EIN 94-3112338)",
+      "contradiction_summary": "The San Francisco Controller's April 2, 2024 audit found severe property and grant mismanagement — including $6.3M in vacancy losses (14.6% vacancy rate), 118 corporate credit cards (21 with $15K–$70K limits), $200,000 in questionable staff bonuses, year-end meetings to charge corporate costs to remaining city grant balances, and $2.5M borrowed from a property operating account to meet payroll. Federal Single Audits reported a material weakness in internal controls (FY2023) and 3 findings (FY2024); on October 1, 2026, San Francisco announced HomeRise is winding down operations and transferring all 19 properties.",
+      "primary_record_evidence": "San Francisco Controller's Office Audit Report (April 2, 2024, 'Community Housing Partnership, d/b/a HomeRise, Mismanaged...'): documented $6.3M in vacancy losses (14.6% vacancy rate across 4-year audit period), 118 corporate credit cards in use (over one-third with >=$10K limits; 21 cards with $15K–$70K limits), $200,000 in bonuses including 'signing' bonuses to existing staff, $12,500 social event, 9 of 14 Finance positions vacant by Feb 2023, and $2.5M borrowed from a property operating account to cover payroll. Federal Audit Clearinghouse Single Audits (EIN 94-3112338): FY2023 ($10.5M federal HUD spend) = material weakness in internal controls; FY2024 ($8.7M federal HUD spend, 46% of $19.02M revenue) = 3 audit findings / internal-control weakness. City & County of San Francisco Oct 1, 2026 announcement confirmed HomeRise is winding down and transferring its 19 buildings to replacement operators.",
+      "contradiction_source_url": "https://www.sf.gov/sites/default/files/2024-04/HSH-MOHCD%20HomeRise%20Audit%20Report%2004.02.24.pdf",
+      "contradiction_source_title": "SF Controller HSH-MOHCD HomeRise Audit Report (April 2, 2024) & Oct 1, 2026 Wind-Down Notice",
+      "verdict_tier": "audit_contradicted",
+      "dollar_impact_or_gap": "$6.3M vacancy losses, $2.5M borrowed from property operating account, $212,500+ questionable bonuses/events, and Oct 2026 wind-down",
+      "previously_unreported": true,
+      "linked_case_id": "sf-homelessness-nonprofit-contract-oversight"
+    },
+    {
+      "id": "STMT-W14-NGO-06",
+      "category": "ngo",
+      "speaker_or_org": "San Francisco Parks Alliance (Former CEO Drew Becher & Former Treasurer Rick Hutchinson)",
+      "role_or_affiliation": "San Francisco 501(c)(3) parks fiscal sponsor and city partner (EIN 23-7131784; dissolved June 2025)",
+      "party_or_sector": "nonprofit",
+      "claim_date": "2025-07-17",
+      "verbatim_claim": "I do take responsibility, but I can only make decisions based on the information I'm given. ... We didn't know what we didn't know.",
+      "claim_context": "Testimony by Former CEO Drew Becher and Former Board Treasurer Rick Hutchinson before the San Francisco Board of Supervisors Government Audit & Oversight Committee (July 17, 2025), claiming leadership only became aware of possible financial mismanagement in June 2024.",
+      "claim_source_url": "https://sfstandard.com/2025/07/17/san-francisco-parks-alliance-supervisors-hearing/",
+      "claim_source_title": "'A Ponzi scheme': Lawmakers skewer leaders of disgraced parks nonprofit — SF Standard (July 17, 2025)",
+      "contradiction_summary": "SFPA's own signed IRS Form 990s (FY2020–FY2024) documented five consecutive years of multi-million-dollar deficits totaling -$28.11M, collapsing net assets from $28.76M (FY2019) to insolvency at -$566,155 (FY2024) while executive compensation jumped +43.3% ($447.5K to $641.4K). City records and the SF City Attorney/Controller May 23, 2025 Joint Public Integrity Review documented at least $3.8M in restricted community/city funds misspent on operating costs, $1.1M owed to SF Rec & Park, failure to furnish a mandatory city audit, and abrupt dissolution in June 2025.",
+      "primary_record_evidence": "IRS Form 990s FY2020–FY2024 (EIN 23-7131784, ProPublica Nonprofit Explorer): five consecutive operating deficits — FY2020 -$10,852,003 ($19.02M rev vs $29.87M exp), FY2021 -$5,145,998, FY2022 -$1,876,411, FY2023 -$5,596,723, FY2024 -$4,634,465 ($8,141,531 rev vs $12,775,996 exp) = -$28,105,600 cumulative deficit. Net assets collapsed from $28,763,843 (FY2019) to -$566,155 (FY2024; Assets $2,578,581 vs Liabilities $3,144,736). Executive compensation rose +43.3% from $447,505 (FY2023) to $641,419 (FY2024; Becher total comp $213,493). SF City Attorney David Chiu & Controller Greg Wagner launched a Joint Public Integrity Review on May 23, 2025; city records and KQED/SF Standard reporting documented at least $3.8M in restricted project funds diverted to operating expenses and $1.1M owed to SF Recreation & Park Department.",
+      "contradiction_source_url": "https://projects.propublica.org/nonprofits/organizations/237131784",
+      "contradiction_source_title": "San Francisco Parks Alliance IRS Form 990 Filings (FY2020–FY2024, EIN 23-7131784) & SF City Attorney/Controller Review",
+      "verdict_tier": "audit_contradicted",
+      "dollar_impact_or_gap": "$3.8M+ restricted funds misspent on operations; -$28,105,600 5-year cumulative deficits; -$566,155 insolvent net assets",
+      "previously_unreported": true,
+      "linked_case_id": "ca-sf-parks-alliance-restricted-funds-collapse-2020-2025"
+    },
+    {
+      "id": "STMT-W14-NGO-07",
+      "category": "ngo",
+      "speaker_or_org": "Black Lives Matter Global Network Foundation, Inc. (BLMGNF)",
+      "role_or_affiliation": "Oakland, CA-registered 501(c)(3) civil rights and advocacy foundation (EIN 82-4862489)",
+      "party_or_sector": "nonprofit",
+      "claim_date": "2025-11-07",
+      "verbatim_claim": "We are working overtime to deepen operations transparency, tighten compliance procedures, and build out a formal leadership infrastructure. ... As we navigate this time, our commitment to transparency, integrity, and faithful stewardship of the resources entrusted to us will not waver. This includes addressing conflicts of interest in meaningful ways, as the board expands.",
+      "claim_context": "BLMGNF's live 'Transparency Center' webpage and November 7, 2025 leadership-transition statement reaffirming stewardship and conflict-of-interest controls.",
+      "claim_source_url": "https://blacklivesmatter.com/black-lives-matter-foundation-announces-leadership-transition-reaffirms-commitment-to-transparency-and-community-investment/",
+      "claim_source_title": "Black Lives Matter Foundation Announces Leadership Transition, Reaffirms Commitment to Transparency (Nov 7, 2025)",
+      "contradiction_summary": "BLMGNF's FY2024 IRS Form 990 (filed May 2, 2025) shows only 56.97% of spending went to program services (lower than 99% of peer civil-rights nonprofits), while 43.03% ($3.92M) went to management, legal, consulting, and fundraising overhead — exceeding total grants to domestic organizations ($2.53M). Only 1 of 3 voting board members was independent, the board answered 'No' to independent review of top official pay, related-party payments continued to Board Secretary Shalomyah Bowers' firm and founder's brother Paul Cullors ($200K/yr), and deficits totaled -$16.94M across FY2022–FY2024.",
+      "primary_record_evidence": "IRS Form 990 FY2024 (EIN 82-4862489, year ended June 2024, filed May 2, 2025): Part I Line 12 Total revenue = $6,820,373; Line 18 Total expenses = $9,115,702; Line 19 Deficit = -$2,295,329 (3 consecutive deficits FY2022–FY2024 totaling -$16,940,000, reducing net assets from $41.9M to $23,538,600). Part IX Line 25 Total functional expenses = $9,115,702: Column B Program services = $5,192,929 (56.97%), Column C Management & General = $3,411,619 (37.43%, including Line 11b Legal fees $1,145,827 and Line 11g M&G consulting/services $1,238,816), Column D Fundraising = $511,154 (5.61%) — $3,922,773 combined overhead vs. Line 1 Grants to domestic organizations = $2,525,195. Part VI Lines 1a–1b: 1 of 3 voting board members independent; Line 15a Independent compensation review = No. Part IV Lines 28b & 28c = Yes; Schedule O discloses management services by Bowers* (>=35% owned by Board Secretary Shalomyah Bowers); Part VII reports $200,000 to Paul Cullors (Head of Security). Earlier CA OAG Registry of Charitable Trusts delinquency notice (Feb 2022) and lapsed Colorado charity registration (checked Dec 2026).",
+      "contradiction_source_url": "https://philanthropy.org/990/report/824862489/black-lives-matter-global-network",
+      "contradiction_source_title": "Black Lives Matter Global Network Foundation FY2024 IRS Form 990 (EIN 82-4862489)",
+      "verdict_tier": "primary_data_discrepancy",
+      "dollar_impact_or_gap": "$3,922,773 (43.03%) overhead vs. $2,525,195 domestic grants; -$16.94M 3-year cumulative deficits (FY2022–FY2024)",
+      "previously_unreported": true,
+      "linked_case_id": null
+    },
+    {
+      "id": "STMT-W14-NGO-08",
+      "category": "ngo",
+      "speaker_or_org": "Fresno County Economic Opportunities Commission (Fresno EOC)",
+      "role_or_affiliation": "Fresno, CA 501(c)(3) Community Action Agency administering Head Start, WIC, and LIHEAP (EIN 94-1606519)",
+      "party_or_sector": "nonprofit",
+      "claim_date": "2026-02-24",
+      "verbatim_claim": "Financial structure supports the continuous improvement of operations, programs, and services. [Strategic Plan 2023–2026] ... According to the board's financial consultant, the organization ended 2025 with a small operating profit, erasing years of red ink. [Feb 24, 2026 board presentation]",
+      "claim_context": "Live Fresno EOC Strategic Plan 2023–2026 webpage and February 24, 2026 board financial consultant report presented alongside the Wipfli forensic audit.",
+      "claim_source_url": "https://fresnoeoc.org/strategic-planning-2023-2026/",
+      "claim_source_title": "Strategic Plan 2023–2026 — Fresno EOC & Feb 24, 2026 Board Presentation (GV Wire)",
+      "contradiction_summary": "Fresno EOC's live FY2025 IRS Form 990 directly contradicts the claim that 2025 ended in an operating profit: Part I Line 19 reports a fifth consecutive annual deficit of -$1,580,766 ($147.37M revenue vs. $148.95M expenses), pushing 5-year cumulative deficits (FY2021–FY2025) to -$16.51M and shrinking net assets 59.5% since FY2020 ($20.5M to $8.32M) with 79.5% debt-to-asset leverage and 0.3 months of cash. The Feb 24, 2026 Wipfli forensic audit found 'no budget consideration for administrative purchases,' ~5,000 annual credit-card transactions bypassing purchasing approvals, a disbanded Finance Committee in 2024, $3M tapped from health-plan reserves, and a $5M emergency bailout loan after six banks refused to lend.",
+      "primary_record_evidence": "IRS Form 990 FY2025 (EIN 94-1606519, year ended Dec 2025): Part VIII Line 1e Government grants = $113,351,384 (76.9% of $147,366,043 total revenue); Part I Line 18 Total expenses = $148,946,809; Line 19 Revenue less expenses = -$1,580,766 (5th consecutive deficit: FY2021 -$9.4M, FY2022 -$1.6M, FY2023 -$3.0M, FY2024 -$979,302, FY2025 -$1,580,766 = -$16.51M cumulative). Part X: Assets $40,663,647; Liabilities $32,345,394 (79.5% leverage); Cash & savings $4,005,565 (0.3 months spending); Net assets $8,318,253 (down from $20.5M in FY2020). Part V Line 1c Followed backup withholding rules = No. Wipfli LLC Forensic Audit presentation (Feb 24, 2026, GV Wire): documented 'no budget consideration for administrative purchases,' 4,955 (2023) and 4,963 (2024) credit-card purchases bypassing purchasing software, disbanding of the board Finance Committee in 2024, $3M shifted from health-plan reserves, and $5M bailout loan from Self Help Credit Union after six banks declined.",
+      "contradiction_source_url": "https://philanthropy.org/990/report/941606519/fresno-county-economic-opportunities-commission",
+      "contradiction_source_title": "Fresno County EOC FY2025 IRS Form 990 (EIN 94-1606519) & Feb 24, 2026 Wipfli Forensic Audit",
+      "verdict_tier": "audit_contradicted",
+      "dollar_impact_or_gap": "-$1,580,766 FY2025 deficit (-$16.51M 5-year cumulative deficits), $3M health-reserve tap, and $5M emergency bailout loan",
+      "previously_unreported": true,
+      "linked_case_id": "fresno-eoc-reserve-depletion-governance-audit"
+    },
+    {
+      "id": "STMT-W14-NGO-09",
+      "category": "ngo",
+      "speaker_or_org": "Providence Foundation of San Francisco (PFSF)",
+      "role_or_affiliation": "San Francisco 501(c)(3) homeless shelter and navigation-center contractor (EIN 93-1204173)",
+      "party_or_sector": "nonprofit",
+      "claim_date": "2025-08-26",
+      "verbatim_claim": "Provides emergency shelter, storage and sleeping facilities to homeless men, women, and families in a secure and healthy environment. [Form 990 Part III] ... The Providence Foundation today stands stronger, clearer and more committed than ever. [Interim ED Dexter Hall, Aug 26, 2025]",
+      "claim_context": "Sworn Form 990 mission/program statement and Interim Executive Director Dexter Hall's August 26, 2025 public statement upon announcing the $1M settlement with the San Francisco City Attorney.",
+      "claim_source_url": "https://www.sf.gov/news-city-attorney-secures-1-million-settlement-with-providence-foundation",
+      "claim_source_title": "City Attorney secures $1 million settlement with Providence Foundation — SF.gov (Aug 26, 2025)",
+      "contradiction_summary": "In an August 26, 2025 civil enforcement settlement resolving May 2024 debarment proceedings, Providence formally admitted prior leadership engaged in 'willful misconduct' subjecting it to a 5-year debarment (stayed pending compliance) — including $105,000 in fraudulent invoices for Oasis Hotel painting and deadbolt work that never occurred, $480,724.25 in unpaid worker holiday pay, and $414,275.75 in GAAP noncompliance penalties. Moreover, PFSF's FY2025 Form 990 shows revenue fell 22% ($6.32M to $4.93M; 99.1% government program contracts with only $1,861 in private contributions), an operating deficit of -$760K, and a 34% drop in net assets ($2.22M to $1.46M).",
+      "primary_record_evidence": "San Francisco City Attorney David Chiu Civil Enforcement Settlement (August 26, 2025, SF.gov): $1,000,000 total settlement comprising (1) $105,000 reimbursement for fraudulent 2022 invoices for Oasis Hotel exterior painting and deadbolt removal that never occurred; (2) $480,724.25 paid to settlement administrator for current/former employees denied holiday pay; (3) $414,275.75 payable to City over 5 years for GAAP noncompliance; plus formal admission of 'willful misconduct' carrying a stayed 5-year debarment term and permanent bar on rehiring involved personnel. IRS Form 990 FY2025 (EIN 93-1204173, ProPublica / Philanthropy.org): Revenue = $4.93M (down 22% from $6.32M in FY2024; Program service revenue $4,885,781 = 99.1%, Contributions $1,861 = 0.0%); Expenses = $5.69M (84% program services, down from 92% in FY2023); Net assets fell 34% from $2.22M (FY2024) to $1.46M (FY2025).",
+      "contradiction_source_url": "https://www.sf.gov/news-city-attorney-secures-1-million-settlement-with-providence-foundation",
+      "contradiction_source_title": "City Attorney secures $1 million settlement with Providence Foundation — SF.gov & FY2025 Form 990 (EIN 93-1204173)",
+      "verdict_tier": "court_or_enforcement_verified",
+      "dollar_impact_or_gap": "$1,000,000 civil fraud/GAAP/wage-theft settlement ($105K fake invoices, $480.7K worker restitution, $414.3K GAAP penalty) & -34% FY2025 net-asset decline",
+      "previously_unreported": true,
+      "linked_case_id": "ca-sf-providence-foundation-1m-fraud-settlement-2024-2025"
+    }
+  ],
+  "new_cases": [
+    {
+      "id": "ca-sf-parks-alliance-restricted-funds-collapse-2020-2025",
+      "title": "San Francisco Parks Alliance (EIN 23-7131784): $3.8M+ Restricted Funds Misspending, -$28.1M 5-Year Deficits, Insolvency & Dissolution (2020–2025)",
+      "short_title": "SF Parks Alliance Restricted-Funds Collapse ($3.8M+)",
+      "domain": "Local Government & Nonprofit Contracting",
+      "taxonomy_id": "nonprofit_mismanagement",
+      "severity_label": "Audit & Public Integrity Investigation",
+      "agency": "San Francisco Recreation & Park Department / Port of San Francisco / SF City Attorney & Controller",
+      "amount_low_usd": 3800000,
+      "amount_high_usd": 28105600,
+      "amount_display": "$3.8M+ restricted funds misspent (-$28.1M 5-yr deficits)",
+      "amount_basis": "At least $3.8M in donor- and city-restricted project funds diverted to general operating expenses (including $1.1M owed to SF Rec & Park) amid -$28,105,600 in cumulative FY2020–FY2024 Form 990 operating deficits.",
+      "original_estimate_usd": 3800000,
+      "recovered_usd": 0,
+      "timeframe": "2020–2025",
+      "era": "2020s",
+      "region": "Bay Area",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from SF HSH homelessness nonprofit audits (HomeRise, Urban Alchemy); involves SF Rec & Park / Port of SF fiscal-sponsor partner.",
+      "source_dossier": "research/wave14_ngo_claims.json",
+      "summary": "San Francisco Parks Alliance (EIN 23-7131784), the city's flagship parks partner and fiscal sponsor for 80+ neighborhood groups, abruptly dissolved in June 2025 via Assignment for the Benefit of Creditors after revelations that it diverted at least $3.8M in restricted project funds to cover operating expenses and owed $1.1M to SF Rec & Park. IRS Form 990s show five consecutive operating deficits totaling -$28.11M (FY2020–FY2024), driving net assets from $28.76M to insolvency (-$566,155) even as executive pay rose +43.3% to $641,419 in FY2024.",
+      "where_money_went": "At least $3.8M in restricted community and city park-project funds were diverted to general operating expenses, payroll, and executive bonuses ($641,419 officer compensation in FY2024) as SFPA failed to furnish a mandatory city financial audit.",
+      "oversight_findings": "SF City Attorney David Chiu and Controller Greg Wagner launched a Joint Public Integrity Review on May 23, 2025; Mayor Daniel Lurie froze city grants (~$290K); Board of Supervisors subpoenaed former CEO Drew Becher and former Treasurer Rick Hutchinson for July 17, 2025 testimony; SF District Attorney opened a criminal probe.",
+      "agency_response": "SFPA board engaged Jigsaw Advisors to wind down via Assignment for the Benefit of Creditors in June 2025; former CEO Becher testified on July 17, 2025 that he relied on financial staff before his attorney ended questioning.",
+      "reforms_status": "Citywide grant halt implemented May 2025; joint City Attorney/Controller Public Integrity Review and DA criminal investigation initiated; city officials working to transition 80+ fiscally sponsored community park groups.",
+      "sources": [
+        {
+          "title": "City Attorney David Chiu and Controller Greg Wagner launch public integrity review of Parks Alliance",
+          "url": "https://www.sf.gov/news-city-attorney-david-chiu-and-controller-greg-wagner-launch-public-integrity-review-of-parks-alliance",
+          "publisher": "City & County of San Francisco",
+          "date": "2025-05-23"
+        },
+        {
+          "title": "San Francisco Parks Alliance IRS Form 990 Filings (EIN 23-7131784)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/237131784",
+          "publisher": "ProPublica Nonprofit Explorer / IRS",
+          "date": "2025-05-15"
+        },
+        {
+          "title": "'A Ponzi scheme': Lawmakers skewer leaders of disgraced parks nonprofit",
+          "url": "https://sfstandard.com/2025/07/17/san-francisco-parks-alliance-supervisors-hearing/",
+          "publisher": "The San Francisco Standard",
+          "date": "2025-07-17"
+        }
+      ]
+    },
+    {
+      "id": "ca-sf-providence-foundation-1m-fraud-settlement-2024-2025",
+      "title": "Providence Foundation of San Francisco (EIN 93-1204173): $1.0M City Attorney Civil Fraud, GAAP & Wage-Theft Settlement With Admission of Willful Misconduct (2024–2025)",
+      "short_title": "Providence Foundation SF $1M Fraud Settlement",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Civil Enforcement Settlement",
+      "agency": "San Francisco City Attorney / SF Department of Homelessness and Supportive Housing (HSH)",
+      "amount_low_usd": 1000000,
+      "amount_high_usd": 1000000,
+      "amount_display": "$1.0M settlement ($105K fake invoices)",
+      "amount_basis": "$1,000,000 civil settlement ($105,000 fake-invoice reimbursement, $480,724.25 worker holiday-pay restitution, $414,275.75 GAAP noncompliance penalty) announced Aug 26, 2025.",
+      "original_estimate_usd": 105000,
+      "recovered_usd": 1000000,
+      "timeframe": "2022–2025",
+      "era": "2020s",
+      "region": "Bay Area",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from HomeRise and Urban Alchemy findings in sf-homelessness-nonprofit-contract-oversight; represents a separate $1M civil fraud settlement with formal admission of willful misconduct.",
+      "source_dossier": "research/wave14_ngo_claims.json",
+      "summary": "Following a May 2024 suspension and debarment action over fraudulent Oasis Hotel shelter invoices and nepotism, San Francisco City Attorney David Chiu secured a $1,000,000 civil settlement on August 26, 2025 with Providence Foundation of San Francisco (EIN 93-1204173), which derives >99% of its revenue from government contracts. Providence formally admitted prior leadership committed willful misconduct subjecting it to a 5-year debarment (stayed pending compliance).",
+      "where_money_went": "$105,000 in 2022 city grant reimbursements were billed via fake invoices for exterior painting and deadbolt removal at the Oasis Hotel family shelter that never occurred, alongside $480,724.25 in unpaid employee holiday pay and nepotistic hiring across at least seven families.",
+      "oversight_findings": "SF City Attorney and HSH investigation established fraudulent invoicing, GAAP violations, wage theft, and nepotism (including hiring the executive director's two children and a board member's relative); Oasis Hotel shelter contract was stripped in May 2024.",
+      "agency_response": "Providence removed its executive director and two other employees, reorganized its board, paid $585,724.25 upfront ($480,724.25 worker restitution + $105,000 city reimbursement), agreed to pay $414,275.75 over 5 years, and accepted a stayed 5-year debarment.",
+      "reforms_status": "Settlement executed August 26, 2025 with permanent bar on rehiring involved personnel and ongoing compliance monitoring; FY2025 Form 990 shows revenue fell 22% to $4.93M and net assets fell 34% to $1.46M.",
+      "sources": [
+        {
+          "title": "City Attorney secures $1 million settlement with Providence Foundation",
+          "url": "https://www.sf.gov/news-city-attorney-secures-1-million-settlement-with-providence-foundation",
+          "publisher": "San Francisco City Attorney",
+          "date": "2025-08-26"
+        },
+        {
+          "title": "City Attorney blocks nonprofit from City funding after investigation reveals fraud and nepotism",
+          "url": "https://www.sf.gov/news-city-attorney-blocks-nonprofit-from-city-funding-after-investigation-reveals-fraud-and-nepotism",
+          "publisher": "San Francisco City Attorney",
+          "date": "2024-05-06"
+        },
+        {
+          "title": "Providence Foundation of San Francisco IRS Form 990s (EIN 93-1204173)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/931204173",
+          "publisher": "ProPublica Nonprofit Explorer / IRS",
+          "date": "2025-12-31"
+        }
+      ]
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "ent-w14-aids-healthcare-foundation",
+      "name": "AIDS Healthcare Foundation (AHF)",
+      "type": "Nonprofit Contractor / Advocacy Organization",
+      "role": "Los Angeles 501(c)(3) healthcare, pharmacy, thrift-store, and housing nonprofit (EIN 95-4112121)",
+      "exposure_spend_note": "$2.19B FY2024 revenue ($45.8M government grants; $2.11B program revenue); booked $55.77M in lobbying fees as program services; 3.61% net margin on Out of the Closet inventory sales ($611K net on $16.91M gross); 18 FY2024 and 8 FY2025 federal Single Audit findings.",
+      "political_activity_note": "Spent $55,766,847 on lobbying fees in FY2024 alone (Form 990 Part IX Line 11d), funding major California statewide ballot measure campaigns.",
+      "case_ids": [],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-w14-orange-county-rescue-mission",
+      "name": "Orange County Rescue Mission, Inc. (OCRM)",
+      "type": "Nonprofit Homeless Service Provider",
+      "role": "Tustin, CA 501(c)(3) homeless shelter and transitional housing provider (EIN 95-2479552)",
+      "exposure_spend_note": "$23.71M FY2025 revenue, $22.00M expenses, $81.17M net assets; 75.12% actual Form 990 program expense ratio (69.70% of revenue) vs. 84¢/dollar public website claim.",
+      "political_activity_note": "No reported Form 990 lobbying.",
+      "case_ids": [],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-w14-la-family-housing",
+      "name": "LA Family Housing Corporation (LAFH)",
+      "type": "Nonprofit Homeless Service Provider",
+      "role": "North Hollywood, CA 501(c)(3) LAHSA-contracted homeless services and supportive housing operator (EIN 95-3920560)",
+      "exposure_spend_note": "$120.41M FY2025 revenue ($69.26M government grants); 86.12% actual program ratio vs. 90% website claim; -$28.89M cumulative 3-year deficits (FY2023–FY2025); 72.5% leverage; 24+ Federal Single Audit findings (FY2022–FY2024).",
+      "political_activity_note": "No reported Form 990 lobbying.",
+      "case_ids": [],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-w14-urban-alchemy",
+      "name": "Urban Alchemy",
+      "type": "Nonprofit Contractor",
+      "role": "San Francisco 501(c)(3) street-ambassador and homelessness site operator (EIN 82-5408579)",
+      "exposure_spend_note": "$101.40M FY2025 revenue ($98.69M / 97.33% government grants); $16.17M (15.91%) M&G overhead; placed on SF Controller elevated-concern watchlist Aug 21, 2025 for 2-year failure to track employee output; rebuked in federal court over LA Safe Sleep full-rate billing at half capacity.",
+      "political_activity_note": "No reported Form 990 lobbying.",
+      "case_ids": [
+        "sf-homelessness-nonprofit-contract-oversight"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-w14-homerise-chp",
+      "name": "Community Housing Partnership d/b/a HomeRise",
+      "type": "Nonprofit Supportive Housing Operator",
+      "role": "San Francisco 501(c)(3) permanent supportive housing provider (EIN 94-3112338; winding down Oct 2026)",
+      "exposure_spend_note": "$19.02M FY2024 revenue ($8.7M federal HUD spend); April 2024 SF Controller audit found $6.3M vacancy losses, 118 credit cards, $200K questionable bonuses, and $2.5M borrowed from property account; winding down all 19 buildings Oct 2026.",
+      "political_activity_note": "Engages in local housing policy advocacy per Form 990 Part III.",
+      "case_ids": [
+        "sf-homelessness-nonprofit-contract-oversight"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-w14-sf-parks-alliance",
+      "name": "San Francisco Parks Alliance (SFPA)",
+      "type": "Nonprofit Fiscal Sponsor (Dissolved)",
+      "role": "San Francisco 501(c)(3) parks fiscal sponsor and city partner (EIN 23-7131784; dissolved June 2025)",
+      "exposure_spend_note": "$3.8M+ restricted funds diverted to operating expenses; $1.1M owed to SF Rec & Park; -$28.11M cumulative deficits (FY2020–FY2024); insolvent at -$566,155 net assets; subject to SF City Attorney/Controller Public Integrity Review and DA probe.",
+      "political_activity_note": "Previously linked to 2020 Mohammed Nuru Public Works corruption investigation; placed under city monitoring agreement.",
+      "case_ids": [
+        "ca-sf-parks-alliance-restricted-funds-collapse-2020-2025"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-w14-providence-foundation-sf",
+      "name": "Providence Foundation of San Francisco (PFSF)",
+      "type": "Nonprofit Homeless Service Provider",
+      "role": "San Francisco 501(c)(3) emergency shelter and navigation center contractor (EIN 93-1204173)",
+      "exposure_spend_note": "$4.93M FY2025 revenue (99.1% government contracts; $1,861 private contributions); $1,000,000 Aug 26, 2025 SF City Attorney settlement ($105K fake invoices, $480.7K worker restitution, $414.3K GAAP penalty) with formal admission of willful misconduct.",
+      "political_activity_note": "No reported Form 990 lobbying.",
+      "case_ids": [
+        "ca-sf-providence-foundation-1m-fraud-settlement-2024-2025"
+      ],
+      "corruption_ids": []
+    }
+  ],
+  "forensic_discovery": {
+    "id": "fd-wave14-ngo-statement-vs-990-gap",
+    "module": "nonprofit_990",
+    "kicker": "Wave 14 Live Public-Statement vs. IRS Form 990 Cross-Check",
+    "stat_display": "9 CA NGOs | $2.63B Rev | -$92.1M Deficits",
+    "title": "The Charity Claims Gap: Live Cross-Check of 9 California NGOs Exposes 3.9–8.9 Pt Program-Ratio Gaps, $55.8M Lobbying Booked as Program Spend & -$92.1M in Multi-Year Deficits",
+    "summary": "Live cross-checking of verbatim public financial and compliance claims from 9 prominent California nonprofits ($2.63B combined annual revenue) against their latest IRS Form 990 filings (FY2024–FY2025), Federal Audit Clearinghouse Single Audits, and municipal enforcement records reveals systemic divergence between donor-facing narratives and sworn tax/audit filings: (1) Three major charities advertising 84%–96% program efficiency showed materially lower non-lobbying or functional program ratios (OCRM 75.12% vs. 84% claimed; LAFH 86.12% vs. 90% claimed; AHF Out of the Closet 3.61% net inventory margin and $55.77M lobbying booked 100% as program expense); (2) Seven NGOs proclaiming fiscal stability, compliance, or accurate reporting accumulated -$92.10M in multi-year operating deficits (-$75.16M across 6 taxpayer-funded NGOs: LAFH -$28.89M, SFPA -$28.11M, Fresno EOC -$16.51M, Providence -$0.76M, HomeRise -$0.61M, Urban Alchemy -$0.28M; plus BLMGNF -$16.94M) and triggered SF Controller watchlists, forensic audits, wind-downs, or a $1.0M civil fraud settlement.",
+    "ethics_tag": "Public-Statement vs. Primary-Record Cross-Check",
+    "source_url": "https://projects.propublica.org/nonprofits/",
+    "source_label": "IRS Form 990 (FY2024–FY2025), Federal Audit Clearinghouse, SF City Attorney & SF Controller",
+    "reproducible_data": {
+      "cohort_size": 9,
+      "combined_latest_annual_revenue_usd": 2625576611,
+      "program_ratio_claim_vs_990": [
+        {
+          "org": "Orange County Rescue Mission",
+          "ein": "95-2479552",
+          "tax_year": 2025,
+          "claimed_program_pct": 84.0,
+          "form990_part9_program_pct": 75.12,
+          "form990_program_pct_of_revenue": 69.7,
+          "gap_percentage_points": -8.88,
+          "gap_dollars_usd": 1953836
+        },
+        {
+          "org": "LA Family Housing Corporation",
+          "ein": "95-3920560",
+          "tax_year": 2025,
+          "claimed_program_pct": 90.0,
+          "form990_part9_program_pct": 86.12,
+          "form990_program_pct_of_revenue": 88.05,
+          "gap_percentage_points": -3.88,
+          "gap_dollars_usd": 4774070
+        },
+        {
+          "org": "AIDS Healthcare Foundation (Out of the Closet & Overall)",
+          "ein": "95-4112121",
+          "tax_year": 2024,
+          "claimed_program_pct": 96.0,
+          "out_of_the_closet_net_margin_pct": 3.61,
+          "non_lobbying_program_pct_of_revenue": 90.02,
+          "lobbying_booked_as_program_usd": 55766847
+        },
+        {
+          "org": "Black Lives Matter Global Network Foundation",
+          "ein": "82-4862489",
+          "tax_year": 2024,
+          "form990_part9_program_pct": 56.97,
+          "form990_mgmt_and_fundraising_pct": 43.03,
+          "overhead_usd": 3922773,
+          "domestic_grants_usd": 2525195
+        }
+      ],
+      "multi_year_deficits_flagged_usd": {
+        "LA_Family_Housing_FY2023_FY2025": -28893420,
+        "SF_Parks_Alliance_FY2020_FY2024": -28105600,
+        "BLM_Global_Network_FY2022_FY2024": -16940000,
+        "Fresno_EOC_FY2021_FY2025": -16506000,
+        "Providence_Foundation_SF_FY2025": -760000,
+        "HomeRise_CHP_FY2024": -613343,
+        "Urban_Alchemy_FY2025": -278333,
+        "total_taxpayer_funded_6_orgs_usd": -75156696,
+        "total_all_7_deficit_orgs_usd": -92096696
+      },
+      "verdict_tier_counts": {
+        "court_or_enforcement_verified": 1,
+        "audit_contradicted": 4,
+        "primary_data_discrepancy": 4
+      }
+    }
+  }
+}
