@@ -1,0 +1,1502 @@
+{
+  "metadata": {
+    "title": "Wave 15 Six-Track Deep Forensic Audit (2000–2026): IRS 990 Schedule L/R Insider Flows, Revolving-Door Lobbying, Special Districts & Conduit JPAs, No-Bid IT Change Orders, Four-Sector Statement Expansion & Pension Spiking",
+    "as_of_date": "2026-12-24",
+    "generated_at_utc": "2026-12-24T21:09:49Z",
+    "generator_script": "scripts/forensic_wave15_six_track_audit.py",
+    "aggregation_policy": "non_additive",
+    "counts": {
+      "headline_discoveries": 6,
+      "wave15_statement_checks": 39,
+      "previously_unreported_wave15_statement_checks": 31,
+      "by_category": {
+        "ngo": 11,
+        "public_official": 4,
+        "government_agency": 16,
+        "ballot_bond_contractor": 8
+      },
+      "by_verdict_tier": {
+        "contextual_comparison": 8,
+        "primary_data_discrepancy": 9,
+        "audit_contradicted": 14,
+        "court_or_enforcement_verified": 8
+      },
+      "wave15_new_cases": 33,
+      "wave15_new_corruption_cases": 16,
+      "wave15_new_entities_raw": 43,
+      "wave15_new_timeline_events": 30
+    },
+    "ethics_disclaimer": "Strict evidentiary separation and non-additive typing are enforced across all 6 Wave 15 tracks and all 39 new statement cross-checks: (1) Lawful disclosures (IRS Form 990 Schedule L/R insider and affiliate transfers, Cal-Access Form 625 lobbying receipts) are never labeled criminal fraud; (2) Civil False Claims Act, CPUC, SEC, and FPPC administrative stipulations entered without criminal admission are classified as improper_payments or legal_political, never confirmed_fraud; (3) All six tracks report strictly typed, non-additive metrics that are never summed across tracks."
+  },
+  "headline_discoveries": [
+    {
+      "id": "fd-wave15-ngo-schedule-l-r-insider-scan",
+      "module": "nonprofit_990",
+      "kicker": "WAVE 15 PROGRAMMATIC IRS 990 XML SCAN (59 NEW CA NONPROFITS)",
+      "stat_display": "$6.16M Sched L | $603.6M Sched R",
+      "title": "Programmatic IRS TEOS 990 XML Scan Uncovers $6.16M in Single-Year Schedule L Insider Deals & $603.6M in Related-Party Affiliate Flows Across Taxpayer-Funded California Nonprofits",
+      "summary": "Direct XML parsing of 59 live official IRS TEOS Form 990 filings (TY 2023–2025, zero EIN overlap with the 39 existing dataset EINs) across California behavioral-health, homelessness, affordable housing, fiscal-sponsorship, and workforce nonprofits identified $6,162,640 in single-year Schedule L Part IV insider transactions across five nonprofits — led by Tarzana Treatment Centers ($3,618,970 across 6 board-controlled LLC/LP property leases) and AltaMed Health Services ($2,032,628 across 6 executive family members) — alongside $603,648,642 in separately typed Schedule R Part V related-party transfers across the top six profiled affiliates, widespread multi-affiliate Part VII executive pay splits, and Part VI Line 11a governance gaps where boards did not review Form 990 prior to filing.",
+      "ethics_tag": "Sworn IRS Form 990 XML Disclosures — Lawful Disclosed Transactions vs. Governance Risk (Uncharged)",
+      "source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/index_2026.csv",
+      "source_label": "IRS Tax Exempt Organization Search (TEOS) Bulk Form 990 XML Indices (2025–2026)",
+      "reproducible_data": {
+        "scan_scope": {
+          "total_xmls_parsed": 59,
+          "existing_dataset_eins_excluded": 39,
+          "irs_index_sources": [
+            "https://apps.irs.gov/pub/epostcard/990/xml/2025/index_2025.csv",
+            "https://apps.irs.gov/pub/epostcard/990/xml/2026/index_2026.csv"
+          ],
+          "scan_date": "2026-12-24"
+        },
+        "aggregation_policy": "Strictly non-additive across measure types. Schedule L Part IV insider business transactions ($6,162,640 across 5 nonprofits, 15 transactions) are summed ONLY within Schedule L Part IV. Schedule R Part V related-party transfers ($603,648,642 across the 6 profiled cases) are summed ONLY within Schedule R Part V. Part VII executive compensation and Part VIII government grant revenues are reported in separate typed fields and are never combined into a composite loss or fraud total.",
+        "schedule_l_part_iv_homogeneous_total_usd": 6162640,
+        "schedule_l_part_iv_records": [
+          {
+            "ein": "94-2219349",
+            "org_name": "Tarzana Treatment Centers, Inc.",
+            "tax_year": "2023 (FY ended 2024-06-30)",
+            "object_id": "202501089349300500",
+            "schedule_l_part_iv_usd": 3618970,
+            "transaction_count": 6,
+            "transaction_type": "Board-member-controlled LLC/LP real-estate leases (fractional board share) + CEO personal lease",
+            "total_revenue_usd": 181548768,
+            "public_grant_or_contract_rev_usd": 170941812
+          },
+          {
+            "ein": "95-2810095",
+            "org_name": "AltaMed Health Services Corporation",
+            "tax_year": "2025 (FY ended 2025-12-31)",
+            "object_id": "202633219349300903",
+            "schedule_l_part_iv_usd": 2032628,
+            "transaction_count": 6,
+            "transaction_type": "Executive immediate-family employee compensation (5) & consulting services (1)",
+            "total_revenue_usd": 1873764110,
+            "public_grant_or_contract_rev_usd": 31740802
+          },
+          {
+            "ein": "95-1641441",
+            "org_name": "Goodwill Industries of Southern California",
+            "tax_year": "2024 (FY ended 2024-12-31)",
+            "object_id": "202522789349300407",
+            "schedule_l_part_iv_usd": 350346,
+            "transaction_count": 1,
+            "transaction_type": "Property rental paid to Takeda Family Trust (>35% owned by Director Terry Takeda)",
+            "total_revenue_usd": 280729026,
+            "public_grant_or_contract_rev_usd": 10895632
+          },
+          {
+            "ein": "95-3972624",
+            "org_name": "Chrysalis Center",
+            "tax_year": "2025 (FY ended 2025-12-31)",
+            "object_id": "202633149349306158",
+            "schedule_l_part_iv_usd": 105000,
+            "transaction_count": 1,
+            "transaction_type": "Consulting services paid to former officer Rafe Pery",
+            "total_revenue_usd": 49829917,
+            "public_grant_or_contract_rev_usd": 8759263
+          },
+          {
+            "ein": "95-4800735",
+            "org_name": "Homeboy Industries",
+            "tax_year": "2025 (FY ended 2025-12-31)",
+            "object_id": "202633209349322328",
+            "schedule_l_part_iv_usd": 55696,
+            "transaction_count": 1,
+            "transaction_type": "Employee compensation paid to CFO Gil Muro's daughter Athena Muro",
+            "total_revenue_usd": 53622501,
+            "public_grant_or_contract_rev_usd": 14581568
+          }
+        ],
+        "schedule_r_part_v_profiled_total_usd": 603648642,
+        "schedule_r_part_v_records": [
+          {
+            "ein": "95-2810095",
+            "org_name": "AltaMed Health Services Corporation",
+            "tax_year": "2025",
+            "schedule_r_part_v_usd": 388950752,
+            "related_entities_count": 9,
+            "primary_flow": "$359.45M Type L & $10.62M Type Q with taxable AltaMed Health Network Inc.; $3.50M Type D loan to taxable AltaMed Holdings Inc."
+          },
+          {
+            "ein": "33-0521215",
+            "org_name": "National Community Renaissance of California (National CORE)",
+            "tax_year": "2025",
+            "schedule_r_part_v_usd": 103147758,
+            "related_entities_count": 131,
+            "primary_flow": "$77.58M Type D loans + $25.56M Type O reimbursements (unitemized across 9 exempt, 91 partnerships, 31 corps)"
+          },
+          {
+            "ein": "95-1641441",
+            "org_name": "Goodwill Industries of Southern California",
+            "tax_year": "2024",
+            "schedule_r_part_v_usd": 59773263,
+            "related_entities_count": 2,
+            "primary_flow": "$59.77M Type M services/facilities transfer to Goodwill Retail Services (EIN 45-1544299)"
+          },
+          {
+            "ein": "94-3213100",
+            "org_name": "Tides Center",
+            "tax_year": "2024",
+            "schedule_r_part_v_usd": 47757893,
+            "related_entities_count": 4,
+            "primary_flow": "$29.77M Type M to Tides Network + $17.79M Type B/C with Tides Foundation + $196K Type K with Tides Two Rivers Fund"
+          },
+          {
+            "ein": "20-2445113",
+            "org_name": "Coalition for Responsible Community Development (CRCD)",
+            "tax_year": "2025",
+            "schedule_r_part_v_usd": 4018976,
+            "related_entities_count": 2,
+            "primary_flow": "$3.40M Type D loans + $45K Type A to taxable CRCD Enterprises Inc. (EIN 27-5373308) + $573K Type D loans to CRCD Partners LLC"
+          }
+        ],
+        "part_vii_multi_affiliate_comp_outliers": [
+          {
+            "ein": "94-3213100",
+            "org_name": "Tides Center",
+            "tax_year": "2024",
+            "exec_count_paid_by_related": 5,
+            "top_exec": "Janiece Evans-Page (CEO): $0 from Tides Center + $818,625 from Tides Network + $42,635 other = $861,260",
+            "governance_flags": "Part VI Line 11a = No; Lines 15a/15b = No; Line 2 = Yes (10 shared directors)"
+          },
+          {
+            "ein": "33-0521215",
+            "org_name": "National Community Renaissance of California",
+            "tax_year": "2025",
+            "exec_count_paid_by_related": 14,
+            "top_exec": "Robert Diaz (EVP/General Counsel): $325,217 org + $258,656 related + $13,750 other = $597,623",
+            "governance_flags": "Part VI Line 11a = No (Form 990 not provided to governing board before filing)"
+          },
+          {
+            "ein": "95-1641441",
+            "org_name": "Goodwill Industries of Southern California",
+            "tax_year": "2024",
+            "exec_count_paid_by_related": 2,
+            "top_exec": "Craig Levra (EVP & COO): $268,143 org + $268,143 related + $35,318 other = $571,604",
+            "governance_flags": "50/50 split related-org payroll alongside $350,346 Schedule L director-trust lease"
+          },
+          {
+            "ein": "94-3081666",
+            "org_name": "Mercy Housing California",
+            "tax_year": "2025",
+            "exec_count_paid_by_related": 16,
+            "top_exec": "Tiffany Bohee (President): $0 org + $363,042 related + $24,514 other = $387,556",
+            "governance_flags": "16 executives paid $0 directly by CA entity (all via related Mercy Housing org) across 505-entity Schedule R web"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fd-wave15-revolving-door-lobbying-pipeline",
+      "module": "political_nexus",
+      "kicker": "WAVE 15 REVOLVING DOOR CROSS-MATCH",
+      "stat_display": "$631M+ Lawful Lobbying vs. $3K–$12K Cooling-Off Fines",
+      "title": "California's Revolving-Door Asymmetry: $631M+ in 2023–24 Form 625 Lobbying-Firm Receipts Against Rare, Capped FPPC § 87406 Enforcement",
+      "summary": "Cross-matching Secretary of State Cal-Access Form 625 lobbying-firm disclosures against FPPC Milton Marks Post-Government Employment Act (Gov. Code §§ 87406–87407) and lobbying enforcement records (2013–2026) reveals a stark structural asymmetry across both parties. Thirteen Sacramento lobbying firms—headed by bipartisan gubernatorial and legislative alumni including Axiom Advisors ($21.38M+), California Strategies ($20.91M+), Platinum Advisors ($19.26M+), Capitol Advocacy ($17.27M+), and Sloat Higgins Jensen & Associates ($10.25M+)—each cleared $10M+ out of $631M+ in lawful 2023–24 Form 625 receipts ($83.5M+ in Q1 2026, up 14% over the prior cycle's 15-month pace). By contrast, adjudicated FPPC revolving-door cooling-off prosecutions remain rare, rely heavily on external audits (CSA referral in Christopher Lewis, $12,000), take up to six years to close (James Mayer, $3,000), and are capped at $5,000/count—while repeat 62-count registration violations by a $10.25M+ firm (Sloat Higgins, Oct. 2024) settled for $3,600 (0.035% of biennial Form 625 receipts). All dollar metrics are strictly typed and non-additive.",
+      "reproducible_data": {
+        "non_additive_notice": "Each table below uses a distinct, non-additive unit (lawful Form 625 lobbying-firm receipts vs. FPPC civil administrative penalties vs. qualitative statutory milestones). Never sum across tables.",
+        "cal_access_form_625_top_firms_2023_2024": {
+          "unit": "USD_lawful_lobbying_firm_receipts_2023_2024_cycle",
+          "statewide_2023_2024_total_floor_usd": 631000000,
+          "statewide_q1_2026_floor_usd": 83500000,
+          "q1_2026_15mo_pace_increase_pct": 14,
+          "eight_figure_firms_count": 13,
+          "firms_over_10m": [
+            {
+              "firm": "Axiom Advisors",
+              "receipts_floor_usd": 21377000,
+              "notable_revolving_door_ties": "Co-led by Jason Kinney (former Newsom transition advisor), Kevin Schmidt (former Lt. Gov. Newsom staff); hired Rhys Williams (former Newsom Deputy Chief of Staff / BES member) in May 2026"
+            },
+            {
+              "firm": "California Strategies (Cal Advocacy)",
+              "receipts_floor_usd": 20909000,
+              "notable_revolving_door_ties": "Founded by Bob White (former Gov. Pete Wilson Chief of Staff, R); bipartisan former officials; affiliate LLC fined $40,500 in FPPC No. 11/850 (2013)"
+            },
+            {
+              "firm": "Platinum Advisors, LLC",
+              "receipts_floor_usd": 19255000,
+              "notable_revolving_door_ties": "Founded by Darius Anderson (former Gov. Gray Davis fundraiser & Capitol insider)"
+            },
+            {
+              "firm": "Capitol Advocacy",
+              "receipts_floor_usd": 17270000,
+              "notable_revolving_door_ties": "Led by John Latimer; #1 Q1 2026 grossing firm (>$3.2M)"
+            },
+            {
+              "firm": "KP Public Affairs",
+              "receipts_floor_usd": 17015000,
+              "notable_revolving_door_ties": "Major bipartisan Sacramento public-affairs & lobbying firm"
+            },
+            {
+              "firm": "Townsend Public Affairs",
+              "receipts_floor_usd": 16110000,
+              "notable_revolving_door_ties": "Public-agency & municipal grant/legislative lobbying firm (#2 in Q1 2026 at >$2.55M)"
+            },
+            {
+              "firm": "Weideman Group",
+              "receipts_floor_usd": 15972000,
+              "notable_revolving_door_ties": "Top-tier Sacramento contract lobbying firm (>$2.0M in Q1 2026)"
+            },
+            {
+              "firm": "Shaw Yoder Antwih Schmelzer & Lange",
+              "receipts_floor_usd": 15507000,
+              "notable_revolving_door_ties": "Local-government & transportation lobbying powerhouse (>$2.2M in Q1 2026)"
+            },
+            {
+              "firm": "Political Solutions",
+              "receipts_floor_usd": 10272000,
+              "notable_revolving_door_ties": "Major bipartisan contract lobbying firm"
+            },
+            {
+              "firm": "Sloat Higgins Jensen & Associates, LLC",
+              "receipts_floor_usd": 10250000,
+              "notable_revolving_door_ties": "Led by Kevin Sloat (former Gov. Pete Wilson aide, R); fined $133,500 in Feb. 2014 & $3,600 in Oct. 2024 (FPPC No. 21/312)"
+            },
+            {
+              "firm": "Aaron Read & Associates",
+              "receipts_floor_usd": 10228000,
+              "notable_revolving_door_ties": "Longstanding public-employee union & business lobbying firm"
+            },
+            {
+              "firm": "Niemela, Pappas & Associates",
+              "receipts_floor_usd": 10157000,
+              "notable_revolving_door_ties": "Major Sacramento contract lobbying firm"
+            },
+            {
+              "firm": "Campbell Strategy & Advocacy",
+              "receipts_floor_usd": 10136000,
+              "notable_revolving_door_ties": "Led by Greg Campbell (former Assembly Speaker chief of staff; separately indicted in federal Dana Williamson probe — CA-CORR-10)"
+            }
+          ]
+        },
+        "fppc_revolving_door_and_lobbying_stipulations": {
+          "unit": "USD_fppc_administrative_fines",
+          "wave15_new_stipulations_count": 7,
+          "wave15_new_stipulations_fines_sum_usd": 202600,
+          "cases": [
+            {
+              "fppc_case_no": "16/074",
+              "respondent": "Christopher Lewis (Former DHCS Licensing Chief)",
+              "party_or_role": "Nonpartisan State Regulator",
+              "statute": "Gov. Code § 87406(d)(1) (3 counts)",
+              "decision_date": "2018-07-20",
+              "fine_usd": 12000
+            },
+            {
+              "fppc_case_no": "25/141",
+              "respondent": "James Mayer (Former MHSOAC Innovation Chief)",
+              "party_or_role": "Nonpartisan State Regulator",
+              "statute": "Gov. Code § 87406(d)(1) (1 count)",
+              "decision_date": "2026-12-03",
+              "fine_usd": 3000
+            },
+            {
+              "fppc_case_no": "Feb. 2014 Order",
+              "respondent": "Kevin Sloat & Sloat Higgins Jensen & Associates",
+              "party_or_role": "Republican Former Wilson Aide / Lobbying Firm",
+              "statute": "PRA Lobbyist Contribution & $10 Gift Bans",
+              "decision_date": "2014-02-20",
+              "fine_usd": 133500
+            },
+            {
+              "fppc_case_no": "21/312",
+              "respondent": "Sloat Higgins Jensen & Associates, LLC",
+              "party_or_role": "Repeat Offender Lobbying Firm",
+              "statute": "Gov. Code § 86116 (62 counts Form 601/602/605)",
+              "decision_date": "2024-10-17",
+              "fine_usd": 3600
+            },
+            {
+              "fppc_case_no": "11/850",
+              "respondent": "California Strategies LLC, Jason Kinney, Rusty Areias & Winston Hickox",
+              "party_or_role": "Bipartisan Firm (R Founder; D Cited Principals)",
+              "statute": "Gov. Code §§ 86100(b), 86101 (Shadow Lobbying)",
+              "decision_date": "2013-09-19",
+              "fine_usd": 40500
+            },
+            {
+              "fppc_case_no": "Apr. 2016 Order",
+              "respondent": "Gregory 'Greg' Cox (California Coastal Commissioner)",
+              "party_or_role": "Republican",
+              "statute": "Gov. Code § 87100 (1 count SeaWorld stock)",
+              "decision_date": "2016-04-21",
+              "fine_usd": 3000
+            },
+            {
+              "fppc_case_no": "Feb. 2014 Order",
+              "respondent": "Shaun Coyne (SCIF Chief Information Officer)",
+              "party_or_role": "Nonpartisan State Agency Executive",
+              "statute": "PRA Gift Limit, Form 700 & COI",
+              "decision_date": "2014-02-20",
+              "fine_usd": 7000
+            }
+          ],
+          "reference_prior_wave_87407_cases_not_double_counted": [
+            {
+              "fppc_case_no": "22/673",
+              "respondent": "Antonia Jimenez (Former LA County DPSS Director)",
+              "statute": "Gov. Code § 87407 (1 count)",
+              "decision_date": "2026-05-14",
+              "fine_usd": 3000,
+              "existing_id": "CA-FPPC-08"
+            },
+            {
+              "fppc_case_no": "23/717",
+              "respondent": "Brendan Ottoboni (City of Chico Public Works Director)",
+              "statute": "Gov. Code §§ 87407 & 1090 (1 count) + § 87300 (1 count)",
+              "decision_date": "2026-12-03",
+              "fine_usd": 7500,
+              "existing_id": "CA-CORR-W14-OFF-03"
+            }
+          ]
+        },
+        "bipartisan_lawful_revolving_door_milestones": [
+          {
+            "official": "Michael Rubio",
+            "party": "Democratic",
+            "former_office": "State Senator (SD-16)",
+            "departure_date": "2013-02",
+            "post_government_employer": "Chevron Corp.",
+            "legal_status": "Lawful (mid-term resignation prior to AB 1620)"
+          },
+          {
+            "official": "Bill Emmerson",
+            "party": "Republican",
+            "former_office": "State Senator (SD-23)",
+            "departure_date": "2013-12",
+            "post_government_employer": "California Hospital Association",
+            "legal_status": "Lawful (mid-term resignation prior to AB 1620)"
+          },
+          {
+            "official": "Henry Perea",
+            "party": "Democratic",
+            "former_office": "State Assemblymember (AD-31)",
+            "departure_date": "2015-12",
+            "post_government_employer": "PhRMA; later Western States Petroleum Association (WSPA)",
+            "legal_status": "Lawful (mid-term resignation prior to AB 1620; prompted reform)"
+          },
+          {
+            "official": "Rhys Williams",
+            "party": "Democratic",
+            "former_office": "Deputy Chief of Staff to Gov. Gavin Newsom",
+            "departure_date": "2026-01",
+            "post_government_employer": "Board of Environmental Safety ($93,135/yr) + Registered Lobbyist at Axiom Advisors (May 2026)",
+            "legal_status": "Lawful under current California statute per legal experts (CalMatters, July 2026); recusal pledged"
+          }
+        ]
+      },
+      "source_url": "https://capitolweekly.net/spending-on-lobbying-firms-topped-631-million-during-the-2023-24-legislative-cycle/",
+      "source_label": "Cal-Access Form 625 Analysis (Capitol Weekly) & FPPC Enforcement Archive (2013–2026)",
+      "ethics_tag": "Strictly Non-Additive: Lawful Form 625 Lobbying Receipts ($631M+) Separated from Civil FPPC § 87406 & Lobbying Stipulations (Bipartisan Scope)"
+    },
+    {
+      "id": "fd-wave15-special-district-jpa-governance",
+      "module": "hidden_blindspots",
+      "kicker": "Wave 15 Track 3 · Special Districts & Joint Powers Authorities",
+      "stat_display": "$3.12B impaired JPA par · ~$125M fees · 20x–100x default rate",
+      "title": "California's Shadow Sub-Governments: Privately Staffed Conduit JPAs Drive 83% of Impaired Local Housing Bonds While Micro-Districts Collapse Into Embezzlement, Overbilling & Dissolution",
+      "summary": "Cross-referencing SEC Office of Municipal Securities disclosures (Oct. 15, 2026), California State Auditor reports (2011-118, 2018-133, 2021-104), federal/state criminal dockets, and county LAFCO/Grand Jury filings reveals a bifurcated governance failure across California's ~4,800 special districts and JPAs: (1) At the top, privately staffed statewide conduit JPAs (CalCHA, CSCDA, CMFA) account for $3.12B of $3.75B (83%) in impaired local housing municipal bond par and 96% of impaired-par growth since Nov. 2023—posting a 3.0% payment default rate (20x–100x the 0.03%–0.15% overall municipal market)—while CSCDA and CMFA retained nearly $125M in issuer fees since 2010 and paid private advisors $3.1M–$11.9M per JPA in FY 2024–25 (including >$3.1M to a CSCDA advisor terminated in 2015); (2) At the local level, low-visibility independent districts and CCA JPAs suffer acute control breakdowns, spanning $889K in criminal embezzlement restitution ($761K San Mateo Mosquito, $90K Pioneers Memorial, $38K San Miguel CSD), $1.59M in FEMA False Claims Act repayments (Clearlake Oaks Water), $703K in Cal OES strike-team overbilling (Fallen Leaf Lake CSD), $17M–$40M CCA Chapter 9 insolvency (Western Community Energy), and multi-year 'zombie district' dissolution (San Simeon CSD).",
+      "ethics_tag": "Strictly non-additive: municipal bond par ($3.12B), retained JPA issuer fees (~$125M), CCA insolvency deficits ($17M–$40M), civil FCA/§ 1090 settlements ($1.67M), CSA-audited improper billings ($703K), criminal restitution ($889K), and criminal fines ($997K) are typed and never summed.",
+      "source_url": "https://www.sec.gov/newsroom/speeches-statements/sanchez-remarks-statewide-joint-powers-authorities-energy-prepay-bonds-101526",
+      "source_label": "SEC Office of Municipal Securities (Oct. 15, 2026) / CSA / USAO / CA DOJ / County Grand Juries",
+      "reproducible_data": {
+        "methodology": "Cross-matched primary federal/state regulatory, audit, and court records (SEC OMS Oct. 15, 2026; Municipal Market Analytics Aug. 2026; CSCDA & CMFA FY25 audited financials; CSA Reports 2011-118, 2018-133 & 2021-104; USAO-NDCA, USAO-SDCA & CA DOJ OAG releases; SLO County DA, SLO LAFCO & San Mateo County Civil Grand Jury filings) across distinct non-duplicate California special districts and JPAs, keeping all dollar categories strictly non-additive.",
+        "statewide_conduit_jpa_metrics": {
+          "impaired_essential_housing_par_usd": 3120000000,
+          "total_impaired_local_housing_par_usd": 3750000000,
+          "jpa_share_of_impaired_local_housing_par_pct": 83.2,
+          "impaired_essential_housing_borrowers": 19,
+          "total_impaired_local_housing_borrowers": 45,
+          "jpa_share_of_impaired_par_growth_since_nov_2023_pct": 96.0,
+          "essential_housing_payment_default_rate_pct": 3.0,
+          "overall_muni_baseline_default_rate_low_pct": 0.03,
+          "overall_muni_baseline_default_rate_high_pct": 0.15,
+          "default_rate_multiple_vs_muni_baseline_low": 20.0,
+          "default_rate_multiple_vs_muni_baseline_high": 100.0,
+          "calcha_total_bond_financing_usd": 2500000000,
+          "calcha_total_projects": 14,
+          "calcha_impaired_or_defaulted_projects": 7,
+          "calcha_distress_rate_pct": 50.0,
+          "cscda_base_issuer_fees_since_2010_usd": 57757595,
+          "cmfa_base_issuer_fees_since_2010_usd": 46155121,
+          "cscda_cmfa_combined_retained_issuer_fees_approx_usd": 125000000,
+          "fy25_private_advisor_fee_range_low_usd": 3100000,
+          "fy25_private_advisor_fee_range_high_usd": 11900000,
+          "cscda_fy25_trailing_fees_to_2015_terminated_advisor_usd": 3100000,
+          "larkspur_serenity_income_qualifying_occupancy_pct": 59.0,
+          "larkspur_serenity_5yr_foregone_property_taxes_usd": 14000000,
+          "larkspur_serenity_jpa_advisor_admin_fees_usd": 7000000,
+          "larkspur_serenity_investor_loss_usd": 50000000
+        },
+        "non_additive_sector_tally_by_dollar_type": [
+          {
+            "dollar_type": "criminal_restitution_ordered",
+            "total_usd": 889000,
+            "district_count": 3,
+            "breakdown": [
+              {
+                "entity": "San Mateo County Mosquito & Vector Control District (Dearman & Sinipata)",
+                "amount_usd": 761000
+              },
+              {
+                "entity": "Pioneers Memorial Healthcare District (Richard Mendoza)",
+                "amount_usd": 90000
+              },
+              {
+                "entity": "San Miguel Community Services District (Kallie Johnson)",
+                "amount_usd": 38000
+              }
+            ]
+          },
+          {
+            "dollar_type": "criminal_fines_separate_from_restitution",
+            "total_usd": 997000,
+            "district_count": 1,
+            "breakdown": [
+              {
+                "entity": "San Mateo County Mosquito & Vector Control District (Jo Ann Dearman criminal fine)",
+                "amount_usd": 997000
+              }
+            ]
+          },
+          {
+            "dollar_type": "civil_fca_and_1090_penalties_and_recoveries",
+            "total_usd": 1669226,
+            "district_count": 2,
+            "breakdown": [
+              {
+                "entity": "Clearlake Oaks County Water District (DOJ/DHS-OIG civil FCA settlement, no admission)",
+                "amount_usd": 1589726
+              },
+              {
+                "entity": "San Simeon CSD / Charles Grace (SLO DA $75K + FPPC $4.5K § 1090 penalties)",
+                "amount_usd": 79500
+              }
+            ]
+          },
+          {
+            "dollar_type": "csa_audited_improper_reimbursements",
+            "total_usd": 703000,
+            "district_count": 1,
+            "breakdown": [
+              {
+                "entity": "Fallen Leaf Lake CSD (CSA 2018-133 excess Cal OES wildfire strike-team claims)",
+                "amount_usd": 703000
+              }
+            ]
+          },
+          {
+            "dollar_type": "cca_jpa_chapter9_insolvency_deficits",
+            "imminent_defaults_usd": 17000000,
+            "projected_2yr_cash_deficit_usd": 40000000,
+            "customers_involuntarily_returned": 113000,
+            "district_count": 1,
+            "breakdown": [
+              {
+                "entity": "Western Community Energy (Riverside County 6-city CCA JPA)",
+                "amount_usd": 40000000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fd-wave15-nobid-it-change-order-multiplier",
+      "module": "payroll_it",
+      "kicker": "WAVE 15 TRACK 4 AUDIT — NO-BID PROCUREMENT & IT CHANGE-ORDER MULTIPLIERS",
+      "stat_display": "1.60x to 11.33x Post-Award Multipliers & 13% Sunk-ERP Recovery Across State, K-12 & County IT",
+      "title": "The California IT Change-Order & Noncompetitive Amendment Multiplier: Serial Post-Award Ratchets Expanded Competitive & Baseline IT Contracts by 1.60x to 11.33x While Bypassing CDT & DGS Oversight",
+      "summary": "Cross-referencing California State Auditor procurement audits (CSA 2016-124, 2017-043, 2019-112), LAO and Senate Budget Subcommittee No. 5 reviews (March–Oct. 2026), LAUSD bond audits (FY 2025), and county ERP court records reveals a repeatable post-award escalation mechanism distinct from the 12 flagship IT projects already tracked in the state portfolio. Rather than relying solely on initial no-bid awards, agencies routinely execute modest initial contracts or telecom/statutory exemptions and then ratchet spending via serial noncompetitive amendments or emergency remediation: DMV expanded a $3M competitively bid terminals contract 11.33x to $34M across 9 noncompetitive amendments (falsely displayed in SCPRS as a single competitive award); CDT approved serial EDD IT NCB amendments exceeding +700% (>8.00x) after the vendor failed contractual knowledge transfer; LAUSD MiSiS escalated 6.52x from $29M initial spend to $189M by 2016 ($174M in bond funds through FY 2025, 6.00x); Cal OES NG 9-1-1—exempt from CDT PAL/IPO oversight as a 'telecommunications' project—spent $450M+ (2.16x its $208.4M 2019 baseline) while transitioning only ~5% of PSAPs before requiring a $144.9M FY 2026–27 stabilization augmentation and a 13-cent CY 2027 surcharge hike; and DCA expanded an existing contract +60% (+$5.6M, 1.60x) in a single year without quantifying avoided costs. When failed monolithic IT contracts are terminated, incumbent lock-in persists: DHCS's ~$123M no-admission Xerox CA-MMIS settlement refunded only $9M in project work while hiking Xerox's legacy Systems Group hourly rate +19.9% ($83.43 → $100.00/hr) ahead of a $500M modular restart, and Marin County recovered just ~$3.9M (13.0%) on $30M+ in sunk SAP/Deloitte ERP spending under a gag order.",
+      "ethics_tag": "NON-ADDITIVE BASELINE VS. AMENDED MULTIPLIER AUDIT — SEPARATES INITIAL BASELINES, AMENDED CEILINGS, PAID SPEND & RECOVERIES",
+      "source_url": "https://information.auditor.ca.gov/reports/2016-124/chapters.html",
+      "source_label": "CSA Reports 2016-124, 2017-043, 2019-112; LAO Report 5205; Senate Budget Sub 5 (2026); LAUSD FY 2025 Bond Audit",
+      "reproducible_data": {
+        "methodology_note": "Each row compares a primary-sourced initial baseline or original contract value against its primary-sourced amended total, actual expenditure, or post-termination rate/recovery. Dollar columns are strictly non-additive across rows because they span distinct fiscal periods, agencies, and measurement bases (contract ceiling vs. actual expenditure vs. hourly rate).",
+        "change_order_multiplier_benchmarks": [
+          {
+            "project_or_contract": "DMV Terminals Contract (CSA 2016-124)",
+            "jurisdiction_level": "State Agency (DMV / DGS SCPRS)",
+            "procurement_mechanism": "Original competitive bid + 9 noncompetitive amendments (misreported in SCPRS as single competitive contract)",
+            "initial_baseline_usd": 3000000,
+            "amended_or_actual_usd": 34000000,
+            "delta_usd": 31000000,
+            "multiplier": 11.33,
+            "pct_increase": 1033.3,
+            "measurement_type": "original_contract_vs_amended_ceiling",
+            "source_url": "https://information.auditor.ca.gov/reports/2016-124/chapters.html"
+          },
+          {
+            "project_or_contract": "EDD IT Vendor Knowledge-Transfer Lock-In (CSA 2016-124)",
+            "jurisdiction_level": "State Agency (EDD / CDT)",
+            "procurement_mechanism": "Serial CDT-approved NCB amendments after vendor failed contractual knowledge-transfer provision",
+            "initial_baseline_usd": null,
+            "amended_or_actual_usd": null,
+            "delta_usd": null,
+            "multiplier": 8.0,
+            "pct_increase": 700.0,
+            "measurement_type": "audit_reported_lower_bound_pct_increase_over_700pct",
+            "source_url": "https://information.auditor.ca.gov/reports/2016-124/chapters.html"
+          },
+          {
+            "project_or_contract": "LAUSD MiSiS Student Information System (2013–2016 Total Spend)",
+            "jurisdiction_level": "K-12 School District (LAUSD)",
+            "procurement_mechanism": "Initial $29M deployment followed by emergency remediation contracts and serial IT upgrades ($174M bond-funded through FY 2025 = 6.00x)",
+            "initial_baseline_usd": 29000000,
+            "amended_or_actual_usd": 189000000,
+            "delta_usd": 160000000,
+            "multiplier": 6.52,
+            "pct_increase": 551.7,
+            "measurement_type": "initial_spend_vs_cumulative_actual_spend",
+            "source_url": "https://www.latimes.com/local/education/la-me-edu-misis-spending-20160414-snap-story.html"
+          },
+          {
+            "project_or_contract": "Cal OES Next Generation 9-1-1 Regional Rollout (2019–2025)",
+            "jurisdiction_level": "State Agency (Cal OES — Exempt from CDT PAL/IPO as Telecom)",
+            "procurement_mechanism": "4 regional vendor contracts outside CDT IT oversight; abandoned at 23 of ~437 PSAPs (~5.3%) before $144.9M FY 2026–27 stabilization augmentation",
+            "initial_baseline_usd": 208400000,
+            "amended_or_actual_usd": 450000000,
+            "delta_usd": 241600000,
+            "multiplier": 2.16,
+            "pct_increase": 115.9,
+            "measurement_type": "2019_transition_baseline_vs_2019_2025_actual_spend",
+            "source_url": "https://lao.ca.gov/Publications/Report/5205"
+          },
+          {
+            "project_or_contract": "DCA IT/Services 1-Year NCB Amendment (CSA 2016-124)",
+            "jurisdiction_level": "State Agency (DCA / CDT)",
+            "procurement_mechanism": "Single 1-year NCB amendment (+$5.6M / +60%) approved without quantified avoided-cost justification",
+            "initial_baseline_usd": 9333333,
+            "amended_or_actual_usd": 14933333,
+            "delta_usd": 5600000,
+            "multiplier": 1.6,
+            "pct_increase": 60.0,
+            "measurement_type": "implied_base_from_audit_reported_60pct_and_5_6m_delta",
+            "source_url": "https://information.auditor.ca.gov/reports/2016-124/chapters.html"
+          },
+          {
+            "project_or_contract": "DHCS CA-MMIS Xerox Legacy Systems Group Hourly Rate (Contract 09-86210 Settlement)",
+            "jurisdiction_level": "State Agency (DHCS)",
+            "procurement_mechanism": "April 2016 termination settlement ($123M / $9M refund) increased incumbent legacy Systems Group hourly rate while DHCS launched $500M modular reset",
+            "initial_baseline_usd": 83.43,
+            "amended_or_actual_usd": 100.0,
+            "delta_usd": 16.57,
+            "multiplier": 1.2,
+            "pct_increase": 19.9,
+            "measurement_type": "hourly_billing_rate_usd",
+            "source_url": "https://www.dhcs.ca.gov/file/settlement20agreement200321201620193020final20web-pdf/"
+          }
+        ],
+        "termination_recovery_and_oversight_metrics": {
+          "marin_county_sap_sunk_spend_usd": 30000000,
+          "marin_county_deloitte_settlement_recovery_usd": 3900000,
+          "marin_county_recovery_rate_pct": 13.0,
+          "csa_2016_124_total_noncompetitive_over_1m_usd": 44000000000,
+          "csa_2016_124_dgs_claimed_ncb_requests_usd": 3200000000,
+          "csa_2016_124_csa_reconstructed_ncb_requests_usd": 5000000000,
+          "csa_2016_124_unjustified_sample_count": 9,
+          "csa_2016_124_sample_total_count": 27,
+          "csa_2016_124_unjustified_sample_value_usd": 1000000000,
+          "csa_2016_124_unsubstantiated_price_count": 14,
+          "csa_2016_124_missing_from_scprs_count": 12,
+          "csa_2016_124_scprs_sample_total_count": 31,
+          "csa_2019_112_lottery_unjustified_ncb_count": 8,
+          "csa_2019_112_lottery_sample_total_count": 15,
+          "csa_2019_112_lottery_unjustified_ncb_usd": 5700000,
+          "doj_erate_nec_bns_fine_restitution_usd": 20600000,
+          "doj_erate_nec_bns_undisclosed_sfusd_inflation_usd": 26000000,
+          "doj_erate_program_total_fines_restitution_usd": 40000000
+        }
+      }
+    },
+    {
+      "id": "fd-wave15-four-sector-statement-expansion",
+      "module": "hidden_blindspots",
+      "kicker": "Wave 15 Cross-Sector Statement Audit (Transit, Bonds, Utilities & CA NGOs)",
+      "stat_display": "16 Checks | $15.7B VTA | $994M NGO 990s",
+      "title": "From $15.7B Tunnels to 21.7-Point Charity Ratios: Wave 15 Cross-Check of 16 Verbatim Claims Across California Transit, School Bonds, Utilities & Major Nonprofits",
+      "summary": "Expanding the California Audit statement-verification corpus into four previously under-covered public-finance sectors exposes recurring gaps between official narratives and sworn primary records: (1) Four major transit agencies (SFMTA, VTA, BART, Caltrain) promised on-budget, fast-delivery capital projects and surging ridership, yet accumulated +$11.8B+ in combined cost escalations (VTA BSVII $4.7B→$15.7B, Caltrain PCEP +$462.7M, SFMTA Central Subway +$372M), 2–10+ year schedule slips, a 58% BART weekday ridership shortfall, and OIG-substantiated BART payroll fraud; (2) Three local education bond programs (LACCD $5.725B, WCCUSD $1.6B, Peralta CCD) promised 'stringent accountability' on voter ballots prior to KPMG, VLS forensic, and FCMAT audits flagging 36/51 high-risk fraud areas (WCCUSD), 69.9% insolvency risk (Peralta), and unreconciled budgets (LACCD); (3) Utility and regulator statements (PG&E, SCE, CPUC, LADWP) collided with 84 Camp Fire felony manslaughter pleas, $717M+ in SCE wildfire settlements, a 6-year federal bribery prison sentence for LADWP's former GM, and CSA Report 2023-127 faulting $7.41B in CPUC energy-efficiency spending; and (4) Five major California nonprofits ($994.4M combined revenue; $325.6M government grants) showed 2.8–21.7 point gaps between donor-facing efficiency/funding claims and live FY2024–FY2025 IRS Form 990 filings.",
+      "ethics_tag": "NON-PARTISAN PRIMARY-RECORD CROSS-CHECK — VERBATIM PUBLIC CLAIMS VS. AUDITS, COURT DOCKETS & IRS FORM 990s",
+      "source_url": "https://www.auditor.ca.gov/reports/2023-127/",
+      "source_label": "CSA 2023-127, FTA/Caltrans/BART OIG, FCMAT/KPMG/VLS Audits, DOJ/CPUC & Live IRS Form 990s",
+      "reproducible_data": {
+        "checks_added": 16,
+        "sectors_covered": [
+          "California Transit Agencies (SFMTA, VTA, BART, Caltrain)",
+          "Local K-12 & Community College Bond Campaigns (LACCD, WCCUSD, Peralta CCD)",
+          "Water & Energy Utilities and Regulators (PG&E, SCE, CPUC, LADWP)",
+          "Major California Taxpayer-Funded NGOs (Union Rescue Mission, LA Regional Food Bank, Second Harvest of Silicon Valley, SF-Marin Food Bank, PATH)"
+        ],
+        "verdict_counts": {
+          "court_or_enforcement_verified": 3,
+          "audit_contradicted": 7,
+          "primary_data_discrepancy": 5,
+          "contextual_comparison": 1
+        },
+        "ngo_990_revenue_screened_usd": 994373206,
+        "ngo_990_govt_grants_usd": 325606717
+      }
+    },
+    {
+      "id": "fd-wave15-pension-spiking-retired-annuitants",
+      "module": "payroll_it",
+      "kicker": "WAVE 15 FORENSIC AUDIT — PENSION SPIKING, RETIRED-ANNUITANT LOOPS & OVERTIME OUTLIERS",
+      "stat_display": "27% Bonus / 19% Holiday Pay Error Rate (67 CalPERS Agencies) | 5-Yr Audit Delay Cost Prosecution on $1.8M Spiking",
+      "title": "The CalPERS & CERL Post-Audit Enforcement Gap: Self-Reported Special Compensation, 5-Year Double-Dipping Detection Lags & Judicial Barriers to Felony Forfeiture",
+      "summary": "Cross-referencing CalPERS Office of Audit Services (OAS) employer compliance reviews (67-agency Special Compensation Review, LA Works, Broadmoor PPD, and 2024–2026 RAC open-finding trackers), California State Auditor reports (2014-117 & I2024-1), CA DOJ/DA prosecutions (CHP East LA, Broadmoor PPD, Smiley), and appellate rulings (Cal Fire Local 2881, Alameda, Nowicki, Serrano, Myres) reveals a four-layer structural enforcement gap: (1) ex-post self-reporting in my|CalPERS allowed 27% of 67 audited agencies to report unlawful bonuses and 19% unlawful holiday pay, with 2024–2026 RAC trackers still clearing 6,500-member and 3,909-member payroll correction backlogs; (2) slow audit response times (5 years from 2016 whistleblower tip to May 2021 audit in Broadmoor PPD; 11.5 years of unlawful retired-annuitant CEO tenure at LA Works; 5 fiscal years of undetected 960-hour cap breaches at CDCR) allow criminal statutes of limitations to expire and agency defaults to shift losses onto rank-and-file retirees; (3) judicial misdemeanor diversion (48+ East LA CHP officers, Dec. 2022) and narrow appellate readings of PEPRA felony forfeiture (Myres v. CalPERS, Dec. 2025) shield convicted or charged public employees from losing accrued pensions; and (4) while Alameda (2020) and Serrano (2025) closed post-2013 terminal-pay and union-release overtime loopholes, pre-2013 retirees remain insulated (Nowicki, 2021) and employer-indemnification laws (SB 278) shift disallowed-benefit costs onto local taxpayers.",
+      "ethics_tag": "NON-ADDITIVE TYPED METRICS — Lawful Pre-PEPRA Rules, Administrative Disallowances & Criminal Fraud Strictly Separated",
+      "source_url": "https://www.calpers.ca.gov/sites/default/files/spf/docs/forms-publications/public-agency-special-compensation-review.pdf",
+      "source_label": "CalPERS OAS / CSA / CA Supreme Court / CA DOJ Primary Records (2015–2026)",
+      "reproducible_data": {
+        "non_additive_warning": "Each table below reports a distinct, typed measure (agency non-compliance rates, audited clawback demands, criminal charges, attempted fraud demands, annual pension-spike deltas, and 30-year actuarial projections). NEVER sum values across different measure_type categories.",
+        "calpers_oas_67_agency_special_comp_findings": {
+          "source": "CalPERS OAS Special Compensation Review (May 2017, Job Nos. P16-002 & 2SP16)",
+          "url": "https://www.calpers.ca.gov/sites/default/files/spf/docs/forms-publications/public-agency-special-compensation-review.pdf",
+          "agencies_reviewed": 67,
+          "categories": [
+            {
+              "finding_type": "Bonus",
+              "agencies_with_finding": 18,
+              "share_pct": 26.87
+            },
+            {
+              "finding_type": "Holiday Pay",
+              "agencies_with_finding": 13,
+              "share_pct": 19.4
+            },
+            {
+              "finding_type": "Off-Salary-Schedule Pay",
+              "agencies_with_finding": 10,
+              "share_pct": 14.93
+            },
+            {
+              "finding_type": "Unknown / Unclassified",
+              "agencies_with_finding": 10,
+              "share_pct": 14.93
+            },
+            {
+              "finding_type": "Longevity Pay",
+              "agencies_with_finding": 7,
+              "share_pct": 10.45
+            },
+            {
+              "finding_type": "Temporary Upgrade Pay",
+              "agencies_with_finding": 5,
+              "share_pct": 7.46
+            },
+            {
+              "finding_type": "State - Pensionable Compensation",
+              "agencies_with_finding": 3,
+              "share_pct": 4.48
+            }
+          ]
+        },
+        "typed_case_benchmarks_non_additive": [
+          {
+            "case_ref": "Broadmoor PPD — David Parenti",
+            "measure_type": "audited_unlawful_benefit_demand_usd",
+            "value_usd": 1800000,
+            "annual_pension_spike_delta_usd": 59292,
+            "detection_lag_years": 5.0,
+            "legal_classification": "CalPERS OAS Clawback Demand (Criminal SOL Lapsed)"
+          },
+          {
+            "case_ref": "Broadmoor PPD — Gregory Love",
+            "measure_type": "charged_criminal_pension_theft_usd",
+            "value_usd": 700000,
+            "annual_pension_spike_delta_usd": null,
+            "detection_lag_years": 12.0,
+            "legal_classification": "Felony Grand Theft Charges (PC § 487, 4 Counts)"
+          },
+          {
+            "case_ref": "LA Works (ESGVHSC) — Retired-Annuitant CEO",
+            "measure_type": "unpaid_agency_calpers_bill_usd",
+            "value_usd": 406027,
+            "annual_pension_spike_delta_usd": null,
+            "detection_lag_years": 11.5,
+            "legal_classification": "CalPERS Board ALJ Mandatory Reinstatement & Repayment Order"
+          },
+          {
+            "case_ref": "CHP East Los Angeles Station (54 Officers)",
+            "measure_type": "charged_criminal_overtime_fraud_usd",
+            "value_usd": 226556,
+            "internal_probe_estimate_usd": 360000,
+            "detection_lag_years": 2.3,
+            "legal_classification": "302 Felony Counts (48+ Diverted to Misdemeanor Upon Restitution)"
+          },
+          {
+            "case_ref": "City of Santa Ana — Gerry Serrano",
+            "measure_type": "disallowed_annual_union_release_pay_surge_usd",
+            "value_usd": 123000,
+            "baseline_pay_usd": 167000,
+            "spiked_pay_usd": 290000,
+            "legal_classification": "CalPERS Disallowance Affirmed (Cal. Ct. App. C098392, Feb. 2025)"
+          },
+          {
+            "case_ref": "CDCR Ex-Officer John & Cynthia Smiley",
+            "measure_type": "attempted_disability_wc_fraud_demand_usd",
+            "value_usd": 4271000,
+            "attempted_tax_free_annual_pension_usd": 36024,
+            "legal_classification": "Felony Conviction Affirmed (People v. Smiley, C081566, June 2020)"
+          },
+          {
+            "case_ref": "CCCERA / Moraga-Orinda Fire — Peter Nowicki",
+            "measure_type": "pre_pepra_monthly_pension_clawback_reversed_usd",
+            "value_usd": 5780,
+            "original_monthly_pension_usd": 20448,
+            "cccera_reduced_monthly_pension_usd": 14668,
+            "legal_classification": "Lawful Pre-2013 Spiking — Clawback Reversed (67 Cal. App. 5th 736, Aug. 2021)"
+          },
+          {
+            "case_ref": "PEPRA Statewide / CalPERS Airtime Repeal",
+            "measure_type": "actuarial_30yr_savings_projection_usd",
+            "value_low_usd": 29000000000,
+            "value_high_usd": 38000000000,
+            "legal_classification": "Upheld by CA Supreme Court (Cal Fire Local 2881, 2019; Alameda, 2020)"
+          }
+        ],
+        "calpers_rac_2024_2026_backlog_samples": [
+          {
+            "source": "CalPERS RAC Item 4c Attachment 1 (Sept. 2024)",
+            "finding": "School employer reported part-time/academic-year payrates instead of 260-day full-time payrates",
+            "members_requiring_correction": 6500
+          },
+          {
+            "source": "CalPERS RAC Item 4c Attachment 1 (Sept. 2024)",
+            "finding": "Public employer embedded longevity pay ($369.13), POST pay ($738.25), and uniform allowance ($80) inside base monthly payrate",
+            "members_requiring_correction": 3909
+          },
+          {
+            "source": "CalPERS RAC Item 4c Attachment 1 (Sept. 2024)",
+            "finding": "Public employer embedded 1% post-employment health and 11.5% longevity pay inside base payrate",
+            "transaction_lines_requiring_correction": 28800
+          },
+          {
+            "source": "CalPERS RAC Item 4c Attachment 1 (June 2026)",
+            "finding": "Retired annuitant paid $82.06/hr (Police Sergeant rate) for Police Programs Analyst duties ($54.66–$66.41/hr max)",
+            "overpayment_rate_per_hour_above_max_usd": 15.65
+          }
+        ]
+      }
+    }
+  ],
+  "statement_checks_summary": {
+    "total_wave15_statement_checks": 39,
+    "previously_unreported_count": 31,
+    "previously_unreported_pct": 79.5,
+    "by_category": {
+      "ngo": 11,
+      "public_official": 4,
+      "government_agency": 16,
+      "ballot_bond_contractor": 8
+    },
+    "by_verdict_tier": {
+      "contextual_comparison": 8,
+      "primary_data_discrepancy": 9,
+      "audit_contradicted": 14,
+      "court_or_enforcement_verified": 8
+    },
+    "linked_to_audit_case_count": 32,
+    "linked_to_corruption_case_count": 4
+  },
+  "ngo_insider_990_scan": {
+    "aggregation_policy": "non_additive",
+    "aggregation_note": "Strictly non-additive across measure types. Schedule L Part IV insider business transactions ($6,162,640 across 5 nonprofits, 15 transactions) are summed ONLY within Schedule L Part IV. Schedule R Part V related-party transfers ($603,648,642 across the 6 profiled cases) are summed ONLY within Schedule R Part V. Part VII executive compensation and Part VIII government grant revenues are reported in separate typed fields and are never combined into a composite loss or fraud total.",
+    "scan_scope": {
+      "total_xmls_parsed": 59,
+      "existing_dataset_eins_excluded": 39,
+      "irs_index_sources": [
+        "https://apps.irs.gov/pub/epostcard/990/xml/2025/index_2025.csv",
+        "https://apps.irs.gov/pub/epostcard/990/xml/2026/index_2026.csv"
+      ],
+      "scan_date": "2026-12-24"
+    },
+    "schedule_l_part_iv_homogeneous_total_usd": 6162640,
+    "schedule_l_part_iv_org_count": 5,
+    "schedule_r_part_v_profiled_total_usd": 603648642,
+    "schedule_r_part_v_org_count": 5,
+    "part_vii_multi_affiliate_comp_outliers_count": 4,
+    "schedule_l_part_iv_records": [
+      {
+        "ein": "94-2219349",
+        "org_name": "Tarzana Treatment Centers, Inc.",
+        "tax_year": "2023 (FY ended 2024-06-30)",
+        "object_id": "202501089349300500",
+        "schedule_l_part_iv_usd": 3618970,
+        "transaction_count": 6,
+        "transaction_type": "Board-member-controlled LLC/LP real-estate leases (fractional board share) + CEO personal lease",
+        "total_revenue_usd": 181548768,
+        "public_grant_or_contract_rev_usd": 170941812
+      },
+      {
+        "ein": "95-2810095",
+        "org_name": "AltaMed Health Services Corporation",
+        "tax_year": "2025 (FY ended 2025-12-31)",
+        "object_id": "202633219349300903",
+        "schedule_l_part_iv_usd": 2032628,
+        "transaction_count": 6,
+        "transaction_type": "Executive immediate-family employee compensation (5) & consulting services (1)",
+        "total_revenue_usd": 1873764110,
+        "public_grant_or_contract_rev_usd": 31740802
+      },
+      {
+        "ein": "95-1641441",
+        "org_name": "Goodwill Industries of Southern California",
+        "tax_year": "2024 (FY ended 2024-12-31)",
+        "object_id": "202522789349300407",
+        "schedule_l_part_iv_usd": 350346,
+        "transaction_count": 1,
+        "transaction_type": "Property rental paid to Takeda Family Trust (>35% owned by Director Terry Takeda)",
+        "total_revenue_usd": 280729026,
+        "public_grant_or_contract_rev_usd": 10895632
+      },
+      {
+        "ein": "95-3972624",
+        "org_name": "Chrysalis Center",
+        "tax_year": "2025 (FY ended 2025-12-31)",
+        "object_id": "202633149349306158",
+        "schedule_l_part_iv_usd": 105000,
+        "transaction_count": 1,
+        "transaction_type": "Consulting services paid to former officer Rafe Pery",
+        "total_revenue_usd": 49829917,
+        "public_grant_or_contract_rev_usd": 8759263
+      },
+      {
+        "ein": "95-4800735",
+        "org_name": "Homeboy Industries",
+        "tax_year": "2025 (FY ended 2025-12-31)",
+        "object_id": "202633209349322328",
+        "schedule_l_part_iv_usd": 55696,
+        "transaction_count": 1,
+        "transaction_type": "Employee compensation paid to CFO Gil Muro's daughter Athena Muro",
+        "total_revenue_usd": 53622501,
+        "public_grant_or_contract_rev_usd": 14581568
+      }
+    ],
+    "schedule_r_part_v_records": [
+      {
+        "ein": "95-2810095",
+        "org_name": "AltaMed Health Services Corporation",
+        "tax_year": "2025",
+        "schedule_r_part_v_usd": 388950752,
+        "related_entities_count": 9,
+        "primary_flow": "$359.45M Type L & $10.62M Type Q with taxable AltaMed Health Network Inc.; $3.50M Type D loan to taxable AltaMed Holdings Inc."
+      },
+      {
+        "ein": "33-0521215",
+        "org_name": "National Community Renaissance of California (National CORE)",
+        "tax_year": "2025",
+        "schedule_r_part_v_usd": 103147758,
+        "related_entities_count": 131,
+        "primary_flow": "$77.58M Type D loans + $25.56M Type O reimbursements (unitemized across 9 exempt, 91 partnerships, 31 corps)"
+      },
+      {
+        "ein": "95-1641441",
+        "org_name": "Goodwill Industries of Southern California",
+        "tax_year": "2024",
+        "schedule_r_part_v_usd": 59773263,
+        "related_entities_count": 2,
+        "primary_flow": "$59.77M Type M services/facilities transfer to Goodwill Retail Services (EIN 45-1544299)"
+      },
+      {
+        "ein": "94-3213100",
+        "org_name": "Tides Center",
+        "tax_year": "2024",
+        "schedule_r_part_v_usd": 47757893,
+        "related_entities_count": 4,
+        "primary_flow": "$29.77M Type M to Tides Network + $17.79M Type B/C with Tides Foundation + $196K Type K with Tides Two Rivers Fund"
+      },
+      {
+        "ein": "20-2445113",
+        "org_name": "Coalition for Responsible Community Development (CRCD)",
+        "tax_year": "2025",
+        "schedule_r_part_v_usd": 4018976,
+        "related_entities_count": 2,
+        "primary_flow": "$3.40M Type D loans + $45K Type A to taxable CRCD Enterprises Inc. (EIN 27-5373308) + $573K Type D loans to CRCD Partners LLC"
+      }
+    ],
+    "part_vii_multi_affiliate_comp_outliers": [
+      {
+        "ein": "94-3213100",
+        "org_name": "Tides Center",
+        "tax_year": "2024",
+        "exec_count_paid_by_related": 5,
+        "top_exec": "Janiece Evans-Page (CEO): $0 from Tides Center + $818,625 from Tides Network + $42,635 other = $861,260",
+        "governance_flags": "Part VI Line 11a = No; Lines 15a/15b = No; Line 2 = Yes (10 shared directors)"
+      },
+      {
+        "ein": "33-0521215",
+        "org_name": "National Community Renaissance of California",
+        "tax_year": "2025",
+        "exec_count_paid_by_related": 14,
+        "top_exec": "Robert Diaz (EVP/General Counsel): $325,217 org + $258,656 related + $13,750 other = $597,623",
+        "governance_flags": "Part VI Line 11a = No (Form 990 not provided to governing board before filing)"
+      },
+      {
+        "ein": "95-1641441",
+        "org_name": "Goodwill Industries of Southern California",
+        "tax_year": "2024",
+        "exec_count_paid_by_related": 2,
+        "top_exec": "Craig Levra (EVP & COO): $268,143 org + $268,143 related + $35,318 other = $571,604",
+        "governance_flags": "50/50 split related-org payroll alongside $350,346 Schedule L director-trust lease"
+      },
+      {
+        "ein": "94-3081666",
+        "org_name": "Mercy Housing California",
+        "tax_year": "2025",
+        "exec_count_paid_by_related": 16,
+        "top_exec": "Tiffany Bohee (President): $0 org + $363,042 related + $24,514 other = $387,556",
+        "governance_flags": "16 executives paid $0 directly by CA entity (all via related Mercy Housing org) across 505-entity Schedule R web"
+      }
+    ]
+  },
+  "revolving_door_lobbying_asymmetry": {
+    "aggregation_policy": "non_additive",
+    "aggregation_note": "Each table below uses a distinct, non-additive unit (lawful Form 625 lobbying-firm receipts vs. FPPC civil administrative penalties vs. qualitative statutory milestones). Never sum across tables.",
+    "cal_access_form_625_top_firms_2023_2024": {
+      "unit": "USD_lawful_lobbying_firm_receipts_2023_2024_cycle",
+      "statewide_2023_2024_total_floor_usd": 631000000,
+      "statewide_q1_2026_floor_usd": 83500000,
+      "q1_2026_15mo_pace_increase_pct": 14,
+      "eight_figure_firms_count": 13,
+      "firms_over_10m": [
+        {
+          "firm": "Axiom Advisors",
+          "receipts_floor_usd": 21377000,
+          "notable_revolving_door_ties": "Co-led by Jason Kinney (former Newsom transition advisor), Kevin Schmidt (former Lt. Gov. Newsom staff); hired Rhys Williams (former Newsom Deputy Chief of Staff / BES member) in May 2026"
+        },
+        {
+          "firm": "California Strategies (Cal Advocacy)",
+          "receipts_floor_usd": 20909000,
+          "notable_revolving_door_ties": "Founded by Bob White (former Gov. Pete Wilson Chief of Staff, R); bipartisan former officials; affiliate LLC fined $40,500 in FPPC No. 11/850 (2013)"
+        },
+        {
+          "firm": "Platinum Advisors, LLC",
+          "receipts_floor_usd": 19255000,
+          "notable_revolving_door_ties": "Founded by Darius Anderson (former Gov. Gray Davis fundraiser & Capitol insider)"
+        },
+        {
+          "firm": "Capitol Advocacy",
+          "receipts_floor_usd": 17270000,
+          "notable_revolving_door_ties": "Led by John Latimer; #1 Q1 2026 grossing firm (>$3.2M)"
+        },
+        {
+          "firm": "KP Public Affairs",
+          "receipts_floor_usd": 17015000,
+          "notable_revolving_door_ties": "Major bipartisan Sacramento public-affairs & lobbying firm"
+        },
+        {
+          "firm": "Townsend Public Affairs",
+          "receipts_floor_usd": 16110000,
+          "notable_revolving_door_ties": "Public-agency & municipal grant/legislative lobbying firm (#2 in Q1 2026 at >$2.55M)"
+        },
+        {
+          "firm": "Weideman Group",
+          "receipts_floor_usd": 15972000,
+          "notable_revolving_door_ties": "Top-tier Sacramento contract lobbying firm (>$2.0M in Q1 2026)"
+        },
+        {
+          "firm": "Shaw Yoder Antwih Schmelzer & Lange",
+          "receipts_floor_usd": 15507000,
+          "notable_revolving_door_ties": "Local-government & transportation lobbying powerhouse (>$2.2M in Q1 2026)"
+        },
+        {
+          "firm": "Political Solutions",
+          "receipts_floor_usd": 10272000,
+          "notable_revolving_door_ties": "Major bipartisan contract lobbying firm"
+        },
+        {
+          "firm": "Sloat Higgins Jensen & Associates, LLC",
+          "receipts_floor_usd": 10250000,
+          "notable_revolving_door_ties": "Led by Kevin Sloat (former Gov. Pete Wilson aide, R); fined $133,500 in Feb. 2014 & $3,600 in Oct. 2024 (FPPC No. 21/312)"
+        },
+        {
+          "firm": "Aaron Read & Associates",
+          "receipts_floor_usd": 10228000,
+          "notable_revolving_door_ties": "Longstanding public-employee union & business lobbying firm"
+        },
+        {
+          "firm": "Niemela, Pappas & Associates",
+          "receipts_floor_usd": 10157000,
+          "notable_revolving_door_ties": "Major Sacramento contract lobbying firm"
+        },
+        {
+          "firm": "Campbell Strategy & Advocacy",
+          "receipts_floor_usd": 10136000,
+          "notable_revolving_door_ties": "Led by Greg Campbell (former Assembly Speaker chief of staff; separately indicted in federal Dana Williamson probe — CA-CORR-10)"
+        }
+      ]
+    },
+    "fppc_revolving_door_and_lobbying_stipulations": {
+      "unit": "USD_fppc_administrative_fines",
+      "wave15_new_stipulations_count": 7,
+      "wave15_new_stipulations_fines_sum_usd": 202600,
+      "cases": [
+        {
+          "fppc_case_no": "16/074",
+          "respondent": "Christopher Lewis (Former DHCS Licensing Chief)",
+          "party_or_role": "Nonpartisan State Regulator",
+          "statute": "Gov. Code § 87406(d)(1) (3 counts)",
+          "decision_date": "2018-07-20",
+          "fine_usd": 12000
+        },
+        {
+          "fppc_case_no": "25/141",
+          "respondent": "James Mayer (Former MHSOAC Innovation Chief)",
+          "party_or_role": "Nonpartisan State Regulator",
+          "statute": "Gov. Code § 87406(d)(1) (1 count)",
+          "decision_date": "2026-12-03",
+          "fine_usd": 3000
+        },
+        {
+          "fppc_case_no": "Feb. 2014 Order",
+          "respondent": "Kevin Sloat & Sloat Higgins Jensen & Associates",
+          "party_or_role": "Republican Former Wilson Aide / Lobbying Firm",
+          "statute": "PRA Lobbyist Contribution & $10 Gift Bans",
+          "decision_date": "2014-02-20",
+          "fine_usd": 133500
+        },
+        {
+          "fppc_case_no": "21/312",
+          "respondent": "Sloat Higgins Jensen & Associates, LLC",
+          "party_or_role": "Repeat Offender Lobbying Firm",
+          "statute": "Gov. Code § 86116 (62 counts Form 601/602/605)",
+          "decision_date": "2024-10-17",
+          "fine_usd": 3600
+        },
+        {
+          "fppc_case_no": "11/850",
+          "respondent": "California Strategies LLC, Jason Kinney, Rusty Areias & Winston Hickox",
+          "party_or_role": "Bipartisan Firm (R Founder; D Cited Principals)",
+          "statute": "Gov. Code §§ 86100(b), 86101 (Shadow Lobbying)",
+          "decision_date": "2013-09-19",
+          "fine_usd": 40500
+        },
+        {
+          "fppc_case_no": "Apr. 2016 Order",
+          "respondent": "Gregory 'Greg' Cox (California Coastal Commissioner)",
+          "party_or_role": "Republican",
+          "statute": "Gov. Code § 87100 (1 count SeaWorld stock)",
+          "decision_date": "2016-04-21",
+          "fine_usd": 3000
+        },
+        {
+          "fppc_case_no": "Feb. 2014 Order",
+          "respondent": "Shaun Coyne (SCIF Chief Information Officer)",
+          "party_or_role": "Nonpartisan State Agency Executive",
+          "statute": "PRA Gift Limit, Form 700 & COI",
+          "decision_date": "2014-02-20",
+          "fine_usd": 7000
+        }
+      ],
+      "reference_prior_wave_87407_cases_not_double_counted": [
+        {
+          "fppc_case_no": "22/673",
+          "respondent": "Antonia Jimenez (Former LA County DPSS Director)",
+          "statute": "Gov. Code § 87407 (1 count)",
+          "decision_date": "2026-05-14",
+          "fine_usd": 3000,
+          "existing_id": "CA-FPPC-08"
+        },
+        {
+          "fppc_case_no": "23/717",
+          "respondent": "Brendan Ottoboni (City of Chico Public Works Director)",
+          "statute": "Gov. Code §§ 87407 & 1090 (1 count) + § 87300 (1 count)",
+          "decision_date": "2026-12-03",
+          "fine_usd": 7500,
+          "existing_id": "CA-CORR-W14-OFF-03"
+        }
+      ]
+    },
+    "bipartisan_lawful_revolving_door_milestones": [
+      {
+        "official": "Michael Rubio",
+        "party": "Democratic",
+        "former_office": "State Senator (SD-16)",
+        "departure_date": "2013-02",
+        "post_government_employer": "Chevron Corp.",
+        "legal_status": "Lawful (mid-term resignation prior to AB 1620)"
+      },
+      {
+        "official": "Bill Emmerson",
+        "party": "Republican",
+        "former_office": "State Senator (SD-23)",
+        "departure_date": "2013-12",
+        "post_government_employer": "California Hospital Association",
+        "legal_status": "Lawful (mid-term resignation prior to AB 1620)"
+      },
+      {
+        "official": "Henry Perea",
+        "party": "Democratic",
+        "former_office": "State Assemblymember (AD-31)",
+        "departure_date": "2015-12",
+        "post_government_employer": "PhRMA; later Western States Petroleum Association (WSPA)",
+        "legal_status": "Lawful (mid-term resignation prior to AB 1620; prompted reform)"
+      },
+      {
+        "official": "Rhys Williams",
+        "party": "Democratic",
+        "former_office": "Deputy Chief of Staff to Gov. Gavin Newsom",
+        "departure_date": "2026-01",
+        "post_government_employer": "Board of Environmental Safety ($93,135/yr) + Registered Lobbyist at Axiom Advisors (May 2026)",
+        "legal_status": "Lawful under current California statute per legal experts (CalMatters, July 2026); recusal pledged"
+      }
+    ]
+  },
+  "special_district_jpa_governance": {
+    "aggregation_policy": "non_additive",
+    "methodology": "Cross-matched primary federal/state regulatory, audit, and court records (SEC OMS Oct. 15, 2026; Municipal Market Analytics Aug. 2026; CSCDA & CMFA FY25 audited financials; CSA Reports 2011-118, 2018-133 & 2021-104; USAO-NDCA, USAO-SDCA & CA DOJ OAG releases; SLO County DA, SLO LAFCO & San Mateo County Civil Grand Jury filings) across distinct non-duplicate California special districts and JPAs, keeping all dollar categories strictly non-additive.",
+    "statewide_conduit_jpa_metrics": {
+      "impaired_essential_housing_par_usd": 3120000000,
+      "total_impaired_local_housing_par_usd": 3750000000,
+      "jpa_share_of_impaired_local_housing_par_pct": 83.2,
+      "impaired_essential_housing_borrowers": 19,
+      "total_impaired_local_housing_borrowers": 45,
+      "jpa_share_of_impaired_par_growth_since_nov_2023_pct": 96.0,
+      "essential_housing_payment_default_rate_pct": 3.0,
+      "overall_muni_baseline_default_rate_low_pct": 0.03,
+      "overall_muni_baseline_default_rate_high_pct": 0.15,
+      "default_rate_multiple_vs_muni_baseline_low": 20.0,
+      "default_rate_multiple_vs_muni_baseline_high": 100.0,
+      "calcha_total_bond_financing_usd": 2500000000,
+      "calcha_total_projects": 14,
+      "calcha_impaired_or_defaulted_projects": 7,
+      "calcha_distress_rate_pct": 50.0,
+      "cscda_base_issuer_fees_since_2010_usd": 57757595,
+      "cmfa_base_issuer_fees_since_2010_usd": 46155121,
+      "cscda_cmfa_combined_retained_issuer_fees_approx_usd": 125000000,
+      "fy25_private_advisor_fee_range_low_usd": 3100000,
+      "fy25_private_advisor_fee_range_high_usd": 11900000,
+      "cscda_fy25_trailing_fees_to_2015_terminated_advisor_usd": 3100000,
+      "larkspur_serenity_income_qualifying_occupancy_pct": 59.0,
+      "larkspur_serenity_5yr_foregone_property_taxes_usd": 14000000,
+      "larkspur_serenity_jpa_advisor_admin_fees_usd": 7000000,
+      "larkspur_serenity_investor_loss_usd": 50000000
+    },
+    "non_additive_sector_tally_by_dollar_type": [
+      {
+        "dollar_type": "criminal_restitution_ordered",
+        "total_usd": 889000,
+        "district_count": 3,
+        "breakdown": [
+          {
+            "entity": "San Mateo County Mosquito & Vector Control District (Dearman & Sinipata)",
+            "amount_usd": 761000
+          },
+          {
+            "entity": "Pioneers Memorial Healthcare District (Richard Mendoza)",
+            "amount_usd": 90000
+          },
+          {
+            "entity": "San Miguel Community Services District (Kallie Johnson)",
+            "amount_usd": 38000
+          }
+        ]
+      },
+      {
+        "dollar_type": "criminal_fines_separate_from_restitution",
+        "total_usd": 997000,
+        "district_count": 1,
+        "breakdown": [
+          {
+            "entity": "San Mateo County Mosquito & Vector Control District (Jo Ann Dearman criminal fine)",
+            "amount_usd": 997000
+          }
+        ]
+      },
+      {
+        "dollar_type": "civil_fca_and_1090_penalties_and_recoveries",
+        "total_usd": 1669226,
+        "district_count": 2,
+        "breakdown": [
+          {
+            "entity": "Clearlake Oaks County Water District (DOJ/DHS-OIG civil FCA settlement, no admission)",
+            "amount_usd": 1589726
+          },
+          {
+            "entity": "San Simeon CSD / Charles Grace (SLO DA $75K + FPPC $4.5K § 1090 penalties)",
+            "amount_usd": 79500
+          }
+        ]
+      },
+      {
+        "dollar_type": "csa_audited_improper_reimbursements",
+        "total_usd": 703000,
+        "district_count": 1,
+        "breakdown": [
+          {
+            "entity": "Fallen Leaf Lake CSD (CSA 2018-133 excess Cal OES wildfire strike-team claims)",
+            "amount_usd": 703000
+          }
+        ]
+      },
+      {
+        "dollar_type": "cca_jpa_chapter9_insolvency_deficits",
+        "imminent_defaults_usd": 17000000,
+        "projected_2yr_cash_deficit_usd": 40000000,
+        "customers_involuntarily_returned": 113000,
+        "district_count": 1,
+        "breakdown": [
+          {
+            "entity": "Western Community Energy (Riverside County 6-city CCA JPA)",
+            "amount_usd": 40000000
+          }
+        ]
+      }
+    ]
+  },
+  "nobid_it_change_order_multipliers": {
+    "aggregation_policy": "non_additive",
+    "methodology_note": "Each row compares a primary-sourced initial baseline or original contract value against its primary-sourced amended total, actual expenditure, or post-termination rate/recovery. Dollar columns are strictly non-additive across rows because they span distinct fiscal periods, agencies, and measurement bases (contract ceiling vs. actual expenditure vs. hourly rate).",
+    "change_order_multiplier_benchmarks": [
+      {
+        "project_or_contract": "DMV Terminals Contract (CSA 2016-124)",
+        "jurisdiction_level": "State Agency (DMV / DGS SCPRS)",
+        "procurement_mechanism": "Original competitive bid + 9 noncompetitive amendments (misreported in SCPRS as single competitive contract)",
+        "initial_baseline_usd": 3000000,
+        "amended_or_actual_usd": 34000000,
+        "delta_usd": 31000000,
+        "multiplier": 11.33,
+        "pct_increase": 1033.3,
+        "measurement_type": "original_contract_vs_amended_ceiling",
+        "source_url": "https://information.auditor.ca.gov/reports/2016-124/chapters.html"
+      },
+      {
+        "project_or_contract": "EDD IT Vendor Knowledge-Transfer Lock-In (CSA 2016-124)",
+        "jurisdiction_level": "State Agency (EDD / CDT)",
+        "procurement_mechanism": "Serial CDT-approved NCB amendments after vendor failed contractual knowledge-transfer provision",
+        "initial_baseline_usd": null,
+        "amended_or_actual_usd": null,
+        "delta_usd": null,
+        "multiplier": 8.0,
+        "pct_increase": 700.0,
+        "measurement_type": "audit_reported_lower_bound_pct_increase_over_700pct",
+        "source_url": "https://information.auditor.ca.gov/reports/2016-124/chapters.html"
+      },
+      {
+        "project_or_contract": "LAUSD MiSiS Student Information System (2013–2016 Total Spend)",
+        "jurisdiction_level": "K-12 School District (LAUSD)",
+        "procurement_mechanism": "Initial $29M deployment followed by emergency remediation contracts and serial IT upgrades ($174M bond-funded through FY 2025 = 6.00x)",
+        "initial_baseline_usd": 29000000,
+        "amended_or_actual_usd": 189000000,
+        "delta_usd": 160000000,
+        "multiplier": 6.52,
+        "pct_increase": 551.7,
+        "measurement_type": "initial_spend_vs_cumulative_actual_spend",
+        "source_url": "https://www.latimes.com/local/education/la-me-edu-misis-spending-20160414-snap-story.html"
+      },
+      {
+        "project_or_contract": "Cal OES Next Generation 9-1-1 Regional Rollout (2019–2025)",
+        "jurisdiction_level": "State Agency (Cal OES — Exempt from CDT PAL/IPO as Telecom)",
+        "procurement_mechanism": "4 regional vendor contracts outside CDT IT oversight; abandoned at 23 of ~437 PSAPs (~5.3%) before $144.9M FY 2026–27 stabilization augmentation",
+        "initial_baseline_usd": 208400000,
+        "amended_or_actual_usd": 450000000,
+        "delta_usd": 241600000,
+        "multiplier": 2.16,
+        "pct_increase": 115.9,
+        "measurement_type": "2019_transition_baseline_vs_2019_2025_actual_spend",
+        "source_url": "https://lao.ca.gov/Publications/Report/5205"
+      },
+      {
+        "project_or_contract": "DCA IT/Services 1-Year NCB Amendment (CSA 2016-124)",
+        "jurisdiction_level": "State Agency (DCA / CDT)",
+        "procurement_mechanism": "Single 1-year NCB amendment (+$5.6M / +60%) approved without quantified avoided-cost justification",
+        "initial_baseline_usd": 9333333,
+        "amended_or_actual_usd": 14933333,
+        "delta_usd": 5600000,
+        "multiplier": 1.6,
+        "pct_increase": 60.0,
+        "measurement_type": "implied_base_from_audit_reported_60pct_and_5_6m_delta",
+        "source_url": "https://information.auditor.ca.gov/reports/2016-124/chapters.html"
+      },
+      {
+        "project_or_contract": "DHCS CA-MMIS Xerox Legacy Systems Group Hourly Rate (Contract 09-86210 Settlement)",
+        "jurisdiction_level": "State Agency (DHCS)",
+        "procurement_mechanism": "April 2016 termination settlement ($123M / $9M refund) increased incumbent legacy Systems Group hourly rate while DHCS launched $500M modular reset",
+        "initial_baseline_usd": 83.43,
+        "amended_or_actual_usd": 100.0,
+        "delta_usd": 16.57,
+        "multiplier": 1.2,
+        "pct_increase": 19.9,
+        "measurement_type": "hourly_billing_rate_usd",
+        "source_url": "https://www.dhcs.ca.gov/file/settlement20agreement200321201620193020final20web-pdf/"
+      }
+    ],
+    "termination_recovery_and_oversight_metrics": {
+      "marin_county_sap_sunk_spend_usd": 30000000,
+      "marin_county_deloitte_settlement_recovery_usd": 3900000,
+      "marin_county_recovery_rate_pct": 13.0,
+      "csa_2016_124_total_noncompetitive_over_1m_usd": 44000000000,
+      "csa_2016_124_dgs_claimed_ncb_requests_usd": 3200000000,
+      "csa_2016_124_csa_reconstructed_ncb_requests_usd": 5000000000,
+      "csa_2016_124_unjustified_sample_count": 9,
+      "csa_2016_124_sample_total_count": 27,
+      "csa_2016_124_unjustified_sample_value_usd": 1000000000,
+      "csa_2016_124_unsubstantiated_price_count": 14,
+      "csa_2016_124_missing_from_scprs_count": 12,
+      "csa_2016_124_scprs_sample_total_count": 31,
+      "csa_2019_112_lottery_unjustified_ncb_count": 8,
+      "csa_2019_112_lottery_sample_total_count": 15,
+      "csa_2019_112_lottery_unjustified_ncb_usd": 5700000,
+      "doj_erate_nec_bns_fine_restitution_usd": 20600000,
+      "doj_erate_nec_bns_undisclosed_sfusd_inflation_usd": 26000000,
+      "doj_erate_program_total_fines_restitution_usd": 40000000
+    }
+  },
+  "four_sector_statement_expansion": {
+    "aggregation_policy": "non_additive",
+    "checks_added": 16,
+    "sectors_covered": [
+      "California Transit Agencies (SFMTA, VTA, BART, Caltrain)",
+      "Local K-12 & Community College Bond Campaigns (LACCD, WCCUSD, Peralta CCD)",
+      "Water & Energy Utilities and Regulators (PG&E, SCE, CPUC, LADWP)",
+      "Major California Taxpayer-Funded NGOs (Union Rescue Mission, LA Regional Food Bank, Second Harvest of Silicon Valley, SF-Marin Food Bank, PATH)"
+    ],
+    "verdict_counts": {
+      "court_or_enforcement_verified": 3,
+      "audit_contradicted": 7,
+      "primary_data_discrepancy": 5,
+      "contextual_comparison": 1
+    },
+    "ngo_990_revenue_screened_usd": 994373206,
+    "ngo_990_govt_grants_usd": 325606717
+  },
+  "pension_spiking_retired_annuitants": {
+    "aggregation_policy": "non_additive",
+    "non_additive_warning": "Each table below reports a distinct, typed measure (agency non-compliance rates, audited clawback demands, criminal charges, attempted fraud demands, annual pension-spike deltas, and 30-year actuarial projections). NEVER sum values across different measure_type categories.",
+    "calpers_oas_67_agency_special_comp_findings": {
+      "source": "CalPERS OAS Special Compensation Review (May 2017, Job Nos. P16-002 & 2SP16)",
+      "url": "https://www.calpers.ca.gov/sites/default/files/spf/docs/forms-publications/public-agency-special-compensation-review.pdf",
+      "agencies_reviewed": 67,
+      "categories": [
+        {
+          "finding_type": "Bonus",
+          "agencies_with_finding": 18,
+          "share_pct": 26.87
+        },
+        {
+          "finding_type": "Holiday Pay",
+          "agencies_with_finding": 13,
+          "share_pct": 19.4
+        },
+        {
+          "finding_type": "Off-Salary-Schedule Pay",
+          "agencies_with_finding": 10,
+          "share_pct": 14.93
+        },
+        {
+          "finding_type": "Unknown / Unclassified",
+          "agencies_with_finding": 10,
+          "share_pct": 14.93
+        },
+        {
+          "finding_type": "Longevity Pay",
+          "agencies_with_finding": 7,
+          "share_pct": 10.45
+        },
+        {
+          "finding_type": "Temporary Upgrade Pay",
+          "agencies_with_finding": 5,
+          "share_pct": 7.46
+        },
+        {
+          "finding_type": "State - Pensionable Compensation",
+          "agencies_with_finding": 3,
+          "share_pct": 4.48
+        }
+      ]
+    },
+    "typed_case_benchmarks_non_additive": [
+      {
+        "case_ref": "Broadmoor PPD — David Parenti",
+        "measure_type": "audited_unlawful_benefit_demand_usd",
+        "value_usd": 1800000,
+        "annual_pension_spike_delta_usd": 59292,
+        "detection_lag_years": 5.0,
+        "legal_classification": "CalPERS OAS Clawback Demand (Criminal SOL Lapsed)"
+      },
+      {
+        "case_ref": "Broadmoor PPD — Gregory Love",
+        "measure_type": "charged_criminal_pension_theft_usd",
+        "value_usd": 700000,
+        "annual_pension_spike_delta_usd": null,
+        "detection_lag_years": 12.0,
+        "legal_classification": "Felony Grand Theft Charges (PC § 487, 4 Counts)"
+      },
+      {
+        "case_ref": "LA Works (ESGVHSC) — Retired-Annuitant CEO",
+        "measure_type": "unpaid_agency_calpers_bill_usd",
+        "value_usd": 406027,
+        "annual_pension_spike_delta_usd": null,
+        "detection_lag_years": 11.5,
+        "legal_classification": "CalPERS Board ALJ Mandatory Reinstatement & Repayment Order"
+      },
+      {
+        "case_ref": "CHP East Los Angeles Station (54 Officers)",
+        "measure_type": "charged_criminal_overtime_fraud_usd",
+        "value_usd": 226556,
+        "internal_probe_estimate_usd": 360000,
+        "detection_lag_years": 2.3,
+        "legal_classification": "302 Felony Counts (48+ Diverted to Misdemeanor Upon Restitution)"
+      },
+      {
+        "case_ref": "City of Santa Ana — Gerry Serrano",
+        "measure_type": "disallowed_annual_union_release_pay_surge_usd",
+        "value_usd": 123000,
+        "baseline_pay_usd": 167000,
+        "spiked_pay_usd": 290000,
+        "legal_classification": "CalPERS Disallowance Affirmed (Cal. Ct. App. C098392, Feb. 2025)"
+      },
+      {
+        "case_ref": "CDCR Ex-Officer John & Cynthia Smiley",
+        "measure_type": "attempted_disability_wc_fraud_demand_usd",
+        "value_usd": 4271000,
+        "attempted_tax_free_annual_pension_usd": 36024,
+        "legal_classification": "Felony Conviction Affirmed (People v. Smiley, C081566, June 2020)"
+      },
+      {
+        "case_ref": "CCCERA / Moraga-Orinda Fire — Peter Nowicki",
+        "measure_type": "pre_pepra_monthly_pension_clawback_reversed_usd",
+        "value_usd": 5780,
+        "original_monthly_pension_usd": 20448,
+        "cccera_reduced_monthly_pension_usd": 14668,
+        "legal_classification": "Lawful Pre-2013 Spiking — Clawback Reversed (67 Cal. App. 5th 736, Aug. 2021)"
+      },
+      {
+        "case_ref": "PEPRA Statewide / CalPERS Airtime Repeal",
+        "measure_type": "actuarial_30yr_savings_projection_usd",
+        "value_low_usd": 29000000000,
+        "value_high_usd": 38000000000,
+        "legal_classification": "Upheld by CA Supreme Court (Cal Fire Local 2881, 2019; Alameda, 2020)"
+      }
+    ],
+    "calpers_rac_2024_2026_backlog_samples": [
+      {
+        "source": "CalPERS RAC Item 4c Attachment 1 (Sept. 2024)",
+        "finding": "School employer reported part-time/academic-year payrates instead of 260-day full-time payrates",
+        "members_requiring_correction": 6500
+      },
+      {
+        "source": "CalPERS RAC Item 4c Attachment 1 (Sept. 2024)",
+        "finding": "Public employer embedded longevity pay ($369.13), POST pay ($738.25), and uniform allowance ($80) inside base monthly payrate",
+        "members_requiring_correction": 3909
+      },
+      {
+        "source": "CalPERS RAC Item 4c Attachment 1 (Sept. 2024)",
+        "finding": "Public employer embedded 1% post-employment health and 11.5% longevity pay inside base payrate",
+        "transaction_lines_requiring_correction": 28800
+      },
+      {
+        "source": "CalPERS RAC Item 4c Attachment 1 (June 2026)",
+        "finding": "Retired annuitant paid $82.06/hr (Police Sergeant rate) for Police Programs Analyst duties ($54.66–$66.41/hr max)",
+        "overpayment_rate_per_hour_above_max_usd": 15.65
+      }
+    ]
+  },
+  "methodology_and_ethics_disclaimer": {
+    "methodology": "All 6 Wave 15 forensic discoveries and 39 new statement cross-checks are deterministically validated, normalized, and assertion-checked in `scripts/forensic_wave15_six_track_audit.py` directly from `research/wave15_*.json`. Every statement check pairs a dated verbatim public claim (claim_source_url) against a primary government, court, regulatory, IRS Form 990, or audit record (contradiction_source_url).",
+    "non_additive_and_scope_note": "aggregation_policy=non_additive: IRS 990 Schedule L ($6.16M) and Schedule R ($603.65M) flows, lawful Form 625 lobbying receipts ($631M+), impaired conduit JPA municipal bond par ($3.12B), IT contract ceilings/multipliers (1.60x–11.33x), NGO 990 revenue screened ($994.37M), civil/administrative fines, criminal restitution, and 30-year actuarial pension projections measure distinct fiscal categories and are strictly non-additive.",
+    "ethics_and_non_partisan_notice": "Revolving-door and public-official checks span bipartisan administrations and legislative alumni. Civil no-admission settlements (FCA, CPUC, SEC, FPPC) are explicitly labeled as such and never classified as confirmed criminal fraud."
+  }
+}

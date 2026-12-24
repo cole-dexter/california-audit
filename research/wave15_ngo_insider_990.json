@@ -1,0 +1,760 @@
+{
+  "metadata": {
+    "hunter": "ngo-990-insider-15",
+    "wave": 15,
+    "date": "2026-12-24",
+    "track": "Wave 15 Track 1 \u2014 Nonprofit Insider Self-Dealing & Related-Party 990 Scan",
+    "summary": "Programmatic scan of 59 live IRS TEOS Form 990 XML filings (TY 2023\u20132025, zero EIN overlap with the 39 existing dataset EINs) covering taxpayer-funded California behavioral-health, homelessness, affordable housing, fiscal-sponsorship, and workforce nonprofits. Identifies $6,162,640 in single-year Schedule L Part IV insider transactions across 5 nonprofits (led by Tarzana Treatment Centers' $3,618,970 in board-controlled LLC/LP leases and AltaMed's $2,032,628 in executive-family payments), plus hundreds of millions in Schedule R Part V affiliate transfers, multi-affiliate Part VII compensation splits, and Part VI governance blind spots.",
+    "methodology": "Direct XML parsing of official IRS Tax Exempt Organization Search (TEOS) bulk Form 990 XMLs (2025 & 2026 release batches) cross-matched against ProPublica Nonprofit Explorer multi-year financials, California HCD/DHCS/county grant announcements, and verbatim public claims on official nonprofit websites.",
+    "non_additive_policy": "All headline figures are strictly homogeneous single-schedule primary-record totals (Schedule L Part IV or Schedule R Part V for a single tax year). Revenue, assets, executive compensation, Schedule L transactions, and Schedule R transfers are never summed across categories or characterized as proven fraud."
+  },
+  "new_cases": [
+    {
+      "id": "case-w15-ngo-01",
+      "title": "Tarzana Treatment Centers: $3.62M Single-Year Schedule L Insider Leases to 6 Board-Controlled LLCs/LPs Alongside $170.9M Grants & Contracts Revenue",
+      "short_title": "Tarzana Treatment Centers Insider Leases",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Disclosed Schedule L Insider Real-Estate Concentration & High Executive Pay (Uncharged)",
+      "agency": "California Department of Health Care Services (DHCS) / LA County DPH-SAPC (Tarzana Treatment Centers, Inc., EIN 94-2219349)",
+      "amount_low_usd": 3618970,
+      "amount_high_usd": 3618970,
+      "amount_display": "$3.62M",
+      "amount_basis": "Single-year FY2024 (TY 2023, ended 2024-06-30) IRS Form 990 Schedule L Part IV disclosed insider property lease payments ($3,618,970 across 6 board-controlled entities/officers, representing board members' fractional share of rent and property taxes paid). Strictly homogeneous Schedule L Part IV total; excludes $170.94M grants/contracts revenue and $2.81M top-two officer pay.",
+      "original_estimate_usd": null,
+      "recovered_usd": 0,
+      "timeframe": "FY 2021\u2013FY 2024 (TY 2023 Form 990 XML filed 2025)",
+      "era": "2018\u20132026",
+      "region": "Los Angeles County (Tarzana, Reseda, Lancaster / Antelope Valley)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Amount reflects solely IRS Form 990 Schedule L Part IV disclosed insider lease payments; does not include private insurer billings or non-insider vendor payments.",
+      "overlap_note": "Zero overlap with existing dataset EINs. Tarzana Treatment Centers (EIN 94-2219349) is newly audited in Wave 15.",
+      "source_dossier": "research/wave15_ngo_insider_990.json",
+      "summary": "Tarzana Treatment Centers, Inc. (EIN 94-2219349), one of California's largest nonprofit Drug Medi-Cal and behavioral-health contractors ($181,548,768 total revenue in FY2024, of which $170,941,812 or 94.2% came from Grants & Contracts including a $9.83M DHCS BHCIP facility grant), disclosed $3,618,970 in single-year Schedule L Part IV property leases paid to six board-member-controlled real-estate entities and President/CEO Albert Senella personally. The filing notes these figures reflect only the board members' fractional ownership share of rent and property taxes paid, while Part VII reports $1,842,868 in compensation for CEO Albert Senella and $967,097 for CFO Silvia Cadena. TTC discloses that independent board members approved the leases at appraised fair market value; no regulatory violation or enforcement action is alleged.",
+      "where_money_went": "FY2024 (TY 2023) Form 990 Schedule L Part IV discloses six insider leases: (1) Tenth St West Property LP ($1,250,807), (2) Reseda Medical Center LLC ($808,924), (3) Yolanda Equity Partners LLC ($653,595), (4) Baird Enterprises LLC ($624,028), (5) Lancaster Health Center LLC ($245,616), and (6) A. Senella personally ($36,000) \u2014 all flagged 'DIRECTOR-OWNERSHIP CONTROLLED BY BOARD MEMBERS.' Separately, Part VII reports $1,842,868 for President/CEO Albert Senella and $967,097 for CFO Silvia Cadena ($2,809,965 combined for two officers).",
+      "oversight_findings": "Programmatic IRS TEOS XML audit (Object ID 202501089349300500, Batch 2025_TEOS_XML_04A) verified Part VI Line 2 ('FamilyOrBusinessRlnInd = 1') and six concurrent Schedule L Part IV real-estate leases totaling $3,618,970 (board-member fractional share only) as TTC's taxpayer-backed revenue rose 72.7% from $105.14M (FY2021) to $181.55M (FY2024). While lawful when approved at fair market value by disinterested directors, multi-million-dollar insider real-estate leasing at a 94.2% grant/contract-funded Medi-Cal provider creates a major structural governance risk warranting independent DHCS/LA County SAPC lease-rate verification.",
+      "agency_response": "In Schedule L Part IV, TTC attests that all six properties were rented 'at fair market value as determined by independent appraiser and approved by independent members of the TTC Board of Directors.'",
+      "reforms_status": "No public DHCS, LA County SAPC, or OAG audit of TTC's related-party lease portfolio has been published.",
+      "sources": [
+        {
+          "title": "IRS TEOS Form 990 XML \u2014 Tarzana Treatment Centers Inc. (EIN 94-2219349, TY 2023 / FY Ended 2024-06-30, Object ID 202501089349300500)",
+          "url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_04A.zip",
+          "publisher": "Internal Revenue Service (TEOS)",
+          "date": "2025-04-18"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer \u2014 Tarzana Treatment Centers Inc. (EIN 94-2219349)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/942219349",
+          "publisher": "ProPublica",
+          "date": "2026-12-24"
+        },
+        {
+          "title": "Tarzana Treatment Centers, Inc. Receives $9.8 Million Dollar DHCS Grant to Build Antelope Valley Treatment Facility",
+          "url": "https://www.tarzanatc.org/tarzana-treatment-centers-inc-receives-9-8-million-dollar-dhcs-grant-to-build-antelope-valley-treatment-facility/",
+          "publisher": "Tarzana Treatment Centers, Inc.",
+          "date": "2022-07-07"
+        }
+      ]
+    },
+    {
+      "id": "case-w15-ngo-02",
+      "title": "AltaMed Health Services Corporation: $2.03M TY 2025 Schedule L Executive-Family Payments, $2.31M CEO Pay & $388.95M Affiliate Transfers",
+      "short_title": "AltaMed Insider Family Pay & Affiliate Web",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Disclosed Schedule L Executive-Family Compensation & August 2026 IRS Whistleblower Complaint (Uncharged)",
+      "agency": "California DHCS (Medi-Cal) / HRSA (AltaMed Health Services Corporation, EIN 95-2810095)",
+      "amount_low_usd": 2032628,
+      "amount_high_usd": 2032628,
+      "amount_display": "$2.03M",
+      "amount_basis": "Single-year TY 2025 (ended 2025-12-31) IRS Form 990 Schedule L Part IV disclosed compensation and consulting payments to 6 immediate family members of top AltaMed executives ($2,032,628). Strictly homogeneous Schedule L Part IV total; excludes CEO Castulo De La Rocha's $2,314,603 Part VII compensation and $388,950,752 in separate Schedule R Part V affiliate transfers.",
+      "original_estimate_usd": null,
+      "recovered_usd": 0,
+      "timeframe": "TY 2021\u2013TY 2025 (TY 2025 Form 990 XML filed Nov. 2026)",
+      "era": "2018\u20132026",
+      "region": "Los Angeles & Orange Counties (Commerce HQ)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Amount reflects strictly IRS Form 990 Schedule L Part IV disclosed insider family compensation/consulting payments.",
+      "overlap_note": "Zero overlap with existing dataset EINs. AltaMed Health Services Corporation (EIN 95-2810095) is newly audited in Wave 15.",
+      "source_dossier": "research/wave15_ngo_insider_990.json",
+      "summary": "AltaMed Health Services Corporation (EIN 95-2810095), California's largest Federally Qualified Health Center ($1,873,764,110 total revenue and $31,740,802 direct government grants in TY 2025, plus major Medi-Cal reimbursements), disclosed $2,032,628 in TY 2025 Schedule L Part IV payments to six immediate family members of its top three executives \u2014 including three children of President & CEO Castulo De La Rocha totaling $1,222,902. Concurrently, CEO De La Rocha's Part VII compensation rose 20.2% year-over-year from $1,925,688 (TY 2024) to $2,314,603 (TY 2025), while Schedule R Part V disclosed $388,950,752 in related-party transfers \u2014 led by $370,074,872 to taxable managed-care affiliate AltaMed Health Network Inc. (EIN 46-0635843) and a $3,500,000 loan to taxable real-estate holding company AltaMed Holdings Inc. (EIN 84-2867692). In August 2026, LA Material reported an IRS whistleblower complaint scrutinizing AltaMed's multi-million-dollar payments to the CEO's family. No IRS enforcement determination or wrongdoing finding has been issued.",
+      "where_money_went": "TY 2025 Form 990 Schedule L Part IV itemizes six insider family payments totaling $2,032,628: (1) Marco De La Rocha, son of CEO Castulo De La Rocha ($795,797 employee comp), (2) Sherrill Brown, spouse of SVP/COO Efrain Talamantes ($493,856 employee comp), (3) Milan De La Rocha, son of CEO ($379,707 employee comp), (4) Yndra Garcia, daughter of EVP/CAO Zoila Escobar ($186,373 employee comp), (5) Dario Garcia, son of EVP/CAO Zoila Escobar ($129,497 employee comp), and (6) Alexis De La Rocha, daughter of CEO ($47,398 consulting services). Separately, Schedule R Part V records $388,950,752 in affiliate transfers across 12 lines, including $359,454,211 (Type L) and $10,620,661 (Type Q) with taxable AltaMed Health Network Inc., $3,500,000 (Type D loan) to taxable AltaMed Holdings Inc., and $4,366,117 (Type Q) with Omnicare Medical Group Inc.",
+      "oversight_findings": "Direct parsing of AltaMed's newly filed TY 2025 IRS Form 990 XML (Object ID 202633219349300903, Batch 2026_TEOS_XML_11C) updates prior FY2024 reporting and reveals that CEO compensation jumped +20.2% to $2,314,603 in TY 2025 (bringing the De La Rocha family's combined single-year take to $3,537,505) while four taxable/for-profit managed-care and real-estate affiliates plus a 501(c)(4) Action Fund and 527 State PAC operate inside AltaMed's Schedule R perimeter.",
+      "agency_response": "In Schedule O (Part VI Line 15a), AltaMed states its CEO compensation process is designed to qualify for the IRS 'rebuttable presumption of reasonableness' and requires annual conflict-of-interest disclosures under Line 12c.",
+      "reforms_status": "Subject of an August 2026 IRS complaint reported by LA Material; no public IRS or California OAG enforcement action has been announced.",
+      "sources": [
+        {
+          "title": "IRS TEOS Form 990 XML \u2014 AltaMed Health Services Corporation (EIN 95-2810095, TY 2025, Object ID 202633219349300903)",
+          "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11C.zip",
+          "publisher": "Internal Revenue Service (TEOS)",
+          "date": "2026-11-17"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer \u2014 AltaMed Health Services Corp. (EIN 95-2810095)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/952810095",
+          "publisher": "ProPublica",
+          "date": "2026-12-24"
+        },
+        {
+          "title": "AltaMed, L.A. Nonprofit, Pays Millions to One Family: IRS Complaint",
+          "url": "https://lamaterial.com/p/altamed-ceo-family-irs-complaint",
+          "publisher": "LA Material",
+          "date": "2026-08-20"
+        }
+      ]
+    },
+    {
+      "id": "case-w15-ngo-03",
+      "title": "National Community Renaissance (National CORE): $103.15M Unitemized Schedule R Affiliate Flows, 14 Split-Pay Executives & No Pre-Filing Board 990 Review",
+      "short_title": "National CORE $103M Affiliate Web & Governance Gap",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Opaque 131-Entity Schedule R Web, Multi-Affiliate Pay Splits & Part VI Governance Gap (Uncharged)",
+      "agency": "California HCD (Prop 1 Homekey+ / Super NOFA) / LACDA (National Community Renaissance of California, EIN 33-0521215)",
+      "amount_low_usd": 103147758,
+      "amount_high_usd": 103147758,
+      "amount_display": "$103.15M",
+      "amount_basis": "Single-year TY 2025 (ended 2025-12-31) IRS Form 990 Schedule R Part V related-party transactions ($77,583,296 Type D loans/advances + $25,564,462 Type O reimbursements = $103,147,758). Strictly homogeneous Schedule R Part V total; excludes $23.6M in May 2026 Prop 1 Homekey+ awards and $81.11M in separate parent entity (EIN 20-8433042) TY 2024 Schedule R flows.",
+      "original_estimate_usd": null,
+      "recovered_usd": 0,
+      "timeframe": "TY 2024\u20132026 (TY 2025 Form 990 XML filed Nov. 2026; Homekey+ awards May 2026)",
+      "era": "2018\u20132026",
+      "region": "Southern California (Rancho Cucamonga HQ; Los Angeles & Cudahy Homekey+ Sites)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Amount reflects strictly IRS Form 990 Schedule R Part V disclosed related-party loan and reimbursement transactions.",
+      "overlap_note": "Zero overlap with existing dataset EINs. National Community Renaissance of California (EIN 33-0521215) and National Community Renaissance (EIN 20-8433042) are newly audited in Wave 15.",
+      "source_dossier": "research/wave15_ngo_insider_990.json",
+      "summary": "National Community Renaissance of California (National CORE, EIN 33-0521215), a major recipient of California Project Homekey and Proposition 1 Homekey+ funds (awarded $15.6M in LA for Huntington Villas and nearly $8M in Cudahy for Amanda Villas on May 12, 2026), reported a 78.9% single-year revenue surge from $71.98M (TY 2024) to $128,746,728 (TY 2025) \u2014 led by $56,726,513 in management/developer fees and $28,641,842 in pass-through entity income. Its TY 2025 Form 990 Schedule R Part V reports $103,147,758 in related-party loans ($77.58M) and reimbursements ($25.56M) across a 131-entity affiliate web (9 exempt orgs, 91 partnerships, 31 corporations) without itemizing individual counterparty names (listing only 'SEE FORM 990 SCHEDULE R PART II & III'). Simultaneously, 14 executives split compensation across related affiliates (led by EVP/General Counsel Robert Diaz at $597,623), and National CORE checked 'No' on Form 990 Part VI Line 11a \u2014 indicating the return was not provided to the governing board before filing. No illegality is alleged.",
+      "where_money_went": "TY 2025 Form 990 Schedule R Part V records $77,583,296 in Type D (loans/loan guarantees) and $25,564,462 in Type O (reimbursements paid) across 131 related entities without entity-level line-item breakdown. Part VII discloses 14 executives with split compensation across related orgs, led by EVP/General Counsel Robert Diaz ($325,217 org + $258,656 related + $13,750 other = $597,623), SVP Construction Christopher Killian ($370,142), SVP Planning Alexa Washburn ($355,135), SVP Property Mgmt Courtney Richard ($304,981), and President Michael Ruane ($292,643). Meanwhile, affiliated parent National Community Renaissance (EIN 20-8433042) reported only $5,418 in TY 2024 revenue yet routed $81,105,722 in Schedule R Type O/S affiliate flows and also checked 'No' on Part VI Line 11a.",
+      "oversight_findings": "Cross-matching HCD's May 12, 2026 Prop 1 Homekey+ awards ($23.6M combined to LA/Cudahy partnerships with National CORE) against National CORE's TY 2025 Form 990 XML (Object ID 202633179349315778, Batch 2026_TEOS_XML_11A) exposes a three-part transparency gap: (1) $103.15M in lump-sum unitemized Schedule R Part V transfers across 131 entities, (2) 14 executives splitting compensation across affiliates, and (3) 'Form990ProvidedToGvrnBodyInd = 0' on both the operating entity (33-0521215) and parent (20-8433042).",
+      "agency_response": "In Schedule O, National CORE states that officers devote approximately 20\u201330 hours/week to NCRC and 10\u201320 hours/week to related organizations, and that governing documents and conflict-of-interest policies are available upon request.",
+      "reforms_status": "HCD Prop 1 Homekey+ awards continue to be disbursed without requiring entity-level Schedule R Part V itemization or pre-filing board 990 review.",
+      "sources": [
+        {
+          "title": "IRS TEOS Form 990 XML \u2014 National Community Renaissance of California (EIN 33-0521215, TY 2025, Object ID 202633179349315778)",
+          "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11A.zip",
+          "publisher": "Internal Revenue Service (TEOS)",
+          "date": "2026-11-13"
+        },
+        {
+          "title": "Governor Newsom Delivers $111 Million in Voter-Approved Prop 1 Funding (Homekey+ Awards to National CORE in LA & Cudahy)",
+          "url": "https://www.hcd.ca.gov/about-hcd/newsroom/hkplus-0526",
+          "publisher": "California Department of Housing and Community Development (HCD)",
+          "date": "2026-05-12"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer \u2014 National Community Renaissance of California (EIN 33-0521215)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/330521215",
+          "publisher": "ProPublica",
+          "date": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "case-w15-ngo-04",
+      "title": "Tides Center: $47.76M Schedule R Affiliate Flows, 4 Years of '$0' Direct Officer Pay & No Board 990/Comp Review Amid $42.15M Government Funding",
+      "short_title": "Tides Center Affiliate Fee & Zero-Direct-Pay Structure",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Multi-Affiliate Executive Pay Offloading & Part VI Governance Gaps on Taxpayer-Funded Fiscal Sponsor (Uncharged)",
+      "agency": "California State & Local Government Grantors (Tides Center, EIN 94-3213100)",
+      "amount_low_usd": 47757893,
+      "amount_high_usd": 47757893,
+      "amount_display": "$47.76M",
+      "amount_basis": "Single-year TY 2024 (ended 2024-12-31) IRS Form 990 Schedule R Part V related-party transfers ($29,774,450 Type M to Tides Network + $8,949,887 Type C & $8,837,683 Type B with Tides Foundation + $195,873 Type K with Tides Two Rivers Fund = $47,757,893). Strictly homogeneous Schedule R Part V total; excludes $42.15M government grants/contracts.",
+      "original_estimate_usd": null,
+      "recovered_usd": 0,
+      "timeframe": "TY 2021\u2013TY 2024 (TY 2024 Form 990 XML filed Nov. 2025)",
+      "era": "2018\u20132026",
+      "region": "San Francisco City & County (Statewide Fiscal Sponsorship)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Amount reflects strictly IRS Form 990 Schedule R Part V related-party transfers disclosed by Tides Center.",
+      "overlap_note": "Zero overlap with existing dataset EINs. Tides Center (EIN 94-3213100) is newly audited in Wave 15.",
+      "source_dossier": "research/wave15_ngo_insider_990.json",
+      "summary": "San Francisco-based fiscal-sponsorship umbrella Tides Center (EIN 94-3213100), which received $42,145,847 in taxpayer revenue in TY 2024 ($37,810,397 in direct government grants plus $4,335,450 in government contracts out of $265,402,095 total revenue), reported $0 in direct officer compensation for four consecutive tax years (TY 2021\u20132024) on Form 990 Part IX Line 5 and Part VII Column D. Instead, Tides Center transferred $29,774,450 (Type M shared services/management) to related entity Tides Network (EIN 20-3395198) \u2014 plus $17,787,570 in grants/transfers with Tides Foundation and $195,873 with Tides Two Rivers Fund ($47,757,893 total Schedule R flows) \u2014 while Tides Network paid all five top executives $2,148,385 combined (CEO Janiece Evans-Page $861,260; CFO James Lum $615,755; Chief Legal Officer Suneela Jain $501,540). Tides Center's TY 2024 Form 990 also checks 'No' on Part VI Line 11a (Form 990 not provided to governing body before filing) and 'No' on Part VI Lines 15a/15b (no independent CEO/officer comp review by Tides Center's board), while disclosing 10 overlapping directors with Tides Network. This cost-sharing structure is lawful and disclosed on Schedule O, but obscures executive overhead for public grantmakers reviewing single-entity filings.",
+      "where_money_went": "TY 2024 Form 990 Schedule R Part V records $47,757,893 in affiliate transactions: (1) $29,774,450 (Type M \u2014 performance of services/facilities) to Tides Network (EIN 20-3395198), (2) $8,949,887 (Type C) and $8,837,683 (Type B) with Tides Foundation (EIN 51-0198509), and (3) $195,873 (Type K) with Tides Two Rivers Fund (EIN 20-1588459). Part VII Column E/F reports $2,148,385 in related-organization compensation for five officers (all $0 from Tides Center directly).",
+      "oversight_findings": "Programmatic XML verification of Tides Center's TY 2024 Form 990 (Object ID 202513189349304201, Batch 2025_TEOS_XML_11A) confirms three concurrent Part VI governance red flags on an organization administering $42.15M/year in public grants/contracts: 'Form990ProvidedToGvrnBodyInd = 0', 'CompensationProcessCEOInd = 0', 'CompensationProcessOtherInd = 0', and 'FamilyOrBusinessRlnInd = 1' (10 shared board members with Tides Network).",
+      "agency_response": "In Schedule O (Part VI Line 15), Tides Center discloses that 'the CEO, officers, and key employees of the organization are all compensated by Tides Network, a related organization and such persons' legal employer' under a cost-sharing arrangement.",
+      "reforms_status": "Standard fiscal-sponsorship cost-sharing arrangement; California grantmaking agencies do not currently require consolidated multi-affiliate Form 990 executive-pay disclosures.",
+      "sources": [
+        {
+          "title": "IRS TEOS Form 990 XML \u2014 Tides Center (EIN 94-3213100, TY 2024, Object ID 202513189349304201)",
+          "url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11A.zip",
+          "publisher": "Internal Revenue Service (TEOS)",
+          "date": "2025-11-14"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer \u2014 Tides Center (EIN 94-3213100)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/943213100",
+          "publisher": "ProPublica",
+          "date": "2026-12-24"
+        },
+        {
+          "title": "Fiscal Sponsorship for Equity & Justice \u2014 Tides Foundation / Tides Center",
+          "url": "https://www.tides.org/what-we-do/fiscal-sponsorship/",
+          "publisher": "Tides",
+          "date": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "case-w15-ngo-05",
+      "title": "Goodwill Industries of Southern California: $59.77M Schedule R Affiliate Transfer, $350K Director-Trust Property Lease & Split Executive Pay",
+      "short_title": "Goodwill SoCal Affiliate Transfer & Insider Lease",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Disclosed Schedule L Director-Trust Lease, Split Related-Org Pay & $59.77M Affiliate Flow (Uncharged)",
+      "agency": "California County Workforce Boards / San Bernardino County CalFresh E&T (Goodwill Industries of Southern California, EIN 95-1641441)",
+      "amount_low_usd": 59773263,
+      "amount_high_usd": 59773263,
+      "amount_display": "$59.77M",
+      "amount_basis": "Single-year TY 2024 (ended 2024-12-31) IRS Form 990 Schedule R Part V single-line Type M transfer to affiliate Goodwill Retail Services ($59,773,263). Strictly homogeneous Schedule R Part V figure; does NOT add the separate $350,346 Schedule L Part IV insider property lease to Takeda Family Trust or $10.90M government grants.",
+      "original_estimate_usd": null,
+      "recovered_usd": 0,
+      "timeframe": "TY 2024 (Form 990 XML filed Oct. 2025; San Bernardino workforce contract Oct. 2024)",
+      "era": "2018\u20132026",
+      "region": "Southern California (Los Angeles, San Bernardino & Riverside Counties)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Amount reflects strictly IRS Form 990 Schedule R Part V affiliate transfer; separate Schedule L insider lease ($350,346) is reported non-additively.",
+      "overlap_note": "Zero overlap with existing dataset EINs. Goodwill Industries of Southern California (EIN 95-1641441) is newly audited in Wave 15.",
+      "source_dossier": "research/wave15_ngo_insider_990.json",
+      "summary": "Goodwill Industries of Southern California (EIN 95-1641441), a major Southern California workforce-development contractor receiving $10,895,632 in government grants in TY 2024 (including a $1.75M San Bernardino County CalFresh Employment & Training contract approved Oct. 22, 2024, alongside $280,729,026 total revenue), disclosed three overlapping related-party structures in its TY 2024 Form 990: (1) a $59,773,263 Schedule R Part V Type M transfer to affiliated 501(c)(3) Goodwill Retail Services (EIN 45-1544299), (2) a $350,346 Schedule L Part IV property lease paid to Takeda Family Trust, an entity more than 35% owned by sitting board director Terry Takeda, and (3) multi-affiliate Part VII compensation splits for EVP & COO Craig Levra ($571,604 total: $268,143 org + $268,143 related + $35,318 other) and CHRO Elizabeth Schwalbach ($382,482 total: $267,195 org + $66,799 related + $48,488 other), alongside CEO J. Patrick McClenahan ($736,464). All transactions are lawfully disclosed on Form 990; no enforcement violation is alleged.",
+      "where_money_went": "TY 2024 Form 990 Schedule R Part V records $59,773,263 (Type M \u2014 performance of services/facilities) transferred to Goodwill Retail Services (EIN 45-1544299). Separately, Schedule L Part IV records $350,346 paid to Takeda Family Trust ('ENTITY MORE THAN 35% OWNED BY TERRY TAKEDA, DIRECTOR') for 'RENTAL OF PROPERTY.' Separately, Part VII reports $1,987,922 in direct officer comp plus $334,942 in related-organization comp split across COO Craig Levra ($268,143 related) and CHRO Elizabeth Schwalbach ($66,799 related).",
+      "oversight_findings": "Programmatic XML audit of Goodwill SoCal's TY 2024 Form 990 (Object ID 202522789349300407, Batch 2025_TEOS_XML_10A) reveals previously unreported Schedule L director-owned property leasing ($350,346) alongside a $59.77M single-line Schedule R affiliate transfer and 50/50 split executive payroll, even as the organization operated at a -$4.32M operating deficit ($280.73M rev vs. $285.05M exp) while administering county workforce grants.",
+      "agency_response": "Goodwill SoCal discloses its conflict-of-interest compliance policy on Schedule O (Part VI Line 12c) and posts its financial statements and Form 990 publicly per Line 19.",
+      "reforms_status": "Lawfully disclosed on IRS Form 990; no public county workforce-board audit of related-party retail/lease allocations has been published.",
+      "sources": [
+        {
+          "title": "IRS TEOS Form 990 XML \u2014 Goodwill Industries of Southern California (EIN 95-1641441, TY 2024, Object ID 202522789349300407)",
+          "url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_10A.zip",
+          "publisher": "Internal Revenue Service (TEOS)",
+          "date": "2025-10-05"
+        },
+        {
+          "title": "San Bernardino County Board Actions \u2014 $1.75M CalFresh Employment & Training Contract with Goodwill Industries of Southern California",
+          "url": "https://main.sbcounty.gov/2024/10/23/board-actions-oct-22/",
+          "publisher": "San Bernardino County",
+          "date": "2024-10-23"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer \u2014 Goodwill Industries of Southern California (EIN 95-1641441)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/951641441",
+          "publisher": "ProPublica",
+          "date": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "case-w15-ngo-06",
+      "title": "Coalition for Responsible Community Development (CRCD): $4.02M Schedule R Loans to For-Profit Affiliate & Related CEO/Treasurer Governance on 67.8% Taxpayer-Funded NGO",
+      "short_title": "CRCD For-Profit Affiliate Loans & Family Governance",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Disclosed Family Officer Governance & $3.97M Schedule R Loans to For-Profit/LLC Affiliates (Uncharged)",
+      "agency": "HUD / LAHSA / City & County of Los Angeles (Coalition for Responsible Community Development, EIN 20-2445113)",
+      "amount_low_usd": 4018976,
+      "amount_high_usd": 4018976,
+      "amount_display": "$4.02M",
+      "amount_basis": "Single-year TY 2025 (ended 2025-12-31) IRS Form 990 Schedule R Part V related-party transactions ($3,401,101 Type D loans + $45,000 Type A to taxable CRCD Enterprises Inc. + $572,875 Type D loans to CRCD Partners LLC = $4,018,976). Strictly homogeneous Schedule R Part V total; excludes $30.88M direct government grants.",
+      "original_estimate_usd": null,
+      "recovered_usd": 0,
+      "timeframe": "TY 2021\u2013TY 2025 (TY 2025 Form 990 XML filed Nov. 2026)",
+      "era": "2018\u20132026",
+      "region": "Los Angeles County (South Los Angeles / Vernon-Central)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Amount reflects strictly IRS Form 990 Schedule R Part V related-party loans and transfers.",
+      "overlap_note": "Zero overlap with existing dataset EINs. Coalition for Responsible Community Development (EIN 20-2445113) is newly audited in Wave 15.",
+      "source_dossier": "research/wave15_ngo_insider_990.json",
+      "summary": "Coalition for Responsible Community Development (CRCD, EIN 20-2445113), a South Los Angeles supportive-housing and youth-workforce nonprofit that grew 119.8% from $20.71M (TY 2021) to $45,521,759 in TY 2025 \u2014 with $30,879,605 (67.8%) coming from direct government grants \u2014 disclosed two major governance and related-party structures in its TY 2025 Form 990: (1) Schedule O (Part VI Section A Line 2) discloses that President & CEO Mark Wilson ($423,773 Part VII compensation) and board Treasurer/Secretary Bryan Wilson are family relatives (with Marcia Wilson also serving as a board director), and (2) Schedule R Part V discloses $4,018,976 in related-party transfers, including $3,401,101 in Type D loans/loan guarantees (+ $45,000 Type A) to its taxable California for-profit corporation CRCD Enterprises Inc. (EIN 27-5373308) and $572,875 in Type D loans to CRCD Partners LLC. All relationships are disclosed on Form 990; no legal violation is alleged.",
+      "where_money_went": "TY 2025 Form 990 Schedule R Part V reports $4,018,976 across three lines: (1) $3,401,101 (Type D \u2014 loans or loan guarantees) to taxable for-profit CRCD Enterprises Inc. (EIN 27-5373308), (2) $45,000 (Type A) with CRCD Enterprises Inc., and (3) $572,875 (Type D \u2014 loans or loan guarantees) to CRCD Partners LLC. Separately, Part VII reports $423,773 for President & CEO Mark Wilson ($407,941 reportable + $15,832 other) while family member Bryan Wilson serves as unpaid Treasurer/Secretary.",
+      "oversight_findings": "Direct parsing of CRCD's newly filed TY 2025 Form 990 XML (Object ID 202633159349302223, Batch 2026_TEOS_XML_11A) flags the concentration of executive and treasury oversight within related family members (CEO Mark Wilson and Treasurer/Secretary Bryan Wilson) at a 67.8% government-grant-funded nonprofit extending $3.97M in related-party loans to its taxable for-profit subsidiary and affiliated LLC.",
+      "agency_response": "In Schedule O (Part VI Line 12c), CRCD states it monitors and enforces its conflict-of-interest policy by requiring board members and officers to review and sign the policy annually.",
+      "reforms_status": "Lawfully disclosed on IRS Form 990; no public LAHSA or City of LA audit of CRCD's for-profit subsidiary loan portfolio has been published.",
+      "sources": [
+        {
+          "title": "IRS TEOS Form 990 XML \u2014 Coalition for Responsible Community Development (EIN 20-2445113, TY 2025, Object ID 202633159349302223)",
+          "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11A.zip",
+          "publisher": "Internal Revenue Service (TEOS)",
+          "date": "2026-11-11"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer \u2014 Coalition for Responsible Community Development (EIN 20-2445113)",
+          "url": "https://projects.propublica.org/nonprofits/organizations/202445113",
+          "publisher": "ProPublica",
+          "date": "2026-12-24"
+        },
+        {
+          "title": "Executive Leadership \u2014 Coalition for Responsible Community Development (CRCD)",
+          "url": "https://coalitionrcd.org/about/executive-leadership-copy/",
+          "publisher": "CRCD",
+          "date": "2026-12-10"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [],
+  "statement_checks": [
+    {
+      "id": "STMT-W15-NGO-01",
+      "category": "ngo",
+      "speaker_or_org": "Tarzana Treatment Centers, Inc. (TTC)",
+      "role_or_affiliation": "California 501(c)(3) Behavioral Health & Drug Medi-Cal Contractor (EIN 94-2219349)",
+      "party_or_sector": "Nonprofit Behavioral Health / Medi-Cal Contractor",
+      "claim_date": "2022-07-07",
+      "verbatim_claim": "Such a significant grant from the Behavioral Health Continuum Infrastructure and Community of Care Expansion Program will help TTC realize its mission. Indeed, our goal is to provide high-quality, accessible services to underserved populations throughout Los Angeles County.",
+      "claim_context": "Official press release announcing TTC's $9,833,338 California DHCS BHCIP facility grant in Antelope Valley, emphasizing its charitable mission for homeless, low-income, and SUD populations without mentioning board-owned real-estate leasing.",
+      "claim_source_url": "https://www.tarzanatc.org/tarzana-treatment-centers-inc-receives-9-8-million-dollar-dhcs-grant-to-build-antelope-valley-treatment-facility/",
+      "claim_source_title": "Tarzana Treatment Centers, Inc. Receives $9.8 Million Dollar DHCS Grant to Build Antelope Valley Treatment Facility",
+      "contradiction_summary": "While TTC promotes public capital grants and Medi-Cal revenue as dedicated to underserved populations, its sworn FY2024 (TY 2023) Form 990 Schedule L Part IV reveals $3,618,970 in single-year insider property leases paid to six board-member-controlled LLCs/LPs and CEO Albert Senella personally (fractional board share only), alongside $1,842,868 in CEO pay and $967,097 in CFO pay.",
+      "primary_record_evidence": "IRS Form 990 XML (EIN 94-2219349, TY 2023 / FY ended 2024-06-30, Object ID 202501089349300500): Part VIII Line 2a Grants & Contracts = $170,941,812 (94.2% of $181,548,768 revenue); Schedule L Part IV = $3,618,970 across Tenth St West Property LP ($1,250,807), Reseda Medical Center LLC ($808,924), Yolanda Equity Partners LLC ($653,595), Baird Enterprises LLC ($624,028), Lancaster Health Center LLC ($245,616), and A. Senella ($36,000); Part VII CEO Albert Senella = $1,842,868, CFO Silvia Cadena = $967,097.",
+      "contradiction_source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_04A.zip",
+      "contradiction_source_title": "IRS TEOS Form 990 XML \u2014 Tarzana Treatment Centers Inc. (EIN 94-2219349, TY 2023)",
+      "verdict_tier": "contextual_comparison",
+      "dollar_impact_or_gap": "$3,618,970 single-year Schedule L Part IV insider real-estate leases (board fractional share) + $2,809,965 top-two officer pay",
+      "previously_unreported": true,
+      "linked_case_id": "case-w15-ngo-01",
+      "linked_corruption_id": null
+    },
+    {
+      "id": "STMT-W15-NGO-02",
+      "category": "ngo",
+      "speaker_or_org": "AltaMed Health Services Corporation",
+      "role_or_affiliation": "California's Largest 501(c)(3) Federally Qualified Health Center (EIN 95-2810095)",
+      "party_or_sector": "Nonprofit Community Health / Medi-Cal Safety Net",
+      "claim_date": "2026-01-01",
+      "verbatim_claim": "Our Mission is to eliminate disparities in health care access and outcomes by providing superior quality health and human services through an integrated world-class delivery system for Latino, multi-ethnic, and underserved communities in Southern California.",
+      "claim_context": "Official AltaMed Careers / About mission statement framing the $1.87B Medi-Cal safety-net nonprofit around eliminating disparities for underserved Southern California communities.",
+      "claim_source_url": "https://www.careers.altamed.org/about",
+      "claim_source_title": "About \u2014 AltaMed Careers",
+      "contradiction_summary": "AltaMed's newly filed TY 2025 Form 990 Schedule L Part IV discloses $2,032,628 in single-year payments to six immediate family members of top executives (including three children of CEO Castulo De La Rocha totaling $1,222,902), while CEO De La Rocha's pay rose 20.2% to $2,314,603 and $388.95M flowed to related affiliates (led by $370.07M to taxable AltaMed Health Network Inc.) \u2014 triggering an August 2026 IRS whistleblower complaint.",
+      "primary_record_evidence": "IRS Form 990 XML (EIN 95-2810095, TY 2025, Object ID 202633219349300903): Schedule L Part IV = $2,032,628 (Marco De La Rocha $795,797; Sherrill Brown $493,856; Milan De La Rocha $379,707; Yndra Garcia $186,373; Dario Garcia $129,497; Alexis De La Rocha $47,398); Part VII Castulo De La Rocha = $2,314,603 (+20.2% vs. $1,925,688 in TY 2024); Schedule R Part V = $388,950,752 ($370,074,872 with taxable AltaMed Health Network Inc., $3,500,000 loan to taxable AltaMed Holdings Inc.).",
+      "contradiction_source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11C.zip",
+      "contradiction_source_title": "IRS TEOS Form 990 XML \u2014 AltaMed Health Services Corporation (EIN 95-2810095, TY 2025)",
+      "verdict_tier": "contextual_comparison",
+      "dollar_impact_or_gap": "$2,032,628 TY 2025 Schedule L executive-family payments ($3,537,505 combined De La Rocha family single-year take)",
+      "previously_unreported": true,
+      "linked_case_id": "case-w15-ngo-02",
+      "linked_corruption_id": null
+    },
+    {
+      "id": "STMT-W15-NGO-03",
+      "category": "ngo",
+      "speaker_or_org": "National Community Renaissance of California (National CORE)",
+      "role_or_affiliation": "California 501(c)(3) Affordable & Project Homekey+ Housing Developer (EIN 33-0521215)",
+      "party_or_sector": "Nonprofit Affordable Housing / Project Homekey+ Developer",
+      "claim_date": "2026-05-12",
+      "verbatim_claim": "National CORE's Project Homekey sites will be used as transitional housing for the next three to five years and then will be transformed into high-quality, cost-contained affordable housing for low-income families and seniors.",
+      "claim_context": "Official National CORE Project Homekey portfolio page highlighting 'cost-contained affordable housing' as California HCD awarded National CORE partnerships $23.6M in Prop 1 Homekey+ funds in May 2026.",
+      "claim_source_url": "https://nationalcore.org/portfolio/project-homekey/",
+      "claim_source_title": "Project Homekey | National CORE",
+      "contradiction_summary": "While emphasizing cost-contained nonprofit housing delivery for Prop 1 Homekey+ awards, National CORE's TY 2025 Form 990 shows $56.73M in management/developer fee revenue, $103.15M in lump-sum unitemized Schedule R Part V affiliate loans and reimbursements across 131 entities, 14 executives splitting pay across affiliates (up to $597,623), and 'No' on Part VI Line 11a (Form 990 not provided to the governing board prior to filing).",
+      "primary_record_evidence": "IRS Form 990 XML (EIN 33-0521215, TY 2025, Object ID 202633179349315778): Part VIII Management & Developer Fee Revenue = $56,726,513; Schedule R Part V = $103,147,758 ($77,583,296 Type D + $25,564,462 Type O) across 131 related orgs without counterparty itemization; Part VII = 14 executives with split related-org comp (EVP/GC Robert Diaz $597,623); Part VI Line 11a 'Form990ProvidedToGvrnBodyInd = 0'.",
+      "contradiction_source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11A.zip",
+      "contradiction_source_title": "IRS TEOS Form 990 XML \u2014 National Community Renaissance of California (EIN 33-0521215, TY 2025)",
+      "verdict_tier": "primary_data_discrepancy",
+      "dollar_impact_or_gap": "$103,147,758 unitemized Schedule R Part V affiliate transfers + $56.73M developer/management fees with no pre-filing board 990 review",
+      "previously_unreported": true,
+      "linked_case_id": "case-w15-ngo-03",
+      "linked_corruption_id": null
+    },
+    {
+      "id": "STMT-W15-NGO-04",
+      "category": "ngo",
+      "speaker_or_org": "Tides Center",
+      "role_or_affiliation": "San Francisco 501(c)(3) Fiscal Sponsor (EIN 94-3213100)",
+      "party_or_sector": "Nonprofit Fiscal Sponsor / Public Grant Administrator",
+      "claim_date": "2026-01-01",
+      "verbatim_claim": "We offer comprehensive fiscal sponsorship \u2014 including financial, compliance, insurance, governance... Tides Center fees are in line with other fiscal sponsors practicing similar models of fiscal sponsorship.",
+      "claim_context": "Official Tides fiscal sponsorship overview and fee FAQ promoting Tides Center's governance and compliance infrastructure while administering $42.15M in government grants and contracts.",
+      "claim_source_url": "https://www.tides.org/what-we-do/fiscal-sponsorship/",
+      "claim_source_title": "Fiscal Sponsorship for Equity & Justice \u2014 Tides Foundation",
+      "contradiction_summary": "Despite marketing comprehensive governance and compliance, Tides Center's sworn TY 2024 Form 990 checks 'No' on Part VI Line 11a (Form 990 not provided to governing body before filing) and 'No' on Lines 15a/15b (no independent CEO/officer pay review by Tides Center's board), reports $0 direct officer compensation for four straight years (TY 2021\u20132024), and transfers $29.77M (Type M) to related Tides Network \u2014 which shares 10 board members and paid 5 executives $2.15M.",
+      "primary_record_evidence": "IRS Form 990 XML (EIN 94-3213100, TY 2024, Object ID 202513189349304201): Part VIII Gov Grants = $37,810,397 + Gov Contracts = $4,335,450; Part IX Line 5 Officer Comp = $0 (4th consecutive year); Schedule R Part V = $29,774,450 (Type M) to Tides Network + $17,787,570 with Tides Foundation; Part VII Column E/F = $2,148,385 paid by Tides Network (CEO Janiece Evans-Page $861,260); Part VI Line 11a = No, Lines 15a/15b = No, Line 2 = Yes (10 overlapping directors).",
+      "contradiction_source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11A.zip",
+      "contradiction_source_title": "IRS TEOS Form 990 XML \u2014 Tides Center (EIN 94-3213100, TY 2024)",
+      "verdict_tier": "primary_data_discrepancy",
+      "dollar_impact_or_gap": "$29,774,450 Type M management transfer to Tides Network ($47.76M total Schedule R flows) with $0 direct-org officer comp & No on Part VI Lines 11a/15a/15b",
+      "previously_unreported": true,
+      "linked_case_id": "case-w15-ngo-04",
+      "linked_corruption_id": null
+    },
+    {
+      "id": "STMT-W15-NGO-05",
+      "category": "ngo",
+      "speaker_or_org": "Goodwill Industries of Southern California",
+      "role_or_affiliation": "Southern California 501(c)(3) Workforce Development Contractor (EIN 95-1641441)",
+      "party_or_sector": "Nonprofit Workforce Development / Public Contractor",
+      "claim_date": "2025-09-01",
+      "verbatim_claim": "Goodwill Southern California's (GSC) mission is to Transform Lives Through the Power of Work. We provide career education, ... workforce development services are essential to help Opportunity Youth build skills, gain work experience, and access career pathways.",
+      "claim_context": "Official Goodwill SoCal Power of Work employment programs page highlighting workforce development services funded in part by $10.90M in government grants including county CalFresh E&T contracts.",
+      "claim_source_url": "https://powerofwork.goodwillsocal.org/services/",
+      "claim_source_title": "Employment Programs and Services \u2014 Goodwill Southern California",
+      "contradiction_summary": "Goodwill SoCal's TY 2024 Form 990 discloses a $350,346 Schedule L Part IV property lease paid to Takeda Family Trust (>35% owned by sitting board director Terry Takeda), a $59,773,263 Schedule R Part V transfer to affiliate Goodwill Retail Services, and 50/50 multi-affiliate split executive pay for COO Craig Levra ($571,604 total) alongside CEO pay of $736,464 \u2014 even as the organization ran a -$4.32M operating deficit.",
+      "primary_record_evidence": "IRS Form 990 XML (EIN 95-1641441, TY 2024, Object ID 202522789349300407): Gov Grants = $10,895,632; Total Rev = $280,729,026 vs. Total Exp = $285,049,082 (-$4,320,056 deficit); Schedule L Part IV = $350,346 to Takeda Family Trust (entity >35% owned by Director Terry Takeda, rental of property); Schedule R Part V = $59,773,263 (Type M) to Goodwill Retail Services; Part VII = COO Craig Levra $268,143 org + $268,143 related + $35,318 other = $571,604.",
+      "contradiction_source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_10A.zip",
+      "contradiction_source_title": "IRS TEOS Form 990 XML \u2014 Goodwill Industries of Southern California (EIN 95-1641441, TY 2024)",
+      "verdict_tier": "contextual_comparison",
+      "dollar_impact_or_gap": "$350,346 Schedule L director-owned trust lease + $59,773,263 Schedule R affiliate transfer",
+      "previously_unreported": true,
+      "linked_case_id": "case-w15-ngo-05",
+      "linked_corruption_id": null
+    },
+    {
+      "id": "STMT-W15-NGO-06",
+      "category": "ngo",
+      "speaker_or_org": "Coalition for Responsible Community Development (CRCD)",
+      "role_or_affiliation": "South Los Angeles 501(c)(3) Supportive Housing & Workforce Provider (EIN 20-2445113)",
+      "party_or_sector": "Nonprofit Supportive Housing & Youth Workforce Contractor",
+      "claim_date": "2026-12-10",
+      "verbatim_claim": "Since 2005, Mr. Wilson has strategically grown CRCD into an agency running 6 housing complexes, a high school, a YouthSource Center, a WorkSource Center, and its separate social enterprise CRCD Enterprises.",
+      "claim_context": "Official CRCD executive leadership profile highlighting Mark Wilson's growth of CRCD and its 'separate social enterprise CRCD Enterprises' without noting family governance overlap or multi-million-dollar related-party loans.",
+      "claim_source_url": "https://coalitionrcd.org/about/executive-leadership-copy/",
+      "claim_source_title": "Executive Leadership \u2014 Coalition for Responsible Community Development (CRCD)",
+      "contradiction_summary": "While publicly describing CRCD Enterprises as a 'separate social enterprise,' CRCD's newly filed TY 2025 Form 990 reveals that 67.8% taxpayer-funded CRCD ($30.88M gov grants) extended $3,401,101 in Type D loans/guarantees (+ $45,000 Type A) to taxable for-profit CRCD Enterprises Inc. and $572,875 in Type D loans to CRCD Partners LLC ($4.02M total), while CEO Mark Wilson ($423,773 comp) and board Treasurer/Secretary Bryan Wilson are disclosed on Schedule O as family relatives.",
+      "primary_record_evidence": "IRS Form 990 XML (EIN 20-2445113, TY 2025, Object ID 202633159349302223): Gov Grants = $30,879,605 (67.8% of $45,521,759 rev); Part VI Line 2 / Schedule O = 'MR. MARK WILSON, PRESIDENT/CEO, AND MR. BRYAN WILSON, TREASURER/SECRETARY, ARE RELATED.'; Part VII Mark Wilson = $423,773; Schedule R Part IV/V = CRCD Enterprises Inc. (EIN 27-5373308, taxable CA corp) $3,401,101 Type D loans + $45,000 Type A; CRCD Partners LLC $572,875 Type D loans.",
+      "contradiction_source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11A.zip",
+      "contradiction_source_title": "IRS TEOS Form 990 XML \u2014 Coalition for Responsible Community Development (EIN 20-2445113, TY 2025)",
+      "verdict_tier": "contextual_comparison",
+      "dollar_impact_or_gap": "$3,973,976 in Schedule R Type D loans ($4,018,976 total affiliate flows) to for-profit/LLC affiliates under family CEO/Treasurer governance",
+      "previously_unreported": true,
+      "linked_case_id": "case-w15-ngo-06",
+      "linked_corruption_id": null
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "ent-w15-tarzana-treatment-centers",
+      "name": "Tarzana Treatment Centers, Inc. (EIN 94-2219349)",
+      "type": "Nonprofit Behavioral Health Contractor",
+      "role": "Major California Drug Medi-Cal, LA County SAPC & DHCS BHCIP substance-use and behavioral-health provider ($181.55M FY2024 revenue, 94.2% grants/contracts); disclosed $3.62M in single-year Schedule L Part IV insider real-estate leases across 6 board-controlled LLCs/LPs & CEO Albert Senella.",
+      "exposure_spend_note": "$3,618,970 FY2024 (TY 2023) Schedule L Part IV insider property leases (board fractional share); $170.94M grants & contracts revenue; $1.84M CEO & $967K CFO pay.",
+      "political_activity_note": "No direct political spending recorded in dataset; operates 501(c)(3) affiliate TTC Foundation (EIN 84-5113349).",
+      "case_ids": [
+        "case-w15-ngo-01"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-w15-altamed-health-services",
+      "name": "AltaMed Health Services Corporation (EIN 95-2810095)",
+      "type": "Nonprofit Community Health System (FQHC)",
+      "role": "California's largest FQHC ($1.87B TY 2025 revenue, $31.74M direct gov grants + Medi-Cal); disclosed $2.03M in TY 2025 Schedule L Part IV executive-family payments across 6 relatives and $388.95M in Schedule R Part V affiliate transfers (incl. $370.07M to taxable AltaMed Health Network Inc.).",
+      "exposure_spend_note": "$2,032,628 TY 2025 Schedule L Part IV executive-family payments; $2,314,603 CEO comp; $388,950,752 Schedule R Part V affiliate transfers.",
+      "political_activity_note": "Operates related 501(c)(4) AltaMed Action Fund (EIN 46-5650824) and 527 AltaMed State PAC (EIN 47-5260687) per Schedule R Part II.",
+      "case_ids": [
+        "case-w15-ngo-02"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-w15-national-core",
+      "name": "National Community Renaissance of California / National CORE (EIN 33-0521215)",
+      "type": "Nonprofit Affordable Housing Developer",
+      "role": "Major Southern California affordable housing and Prop 1 Homekey+ developer ($128.75M TY 2025 revenue; $23.6M May 2026 Homekey+ awards); operates 131-entity Schedule R affiliate web with $103.15M unitemized related-party flows, 14 split-pay executives, and no pre-filing board Form 990 review.",
+      "exposure_spend_note": "$103,147,758 TY 2025 Schedule R Part V unitemized affiliate loans/reimbursements; $56.73M management/developer fee revenue; $23.6M May 2026 Prop 1 Homekey+ awards.",
+      "political_activity_note": "No direct political spending recorded in dataset; affiliated parent National Community Renaissance (EIN 20-8433042) routed $81.11M in TY 2024 Schedule R flows.",
+      "case_ids": [
+        "case-w15-ngo-03"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-w15-tides-center",
+      "name": "Tides Center (EIN 94-3213100)",
+      "type": "Nonprofit Fiscal Sponsor",
+      "role": "San Francisco-based fiscal sponsorship umbrella ($265.40M TY 2024 revenue; $42.15M government grants/contracts); reported $0 direct officer comp for 4 consecutive years while transferring $29.77M (Type M) to related Tides Network ($47.76M total Schedule R flows) with 10 overlapping directors and No on Part VI Lines 11a/15a/15b.",
+      "exposure_spend_note": "$47,757,893 TY 2024 Schedule R Part V affiliate transfers ($29.77M to Tides Network); $42,145,847 government grants & contracts; $2,148,385 related-org executive pay.",
+      "political_activity_note": "Part of the five-entity Tides ecosystem (Tides Network, Tides Center, Tides Foundation, Tides Two Rivers Fund, Tides Inc.).",
+      "case_ids": [
+        "case-w15-ngo-04"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-w15-goodwill-socal",
+      "name": "Goodwill Industries of Southern California (EIN 95-1641441)",
+      "type": "Nonprofit Workforce Contractor",
+      "role": "Southern California workforce-development and retail nonprofit ($280.73M TY 2024 revenue; $10.90M government grants incl. $1.75M San Bernardino CalFresh E&T); disclosed $59.77M Schedule R transfer to Goodwill Retail Services, $350,346 Schedule L director-owned trust lease, and split multi-affiliate executive pay.",
+      "exposure_spend_note": "$59,773,263 TY 2024 Schedule R Part V transfer to Goodwill Retail Services; $350,346 Schedule L Part IV lease to Takeda Family Trust; -$4.32M operating deficit.",
+      "political_activity_note": "No direct political spending recorded in dataset.",
+      "case_ids": [
+        "case-w15-ngo-05"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-w15-crcd",
+      "name": "Coalition for Responsible Community Development / CRCD (EIN 20-2445113)",
+      "type": "Nonprofit Housing & Workforce Provider",
+      "role": "South Los Angeles supportive housing and youth workforce contractor ($45.52M TY 2025 revenue, 67.8% direct gov grants); disclosed family relationship between President/CEO Mark Wilson ($423,773) and Treasurer/Secretary Bryan Wilson alongside $4.02M Schedule R transfers ($3.97M Type D loans to taxable CRCD Enterprises Inc. & CRCD Partners LLC).",
+      "exposure_spend_note": "$4,018,976 TY 2025 Schedule R Part V affiliate flows ($3,401,101 loans to taxable CRCD Enterprises Inc. + $572,875 loans to CRCD Partners LLC); $30.88M gov grants.",
+      "political_activity_note": "No direct political spending recorded in dataset.",
+      "case_ids": [
+        "case-w15-ngo-06"
+      ],
+      "corruption_ids": []
+    }
+  ],
+  "new_timeline_events": [
+    {
+      "id": "tl-w15-ngo-01",
+      "date": "2024-10-22",
+      "year": 2024,
+      "track": "waste",
+      "title": "San Bernardino County Approves $1.75M Workforce Contract for Goodwill SoCal Amid $350K Director-Trust Lease & $59.77M Affiliate Flow",
+      "amount_display": "$59.77M",
+      "summary": "San Bernardino County approved a $1.75M CalFresh Employment & Training contract with Goodwill Industries of Southern California, whose TY 2024 Form 990 later disclosed a $350,346 Schedule L property lease to Director Terry Takeda's family trust, $59.77M in Schedule R transfers to Goodwill Retail Services, and 50/50 split COO pay ($571,604).",
+      "linked_case_ids": [
+        "case-w15-ngo-05"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://main.sbcounty.gov/2024/10/23/board-actions-oct-22/",
+      "source_label": "San Bernardino County Board Actions (Oct. 22, 2024)"
+    },
+    {
+      "id": "tl-w15-ngo-02",
+      "date": "2025-04-18",
+      "year": 2025,
+      "track": "waste",
+      "title": "Tarzana Treatment Centers Files FY2024 Form 990 Disclosing $3.62M in Insider Leases Across 6 Board-Controlled LLCs/LPs",
+      "amount_display": "$3.62M",
+      "summary": "Tarzana Treatment Centers (94.2% grant/contract-funded at $170.94M) filed its FY2024 (TY 2023) IRS Form 990 XML disclosing $3,618,970 in single-year Schedule L Part IV insider real-estate leases to six director-owned LLCs/LPs and CEO Albert Senella (fractional board share only), alongside $1.84M CEO and $967K CFO compensation.",
+      "linked_case_ids": [
+        "case-w15-ngo-01"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_04A.zip",
+      "source_label": "IRS TEOS Form 990 XML (Batch 2025_TEOS_XML_04A)"
+    },
+    {
+      "id": "tl-w15-ngo-03",
+      "date": "2025-11-14",
+      "year": 2025,
+      "track": "waste",
+      "title": "Tides Center Files TY 2024 Form 990 Reporting 4th Straight Year of $0 Direct Officer Pay & $47.76M Affiliate Transfers",
+      "amount_display": "$47.76M",
+      "summary": "Tides Center filed its TY 2024 Form 990 XML showing $42.15M in government grants/contracts, $47.76M in Schedule R transfers ($29.77M Type M to Tides Network), $0 direct officer pay (with $2.15M paid via Tides Network), and 'No' on Part VI Lines 11a, 15a, and 15b.",
+      "linked_case_ids": [
+        "case-w15-ngo-04"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11A.zip",
+      "source_label": "IRS TEOS Form 990 XML (Batch 2025_TEOS_XML_11A)"
+    },
+    {
+      "id": "tl-w15-ngo-04",
+      "date": "2026-05-12",
+      "year": 2026,
+      "track": "waste",
+      "title": "California HCD Awards $23.6M in Prop 1 Homekey+ Funds to National CORE Projects Ahead of $103.15M Schedule R Filing",
+      "amount_display": "$103.15M",
+      "summary": "Governor Newsom and HCD awarded $15.6M (LA Huntington Villas) and nearly $8M (Cudahy Amanda Villas) in Prop 1 Homekey+ funding to National CORE partnerships; six months later National CORE filed its TY 2025 Form 990 reporting $103.15M in unitemized Schedule R transfers across 131 affiliates and no pre-filing board 990 review.",
+      "linked_case_ids": [
+        "case-w15-ngo-03"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.hcd.ca.gov/about-hcd/newsroom/hkplus-0526",
+      "source_label": "California HCD Prop 1 Homekey+ Press Release (May 12, 2026)"
+    },
+    {
+      "id": "tl-w15-ngo-05",
+      "date": "2026-08-20",
+      "year": 2026,
+      "track": "waste",
+      "title": "IRS Whistleblower Complaint Scrutinizes AltaMed Family Payments; TY 2025 Form 990 Later Shows $2.03M Schedule L & $2.31M CEO Pay",
+      "amount_display": "$2.03M",
+      "summary": "LA Material reported an IRS complaint over AltaMed's multi-million-dollar payments to CEO Castulo De La Rocha's family; AltaMed's TY 2025 Form 990 XML (filed Nov. 2026) confirmed CEO pay jumped +20.2% to $2,314,603 alongside $2,032,628 in Schedule L Part IV payments to six executive relatives and $388.95M in Schedule R transfers.",
+      "linked_case_ids": [
+        "case-w15-ngo-02"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://lamaterial.com/p/altamed-ceo-family-irs-complaint",
+      "source_label": "LA Material (Aug. 20, 2026) & IRS TEOS TY 2025 XML"
+    },
+    {
+      "id": "tl-w15-ngo-06",
+      "date": "2026-11-11",
+      "year": 2026,
+      "track": "waste",
+      "title": "CRCD Files TY 2025 Form 990 Disclosing $4.02M in For-Profit/LLC Affiliate Loans & Related CEO/Treasurer Officers",
+      "amount_display": "$4.02M",
+      "summary": "67.8% taxpayer-funded Coalition for Responsible Community Development filed its TY 2025 Form 990 XML disclosing $3,401,101 in Type D loans (+ $45,000 Type A) to taxable for-profit CRCD Enterprises Inc., $572,875 in loans to CRCD Partners LLC, and a family relationship between President/CEO Mark Wilson ($423,773) and Treasurer/Secretary Bryan Wilson.",
+      "linked_case_ids": [
+        "case-w15-ngo-06"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11A.zip",
+      "source_label": "IRS TEOS Form 990 XML (Batch 2026_TEOS_XML_11A)"
+    }
+  ],
+  "forensic_discovery": {
+    "id": "fd-wave15-ngo-schedule-l-r-insider-scan",
+    "module": "nonprofit_990",
+    "kicker": "WAVE 15 PROGRAMMATIC IRS 990 XML SCAN (59 NEW CA NONPROFITS)",
+    "stat_display": "$6.16M Sched L | $603.6M Sched R",
+    "title": "Programmatic IRS TEOS 990 XML Scan Uncovers $6.16M in Single-Year Schedule L Insider Deals & $603.6M in Related-Party Affiliate Flows Across Taxpayer-Funded California Nonprofits",
+    "summary": "Direct XML parsing of 59 live official IRS TEOS Form 990 filings (TY 2023\u20132025, zero EIN overlap with the 39 existing dataset EINs) across California behavioral-health, homelessness, affordable housing, fiscal-sponsorship, and workforce nonprofits identified $6,162,640 in single-year Schedule L Part IV insider transactions across five nonprofits \u2014 led by Tarzana Treatment Centers ($3,618,970 across 6 board-controlled LLC/LP property leases) and AltaMed Health Services ($2,032,628 across 6 executive family members) \u2014 alongside $603,648,642 in separately typed Schedule R Part V related-party transfers across the top six profiled affiliates, widespread multi-affiliate Part VII executive pay splits, and Part VI Line 11a governance gaps where boards did not review Form 990 prior to filing.",
+    "ethics_tag": "Sworn IRS Form 990 XML Disclosures \u2014 Lawful Disclosed Transactions vs. Governance Risk (Uncharged)",
+    "source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/index_2026.csv",
+    "source_label": "IRS Tax Exempt Organization Search (TEOS) Bulk Form 990 XML Indices (2025\u20132026)",
+    "reproducible_data": {
+      "scan_scope": {
+        "total_xmls_parsed": 59,
+        "existing_dataset_eins_excluded": 39,
+        "irs_index_sources": [
+          "https://apps.irs.gov/pub/epostcard/990/xml/2025/index_2025.csv",
+          "https://apps.irs.gov/pub/epostcard/990/xml/2026/index_2026.csv"
+        ],
+        "scan_date": "2026-12-24"
+      },
+      "aggregation_policy": "Strictly non-additive across measure types. Schedule L Part IV insider business transactions ($6,162,640 across 5 nonprofits, 15 transactions) are summed ONLY within Schedule L Part IV. Schedule R Part V related-party transfers ($603,648,642 across the 6 profiled cases) are summed ONLY within Schedule R Part V. Part VII executive compensation and Part VIII government grant revenues are reported in separate typed fields and are never combined into a composite loss or fraud total.",
+      "schedule_l_part_iv_homogeneous_total_usd": 6162640,
+      "schedule_l_part_iv_records": [
+        {
+          "ein": "94-2219349",
+          "org_name": "Tarzana Treatment Centers, Inc.",
+          "tax_year": "2023 (FY ended 2024-06-30)",
+          "object_id": "202501089349300500",
+          "schedule_l_part_iv_usd": 3618970,
+          "transaction_count": 6,
+          "transaction_type": "Board-member-controlled LLC/LP real-estate leases (fractional board share) + CEO personal lease",
+          "total_revenue_usd": 181548768,
+          "public_grant_or_contract_rev_usd": 170941812
+        },
+        {
+          "ein": "95-2810095",
+          "org_name": "AltaMed Health Services Corporation",
+          "tax_year": "2025 (FY ended 2025-12-31)",
+          "object_id": "202633219349300903",
+          "schedule_l_part_iv_usd": 2032628,
+          "transaction_count": 6,
+          "transaction_type": "Executive immediate-family employee compensation (5) & consulting services (1)",
+          "total_revenue_usd": 1873764110,
+          "public_grant_or_contract_rev_usd": 31740802
+        },
+        {
+          "ein": "95-1641441",
+          "org_name": "Goodwill Industries of Southern California",
+          "tax_year": "2024 (FY ended 2024-12-31)",
+          "object_id": "202522789349300407",
+          "schedule_l_part_iv_usd": 350346,
+          "transaction_count": 1,
+          "transaction_type": "Property rental paid to Takeda Family Trust (>35% owned by Director Terry Takeda)",
+          "total_revenue_usd": 280729026,
+          "public_grant_or_contract_rev_usd": 10895632
+        },
+        {
+          "ein": "95-3972624",
+          "org_name": "Chrysalis Center",
+          "tax_year": "2025 (FY ended 2025-12-31)",
+          "object_id": "202633149349306158",
+          "schedule_l_part_iv_usd": 105000,
+          "transaction_count": 1,
+          "transaction_type": "Consulting services paid to former officer Rafe Pery",
+          "total_revenue_usd": 49829917,
+          "public_grant_or_contract_rev_usd": 8759263
+        },
+        {
+          "ein": "95-4800735",
+          "org_name": "Homeboy Industries",
+          "tax_year": "2025 (FY ended 2025-12-31)",
+          "object_id": "202633209349322328",
+          "schedule_l_part_iv_usd": 55696,
+          "transaction_count": 1,
+          "transaction_type": "Employee compensation paid to CFO Gil Muro's daughter Athena Muro",
+          "total_revenue_usd": 53622501,
+          "public_grant_or_contract_rev_usd": 14581568
+        }
+      ],
+      "schedule_r_part_v_profiled_total_usd": 603648642,
+      "schedule_r_part_v_records": [
+        {
+          "ein": "95-2810095",
+          "org_name": "AltaMed Health Services Corporation",
+          "tax_year": "2025",
+          "schedule_r_part_v_usd": 388950752,
+          "related_entities_count": 9,
+          "primary_flow": "$359.45M Type L & $10.62M Type Q with taxable AltaMed Health Network Inc.; $3.50M Type D loan to taxable AltaMed Holdings Inc."
+        },
+        {
+          "ein": "33-0521215",
+          "org_name": "National Community Renaissance of California (National CORE)",
+          "tax_year": "2025",
+          "schedule_r_part_v_usd": 103147758,
+          "related_entities_count": 131,
+          "primary_flow": "$77.58M Type D loans + $25.56M Type O reimbursements (unitemized across 9 exempt, 91 partnerships, 31 corps)"
+        },
+        {
+          "ein": "95-1641441",
+          "org_name": "Goodwill Industries of Southern California",
+          "tax_year": "2024",
+          "schedule_r_part_v_usd": 59773263,
+          "related_entities_count": 2,
+          "primary_flow": "$59.77M Type M services/facilities transfer to Goodwill Retail Services (EIN 45-1544299)"
+        },
+        {
+          "ein": "94-3213100",
+          "org_name": "Tides Center",
+          "tax_year": "2024",
+          "schedule_r_part_v_usd": 47757893,
+          "related_entities_count": 4,
+          "primary_flow": "$29.77M Type M to Tides Network + $17.79M Type B/C with Tides Foundation + $196K Type K with Tides Two Rivers Fund"
+        },
+        {
+          "ein": "20-2445113",
+          "org_name": "Coalition for Responsible Community Development (CRCD)",
+          "tax_year": "2025",
+          "schedule_r_part_v_usd": 4018976,
+          "related_entities_count": 2,
+          "primary_flow": "$3.40M Type D loans + $45K Type A to taxable CRCD Enterprises Inc. (EIN 27-5373308) + $573K Type D loans to CRCD Partners LLC"
+        }
+      ],
+      "part_vii_multi_affiliate_comp_outliers": [
+        {
+          "ein": "94-3213100",
+          "org_name": "Tides Center",
+          "tax_year": "2024",
+          "exec_count_paid_by_related": 5,
+          "top_exec": "Janiece Evans-Page (CEO): $0 from Tides Center + $818,625 from Tides Network + $42,635 other = $861,260",
+          "governance_flags": "Part VI Line 11a = No; Lines 15a/15b = No; Line 2 = Yes (10 shared directors)"
+        },
+        {
+          "ein": "33-0521215",
+          "org_name": "National Community Renaissance of California",
+          "tax_year": "2025",
+          "exec_count_paid_by_related": 14,
+          "top_exec": "Robert Diaz (EVP/General Counsel): $325,217 org + $258,656 related + $13,750 other = $597,623",
+          "governance_flags": "Part VI Line 11a = No (Form 990 not provided to governing board before filing)"
+        },
+        {
+          "ein": "95-1641441",
+          "org_name": "Goodwill Industries of Southern California",
+          "tax_year": "2024",
+          "exec_count_paid_by_related": 2,
+          "top_exec": "Craig Levra (EVP & COO): $268,143 org + $268,143 related + $35,318 other = $571,604",
+          "governance_flags": "50/50 split related-org payroll alongside $350,346 Schedule L director-trust lease"
+        },
+        {
+          "ein": "94-3081666",
+          "org_name": "Mercy Housing California",
+          "tax_year": "2025",
+          "exec_count_paid_by_related": 16,
+          "top_exec": "Tiffany Bohee (President): $0 org + $363,042 related + $24,514 other = $387,556",
+          "governance_flags": "16 executives paid $0 directly by CA entity (all via related Mercy Housing org) across 505-entity Schedule R web"
+        }
+      ]
+    }
+  }
+}

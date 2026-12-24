@@ -1,0 +1,722 @@
+{
+  "metadata": {
+    "wave": 15,
+    "track": "Track 4 — No-Bid / Sole-Source Procurement & IT Change-Order Multiplier Audit",
+    "generated_at": "2026-12-24T20:42:00Z",
+    "author_agent": "nobid-it-orders-15",
+    "scope": "Primary-sourced audit of California Non-Competitively Bid (NCB) / Sole-Source procurement, statutory DGS/CDT oversight exemptions, IT/telecom change-order cost multipliers, and federal DOJ Antitrust public-IT bid-rigging convictions (2000–2026).",
+    "non_additive_methodology": "Initial contract baselines, amended contract ceilings, actual paid expenditures, modular reset estimates, civil no-admission settlements, and criminal fines/restitution are kept strictly separated and typed. Civil no-admission settlements are never classified as confirmed_fraud. Zero overlap with the 249 existing cases, 119 existing corruption cases, 39 existing statement checks, or 12 IT projects in forensic_lab.payroll_and_it.it_overrun_portfolio.",
+    "counts": {
+      "new_cases": 6,
+      "new_corruption_cases": 2,
+      "statement_checks": 4,
+      "new_entities": 6,
+      "new_timeline_events": 6,
+      "forensic_discoveries": 1
+    }
+  },
+  "new_cases": [
+    {
+      "id": "ca-caloes-ng911-telecom-exemption-reset-2019-2026",
+      "title": "Cal OES Next Generation 9-1-1 (NG 9-1-1) Telecom-Exemption Blind Spot, $450M+ Regional Rollout Abandonment & FY 2026–27 $144.9M Stabilization Augmentation (2019–2026)",
+      "short_title": "Cal OES NG 9-1-1 Rollout Reset ($450M+ Spent, 5% Deployed)",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Abandoned Regional Architecture & Telecom-Exemption Oversight Gap",
+      "agency": "California Governor's Office of Emergency Services (Cal OES)",
+      "amount_low_usd": 450000000,
+      "amount_high_usd": 594900000,
+      "amount_display": "$450M+ spent (2019–2025) on abandoned regional NG 9-1-1 + $144.9M FY 2026–27 stabilization augmentation",
+      "amount_basis": "Actual 2019–2025 expenditures of $450M+ across four regional vendors (reported by Sacramento Bee / CalMatters / Reason & Senate Budget Sub 5 March 5, 2026 hearing) vs. $208.4M 2019 early transition baseline (National 911 Program / Cal OES case study) and $144.9M one-time FY 2026–27 SETNA stabilization augmentation (LAO Report 5205, Oct. 2, 2026). Initial baseline, 2019–2025 spent funds, and FY 2026–27 stabilization appropriations are reported separately and not conflated with unquantified future 2026–2030 statewide buildout costs.",
+      "original_estimate_usd": 208400000,
+      "recovered_usd": 0,
+      "timeframe": "2019–2026",
+      "era": "2018–2026",
+      "region": "Statewide (California — 58 Counties / ~437–450 PSAPs)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Completely distinct from all 12 IT projects in payroll_and_it.it_overrun_portfolio and from Cal OES FEMA Category Z disaster management costs (ca-fema-catz-management-cost-concentration-caloes-2017-2026).",
+      "source_dossier": "wave15_nobid_it_change_orders",
+      "summary": "Between 2019 and 2025, the California Governor's Office of Emergency Services (Cal OES) spent over $450 million across four regional technology vendors to modernize California's 1970s-era 9-1-1 infrastructure into an IP-based Next Generation 9-1-1 (NG 9-1-1) network—more than double its $208.4 million 2019 transition baseline and years past its initial 2021–2022 statewide completion target. Because NG 9-1-1 was classified as a telecommunications project rather than an information technology project, it escaped the California Department of Technology's (CDT) standard Project Approval Lifecycle (PAL) and Independent Project Oversight (IPO) enforcement. After transitioning only 23 of roughly 437–450 Public Safety Answering Points (~5%) amid misrouted calls, a 12-hour outage in Tuolumne County, and delayed medical transfers in Desert Hot Springs, Cal OES paused deployment in late 2024 and abandoned its four-region architecture in 2025. In FY 2026–27, the Legislature appropriated $144.9 million in additional one-time State Emergency Telephone Number Account (SETNA) authority (+80% over revised 2025–26, driving a 13-cent monthly 911 surcharge increase in CY 2027), prohibited Cal OES from executing a permanent statewide system pending an independent technical evaluation, and funded a California State Auditor audit.",
+      "where_money_went": "Over $450 million in State Emergency Telephone Number Account (SETNA) surcharge funds (seeded by $60M in FY 2018–19 and FY 2019–20 General Fund loans and $137.6M in FY 2023–24 SETNA appropriations) paid to four regional NG 9-1-1 core-services vendors, subcontractors (including Rave Mobile Safety), fiber trenching, and PSAP equipment upgrades between 2019 and 2025, plus $144.9 million in FY 2026–27 SETNA stabilization funds to keep legacy 9-1-1 operating and fund transitional services, an independent technical evaluation, and external oversight.",
+      "oversight_findings": "In its March 5, 2026 Senate Budget Subcommittee No. 5 review, the Legislative Analyst's Office (LAO) found that NG 9-1-1 'has been significantly delayed, and that OES has spent much more than originally anticipated,' noted that 'this is considered a telecommunications project and not an information technology project, and therefore not subject to CDT's typical processes,' and warned that 'previous updates on the project from Cal OES did not mention or understated significant challenges and the scope of the change in direction being considered.' Senate Budget Sub 5 and LAO Report 5205 (Oct. 2, 2026) documented that total completion cost through 2030 remains unknown.",
+      "agency_response": "Cal OES acknowledged regional interoperability failures in its NG 9-1-1 Fact Sheet ('the different regional provider systems were not built to work smoothly with one another'), replaced its longtime 9-1-1 branch manager in August 2024, and proposed pivoting to a single statewide vendor with a backup vendor targeting 2030 completion. When asked at a November 2025 9-1-1 Advisory Board meeting for total taxpayer cost, Cal OES Chief Counsel David Neill declined to provide an estimate, stating it would be 'irresponsible to make any sort of guess.'",
+      "reforms_status": "Enacted FY 2026–27 Budget Act trailer legislation (documented in LAO Report 5205, Oct. 2, 2026) prohibits Cal OES from spending funds on a permanent statewide NG 9-1-1 system until the Legislature reviews an independent technical evaluation, funds a California State Auditor audit and external project oversight, mandates quarterly fiscal and progress reports, and prohibits actions preventing a return to a regional architecture. Companion oversight bills AB 1805 and SB 985 were advanced in 2026.",
+      "sources": [
+        {
+          "title": "Legislative Analyst's Office — The 2026-27 California Spending Plan: Other Provisions (NG911 $144.9M Augmentation, 13-Cent Surcharge Hike & Audit Mandate, Oct. 2, 2026)",
+          "url": "https://lao.ca.gov/Publications/Report/5205"
+        },
+        {
+          "title": "California Senate Budget & Fiscal Review Subcommittee No. 5 Agenda — Issue 2: Next Generation 9-1-1 Update & LAO Comments (March 5, 2026)",
+          "url": "https://sbud.senate.ca.gov/system/files/2026-03/03.05.2026-sub-5-agenda.pdf"
+        },
+        {
+          "title": "National 911 Program / Cal OES Case Study — The Successful NG911 Transition ($208.4M Baseline & 437 PSAPs, Sept. 2019)",
+          "url": "https://www.911.gov/assets/Successful-NG911-Transition_F-1638567020.pdf"
+        },
+        {
+          "title": "Cal OES — Next Generation 9-1-1 Fact Sheet (Regional Interoperability Failure & Pause)",
+          "url": "https://www.caloes.ca.gov/wp-content/uploads/Operations/Documents/NG-911-Fact-Sheet-What-Is-NG911.pdf"
+        },
+        {
+          "title": "CalMatters — 911 Debacle Is California's Latest Failed Tech Adoption ($450M Spent 2019–2025, Dec. 2, 2025)",
+          "url": "https://calmatters.org/commentary/2025/12/california-tech-911-system-failed/"
+        }
+      ]
+    },
+    {
+      "id": "ca-csa-2016-124-dgs-cdt-ncb-oversight-and-amendment-ratchets-2011-2017",
+      "title": "DGS & CDT Noncompetitively Bid (NCB) Procurement Blind Spot: $44B+ Noncompetitive Contracts, 11.33x DMV & >8x EDD Serial Amendments & DGS 'Will Not Implement' Refusal (CSA Report 2016-124, FY 2011–12 to FY 2015–16)",
+      "short_title": "CSA 2016-124: DGS/CDT $44B+ NCB Blind Spot & 11.3x Amendments",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Statewide Noncompetitive Oversight Failure & Agency 'Will Not Implement' Defiance",
+      "agency": "California Department of General Services (DGS) & California Department of Technology (CDT)",
+      "amount_low_usd": 1000000000,
+      "amount_high_usd": 44000000000,
+      "amount_display": "~$1B unjustified sampled NCBs (9 of 27); ~$5B CSA-reconstructed NCB requests vs. $3.2B DGS claim; $44B+ total noncompetitive contracts >$1M (FY 2011–12 to FY 2015–16)",
+      "amount_basis": "CSA Report 2016-124 (June 2017) documented three strictly separate, non-additive layers for FY 2011–12 through FY 2015–16: (1) >=$44 billion in total noncompetitive contracts >$1M (including interagency and local-assistance statutory exemptions); (2) ~$5 billion in CSA-reconstructed NCB requests (vs. DGS's $3.2 billion assertion); and (3) nearly $1 billion across 9 of 27 sampled NCB requests that lacked adequate justification and could have been competitively bid.",
+      "original_estimate_usd": null,
+      "recovered_usd": 0,
+      "timeframe": "2011–2018",
+      "era": "2010–2017",
+      "region": "Statewide (California State Agencies)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Historically and analytically distinct from ca-dgs-ncb-sole-source-concentration-2018-2026 (which audits DGS's post-May 2018 open-data NCB registry) and ca-scprs-sbdvbe-threshold-bunching-split-pos (SCPRS sub-$250K PO threshold bunching). This case captures CSA Report 2016-124's FY 2011–12 to FY 2015–16 audit of DGS and CDT and DGS's subsequent 'Will Not Implement' refusal.",
+      "source_dossier": "wave15_nobid_it_change_orders",
+      "summary": "In Report 2016-124 (June 2017), the California State Auditor audited DGS and CDT oversight of noncompetitive procurements over $1 million from FY 2011–12 through FY 2015–16—estimating at least $44 billion in total noncompetitive contracts (including statutory exemptions) and finding that DGS's own assertion of $3.2 billion in Non-Competitively Bid (NCB) requests understated CSA's ~$5 billion reconstruction due to broken tracking databases. Across 27 sampled NCB approvals, CSA found that 9 procurements totaling nearly $1 billion could have been competitively bid with adequate planning, and 14 of 27 lacked fair-and-reasonable price substantiation. CSA exposed severe post-award amendment ratchets hidden from public view: a $3 million competitively bid DMV terminals contract was amended nine times without competition to $34 million (+$31M, 11.33x) yet listed in SCPRS as a single competitive award; CDT approved serial EDD IT NCB amendments expanding a contract by more than 700% (>8.0x) despite the vendor failing its contractual knowledge-transfer obligation; DCA added +$5.6M (+60%) in a one-year NCB amendment without quantifying avoided costs; DHCS delayed bidding on a 'hundreds of millions' NCB amendment by 18 months past its Corrective Action Plan with zero DGS follow-up; and 12 of 31 audited contracts/amendments (including a $163M DDS contract) were missing from SCPRS entirely.",
+      "where_money_went": "Noncompetitive state contracts and serial post-award amendments over $1 million approved by DGS (non-IT goods/services and non-reportable IT) and CDT (reportable IT projects and telecommunications) across DMV, EDD, DCA, DHCS, DDS, and other state departments during FY 2011–12 through FY 2015–16.",
+      "oversight_findings": "CSA Report 2016-124 concluded that neither DGS nor CDT provided adequate oversight of billions in noncompetitive contracts, that SCPRS and internal DGS/CDT workflow logs were 'not sufficiently reliable,' and that FI$Cal lacked a standardized amendment indicator to flag serial noncompetitive ratchets on originally competitive contracts. In one sampled NCB, the approved vendor prices exceeded what the same vendor charged the State for similar services under other agreements. In its 6-month and 1-year follow-up reviews (and SB 1452 Report 2018-041), CSA rated DGS 'Will Not Implement' on Recommendation 3 (creating plans for regular statewide FI$Cal analyses to identify NCB abuse and vendor favoritism).",
+      "agency_response": "In June 2017, both DGS and CDT initially agreed with CSA's findings and stated they would implement the recommendations; DGS requested an amendment indicator in FI$Cal in May 2017. However, within six months and one year of the audit, DGS reversed course on statewide NCB abuse analytics, asserting compliance without implementing comprehensive noncompetitive contract monitoring—prompting CSA's formal 'Will Not Implement' rating.",
+      "reforms_status": "DGS eventually launched a public >=$1M NCB/SCR/LTB registry in May 2018, but as documented in CSA follow-up (2018-041) and subsequent open-data audits, DGS never implemented comprehensive statewide abuse analytics across all noncompetitive exemptions and continued publishing serial amendments as unlinked rows.",
+      "sources": [
+        {
+          "title": "California State Auditor Report 2016-124 — Summary: DGS & CDT Noncompetitive Contract Oversight (June 2017)",
+          "url": "https://information.auditor.ca.gov/reports/2016-124/summary.html"
+        },
+        {
+          "title": "California State Auditor Report 2016-124 — Chapters ($44B Noncompetitive Estimate, $3M→$34M DMV 9x Amendment, >700% EDD Ratchet, +60%/$5.6M DCA Amendment)",
+          "url": "https://information.auditor.ca.gov/reports/2016-124/chapters.html"
+        },
+        {
+          "title": "California State Auditor Report 2016-124 — All Recommendation Responses (DGS 'Will Not Implement' 6-Month & 1-Year Status)",
+          "url": "https://information.auditor.ca.gov/reports/responses/2016-124/all"
+        },
+        {
+          "title": "California State Auditor Report 2018-041 — Recommendations Not Fully Implemented After One Year (Table 2, DGS Rec. 3)",
+          "url": "https://information.auditor.ca.gov/reports/sb1452/2018-041/table2"
+        }
+      ]
+    },
+    {
+      "id": "ca-dhcs-cammis-xerox-termination-and-modular-reset-2010-2018",
+      "title": "DHCS CA-MMIS Medi-Cal Claims IT Replacement Termination (Xerox/Conduent): $123M Settlement, +19.9% Legacy Rate Hike & $500M Modular Reset (CSA Report 2017-043, 2010–2018)",
+      "short_title": "DHCS CA-MMIS Xerox Termination & $500M Modular Reset",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Terminated Monolithic State IT Contract & Incumbent Rate-Hike Lock-In",
+      "agency": "California Department of Health Care Services (DHCS)",
+      "amount_low_usd": 123000000,
+      "amount_high_usd": 500000000,
+      "amount_display": "~$123M DHCS–Xerox settlement ($9M project refund) + $500M (±20%) 10-yr modular reset + ~$30M/yr legacy maintenance",
+      "amount_basis": "Primary DHCS–Xerox Settlement Agreement (Contract No. 09-86210, April 2016) and CSA Report 2017-043 (June 26, 2018): ~$123M no-admission settlement terminating Replacement System DD&I (including refund of $9M previously paid for project work), +19.9% hourly rate increase ($83.43 → $100.00/hr) for Xerox/Conduent legacy work, $500M (±20%, ~90% federal / ~$50M state share) estimated 10-year modular replacement cost, and ~$30M/year ongoing legacy maintenance. All figures are strictly separated and non-additive.",
+      "original_estimate_usd": null,
+      "recovered_usd": 9000000,
+      "timeframe": "2010–2018",
+      "era": "2010–2017",
+      "region": "Statewide (California Medi-Cal Program)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from all 12 IT projects in payroll_and_it.it_overrun_portfolio (which does not include CA-MMIS) and distinct from Medi-Cal provider billing fraud cases.",
+      "source_dossier": "wave15_nobid_it_change_orders",
+      "summary": "On March 18, 2010, DHCS executed CA-MMIS Fiscal Intermediary Contract No. 09-86210 with ACS (later Xerox State Healthcare LLC, then Conduent State Healthcare, LLC) to operate California's legacy Medi-Cal claims system and design, develop, and implement (DD&I) a monolithic replacement. After six years of delays, DHCS and Xerox signed an approximate $123 million no-admission settlement agreement in April 2016 discontinuing the monolithic replacement system and returning $9 million previously paid for project work—yet leaving Xerox/Conduent entrenched as the legacy fiscal intermediary through September 2019 (and requiring DHCS not to diminish Xerox's core operations scope) while raising Xerox's Systems Group hourly reimbursement rate from $83.43 to $100.00/hour (+19.9%) for new DHCS-approved work. In CSA Report 2017-043 (June 26, 2018), the California State Auditor warned that DHCS's new $500 million (±20%, 10-year) modular replacement—on top of ~$30 million per year in legacy maintenance—placed DHCS in the specialized role of systems integrator without direct experience, after DHCS had eliminated multi-agency advisory group meetings with CSA, DOF, and LAO during the Xerox closeout.",
+      "where_money_went": "Legacy Medi-Cal claims operations (~$30M/year maintenance) and extended fiscal intermediary operations paid to Xerox/Conduent under Contract No. 09-86210 (including Systems Group hourly work increased from $83.43 to $100.00/hr post-settlement), plus new modular replacement planning and procurement (Federal Draw & Reporting, Cal-ARM, claims/provider/financial modules) estimated at $500M (±20%) over up to 10 years.",
+      "oversight_findings": "Under SB 853 (Chapter 717, Statutes of 2010) monitoring authority, CSA Report 2017-043 (June 26, 2018) found that DHCS lacked detailed plans for all modules needed to replace CA-MMIS despite a 2017 Budget Act mandate, had eliminated CA-MMIS advisory group oversight meetings while closing out the Xerox contract, and assumed complex systems-integration responsibilities without direct internal experience. CSA recommended comprehensive CDT Independent Project Oversight (IPO) and DHCS Independent Verification & Validation (IV&V) immediately.",
+      "agency_response": "DHCS framed the April 2016 Xerox settlement as an opportunity to pivot from a 'nearly decade-old' monolithic strategy to CMS-aligned modular procurement, with neither party admitting liability or fault under Civil Code § 1542 release terms. DHCS stated it would reinstitute advisory group meetings by August 2018 and refine modular cost estimates in future budget requests.",
+      "reforms_status": "DHCS transitioned away from monolithic fiscal intermediary replacement toward modular Medi-Cal Enterprise Systems (MES) procurements and completed a fiscal intermediary transition in September 2020, though multi-year modular IT integration risks remained under ongoing CDT/CSA scrutiny.",
+      "sources": [
+        {
+          "title": "California State Auditor Report 2017-043 — CA-MMIS Replacement Monitoring Update ($123M Xerox Settlement, $9M Refund, $500M Modular Reset & ~$30M/yr Legacy Maintenance, June 26, 2018)",
+          "url": "https://information.auditor.ca.gov/pdfs/reports/2017-043.pdf"
+        },
+        {
+          "title": "DHCS — Executed Xerox Settlement Agreement (Contract No. 09-86210: No-Admission Release, Operations Scope Protection & $83.43→$100.00/hr Rate Hike, April 5, 2016)",
+          "url": "https://www.dhcs.ca.gov/file/settlement20agreement200321201620193020final20web-pdf/"
+        },
+        {
+          "title": "DHCS — DHCS/Xerox Settlement Agreement Overview (March 18, 2010 Execution & April 2016 Discontinuation)",
+          "url": "https://www.dhcs.ca.gov/providers-partners/dhcs-xerox-settlement-agreement/"
+        }
+      ]
+    },
+    {
+      "id": "ca-lausd-misis-student-it-change-order-overrun-2013-2025",
+      "title": "LAUSD MiSiS (My Integrated Student Information System) IT Escalation: $29M Initial Spend to $189M Total / $174M Bond Spending (6.0x–6.5x Multiplier, 2013–2025)",
+      "short_title": "LAUSD MiSiS Student IT Overrun ($29M → $189M / $174M Bond)",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "6.5x K-12 Student IT Cost Multiplier & Bond-Restricted OIG Blind Spot",
+      "agency": "Los Angeles Unified School District (LAUSD)",
+      "amount_low_usd": 174000000,
+      "amount_high_usd": 189000000,
+      "amount_display": "$189M total spending by 2016 (6.52x $29M initial spend); $174M voter-approved bond funds through FY 2025",
+      "amount_basis": "Initial $29M student data system expenditure (LAist/KPCC, July 2015) escalated via serial remediation contracts and change orders to $133M by July 2015 (4.59x) and $189M by April 2016 (6.52x, Los Angeles Times); separately, the FY 2025 independent bond audit by Simpson & Simpson CPAs (April 2026) documented $174M in voter-approved school bond money spent specifically on MiSiS (part of $1.36B in LAUSD bond IT spending since 2002), plus a $3.75M prior-vendor settlement with Harris. Total spending ($189M) and bond-only spending ($174M) are overlapping measures and are NOT added together.",
+      "original_estimate_usd": 29000000,
+      "recovered_usd": 0,
+      "timeframe": "2013–2025",
+      "era": "2010–2017",
+      "region": "Los Angeles County (LAUSD)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Completely distinct from LAUSD's $1.3B iPad hardware/curriculum rollout (la-lausd-1-3b-ipad-rollout-procurement-probe) and Belmont/Roybal school construction.",
+      "source_dossier": "wave15_nobid_it_change_orders",
+      "summary": "Los Angeles Unified School District's (LAUSD) My Integrated Student Information System (MiSiS)—designed to replace legacy student scheduling, attendance, grading, and transcript systems—suffered one of California's steepest K-12 IT cost multipliers. After initially spending $29 million on the system (and paying $3.75 million to settle litigation with prior vendor Harris), LAUSD launched MiSiS prematurely in August 2014, triggering widespread scheduling failures, missing graduation transcripts, and delayed report cards. Emergency vendor remediation, consulting contracts, and ongoing enhancements drove cumulative spending to $133 million by July 2015 (4.59x) and $189 million by April 2016 (6.52x initial spend). A decade later, the April 2026 FY 2025 bond audit by Simpson & Simpson CPAs confirmed $174 million in voter-approved school bond funds expended on MiSiS alone—while LAUSD's FY 2025 Office of the Inspector General (OIG) Annual Report revealed that because $4.5 million of OIG's $10.6 million budget comes from bond funds restricted to bond-eligible construction oversight, general-fund IT and ed-tech contracts receive minimal independent audit scrutiny.",
+      "where_money_went": "Bond-funded and general-fund payments to software integrators, emergency remediation contractors, internal IT staff augmentation, and ongoing MiSiS maintenance—including $174 million in voter-approved school bond funds documented through FY 2025 and a $3.75 million settlement with prior vendor Harris.",
+      "oversight_findings": "The LAUSD Office of the Inspector General (OIG) conducted a Special Contract Audit Review of MiSiS contracts (examining ~$13.3M in early vendor contracts) and later documented structural oversight gaps in its FY 2024–FY 2025 work plans and annual reports: LAUSD raised the mandatory OIG change-order audit threshold from $500,000 to $1 million, noted no Board policy ceiling for change orders exceeding 25% of original contract value, and reported that bond-funding restrictions forced OIG to abandon general-fund procurement audits and audit only 2 technology/ed-tech vendors out of 26 FY 2025 reports.",
+      "agency_response": "LAUSD acknowledged the severe 2014 rollout failures, invested heavily in stabilization and ongoing bond-funded upgrades to bring MiSiS into operational compliance, and continued funding technology modernization ($152M in FY 2024–25 bond IT spending).",
+      "reforms_status": "MiSiS stabilized operationally after multi-year remediation, but LAUSD OIG's FY 2025 Annual Report (July 30, 2025) confirmed persistent structural oversight constraints: elimination of two audit manager and two senior investigator positions, closure of five senior auditor vacancies, and continuing lack of general-fund budget to audit non-bond IT/ed-tech contracts.",
+      "sources": [
+        {
+          "title": "Los Angeles Times — The Cost of L.A. Unified's Digital Student Tracking System Rises to $189 Million (April 19, 2016)",
+          "url": "https://www.latimes.com/local/education/la-me-edu-misis-spending-20160414-snap-story.html"
+        },
+        {
+          "title": "LAist / KPCC — LAUSD MiSiS Problems Persist ($29M Initial Spend → $133M by July 2015)",
+          "url": "https://laist.com/news/kpcc-archive/lausd-misis-problems-persist-some-graduating-senio"
+        },
+        {
+          "title": "LAUSD Contract Watch — Audits & Oversight Summary (Simpson & Simpson CPAs FY 2025 Bond Audit: $174M Bond Money on MiSiS & $1.36B IT Bond Spend)",
+          "url": "https://www.lausdcontractwatch.org/oversight"
+        },
+        {
+          "title": "LAUSD Office of the Inspector General — FY 2025 Annual Report (Bond-Funding Oversight Constraints, July 30, 2025)",
+          "url": "https://www.lausdcontractwatch.org/documents/LAUSD_OIG_FY2025_Annual_Report.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ca-lottery-dgs-exempt-ncb-and-sco-suppressed-audit-csa-2019-112",
+      "title": "California State Lottery DGS-Exempt Noncompetitive Contracting ($5.7M Unjustified NCBs), Suppressed $720K SCO Audit Finding & $36M Education Underfunding (CSA Report 2019-112, 2020)",
+      "short_title": "CA Lottery DGS-Exempt NCBs & Suppressed SCO Audit (CSA 2019-112)",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Statutory DGS-Exemption Procurement Abuse & Compromised External Audit",
+      "agency": "California State Lottery & California State Controller's Office (SCO)",
+      "amount_low_usd": 6420000,
+      "amount_high_usd": 42420000,
+      "amount_display": "$5.7M unjustified NCB agreements + $720K unverified trade-show agreements (SCO finding suppressed) + $36M FY 2017–18 education funding shortfall",
+      "amount_basis": "CSA Report 2019-112 (Feb. 25, 2020): (1) $5.7 million across 8 of 15 sampled contracts entered noncompetitively without adequate evidence of regulatory compliance; (2) ~$720,000 across 17 additional retailer trade-show agreements with zero best-value documentation (the exact finding SCO inappropriately deleted from its April 2019 audit at the Lottery's request); and (3) $36 million in required FY 2017–18 public education funding that the Lottery failed to provide under statutory proportionality rules. Procurement findings ($6.42M combined) and education underfunding ($36M) are distinct statutory findings.",
+      "original_estimate_usd": null,
+      "recovered_usd": 0,
+      "timeframe": "2017–2021",
+      "era": "2018–2026",
+      "region": "Statewide (California State Lottery & K–12 / Higher Education)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Zero overlap with existing cases; distinct from SCO whistleblower self-oversight cases (csa-i2025-1-i2026-1-payroll-leave-calcard-and-procurement-violations).",
+      "source_dossier": "wave15_nobid_it_change_orders",
+      "summary": "Because the California State Lottery Act statutorily exempts the Lottery from Department of General Services (DGS) and Department of Finance (DOF) procurement oversight, primary external oversight rests with the State Controller's Office (SCO). In Report 2019-112 (February 25, 2020), the California State Auditor found that this oversight structure failed on both fronts: of 15 contracts audited, the Lottery lacked adequate evidence that it followed its own competitive-bidding regulations before entering 8 noncompetitive agreements totaling $5.7 million, and had zero evidence of best-value evaluation for 17 other trade-show agreements totaling ~$720,000. Worse, CSA discovered that the SCO had inappropriately removed a $720,000 questioned-cost finding regarding those trade shows from its April 2019 audit report after the Lottery requested changes. Separately, CSA found the Lottery failed to increase education funding proportionately with net revenue growth, shortchanging public schools by $36 million in FY 2017–18.",
+      "where_money_went": "$5.7 million in inadequately justified noncompetitive vendor agreements and ~$720,000 in undocumented lodging, catering, and event-space trade-show contracts—bypassing DGS oversight—while $36 million in statutory FY 2017–18 education funding was withheld.",
+      "oversight_findings": "CSA Report 2019-112 found that DGS/DOF statutory exemptions combined with SCO's compromised audit practices left California 'without effective, independent, and ongoing monitoring of the Lottery's performance.' CSA recommended that the Legislature compel repayment of the $36 million education shortfall and mandate regular SCO procurement audits, and directed the Lottery to adopt enforceable NCB justification rules.",
+      "agency_response": "The Lottery disputed CSA's $36 million education-funding calculation and claimed its competitive-bidding exceptions were appropriate, though it agreed to strengthen contracting documentation. The SCO disagreed with CSA's conclusion that it failed to effectively oversee the Lottery and declined to state whether it would implement CSA's recommendations.",
+      "reforms_status": "Within one year, CSA rated the Lottery's NCB policy update 'Resolved' after it adopted a new noncompetitive bid justification form (though without concrete examples of adequate vs. inadequate documentation). However, legislative action to recover the $36 million failed when SB 891 (Chang, 2020) died in the Senate.",
+      "sources": [
+        {
+          "title": "California State Auditor Report 2019-112 — Summary: California State Lottery ($5.7M Unjustified NCBs, $720K Suppressed SCO Finding & $36M Education Shortfall, Feb. 25, 2020)",
+          "url": "https://information.auditor.ca.gov/reports/2019-112/summary.html"
+        },
+        {
+          "title": "California State Auditor Report 2019-112 — Full PDF Report (Feb. 25, 2020)",
+          "url": "https://information.auditor.ca.gov/pdfs/reports/2019-112.pdf"
+        },
+        {
+          "title": "California State Auditor Report 2019-112 — Agency Responses & CSA Rebuttal (Feb. 2020)",
+          "url": "https://information.auditor.ca.gov/reports/2019-112/responses.html"
+        },
+        {
+          "title": "California State Auditor Report 2019-112 — All Recommendation Responses (1-Year Status & SB 891 Legislative Outcome)",
+          "url": "https://information.auditor.ca.gov/reports/responses/2019-112/all"
+        }
+      ]
+    },
+    {
+      "id": "ca-marin-county-sap-deloitte-erp-failure-2005-2013",
+      "title": "Marin County SAP / MERIT ERP Failure ($30M+ Sunk Spend), Deloitte/SAP Bribery & RICO Litigation & $3.9M Gag-Order Settlement (2005–2013)",
+      "short_title": "Marin County SAP/Deloitte ERP Failure ($30M+ Spent, $3.9M Recovery)",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "Aborted County ERP Implementation, Vendor Litigation & 13% Gag-Order Recovery",
+      "agency": "County of Marin (Board of Supervisors & Information Services & Technology)",
+      "amount_low_usd": 30000000,
+      "amount_high_usd": 35000000,
+      "amount_display": "$30M+ sunk ERP spend vs. ~$3.9M Deloitte fee-reimbursement settlement (~13% recovery under gag order)",
+      "amount_basis": "Marin County Superior Court complaint (Case No. CIV102778, May 2010), ZDNet/Computerworld contemporaneous reporting of Board of Supervisors termination vote (Sept. 2010: >$30M spent; county initially sought $30M–$35M in damages, later $90M trebled under dismissed federal RICO claims), and January 2013 settlement (~$3.9M reimbursed from Deloitte's fees under confidentiality/gag order, no admission of liability). Sunk spend ($30M+) and civil recovery ($3.9M) are strictly separated.",
+      "original_estimate_usd": null,
+      "recovered_usd": 3900000,
+      "timeframe": "2005–2013",
+      "era": "2000–2009",
+      "region": "Bay Area (Marin County)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from all state-level SAP/Deloitte cases (such as MyCalPAYS/CSPS and CCMS) and distinct from Marin County special-district/healthcare cases.",
+      "source_dossier": "wave15_nobid_it_change_orders",
+      "summary": "In April 2005, Marin County contracted with Deloitte Consulting to implement an SAP enterprise resource planning (ERP) system (MERIT) covering county finance, payroll, and human resources. Over the next five years, Marin County spent more than $30 million on SAP software and Deloitte consulting fees, yet the system suffered severe operational defects that prevented departments from performing routine daily functions. In 2010, the Marin County Board of Supervisors voted to halt the SAP rollout and sued Deloitte, SAP, and former county auditor Ernest Culver (Superior Court Case No. CIV102778 and a parallel federal RICO action alleging bribery to approve defective deliverables; federal RICO counts were dismissed). In January 2013, Marin County settled the litigation for approximately $3.9 million reimbursed from Deloitte's fees—recovering roughly 13% of the $30M+ sunk cost—while agreeing to continue using SAP software and accepting a gag order prohibiting county officials from discussing the case outside a joint statement.",
+      "where_money_went": "Over $30 million in Marin County public funds paid for SAP enterprise software licenses, Deloitte Consulting implementation and remediation fees, and internal project overhead (2005–2010), offset by only ~$3.9 million in fee reimbursement in the 2013 civil settlement.",
+      "oversight_findings": "Court filings (Case No. CIV102778) and Marin County Information Services & Technology lessons-learned reviews documented weak client-side governance, failure to tie consulting payments to verified functional deliverables, and allegations of conflicted approval of defective work. Federal and state courts dismissed the county's RICO and duplicative tort claims before the 2013 settlement.",
+      "agency_response": "Marin County Board of Supervisors voted to stop the troubled SAP deployment in 2010 and pursued multi-year civil litigation against Deloitte and SAP before accepting the January 2013 $3.9M settlement and non-disparagement/gag clause; SAP stated it was 'delighted with the outcome' and maintained its software was not at fault.",
+      "reforms_status": "Marin County adopted post-mortem ERP governance lessons requiring stronger internal project ownership and milestone-tied vendor contracts, though the 2013 gag order shielded full public disclosure of settlement fault allocation.",
+      "sources": [
+        {
+          "title": "Computerworld — Marin County Settles Legal Claims Against Deloitte, SAP Over Software Project (~$3.9M Fee Reimbursement & Gag Order, Jan. 11, 2013)",
+          "url": "https://www.computerworld.com/article/1410770/marin-county-settles-legal-claims-against-deloitte-sap-over-software-project.html"
+        },
+        {
+          "title": "Computerworld — Judge Dismisses One Marin County Suit Versus Deloitte ($30M Initial Suit / $90M RICO Claims, April 12, 2012)",
+          "url": "https://www.computerworld.com/article/1532538/judge-dismisses-one-marin-county-suit-versus-deloitte.html"
+        },
+        {
+          "title": "ZDNet — Understanding Marin County's $30 Million ERP Failure (Board Termination Vote, Sept. 2, 2010)",
+          "url": "https://www.zdnet.com/article/understanding-marin-countys-30-million-erp-failure/"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [
+    {
+      "id": "CA-CORR-W15-NCB-01",
+      "name": "NEC-Business Network Solutions, Inc. (NEC/BNS)",
+      "role": "Corporate IT & Telecommunications Contractor (SFUSD & Multi-State E-Rate Bid-Rigging)",
+      "party": "Private Contractor",
+      "jurisdiction": "Northern District of California (San Francisco Unified School District & Multi-State Schools)",
+      "status_bucket": "Guilty Plea",
+      "legal_status": "Pleaded guilty to Sherman Act § 1 bid-rigging (15 U.S.C. § 1) and wire fraud; sentenced/settled to pay $20.6 million in criminal fines and civil/restitution recovery (May 27, 2004).",
+      "amount_usd": 20600000,
+      "amount_display": "$20.6M criminal fine & restitution ($26M undisclosed bid inflation on SFUSD E-Rate requests)",
+      "date": "2004-05-27",
+      "era": "2000–2009",
+      "summary": "NEC-Business Network Solutions, Inc. (NEC/BNS) pleaded guilty in federal court in the Northern District of California to Sherman Act § 1 bid-rigging and wire fraud in connection with federal E-Rate school IT and telecommunications contracts—including San Francisco Unified School District (SFUSD). According to the DOJ Criminal Information, NEC/BNS and co-conspirators allocated contracts, disqualified non-conspirator bids, and submitted Universal Service Administrative Company (USAC) funding requests inflated $26 million above original vendor bids without disclosing the inflation to the SFUSD superintendent or Board. NEC/BNS agreed to pay $20.6 million in criminal fines and restitution.",
+      "money_flow": "NEC/BNS paid kickback/consulting fees and purchased equipment from co-conspirator consultants' employer (VX Company) in exchange for steering E-Rate school IT contracts and disqualifying competing bidders, inflating USAC funding requests by $26M above original bids; DOJ Antitrust Division and USAO-NDCA recovered $20.6M in criminal fines and restitution.",
+      "sources": [
+        {
+          "title": "U.S. DOJ Antitrust Division — NEC-Business Network Solutions Agrees to Plead Guilty to Bid Rigging and Wire Fraud and Pay $20.6 Million (May 27, 2004)",
+          "url": "https://www.justice.gov/archive/atr/public/press_releases/2004/203845.htm"
+        },
+        {
+          "title": "U.S. DOJ Antitrust Division — Criminal Information, U.S. v. NEC/BNS ($26M Undisclosed SFUSD Bid Inflation, May 24, 2004)",
+          "url": "https://www.justice.gov/atr/case-document/file/506066/dl"
+        },
+        {
+          "title": "U.S. DOJ Antitrust Division — Plea Agreement, U.S. v. NEC/BNS",
+          "url": "https://www.justice.gov/atr/case-document/file/506056/dl"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-W15-NCB-02",
+      "name": "Judy Green, Premio Inc., Expedition Networks Ltd. & California E-Rate IT Bid-Rigging Ring",
+      "role": "California Education IT Consultants & School Technology Vendors (Temecula, North Hills, San Juan Capistrano, Saratoga, Fresno)",
+      "party": "Private Contractor",
+      "jurisdiction": "Northern District of California (U.S. DOJ Antitrust Division & USAO-NDCA)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Judy Green convicted at trial and sentenced March 19, 2008 to 90 months (7.5 years) federal prison (affirmed 9th Cir., Jan. 22, 2010); Premio Inc. ($1.7M fine/restitution, Feb. 2006), Expedition Networks Ltd. ($5.0M fine), and corporate/individual co-conspirators pleaded guilty—totaling 6 companies, 12 individuals, and ~$40M in E-Rate criminal fines and restitution.",
+      "amount_usd": 40000000,
+      "amount_display": "~$40M cumulative DOJ E-Rate fines & restitution (6 companies, 12 individuals; Judy Green 90 mos. prison)",
+      "date": "2008-03-19",
+      "era": "2000–2009",
+      "summary": "A multi-year DOJ Antitrust Division and USAO-NDCA prosecution dismantled a California-centered bid-rigging and wire-fraud cartel targeting federally subsidized E-Rate school IT infrastructure contracts across California (including San Francisco, Fresno, and Southern California districts) and six other states. Temecula consultant Judy Green (VNCI sales representative and co-owner of ADJ Consultants) was convicted at trial and sentenced to 90 months (7.5 years) in federal prison (affirmed by the Ninth Circuit in January 2010) for rigging competitive bids and hiding $13.8 million in unlawful school co-pay forgiveness and $13.0 million in ineligible end-user equipment inside inflated USAC applications. California corporate co-conspirators included Premio Inc. ($1.7M fine/restitution, Feb. 2006), North Hills-based Expedition Networks Ltd. ($5.0M criminal fine), and Inter-Tel / related defendants ($8.71M fine/restitution, Dec. 2004), bringing total program recoveries to ~$40 million across 6 companies and 12 individuals (inclusive of NEC/BNS's $20.6M).",
+      "money_flow": "Co-conspirator consultants disqualified honest bidders and steered E-Rate IT contracts to designated lead vendors (NEC/BNS, Premio, Expedition Networks, Inter-Tel), inflating school bids to secretly absorb mandatory 10% school co-pays ($13.8M) and ineligible equipment ($13.0M) billed to the Universal Service Fund. Note: the ~$40M cumulative DOJ E-Rate enforcement figure includes NEC/BNS's $20.6M (CA-CORR-W15-NCB-01) and is NOT additive with it.",
+      "sources": [
+        {
+          "title": "U.S. DOJ OPA — Former California Education Consultant Judy Green Sentenced to 7.5 Years in Prison for E-Rate Bid Rigging (~$40M Total Program Fines/Restitution, March 19, 2008)",
+          "url": "https://www.justice.gov/archive/opa/pr/2008/March/08_at_219.html"
+        },
+        {
+          "title": "U.S. Court of Appeals for the Ninth Circuit — Opinion, U.S. v. Judy Green (Jan. 22, 2010)",
+          "url": "https://www.justice.gov/atr/case-document/file/497951/dl"
+        },
+        {
+          "title": "U.S. DOJ OPA — Premio Inc. Agrees to Pay $1.7 Million in Fines and Restitution for E-Rate Bid Rigging and Mail Fraud (Feb. 8, 2006)",
+          "url": "https://www.justice.gov/archive/opa/pr/2006/February/06_at_067.html"
+        },
+        {
+          "title": "U.S. DOJ Antitrust Division — Former California Sales Representative Convicted in E-Rate Fraud (Expedition Networks $5M Fine & Co-Defendants, Sept. 14, 2007)",
+          "url": "https://www.justice.gov/archive/atr/public/press_releases/2007/226063.htm"
+        }
+      ]
+    }
+  ],
+  "statement_checks": [
+    {
+      "id": "STMT-W15-NCB-01",
+      "category": "government_agency",
+      "speaker_or_org": "California Department of General Services (DGS)",
+      "role_or_affiliation": "State Procurement Oversight Agency",
+      "party_or_sector": "State Government Agency",
+      "claim_date": "2017-06-01",
+      "verbatim_claim": "General Services asserts that noncompetitive requests accounted for only $3.2 billion of the $44 billion in noncompetitive contracts over $1 million (FY 2011–12 through FY 2015–16), and in official agency comments \"General Services and Technology agreed with our findings and indicated they will implement our recommendations.\"",
+      "claim_context": "DGS's official data assertion and implementation commitment in response to California State Auditor Report 2016-124 on statewide noncompetitive contracting oversight.",
+      "claim_source_url": "https://information.auditor.ca.gov/reports/2016-124/summary.html",
+      "claim_source_title": "California State Auditor Report 2016-124 — Summary & Agency Comments (June 2017)",
+      "contradiction_summary": "CSA independently reconstructed DGS's own records and arrived at roughly $5 billion in NCB requests (+56% above DGS's $3.2B assertion), found 9 of 27 sampled NCB approvals totaling nearly $1 billion could have been competitively bid, and subsequently rated DGS 'Will Not Implement' at both 6-month and 1-year follow-ups on creating regular statewide FI$Cal analyses to detect NCB abuse.",
+      "primary_record_evidence": "CSA Report 2016-124 Chapters state: 'General Services asserts that noncompetitive requests accounted for only $3.2 billion of this total... we arrived at a figure of about $5 billion.' CSA's Recommendation 3 follow-up log (2016-124/all & Report 2018-041 Table 2) formally assigned DGS 'Will Not Implement' at both 6 months and 1 year because DGS refused to analyze all noncompetitive contract categories for vendor favoritism and overuse.",
+      "contradiction_source_url": "https://information.auditor.ca.gov/reports/responses/2016-124/all",
+      "contradiction_source_title": "California State Auditor — Report 2016-124 All Recommendation Responses (DGS 'Will Not Implement' Status)",
+      "verdict_tier": "audit_contradicted",
+      "dollar_impact_or_gap": "$1.8B discrepancy ($5.0B CSA vs. $3.2B DGS assertion) within $44B+ noncompetitive contracts >$1M; ~$1B in unjustified sampled NCBs",
+      "previously_unreported": true,
+      "linked_case_id": "ca-csa-2016-124-dgs-cdt-ncb-oversight-and-amendment-ratchets-2011-2017",
+      "linked_corruption_id": null
+    },
+    {
+      "id": "STMT-W15-NCB-02",
+      "category": "government_agency",
+      "speaker_or_org": "California Governor's Office of Emergency Services (Cal OES)",
+      "role_or_affiliation": "State Emergency Communications Agency (CA 9-1-1 Branch)",
+      "party_or_sector": "State Government Agency",
+      "claim_date": "2025-05-20",
+      "verbatim_claim": "Cal OES spokesperson Anita Gore stated that new NG 9-1-1 contracts \"will allow the agency to improve requirements, focusing on technology and process improvements, that will ease the transition process and improve ongoing support services, with no fee increase required.\"",
+      "claim_context": "Public assurance issued by Cal OES during the extended 2024–2025 pause of California's Next Generation 9-1-1 rollout after spending over $450 million across four regional vendors.",
+      "claim_source_url": "https://statescoop.com/california-ng911-pause-concerns-2025/",
+      "claim_source_title": "StateScoop — California's Extended Pause on Next-Generation 911 Project Raises Concerns (May 20, 2025)",
+      "contradiction_summary": "Just over one year later, the enacted FY 2026–27 Budget Act required $144.9 million in additional one-time SETNA stabilization authority (+80% over revised 2025–26)—which Cal OES itself estimates will trigger a 13-cent monthly 9-1-1 surcharge increase for Californians in CY 2027, directly contradicting the 'no fee increase required' pledge.",
+      "primary_record_evidence": "LAO Report 5205 (Oct. 2, 2026): 'The budget includes $144.9 million in additional one-time State Emergency Telephone Number Account fund expenditure authority—an 80 percent increase over the revised 2025-26 level. OES estimates that this will result in a 13-cent increase in the monthly 911 surcharge for calendar year 2027.' Senate Budget Sub 5 (March 5, 2026) further noted that 'previous updates on the project from Cal OES did not mention or understated significant challenges and the scope of the change in direction being considered.'",
+      "contradiction_source_url": "https://lao.ca.gov/Publications/Report/5205",
+      "contradiction_source_title": "Legislative Analyst's Office — The 2026-27 California Spending Plan: Other Provisions (Report 5205, Oct. 2, 2026)",
+      "verdict_tier": "audit_contradicted",
+      "dollar_impact_or_gap": "$144.9M FY 2026–27 SETNA augmentation (+80%) & +13¢/month CY 2027 9-1-1 surcharge hike after $450M+ spent on 23 of ~437 PSAPs (~5%)",
+      "previously_unreported": true,
+      "linked_case_id": "ca-caloes-ng911-telecom-exemption-reset-2019-2026",
+      "linked_corruption_id": null
+    },
+    {
+      "id": "STMT-W15-NCB-03",
+      "category": "government_agency",
+      "speaker_or_org": "California State Lottery",
+      "role_or_affiliation": "DGS-Exempt State Enterprise Agency",
+      "party_or_sector": "State Government Agency",
+      "claim_date": "2020-02-06",
+      "verbatim_claim": "\"The Lottery believes that its competitive bidding exceptions are not improperly utilized and that the information provided to the CSA demonstrated that use of these exceptions was appropriate.\"",
+      "claim_context": "California State Lottery's official written response to California State Auditor Report 2019-112 defending its use of noncompetitive contracting exemptions outside DGS oversight.",
+      "claim_source_url": "https://information.auditor.ca.gov/reports/2019-112/responses.html",
+      "claim_source_title": "California State Auditor Report 2019-112 — Agency Responses (Feb. 6, 2020)",
+      "contradiction_summary": "CSA's audit of 15 Lottery contracts found inadequate evidence of regulatory compliance on 8 noncompetitive agreements totaling $5.7 million, zero best-value documentation on 17 trade-show agreements totaling ~$720,000, and documented that the Lottery had persuaded SCO to improperly delete that $720,000 questioned-cost finding from an April 2019 audit.",
+      "primary_record_evidence": "CSA Report 2019-112 (Feb. 25, 2020): 'the Lottery had inadequate evidence that of 15 contracts we reviewed, the Lottery had followed its contracting regulations before entering eight noncompetitive agreements—totaling $5.7 million in value. Further, the Lottery had no evidence that it evaluated whether it obtained best value for 17 other agreements valued at about $720,000... Notably, the SCO inappropriately removed a finding from an April 2019 audit report, which questioned costs of $720,000 related to trade shows, after the Lottery requested changes.'",
+      "contradiction_source_url": "https://information.auditor.ca.gov/pdfs/reports/2019-112.pdf",
+      "contradiction_source_title": "California State Auditor Report 2019-112 — California State Lottery (Feb. 25, 2020)",
+      "verdict_tier": "audit_contradicted",
+      "dollar_impact_or_gap": "$5.7M unjustified NCBs + $720K undocumented trade-show agreements (plus $36M FY 2017–18 education funding shortfall)",
+      "previously_unreported": true,
+      "linked_case_id": "ca-lottery-dgs-exempt-ncb-and-sco-suppressed-audit-csa-2019-112",
+      "linked_corruption_id": null
+    },
+    {
+      "id": "STMT-W15-NCB-04",
+      "category": "ballot_bond_contractor",
+      "speaker_or_org": "NEC-Business Network Solutions, Inc. (NEC/BNS) & California E-Rate IT Bid-Rigging Cartel",
+      "role_or_affiliation": "Public School IT & Telecommunications Contractors (SFUSD & Multi-District E-Rate)",
+      "party_or_sector": "Private Government Contractors",
+      "claim_date": "2000-05-31",
+      "verbatim_claim": "In submitting E-Rate bids and Universal Service Administrative Company (USAC) funding requests for San Francisco Unified School District (SFUSD) and other California schools, NEC/BNS and co-conspirators certified compliance with competitive bidding and E-Rate eligibility rules, and \"at no time during the relevant period did the defendant disclose to the SFUSD superintendent or the SFUSD Board that the funding requests to USAC had been increased over the original bid amounts or that there were any inflated estimates contained in the bid documents.\"",
+      "claim_context": "Mandatory federal E-Rate competitive-bidding, 10% school co-pay, and equipment-eligibility certifications submitted to USAC and California school boards.",
+      "claim_source_url": "https://www.justice.gov/atr/case-document/file/506066/dl",
+      "claim_source_title": "U.S. DOJ Antitrust Division — Criminal Information, U.S. v. NEC/BNS (Paragraph 15, May 24, 2004)",
+      "contradiction_summary": "Federal Antitrust Division guilty pleas and trial convictions proved that NEC/BNS and California co-conspirators rigged school IT bids, inflated SFUSD funding requests by $26 million above original vendor bids, and hid $13.8M in unlawful co-pay forgiveness and $13.0M in ineligible equipment—yielding $20.6M in fines/restitution from NEC/BNS, 90 months federal prison for ringleader Judy Green, and ~$40M total program recoveries.",
+      "primary_record_evidence": "U.S. v. NEC/BNS Criminal Information & Plea Agreement (May 2004): $26M undisclosed inflation over vendor bids; $20.6M fine and restitution for Sherman Act § 1 bid-rigging and wire fraud. U.S. v. Judy Green (DOJ OPA March 19, 2008; 9th Cir. Jan. 22, 2010): 90-month prison sentence; $13.8M co-pays & $13.0M ineligible end-user equipment buried in rigged bids; ~$40M total fines/restitution across 6 companies and 12 individuals.",
+      "contradiction_source_url": "https://www.justice.gov/archive/opa/pr/2008/March/08_at_219.html",
+      "contradiction_source_title": "U.S. DOJ OPA — Former California Education Consultant Sentenced to 7.5 Years in Prison for E-Rate Bid Rigging (March 19, 2008)",
+      "verdict_tier": "court_or_enforcement_verified",
+      "dollar_impact_or_gap": "$26M undisclosed SFUSD bid inflation; $20.6M NEC/BNS fine/restitution; ~$40M total DOJ E-Rate cartel recoveries",
+      "previously_unreported": true,
+      "linked_case_id": null,
+      "linked_corruption_id": "CA-CORR-W15-NCB-01"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "ent-cal-oes-911-branch",
+      "name": "Cal OES — California 9-1-1 Emergency Communications Branch",
+      "type": "State Agency",
+      "role": "Administers statewide 9-1-1 surcharge (SETNA) and Next Generation 9-1-1 procurement outside standard CDT IT project oversight.",
+      "exposure_spend_note": "$450M+ spent (2019–2025) on abandoned regional NG 9-1-1 rollout (23 of ~437 PSAPs live) + $144.9M FY 2026–27 SETNA stabilization augmentation.",
+      "political_activity_note": "Subject of March 2026 Senate Budget Sub 5 / LAO oversight hearings, FY 2026–27 Budget Act spending freeze on permanent statewide design, and AB 1805 / SB 985 CSA audit legislation.",
+      "case_ids": [
+        "ca-caloes-ng911-telecom-exemption-reset-2019-2026"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-xerox-conduent-cammis",
+      "name": "Xerox State Healthcare LLC / Conduent State Healthcare, LLC (formerly ACS)",
+      "type": "Vendor / Contractor",
+      "role": "Medi-Cal CA-MMIS Fiscal Intermediary and Replacement System prime contractor under DHCS Contract No. 09-86210.",
+      "exposure_spend_note": "~$123M April 2016 no-admission termination settlement ($9M project-work refund) while retaining legacy CA-MMIS operations (~$30M/yr) with +19.9% Systems Group hourly rate increase ($83.43 → $100.00/hr).",
+      "political_activity_note": "Major state healthcare IT fiscal intermediary across Medi-Cal claims processing.",
+      "case_ids": [
+        "ca-dhcs-cammis-xerox-termination-and-modular-reset-2010-2018"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-ca-state-lottery",
+      "name": "California State Lottery",
+      "type": "State Agency",
+      "role": "DGS-exempt and DOF-exempt state enterprise agency audited by CSA Report 2019-112 for noncompetitive contracting and education funding shortfalls.",
+      "exposure_spend_note": "$5.7M in inadequately justified noncompetitive contracts (8 of 15 sampled), ~$720K undocumented trade-show agreements (SCO finding suppressed), and $36M FY 2017–18 education funding shortfall.",
+      "political_activity_note": "Successfully lobbied SCO to delete a $720K questioned-cost finding from an April 2019 audit; SB 891 (2020) to compel $36M education repayment died in Senate.",
+      "case_ids": [
+        "ca-lottery-dgs-exempt-ncb-and-sco-suppressed-audit-csa-2019-112"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-county-of-marin",
+      "name": "County of Marin",
+      "type": "Public Agency",
+      "role": "California county government that spent $30M+ on failed SAP/Deloitte MERIT ERP implementation before halting rollout and settling litigation for ~$3.9M under a gag order.",
+      "exposure_spend_note": "$30M+ sunk ERP spending (2005–2010) vs. ~$3.9M Deloitte fee-reimbursement recovery (Jan. 2013, ~13% recovery).",
+      "political_activity_note": "Board of Supervisors voted to halt SAP rollout in 2010 and approved confidential gag-order settlement in January 2013.",
+      "case_ids": [
+        "ca-marin-county-sap-deloitte-erp-failure-2005-2013"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-nec-bns-erate",
+      "name": "NEC-Business Network Solutions, Inc. (NEC/BNS)",
+      "type": "Corruption / Fraud Defendant",
+      "role": "School IT and telecommunications contractor that pleaded guilty to Sherman Act § 1 bid-rigging and wire fraud on SFUSD and multi-state E-Rate contracts.",
+      "exposure_spend_note": "$26M undisclosed inflation of SFUSD USAC funding requests; $20.6M criminal fine and restitution (May 2004).",
+      "political_activity_note": "Convicted corporate federal antitrust defendant in DOJ Northern District of California E-Rate prosecution.",
+      "case_ids": [],
+      "corruption_ids": [
+        "CA-CORR-W15-NCB-01"
+      ]
+    },
+    {
+      "id": "ent-judy-green-adj-erate",
+      "name": "Judy Green / ADJ Consultants Inc. & California E-Rate Bid-Rigging Ring",
+      "type": "Corruption / Fraud Defendant",
+      "role": "Temecula education IT consultant and co-conspirator ring (including Premio Inc. and Expedition Networks Ltd.) convicted in DOJ Antitrust E-Rate bid-rigging prosecutions.",
+      "exposure_spend_note": "90 months (7.5 years) federal prison for Judy Green; $1.7M fine/restitution (Premio Inc.), $5.0M fine (Expedition Networks), ~$40M cumulative E-Rate recoveries across 6 companies and 12 individuals.",
+      "political_activity_note": "Targeted California and multi-state school districts' federal E-Rate technology procurements.",
+      "case_ids": [],
+      "corruption_ids": [
+        "CA-CORR-W15-NCB-02"
+      ]
+    }
+  ],
+  "new_timeline_events": [
+    {
+      "id": "tl-2004-05-27-nec-bns-sfusd-erate-guilty-plea",
+      "date": "2004-05-27",
+      "year": 2004,
+      "track": "fraud",
+      "title": "NEC-Business Network Solutions Pleads Guilty to SFUSD E-Rate Bid-Rigging & Wire Fraud ($20.6M Fine & Restitution)",
+      "amount_display": "$20.6M fine/restitution ($26M inflated SFUSD E-Rate requests)",
+      "summary": "DOJ Antitrust Division and USAO-NDCA announce guilty plea by NEC/BNS for rigging federal E-Rate school IT bids and inflating SFUSD USAC funding requests by $26M above original vendor bids without disclosing the inflation to the SFUSD superintendent or Board.",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [
+        "CA-CORR-W15-NCB-01"
+      ],
+      "source_url": "https://www.justice.gov/archive/atr/public/press_releases/2004/203845.htm",
+      "source_label": "U.S. DOJ Antitrust Division (May 27, 2004)"
+    },
+    {
+      "id": "tl-2008-03-19-judy-green-erate-90-months",
+      "date": "2008-03-19",
+      "year": 2008,
+      "track": "fraud",
+      "title": "California E-Rate Consultant Judy Green Sentenced to 7.5 Years Prison as DOJ Cartel Recoveries Reach ~$40M",
+      "amount_display": "90 months prison; ~$40M total DOJ E-Rate fines & restitution",
+      "summary": "Temecula education IT consultant Judy Green receives a 90-month federal prison sentence (affirmed by the Ninth Circuit in Jan. 2010) for orchestrating E-Rate bid-rigging across California and six other states alongside Premio Inc. ($1.7M) and Expedition Networks ($5.0M).",
+      "linked_case_ids": [],
+      "linked_corruption_ids": [
+        "CA-CORR-W15-NCB-02"
+      ],
+      "source_url": "https://www.justice.gov/archive/opa/pr/2008/March/08_at_219.html",
+      "source_label": "U.S. DOJ OPA (March 19, 2008)"
+    },
+    {
+      "id": "tl-2013-01-11-marin-county-deloitte-sap-settlement",
+      "date": "2013-01-11",
+      "year": 2013,
+      "track": "waste",
+      "title": "Marin County Settles $30M+ Failed SAP/Deloitte ERP Lawsuit for ~$3.9M Under Gag Order",
+      "amount_display": "$30M+ spent vs. ~$3.9M fee recovery (~13%)",
+      "summary": "After halting its troubled 2005 SAP/Deloitte MERIT ERP project in 2010 and seeing federal RICO claims dismissed, Marin County settles for ~$3.9M reimbursed from Deloitte's fees under a gag order restricting county officials from discussing the failure.",
+      "linked_case_ids": [
+        "ca-marin-county-sap-deloitte-erp-failure-2005-2013"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.computerworld.com/article/1410770/marin-county-settles-legal-claims-against-deloitte-sap-over-software-project.html",
+      "source_label": "Computerworld (Jan. 11, 2013)"
+    },
+    {
+      "id": "tl-2016-04-05-dhcs-xerox-cammis-termination-settlement",
+      "date": "2016-04-05",
+      "year": 2016,
+      "track": "waste",
+      "title": "DHCS & Xerox Sign ~$123M CA-MMIS Termination Settlement, Hiking Legacy Rate +19.9% Before $500M Modular Reset",
+      "amount_display": "~$123M settlement ($9M refund) + $500M modular reset",
+      "summary": "Six years after awarding Contract No. 09-86210, DHCS and Xerox terminate the monolithic CA-MMIS replacement under a no-admission settlement that refunds $9M in project work, raises Xerox's Systems Group rate from $83.43 to $100.00/hr (+19.9%), and forces a $500M (±20%) 10-year modular restart.",
+      "linked_case_ids": [
+        "ca-dhcs-cammis-xerox-termination-and-modular-reset-2010-2018"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://information.auditor.ca.gov/pdfs/reports/2017-043.pdf",
+      "source_label": "CSA Report 2017-043 & DHCS Settlement (2016–2018)"
+    },
+    {
+      "id": "tl-2017-06-01-csa-2016-124-dgs-cdt-ncb-audit",
+      "date": "2017-06-01",
+      "year": 2017,
+      "track": "waste",
+      "title": "CSA Report 2016-124 Exposes $44B+ Noncompetitive Contracts, 11.33x DMV & >8x EDD Amendments; DGS Refuses Analytics",
+      "amount_display": "$44B+ noncompetitive >$1M; ~$1B unjustified sampled NCBs",
+      "summary": "California State Auditor exposes severe NCB oversight failures at DGS and CDT—including a $3M DMV contract amended 9 times without competition to $34M (masked as competitive in SCPRS) and a >700% EDD IT ratchet—followed by DGS's 'Will Not Implement' refusal on statewide FI$Cal abuse analytics.",
+      "linked_case_ids": [
+        "ca-csa-2016-124-dgs-cdt-ncb-oversight-and-amendment-ratchets-2011-2017"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://information.auditor.ca.gov/reports/2016-124/chapters.html",
+      "source_label": "California State Auditor Report 2016-124 (June 2017)"
+    },
+    {
+      "id": "tl-2026-10-02-caloes-ng911-budget-freeze-and-surcharge-hike",
+      "date": "2026-10-02",
+      "year": 2026,
+      "track": "reforms",
+      "title": "Legislature Freezes Permanent Statewide NG 9-1-1 Buildout, Funds CSA Audit & Approves $144.9M Stabilization (+13¢ Surcharge)",
+      "amount_display": "$450M+ spent + $144.9M FY 2026–27 stabilization (+13¢/mo surcharge)",
+      "summary": "Following Cal OES's abandonment of its $450M+ regional NG 9-1-1 rollout (only 23 of ~437 PSAPs live) and LAO's March 2026 warning over its CDT telecom exemption, the enacted FY 2026–27 Budget Act adds $144.9M SETNA stabilization funding (+13¢/month 2027 surcharge), blocks permanent statewide contracting pending an independent technical evaluation, and funds a CSA audit.",
+      "linked_case_ids": [
+        "ca-caloes-ng911-telecom-exemption-reset-2019-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://lao.ca.gov/Publications/Report/5205",
+      "source_label": "LAO Report 5205 (Oct. 2, 2026)"
+    }
+  ],
+  "forensic_discovery": {
+    "id": "fd-wave15-nobid-it-change-order-multiplier",
+    "module": "wave15_nobid_it_change_orders",
+    "kicker": "WAVE 15 TRACK 4 AUDIT — NO-BID PROCUREMENT & IT CHANGE-ORDER MULTIPLIERS",
+    "stat_display": "1.60x to 11.33x Post-Award Multipliers & 13% Sunk-ERP Recovery Across State, K-12 & County IT",
+    "title": "The California IT Change-Order & Noncompetitive Amendment Multiplier: Serial Post-Award Ratchets Expanded Competitive & Baseline IT Contracts by 1.60x to 11.33x While Bypassing CDT & DGS Oversight",
+    "summary": "Cross-referencing California State Auditor procurement audits (CSA 2016-124, 2017-043, 2019-112), LAO and Senate Budget Subcommittee No. 5 reviews (March–Oct. 2026), LAUSD bond audits (FY 2025), and county ERP court records reveals a repeatable post-award escalation mechanism distinct from the 12 flagship IT projects already tracked in the state portfolio. Rather than relying solely on initial no-bid awards, agencies routinely execute modest initial contracts or telecom/statutory exemptions and then ratchet spending via serial noncompetitive amendments or emergency remediation: DMV expanded a $3M competitively bid terminals contract 11.33x to $34M across 9 noncompetitive amendments (falsely displayed in SCPRS as a single competitive award); CDT approved serial EDD IT NCB amendments exceeding +700% (>8.00x) after the vendor failed contractual knowledge transfer; LAUSD MiSiS escalated 6.52x from $29M initial spend to $189M by 2016 ($174M in bond funds through FY 2025, 6.00x); Cal OES NG 9-1-1—exempt from CDT PAL/IPO oversight as a 'telecommunications' project—spent $450M+ (2.16x its $208.4M 2019 baseline) while transitioning only ~5% of PSAPs before requiring a $144.9M FY 2026–27 stabilization augmentation and a 13-cent CY 2027 surcharge hike; and DCA expanded an existing contract +60% (+$5.6M, 1.60x) in a single year without quantifying avoided costs. When failed monolithic IT contracts are terminated, incumbent lock-in persists: DHCS's ~$123M no-admission Xerox CA-MMIS settlement refunded only $9M in project work while hiking Xerox's legacy Systems Group hourly rate +19.9% ($83.43 → $100.00/hr) ahead of a $500M modular restart, and Marin County recovered just ~$3.9M (13.0%) on $30M+ in sunk SAP/Deloitte ERP spending under a gag order.",
+    "ethics_tag": "NON-ADDITIVE BASELINE VS. AMENDED MULTIPLIER AUDIT — SEPARATES INITIAL BASELINES, AMENDED CEILINGS, PAID SPEND & RECOVERIES",
+    "source_url": "https://information.auditor.ca.gov/reports/2016-124/chapters.html",
+    "source_label": "CSA Reports 2016-124, 2017-043, 2019-112; LAO Report 5205; Senate Budget Sub 5 (2026); LAUSD FY 2025 Bond Audit",
+    "reproducible_data": {
+      "methodology_note": "Each row compares a primary-sourced initial baseline or original contract value against its primary-sourced amended total, actual expenditure, or post-termination rate/recovery. Dollar columns are strictly non-additive across rows because they span distinct fiscal periods, agencies, and measurement bases (contract ceiling vs. actual expenditure vs. hourly rate).",
+      "change_order_multiplier_benchmarks": [
+        {
+          "project_or_contract": "DMV Terminals Contract (CSA 2016-124)",
+          "jurisdiction_level": "State Agency (DMV / DGS SCPRS)",
+          "procurement_mechanism": "Original competitive bid + 9 noncompetitive amendments (misreported in SCPRS as single competitive contract)",
+          "initial_baseline_usd": 3000000,
+          "amended_or_actual_usd": 34000000,
+          "delta_usd": 31000000,
+          "multiplier": 11.33,
+          "pct_increase": 1033.3,
+          "measurement_type": "original_contract_vs_amended_ceiling",
+          "source_url": "https://information.auditor.ca.gov/reports/2016-124/chapters.html"
+        },
+        {
+          "project_or_contract": "EDD IT Vendor Knowledge-Transfer Lock-In (CSA 2016-124)",
+          "jurisdiction_level": "State Agency (EDD / CDT)",
+          "procurement_mechanism": "Serial CDT-approved NCB amendments after vendor failed contractual knowledge-transfer provision",
+          "initial_baseline_usd": null,
+          "amended_or_actual_usd": null,
+          "delta_usd": null,
+          "multiplier": 8.0,
+          "pct_increase": 700.0,
+          "measurement_type": "audit_reported_lower_bound_pct_increase_over_700pct",
+          "source_url": "https://information.auditor.ca.gov/reports/2016-124/chapters.html"
+        },
+        {
+          "project_or_contract": "LAUSD MiSiS Student Information System (2013–2016 Total Spend)",
+          "jurisdiction_level": "K-12 School District (LAUSD)",
+          "procurement_mechanism": "Initial $29M deployment followed by emergency remediation contracts and serial IT upgrades ($174M bond-funded through FY 2025 = 6.00x)",
+          "initial_baseline_usd": 29000000,
+          "amended_or_actual_usd": 189000000,
+          "delta_usd": 160000000,
+          "multiplier": 6.52,
+          "pct_increase": 551.7,
+          "measurement_type": "initial_spend_vs_cumulative_actual_spend",
+          "source_url": "https://www.latimes.com/local/education/la-me-edu-misis-spending-20160414-snap-story.html"
+        },
+        {
+          "project_or_contract": "Cal OES Next Generation 9-1-1 Regional Rollout (2019–2025)",
+          "jurisdiction_level": "State Agency (Cal OES — Exempt from CDT PAL/IPO as Telecom)",
+          "procurement_mechanism": "4 regional vendor contracts outside CDT IT oversight; abandoned at 23 of ~437 PSAPs (~5.3%) before $144.9M FY 2026–27 stabilization augmentation",
+          "initial_baseline_usd": 208400000,
+          "amended_or_actual_usd": 450000000,
+          "delta_usd": 241600000,
+          "multiplier": 2.16,
+          "pct_increase": 115.9,
+          "measurement_type": "2019_transition_baseline_vs_2019_2025_actual_spend",
+          "source_url": "https://lao.ca.gov/Publications/Report/5205"
+        },
+        {
+          "project_or_contract": "DCA IT/Services 1-Year NCB Amendment (CSA 2016-124)",
+          "jurisdiction_level": "State Agency (DCA / CDT)",
+          "procurement_mechanism": "Single 1-year NCB amendment (+$5.6M / +60%) approved without quantified avoided-cost justification",
+          "initial_baseline_usd": 9333333,
+          "amended_or_actual_usd": 14933333,
+          "delta_usd": 5600000,
+          "multiplier": 1.6,
+          "pct_increase": 60.0,
+          "measurement_type": "implied_base_from_audit_reported_60pct_and_5_6m_delta",
+          "source_url": "https://information.auditor.ca.gov/reports/2016-124/chapters.html"
+        },
+        {
+          "project_or_contract": "DHCS CA-MMIS Xerox Legacy Systems Group Hourly Rate (Contract 09-86210 Settlement)",
+          "jurisdiction_level": "State Agency (DHCS)",
+          "procurement_mechanism": "April 2016 termination settlement ($123M / $9M refund) increased incumbent legacy Systems Group hourly rate while DHCS launched $500M modular reset",
+          "initial_baseline_usd": 83.43,
+          "amended_or_actual_usd": 100.0,
+          "delta_usd": 16.57,
+          "multiplier": 1.2,
+          "pct_increase": 19.9,
+          "measurement_type": "hourly_billing_rate_usd",
+          "source_url": "https://www.dhcs.ca.gov/file/settlement20agreement200321201620193020final20web-pdf/"
+        }
+      ],
+      "termination_recovery_and_oversight_metrics": {
+        "marin_county_sap_sunk_spend_usd": 30000000,
+        "marin_county_deloitte_settlement_recovery_usd": 3900000,
+        "marin_county_recovery_rate_pct": 13.0,
+        "csa_2016_124_total_noncompetitive_over_1m_usd": 44000000000,
+        "csa_2016_124_dgs_claimed_ncb_requests_usd": 3200000000,
+        "csa_2016_124_csa_reconstructed_ncb_requests_usd": 5000000000,
+        "csa_2016_124_unjustified_sample_count": 9,
+        "csa_2016_124_sample_total_count": 27,
+        "csa_2016_124_unjustified_sample_value_usd": 1000000000,
+        "csa_2016_124_unsubstantiated_price_count": 14,
+        "csa_2016_124_missing_from_scprs_count": 12,
+        "csa_2016_124_scprs_sample_total_count": 31,
+        "csa_2019_112_lottery_unjustified_ncb_count": 8,
+        "csa_2019_112_lottery_sample_total_count": 15,
+        "csa_2019_112_lottery_unjustified_ncb_usd": 5700000,
+        "doj_erate_nec_bns_fine_restitution_usd": 20600000,
+        "doj_erate_nec_bns_undisclosed_sfusd_inflation_usd": 26000000,
+        "doj_erate_program_total_fines_restitution_usd": 40000000
+      }
+    }
+  }
+}

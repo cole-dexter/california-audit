@@ -75,7 +75,7 @@ class Wave14Comparisons(unittest.TestCase):
             rows = lab["wave14_statement_crosschecks"]["official_statement_comparisons"]["comparisons"]
             self.assertEqual([(r["statement_id"], [m["amount_usd"] for m in r["measures"]]) for r in rows],
                              [(r["statement_id"], [m["amount_usd"] for m in r["measures"]]) for r in self.result["comparisons"]])
-            self.assertEqual(len(dataset["statement_checks"]), 39)
+            self.assertEqual(len([x for x in dataset["statement_checks"] if x["id"].startswith("STMT-W14-")]), 39)
         for path in ("README.md", "public/llms-full.txt", "src/data/audit-dataset.json",
                      "public/data/audit-dataset.json", "src/data/forensic_wave14_output.json"):
             data = (ROOT / path).read_text()

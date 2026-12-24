@@ -21,12 +21,12 @@ LASTMOD = "2026-12-24"
 
 ROUTES = [
     ("/", "1.0", "weekly", "Overview — Front-Page Broadsheet, 6 Non-Overlapping Benchmarks & Evidentiary Taxonomy"),
-    ("/forensics", "0.95", "weekly", "Original Forensic Discoveries Lab — 84 Discoveries & 39 Statement Cross-Checks Across 12 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs & Wave 14 Statement Cross-Checks)"),
+    ("/forensics", "0.95", "weekly", "Original Forensic Discoveries Lab — 90 Discoveries & 78 Statement Cross-Checks Across 13 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks & Wave 15 Six-Track Audit)"),
     ("/money", "0.9", "weekly", "Money & Budget — 4-View Interactive Sankey Flow Explorer & FY 2019–27 Macro Budget Scale"),
-    ("/cases", "0.95", "weekly", "Cases & Ledger — 249 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
-    ("/regions", "0.9", "weekly", "Regions & Timeline — 8-Region Interactive California Audit Map & 231-Milestone Chronology (1999–2026)"),
-    ("/politics", "0.9", "weekly", "Politicians & Power — 119 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 257 Entities"),
-    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,351 Verified Primary Source URLs"),
+    ("/cases", "0.95", "weekly", "Cases & Ledger — 282 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
+    ("/regions", "0.9", "weekly", "Regions & Timeline — 8-Region Interactive California Audit Map & 261-Milestone Chronology (1999–2026)"),
+    ("/politics", "0.9", "weekly", "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 299 Entities"),
+    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,507 Verified Primary Source URLs"),
 ]
 
 
@@ -201,7 +201,7 @@ def write_llms_full_txt(ds: dict) -> None:
         "",
         "---",
         "",
-        f"## 6. All {len(sc_list)} Verified Public-Statement vs. Primary-Record Cross-Checks (Wave 14)",
+        f"## 6. All {len(sc_list)} Verified Public-Statement vs. Primary-Record Cross-Checks (Wave 14 + Wave 15)",
         "",
     ])
     for sc in sc_list:
