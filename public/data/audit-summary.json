@@ -7,9 +7,9 @@
   "license": "CC-BY-4.0 (data) / MIT (code)",
   "non_additive_warning": "DO NOT sum dollar figures across categories, eras, regions, or cases into a single headline total. Specifically: (1) EDD prison-inmate claims ($400M–$810M) are a subset of EDD pandemic UI fraud ($20.0B–$32.6B); (2) Private-insurer fraud schemes (e.g., $1.6B EKRA portion of the Oct 2026 LA healthcare takedown; private/employer-insured workers' comp lien rings) are explicitly separated from California public-program totals; (3) High-Speed Rail ($126.1B–$231.3B), Delta Conveyance ($20.1B), and pre-AB 182 school CAB repayment schedules ($1.405B) are multi-decade capital/debt figures rather than single-year stolen funds; (4) Regional & local audits (LAHSA, SF HSH, CalOptima, Sacramento/San Diego homelessness) include state/federal pass-through grants counted in statewide portfolios; (5) Improper payment rates (CMS PERM, CalFresh PER) and unverified outcomes are not equivalent to proven criminal theft; and (6) Historical 2000–2017 cases are reported in nominal dollars of their respective eras alongside 2018–2026 audits.",
   "stats": {
-    "total_cases": 168,
+    "total_cases": 177,
     "regions": 8,
-    "timeline_events": 144,
+    "timeline_events": 157,
     "corruption_cases": 61,
     "fiscal_years_tracked": 27,
     "failure_playbooks": 6,
@@ -22,7 +22,7 @@
     "network_edges": 68,
     "high_risk_areas": 8,
     "reforms": 11,
-    "forensic_discoveries": 60,
+    "forensic_discoveries": 70,
     "cab_districts_analyzed": 8,
     "healthcare_fraud_waves": 5,
     "nonprofit_990_orgs": 16,
@@ -30,7 +30,7 @@
     "overtime_outliers": 14,
     "behested_overlaps": 14,
     "multi_domain_actors": 16,
-    "unique_sources": 1075
+    "unique_sources": 1114
   },
   "headline_metrics": [
     {
@@ -145,7 +145,7 @@
     },
     {
       "url": "https://california.co-dex.io/forensics",
-      "description": "Original Forensic Discoveries Lab — 60 Discoveries Across 8 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8 Cross-Sector, Wave 9 Live Cross-Database & Wave 10 Breakthroughs)"
+      "description": "Original Forensic Discoveries Lab — 70 Discoveries Across 9 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8 Cross-Sector, Wave 9 Live Cross-Database, Wave 10 Breakthroughs & Wave 11 Unreported Breakthroughs)"
     },
     {
       "url": "https://california.co-dex.io/money",
@@ -153,19 +153,19 @@
     },
     {
       "url": "https://california.co-dex.io/cases",
-      "description": "Cases & Ledger — 168 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
+      "description": "Cases & Ledger — 177 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
     },
     {
       "url": "https://california.co-dex.io/regions",
-      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 144-Milestone Chronology (2001–2026)"
+      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 157-Milestone Chronology (2001–2026)"
     },
     {
       "url": "https://california.co-dex.io/politics",
-      "description": "Politicians & Power — 61 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 159 Entities"
+      "description": "Politicians & Power — 61 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 176 Entities"
     },
     {
       "url": "https://california.co-dex.io/oversight",
-      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,075 Verified Primary Source URLs"
+      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,114 Verified Primary Source URLs"
     }
   ],
   "cases_index": [
@@ -2352,6 +2352,123 @@
       "amount_high_usd": 71100000,
       "is_subset": false,
       "url": "https://california.co-dex.io/cases?case=ca-marine-sanctuary-foundation-noaa-71m-exec-pay-spike"
+    },
+    {
+      "id": "ca-cy2024-q4xxx-skin-substitute-billion-dollar-surge",
+      "title": "California Medicare Skin-Substitute (Q4xxx) 6.66x Two-Year Explosion ($150.1M -> $999.6M in CY 2024) & Unreported Solo/PA/NP Outliers Up to $2.61M Per Beneficiary",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Centers for Medicare & Medicaid Services (CMS) / HHS Office of Inspector General (OIG) / Noridian Healthcare Solutions (MAC Jurisdiction E)",
+      "amount_display": "$999.55M CY 2024 CA Medicare Q4xxx spend (6.66x CY 2022); $313.08M across 10 unreported/solo outliers ($12.9M–$73.2M each; $429.9M incl. San Gabriel #1 biller)",
+      "amount_low_usd": 313075498,
+      "amount_high_usd": 999553061,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-cy2024-q4xxx-skin-substitute-billion-dollar-surge"
+    },
+    {
+      "id": "ca-socal-independent-labs-87798-pcr-drug-stacking-2024",
+      "title": "Southern California Independent Clinical Labs' Unreported CY 2024 PCR-Stacking (87798) & Definitive Drug-Test (G0483) Surge ($40.73M Across 6 Labs, +200% YoY, Up to 125.5 Services/Beneficiary)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Centers for Medicare & Medicaid Services (CMS) / California Department of Public Health (CDPH Laboratory Field Services)",
+      "amount_display": "$40.73M CY 2024 Medicare payouts across 6 SoCal independent labs (+200% YoY from $13.58M); $20.55M across top 3 intensity outliers ($3,520–$5,355/bene)",
+      "amount_low_usd": 20547099,
+      "amount_high_usd": 40729307,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-socal-independent-labs-87798-pcr-drug-stacking-2024"
+    },
+    {
+      "id": "ca-dmepos-respiratory-trifecta-cgm-and-nemt-outliers-2024",
+      "title": "California Unreported CY 2024 DMEPOS '3-Code Respiratory Trifecta' ($17.49M Across Only Two CA E0636 Suppliers — 1,180x Westlake Surge as Winnetka Peer Deactivates), CGM Concentration ($12.74M) & Lemon Grove Non-Emergency Ambulance Outlier (10.4 Trips/Bene)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Centers for Medicare & Medicaid Services (CMS) / Noridian Healthcare Solutions (DME MAC Jurisdiction D)",
+      "amount_display": "$7.89M CY 2024 ($17.49M 2-yr) across California's only two E0636 3-code trifecta DME suppliers; $31.23M incl. Encino 2-code CGM outlier ($12.74M) & Lemon Grove A0428 ambulance outlier ($996K)",
+      "amount_low_usd": 7886650,
+      "amount_high_usd": 31227100,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-dmepos-respiratory-trifecta-cgm-and-nemt-outliers-2024"
+    },
+    {
+      "id": "ca-ctcac-lihtc-million-dollar-units-and-fee-concentration-2024-2026",
+      "title": "California CTCAC 4% LIHTC $1M+/Unit Statewide Cost Surge (29 Awarded Projects, $3.05B TDC, 89.7% Outside LA), $22.7M Developer Fees & Pacific West Concentration (2020–2026)",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "cost_overruns",
+      "agency": "California Tax Credit Allocation Committee (CTCAC) & California Debt Limit Allocation Committee (CDLAC), State Treasurer's Office",
+      "amount_display": "$3.05B (29 $1M+/Unit Awarded Projects) – $9.13B (95 $800K+/Unit Projects)",
+      "amount_low_usd": 3054305031,
+      "amount_high_usd": 9130386360,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-ctcac-lihtc-million-dollar-units-and-fee-concentration-2024-2026"
+    },
+    {
+      "id": "ca-swrcb-safer-failing-water-funding-gap-and-cliff-2019-2026",
+      "title": "SWRCB SAFER Drinking Water Bifurcation & FY 2027–29 Funding Cliff: 422 Still-Failing Systems (74.9% Zero Capital), $469M Spent on Still-Failing Systems, Oct 2026 TA Freeze & $1.075B Gap",
+      "era": "2018–2026",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California State Water Resources Control Board (SWRCB) — Division of Financial Assistance (DFA) & Division of Drinking Water (DDW)",
+      "amount_display": "$469.0M (Spent on 422 Still-Failing Systems) – $1.075B (FY 2027–29 SAFER Funding Gap)",
+      "amount_low_usd": 469015684,
+      "amount_high_usd": 1075000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-swrcb-safer-failing-water-funding-gap-and-cliff-2019-2026"
+    },
+    {
+      "id": "ca-fema-pa-closeout-bottleneck-calrecycle-2017-2026",
+      "title": "California FEMA Public Assistance Closeout Bottleneck: $8.80B Unclosed (42.6%), 78.4% of 2017–2021 Non-COVID Dollars Still Open & CalRecycle's 100% Unclosed $2.037B Portfolio",
+      "era": "2018–2026",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California Governor's Office of Emergency Services (Cal OES), CalRecycle, DWR, CAL FIRE, California State Parks & Local Subrecipients (FEMA Region 9)",
+      "amount_display": "$4.05B (2017–2021 Non-COVID Unclosed) – $8.80B (All CA FEMA PA Unclosed, 2017–2026)",
+      "amount_low_usd": 4050488299,
+      "amount_high_usd": 8798546571,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-fema-pa-closeout-bottleneck-calrecycle-2017-2026"
+    },
+    {
+      "id": "ca-federal-mitigation-housing-bottleneck-hmgp-cdbgdr-2017-2026",
+      "title": "California's $3.59B Dual Federal Mitigation & Disaster Housing Bottleneck: 67.9% of FEMA HMGP Unobligated ($1.896B) & 63.3% of HUD CDBG-DR Undisbursed at HCD ($1.692B)",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California Department of Housing and Community Development (HCD) & California Governor's Office of Emergency Services (Cal OES)",
+      "amount_display": "$1.69B (Undisbursed HUD CDBG-DR at HCD) – $3.59B (Combined HMGP + CDBG-DR Backlog)",
+      "amount_low_usd": 1691502952,
+      "amount_high_usd": 3587209627,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-federal-mitigation-housing-bottleneck-hmgp-cdbgdr-2017-2026"
+    },
+    {
+      "id": "ca-fema-catz-management-cost-concentration-caloes-2017-2026",
+      "title": "FEMA Category Z Management Cost Concentration in California: $613.39M Statewide Administrative Obligations, 56.4% Captured by Cal OES ($345.84M) & 16.1%–16.2% Overhead Ratios on 2023–2024 Disasters",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "cost_overruns",
+      "agency": "California Governor's Office of Emergency Services (Cal OES), CalRecycle, Major Nonprofit Hospital Systems & County Subrecipients",
+      "amount_display": "$345.8M (Cal OES Category Z Alone) – $613.4M (All CA FEMA Category Z Management Costs, 2017–2026)",
+      "amount_low_usd": 345838010,
+      "amount_high_usd": 613391454,
+      "is_subset": true,
+      "url": "https://california.co-dex.io/cases?case=ca-fema-catz-management-cost-concentration-caloes-2017-2026"
+    },
+    {
+      "id": "ca-usace-wildfire-debris-contractor-concentration-ecc-2017-2026",
+      "title": "Federal Wildfire Debris Removal Vendor Concentration in California: ECC Corporate Family Captures $1.848B (2017–2026), Including 98.7% ($1.547B) of 2025 LA Wildfire Federal Contracts Under Single-Award USACE IDIQ",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "U.S. Army Corps of Engineers (USACE Los Angeles & Rock Island Districts) & FEMA Mission Assignments (California)",
+      "amount_display": "$1.55B (ECC 2025 LA Wildfires, 98.7% Share) – $2.07B (ECC + AshBritt CA Federal Debris Oligopoly, 2017–2026)",
+      "amount_low_usd": 1546851435,
+      "amount_high_usd": 2074947350,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-usace-wildfire-debris-contractor-concentration-ecc-2017-2026"
     }
   ],
   "corruption_cases_index": [

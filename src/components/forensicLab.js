@@ -21,7 +21,162 @@ import {
   renderLongitudinal27YrBudgetChart,
   renderFailurePlaybooksChart,
   renderCabMultiplesChart,
+  renderBreakthroughVisualChart,
 } from '../charts/forensicCharts.js';
+
+const DISCOVERY_TOPICS = [
+  { id: 'all', label: 'All Discoveries' },
+  { id: 'breakthroughs', label: 'Breakthroughs (Live APIs)' },
+  { id: 'healthcare', label: 'Healthcare & Medicare' },
+  { id: 'procurement', label: 'Procurement & Bonds' },
+  { id: 'pensions', label: 'Pensions & Payroll' },
+  { id: 'nonprofits', label: 'Nonprofits & Grants' },
+  { id: 'infrastructure', label: 'Special Districts & Infrastructure' },
+];
+
+function classifyDiscoveryTopics(fd) {
+  const text = `${fd?.id || ''} ${fd?.module || ''} ${fd?.kicker || ''} ${fd?.title || ''} ${fd?.summary || ''}`.toLowerCase();
+  const topics = new Set();
+
+  if (
+    /live |api|wave10|wave11|disc-w10|disc-w11|scprs|cdiac|cms |oig|nppes|usaspending|propublica|dgs open-data|9-year sco|fd-sco-/.test(
+      text
+    )
+  ) {
+    topics.add('breakthroughs');
+  }
+  if (
+    /hospice|medicare|medi-cal|dhcs|oig|nppes|healthcare|calaim|behavioral health|bhcip|dme|hha|mfcu|borrego/.test(
+      text
+    )
+  ) {
+    topics.add('healthcare');
+  }
+  if (
+    /procurement|scprs|ncb|sole-source|bond|cab |cabs|cdiac|dvbe|levine|vendor|it overrun|deloitte|accenture|false claims|fca/.test(
+      text
+    )
+  ) {
+    topics.add('procurement');
+  }
+  if (
+    /pension|opeb|overtime|payroll|adc |ucrp|retirement|vacancy|calpers|ladwp|lafd|sfpd/.test(
+      text
+    )
+  ) {
+    topics.add('pensions');
+  }
+  if (
+    /nonprofit|990|single audit|irs|head start|marsell|grant|conduit|charit|homeless|behested|form 803|solvency/.test(
+      text
+    )
+  ) {
+    topics.add('nonprofits');
+  }
+  if (
+    /special district|water|broadband|rail|infrastructure|grand jury|k-12|k–12|school|housing|homekey|cpuc|ggrf|municipal|local|restitution|liability|26-year|appropriation/.test(
+      text
+    )
+  ) {
+    topics.add('infrastructure');
+  }
+
+  if (topics.size === 0) topics.add('infrastructure');
+  return [...topics];
+}
+
+function primaryDiscoveryCategory(fd, topics) {
+  const ordered = [
+    ['healthcare', 'Healthcare & Medicare'],
+    ['procurement', 'Procurement & Bonds'],
+    ['pensions', 'Pensions & Payroll'],
+    ['nonprofits', 'Nonprofits & Grants'],
+    ['infrastructure', 'Special Districts & Infra'],
+    ['breakthroughs', 'Live API Breakthrough'],
+  ];
+  for (const [id, label] of ordered) {
+    if (topics.includes(id)) return label;
+  }
+  return discoveryTabLabel(discoveryTabIndex(fd));
+}
+
+function extractDiscoveryHeroMetric(statDisplay) {
+  const s = String(statDisplay || '').trim();
+  if (!s) return { hero: '', detail: '' };
+
+  // Prefer the first high-impact $, %, multiple (x/×), or ratio (N:1) across the stat display
+  const strongMatch = s.match(
+    /([+-]?\$?\d[\d.,]*(?:\s*[BMK]|%|x|×)(?:\s*[-–→]\s*[+-]?\$?\d[\d.,]*(?:\s*[BMK]|%|x|×))?|\d[\d.,]*:\d[\d.,]*)/i
+  );
+  if (strongMatch) {
+    return {
+      hero: strongMatch[1].replace(/\s+/g, ''),
+      detail: s,
+    };
+  }
+
+  // Fallback: leading integer + short unit from the first bullet segment
+  const firstSeg = s.split(/[•|·]/)[0].trim();
+  const shortWords = firstSeg.split(/\s+/).slice(0, 3).join(' ');
+  return {
+    hero: shortWords.length <= 22 ? shortWords : firstSeg.slice(0, 20),
+    detail: s,
+  };
+}
+
+function extractDiscoveryTakeaway(fd) {
+  const explicit = fd?.plain_summary || fd?.takeaway;
+  const full = String(fd?.summary || '').trim();
+  if (explicit) {
+    return {
+      takeaway: String(explicit).trim(),
+      fullEvidence: full,
+      hasMore: Boolean(full && full !== String(explicit).trim()),
+    };
+  }
+  if (!full) return { takeaway: '', fullEvidence: '', hasMore: false };
+
+  const abbrevs =
+    /(?:U\.S|St|No|Inc|Corp|Dept|Gov|Sen|Rep|Dr|Mr|Ms|vs|etc|e\.g|i\.e|Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec|Res|Sec|Assn|Assoc|Co|Jr|Sr|Est|Fig|Vol|approx|Cal|Dist)\.$/i;
+  let sentenceEnd = -1;
+  let parenDepth = 0;
+
+  for (let i = 0; i < full.length - 1; i++) {
+    const ch = full[i];
+    if (ch === '(') parenDepth += 1;
+    else if (ch === ')') parenDepth = Math.max(0, parenDepth - 1);
+
+    if (i >= 36 && parenDepth === 0 && (ch === '.' || ch === '!' || ch === '?') && /\s/.test(full[i + 1])) {
+      const before = full.slice(0, i + 1);
+      if (ch === '.' && abbrevs.test(before)) continue;
+      if (ch === '.' && /\d\.$/.test(before) && /^\s*\d/.test(full.slice(i + 1))) continue;
+      sentenceEnd = i + 1;
+      break;
+    }
+  }
+
+  let lead = sentenceEnd !== -1 ? full.slice(0, sentenceEnd).trim() : full;
+
+  // Keep upfront takeaway scannable (2-3 lines) even for dense single-sentence entries
+  if (lead.length > 235) {
+    const windowStr = lead.slice(85, 225);
+    const clauseBreak = windowStr.search(/[;—]| - /);
+    if (clauseBreak !== -1) {
+      lead = `${lead.slice(0, 85 + clauseBreak).trim().replace(/[,;:\-—]+$/, '')}.`;
+    } else {
+      const spaceIdx = lead.lastIndexOf(' ', 218);
+      const cut = spaceIdx > 100 ? lead.slice(0, spaceIdx) : lead.slice(0, 218);
+      lead = `${cut.replace(/[,;:\-—]+$/, '')}…`;
+    }
+  }
+
+  const hasMore = lead.length < full.length - 12;
+  return {
+    takeaway: lead,
+    fullEvidence: full,
+    hasMore,
+  };
+}
 
 function csvCell(val) {
   const str = val === null || val === undefined ? '' : String(val);
@@ -224,11 +379,69 @@ export function initForensicLab(container, dataset, callbacks = {}) {
       </div>
     </aside>
 
-    <!-- Featured Original Discovery Cards -->
+    <!-- At-a-Glance Visual Highlights Pure-SVG Graphic Strip -->
+    <div class="viz-frame forensic-breakthrough-frame" style="margin-bottom:1.5rem">
+      <div class="viz-frame-header">
+        <div>
+          <h3 class="viz-title">At-a-Glance Visual Highlights: Cross-Database Breakthroughs</h3>
+          <p class="viz-subtitle">Key empirical findings visualized side-by-side: appropriation-to-delivery lag, the 39.00× procurement cap cliff, Medicare hospice vanishing rates, and municipal high-risk blind spots.</p>
+        </div>
+        <span class="badge tone-cobalt">Pure-SVG Civic Ledger Graphic</span>
+      </div>
+      <div id="forensic-chart-breakthroughs" class="chart-stage"></div>
+    </div>
+
+    <!-- Featured Original Discovery Cards + Interactive Topic Filter & Instant Search -->
     <div class="section-subheader" style="margin-top:0.25rem">
       <h3 class="sub-heading">${featured.length} Featured Original Discoveries</h3>
-      <p class="sub-caption">Cross-module empirical findings computed directly from public IRS XML, FAC Single Audits, CDT trackers, Transparent California payroll, CSA backlogs, FPPC Form 803 filings, 27-FY DOF budgets, CDIAC school CABs, and SCO special-district filings.</p>
+      <p class="sub-caption">Filter by topic or keyword to scan plain-English takeaways first, then expand any card for full forensic evidence, methodology, and primary public-record sources.</p>
     </div>
+
+    <div class="filter-bar forensic-discovery-filter-bar" aria-label="Filter original forensic discoveries">
+      <div class="forensic-discovery-pills-wrap">
+        <span class="filter-label-text" id="forensic-discovery-topic-label">Filter by Topic</span>
+        <div class="pill-row" role="group" aria-labelledby="forensic-discovery-topic-label" id="forensic-discovery-pills" style="margin:0.35rem 0 0">
+          ${DISCOVERY_TOPICS.map(
+            (t, i) => `
+              <button
+                type="button"
+                class="pill-btn${i === 0 ? ' is-active' : ''}"
+                data-discovery-topic="${escapeHtml(t.id)}"
+                aria-pressed="${i === 0 ? 'true' : 'false'}"
+              >
+                ${escapeHtml(t.label)}
+              </button>
+            `
+          ).join('')}
+        </div>
+      </div>
+      <div class="forensic-discovery-search-row">
+        <div class="filter-field filter-field-grow">
+          <label for="forensic-discovery-search">Search ${featured.length} discoveries (agency, dollar figure, EIN, city, API)</label>
+          <input
+            type="search"
+            id="forensic-discovery-search"
+            placeholder="e.g., hospice, $250K, SCPRS, Prop 1, UCRP, Marsell, Deloitte…"
+            autocomplete="off"
+          >
+        </div>
+        <div class="forensic-discovery-bar-actions">
+          <span class="badge badge-neutral mono forensic-discovery-count-badge" id="forensic-discovery-count" role="status">
+            Showing 0 of ${featured.length} original discoveries
+          </span>
+          <button
+            type="button"
+            id="forensic-discovery-expand-btn"
+            class="btn-link-chip forensic-discovery-expand-btn"
+            aria-expanded="false"
+            aria-controls="forensic-featured-grid"
+          >
+            Show All (${featured.length})
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div class="forensic-discoveries-grid" id="forensic-featured-grid"></div>
     <div class="disclosure-footer forensic-featured-disclosure" id="forensic-featured-disclosure"></div>
 
@@ -1360,43 +1573,139 @@ export function initForensicLab(container, dataset, callbacks = {}) {
     if (idx >= 0) activateTab(idx);
   });
 
-  // Featured Original Discoveries — Progressive Disclosure (Top 6 by default)
+  // Mount At-a-Glance Visual Highlights Pure-SVG Graphic Strip
+  const breakthroughStageEl = container.querySelector('#forensic-chart-breakthroughs');
+  if (breakthroughStageEl) {
+    renderBreakthroughVisualChart(breakthroughStageEl, lab);
+  }
+
+  // Featured Original Discoveries — Scannable 3-Tier Cards + Topic Filter & Instant Search
   const featuredGridEl = container.querySelector('#forensic-featured-grid');
   const featuredDisclosureEl = container.querySelector('#forensic-featured-disclosure');
+  const discoveryPillsEl = container.querySelector('#forensic-discovery-pills');
+  const discoverySearchEl = container.querySelector('#forensic-discovery-search');
+  const discoveryCountEl = container.querySelector('#forensic-discovery-count');
+  const discoveryExpandBtn = container.querySelector('#forensic-discovery-expand-btn');
+
+  let discoveryTopic = 'all';
+  let discoveryQuery = '';
   let showAllFeatured = false;
   const FEATURED_DEFAULT_LIMIT = 6;
 
+  // Precompute topics & search haystack once per discovery
+  const indexedFeatured = featured.map((fd) => {
+    const topics = classifyDiscoveryTopics(fd);
+    const categoryLabel = primaryDiscoveryCategory(fd, topics);
+    const searchHay = `${fd.id || ''} ${fd.kicker || ''} ${fd.stat_display || ''} ${fd.title || ''} ${fd.summary || ''} ${fd.ethics_tag || ''} ${fd.source_label || ''} ${categoryLabel}`.toLowerCase();
+    return { fd, topics, categoryLabel, searchHay };
+  });
+
+  // Annotate topic filter pills with live counts
+  if (discoveryPillsEl) {
+    for (const btn of discoveryPillsEl.querySelectorAll('[data-discovery-topic]')) {
+      const topicId = btn.dataset.discoveryTopic;
+      const base = DISCOVERY_TOPICS.find((t) => t.id === topicId)?.label || btn.textContent.trim();
+      const cnt =
+        topicId === 'all'
+          ? indexedFeatured.length
+          : indexedFeatured.filter((item) => item.topics.includes(topicId)).length;
+      btn.textContent = `${base} (${cnt})`;
+    }
+  }
+
   function renderFeaturedDiscoveries() {
     if (!featuredGridEl) return;
-    const needsToggle = featured.length > FEATURED_DEFAULT_LIMIT;
-    const visible = needsToggle && !showAllFeatured
-      ? featured.slice(0, FEATURED_DEFAULT_LIMIT)
-      : featured;
+    const q = discoveryQuery.trim().toLowerCase();
+    const isFiltered = discoveryTopic !== 'all' || q.length > 0;
 
-    featuredGridEl.innerHTML = visible.map((fd) => {
-      const tone = discoveryTone(fd);
-      const targetTab = discoveryTabIndex(fd);
-      const srcUrl = safeHttpUrl(fd.source_url);
-      return `
-        <article class="forensic-discovery-card ${tone}">
-          <div class="forensic-card-top">
-            <p class="forensic-card-kicker">${escapeHtml(fd.kicker)}</p>
-            <p class="forensic-card-stat mono">${escapeHtml(fd.stat_display)}</p>
-            <h4 class="forensic-card-title">${escapeHtml(fd.title)}</h4>
-            <p class="forensic-card-summary">${escapeHtml(fd.summary)}</p>
-          </div>
-          <div class="forensic-card-footer">
-            <span class="badge ${tone}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(fd.ethics_tag)}</span>
-            <div class="forensic-card-actions">
-              ${srcUrl ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip" title="${escapeHtml(fd.source_label || 'Primary Source')}">Source ↗</a>` : ''}
-              <button type="button" class="btn-link-chip forensic-jump-btn" data-jump-tab="${targetTab}">
-                Open ${escapeHtml(discoveryTabLabel(targetTab))} →
-              </button>
-            </div>
-          </div>
-        </article>
+    const matching = indexedFeatured.filter((item) => {
+      if (discoveryTopic !== 'all' && !item.topics.includes(discoveryTopic)) return false;
+      if (q && !item.searchHay.includes(q)) return false;
+      return true;
+    });
+
+    const needsToggle = matching.length > FEATURED_DEFAULT_LIMIT;
+    const visible = needsToggle && !showAllFeatured && !isFiltered
+      ? matching.slice(0, FEATURED_DEFAULT_LIMIT)
+      : needsToggle && !showAllFeatured
+        ? matching.slice(0, FEATURED_DEFAULT_LIMIT)
+        : matching;
+
+    if (discoveryCountEl) {
+      discoveryCountEl.textContent = isFiltered
+        ? `Showing ${visible.length} of ${matching.length} matching (${featured.length} total)`
+        : `Showing ${visible.length} of ${featured.length} original discoveries`;
+    }
+
+    if (discoveryExpandBtn) {
+      if (needsToggle) {
+        discoveryExpandBtn.hidden = false;
+        discoveryExpandBtn.setAttribute('aria-expanded', showAllFeatured ? 'true' : 'false');
+        discoveryExpandBtn.textContent = showAllFeatured
+          ? `Collapse to Top ${FEATURED_DEFAULT_LIMIT}`
+          : `Show All (${matching.length})`;
+      } else {
+        discoveryExpandBtn.hidden = true;
+      }
+    }
+
+    if (visible.length === 0) {
+      featuredGridEl.innerHTML = `
+        <div class="forensic-discovery-empty">
+          <p class="mono-meta" style="margin:0 0 0.65rem">No original discoveries match the active topic filter or search query.</p>
+          <button type="button" class="btn-link-chip" id="forensic-discovery-reset-btn">Reset topic &amp; search filters</button>
+        </div>
       `;
-    }).join('');
+    } else {
+      featuredGridEl.innerHTML = visible.map(({ fd, categoryLabel }) => {
+        const tone = discoveryTone(fd);
+        const targetTab = discoveryTabIndex(fd);
+        const srcUrl = safeHttpUrl(fd.source_url);
+        const { hero, detail } = extractDiscoveryHeroMetric(fd.stat_display);
+        const { takeaway, fullEvidence, hasMore } = extractDiscoveryTakeaway(fd);
+
+        return `
+          <article class="forensic-discovery-card ${tone}">
+            <div class="forensic-card-top">
+              <div class="discovery-card-head-row">
+                <span class="badge ${tone} discovery-cat-pill">${escapeHtml(categoryLabel)}</span>
+                <span class="forensic-card-kicker">${escapeHtml(fd.kicker)}</span>
+              </div>
+
+              <div class="discovery-hero-band">
+                ${hero ? `<span class="discovery-hero-metric mono">${escapeHtml(hero)}</span>` : ''}
+                ${detail && detail !== hero ? `<span class="discovery-hero-context mono">${escapeHtml(detail)}</span>` : ''}
+              </div>
+
+              <h4 class="forensic-card-title">${escapeHtml(fd.title)}</h4>
+              <p class="discovery-takeaway">${escapeHtml(takeaway)}</p>
+            </div>
+
+            <div class="forensic-card-middle">
+              ${hasMore ? `
+                <details class="discovery-details">
+                  <summary>Read full forensic evidence &amp; math</summary>
+                  <div class="discovery-details-body">
+                    <p class="forensic-card-summary">${escapeHtml(fullEvidence)}</p>
+                    ${fd.source_label ? `<p class="discovery-source-note mono-meta"><strong>Primary Source:</strong> ${escapeHtml(fd.source_label)}</p>` : ''}
+                  </div>
+                </details>
+              ` : (fd.source_label ? `<p class="discovery-source-note mono-meta"><strong>Primary Source:</strong> ${escapeHtml(fd.source_label)}</p>` : '')}
+            </div>
+
+            <div class="forensic-card-footer">
+              <span class="badge ${tone} discovery-ethics-badge"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(fd.ethics_tag)}</span>
+              <div class="forensic-card-actions">
+                ${srcUrl ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip" title="${escapeHtml(fd.source_label || 'Primary Source')}">Source ↗</a>` : ''}
+                <button type="button" class="btn-link-chip forensic-jump-btn" data-jump-tab="${targetTab}">
+                  Inspect ${escapeHtml(discoveryTabLabel(targetTab))} →
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
 
     if (featuredDisclosureEl) {
       if (needsToggle) {
@@ -1410,8 +1719,8 @@ export function initForensicLab(container, dataset, callbacks = {}) {
             aria-controls="forensic-featured-grid"
           >
             ${showAllFeatured
-              ? `Show fewer discoveries (top ${FEATURED_DEFAULT_LIMIT} of ${featured.length})`
-              : `Show all ${featured.length} forensic discoveries`}
+              ? `Show fewer discoveries (top ${FEATURED_DEFAULT_LIMIT} of ${matching.length})`
+              : `Show all ${matching.length} ${isFiltered ? 'matching' : 'forensic'} discoveries`}
           </button>
         `;
       } else {
@@ -1421,6 +1730,35 @@ export function initForensicLab(container, dataset, callbacks = {}) {
     }
   }
 
+  discoveryPillsEl?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-discovery-topic]');
+    if (!btn) return;
+    discoveryTopic = btn.dataset.discoveryTopic || 'all';
+    for (const b of discoveryPillsEl.querySelectorAll('[data-discovery-topic]')) {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    }
+    // Automatically expand when user selects a specific topic so results are immediately visible
+    if (discoveryTopic !== 'all') {
+      showAllFeatured = true;
+    }
+    renderFeaturedDiscoveries();
+  });
+
+  discoverySearchEl?.addEventListener('input', () => {
+    discoveryQuery = discoverySearchEl.value;
+    if (discoveryQuery.trim().length > 0) {
+      showAllFeatured = true;
+    }
+    renderFeaturedDiscoveries();
+  });
+
+  discoveryExpandBtn?.addEventListener('click', () => {
+    showAllFeatured = !showAllFeatured;
+    renderFeaturedDiscoveries();
+  });
+
   featuredDisclosureEl?.addEventListener('click', (e) => {
     if (!e.target.closest('#forensic-featured-toggle')) return;
     showAllFeatured = !showAllFeatured;
@@ -1429,8 +1767,23 @@ export function initForensicLab(container, dataset, callbacks = {}) {
 
   renderFeaturedDiscoveries();
 
-  // Featured Discovery Jump-to-Tab buttons
+  // Featured Discovery Jump-to-Tab & Reset buttons
   featuredGridEl?.addEventListener('click', (e) => {
+    if (e.target.closest('#forensic-discovery-reset-btn')) {
+      discoveryTopic = 'all';
+      discoveryQuery = '';
+      showAllFeatured = false;
+      if (discoverySearchEl) discoverySearchEl.value = '';
+      if (discoveryPillsEl) {
+        for (const b of discoveryPillsEl.querySelectorAll('[data-discovery-topic]')) {
+          const active = b.dataset.discoveryTopic === 'all';
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        }
+      }
+      renderFeaturedDiscoveries();
+      return;
+    }
     const jumpBtn = e.target.closest('[data-jump-tab]');
     if (!jumpBtn) return;
     const idx = Number(jumpBtn.dataset.jumpTab);

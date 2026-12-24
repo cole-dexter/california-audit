@@ -74,7 +74,7 @@ const dossierDialog = createDossierDialog(dialogEl, dataset, lookups);
 // ==========================================================================
 function renderHeroSection(actions) {
   const { meta, headline_metrics, taxonomy, cases } = dataset;
-  const forensicCount = meta.stats.forensic_discoveries ?? 60;
+  const forensicCount = meta.stats.forensic_discoveries ?? 70;
   const fyCount = meta.stats.fiscal_years_tracked ?? 27;
   const latestBudgetVal = dataset.budget_context.historical_budgets.at(-1).total_all_funds_billions;
   const latestBudgetDisplay = formatBillions(latestBudgetVal);
@@ -1004,7 +1004,7 @@ const SPA_ROUTES = [
     aliases: ['/overview'],
     title: 'The California Public Spending Audit (2000–2026) — Overview',
     description:
-      'Independent 26-year (2000–2026) primary-source audit of California public spending: 168 cases, 61 legal/FPPC cases, 60 forensic discoveries, $538.9B FY 2026–27 budget context, and 1,075 sources.',
+      'Independent 26-year (2000–2026) primary-source audit of California public spending: 177 cases, 61 legal/FPPC cases, 70 forensic discoveries, $538.9B FY 2026–27 budget context, and 1,114 sources.',
     primarySection: 'overview',
   },
   {
@@ -1012,7 +1012,7 @@ const SPA_ROUTES = [
     path: '/forensics',
     title: 'Original Forensic Discoveries Lab | California Public Spending Audit',
     description:
-      'Eight reproducible Python forensic audits (60 discoveries) of California IRS Form 990 nonprofits, $3.63B state IT overruns, payroll overtime, FPPC Form 803 overlaps, school CABs, $114.7B special districts, Wave 8–9 cross-database audits, and Wave 10 breakthroughs (Nov–Dec 2026 HHS-OIG hospice purge, 483-city FY25 retirement inversion, 39x SCPRS $250K cliff, CDIAC bond fees & IRS/USASpending shell conduits).',
+      'Nine reproducible Python forensic audits (70 discoveries) of California IRS Form 990 nonprofits, $3.63B state IT overruns, payroll overtime, FPPC Form 803 overlaps, school CABs, $114.7B special districts, Wave 8–10 cross-database breakthroughs, and Wave 11 unreported breakthroughs (CA $1.00B Q4xxx skin-substitute surge, SoCal 6-lab PCR stacking, DMEPOS trifecta, CTCAC 29 $1M+/unit LIHTC awards, SWRCB SAFER bifurcation & $1.075B cliff, $8.80B FEMA PA closeout backlog & ECC 98.7% LA wildfire concentration).',
     primarySection: 'discoveries',
   },
   {
@@ -1026,9 +1026,9 @@ const SPA_ROUTES = [
   {
     id: 'cases',
     path: '/cases',
-    title: '168 Audited Cases & Sortable Master Ledger (2000–2026) | California Audit',
+    title: '177 Audited Cases & Sortable Master Ledger (2000–2026) | California Audit',
     description:
-      'Compare all 168 audited California fraud, improper payment, unverified outcome, and cost overrun cases (2000–2026) with Era/Domain filters, Log/Linear scale, and CSV export.',
+      'Compare all 177 audited California fraud, improper payment, unverified outcome, and cost overrun cases (2000–2026) with Era/Domain filters, Log/Linear scale, and CSV export.',
     primarySection: 'cases',
   },
   {
@@ -1036,7 +1036,7 @@ const SPA_ROUTES = [
     path: '/regions',
     title: 'California Regional Audit Map & 2001–2026 Timeline | California Audit',
     description:
-      'Interactive 8-region California county & municipal audit map (LA, SF, Alameda, OC, San Diego, Sacramento, Central Valley, Inland Empire) plus 144 chronological accountability milestones.',
+      'Interactive 8-region California county & municipal audit map (LA, SF, Alameda, OC, San Diego, Sacramento, Central Valley, Inland Empire) plus 157 chronological accountability milestones.',
     primarySection: 'regions',
   },
   {
@@ -1044,15 +1044,15 @@ const SPA_ROUTES = [
     path: '/politics',
     title: 'Politicians, 61 Legal/Corruption Cases, Lobbying & Power Network | California Audit',
     description:
-      'Explore 61 court-verified bipartisan California corruption, civil fraud & FPPC cases, $1.025B lobbying spend, 2026 Governor race & PACs, 12 state vendors, a 40-node relationship network, and 159 entities.',
+      'Explore 61 court-verified bipartisan California corruption, civil fraud & FPPC cases, $1.025B lobbying spend, 2026 Governor race & PACs, 12 state vendors, a 40-node relationship network, and 176 entities.',
     primarySection: 'politics',
   },
   {
     id: 'oversight',
     path: '/oversight',
-    title: 'Oversight Ecosystem, Reforms & 1,075 Primary Sources | California Audit',
+    title: 'Oversight Ecosystem, Reforms & 1,114 Primary Sources | California Audit',
     description:
-      'California State Auditor High-Risk list, 7 oversight agencies, structural root causes, legislative reforms tracker, and searchable archive of all 1,075 verified primary source URLs.',
+      'California State Auditor High-Risk list, 7 oversight agencies, structural root causes, legislative reforms tracker, and searchable archive of all 1,114 verified primary source URLs.',
     primarySection: 'oversight',
   },
 ];

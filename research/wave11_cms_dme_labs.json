@@ -1,0 +1,1085 @@
+{
+  "metadata": {
+    "wave": "wave11_cms_dme_labs",
+    "title": "Live CY 2024 CMS Medicare Skin-Substitute (Q4xxx), Independent Clinical Lab (87798/G0483), DMEPOS & Non-Emergency Ambulance (A0428) California Outliers",
+    "as_of_date": "2026-12-24",
+    "author_agent": "medicaid-dme-hunter",
+    "ethics_and_evidentiary_note": "Every NPI, HCPCS code, service count, beneficiary count, address, authorized official, and Medicare payment figure is extracted verbatim from live federal open datasets queried on December 24, 2026: CMS Medicare Physician & Other Practitioners by Provider and Service (CY 2022–2024), CMS Medicare Physician & Other Practitioners by Provider (CY 2023–2024), CMS Medicare DMEPOS by Supplier and by Supplier & Service (CY 2023–2024), HHS-OIG LEIE (Dec 2026 release), and CMS NPPES NPI Registry API v2.1. Zero providers are accused of criminal fraud; all empirical billing outliers, rapid year-over-year spikes, standing-order testing signatures, and post-billing NPPES deactivations are strictly classified as unverified_spending with explicit non-criminal caveats."
+  },
+  "new_cases": [
+    {
+      "id": "ca-cy2024-q4xxx-skin-substitute-billion-dollar-surge",
+      "title": "California Medicare Skin-Substitute (Q4xxx) 6.66x Two-Year Explosion ($150.1M -> $999.6M in CY 2024) & Unreported Solo/PA/NP Outliers Up to $2.61M Per Beneficiary",
+      "short_title": "CA $1.00B Q4xxx Skin-Substitute Surge & $2.61M/Bene Outliers",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Extreme Per-Beneficiary Billing Anomaly & Rapid YoY Surge (Unverified Spending / Audit Target)",
+      "agency": "Centers for Medicare & Medicaid Services (CMS) / HHS Office of Inspector General (OIG) / Noridian Healthcare Solutions (MAC Jurisdiction E)",
+      "amount_low_usd": 313075498,
+      "amount_high_usd": 999553061,
+      "amount_display": "$999.55M CY 2024 CA Medicare Q4xxx spend (6.66x CY 2022); $313.08M across 10 unreported/solo outliers ($12.9M–$73.2M each; $429.9M incl. San Gabriel #1 biller)",
+      "amount_basis": "Exact programmatic sum of live CMS Medicare Physician & Other Practitioners by Provider and Service API (CY 2024 UUID 92396110-2aed-4d63-a6a2-5d6207d46a29; CY 2023 UUID 0e9f2f2b-7bf9-451a-912c-e02e654dd725; CY 2022 UUID e650987d-01b7-4f09-b75e-b0b075afbf98) filtered to Rndrng_Prvdr_State_Abrvtn=CA and HCPCS_Cd STARTS_WITH 'Q4'. Upper bound ($999,553,061) is total CY 2024 California Medicare Part B Q4xxx payments across 400 NPIs (up from $330,069,871 in CY 2023 and $150,114,531 in CY 2022). Lower bound ($313,075,498) is CY 2024 Q4xxx payments across 10 previously unreported individual California practitioners (excluding San Gabriel's #1 biller Aaron Jeng at $116,827,222 who was previously noted in a Feb 2026 OpenMedicare blog for CY 2023 data): Ravi Kapadia ($73.16M), Phillip Myers ($42.21M), Andrea Vasquez ($32.85M), Kelly Powell ($32.02M), Mohammed Hassan ($26.76M), Babak Hajhosseini ($20.78M), Chibuikem Okoro ($18.89M), Rodalyn Brown ($14.51M), Robert Goldberg ($12.87M), and Joshua Day ($10.01M) — plus $29.01M in non-Q4xxx Part B payments to those 10 NPIs ($342.09M total Part B).",
+      "original_estimate_usd": 150114531,
+      "recovered_usd": null,
+      "timeframe": "CY 2022 – CY 2024 Medicare Part B utilization cross-matched to Dec 24, 2026 NPPES & OIG LEIE",
+      "era": "2018–2026",
+      "region": "Statewide (Bakersfield, Visalia, Cerritos, Grass Valley, Whittier, San Gabriel, Los Angeles, Temecula, Carlsbad, Pasadena)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Reflects federal Medicare Part B Fee-For-Service payouts only; Medi-Cal, Medicare Advantage, and commercial insurer payouts are excluded.",
+      "overlap_note": "Distinct from the Dec 2026 DOJ False Claims Act settlement in ca-global-wound-care-525m-fca-2026 (Global Wound Care Medical Group); captures the live CY 2024 statewide $1.00B California Q4xxx surge and previously unreported individual practitioners across Central Valley, Inland Empire, Sierra Foothills, and Southern California.",
+      "source_dossier": "research/wave11_cms_dme_labs.json",
+      "summary": "Live CY 2022–2024 CMS Medicare Part B data reveals an unreported, statewide skin-substitute (HCPCS Q4xxx) spending explosion in California: annual Medicare payouts surged 6.66x in two years — from $150.11M (312 NPIs) in CY 2022 to $330.07M (336 NPIs) in CY 2023 (+119.9%) and $999.55M (400 NPIs) in CY 2024 (+202.8% YoY). While public reporting focused on Arizona nurse practitioners or the Dec 2026 Global Wound Care Medical Group settlement, live CY 2024 California data exposes a wave of previously unreported solo practitioners, physician assistants, and nurse practitioners jumping from $0 in CY 2023 to $12.9M–$73.2M in a single year — led by Bakersfield general surgeon Ravi Kapadia (NPI 1669736427) at $73.16M in Q4xxx across just 28 beneficiaries ($2,613,022 per beneficiary, 55,394 sq cm of Helicoll Q4164), Cerritos nurse practitioner Andrea Vasquez (NPI 1700341427) jumping from $0 total Medicare in CY 2023 to $32.85M in Q4164 across 21 beneficiaries ($1,564,311/beneficiary), a two-PA Visalia clinic (Phillip Myers & Joshua Day, 4050 S Demaree St) billing $52.22M combined (+2,588% YoY), and Grass Valley DO Kelly Powell (NPI 1821442666) whose NPI is now deactivated/removed from NPPES after billing $42.10M total ($32.02M Q4xxx across 67 beneficiaries) in CY 2024. Zero of these 400 CY 2024 California Q4xxx billers appear on HHS-OIG's December 2026 LEIE exclusion list.",
+      "where_money_went": "CY 2024 Medicare Part B payments for high-priced per-square-centimeter amniotic/collagen skin substitutes (primarily Q4164 Helicoll at ~$1,244/sq cm, Q4205 Membrane Wrap at ~$1,006/sq cm, Q4290 Membrane Wrap-Hydro at ~$1,537/sq cm, Q4271 Complete FT at ~$1,311/sq cm, Q4191 Restorigin at ~$1,084–$1,205/sq cm, and Q4299 Amnicore Pro+ at ~$1,922/sq cm). Top unreported CY 2024 CA outliers: Ravi Kapadia MD (Bakersfield, $73.16M Q4xxx / $77.34M total, 28 Q4164 benes = $2.46M/bene on Q4164 alone); Phillip Myers PA-C & Joshua Day PA (Visalia, $52.22M Q4xxx combined, up from $1.94M in CY 2023); Andrea Vasquez NP (Cerritos, $32.85M Q4164 / $35.59M total from $0 in CY 2023, 21 benes); Kelly Powell DO (Grass Valley, $32.02M Q4xxx / $42.10M total, NPI subsequently deactivated in NPPES); Mohammed Hassan DPM (Whittier, $26.76M Q4xxx from $0 Q4xxx in CY 2023); Babak Hajhosseini MD (Los Angeles, $20.78M Q4191 from $0 total in CY 2023); Chibuikem Okoro PA (Temecula residential street -> moved NPPES to Pembroke Pines FL, $18.89M Q4xxx / $22.31M total); Rodalyn Brown FNP (Carlsbad residential street, $14.51M Q4xxx from $0); and Robert Goldberg (Pasadena apartment 153 W Dayton St Apt 329, $12.87M Q4164 across 17 benes / $21.26M total). San Gabriel internist Aaron Jeng (NPI 1003053851) separately surged from $42.68M (CY 2023) to $116.83M Q4xxx ($123.04M total) in CY 2024 — 11.7% of California's entire Q4xxx spend.",
+      "oversight_findings": "1. 6.66x Statewide Surge: California Medicare Q4xxx spend jumped from $150.11M (CY 2022) to $330.07M (CY 2023) to $999.55M (CY 2024), concentrating $429.90M (43.0%) in just 11 individual practitioners. 2. Extreme Per-Beneficiary & Square-Centimeter Ratios: Bakersfield's Ravi Kapadia billed 55,394 sq cm of Q4164 across 28 beneficiaries (1,978 sq cm and $2.46M per beneficiary in one year); Cerritos NP Andrea Vasquez billed 25,809 sq cm of Q4164 across 21 beneficiaries (1,229 sq cm and $1.56M per beneficiary) in her first year billing Medicare. 3. Post-Billing NPPES Deactivation & Address Red Flags: Grass Valley's Kelly Powell (NPI 1821442666, $42.10M CY 2024 total) is now absent/deactivated in live NPPES; Pasadena's Robert Goldberg ($21.26M total) lists an apartment unit (Apt 329); Temecula PA Chibuikem Okoro ($22.31M total) relocated his live NPPES practice address to Pembroke Pines, Florida. 4. Zero OIG Exclusions & Zero Prior Press Coverage: Cross-matching all 400 CY 2024 CA Q4xxx NPIs against HHS-OIG LEIE (Dec 2026) yields 0 matches, and Google News/web search confirms zero prior California press coverage of Kapadia, Myers/Day, Vasquez, Powell, Hassan, Okoro, Brown, or Goldberg.",
+      "agency_response": "CMS and Medicare Administrative Contractors (including California's MAC, Noridian) finalized Local Coverage Determinations (LCDs) restricting non-evidence-backed skin substitutes and proposed flat-rate payment reforms in 2025–2026, while DOJ pursued separate mobile wound-care prosecutions. Caveat: Individual high-dollar Q4xxx billings in CMS public utilization files reflect FFS reimbursement formulas (ASP+6% / WAC-based pricing per sq cm) and do not by themselves establish unlawful conduct, kickbacks, or medical-necessity violations; large square-centimeter totals can reflect mobile wound-care teams billing under a supervising clinician or high-acuity chronic ulcer caseloads.",
+      "reforms_status": "In progress — CMS delayed and then moved to implement skin-substitute LCD restrictions and payment-methodology reforms for 2026, but CY 2024 FFS payouts of $999.55M in California remain largely unrecovered and unaudited in public records.",
+      "sources": [
+        {
+          "title": "CMS Medicare Physician & Other Practitioners by Provider and Service API — CY 2024 (UUID 92396110-2aed-4d63-a6a2-5d6207d46a29)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_Prvdr_State_Abrvtn]=CA&filter[hcpcs][condition][path]=HCPCS_Cd&filter[hcpcs][condition][operator]=STARTS_WITH&filter[hcpcs][condition][value]=Q4",
+          "type": "Federal Utilization API"
+        },
+        {
+          "title": "CMS Medicare Physician & Other Practitioners by Provider and Service API — CY 2023 (UUID 0e9f2f2b-7bf9-451a-912c-e02e654dd725)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_Prvdr_State_Abrvtn]=CA&filter[hcpcs][condition][path]=HCPCS_Cd&filter[hcpcs][condition][operator]=STARTS_WITH&filter[hcpcs][condition][value]=Q4",
+          "type": "Federal Utilization API"
+        },
+        {
+          "title": "CMS Medicare Physician & Other Practitioners by Provider API — CY 2024 (UUID 8889d81e-2ee7-448f-8713-f071038289b5)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_Prvdr_State_Abrvtn]=CA",
+          "type": "Federal Utilization API"
+        },
+        {
+          "title": "CMS NPPES NPI Registry API v2.1 (Live Provider Verification, Dec 24, 2026)",
+          "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1669736427",
+          "type": "Federal Provider Registry API"
+        },
+        {
+          "title": "HHS-OIG List of Excluded Individuals/Entities (LEIE) Live CSV (Dec 2026)",
+          "url": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+          "type": "Federal Enforcement Dataset"
+        }
+      ]
+    },
+    {
+      "id": "ca-socal-independent-labs-87798-pcr-drug-stacking-2024",
+      "title": "Southern California Independent Clinical Labs' Unreported CY 2024 PCR-Stacking (87798) & Definitive Drug-Test (G0483) Surge ($40.73M Across 6 Labs, +200% YoY, Up to 125.5 Services/Beneficiary)",
+      "short_title": "SoCal 6-Lab $40.7M PCR (87798) & Drug-Test Stacking Surge",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Standing-Order Lab Panel Stacking Signature & Post-Billing Deactivation (Unverified Spending / Audit Target)",
+      "agency": "Centers for Medicare & Medicaid Services (CMS) / California Department of Public Health (CDPH Laboratory Field Services)",
+      "amount_low_usd": 20547099,
+      "amount_high_usd": 40729307,
+      "amount_display": "$40.73M CY 2024 Medicare payouts across 6 SoCal independent labs (+200% YoY from $13.58M); $20.55M across top 3 intensity outliers ($3,520–$5,355/bene)",
+      "amount_basis": "Exact sum of live CY 2024 CMS Medicare Physician & Other Practitioners by Provider API (UUID 8889d81e-2ee7-448f-8713-f071038289b5, Rndrng_Prvdr_Type='Clinical Laboratory', CA) across 6 non-public Southern California independent clinical labs exhibiting >$2,000/beneficiary and extreme 87798 multiplex PCR / G0483 definitive drug-testing intensity: USA Biosciences LLC ($11,074,043), Global Diagnostic Lab Inc ($11,017,932), Second Bio Lab Clinical Laboratory ($5,104,205), Premier Pathology Medical Laboratories Inc. ($4,690,221), Riverside Clinical Laboratory Inc ($4,474,055), and R&B Medical Lab Inc ($4,368,851) = $40,729,307 (up +200.0% from $13,577,310 combined in CY 2023). Lower bound ($20,547,099) represents the top 3 per-beneficiary intensity outliers exceeding $3,500/beneficiary (USA Biosciences $5,355/bene, R&B Medical Lab $4,993/bene, Second Bio Lab $3,520/bene).",
+      "original_estimate_usd": 13577310,
+      "recovered_usd": null,
+      "timeframe": "CY 2023 – CY 2024 Medicare Part B lab utilization cross-matched to Dec 24, 2026 NPPES & OIG LEIE",
+      "era": "2018–2026",
+      "region": "Southern California (Torrance, Pasadena, San Gabriel, Reseda, Riverside, West Hills)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Reflects Medicare Part B Fee-For-Service clinical laboratory payments only; Medi-Cal and commercial/Medicare Advantage claims are excluded.",
+      "overlap_note": "Distinct from historic 2011 Medi-Cal pricing settlements in ca-quest-labcorp-medi-cal-fca-2011; focuses exclusively on small independent Southern California clinical labs (excluding major public genomics firms such as Guardant, Natera, CareDx, Veracyte, Genomic Health, and Ambry).",
+      "source_dossier": "research/wave11_cms_dme_labs.json",
+      "summary": "Excluding publicly traded Bay Area and San Diego oncology/transplant genomics firms, a live CY 2024 CMS audit of all 324 California Clinical Laboratories uncovers an unreported six-lab Southern California cluster collecting $40.73M in CY 2024 — a 3.00x (+200.0%) one-year jump from $13.58M in CY 2023 — driven by an identical high-frequency billing signature: stacking dozens of units per patient of amplified nucleic acid pathogen code 87798 alongside Candida (87481), GI pathogen panels (87507), respiratory PCRs (87502/87634/87635), and 22+ drug-class definitive toxicology screens (G0483). West Hills' R&B Medical Lab Inc (NPI 1518735703, enumerated Dec 18, 2023 — 13 days before 2024) billed $4.37M across just 875 beneficiaries ($4,993/beneficiary, 113.4 services/beneficiary) in Year 1, with 98.4%–100% of all 875 patients simultaneously receiving 87798 (57,220 units = 65.5 per patient), 87481 Candida (875/875 = 100%), G0483 definitive drug tests (866/875 = 99.0%), and 87507 GI panels (861/875 = 98.4%). Torrance's USA Biosciences LLC (NPI 1548771736) quadrupled to $11.07M (125.5 services/beneficiary, ~24–28 respiratory PCR tests per tested patient). Pasadena's Global Diagnostic Lab Inc (NPI 1225554843) collected $11.02M in CY 2024 (122,790 units of 87798) and has since been deactivated/removed from NPPES.",
+      "where_money_went": "CY 2024 Medicare Part B Clinical Laboratory Fee Schedule payments across 6 independent Southern California labs: USA Biosciences LLC (Torrance, 20695 S Western Ave Ste 112, $11,074,043, +324% YoY, 259,588 services across 2,068 benes = $5,355/bene); Global Diagnostic Lab Inc (Pasadena, 26 N Oak Ave, $11,017,932, +40.5% YoY, 212,317 services across 5,445 benes = $2,023/bene, NPI subsequently deactivated in NPPES); Second Bio Lab Clinical Laboratory (San Gabriel, 316 E Las Tunas Dr Ste 206, $5,104,205, +851% YoY, 122,647 services across 1,450 benes = $3,520/bene); Premier Pathology Medical Laboratories Inc. (Reseda, 18341 Sherman Way Ste 201A, $4,690,221, +92.4% YoY, 187,626 services across 2,071 benes = $2,265/bene); Riverside Clinical Laboratory Inc (Riverside, 7177 Brockton Ave Ste 338, $4,474,055, +2,882% YoY from $150K, 104,788 services across 1,827 benes = $2,449/bene); and R&B Medical Lab Inc (West Hills, 8374 Topanga Canyon Blvd Ste 202, $4,368,851 from $0 in CY 2023, 99,252 services across 875 benes = $4,993/bene). Across just these 6 labs, Medicare paid $16,358,158 for 475,741 units of CPT 87798 alone.",
+      "oversight_findings": "1. Near-100% Multi-Panel Patient Overlap (Standing-Order Signature): At West Hills' newly-enumerated R&B Medical Lab Inc, 875 of 875 beneficiaries received Candida PCR (87481), 874 received 87798 (averaging 65.5 units/patient), 866 received 22+ class definitive drug screens (G0483), and 861 received GI pathogen panels (87507) — a statistically anomalous co-occurrence across unrelated clinical domains. 2. Explosive 1-Year Growth: Combined Medicare payouts to these 6 labs tripled (+200.0%) in one year, led by Riverside Clinical Laboratory (+2,882%), Second Bio Lab (+851%), USA Biosciences (+324%), and brand-new R&B Medical Lab ($0 -> $4.37M in Year 1). 3. Post-Billing NPPES Deactivation: Global Diagnostic Lab Inc (NPI 1225554843, $18.86M combined CY 2023–2024 Medicare payouts) is now absent/deactivated in live NPPES as of Dec 24, 2026. 4. Zero OIG Exclusions & Zero Prior Press Coverage: None of the 324 CY 2024 CA clinical labs appear on HHS-OIG's Dec 2026 LEIE list, and web search confirms zero prior California media coverage of these six labs.",
+      "agency_response": "HHS-OIG and CMS have previously flagged CPT 87798 and G0483 as high-risk Medicare Part B lab codes vulnerable to unbundled multiplex pathogen and routine standing-order toxicology billing. Caveat: High per-beneficiary lab utilization is an empirical statistical indicator and does not by itself prove improper billing; independent reference labs serving skilled nursing facilities, behavioral health/substance-use clinics, or immunocompromised cohorts can exhibit elevated testing intensity.",
+      "reforms_status": "Unaddressed at the state level — automated MAC prepayment edits did not prevent 65+ annual units of 87798 per beneficiary or near-100% simultaneous GI/Candida/toxicology panel billing in CY 2024.",
+      "sources": [
+        {
+          "title": "CMS Medicare Physician & Other Practitioners by Provider API — CY 2024 Clinical Laboratories (UUID 8889d81e-2ee7-448f-8713-f071038289b5)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_Prvdr_State_Abrvtn]=CA&filter[Rndrng_Prvdr_Type]=Clinical%20Laboratory",
+          "type": "Federal Utilization API"
+        },
+        {
+          "title": "CMS Medicare Physician & Other Practitioners by Provider and Service API — CY 2024 (UUID 92396110-2aed-4d63-a6a2-5d6207d46a29)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1518735703",
+          "type": "Federal Utilization API"
+        },
+        {
+          "title": "CMS Medicare Physician & Other Practitioners by Provider API — CY 2023 (UUID 8ba584c6-a43a-4b0b-a35a-eb9a59e3a571)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1548771736",
+          "type": "Federal Utilization API"
+        },
+        {
+          "title": "CMS NPPES NPI Registry API v2.1 (Live Lab Verification, Dec 24, 2026)",
+          "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1518735703",
+          "type": "Federal Provider Registry API"
+        }
+      ]
+    },
+    {
+      "id": "ca-dmepos-respiratory-trifecta-cgm-and-nemt-outliers-2024",
+      "title": "California Unreported CY 2024 DMEPOS '3-Code Respiratory Trifecta' ($17.49M Across Only Two CA E0636 Suppliers — 1,180x Westlake Surge as Winnetka Peer Deactivates), CGM Concentration ($12.74M) & Lemon Grove Non-Emergency Ambulance Outlier (10.4 Trips/Bene)",
+      "short_title": "CA DMEPOS 3-Code Trifecta ($17.5M), CGM & A0428 Ambulance Outliers",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "DMEPOS Narrow-Code Concentration, Supplier Turnover & NEMT Frequency Anomaly (Unverified Spending / Audit Target)",
+      "agency": "Centers for Medicare & Medicaid Services (CMS) / Noridian Healthcare Solutions (DME MAC Jurisdiction D)",
+      "amount_low_usd": 7886650,
+      "amount_high_usd": 31227100,
+      "amount_display": "$7.89M CY 2024 ($17.49M 2-yr) across California's only two E0636 3-code trifecta DME suppliers; $31.23M incl. Encino 2-code CGM outlier ($12.74M) & Lemon Grove A0428 ambulance outlier ($996K)",
+      "amount_basis": "Exact sum of live CY 2023–2024 CMS Medicare DMEPOS by Supplier (UUID a2d56d3f-3531-4315-9d87-e29986516b41) and Supplier & Service (CY 2024 UUID 1746a83e-bb65-4300-8e02-21edbab77c6b; CY 2023 UUID 44235fd3-6cf9-487f-928d-12998cd84071) plus CY 2024 Physician & Other Practitioners (UUID 92396110-2aed-4d63-a6a2-5d6207d46a29). Lower bound ($7,886,650) is CY 2024 Medicare DMEPOS payouts to California's ONLY two E0636 suppliers — Pinnacle Durable Medical Equipment, LLC ($4,473,370; $18,955/bene) and Signature Medical Supply ($3,413,280; $7,552/bene). Upper bound ($31,227,100) adds Signature Medical Supply's CY 2023 payouts ($9,605,255, total $17,491,905 across the two 3-code trifecta suppliers in CY 2023–2024), Encino's 2-code CGM supplier St. Joseph Medical Equipment Corporaton ($12,738,847 in CY 2024), and Lemon Grove's Jarbou & Jarbou, Inc. ($996,307 total CY 2024 Medicare ambulance payouts, including $425,070 on A0428 at 10.4 trips/beneficiary).",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "CY 2023 – CY 2024 CMS DMEPOS & Ambulance utilization cross-matched to Dec 24, 2026 NPPES & OIG LEIE",
+      "era": "2018–2026",
+      "region": "Southern California (Westlake Village, Winnetka, Encino & Lemon Grove)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Reflects Medicare Part B Fee-For-Service DMEPOS and ambulance payouts only; Medi-Cal and Medicare Advantage payouts are excluded.",
+      "overlap_note": "Completely distinct from ca-temecula-medical-supplies-dme-oig-exclusion-2026 (Temecula Medical Supplies, NPI 1063294221); focuses on unreported active/deactivated non-OIG-excluded California DMEPOS and non-emergency BLS ambulance outliers.",
+      "source_dossier": "research/wave11_cms_dme_labs.json",
+      "summary": "Scanning all 5,172 California DMEPOS suppliers and all 253 California Medicare ambulance providers in live CY 2024 CMS data (excluding Temecula Medical Supplies) uncovers three previously unreported billing anomalies. First, out of 5,172 California DMEPOS suppliers, EXACTLY TWO billed HCPCS E0636 (multipositional patient support system) — and both billed the IDENTICAL 3-code respiratory/lift-bed trifecta (E0483 chest oscillation vest + E0466 home non-invasive ventilator + E0636 support system) and NOTHING ELSE: Westlake Village's Pinnacle Durable Medical Equipment, LLC (NPI 1013662741) exploded 1,180x (+117,901% YoY) from $3,791 in CY 2023 to $4.47M in CY 2024 across 236 beneficiaries ($18,955/beneficiary — #1 highest $/beneficiary among all >=$2M California DMEPOS suppliers), in the exact same year that Winnetka's Signature Medical Supply (NPI 1407472475, 18 miles east along US-101) fell from $9.61M (CY 2023) to $3.41M (CY 2024) and was subsequently deactivated/removed from NPPES. Second, Encino's St. Joseph Medical Equipment Corporaton (NPI 1952897290) collected $12.74M in CY 2024 (+43.9% YoY) exclusively across 2 CGM codes (A4239 $12.48M + E2103 $261K) while publicly warning patients of active cold-call impersonation scams. Third, among all 102 California providers billing non-emergency BLS ambulance transport (A0428), Lemon Grove's Jarbou & Jarbou, Inc. (NPI 1639389554, dba Express Ambulance) averaged 10.4 A0428 trips per beneficiary (2,191 trips across 211 beneficiaries, $425,070) — 6.9x the California >=$250K peer norm (every other California provider sits between 1.1 and 1.8 trips/beneficiary).",
+      "where_money_went": "1. Three-Code Respiratory/Lift-Bed Trifecta ($17.49M across CY 2023–2024): Pinnacle Durable Medical Equipment, LLC (2239 Townsgate Rd Ste 111, Westlake Village; Owner Michael Mor) collected $4,473,370 in CY 2024 ($1.76M E0483, $1.50M E0466, $1.20M E0636; up from $3,791 in CY 2023); Signature Medical Supply (20847 Sherman Way #102, Winnetka; NPI now deactivated in NPPES) collected $9,605,255 in CY 2023 and $3,413,280 in CY 2024 ($1.45M E0483, $1.14M E0466, $823K E0636). 2. Two-Code CGM Concentration ($12.74M in CY 2024): St. Joseph Medical Equipment Corporaton (17835 Ventura Blvd Ste 303, Encino) collected $12,477,640 on A4239 CGM supply allowance and $261,206 on E2103 receivers across 5,237 beneficiaries ($2,432/bene). 3. Non-Emergency BLS Ambulance Outlier ($996,307 total CY 2024 Medicare): Jarbou & Jarbou, Inc. (6975 North Ave, Lemon Grove; President Tom Daoud) collected $425,070 on A0428 (2,191 trips / 211 benes = 10.4 trips/bene), $392,138 on A0429 emergency BLS, and $179,099 on A0425 mileage (29,828 statute miles).",
+      "oversight_findings": "1. Exclusive 2-Supplier E0636 Footprint & Mirror-Image Turnover: Only 2 of 5,172 California DMEPOS suppliers billed E0636 in CY 2024; both billed exclusively the same 3 codes (E0483, E0466, E0636) within 18 miles of each other, with Pinnacle surging +117,901% just as Signature dropped 64.5% and deactivated in NPPES. 2. #1 $/Beneficiary DMEPOS Concentration: Pinnacle's $18,955/beneficiary is nearly double California's next-highest >=$2M DMEPOS supplier ($9,829/bene). 3. Extreme A0428 Repeat-Trip Ratio: Jarbou & Jarbou's 10.4 non-emergency BLS trips/beneficiary is 5.8x higher than the #2 California peer (1.8 trips/bene) and 6.9x the statewide >=$250K median (~1.5 trips/bene) — a classic repetitive scheduled non-emergency ambulance (RSNAT/dialysis) audit profile. 4. Zero OIG Exclusions & Zero Prior Press Coverage: None of these four entities appear on HHS-OIG's Dec 2026 LEIE list or in California news reporting.",
+      "agency_response": "CMS implemented nationwide Repetitive, Scheduled Non-Emergent Ambulance Transport (RSNAT) prior authorization and DMEPOS Prior Authorization lists (including E0466/E0483/power mobility) to curb high-cost equipment and dialysis transport improper payments. Caveat: Narrow-code DMEPOS specialization (e.g., neuromuscular/ALS respiratory equipment or diabetic CGM fulfillment) and high-frequency dialysis ambulance contracts are not inherently unlawful; these metrics represent empirical audit indicators rather than findings of fraud or improper conduct.",
+      "reforms_status": "Partially implemented — CMS prior-authorization programs cover selected DMEPOS and RSNAT codes, yet extreme 1,180x single-year supplier surges and 10.4 trips/beneficiary A0428 outliers persisted in CY 2024 California FFS claims.",
+      "sources": [
+        {
+          "title": "CMS Medicare DMEPOS by Supplier API — CY 2024 (UUID a2d56d3f-3531-4315-9d87-e29986516b41)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/a2d56d3f-3531-4315-9d87-e29986516b41/data?filter[Suplr_Prvdr_State_Abrvtn]=CA",
+          "type": "Federal Utilization API"
+        },
+        {
+          "title": "CMS Medicare DMEPOS by Supplier and Service API — CY 2024 (UUID 1746a83e-bb65-4300-8e02-21edbab77c6b)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/1746a83e-bb65-4300-8e02-21edbab77c6b/data?filter[Suplr_Prvdr_State_Abrvtn]=CA&filter[HCPCS_Cd]=E0636",
+          "type": "Federal Utilization API"
+        },
+        {
+          "title": "CMS Medicare DMEPOS by Supplier and Service API — CY 2023 (UUID 44235fd3-6cf9-487f-928d-12998cd84071)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/44235fd3-6cf9-487f-928d-12998cd84071/data?filter[Suplr_NPI]=1407472475",
+          "type": "Federal Utilization API"
+        },
+        {
+          "title": "CMS Medicare Physician & Other Practitioners by Provider and Service API — CY 2024 A0428 (UUID 92396110-2aed-4d63-a6a2-5d6207d46a29)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_Prvdr_State_Abrvtn]=CA&filter[HCPCS_Cd]=A0428",
+          "type": "Federal Utilization API"
+        },
+        {
+          "title": "CMS NPPES NPI Registry API v2.1 (Live Verification, Dec 24, 2026)",
+          "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1013662741",
+          "type": "Federal Provider Registry API"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [],
+  "new_entities": [
+    {
+      "id": "ent-ravi-kapadia-md-bakersfield-q4xxx",
+      "name": "Ravi Kapadia, MD (NPI 1669736427 — Bakersfield, CA)",
+      "type": "Individual Medicare Practitioner (General Surgery)",
+      "role": "Highest per-beneficiary Q4xxx skin-substitute Medicare biller in California in CY 2024 (5500 Ming Ave Ste 320, Bakersfield)",
+      "exposure_spend_note": "$73,164,621 in CY 2024 Medicare Q4xxx payments ($77,336,541 total Part B, +2,679% YoY from $2.78M total / $0 Q4xxx in CY 2023), including $68.93M for 55,394 sq cm of Helicoll (Q4164) across 28 beneficiaries ($2,461,789/beneficiary on Q4164 alone). Not excluded by OIG; no criminal charges.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-cy2024-q4xxx-skin-substitute-billion-dollar-surge"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-visalia-demaree-pa-wound-duo",
+      "name": "4050 S Demaree St Visalia PA Wound-Care Pair (Phillip Myers PA-C & Joshua Day PA)",
+      "type": "Co-Located Medicare Practitioners (Physician Assistants)",
+      "role": "Two co-located Physician Assistants in Visalia, CA (NPIs 1518111426 & 1407265812) billing $52.22M combined in CY 2024 Q4xxx skin substitutes",
+      "exposure_spend_note": "Combined $52,220,330 in CY 2024 Medicare Q4xxx payouts ($53,159,704 total Part B), up +2,588% YoY from $1.94M Q4xxx combined in CY 2023: Phillip Myers ($42.21M Q4xxx, 66 Q4205 benes) and Joshua Day ($10.01M Q4xxx, 48 Q4205 benes). Not excluded by OIG; no criminal charges.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-cy2024-q4xxx-skin-substitute-billion-dollar-surge"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-kelly-powell-do-grass-valley-deactivated",
+      "name": "Kelly Powell, DO (NPI 1821442666 — Grass Valley, CA, NPPES Deactivated)",
+      "type": "Individual Medicare Practitioner (General Practice — Deactivated NPI)",
+      "role": "Grass Valley practitioner who collected $42.10M in CY 2024 Medicare Part B ($32.02M Q4xxx across 67 total beneficiaries) before NPI deactivation/removal from NPPES",
+      "exposure_spend_note": "$42,104,274 total CY 2024 Medicare Part B ($32,020,304 Q4xxx across Q4299 Amnicore Pro+, Q4191 Restorigin, Q4271 Complete FT), up +828% YoY from $4.54M in CY 2023; NPI 1821442666 returns deactivated/not found in live Dec 24, 2026 NPPES query.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-cy2024-q4xxx-skin-substitute-billion-dollar-surge"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-rb-medical-lab-west-hills",
+      "name": "R&B Medical Lab Inc (NPI 1518735703 — West Hills, CA)",
+      "type": "Independent Clinical Laboratory",
+      "role": "Newly-enumerated (Dec 18, 2023) West Hills clinical lab (President: Ruslan Bivol) exhibiting near-100% multi-panel PCR + definitive drug-test stacking in Year 1",
+      "exposure_spend_note": "$4,368,851 in CY 2024 Medicare Part B payouts (Year 1; $0 in CY 2023) across 875 beneficiaries ($4,993/bene, 113.4 services/bene), with 861–875 of 875 patients (98.4%–100%) billed simultaneously for 87798 (57,220 units), 87481 Candida, G0483 definitive drug testing, and 87507 GI panels.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-socal-independent-labs-87798-pcr-drug-stacking-2024"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-pinnacle-and-signature-dmepos-trifecta",
+      "name": "Pinnacle Durable Medical Equipment, LLC (Westlake Village) & Signature Medical Supply (Winnetka, Deactivated)",
+      "type": "DMEPOS Suppliers (Exclusive CA E0636 3-Code Trifecta Pair)",
+      "role": "The only two DMEPOS suppliers out of 5,172 in California billing HCPCS E0636 in CY 2024 — both billing exclusively E0483 + E0466 + E0636 within 18 miles along US-101",
+      "exposure_spend_note": "$17,491,905 combined CY 2023–2024 Medicare DMEPOS payouts: Pinnacle (NPI 1013662741, Owner Michael Mor) surged +117,901% from $3,791 (CY 2023) to $4,473,370 (CY 2024, $18,955/bene, #1 in CA); Signature (NPI 1407472475) dropped from $9,605,255 (CY 2023) to $3,413,280 (CY 2024) and is now deactivated/removed from NPPES.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-dmepos-respiratory-trifecta-cgm-and-nemt-outliers-2024"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-jarbou-express-ambulance-lemon-grove",
+      "name": "Jarbou & Jarbou, Inc. dba Express Ambulance (NPI 1639389554 — Lemon Grove, CA)",
+      "type": "Ambulance Service Provider",
+      "role": "San Diego County ambulance operator (President: Tom Daoud) with the highest non-emergency BLS (A0428) trips-per-beneficiary ratio in California in CY 2024",
+      "exposure_spend_note": "$996,307 total CY 2024 Medicare payouts, including $425,070 on A0428 non-emergency BLS across 211 beneficiaries (2,191 trips = 10.4 trips/beneficiary, 6.9x the California >=$250K peer norm of 1.1–1.8 trips/bene).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-dmepos-respiratory-trifecta-cgm-and-nemt-outliers-2024"
+      ],
+      "corruption_ids": []
+    }
+  ],
+  "new_timeline_events": [
+    {
+      "id": "tl-2023-12-18-rb-medical-lab-enum",
+      "date": "2023-12-18",
+      "year": 2023,
+      "track": "fraud",
+      "title": "R&B Medical Lab Inc (West Hills) Enumerated 13 Days Before Year-One $4.37M Medicare PCR & Drug-Test Blitz",
+      "amount_display": "$4.37M (CY 2024 Year-1 Medicare)",
+      "summary": "West Hills independent lab R&B Medical Lab Inc (NPI 1518735703) receives its NPI on Dec 18, 2023 and bills $4.37M across 875 Medicare beneficiaries in CY 2024 ($4,993/beneficiary, 113.4 services/patient) with 98.4%–100% patient overlap across 87798, 87481, G0483, and 87507.",
+      "linked_case_ids": [
+        "ca-socal-independent-labs-87798-pcr-drug-stacking-2024"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1518735703",
+      "source_label": "CMS NPPES API v2.1 & CY 2024 CMS Utilization"
+    },
+    {
+      "id": "tl-2024-12-31-ca-q4xxx-billion-surge",
+      "date": "2024-12-31",
+      "year": 2024,
+      "track": "fraud",
+      "title": "California Medicare Skin-Substitute (Q4xxx) Payouts Hit $999.55M in CY 2024 — Up 6.66x From CY 2022",
+      "amount_display": "$999.55M (CY 2024 CA Q4xxx)",
+      "summary": "Live CY 2024 CMS Part B data shows California skin-substitute spending tripled YoY from $330.07M (CY 2023) to $999.55M (CY 2024), led by unreported solo outliers up to $2.61M/beneficiary (Bakersfield's Ravi Kapadia at $73.16M across 28 beneficiaries) and a $52.22M Visalia PA duo.",
+      "linked_case_ids": [
+        "ca-cy2024-q4xxx-skin-substitute-billion-dollar-surge"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_Prvdr_State_Abrvtn]=CA",
+      "source_label": "CMS CY 2024 Physician & Other Practitioners API"
+    },
+    {
+      "id": "tl-2024-12-31-ca-dmepos-trifecta-handoff",
+      "date": "2024-12-31",
+      "year": 2024,
+      "track": "fraud",
+      "title": "Westlake Village's Pinnacle DME Surges 1,180x to $4.47M on Exclusive 3-Code Respiratory Trifecta as Winnetka Peer Drops 64.5%",
+      "amount_display": "$17.49M (CY 2023–2024 Combined)",
+      "summary": "Pinnacle Durable Medical Equipment, LLC jumps from $3,791 (CY 2023) to $4.47M (CY 2024, $18,955/beneficiary) billing exclusively E0483, E0466, and E0636 — the exact 3 codes billed by California's only other E0636 supplier, Winnetka's Signature Medical Supply ($9.61M -> $3.41M, later deactivated in NPPES).",
+      "linked_case_ids": [
+        "ca-dmepos-respiratory-trifecta-cgm-and-nemt-outliers-2024"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://data.cms.gov/data-api/v1/dataset/1746a83e-bb65-4300-8e02-21edbab77c6b/data?filter[Suplr_Prvdr_State_Abrvtn]=CA&filter[HCPCS_Cd]=E0636",
+      "source_label": "CMS CY 2024 DMEPOS Supplier & Service API"
+    },
+    {
+      "id": "tl-2026-12-24-wave11-nppes-deactivations",
+      "date": "2026-12-24",
+      "year": 2026,
+      "track": "audit",
+      "title": "Live NPPES Cross-Match Reveals Three High-Dollar CY 2024 California Outliers ($56.5M Combined) Quietly Deactivated Without OIG Exclusion",
+      "amount_display": "$56.54M (CY 2024 Medicare to 3 Deactivated NPIs)",
+      "summary": "Live Dec 24, 2026 NPPES queries show Grass Valley's Kelly Powell DO ($42.10M CY 2024), Pasadena's Global Diagnostic Lab Inc ($11.02M CY 2024), and Winnetka's Signature Medical Supply ($3.41M CY 2024 / $9.61M CY 2023) are deactivated/removed from NPPES despite zero HHS-OIG LEIE exclusion records.",
+      "linked_case_ids": [
+        "ca-cy2024-q4xxx-skin-substitute-billion-dollar-surge",
+        "ca-socal-independent-labs-87798-pcr-drug-stacking-2024",
+        "ca-dmepos-respiratory-trifecta-cgm-and-nemt-outliers-2024"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://npiregistry.cms.hhs.gov/api/?version=2.1",
+      "source_label": "CMS NPPES API v2.1 & HHS-OIG LEIE (Dec 2026)"
+    }
+  ],
+  "new_forensic_discoveries": [
+    {
+      "id": "fd-w11-ca-q4xxx-billion-dollar-surge",
+      "module": "wave11_cms_dme_labs",
+      "kicker": "Live CY 2022–2024 CMS Part B Skin-Substitute Audit (Dec 24, 2026)",
+      "stat_display": "$999.6M (6.66x in 2 Yrs) • $2.61M/Bene Peak • 0 OIG Exclusions",
+      "title": "California Medicare Skin-Substitute (Q4xxx) Spending Exploded 6.66x to $1.00B in CY 2024 — With Unreported Solo Practitioners Billing Up to $2.61M Per Patient",
+      "summary": "Programmatic extraction of all CY 2022–2024 California Q4xxx Medicare Part B claims reveals a 6.66x surge from $150.11M (CY 2022) to $330.07M (CY 2023) to $999.55M (CY 2024) across 400 NPIs. Ten previously unreported California clinicians jumped from near-$0 to $12.9M–$73.2M in a single year ($313.08M Q4xxx combined), led by Bakersfield surgeon Ravi Kapadia ($73.16M across 28 beneficiaries = $2.61M/patient), Cerritos NP Andrea Vasquez ($32.85M across 21 beneficiaries from $0), a $52.22M Visalia PA pair, and Grass Valley's Kelly Powell DO ($42.10M total, NPI now deactivated in NPPES). Zero of the 400 NPIs appear on HHS-OIG's Dec 2026 LEIE list.",
+      "ethics_tag": "Live Federal Open-Data Anomaly (Unverified Spending / Non-Criminal Audit Indicator)",
+      "source_url": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_Prvdr_State_Abrvtn]=CA",
+      "source_label": "CMS CY 2022–2024 Physician & Other Practitioners APIs & NPPES v2.1"
+    },
+    {
+      "id": "fd-w11-socal-6-labs-87798-stacking",
+      "module": "wave11_cms_dme_labs",
+      "kicker": "Live CY 2024 CMS Clinical Laboratory Intensity Audit (Dec 24, 2026)",
+      "stat_display": "$40.73M (+200% YoY) • 125.5 Srvcs/Bene • 98–100% Panel Overlap",
+      "title": "Six Unreported Southern California Independent Labs Tripled Medicare Billing to $40.73M via 87798 PCR & G0483 Drug-Test Stacking — One Lab Now Deactivated",
+      "summary": "Excluding major public genomics companies, six small Southern California clinical labs (Torrance, Pasadena, San Gabriel, Reseda, Riverside, West Hills) surged +200% YoY from $13.58M to $40.73M in CY 2024 by billing 475,741 units of CPT 87798 ($16.36M) alongside Candida, GI, and 22+ class definitive drug screens (G0483). West Hills' R&B Medical Lab Inc (enumerated Dec 18, 2023) billed $4.37M across 875 patients in Year 1 ($4,993/patient, 113.4 services/patient) with 98.4%–100% of all patients simultaneously billed for 87798, 87481, G0483, and 87507; Pasadena's Global Diagnostic Lab Inc ($11.02M CY 2024) has since vanished from NPPES.",
+      "ethics_tag": "Live Federal Open-Data Anomaly (Standing-Order Lab Signature / Non-Criminal)",
+      "source_url": "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_Prvdr_State_Abrvtn]=CA&filter[Rndrng_Prvdr_Type]=Clinical%20Laboratory",
+      "source_label": "CMS CY 2023–2024 Clinical Lab Utilization APIs & NPPES v2.1"
+    },
+    {
+      "id": "fd-w11-dmepos-trifecta-and-nemt-outlier",
+      "module": "wave11_cms_dme_labs",
+      "kicker": "Live CY 2024 CMS DMEPOS & A0428 Ambulance Cross-Match (Dec 24, 2026)",
+      "stat_display": "1,180x YoY ($18,955/Bene) • 2/5,172 CA E0636 • 10.4 A0428 Trips/Bene",
+      "title": "Exclusive 2-Supplier California DMEPOS 'Respiratory Trifecta' ($17.49M, 1,180x Westlake Surge) & Lemon Grove's 6.9x Non-Emergency Ambulance Outlier",
+      "summary": "Out of 5,172 California DMEPOS suppliers in CY 2024, only two billed E0636 — and both billed exclusively E0483 + E0466 + E0636 within 18 miles on US-101: Westlake Village's Pinnacle DME surged +117,901% from $3,791 to $4.47M ($18,955/beneficiary, #1 in CA) as Winnetka's Signature Medical Supply fell from $9.61M to $3.41M and deactivated in NPPES. Separately, Lemon Grove's Jarbou & Jarbou, Inc. averaged 10.4 A0428 non-emergency BLS ambulance trips/beneficiary (2,191 trips / 211 patients) — 6.9x California's peer norm (1.1–1.8 trips/patient).",
+      "ethics_tag": "Live Federal Open-Data Anomaly (DMEPOS & NEMT Audit Indicator / Non-Criminal)",
+      "source_url": "https://data.cms.gov/data-api/v1/dataset/1746a83e-bb65-4300-8e02-21edbab77c6b/data?filter[Suplr_Prvdr_State_Abrvtn]=CA&filter[HCPCS_Cd]=E0636",
+      "source_label": "CMS CY 2023–2024 DMEPOS & Part B APIs & NPPES v2.1"
+    }
+  ],
+  "reproducible_data": {
+    "query_date_utc": "2026-12-24T01:25:00Z",
+    "live_endpoints": {
+      "cms_physician_provider_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data",
+      "cms_physician_provider_service_cy2023": "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data",
+      "cms_physician_provider_service_cy2022": "https://data.cms.gov/data-api/v1/dataset/e650987d-01b7-4f09-b75e-b0b075afbf98/data",
+      "cms_physician_provider_cy2024": "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data",
+      "cms_physician_provider_cy2023": "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data",
+      "cms_dmepos_supplier_cy2024": "https://data.cms.gov/data-api/v1/dataset/a2d56d3f-3531-4315-9d87-e29986516b41/data",
+      "cms_dmepos_supplier_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/1746a83e-bb65-4300-8e02-21edbab77c6b/data",
+      "cms_dmepos_supplier_service_cy2023": "https://data.cms.gov/data-api/v1/dataset/44235fd3-6cf9-487f-928d-12998cd84071/data",
+      "hhs_oig_leie_csv": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+      "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1"
+    },
+    "ca_q4xxx_statewide_trajectory": {
+      "cy2022": {
+        "total_mdcr_pymt_usd": 150114531.05,
+        "unique_ca_npis": 312,
+        "service_rows": 425
+      },
+      "cy2023": {
+        "total_mdcr_pymt_usd": 330069870.99,
+        "unique_ca_npis": 336,
+        "service_rows": 488,
+        "yoy_pct": 119.88
+      },
+      "cy2024": {
+        "total_mdcr_pymt_usd": 999553060.71,
+        "unique_ca_npis": 400,
+        "service_rows": 596,
+        "yoy_pct": 202.83,
+        "two_year_multiple": 6.66
+      },
+      "oig_leie_matches_among_400_cy2024_npis": 0
+    },
+    "top_ca_q4xxx_outliers_cy2024": {
+      "1003053851": {
+        "nppes": {
+          "npi": "1003053851",
+          "enum_type": "NPI-1",
+          "status": "A",
+          "enum_date": "2009-01-15",
+          "last_updated": "2015-08-05",
+          "org_name": null,
+          "name": "AARON JENG",
+          "credential": "MD, MPH",
+          "auth_official": null,
+          "address": "438 W LAS TUNAS DR, SAN GABRIEL, CA 91776",
+          "taxonomy": "Internal Medicine"
+        },
+        "cy2023_total_pay": 44581902.37,
+        "cy2024_total_pay": 123043006.28,
+        "cy2024_q4_pay": 116827221.88,
+        "cy2024_total_benes": 839,
+        "q4_codes": [
+          {
+            "hcpcs": "Q4205",
+            "desc": "Membrane graft or membrane wrap, per square centimeter",
+            "benes": 403,
+            "srvcs": 84105.0,
+            "avg_pay": 1043.5696573,
+            "total_pay": 87769426.03
+          },
+          {
+            "hcpcs": "Q4290",
+            "desc": "Membrane wrap-hydro, per square centimeter",
+            "benes": 119,
+            "srvcs": 13331.0,
+            "avg_pay": 1537.4096152,
+            "total_pay": 20495207.58
+          },
+          {
+            "hcpcs": "Q4271",
+            "desc": "Complete ft, per square centimeter",
+            "benes": 17,
+            "srvcs": 3558.0,
+            "avg_pay": 1310.7564531,
+            "total_pay": 4663671.46
+          },
+          {
+            "hcpcs": "Q4275",
+            "desc": "Esano aca, per square centimeter",
+            "benes": 19,
+            "srvcs": 1879.0,
+            "avg_pay": 2074.9956413,
+            "total_pay": 3898916.81
+          }
+        ]
+      },
+      "1669736427": {
+        "nppes": {
+          "npi": "1669736427",
+          "enum_type": "NPI-1",
+          "status": "A",
+          "enum_date": "2012-06-26",
+          "last_updated": "2025-10-07",
+          "org_name": null,
+          "name": "RAVI KAPADIA",
+          "credential": "MD",
+          "auth_official": null,
+          "address": "5500 MING AVE STE 320, BAKERSFIELD, CA 93309",
+          "taxonomy": "Surgery"
+        },
+        "cy2023_total_pay": 2782816.63,
+        "cy2024_total_pay": 77336540.62,
+        "cy2024_q4_pay": 73164620.65,
+        "cy2024_total_benes": 113,
+        "q4_codes": [
+          {
+            "hcpcs": "Q4164",
+            "desc": "Helicoll, per square centimeter",
+            "benes": 28,
+            "srvcs": 55394.0,
+            "avg_pay": 1244.3605085,
+            "total_pay": 68930106.01
+          },
+          {
+            "hcpcs": "Q4238",
+            "desc": "Derm-maxx, per square centimeter",
+            "benes": 11,
+            "srvcs": 3430.0,
+            "avg_pay": 1234.5523732,
+            "total_pay": 4234514.64
+          }
+        ]
+      },
+      "1518111426": {
+        "nppes": {
+          "npi": "1518111426",
+          "enum_type": "NPI-1",
+          "status": "A",
+          "enum_date": "2008-11-06",
+          "last_updated": "2023-03-09",
+          "org_name": null,
+          "name": "PHILLIP MYERS",
+          "credential": "PA-C",
+          "auth_official": null,
+          "address": "4050 S DEMAREE ST, VISALIA, CA 93277",
+          "taxonomy": "Physician Assistant"
+        },
+        "cy2023_total_pay": 1399663.21,
+        "cy2024_total_pay": 42629836.78,
+        "cy2024_q4_pay": 42207193.27,
+        "cy2024_total_benes": 306,
+        "q4_codes": [
+          {
+            "hcpcs": "Q4205",
+            "desc": "Membrane graft or membrane wrap, per square centimeter",
+            "benes": 66,
+            "srvcs": 33936.0,
+            "avg_pay": 1005.8723108,
+            "total_pay": 34135282.74
+          },
+          {
+            "hcpcs": "Q4265",
+            "desc": "Neostim tl, per square centimeter",
+            "benes": 17,
+            "srvcs": 2014.0,
+            "avg_pay": 1657.9248064,
+            "total_pay": 3339060.56
+          },
+          {
+            "hcpcs": "Q4164",
+            "desc": "Helicoll, per square centimeter",
+            "benes": 29,
+            "srvcs": 2206.0,
+            "avg_pay": 1233.8984542,
+            "total_pay": 2721979.99
+          },
+          {
+            "hcpcs": "Q4263",
+            "desc": "Surgraft tl, per square centimeter",
+            "benes": 21,
+            "srvcs": 2148.0,
+            "avg_pay": 823.64497207,
+            "total_pay": 1769189.4
+          },
+          {
+            "hcpcs": "Q4186",
+            "desc": "Epifix, per square centimeter",
+            "benes": 18,
+            "srvcs": 2035.0,
+            "avg_pay": 118.76195577,
+            "total_pay": 241680.58
+          }
+        ]
+      },
+      "1407265812": {
+        "nppes": {
+          "npi": "1407265812",
+          "enum_type": "NPI-1",
+          "status": "A",
+          "enum_date": "2014-08-11",
+          "last_updated": "2023-03-09",
+          "org_name": null,
+          "name": "JOSHUA DAY",
+          "credential": null,
+          "auth_official": null,
+          "address": "4050 S DEMAREE ST, VISALIA, CA 93277",
+          "taxonomy": "Physician Assistant"
+        },
+        "cy2023_total_pay": 768678.04,
+        "cy2024_total_pay": 10529866.9,
+        "cy2024_q4_pay": 10013136.72,
+        "cy2024_total_benes": 221,
+        "q4_codes": [
+          {
+            "hcpcs": "Q4205",
+            "desc": "Membrane graft or membrane wrap, per square centimeter",
+            "benes": 48,
+            "srvcs": 7669.0,
+            "avg_pay": 996.21898031,
+            "total_pay": 7640003.36
+          },
+          {
+            "hcpcs": "Q4164",
+            "desc": "Helicoll, per square centimeter",
+            "benes": 24,
+            "srvcs": 1512.0,
+            "avg_pay": 1255.2989881,
+            "total_pay": 1898012.07
+          },
+          {
+            "hcpcs": "Q4263",
+            "desc": "Surgraft tl, per square centimeter",
+            "benes": 16,
+            "srvcs": 576.0,
+            "avg_pay": 824.86335069,
+            "total_pay": 475121.29
+          }
+        ]
+      },
+      "1700341427": {
+        "nppes": {
+          "npi": "1700341427",
+          "enum_type": "NPI-1",
+          "status": "A",
+          "enum_date": "2019-02-06",
+          "last_updated": "2022-12-14",
+          "org_name": null,
+          "name": "ANDREA VASQUEZ",
+          "credential": "NP",
+          "auth_official": null,
+          "address": "12898 TOWNE CENTER DR, CERRITOS, CA 90703",
+          "taxonomy": "Nurse Practitioner"
+        },
+        "cy2023_total_pay": 0.0,
+        "cy2024_total_pay": 35591995.19,
+        "cy2024_q4_pay": 32850540.05,
+        "cy2024_total_benes": 23,
+        "q4_codes": [
+          {
+            "hcpcs": "Q4164",
+            "desc": "Helicoll, per square centimeter",
+            "benes": 21,
+            "srvcs": 25809.0,
+            "avg_pay": 1272.8327347,
+            "total_pay": 32850540.05
+          }
+        ]
+      },
+      "1821442666": {
+        "nppes": {
+          "npi": "1821442666",
+          "status": "DEACTIVATED_OR_NOT_FOUND",
+          "name": "N/A",
+          "org_name": "N/A",
+          "credential": "",
+          "taxonomy": "",
+          "enum_date": null,
+          "last_updated": null,
+          "auth_official": null,
+          "address": "N/A"
+        },
+        "cy2023_total_pay": 4536434.33,
+        "cy2024_total_pay": 42104273.99,
+        "cy2024_q4_pay": 32020303.95,
+        "cy2024_total_benes": 67,
+        "q4_codes": [
+          {
+            "hcpcs": "Q4299",
+            "desc": "Amnicore pro+, per square centimeter",
+            "benes": 33,
+            "srvcs": 6532.0,
+            "avg_pay": 1922.08906,
+            "total_pay": 12555085.74
+          },
+          {
+            "hcpcs": "Q4191",
+            "desc": "Restorigin, per square centimeter",
+            "benes": 25,
+            "srvcs": 9024.0,
+            "avg_pay": 1198.2520479,
+            "total_pay": 10813026.48
+          },
+          {
+            "hcpcs": "Q4271",
+            "desc": "Complete ft, per square centimeter",
+            "benes": 36,
+            "srvcs": 6408.0,
+            "avg_pay": 1350.2171863,
+            "total_pay": 8652191.73
+          }
+        ]
+      },
+      "1679001564": {
+        "nppes": {
+          "npi": "1679001564",
+          "enum_type": "NPI-1",
+          "status": "A",
+          "enum_date": "2017-05-23",
+          "last_updated": "2024-04-15",
+          "org_name": null,
+          "name": "MOHAMMED HASSAN",
+          "credential": "DPM",
+          "auth_official": null,
+          "address": "15141 WHITTIER BLVD STE 330, WHITTIER, CA 90603",
+          "taxonomy": "Podiatrist"
+        },
+        "cy2023_total_pay": 328454.39,
+        "cy2024_total_pay": 27011321.1,
+        "cy2024_q4_pay": 26757887.29,
+        "cy2024_total_benes": 516,
+        "q4_codes": [
+          {
+            "hcpcs": "Q4164",
+            "desc": "Helicoll, per square centimeter",
+            "benes": 33,
+            "srvcs": 12168.0,
+            "avg_pay": 1229.4073512,
+            "total_pay": 14959428.65
+          },
+          {
+            "hcpcs": "Q4239",
+            "desc": "Amnio-maxx or amnio-maxx lite, per square centimeter",
+            "benes": 17,
+            "srvcs": 1972.0,
+            "avg_pay": 1858.9727941,
+            "total_pay": 3665894.35
+          },
+          {
+            "hcpcs": "Q4265",
+            "desc": "Neostim tl, per square centimeter",
+            "benes": 15,
+            "srvcs": 1910.0,
+            "avg_pay": 1657.8282827,
+            "total_pay": 3166452.02
+          },
+          {
+            "hcpcs": "Q4205",
+            "desc": "Membrane graft or membrane wrap, per square centimeter",
+            "benes": 13,
+            "srvcs": 2624.0,
+            "avg_pay": 1006.6795617,
+            "total_pay": 2641527.17
+          },
+          {
+            "hcpcs": "Q4290",
+            "desc": "Membrane wrap-hydro, per square centimeter",
+            "benes": 13,
+            "srvcs": 1512.0,
+            "avg_pay": 1537.4240079,
+            "total_pay": 2324585.1
+          }
+        ]
+      },
+      "1558621003": {
+        "nppes": {
+          "npi": "1558621003",
+          "enum_type": "NPI-1",
+          "status": "A",
+          "enum_date": "2012-05-17",
+          "last_updated": "2022-03-21",
+          "org_name": null,
+          "name": "BABAK HAJHOSSEINI",
+          "credential": "M.D.",
+          "auth_official": null,
+          "address": "8631 W 3RD ST STE 1110E, LOS ANGELES, CA 90048",
+          "taxonomy": "Surgery"
+        },
+        "cy2023_total_pay": 0.0,
+        "cy2024_total_pay": 22003426.08,
+        "cy2024_q4_pay": 20778849.98,
+        "cy2024_total_benes": 70,
+        "q4_codes": [
+          {
+            "hcpcs": "Q4191",
+            "desc": "Restorigin, per square centimeter",
+            "benes": 38,
+            "srvcs": 19162.0,
+            "avg_pay": 1084.3779345,
+            "total_pay": 20778849.98
+          }
+        ]
+      },
+      "1902544240": {
+        "nppes": {
+          "npi": "1902544240",
+          "enum_type": "NPI-1",
+          "status": "A",
+          "enum_date": "2022-05-26",
+          "last_updated": "2026-11-10",
+          "org_name": null,
+          "name": "CHIBUIKEM OKORO",
+          "credential": "PA",
+          "auth_official": null,
+          "address": "880 SW 145TH AVE STE 202, PEMBROKE PINES, FL 33027",
+          "taxonomy": "Physician Assistant"
+        },
+        "cy2023_total_pay": 6940230.65,
+        "cy2024_total_pay": 22310115.31,
+        "cy2024_q4_pay": 18885362.9,
+        "cy2024_total_benes": 176,
+        "q4_codes": [
+          {
+            "hcpcs": "Q4271",
+            "desc": "Complete ft, per square centimeter",
+            "benes": 20,
+            "srvcs": 10257.0,
+            "avg_pay": 1320.2121741,
+            "total_pay": 13541416.27
+          },
+          {
+            "hcpcs": "Q4191",
+            "desc": "Restorigin, per square centimeter",
+            "benes": 14,
+            "srvcs": 2720.0,
+            "avg_pay": 1204.1558419,
+            "total_pay": 3275303.89
+          },
+          {
+            "hcpcs": "Q4238",
+            "desc": "Derm-maxx, per square centimeter",
+            "benes": 16,
+            "srvcs": 2703.0,
+            "avg_pay": 765.3136293,
+            "total_pay": 2068642.74
+          }
+        ]
+      },
+      "1184163206": {
+        "nppes": {
+          "npi": "1184163206",
+          "enum_type": "NPI-1",
+          "status": "A",
+          "enum_date": "2017-02-22",
+          "last_updated": "2018-12-19",
+          "org_name": null,
+          "name": "RODALYN BROWN",
+          "credential": "FNP",
+          "auth_official": null,
+          "address": "6786 VERMARINE CT, CARLSBAD, CA 92009",
+          "taxonomy": "Nurse Practitioner"
+        },
+        "cy2023_total_pay": 237839.55,
+        "cy2024_total_pay": 15118998.62,
+        "cy2024_q4_pay": 14513298.66,
+        "cy2024_total_benes": 744,
+        "q4_codes": [
+          {
+            "hcpcs": "Q4271",
+            "desc": "Complete ft, per square centimeter",
+            "benes": 55,
+            "srvcs": 4253.0,
+            "avg_pay": 1311.455897,
+            "total_pay": 5577621.93
+          },
+          {
+            "hcpcs": "Q4238",
+            "desc": "Derm-maxx, per square centimeter",
+            "benes": 43,
+            "srvcs": 6826.0,
+            "avg_pay": 758.19968356,
+            "total_pay": 5175471.04
+          },
+          {
+            "hcpcs": "Q4265",
+            "desc": "Neostim tl, per square centimeter",
+            "benes": 17,
+            "srvcs": 1168.0,
+            "avg_pay": 1657.924863,
+            "total_pay": 1936456.24
+          },
+          {
+            "hcpcs": "Q4191",
+            "desc": "Restorigin, per square centimeter",
+            "benes": 17,
+            "srvcs": 886.0,
+            "avg_pay": 1205.0079458,
+            "total_pay": 1067637.04
+          },
+          {
+            "hcpcs": "Q4205",
+            "desc": "Membrane graft or membrane wrap, per square centimeter",
+            "benes": 20,
+            "srvcs": 742.0,
+            "avg_pay": 1019.0194205,
+            "total_pay": 756112.41
+          }
+        ]
+      },
+      "1275995649": {
+        "nppes": {
+          "npi": "1275995649",
+          "enum_type": "NPI-1",
+          "status": "A",
+          "enum_date": "2016-03-24",
+          "last_updated": "2023-08-24",
+          "org_name": null,
+          "name": "ROBERT GOLDBERG",
+          "credential": null,
+          "auth_official": null,
+          "address": "153 W DAYTON ST APT 329, PASADENA, CA 91105",
+          "taxonomy": "Family Medicine"
+        },
+        "cy2023_total_pay": 720483.6,
+        "cy2024_total_pay": 21259913.2,
+        "cy2024_q4_pay": 12874651.43,
+        "cy2024_total_benes": 158,
+        "q4_codes": [
+          {
+            "hcpcs": "Q4164",
+            "desc": "Helicoll, per square centimeter",
+            "benes": 17,
+            "srvcs": 10296.0,
+            "avg_pay": 1250.4517706,
+            "total_pay": 12874651.43
+          }
+        ]
+      }
+    },
+    "socal_6_independent_labs_cy2024": {
+      "total_ca_clinical_labs_cy2024": 324,
+      "oig_leie_matches_among_324_labs": 0,
+      "six_lab_combined_cy2023_usd": 13577310,
+      "six_lab_combined_cy2024_usd": 40729307,
+      "six_lab_yoy_pct": 199.98,
+      "six_lab_cpt_87798_total_usd": 16358158,
+      "six_lab_cpt_87798_total_units": 475741,
+      "nppes_records": {
+        "1548771736": {
+          "npi": "1548771736",
+          "enum_type": "NPI-2",
+          "status": "A",
+          "enum_date": "2017-10-16",
+          "last_updated": "2021-09-09",
+          "org_name": "USA BIOSCIENCES LLC",
+          "name": "",
+          "credential": null,
+          "auth_official": "TIFFANY BASA (Owner)",
+          "address": "20695 S WESTERN AVE STE 112, TORRANCE, CA 90501",
+          "taxonomy": "Clinical Medical Laboratory"
+        },
+        "1518735703": {
+          "npi": "1518735703",
+          "enum_type": "NPI-2",
+          "status": "A",
+          "enum_date": "2023-12-18",
+          "last_updated": "2023-12-18",
+          "org_name": "R&B MEDICAL LAB INC",
+          "name": "",
+          "credential": null,
+          "auth_official": "RUSLAN BIVOL (PRESIDENT)",
+          "address": "8374 TOPANGA CANYON BLVD STE 202, WEST HILLS, CA 91304",
+          "taxonomy": "Clinical Medical Laboratory"
+        },
+        "1194478867": {
+          "npi": "1194478867",
+          "enum_type": "NPI-2",
+          "status": "A",
+          "enum_date": "2022-02-01",
+          "last_updated": "2024-05-10",
+          "org_name": "SECOND BIO LAB CLINICAL LABORATORY",
+          "name": "",
+          "credential": null,
+          "auth_official": "GABRIELA ORUE-PEREA (Owner)",
+          "address": "316 E LAS TUNAS DR STE 206, SAN GABRIEL, CA 91776",
+          "taxonomy": "Clinical Medical Laboratory"
+        },
+        "1033861935": {
+          "npi": "1033861935",
+          "enum_type": "NPI-2",
+          "status": "A",
+          "enum_date": "2022-01-21",
+          "last_updated": "2025-06-19",
+          "org_name": "RIVERSIDE CLINICAL LABORATORY INC",
+          "name": "",
+          "credential": null,
+          "auth_official": "HYDER MOHAMMED (President)",
+          "address": "7177 BROCKTON AVE STE 338, RIVERSIDE, CA 92506",
+          "taxonomy": "Clinical Medical Laboratory"
+        },
+        "1578106761": {
+          "npi": "1578106761",
+          "enum_type": "NPI-2",
+          "status": "A",
+          "enum_date": "2019-10-21",
+          "last_updated": "2019-10-21",
+          "org_name": "PREMIER PATHOLOGY MEDICAL LABORATORIES INC.",
+          "name": "",
+          "credential": null,
+          "auth_official": "TONI LEGGS (Owner)",
+          "address": "18341 SHERMAN WAY STE 201A, RESEDA, CA 91335",
+          "taxonomy": "Clinical Medical Laboratory"
+        },
+        "1225554843": {
+          "npi": "1225554843",
+          "status": "DEACTIVATED_OR_NOT_FOUND",
+          "name": "N/A",
+          "org_name": "N/A",
+          "credential": "",
+          "taxonomy": "",
+          "enum_date": null,
+          "last_updated": null,
+          "auth_official": null,
+          "address": "N/A"
+        }
+      }
+    },
+    "ca_dmepos_and_a0428_outliers_cy2024": {
+      "total_ca_dmepos_suppliers_cy2024": 5172,
+      "ca_suppliers_billing_e0636_cy2024": 2,
+      "e0636_trifecta_combined_cy2023_2024_usd": 17491905.22,
+      "dmepos_enriched": {
+        "1013662741": {
+          "nppes": {
+            "npi": "1013662741",
+            "enum_type": "NPI-2",
+            "status": "A",
+            "enum_date": "2022-02-22",
+            "last_updated": "2025-05-16",
+            "org_name": "PINNACLE DURABLE MEDICAL EQUIPMENT, LLC",
+            "name": "",
+            "credential": null,
+            "auth_official": "MICHAEL MOR (Owner)",
+            "address": "2239 TOWNSGATE RD STE 111, WESTLAKE VILLAGE, CA 91361",
+            "taxonomy": "Durable Medical Equipment & Medical Supplies"
+          },
+          "cy2023_pay": 3790.95,
+          "cy2024_pay": 4473369.91,
+          "benes24": 236,
+          "clms24": 1172
+        },
+        "1407472475": {
+          "nppes": {
+            "npi": "1407472475",
+            "status": "DEACTIVATED_OR_NOT_FOUND",
+            "name": "N/A",
+            "org_name": "N/A",
+            "credential": "",
+            "taxonomy": "",
+            "enum_date": null,
+            "last_updated": null,
+            "auth_official": null,
+            "address": "N/A"
+          },
+          "cy2023_pay": 9605255.06,
+          "cy2024_pay": 3413280.25,
+          "benes24": 452,
+          "clms24": 1893
+        },
+        "1952897290": {
+          "nppes": {
+            "npi": "1952897290",
+            "enum_type": "NPI-2",
+            "status": "A",
+            "enum_date": "2018-07-10",
+            "last_updated": "2026-12-22",
+            "org_name": "ST. JOSEPH MEDICAL EQUIPMENT CORPORATION",
+            "name": "",
+            "credential": null,
+            "auth_official": "GAYANA MKHITARYAN (Compliance Director)",
+            "address": "17835 VENTURA BLVD STE 303, ENCINO, CA 91316",
+            "taxonomy": "Durable Medical Equipment & Medical Supplies"
+          },
+          "cy2023_pay": 8852092.48,
+          "cy2024_pay": 12738846.66,
+          "benes24": 5237,
+          "clms24": 26103
+        },
+        "1467073098": {
+          "nppes": {
+            "npi": "1467073098",
+            "enum_type": "NPI-2",
+            "status": "A",
+            "enum_date": "2020-05-05",
+            "last_updated": "2023-01-04",
+            "org_name": "REVIVE MEDICAL SUPPLIES",
+            "name": "",
+            "credential": null,
+            "auth_official": "CORY JACOBSEN (CEO)",
+            "address": "1617 S BURLINGTON AVE, LOS ANGELES, CA 90006",
+            "taxonomy": "Durable Medical Equipment & Medical Supplies"
+          },
+          "cy2023_pay": 2272881.76,
+          "cy2024_pay": 4582822.38,
+          "benes24": 504,
+          "clms24": 1397
+        },
+        "1487239562": {
+          "nppes": {
+            "npi": "1487239562",
+            "enum_type": "NPI-2",
+            "status": "A",
+            "enum_date": "2021-03-10",
+            "last_updated": "2021-09-10",
+            "org_name": "MEDICARE DROP LLC",
+            "name": "",
+            "credential": null,
+            "auth_official": "RYAN SAMPSON (Owner)",
+            "address": "499 SALMAR AVE STE E, CAMPBELL, CA 95008",
+            "taxonomy": "Durable Medical Equipment & Medical Supplies"
+          },
+          "cy2023_pay": 7550412.91,
+          "cy2024_pay": 10853937.23,
+          "benes24": 6959,
+          "clms24": 33368
+        }
+      },
+      "total_ca_a0428_providers_cy2024": 102,
+      "jarbou_a0428_trips_per_bene": 10.38,
+      "ca_a0428_peer_range_ge_250k_trips_per_bene": "1.1 - 1.8",
+      "jarbou_nppes": {
+        "npi": "1639389554",
+        "enum_type": "NPI-2",
+        "status": "A",
+        "enum_date": "2007-05-22",
+        "last_updated": "2016-03-23",
+        "org_name": "JARBOU & JARBOU, INC",
+        "name": "",
+        "credential": null,
+        "auth_official": "TOM DAOUD (President)",
+        "address": "6975 NORTH AVE, LEMON GROVE, CA 91945",
+        "taxonomy": "Ambulance"
+      }
+    }
+  }
+}

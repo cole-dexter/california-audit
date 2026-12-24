@@ -3884,4 +3884,782 @@ export function renderCabMultiplesChart(container, hiddenBlindspots) {
   shell.appendChild(details);
 }
 
+/* -------------------------------------------------------------------------- */
+/*  8. At-a-Glance Visual Highlights: 3-Panel Breakthrough Infographic        */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Render the "At-a-Glance Visual Highlights" pure-SVG 3-panel graphic strip
+ * near the top of the Forensic Lab:
+ *   - Panel A: Appropriation-to-Delivery Lag (Prop 1 Water, BEAD, BHCIP, Homekey+, HVIP queue)
+ *   - Panel B: 39.00x Procurement Cap Cliff ($249K-$249,999 vs $250K-$250,999 SCPRS POs)
+ *   - Panel C: Medicare Hospice Vanishing Wave & Municipal Risk Blind Spot
+ *
+ * Reads dynamically from `forensicLab` with safe graceful fallbacks, adapts
+ * automatically to Light & Dark themes via CSS tokens, and includes an
+ * accessible collapsible semantic data table.
+ *
+ * @param {HTMLElement} container
+ * @param {any} forensicLab
+ */
+export function renderBreakthroughVisualChart(container, forensicLab) {
+  if (!container) return;
+  ensureChartStyles();
+  container.innerHTML = '';
+
+  const lag = forensicLab?.wave9_original_crossmatch?.appropriation_to_delivery_lag_index || {};
+  const scprs = forensicLab?.wave10_breakthrough_discoveries?.scprs_threshold_bunching_and_splits || {};
+  const hospice = forensicLab?.wave10_breakthrough_discoveries?.hospice_oig_surge_and_vanishing_wave || {};
+  const cities = forensicLab?.wave10_breakthrough_discoveries?.city_483_retirement_inversion_blindspot || {};
+
+  const crimson = getColorVar('crimson');
+  const amber = getColorVar('amber');
+  const cobalt = getColorVar('cobalt');
+  const teal = getColorVar('teal');
+
+  // --- Panel A Data: Appropriation-to-Delivery Lag ---
+  const rawPortfolios = Array.isArray(lag.portfolios) ? lag.portfolios : [];
+  const findPortfolio = (needle) =>
+    rawPortfolios.find((p) => String(p?.program || '').toLowerCase().includes(needle));
+
+  const pWater = findPortfolio('water storage');
+  const pBead = findPortfolio('bead');
+  const pBhcip = findPortfolio('bhcip');
+  const pHomekey = findPortfolio('homekey+');
+  const pHvip = findPortfolio('hvip');
+
+  const hvipUnredeemedPct = safeNum(lag.hvip_aug2026_active_queue_unredeemed_pct, 90.4);
+  const hvipRedeemedQueuePct = Number((100 - hvipUnredeemedPct).toFixed(1));
+
+  const lagRows = [
+    {
+      label: 'Prop 1 Water (WSIP)',
+      authUsd: safeNum(pWater?.authorized_usd, 2.7e9),
+      pct: safeNum(pWater?.operational_delivery_pct, 0.0),
+      years: safeNum(pWater?.elapsed_years, 12.1),
+      tone: crimson,
+      detail:
+        pWater?.operational_or_redeemed_metric ||
+        '0 acre-feet operational after 12.1 yrs; 3 of 8 major projects collapsed or suspended.',
+    },
+    {
+      label: 'BEAD Broadband',
+      authUsd: safeNum(pBead?.authorized_usd, 1.86e9),
+      pct: safeNum(pBead?.operational_delivery_pct, 0.0),
+      years: safeNum(pBead?.elapsed_years, 5.1),
+      tone: crimson,
+      detail:
+        pBead?.operational_or_redeemed_metric ||
+        '0 locations constructed 5.1 yrs post-enactment; Notice of Award signed Nov 2026.',
+    },
+    {
+      label: 'Prop 1 BHCIP Beds',
+      authUsd: safeNum(pBhcip?.authorized_usd, 4.4e9),
+      pct: safeNum(pBhcip?.operational_delivery_pct, 0.3),
+      years: safeNum(pBhcip?.elapsed_years, 2.8),
+      tone: amber,
+      detail:
+        pBhcip?.operational_or_redeemed_metric ||
+        '1 of 334 funded behavioral health facilities open (0.3%) as of Oct 2026.',
+    },
+    {
+      label: 'Homekey+ Housing',
+      authUsd: safeNum(pHomekey?.authorized_usd, 2.145e9),
+      pct: safeNum(pHomekey?.operational_delivery_pct, 0.0),
+      years: safeNum(pHomekey?.elapsed_years, 2.8),
+      tone: crimson,
+      detail:
+        pHomekey?.operational_or_redeemed_metric ||
+        '~$1.0B awarded; 0.0% leased up as of Oct 2026.',
+    },
+    {
+      label: 'HVIP Active Queue',
+      authUsd: safeNum(pHvip?.authorized_usd, 1.6e9),
+      pct: hvipRedeemedQueuePct,
+      years: safeNum(pHvip?.elapsed_years, 17.9),
+      tone: cobalt,
+      detail:
+        pHvip?.operational_or_redeemed_metric ||
+        'Aug 2026 CARB active queue: 350 redeemed vs. 3,293 unredeemed (9.6% redeemed).',
+    },
+  ];
+
+  // --- Panel B Data: 39.00x Procurement Cap Cliff ---
+  const cliffRatio = safeNum(scprs.sbdvbe_250k_1k_cliff_ratio, 39.0);
+  const belowCount = 117;
+  const aboveCount = Math.max(1, Math.round(belowCount / (cliffRatio || 39)));
+  const totalPos = safeNum(scprs.unique_dept_po_awards, 200456);
+  const cchcsSplits = safeNum(scprs.cchcs_same_day_split_po_count, 16);
+  const cchcsUsd = safeNum(scprs.cchcs_same_day_split_usd, 3999984);
+  const splitClusters = safeNum(scprs.split_po_7day_clusters, 170);
+  const splitClustersUsd = safeNum(scprs.split_po_7day_combined_usd, 20283972.39);
+
+  // --- Panel C Data: Hospice Vanishing & Municipal Blind Spot ---
+  const vanishedPct = safeNum(hospice.vanished_hospices_pct, 50.1);
+  const vanishedCount = safeNum(hospice.vanished_hospices_count, 911);
+  const vanishedCombinedUsd = safeNum(hospice.combined_vanished_2024_usd, 1480769221);
+  const nppesActivePct = safeNum(hospice.nppes_still_active_pct, 98.6);
+  const nppesActiveCount = safeNum(hospice.nppes_still_active_orgs, 136);
+  const nppesTestedCount = safeNum(hospice.nppes_tested_orgs, 138);
+  const cityBlindspotPct = safeNum(cities.csa_high_risk_blindspot_pct, 97.1);
+  const citiesOffList = safeNum(cities.cities_over_100pct_not_on_csa_active, 34);
+  const citiesInvertedTotal = safeNum(cities.cities_over_100pct_rev_count, 35);
+  const citiesInvertedUsd = safeNum(cities.cities_over_100pct_combined_unfunded_usd, 12876774154);
+
+  const blindspotRows = [
+    {
+      label: 'FY24 CA Hospices Vanished',
+      sub: `${vanishedCount.toLocaleString('en-US')} hospices · ${formatCurrencyShort(vanishedCombinedUsd)} w/ HHAs`,
+      pct: vanishedPct,
+      tone: crimson,
+      detail: `${vanishedPct.toFixed(1)}% of FY2024 Medicare-billing California hospices (${vanishedCount}) vanished from Oct 2026 active enrollments; combined with 240 vanished HHAs, they billed ${formatCurrencyShort(vanishedCombinedUsd)} in 2024.`,
+    },
+    {
+      label: 'OIG-Excluded Still Active (NPPES)',
+      sub: `${nppesActiveCount} of ${nppesTestedCount} excluded orgs active`,
+      pct: nppesActivePct,
+      tone: amber,
+      detail: `${nppesActivePct.toFixed(1)}% (${nppesActiveCount} of ${nppesTestedCount}) of HHS-OIG excluded California healthcare entities still appear as Active in federal NPPES registries.`,
+    },
+    {
+      label: 'Inverted Cities Off CSA High-Risk',
+      sub: `${citiesOffList} of ${citiesInvertedTotal} cities >100% rev · ${formatCurrencyShort(citiesInvertedUsd)}`,
+      pct: cityBlindspotPct,
+      tone: cobalt,
+      detail: `${cityBlindspotPct.toFixed(1)}% (${citiesOffList} of ${citiesInvertedTotal}) of California cities whose FY25 unfunded pension + OPEB exceeds 100% of annual revenue are NOT on the State Auditor's active High-Risk list.`,
+    },
+  ];
+
+  // Build Shell
+  const shell = document.createElement('div');
+  shell.className = 'ca-chart-shell breakthrough-visual-shell';
+  container.appendChild(shell);
+
+  const tooltip = createTooltip(shell);
+
+  const grid = document.createElement('div');
+  grid.className = 'breakthrough-infographic-grid';
+  shell.appendChild(grid);
+
+  const makePanelCard = (badgeText, badgeToneClass, titleText, heroNum, subtitleText) => {
+    const card = document.createElement('article');
+    card.className = 'breakthrough-panel-card';
+    card.innerHTML = `
+      <div class="breakthrough-panel-head">
+        <div class="breakthrough-panel-meta">
+          <span class="badge ${badgeToneClass}">${escapeHtml(badgeText)}</span>
+          <span class="breakthrough-panel-hero mono">${escapeHtml(heroNum)}</span>
+        </div>
+        <h4 class="breakthrough-panel-title">${escapeHtml(titleText)}</h4>
+        <p class="breakthrough-panel-sub">${escapeHtml(subtitleText)}</p>
+      </div>
+      <div class="breakthrough-panel-svg-wrap"></div>
+    `;
+    grid.appendChild(card);
+    return card.querySelector('.breakthrough-panel-svg-wrap');
+  };
+
+  /* ---------------- Panel A: Appropriation-to-Delivery Lag ---------------- */
+  const panelAWrap = makePanelCard(
+    'Panel A · Capital Delivery',
+    'tone-crimson',
+    'Appropriation-to-Delivery Lag',
+    '0% – 9.6%',
+    'Authorized funds vs. operational / redeemed completion across 5 flagship portfolios.'
+  );
+
+  {
+    const W = 380;
+    const H = 228;
+    const svg = svgEl('svg', {
+      class: 'ca-chart-svg breakthrough-panel-svg',
+      viewBox: `0 0 ${W} ${H}`,
+      role: 'img',
+      'aria-label':
+        'Horizontal progress bars showing low operational delivery percentages across Prop 1 Water (0.0%), BEAD Broadband (0.0%), Prop 1 BHCIP (0.3%), Homekey+ (0.0%), and HVIP Active Queue (9.6%).',
+    });
+
+    const rowH = 42;
+    const startY = 8;
+    const barX = 12;
+    const barW = 286;
+
+    lagRows.forEach((row, i) => {
+      const y = startY + i * rowH;
+      const g = svgEl('g', {
+        class: 'ca-interactive',
+        tabindex: '0',
+        role: 'group',
+        'aria-label': `${row.label}: ${formatCurrencyShort(row.authUsd)} authorized, ${row.pct.toFixed(1)}% operational/redeemed after ${row.years.toFixed(1)} years.`,
+      });
+
+      g.appendChild(
+        svgEl('rect', {
+          class: 'ca-row-hit',
+          x: 4,
+          y: y - 2,
+          width: W - 8,
+          height: rowH - 2,
+          rx: 4,
+        })
+      );
+
+      // Program name + authorized amount
+      g.appendChild(
+        svgEl(
+          'text',
+          {
+            x: barX,
+            y: y + 13,
+            fill: 'var(--ink, #141820)',
+            'font-size': 11,
+            'font-weight': 600,
+          },
+          row.label
+        )
+      );
+
+      g.appendChild(
+        svgEl(
+          'text',
+          {
+            x: barX + barW,
+            y: y + 13,
+            'text-anchor': 'end',
+            fill: 'var(--ink-muted, #444d5c)',
+            'font-size': 9.8,
+            class: 'ca-mono',
+          },
+          `${formatCurrencyShort(row.authUsd)} · ${row.years.toFixed(1)}y`
+        )
+      );
+
+      // Track (100% authorized)
+      g.appendChild(
+        svgEl('rect', {
+          x: barX,
+          y: y + 20,
+          width: barW,
+          height: 11,
+          rx: 3,
+          fill: 'var(--surface-well, #f0eae0)',
+          stroke: 'var(--rule, #dcd4c6)',
+          'stroke-width': 0.9,
+        })
+      );
+
+      // Filled bar (operational %)
+      const fillW = row.pct > 0 ? Math.max(4, (Math.min(100, row.pct) / 100) * barW) : 2.5;
+      g.appendChild(
+        svgEl('rect', {
+          x: barX,
+          y: y + 20,
+          width: fillW.toFixed(1),
+          height: 11,
+          rx: 2.5,
+          fill: row.tone,
+        })
+      );
+
+      // Right percentage callout
+      g.appendChild(
+        svgEl(
+          'text',
+          {
+            x: W - 12,
+            y: y + 29,
+            'text-anchor': 'end',
+            fill: row.tone,
+            'font-size': 11.5,
+            'font-weight': 700,
+            class: 'ca-mono',
+          },
+          `${row.pct.toFixed(1)}%`
+        )
+      );
+
+      const showTip = (e, useElem) => {
+        tooltip.style.setProperty('--tooltip-accent', row.tone);
+        tooltip.innerHTML = `
+          <div class="ca-tooltip-kicker">Appropriation-to-Delivery Lag · ${row.years.toFixed(1)} Yrs Elapsed</div>
+          <div class="ca-tooltip-title">${escapeHtml(row.label)}</div>
+          <div class="ca-tooltip-value">${escapeHtml(formatCurrencyShort(row.authUsd))} Authorized → ${row.pct.toFixed(1)}% Operational</div>
+          <p class="ca-tooltip-body">${escapeHtml(row.detail)}</p>
+        `;
+        if (useElem) positionTooltipForElement(tooltip, shell, g);
+        else positionTooltip(tooltip, shell, e.clientX, e.clientY);
+      };
+
+      g.addEventListener('pointerenter', (e) => showTip(e, false));
+      g.addEventListener('pointermove', (e) => positionTooltip(tooltip, shell, e.clientX, e.clientY));
+      g.addEventListener('pointerleave', () => hideTooltip(tooltip));
+      g.addEventListener('focus', (e) => showTip(e, true));
+      g.addEventListener('blur', () => hideTooltip(tooltip));
+
+      svg.appendChild(g);
+    });
+
+    panelAWrap.appendChild(svg);
+  }
+
+  /* ---------------- Panel B: 39.00x Procurement Cap Cliff ---------------- */
+  const panelBWrap = makePanelCard(
+    'Panel B · DGS SCPRS',
+    'tone-amber',
+    '39.00× Procurement Cap Cliff',
+    `${cliffRatio.toFixed(2)}×`,
+    `PO bunching right beneath CA's $250K SB/DVBE bid ceiling (${totalPos.toLocaleString('en-US')} POs).`
+  );
+
+  {
+    const W = 380;
+    const H = 228;
+    const svg = svgEl('svg', {
+      class: 'ca-chart-svg breakthrough-panel-svg',
+      viewBox: `0 0 ${W} ${H}`,
+      role: 'img',
+      'aria-label': `Step-drop bar chart comparing ${belowCount} purchase orders between $249,000 and $249,999 against ${aboveCount} purchase orders between $250,000 and $250,999, a ${cliffRatio.toFixed(2)}x drop at the $250K cap.`,
+    });
+
+    const baseY = 166;
+    const topY = 26;
+    const plotH = baseY - topY; // 140
+    const maxCount = Math.max(belowCount, 120);
+
+    // Subtle horizontal gridlines
+    [0, 40, 80, 120].forEach((tick) => {
+      const y = baseY - (tick / maxCount) * plotH;
+      svg.appendChild(
+        svgEl('line', {
+          x1: 38,
+          y1: y.toFixed(1),
+          x2: W - 16,
+          y2: y.toFixed(1),
+          stroke: 'var(--rule, #dcd4c6)',
+          'stroke-width': tick === 0 ? 1.2 : 0.75,
+          'stroke-dasharray': tick === 0 ? null : '3 3',
+        })
+      );
+      svg.appendChild(
+        svgEl(
+          'text',
+          {
+            x: 32,
+            y: (y + 3.5).toFixed(1),
+            'text-anchor': 'end',
+            fill: 'var(--ink-muted, #444d5c)',
+            'font-size': 9.2,
+            class: 'ca-mono',
+          },
+          String(tick)
+        )
+      );
+    });
+
+    // Vertical dashed threshold line at $250K cap
+    const capX = 204;
+    svg.appendChild(
+      svgEl('line', {
+        x1: capX,
+        y1: topY - 8,
+        x2: capX,
+        y2: baseY + 6,
+        stroke: crimson,
+        'stroke-width': 1.6,
+        'stroke-dasharray': '4 3',
+      })
+    );
+    appendBadgePill(svg, {
+      x: capX - 48,
+      y: 4,
+      width: 96,
+      height: 17,
+      label: '$250K BID CAP',
+      tone: crimson,
+      tint: 'var(--tint-crimson, #fef2f2)',
+    });
+
+    // Left bar: 117 POs ($249K-$249,999)
+    const hBelow = (belowCount / maxCount) * plotH;
+    const gBelow = svgEl('g', {
+      class: 'ca-interactive',
+      tabindex: '0',
+      role: 'group',
+      'aria-label': `$249,000 to $249,999 bracket: ${belowCount} purchase orders just below the $250,000 SB/DVBE competitive-bid cap.`,
+    });
+    gBelow.appendChild(
+      svgEl('rect', {
+        x: 68,
+        y: (baseY - hBelow).toFixed(1),
+        width: 108,
+        height: hBelow.toFixed(1),
+        rx: 3,
+        fill: crimson,
+      })
+    );
+    gBelow.appendChild(
+      svgEl(
+        'text',
+        {
+          x: 122,
+          y: (baseY - hBelow + 24).toFixed(1),
+          'text-anchor': 'middle',
+          fill: '#ffffff',
+          'font-size': 18,
+          'font-weight': 700,
+          class: 'ca-mono',
+        },
+        `${belowCount} POs`
+      )
+    );
+    gBelow.appendChild(
+      svgEl(
+        'text',
+        {
+          x: 122,
+          y: baseY + 16,
+          'text-anchor': 'middle',
+          fill: 'var(--ink, #141820)',
+          'font-size': 10,
+          'font-weight': 700,
+          class: 'ca-mono',
+        },
+        '$249K–$249,999'
+      )
+    );
+    gBelow.appendChild(
+      svgEl(
+        'text',
+        {
+          x: 122,
+          y: baseY + 29,
+          'text-anchor': 'middle',
+          fill: 'var(--ink-muted, #444d5c)',
+          'font-size': 8.8,
+        },
+        'Just under cap'
+      )
+    );
+
+    // Right bar: 3 POs ($250K-$250,999)
+    const hAbove = Math.max(6, (aboveCount / maxCount) * plotH);
+    const gAbove = svgEl('g', {
+      class: 'ca-interactive',
+      tabindex: '0',
+      role: 'group',
+      'aria-label': `$250,000 to $250,999 bracket: only ${aboveCount} purchase orders right above the $250,000 cap.`,
+    });
+    gAbove.appendChild(
+      svgEl('rect', {
+        x: 232,
+        y: (baseY - hAbove).toFixed(1),
+        width: 108,
+        height: hAbove.toFixed(1),
+        rx: 2,
+        fill: cobalt,
+      })
+    );
+    gAbove.appendChild(
+      svgEl(
+        'text',
+        {
+          x: 286,
+          y: (baseY - hAbove - 8).toFixed(1),
+          'text-anchor': 'middle',
+          fill: cobalt,
+          'font-size': 15,
+          'font-weight': 700,
+          class: 'ca-mono',
+        },
+        `${aboveCount} POs`
+      )
+    );
+    gAbove.appendChild(
+      svgEl(
+        'text',
+        {
+          x: 286,
+          y: baseY + 16,
+          'text-anchor': 'middle',
+          fill: 'var(--ink, #141820)',
+          'font-size': 10,
+          'font-weight': 700,
+          class: 'ca-mono',
+        },
+        '$250K–$250,999'
+      )
+    );
+    gAbove.appendChild(
+      svgEl(
+        'text',
+        {
+          x: 286,
+          y: baseY + 29,
+          'text-anchor': 'middle',
+          fill: 'var(--ink-muted, #444d5c)',
+          'font-size': 8.8,
+        },
+        'Full bid required'
+      )
+    );
+
+    // Drop callout pill above right bar
+    appendBadgePill(svg, {
+      x: 228,
+      y: 66,
+      width: 118,
+      height: 22,
+      label: `↓ ${cliffRatio.toFixed(2)}× CLIFF DROP`,
+      tone: amber,
+      tint: 'var(--tint-amber, #fff7ed)',
+    });
+
+    // Bottom footer stat line inside SVG
+    svg.appendChild(
+      svgEl(
+        'text',
+        {
+          x: W / 2,
+          y: H - 8,
+          'text-anchor': 'middle',
+          fill: 'var(--ink-muted, #444d5c)',
+          'font-size': 9.1,
+          class: 'ca-mono',
+        },
+        `${cchcsSplits}× $249,999 same-day CCHCS split (${formatCurrencyShort(cchcsUsd)}) · ${splitClusters} split clusters`
+      )
+    );
+
+    const bindCliffTip = (el, title, val, body, tone) => {
+      const show = (e, useElem) => {
+        tooltip.style.setProperty('--tooltip-accent', tone);
+        tooltip.innerHTML = `
+          <div class="ca-tooltip-kicker">DGS SCPRS Threshold Bunching · ${totalPos.toLocaleString('en-US')} POs</div>
+          <div class="ca-tooltip-title">${escapeHtml(title)}</div>
+          <div class="ca-tooltip-value">${escapeHtml(val)}</div>
+          <p class="ca-tooltip-body">${escapeHtml(body)}</p>
+        `;
+        if (useElem) positionTooltipForElement(tooltip, shell, el);
+        else positionTooltip(tooltip, shell, e.clientX, e.clientY);
+      };
+      el.addEventListener('pointerenter', (e) => show(e, false));
+      el.addEventListener('pointermove', (e) => positionTooltip(tooltip, shell, e.clientX, e.clientY));
+      el.addEventListener('pointerleave', () => hideTooltip(tooltip));
+      el.addEventListener('focus', (e) => show(e, true));
+      el.addEventListener('blur', () => hideTooltip(tooltip));
+    };
+
+    bindCliffTip(
+      gBelow,
+      '$249,000–$249,999 PO Bracket (Below Cap)',
+      `${belowCount} Purchase Orders (${cliffRatio.toFixed(2)}× excess)`,
+      `Includes ${cchcsSplits} same-day $249,999 POs at CCHCS (${formatCurrencyShort(cchcsUsd)}) and ${splitClusters} 7-day split clusters totaling ${formatCurrencyShort(splitClustersUsd)}.`,
+      crimson
+    );
+    bindCliffTip(
+      gAbove,
+      '$250,000–$250,999 PO Bracket (Above Cap)',
+      `Only ${aboveCount} Purchase Orders`,
+      `Once orders cross $250,000, the informal SB/DVBE Option ceiling expires and formal competitive bidding applies.`,
+      cobalt
+    );
+
+    svg.appendChild(gBelow);
+    svg.appendChild(gAbove);
+    panelBWrap.appendChild(svg);
+  }
+
+  /* ---- Panel C: Medicare Hospice Vanishing & Municipal Risk Blind Spot ---- */
+  const panelCWrap = makePanelCard(
+    'Panel C · Oversight Blind Spots',
+    'tone-teal',
+    'Hospice Vanishing & Municipal Risk Gap',
+    '50.1% / 97.1%',
+    'Medicare providers disappearing from active rolls & insolvent cities off CSA watchlist.'
+  );
+
+  {
+    const W = 380;
+    const H = 228;
+    const svg = svgEl('svg', {
+      class: 'ca-chart-svg breakthrough-panel-svg',
+      viewBox: `0 0 ${W} ${H}`,
+      role: 'img',
+      'aria-label': `Proportion bars showing ${vanishedPct.toFixed(1)}% of FY24 CA hospices vanished, ${nppesActivePct.toFixed(1)}% of OIG-excluded entities still active in NPPES, and ${cityBlindspotPct.toFixed(1)}% of retirement-inverted cities absent from the CSA High-Risk list.`,
+    });
+
+    const rowH = 70;
+    const startY = 12;
+    const barX = 12;
+    const barW = 282;
+
+    blindspotRows.forEach((row, i) => {
+      const y = startY + i * rowH;
+      const g = svgEl('g', {
+        class: 'ca-interactive',
+        tabindex: '0',
+        role: 'group',
+        'aria-label': `${row.label}: ${row.pct.toFixed(1)}%. ${row.sub}.`,
+      });
+
+      g.appendChild(
+        svgEl('rect', {
+          class: 'ca-row-hit',
+          x: 4,
+          y: y - 4,
+          width: W - 8,
+          height: rowH - 6,
+          rx: 4,
+        })
+      );
+
+      g.appendChild(
+        svgEl(
+          'text',
+          {
+            x: barX,
+            y: y + 13,
+            fill: 'var(--ink, #141820)',
+            'font-size': 11.4,
+            'font-weight': 700,
+          },
+          row.label
+        )
+      );
+
+      g.appendChild(
+        svgEl(
+          'text',
+          {
+            x: barX,
+            y: y + 27,
+            fill: 'var(--ink-muted, #444d5c)',
+            'font-size': 9.4,
+            class: 'ca-mono',
+          },
+          row.sub
+        )
+      );
+
+      // Track
+      g.appendChild(
+        svgEl('rect', {
+          x: barX,
+          y: y + 36,
+          width: barW,
+          height: 14,
+          rx: 3,
+          fill: 'var(--surface-well, #f0eae0)',
+          stroke: 'var(--rule, #dcd4c6)',
+          'stroke-width': 0.9,
+        })
+      );
+
+      // Fill
+      const fillW = Math.max(4, (Math.min(100, row.pct) / 100) * barW);
+      g.appendChild(
+        svgEl('rect', {
+          x: barX,
+          y: y + 36,
+          width: fillW.toFixed(1),
+          height: 14,
+          rx: 3,
+          fill: row.tone,
+        })
+      );
+
+      // Percentage readout
+      g.appendChild(
+        svgEl(
+          'text',
+          {
+            x: W - 12,
+            y: y + 48,
+            'text-anchor': 'end',
+            fill: row.tone,
+            'font-size': 14,
+            'font-weight': 700,
+            class: 'ca-mono',
+          },
+          `${row.pct.toFixed(1)}%`
+        )
+      );
+
+      const showTip = (e, useElem) => {
+        tooltip.style.setProperty('--tooltip-accent', row.tone);
+        tooltip.innerHTML = `
+          <div class="ca-tooltip-kicker">Cross-Database Oversight Blind Spot</div>
+          <div class="ca-tooltip-title">${escapeHtml(row.label)}</div>
+          <div class="ca-tooltip-value">${row.pct.toFixed(1)}% · ${escapeHtml(row.sub)}</div>
+          <p class="ca-tooltip-body">${escapeHtml(row.detail)}</p>
+        `;
+        if (useElem) positionTooltipForElement(tooltip, shell, g);
+        else positionTooltip(tooltip, shell, e.clientX, e.clientY);
+      };
+
+      g.addEventListener('pointerenter', (e) => showTip(e, false));
+      g.addEventListener('pointermove', (e) => positionTooltip(tooltip, shell, e.clientX, e.clientY));
+      g.addEventListener('pointerleave', () => hideTooltip(tooltip));
+      g.addEventListener('focus', (e) => showTip(e, true));
+      g.addEventListener('blur', () => hideTooltip(tooltip));
+
+      svg.appendChild(g);
+    });
+
+    panelCWrap.appendChild(svg);
+  }
+
+  // Accessible collapsible WCAG semantic data table covering all 3 panels
+  const details = document.createElement('details');
+  details.className = 'sr-table-toggle';
+  details.innerHTML = `
+    <summary>View At-a-Glance Visual Highlights data table (3 cross-database panels)</summary>
+    <div class="sr-table-wrap">
+      <table>
+        <caption>Cross-Database Visual Highlights: Appropriation-to-Delivery Lag, 39.00x SCPRS Cap Cliff, Medicare Hospice Vanishing Wave, and Municipal Risk Blind Spot</caption>
+        <thead>
+          <tr>
+            <th scope="col">Panel</th>
+            <th scope="col">Indicator / Program</th>
+            <th scope="col" style="text-align:right">Key Metric</th>
+            <th scope="col">Verified Empirical Context</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${lagRows
+            .map(
+              (r) => `
+              <tr>
+                <td>Panel A: Delivery Lag</td>
+                <td><strong>${escapeHtml(r.label)}</strong></td>
+                <td class="ca-num"><strong>${r.pct.toFixed(1)}%</strong> (${escapeHtml(formatCurrencyShort(r.authUsd))})</td>
+                <td>${escapeHtml(r.detail)}</td>
+              </tr>`
+            )
+            .join('')}
+          <tr>
+            <td>Panel B: Cap Cliff</td>
+            <td><strong>DGS SCPRS $249K–$249,999 vs. $250K–$250,999</strong></td>
+            <td class="ca-num"><strong>${belowCount} vs. ${aboveCount} POs (${cliffRatio.toFixed(2)}×)</strong></td>
+            <td>${cchcsSplits}× $249,999 same-day CCHCS split (${escapeHtml(formatCurrencyShort(cchcsUsd))}); ${splitClusters} 7-day split clusters (${escapeHtml(formatCurrencyShort(splitClustersUsd))}).</td>
+          </tr>
+          ${blindspotRows
+            .map(
+              (r) => `
+              <tr>
+                <td>Panel C: Blind Spots</td>
+                <td><strong>${escapeHtml(r.label)}</strong></td>
+                <td class="ca-num"><strong>${r.pct.toFixed(1)}%</strong></td>
+                <td>${escapeHtml(r.detail)}</td>
+              </tr>`
+            )
+            .join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  shell.appendChild(details);
+}
+
+
 
