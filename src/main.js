@@ -3,6 +3,7 @@
  * Initial bundle renders Overview synchronously from overview-lite.json (~9 KB)
  * while the full dataset (/data/audit-dataset.json) loads asynchronously.
  */
+import { renderOverview, renderBudgetTrend } from './components/overview.js';
 import overviewLite from './data/overview-lite.json';
 import { formatBillions } from './charts/helpers.js';
 import { createDossierDialog, escapeHtml, formatRangeShort } from './components/caseDialog.js';
@@ -112,7 +113,6 @@ function ensureDatasetLoaded() {
 function renderHeroSection(actions) {
   const { meta, headline_metrics, taxonomy, counts } = overviewLite;
   const forensicCount = meta.stats.forensic_discoveries ?? 76;
-  const fyCount = meta.stats.fiscal_years_tracked ?? 27;
   const latestBudgetVal = counts.latest_budget_billions ?? 538.9;
   const latestBudgetDisplay = formatBillions(latestBudgetVal);
 
@@ -129,30 +129,12 @@ function renderHeroSection(actions) {
       `legislative reform progress, and all ${meta.stats.unique_sources} source citations.`;
   }
 
-  const heroDeck = document.getElementById('hero-deck');
-  if (heroDeck) {
-    heroDeck.textContent =
-      `A 26-year (2000–2026), source-verified examination of ${meta.stats.total_cases} statewide and regional public spending audits across ` +
-      `${meta.stats.regions} California regions, ${forensicCount} original forensic data discoveries, ` +
-      `${meta.stats.corruption_cases} criminal corruption and FPPC enforcement cases, ` +
-      `${meta.stats.timeline_events} accountability milestones (2001–2026), ${counts.entities} cross-audit entities, ` +
-      `${fyCount} fiscal years (FY 2000–01 to FY 2026–27) culminating in a ${latestBudgetDisplay} All-Funds state budget, and ${meta.stats.unique_sources} source URLs as of ${meta.as_of_date}.`;
-  }
-
-  const statStrip = document.getElementById('hero-stat-strip');
-  if (statStrip) {
-    const items = [
-      { num: String(meta.stats.total_cases), label: 'Audited Cases' },
-      { num: String(meta.stats.corruption_cases), label: 'Legal / FPPC Cases' },
-      { num: String(counts.entities), label: 'Entities' },
-      { num: String(meta.stats.timeline_events), label: 'Timeline Milestones (2001–2026)' },
-      { num: String(forensicCount), label: 'Forensic Discoveries' },
-      { num: String(meta.stats.unique_sources), label: 'Verified Primary Sources' },
-    ];
-    statStrip.innerHTML = items
-      .map((s) => `<div class="hero-stat-item"><span class="hero-stat-num">${escapeHtml(s.num)}</span><span class="hero-stat-label">${escapeHtml(s.label)}</span></div>`)
-      .join('');
-  }
+  renderOverview(overviewLite, id => actions.openCasesWithTaxonomy(id, { includeSubsets: true }));
+  ensureDatasetLoaded()
+    .then(data => renderBudgetTrend(data.budget_context.historical_budget_2000_2026.series))
+    .catch(() => {
+      document.getElementById('budget-trend').textContent = 'Budget history unavailable. Reload to try again.';
+    });
 
   document.getElementById('methodology-note').textContent = meta.methodology_note;
   document.getElementById('non-additive-warning').textContent = meta.non_additive_warning;
@@ -622,7 +604,7 @@ function initCasesExplorer(renderComparisonChart) {
       })
       .sort((a, b) => (b.amount_high_usd || 0) - (a.amount_high_usd || 0));
 
-    countEl.textContent = `Displaying ${filtered.length} of ${dataset.cases.length} audited cases (${scaleMode === 'log' ? 'Logarithmic' : 'Linear'} scale)${era !== 'all' ? ` · Era ${era}` : ''}${excludeSubsets ? ' · EDD inmate subset excluded' : ''}`;
+    countEl.textContent = `Displaying ${filtered.length} of ${dataset.cases.length} audited cases (${scaleMode === 'log' ? 'Logarithmic' : 'Linear'} scale)${era !== 'all' ? ` · Era ${era}` : ''}${excludeSubsets ? ' · Subset cases excluded' : ' · Subset cases included where applicable'}`;
 
     const chartSlice =
       chartLimit === 'all' || filtered.length <= chartLimit
@@ -797,12 +779,13 @@ function initCasesExplorer(renderComparisonChart) {
 
   updateCasesView();
 
-  return function applyTaxonomyFilter(taxId) {
+  return function applyTaxonomyFilter(taxId, { includeSubsets = false } = {}) {
     activeLens = 'all';
     syncLensButtons();
     if (eraSel) eraSel.value = 'all';
     domainSel.value = 'all';
     taxSel.value = taxId;
+    excludeSubsetsCb.checked = !includeSubsets;
     searchInput.value = '';
     visibleCardLimit = CASES_PAGE_SIZE;
     updateCasesView();
@@ -1417,9 +1400,9 @@ let globalSearchApi = null;
 runInitializer('hero section', () =>
   renderHeroSection({
     navigateTo: (viewId, opts) => router?.navigate(viewId, opts),
-    openCasesWithTaxonomy: async (taxId) => {
+    openCasesWithTaxonomy: async (taxId, options) => {
       await router?.navigate('cases', { sectionId: 'cases' });
-      viewApis.cases?.applyTaxonomyFilter?.(taxId);
+      viewApis.cases?.applyTaxonomyFilter?.(taxId, options);
     },
     openPoliticsTab: async (tabIndex) => {
       await router?.navigate('politics', { sectionId: 'politics' });

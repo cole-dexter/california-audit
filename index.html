@@ -204,6 +204,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./src/styles/tokens.css">
   <link rel="stylesheet" href="./src/styles/main.css">
+  <link rel="stylesheet" href="./src/styles/overview.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -212,8 +213,9 @@
     <div class="masthead-top">
       <div class="container masthead-top-inner">
         <div class="masthead-brand">
-          <a href="/" data-route="overview" class="nameplate">THE CALIFORNIA PUBLIC SPENDING AUDIT</a>
-          <span class="masthead-edition" id="masthead-edition">2000–2026 · 26-Year Independent Civic Ledger</span>
+          <a href="/" data-route="overview" class="nameplate"><svg aria-hidden="true" width="35" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 33h34M4 29h28M7 26v-8m5 8v-8m6 8v-8m6 8v-8m5 8v-8M3 15h30M8 12a10 10 0 0 1 20 0M14 12q0-8 4-10 4 2 4 10M18 2V0"/>
+            </svg>California Audit</a>
         </div>
         <div class="masthead-actions">
           <span class="masthead-date" id="masthead-asof">As of December 24, 2026</span>
@@ -228,7 +230,7 @@
               <circle cx="11" cy="11" r="8"/>
               <path d="m21 21-4.35-4.35"/>
             </svg>
-            <span class="search-trigger-label">Search Audit</span>
+            <span class="search-trigger-label">Search audit…</span>
             <kbd class="search-kbd" aria-hidden="true">⌘K</kbd>
           </button>
           <button type="button" id="theme-toggle" class="theme-toggle">
@@ -271,54 +273,55 @@
     <div class="spa-view" data-view="overview">
       <section id="overview" class="section audit-section section-hero">
         <div class="container">
-          <div class="hero-grid">
-            <div class="hero-header">
-              <p class="eyebrow">Independent Investigative Accounting · 2000–2026 (26-Year Audit)</p>
-              <h1 class="hero-title" id="hero-title">Where California's Public Money Goes—and Where Oversight Breaks Down</h1>
-              <p class="hero-deck" id="hero-deck">
-                A 26-year (2000–2026), source-verified examination of 207 statewide and regional public spending audits across 8 California regions,
-                76 original forensic data discoveries, 85 criminal corruption, civil fraud, and FPPC enforcement cases, 189 accountability milestones (2001–2026),
-                205 cross-audit entities, 27 fiscal years (FY 2000–01 to FY 2026–27) culminating in a $538.9 billion All-Funds state budget, and 1,177 source URLs as of December 24, 2026.
-              </p>
-              <div class="hero-cta-row">
-                <a href="/money" data-route="money" class="btn-primary">Follow the Money →</a>
-                <a href="/forensics" data-route="forensics" class="btn-secondary">Forensic Lab</a>
-                <button type="button" class="btn-secondary hero-search-btn" onclick="document.getElementById('global-search-trigger')?.click()">Search 207 Cases <kbd class="search-kbd" aria-hidden="true">⌘K</kbd></button>
-              </div>
-            </div>
-
-            <aside class="hero-ledger-plate" aria-label="Audit edition ledger">
-              <div class="hero-ledger-plate-head">
-                <span class="hero-ledger-kicker">Edition Ledger · Dec 24, 2026</span>
-                <span class="hero-ledger-tag">Primary-Sourced</span>
-              </div>
-              <div class="hero-stat-strip" id="hero-stat-strip" aria-label="Audit scope summary"></div>
-              <div class="hero-ledger-plate-foot">
-                <span>10 Reproducible Python Audits</span>
-                <a href="/oversight" data-route="oversight">1,177 Source Citations →</a>
-              </div>
-            </aside>
+          <div class="intro">
+            <p class="intro-kicker">Independent audit &nbsp; / &nbsp; 2000–2026</p>
+            <h1 id="hero-title">California public spending</h1>
+            <p>Explore the state budget, compare audit cases and trace findings back to their sources.</p>
+            <div class="scope" id="audit-scope"></div>
           </div>
 
-          <aside class="methodology-callout" aria-labelledby="methodology-heading">
-            <div class="methodology-callout-header">
-              <h2 id="methodology-heading" class="methodology-title">Non-Additive Methodology Standard — Why We Refuse to Print One Inflated Headline Total</h2>
-              <span class="methodology-tag">6 Strict Evidentiary Buckets</span>
-            </div>
-            <p id="methodology-note" class="methodology-body"></p>
-            <p id="non-additive-warning" class="methodology-warning"></p>
-          </aside>
+          <div class="overview-charts">
+            <section class="overview-panel" aria-labelledby="trend-title">
+              <div class="panel-title">
+                <h2 id="trend-title">State budget trend</h2>
+                <select id="fund" aria-label="Budget fund" disabled>
+                  <option value="total_all_funds_billions">All funds</option>
+                  <option value="total_state_funds_billions">State funds</option>
+                  <option value="general_fund_billions">General Fund</option>
+                  <option value="federal_funds_billions">Federal funds</option>
+                </select>
+              </div>
+              <div id="budget-trend">Loading budget history…</div>
+              <a class="panel-link" href="/money#budget" data-route="money" data-section="budget">Explore budget <span>→</span></a>
+            </section>
+            <section class="overview-panel" aria-labelledby="distribution-title">
+              <div class="panel-title">
+                <h2 id="distribution-title">Cases by category</h2>
+                <select id="units" aria-label="Display cases as">
+                  <option value="count">Count</option>
+                  <option value="percent">Percent</option>
+                </select>
+              </div>
+              <div id="case-bars"></div>
+              <button class="panel-link" id="all-cases" type="button">View all cases <span>→</span></button>
+            </section>
+          </div>
 
-          <div class="section-subheader">
-            <h2 class="sub-heading">Six Non-Overlapping Benchmarks</h2>
-            <p class="sub-caption">Select any benchmark plate to inspect the underlying audit dossier or jump directly to the relevant chapter.</p>
+          <div class="benchmark-heading">
+            <h2>Key spending benchmarks</h2>
+            <p>These figures cover different periods and may overlap. <strong>Do not add them together.</strong></p>
+            <details>
+              <summary>How to read the figures</summary>
+              <p id="methodology-note"></p>
+              <p id="non-additive-warning"></p>
+            </details>
           </div>
           <div class="kpi-grid" id="kpi-grid"></div>
 
           <div class="taxonomy-strip" aria-labelledby="taxonomy-heading">
             <div class="taxonomy-strip-header">
-              <h2 id="taxonomy-heading" class="taxonomy-heading">Evidentiary Taxonomy Legend</h2>
-              <p class="taxonomy-hint">Click any classification below to open the filtered Cases or Politics chapter.</p>
+              <h2 id="taxonomy-heading" class="taxonomy-heading">Evidence categories</h2>
+              <p class="taxonomy-hint">Select a category to explore the records.</p>
             </div>
             <div class="taxonomy-grid" id="taxonomy-bar"></div>
           </div>
@@ -460,9 +463,9 @@
         <div class="container">
           <header class="section-header">
             <p class="section-kicker">Chapter III · Comparative Audit Portfolio</p>
-            <h2 class="section-title">Audit Case Comparison &amp; Dossier Explorer</h2>
+            <h2 class="section-title">Compare audit cases</h2>
             <p class="section-lead">
-              Compare all 207 audited statewide and regional programs (2000–2026) across three historical eras, six domains, and five spending-risk categories.
+              Filter statewide and regional cases by period, domain or evidence category.
               Switch between logarithmic and linear scales to examine both the largest multi-decade capital escalations and targeted fraud prosecutions.
             </p>
           </header>
@@ -498,7 +501,7 @@
             </div>
             <div class="filter-check">
               <input type="checkbox" id="cases-exclude-subsets" checked>
-              <label for="cases-exclude-subsets">Exclude EDD inmate subset ($400M–$810M) to prevent overlap</label>
+              <label for="cases-exclude-subsets">Exclude cases already covered by a larger case</label>
             </div>
             <button type="button" id="cases-reset-btn" class="btn-secondary">Reset</button>
           </div>
