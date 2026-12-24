@@ -96,7 +96,7 @@ export function initRegionalExplorer(container, dataset, callbacks = {}) {
       <div class="regional-map-panel viz-frame">
         <div class="viz-frame-header regional-map-header">
           <div>
-            <h3 class="viz-title">Select a California Region (${regions.length} Audited Regions)</h3>
+            <h3 class="viz-title">Choose a region</h3>
             <p class="viz-subtitle">Choose a region pill or click directly on the California audit map to inspect local budgets, linked cases, and verified county findings.</p>
           </div>
         </div>
@@ -237,12 +237,12 @@ export function initRegionalExplorer(container, dataset, callbacks = {}) {
       </div>
 
       <section class="dossier-section regional-section">
-        <h4>Non-Additive Regional Exposure Summary</h4>
+        <h4>Regional findings</h4>
         <p class="regional-exposure-summary">${escapeHtml(region.exposure_summary)}</p>
       </section>
 
-      <section class="dossier-section regional-section">
-        <h4>Linked Audited Cases (${linkedCases.length})</h4>
+      <details class="dossier-section regional-section">
+        <summary>Linked Audited Cases (${linkedCases.length})</summary>
         ${linkedCases.length > 0 ? `
           <div class="dossier-recipient-list regional-linked-list">
             ${linkedCases.map((c) => {
@@ -263,10 +263,10 @@ export function initRegionalExplorer(container, dataset, callbacks = {}) {
             }).join('')}
           </div>
         ` : '<p class="mono-meta">No individual audit cases linked to this region.</p>'}
-      </section>
+      </details>
 
-      <section class="dossier-section regional-section">
-        <h4>Linked Corruption &amp; Legal Cases (${linkedCorruption.length})</h4>
+      <details class="dossier-section regional-section">
+        <summary>Linked Corruption &amp; Legal Cases (${linkedCorruption.length})</summary>
         ${linkedCorruption.length > 0 ? `
           <div class="dossier-recipient-list regional-linked-list">
             ${linkedCorruption.map((cc) => {
@@ -287,19 +287,19 @@ export function initRegionalExplorer(container, dataset, callbacks = {}) {
             }).join('')}
           </div>
         ` : '<p class="mono-meta">No federal or state criminal corruption cases linked in this regional docket.</p>'}
-      </section>
+      </details>
 
-      <section class="dossier-section regional-section">
-        <h4>Key Local Entities (${keyEntities.length})</h4>
+      <details class="dossier-section regional-section">
+        <summary>Key Local Entities (${keyEntities.length})</summary>
         <div class="entity-tags regional-entity-chips">
           ${entityChipsHtml}
         </div>
-      </section>
+      </details>
 
-      <section class="dossier-section regional-section">
-        <h4>Verified Regional Primary Sources (${sources.length})</h4>
+      <details class="dossier-section regional-section">
+        <summary>Verified Regional Primary Sources (${sources.length})</summary>
         ${sourcesHtml}
-      </section>
+      </details>
     `;
   }
 

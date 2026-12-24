@@ -100,7 +100,9 @@ export function initRouter({ routes, defaultView = 'overview', onRouteChange }) 
     }
 
     if (matchedRoute) {
-      const sectionId = hash && document.getElementById(hash) ? hash : null;
+      // The Lab builds these sections after its dataset has loaded.
+      const labSection = matchedRoute.id === 'forensics' && ['lab-highlights', 'forensic-tabs'].includes(hash);
+      const sectionId = hash && (document.getElementById(hash) || labSection) ? hash : null;
       const needsCanonicalReplace = pathname !== normalizePath(matchedRoute.path);
       return {
         viewId: matchedRoute.id,

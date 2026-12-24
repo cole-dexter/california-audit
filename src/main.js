@@ -122,13 +122,6 @@ function renderHeroSection(actions) {
   if (footerAsof) {
     footerAsof.textContent = `Dataset verified as of ${meta.as_of_date} · ${meta.stats.unique_sources} source URLs · ${forensicCount} original forensic discoveries.`;
   }
-  const oversightLead = document.getElementById('oversight-lead');
-  if (oversightLead) {
-    oversightLead.textContent =
-      `Active California State Auditor High-Risk designations, institutional blind spots, systemic root causes, ` +
-      `legislative reform progress, and all ${meta.stats.unique_sources} source citations.`;
-  }
-
   renderOverview(overviewLite, id => actions.openCasesWithTaxonomy(id, { includeSubsets: true }));
   ensureDatasetLoaded()
     .then(data => renderBudgetTrend(data.budget_context.historical_budget_2000_2026.series))
@@ -495,7 +488,7 @@ function initCasesExplorer(renderComparisonChart) {
   const searchInput = document.getElementById('cases-search-input');
   const excludeSubsetsCb = document.getElementById('cases-exclude-subsets');
   const resetBtn = document.getElementById('cases-reset-btn');
-  const scaleButtons = [...document.querySelectorAll('#cases-filter-bar [data-scale]')];
+  const scaleButtons = [...document.querySelectorAll('#cases [data-scale]')];
   const countEl = document.getElementById('cases-count-summary');
   const chartStage = document.getElementById('comparison-chart');
   const cardsGrid = document.getElementById('case-cards-grid');
@@ -503,7 +496,7 @@ function initCasesExplorer(renderComparisonChart) {
 
   let scaleMode = 'log';
   let activeLens = 'all';
-  let chartLimit = 25;
+  let chartLimit = 10;
   const CASES_PAGE_SIZE = 24;
   let visibleCardLimit = CASES_PAGE_SIZE;
 
@@ -516,14 +509,14 @@ function initCasesExplorer(renderComparisonChart) {
     lensBar.setAttribute('role', 'group');
     lensBar.setAttribute('aria-label', 'Quick investigative lenses');
     const lenses = [
-      { id: 'all', label: `All Cases (${dataset.cases.length})` },
-      { id: 'confirmed_fraud', label: `Proven Criminal Fraud (${dataset.cases.filter((c) => c.taxonomy_id === 'confirmed_fraud').length})` },
-      { id: 'billion_plus', label: `$1B+ Megaprojects & Losses (${dataset.cases.filter((c) => (c.amount_high_usd || 0) >= 1e9).length})` },
-      { id: 'recent_2025_2026', label: 'Recent 2025–2026 Audits' },
-      { id: 'with_recovery', label: `With Verified Recoveries (${dataset.cases.filter((c) => (c.recovered_usd || 0) > 0).length})` },
+      { id: 'all', label: 'All cases' },
+      { id: 'confirmed_fraud', label: 'Confirmed fraud' },
+      { id: 'billion_plus', label: '$1 billion or more' },
+      { id: 'recent_2025_2026', label: '2025–2026' },
+      { id: 'with_recovery', label: 'With recoveries' },
     ];
     lensBar.innerHTML =
-      `<span class="lens-bar-label mono">Quick Lenses:</span>` +
+      `<span class="lens-bar-label mono">Quick filters</span>` +
       lenses
         .map(
           (l) =>
@@ -533,7 +526,7 @@ function initCasesExplorer(renderComparisonChart) {
     filterBar.parentNode.insertBefore(lensBar, filterBar);
   }
 
-  // Inject Top 25 | Top 50 | All chart depth toggle above the comparison chart
+  // Inject Top 10 | Top 25 | Top 50 | All chart depth toggle above the comparison chart
   let chartCapBar = document.getElementById('comparison-chart-cap-bar');
   if (!chartCapBar && chartStage?.parentNode) {
     chartCapBar = document.createElement('div');
@@ -542,17 +535,18 @@ function initCasesExplorer(renderComparisonChart) {
     chartCapBar.innerHTML = `
       <span class="chart-cap-note mono" id="comparison-chart-cap-note"></span>
       <div class="segmented-control" role="group" aria-label="Comparison chart visible rows">
-        <button type="button" class="seg-btn is-active" data-chart-limit="25" aria-pressed="true">Top 25</button>
+        <button type="button" class="seg-btn is-active" data-chart-limit="10" aria-pressed="true">Top 10</button>
+        <button type="button" class="seg-btn" data-chart-limit="25" aria-pressed="false">Top 25</button>
         <button type="button" class="seg-btn" data-chart-limit="50" aria-pressed="false">Top 50</button>
         <button type="button" class="seg-btn" data-chart-limit="all" aria-pressed="false">All</button>
       </div>
     `;
-    chartStage.parentNode.insertBefore(chartCapBar, chartStage);
+    chartStage.parentNode.querySelector('.comparison-head').append(chartCapBar);
   }
 
   if (eraSel) {
     const eraOrder = ['2018–2026', '2010–2017', '2000–2009'];
-    eraSel.innerHTML = `<option value="all">All Eras (2000–2026)</option>` +
+    eraSel.innerHTML = `<option value="all">All periods</option>` +
       eraOrder.map((era) => {
         const cnt = dataset.cases.filter((c) => c.era === era).length;
         return `<option value="${escapeHtml(era)}">${escapeHtml(era)} (${cnt})</option>`;
@@ -581,6 +575,12 @@ function initCasesExplorer(renderComparisonChart) {
     return true;
   }
 
+  let matchingIds = [];
+  document.getElementById('transfer-cases').addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    viewApis.cases.showResults(matchingIds);
+  });
+
   function updateCasesView() {
     const era = eraSel?.value || 'all';
     const domain = domainSel.value;
@@ -604,7 +604,8 @@ function initCasesExplorer(renderComparisonChart) {
       })
       .sort((a, b) => (b.amount_high_usd || 0) - (a.amount_high_usd || 0));
 
-    countEl.textContent = `Displaying ${filtered.length} of ${dataset.cases.length} audited cases (${scaleMode === 'log' ? 'Logarithmic' : 'Linear'} scale)${era !== 'all' ? ` · Era ${era}` : ''}${excludeSubsets ? ' · Subset cases excluded' : ' · Subset cases included where applicable'}`;
+    matchingIds = filtered.map(c => c.id);
+    countEl.textContent = `Displaying ${filtered.length} of ${dataset.cases.length} cases${excludeSubsets ? ' · Subsets hidden' : ''}`;
 
     const chartSlice =
       chartLimit === 'all' || filtered.length <= chartLimit
@@ -727,6 +728,7 @@ function initCasesExplorer(renderComparisonChart) {
     updateCasesView();
   });
 
+  window.matchMedia('(max-width: 760px)').addEventListener('change', updateCasesView);
   eraSel?.addEventListener('change', onFilterChange);
   domainSel.addEventListener('change', onFilterChange);
   taxSel.addEventListener('change', onFilterChange);
@@ -1251,7 +1253,7 @@ async function mountView(viewId) {
       () => {}
     );
     viewApis.cases = { applyTaxonomyFilter };
-    runInitializer('master ledger', () =>
+    viewApis.cases.showResults = runInitializer('master ledger', () =>
       renderMasterLedger(document.getElementById('master-ledger'), dataset.cases, taxonomyMap, {
         onSelectCase: openCaseSafe,
       })

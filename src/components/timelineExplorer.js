@@ -62,6 +62,10 @@ export function initTimelineExplorer(container, dataset, callbacks = {}) {
         }).join('')}
       </div>
 
+      <div class="filter-field filter-field-grow">
+        <label for="event-search">Search milestones</label>
+        <input type="search" id="event-search" placeholder="Year, agency or keyword…">
+      </div>
       <div class="timeline-order-wrap">
         <span class="filter-label-text" id="timeline-order-label">Order</span>
         <div class="segmented-control" role="group" aria-labelledby="timeline-order-label" id="timeline-order-toggle">
@@ -85,10 +89,18 @@ export function initTimelineExplorer(container, dataset, callbacks = {}) {
   const listEl = container.querySelector('#timeline-list');
   const disclosureEl = container.querySelector('#timeline-disclosure');
 
+  const search = container.querySelector('#event-search');
+  search.addEventListener('input', () => {
+    showAllEvents = false;
+    renderTimeline();
+  });
+
   function renderTimeline() {
+    const query = search.value.trim().toLowerCase();
     const filtered = events
       .filter((ev) => activeTrack === 'all' || ev.track === activeTrack)
-      .slice()
+      .filter(ev => !query || [ev.date, ev.title, ev.summary, ev.source_label, ev.amount_display]
+        .some(field => field?.toLowerCase().includes(query)))
       .sort((a, b) => {
         const cmp = String(a.date || '').localeCompare(String(b.date || ''));
         return sortOrder === 'desc' ? -cmp : cmp;
@@ -105,7 +117,7 @@ export function initTimelineExplorer(container, dataset, callbacks = {}) {
       : `Showing ${filtered.length} of ${events.length} verified milestones · ${orderLabel}${trackSuffix}`;
 
     if (filtered.length === 0) {
-      listEl.innerHTML = '<li class="mono-meta">No milestones match the selected track.</li>';
+      listEl.innerHTML = '<li class="mono-meta">No milestones found. Try another keyword or track.</li>';
       disclosureEl.innerHTML = '';
       disclosureEl.hidden = true;
       return;
@@ -214,6 +226,10 @@ export function initTimelineExplorer(container, dataset, callbacks = {}) {
 
   function focusEvent(eventId) {
     if (!eventId) return;
+    if (search.value) {
+      search.value = '';
+      renderTimeline();
+    }
     if (activeTrack !== 'all') {
       const ev = events.find((item) => item.id === eventId);
       if (ev && ev.track !== activeTrack) {

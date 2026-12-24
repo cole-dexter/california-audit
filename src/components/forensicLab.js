@@ -1,6 +1,6 @@
 /**
  * Original Forensic Data Discoveries Lab (#discoveries / #forensic-lab)
- * Integrates 5 reproducible Python forensic analyses into an accessible 6-tab broadsheet lab:
+ * Integrates reproducible Python forensic analyses into an accessible 6-tab broadsheet lab:
  *  - Tab 0: IRS Form 990 & Single Audits (16 Orgs: 14 Major CA Providers + 2 DOJ Fraud Comparators)
  *  - Tab 1: State IT Overruns & Ignored Audits (12 IT Projects, 7 Vendor Rows, 148 CSA Open Recs)
  *  - Tab 2: Public Payroll Overtime Outliers (14 Verified Outliers, 7 Agency Benchmarks, LAO 4920)
@@ -8,7 +8,7 @@
  *  - Tab 4: 26-Year Trends & Local Watchlist (27-FY Budget, 6 Failure Playbooks, 12 Local High-Risk Entities)
  *  - Tab 5: Hidden Blind Spots (8 School CABs, 5 Healthcare Fraud Waves, $92B Special Districts Oversight Gap)
  *
- * Strictly follows Modern Web Guidance for accessible single-row ARIA tabs (hidden="until-found" +
+ * Strictly follows Modern Web Guidance for accessible ARIA tabs (hidden="until-found" +
  * beforematch, arrow/Home/End keyboard navigation, scrollIntoView({ container: 'nearest' })) and
  * container-query responsive semantic tables.
  */
@@ -25,8 +25,9 @@ import {
 } from '../charts/forensicCharts.js';
 
 const DISCOVERY_TOPICS = [
-  { id: 'all', label: 'All Discoveries' },
-  { id: 'breakthroughs', label: 'Breakthroughs (Live APIs)' },
+  { id: 'all', label: 'All findings' },
+  { id: 'enforcement', label: 'Oversight & enforcement' },
+  { id: 'breakthroughs', label: 'Public data analysis' },
   { id: 'healthcare', label: 'Healthcare & Medicare' },
   { id: 'procurement', label: 'Procurement & Bonds' },
   { id: 'pensions', label: 'Pensions & Payroll' },
@@ -37,9 +38,12 @@ const DISCOVERY_TOPICS = [
 function classifyDiscoveryTopics(fd) {
   const text = `${fd?.id || ''} ${fd?.module || ''} ${fd?.kicker || ''} ${fd?.title || ''} ${fd?.summary || ''}`.toLowerCase();
   const topics = new Set();
+  if (/whistleblower|conviction|enforcement|fppc|disciplinary|detection lag/.test(text)) {
+    topics.add('enforcement');
+  }
 
   if (
-    /live |api|wave10|wave11|disc-w10|disc-w11|scprs|cdiac|cms |oig|nppes|usaspending|propublica|dgs open-data|9-year sco|fd-sco-/.test(
+    /live |\bapis?\b|wave10|wave11|disc-w10|disc-w11|scprs|cdiac|cms |oig|nppes|usaspending|propublica|dgs open-data|9-year sco|fd-sco-/.test(
       text
     )
   ) {
@@ -67,7 +71,7 @@ function classifyDiscoveryTopics(fd) {
     topics.add('pensions');
   }
   if (
-    /nonprofit|990|single audit|irs|head start|marsell|grant|conduit|charit|homeless|behested|form 803|solvency/.test(
+    /nonprofit|990|single audit|\birs\b|head start|marsell|grant|conduit|charit|homeless|behested|form 803|solvency/.test(
       text
     )
   ) {
@@ -86,96 +90,23 @@ function classifyDiscoveryTopics(fd) {
 }
 
 function primaryDiscoveryCategory(fd, topics) {
+  const subject = `${fd.kicker} ${fd.title}`.toLowerCase();
+  if (topics.includes('enforcement') && /whistleblower|conviction|enforcement|fppc|disciplinary|detection lag/.test(subject)) {
+    return 'Oversight & enforcement';
+  }
   const ordered = [
     ['healthcare', 'Healthcare & Medicare'],
     ['procurement', 'Procurement & Bonds'],
     ['pensions', 'Pensions & Payroll'],
     ['nonprofits', 'Nonprofits & Grants'],
     ['infrastructure', 'Special Districts & Infra'],
-    ['breakthroughs', 'Live API Breakthrough'],
+    ['breakthroughs', 'Public data analysis'],
+    ['enforcement', 'Oversight & enforcement'],
   ];
   for (const [id, label] of ordered) {
     if (topics.includes(id)) return label;
   }
   return discoveryTabLabel(discoveryTabIndex(fd));
-}
-
-function extractDiscoveryHeroMetric(statDisplay) {
-  const s = String(statDisplay || '').trim();
-  if (!s) return { hero: '', detail: '' };
-
-  // Prefer the first high-impact $, %, multiple (x/×), or ratio (N:1) across the stat display
-  const strongMatch = s.match(
-    /([+-]?\$?\d[\d.,]*(?:\s*[BMK]|%|x|×)(?:\s*[-–→]\s*[+-]?\$?\d[\d.,]*(?:\s*[BMK]|%|x|×))?|\d[\d.,]*:\d[\d.,]*)/i
-  );
-  if (strongMatch) {
-    return {
-      hero: strongMatch[1].replace(/\s+/g, ''),
-      detail: s,
-    };
-  }
-
-  // Fallback: leading integer + short unit from the first bullet segment
-  const firstSeg = s.split(/[•|·]/)[0].trim();
-  const shortWords = firstSeg.split(/\s+/).slice(0, 3).join(' ');
-  return {
-    hero: shortWords.length <= 22 ? shortWords : firstSeg.slice(0, 20),
-    detail: s,
-  };
-}
-
-function extractDiscoveryTakeaway(fd) {
-  const explicit = fd?.plain_summary || fd?.takeaway;
-  const full = String(fd?.summary || '').trim();
-  if (explicit) {
-    return {
-      takeaway: String(explicit).trim(),
-      fullEvidence: full,
-      hasMore: Boolean(full && full !== String(explicit).trim()),
-    };
-  }
-  if (!full) return { takeaway: '', fullEvidence: '', hasMore: false };
-
-  const abbrevs =
-    /(?:U\.S|St|No|Inc|Corp|Dept|Gov|Sen|Rep|Dr|Mr|Ms|vs|etc|e\.g|i\.e|Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec|Res|Sec|Assn|Assoc|Co|Jr|Sr|Est|Fig|Vol|approx|Cal|Dist)\.$/i;
-  let sentenceEnd = -1;
-  let parenDepth = 0;
-
-  for (let i = 0; i < full.length - 1; i++) {
-    const ch = full[i];
-    if (ch === '(') parenDepth += 1;
-    else if (ch === ')') parenDepth = Math.max(0, parenDepth - 1);
-
-    if (i >= 36 && parenDepth === 0 && (ch === '.' || ch === '!' || ch === '?') && /\s/.test(full[i + 1])) {
-      const before = full.slice(0, i + 1);
-      if (ch === '.' && abbrevs.test(before)) continue;
-      if (ch === '.' && /\d\.$/.test(before) && /^\s*\d/.test(full.slice(i + 1))) continue;
-      sentenceEnd = i + 1;
-      break;
-    }
-  }
-
-  let lead = sentenceEnd !== -1 ? full.slice(0, sentenceEnd).trim() : full;
-
-  // Keep upfront takeaway scannable (2-3 lines) even for dense single-sentence entries
-  if (lead.length > 235) {
-    const windowStr = lead.slice(85, 225);
-    const clauseBreak = windowStr.search(/[;—]| - /);
-    if (clauseBreak !== -1) {
-      lead = `${lead.slice(0, 85 + clauseBreak).trim().replace(/[,;:\-—]+$/, '')}.`;
-    } else {
-      const spaceIdx = lead.lastIndexOf(' ', 218);
-      const cut = spaceIdx > 100 ? lead.slice(0, spaceIdx) : lead.slice(0, 218);
-      lead = `${cut.replace(/[,;:\-—]+$/, '')}…`;
-    }
-  }
-
-  const hasMore = lead.length < full.length - 12;
-  return {
-    takeaway: lead,
-    fullEvidence: full,
-    hasMore,
-  };
 }
 
 function csvCell(val) {
@@ -228,7 +159,7 @@ function discoveryTabIndex(fd) {
 
 function discoveryTone(fd) {
   const tag = String(fd?.ethics_tag || '').toLowerCase();
-  if (tag.includes('confirmed fraud') || tag.includes('criminal')) return 'tone-crimson';
+  if (tag.includes('confirmed fraud') || tag.includes('confirmed federal criminal')) return 'tone-crimson';
   if (tag.includes('fingerprint')) return 'tone-amber';
   if (tag.includes('internal-control') || tag.includes('overrun') || tag.includes('oversight')) return 'tone-ochre';
   if (tag.includes('legal') || tag.includes('form 803') || tag.includes('first amendment')) return 'tone-teal';
@@ -242,7 +173,7 @@ function discoveryTabLabel(idx) {
     'Payroll Overtime',
     'Leverage & Form 803',
     '26-Year Trends & Watchlist',
-    'Hidden Blind Spots',
+    'Oversight gaps',
   ][idx] || 'Forensic Lab';
 }
 
@@ -358,113 +289,101 @@ export function initForensicLab(container, dataset, callbacks = {}) {
   ];
 
   container.innerHTML = `
-    <!-- Reproducibility & Journalistic Ethics Banner -->
-    <aside class="forensic-repro-banner" aria-label="Reproducibility scripts and journalistic ethics notice">
-      <div class="forensic-repro-main">
-        <div class="forensic-repro-top">
-          <span class="badge tone-cobalt"><span class="badge-dot" aria-hidden="true"></span>100% Reproducible Python Forensics</span>
-          <div class="forensic-scripts-list" aria-label="Reproducible analysis scripts">
-            ${(summary.scripts || []).map((sc) => `<code class="forensic-script-pill">${escapeHtml(sc.replace(/^scripts\//, ''))}</code>`).join('')}
+    <div class="lab-browser">
+      <aside class="lab-sidebar">
+        <div class="forensic-discovery-pills-wrap">
+          <span class="filter-label-text" id="forensic-discovery-topic-label">Topics</span>
+          <div class="pill-row" role="group" aria-labelledby="forensic-discovery-topic-label" id="forensic-discovery-pills">
+            ${DISCOVERY_TOPICS.map(
+              (t, i) => `
+                <button
+                  type="button"
+                  class="pill-btn${i === 0 ? ' is-active' : ''}"
+                  data-discovery-topic="${escapeHtml(t.id)}"
+                  aria-pressed="${i === 0 ? 'true' : 'false'}"
+                >
+                  ${escapeHtml(t.label)}
+                </button>
+              `
+            ).join('')}
           </div>
         </div>
-        <p class="forensic-ethics-copy">
-          <strong>Journalistic Ethics &amp; Evidentiary Standard:</strong> ${escapeHtml(summary.ethics_notice || '')}
-        </p>
-      </div>
-      <div class="forensic-repro-actions">
-        <button type="button" id="forensic-csv-btn" class="btn-primary forensic-csv-btn">
-          ${escapeHtml(csvTabMeta[0].label)}
-        </button>
-        <span id="forensic-csv-status" class="sr-only" role="status"></span>
-      </div>
-    </aside>
 
-    <!-- At-a-Glance Visual Highlights Pure-SVG Graphic Strip -->
-    <div class="viz-frame forensic-breakthrough-frame" style="margin-bottom:1.5rem">
-      <div class="viz-frame-header">
-        <div>
-          <h3 class="viz-title">At-a-Glance Visual Highlights: Cross-Database Breakthroughs</h3>
-          <p class="viz-subtitle">Key empirical findings visualized side-by-side: appropriation-to-delivery lag, the 39.00× procurement cap cliff, Medicare hospice vanishing rates, and municipal high-risk blind spots.</p>
+        <p>Findings can appear in several topics.</p>
+        <details class="lab-methods">
+          <summary>Methods &amp; ethics</summary>
+          <p>${escapeHtml(summary.ethics_notice || '')}</p>
+          <strong>Analysis scripts</strong>
+          <div class="forensic-scripts-list">
+            ${(summary.scripts || []).map(sc => `<code class="forensic-script-pill">${escapeHtml(sc)}</code>`).join('')}
+          </div>
+        </details>
+      </aside>
+      <div class="lab-results">
+        <div class="forensic-discovery-search-row">
+          <div class="filter-field filter-field-grow">
+            <label class="sr-only" for="forensic-discovery-search">Search featured findings</label>
+            <input
+              type="search"
+              id="forensic-discovery-search"
+              placeholder="Search findings by keyword, agency or amount…"
+              autocomplete="off"
+            >
+          </div>
+          <div class="forensic-discovery-bar-actions">
+            <span class="badge badge-neutral mono forensic-discovery-count-badge" id="forensic-discovery-count" role="status">
+              Showing 0 of ${featured.length} original discoveries
+            </span>
+            <button
+              type="button"
+              id="forensic-discovery-expand-btn"
+              class="btn-link-chip forensic-discovery-expand-btn"
+              aria-expanded="false"
+              aria-controls="forensic-featured-grid"
+            >
+              Show All (${featured.length})
+            </button>
+          </div>
         </div>
-        <span class="badge tone-cobalt">Pure-SVG Civic Ledger Graphic</span>
+        <div class="forensic-discoveries-grid" id="forensic-featured-grid"></div>
+        <div class="disclosure-footer forensic-featured-disclosure" id="forensic-featured-disclosure"></div>
+      </div>
+    </div>
+    <div id="lab-highlights" class="viz-frame forensic-breakthrough-frame">
+      <div class="viz-frame-header">
+        <h3 class="viz-title">Findings across public databases</h3>
       </div>
       <div id="forensic-chart-breakthroughs" class="chart-stage"></div>
     </div>
-
-    <!-- Featured Original Discovery Cards + Interactive Topic Filter & Instant Search -->
-    <div class="section-subheader" style="margin-top:0.25rem">
-      <h3 class="sub-heading">${featured.length} Featured Original Discoveries</h3>
-      <p class="sub-caption">Filter by topic or keyword to scan plain-English takeaways first, then expand any card for full forensic evidence, methodology, and primary public-record sources.</p>
-    </div>
-
-    <div class="filter-bar forensic-discovery-filter-bar" aria-label="Filter original forensic discoveries">
-      <div class="forensic-discovery-pills-wrap">
-        <span class="filter-label-text" id="forensic-discovery-topic-label">Filter by Topic</span>
-        <div class="pill-row" role="group" aria-labelledby="forensic-discovery-topic-label" id="forensic-discovery-pills" style="margin:0.35rem 0 0">
-          ${DISCOVERY_TOPICS.map(
-            (t, i) => `
-              <button
-                type="button"
-                class="pill-btn${i === 0 ? ' is-active' : ''}"
-                data-discovery-topic="${escapeHtml(t.id)}"
-                aria-pressed="${i === 0 ? 'true' : 'false'}"
-              >
-                ${escapeHtml(t.label)}
-              </button>
-            `
-          ).join('')}
-        </div>
-      </div>
-      <div class="forensic-discovery-search-row">
-        <div class="filter-field filter-field-grow">
-          <label for="forensic-discovery-search">Search ${featured.length} discoveries (agency, dollar figure, EIN, city, API)</label>
-          <input
-            type="search"
-            id="forensic-discovery-search"
-            placeholder="e.g., hospice, $250K, SCPRS, Prop 1, UCRP, Marsell, Deloitte…"
-            autocomplete="off"
-          >
-        </div>
-        <div class="forensic-discovery-bar-actions">
-          <span class="badge badge-neutral mono forensic-discovery-count-badge" id="forensic-discovery-count" role="status">
-            Showing 0 of ${featured.length} original discoveries
-          </span>
-          <button
-            type="button"
-            id="forensic-discovery-expand-btn"
-            class="btn-link-chip forensic-discovery-expand-btn"
-            aria-expanded="false"
-            aria-controls="forensic-featured-grid"
-          >
-            Show All (${featured.length})
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="forensic-discoveries-grid" id="forensic-featured-grid"></div>
-    <div class="disclosure-footer forensic-featured-disclosure" id="forensic-featured-disclosure"></div>
-
-    <!-- 6 Accessible Single-Row ARIA Forensic Lab Tabs -->
+    <!-- 6 Accessible ARIA Forensic Lab Tabs -->
     <div class="tabs-container forensic-tabs-wrap" id="forensic-tabs">
+      <div class="analysis-heading">
+        <h3 class="sub-heading">Detailed analyses</h3>
+        <div class="forensic-repro-actions">
+          <button type="button" id="forensic-csv-btn" class="btn-primary forensic-csv-btn">
+            ${escapeHtml(csvTabMeta[0].label)}
+          </button>
+          <span id="forensic-csv-status" class="sr-only" role="status"></span>
+        </div>
+      </div>
       <div class="tablist tablist-scroll" role="tablist" aria-label="Original Forensic Discoveries Lab modules">
         <button type="button" role="tab" id="ftab-990" aria-selected="true" tabindex="0">
-          IRS Form 990 &amp; Single Audits (${npOrgs.length} Orgs)
+          Nonprofits
         </button>
         <button type="button" role="tab" id="ftab-it" aria-selected="false" tabindex="-1">
-          State IT Overruns &amp; Ignored Audits
+          IT projects
         </button>
         <button type="button" role="tab" id="ftab-overtime" aria-selected="false" tabindex="-1">
-          Public Payroll Overtime Outliers (${otOutliers.length})
+          Overtime
         </button>
         <button type="button" role="tab" id="ftab-nexus" aria-selected="false" tabindex="-1">
-          Political Leverage, Form 803 &amp; Repeat Actors
+          Political spending
         </button>
         <button type="button" role="tab" id="ftab-longitudinal" aria-selected="false" tabindex="-1">
-          26-Year Trends &amp; Local Watchlist
+          Trends &amp; watchlist
         </button>
         <button type="button" role="tab" id="ftab-blindspots" aria-selected="false" tabindex="-1">
-          Hidden Blind Spots
+          Oversight gaps
         </button>
       </div>
 
@@ -1609,7 +1528,8 @@ export function initForensicLab(container, dataset, callbacks = {}) {
         topicId === 'all'
           ? indexedFeatured.length
           : indexedFeatured.filter((item) => item.topics.includes(topicId)).length;
-      btn.textContent = `${base} (${cnt})`;
+      btn.innerHTML = `<span>${escapeHtml(base)}</span><strong>${cnt}</strong>`;
+      btn.style.setProperty('--share', `${100 * cnt / Math.max(1, indexedFeatured.length)}%`);
     }
   }
 
@@ -1617,7 +1537,6 @@ export function initForensicLab(container, dataset, callbacks = {}) {
     if (!featuredGridEl) return;
     const q = discoveryQuery.trim().toLowerCase();
     const isFiltered = discoveryTopic !== 'all' || q.length > 0;
-
     const matching = indexedFeatured.filter((item) => {
       if (discoveryTopic !== 'all' && !item.topics.includes(discoveryTopic)) return false;
       if (q && !item.searchHay.includes(q)) return false;
@@ -1625,16 +1544,9 @@ export function initForensicLab(container, dataset, callbacks = {}) {
     });
 
     const needsToggle = matching.length > FEATURED_DEFAULT_LIMIT;
-    const visible = needsToggle && !showAllFeatured && !isFiltered
-      ? matching.slice(0, FEATURED_DEFAULT_LIMIT)
-      : needsToggle && !showAllFeatured
-        ? matching.slice(0, FEATURED_DEFAULT_LIMIT)
-        : matching;
-
+    const visible = showAllFeatured ? matching : matching.slice(0, FEATURED_DEFAULT_LIMIT);
     if (discoveryCountEl) {
-      discoveryCountEl.textContent = isFiltered
-        ? `Showing ${visible.length} of ${matching.length} matching (${featured.length} total)`
-        : `Showing ${visible.length} of ${featured.length} original discoveries`;
+      discoveryCountEl.textContent = `${visible.length} of ${matching.length} findings`;
     }
 
     if (discoveryExpandBtn) {
@@ -1642,8 +1554,8 @@ export function initForensicLab(container, dataset, callbacks = {}) {
         discoveryExpandBtn.hidden = false;
         discoveryExpandBtn.setAttribute('aria-expanded', showAllFeatured ? 'true' : 'false');
         discoveryExpandBtn.textContent = showAllFeatured
-          ? `Collapse to Top ${FEATURED_DEFAULT_LIMIT}`
-          : `Show All (${matching.length})`;
+          ? `Show fewer`
+          : `Show all`;
       } else {
         discoveryExpandBtn.hidden = true;
       }
@@ -1661,44 +1573,33 @@ export function initForensicLab(container, dataset, callbacks = {}) {
         const tone = discoveryTone(fd);
         const targetTab = discoveryTabIndex(fd);
         const srcUrl = safeHttpUrl(fd.source_url);
-        const { hero, detail } = extractDiscoveryHeroMetric(fd.stat_display);
-        const { takeaway, fullEvidence, hasMore } = extractDiscoveryTakeaway(fd);
-
+        // Keep units and qualifiers attached to the number they describe.
+        const [metric, ...context] = String(fd.stat_display || '').split(/\s*•\s*/);
         return `
           <article class="forensic-discovery-card ${tone}">
             <div class="forensic-card-top">
-              <div class="discovery-card-head-row">
-                <span class="badge ${tone} discovery-cat-pill">${escapeHtml(categoryLabel)}</span>
-                <span class="forensic-card-kicker">${escapeHtml(fd.kicker)}</span>
-              </div>
-
+              <span class="badge ${tone} discovery-cat-pill">${escapeHtml(categoryLabel)}</span>
+              <h4 class="forensic-card-title">${escapeHtml(fd.kicker || fd.title)}</h4>
               <div class="discovery-hero-band">
-                ${hero ? `<span class="discovery-hero-metric mono">${escapeHtml(hero)}</span>` : ''}
-                ${detail && detail !== hero ? `<span class="discovery-hero-context mono">${escapeHtml(detail)}</span>` : ''}
+                <strong class="discovery-hero-metric">${escapeHtml(metric)}</strong>
+                <span class="discovery-hero-context">${escapeHtml(context.join(' · '))}</span>
               </div>
-
-              <h4 class="forensic-card-title">${escapeHtml(fd.title)}</h4>
-              <p class="discovery-takeaway">${escapeHtml(takeaway)}</p>
             </div>
-
-            <div class="forensic-card-middle">
-              ${hasMore ? `
-                <details class="discovery-details">
-                  <summary>Read full forensic evidence &amp; math</summary>
-                  <div class="discovery-details-body">
-                    <p class="forensic-card-summary">${escapeHtml(fullEvidence)}</p>
-                    ${fd.source_label ? `<p class="discovery-source-note mono-meta"><strong>Primary Source:</strong> ${escapeHtml(fd.source_label)}</p>` : ''}
-                  </div>
-                </details>
-              ` : (fd.source_label ? `<p class="discovery-source-note mono-meta"><strong>Primary Source:</strong> ${escapeHtml(fd.source_label)}</p>` : '')}
-            </div>
-
+            <details class="discovery-details">
+              <summary>Read finding &amp; evidence</summary>
+              <div class="discovery-details-body">
+                <strong>${escapeHtml(fd.title)}</strong>
+                ${fd.plain_summary || fd.takeaway ? `<p>${escapeHtml(fd.plain_summary || fd.takeaway)}</p>` : ''}
+                <p class="forensic-card-summary">${escapeHtml(fd.summary)}</p>
+                ${fd.source_label ? `<p class="discovery-source-note"><strong>Source</strong> ${escapeHtml(fd.source_label)}</p>` : ''}
+              </div>
+            </details>
             <div class="forensic-card-footer">
               <span class="badge ${tone} discovery-ethics-badge"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(fd.ethics_tag)}</span>
               <div class="forensic-card-actions">
                 ${srcUrl ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link-chip" title="${escapeHtml(fd.source_label || 'Primary Source')}">Source ↗</a>` : ''}
                 <button type="button" class="btn-link-chip forensic-jump-btn" data-jump-tab="${targetTab}">
-                  Inspect ${escapeHtml(discoveryTabLabel(targetTab))} →
+                  ${escapeHtml(discoveryTabLabel(targetTab))} →
                 </button>
               </div>
             </div>
@@ -1739,18 +1640,13 @@ export function initForensicLab(container, dataset, callbacks = {}) {
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-pressed', String(active));
     }
-    // Automatically expand when user selects a specific topic so results are immediately visible
-    if (discoveryTopic !== 'all') {
-      showAllFeatured = true;
-    }
+    showAllFeatured = false;
     renderFeaturedDiscoveries();
   });
 
   discoverySearchEl?.addEventListener('input', () => {
     discoveryQuery = discoverySearchEl.value;
-    if (discoveryQuery.trim().length > 0) {
-      showAllFeatured = true;
-    }
+    showAllFeatured = false;
     renderFeaturedDiscoveries();
   });
 

@@ -1,7 +1,7 @@
 /**
  * Politicians, Interest Groups & Power Map — 5-Tab Accessible Explorer
  * Strictly follows Modern Web Guidance for accessible tabs:
- * - Single-row horizontally scrollable ARIA role="tablist" with edge fades & scroll-snap
+ * - Responsive ARIA role="tablist"
  * - Keyboard ArrowLeft / ArrowRight / Home / End + scrollIntoView({ container: 'nearest' })
  * - aria-selected="true" with ::after border indicator (no color-only state)
  * - role="tabpanel" with hidden="until-found" + beforematch sync
@@ -378,19 +378,19 @@ export function renderPoliticsExplorer(
     <div class="tabs-container" id="politics-tabs">
       <div class="tablist tablist-scroll" role="tablist" aria-label="Political money, elections, vendors, and corruption views">
         <button type="button" role="tab" id="tab-corruption" aria-selected="true" tabindex="0">
-          Verified Corruption &amp; Bribery (${politics.corruption_cases.length})
+          Enforcement cases (${politics.corruption_cases.length})
         </button>
         <button type="button" role="tab" id="tab-lobbying" aria-selected="false" tabindex="-1">
-          Legal Lobbying &amp; Ballots
+          Lobbying &amp; ballots
         </button>
         <button type="button" role="tab" id="tab-election-2026" aria-selected="false" tabindex="-1">
-          2026 Election &amp; Top PACs
+          2026 election &amp; PACs
         </button>
         <button type="button" role="tab" id="tab-vendor-matrix" aria-selected="false" tabindex="-1">
-          Vendors vs. Political Footprint (${vendorMatrix.length})
+          Vendors (${vendorMatrix.length})
         </button>
         <button type="button" role="tab" id="tab-nexus" aria-selected="false" tabindex="-1">
-          Budget Nexus &amp; Behested Payments
+          Behested payments
         </button>
       </div>
 

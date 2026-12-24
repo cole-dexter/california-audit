@@ -1,6 +1,6 @@
 /**
  * Interactive Horizontal Range / Dumbbell & Bar Comparison Chart
- * Supports Log10 ($100K–$250B) and Linear scale modes, encoding:
+ * Supports Log10 ($100K–$300B) and Linear scale modes, encoding:
  *  - Verified floor / point estimate (solid bar to `amount_low_usd`)
  *  - Verified upper-bound range (hatched extension to `amount_high_usd`)
  *  - Original project estimate (diamond marker at `original_estimate_usd`)
@@ -131,23 +131,24 @@ export function renderComparisonChart(
   const tooltip = createTooltip(shell);
 
   // Legend & scale indicator bar
+  const compact = window.matchMedia('(max-width: 760px)').matches;
   const legend = document.createElement('div');
   legend.className = 'ca-chart-legend';
   legend.innerHTML = `
-    <span class="ca-legend-item"><span class="ca-legend-swatch" style="background:var(--ink, #151921);opacity:0.8"></span>Verified Floor / Point</span>
-    <span class="ca-legend-item"><span class="ca-legend-swatch ca-legend-swatch--hatched"></span>Estimated Upper Range</span>
-    <span class="ca-legend-item"><span class="ca-legend-swatch--diamond"></span>Original Estimate (Overrun Baseline)</span>
+    <span class="ca-legend-item"><span class="ca-legend-swatch" style="background:var(--ink, #151921);opacity:0.8"></span>Lower bound or estimate</span>
+    <span class="ca-legend-item"><span class="ca-legend-swatch ca-legend-swatch--hatched"></span>Upper range</span>
+    <span class="ca-legend-item"><span class="ca-legend-swatch--diamond"></span>Original estimate</span>
     <span class="ca-legend-item"><span class="ca-legend-swatch--check" aria-hidden="true">✓</span>Recovered / Restitution</span>
     <span class="ca-legend-item ca-mono" style="margin-left:auto;font-size:0.72rem;color:var(--ink-muted, #4e5664)">
-      ${isLog ? 'LOG10 SCALE ($100K – $250B · each step = 10×)' : 'LINEAR SCALE (Proportional to largest visible case)'}
+      ${isLog ? (compact ? 'Each step is 100×' : 'Each step is 10×') : 'Equal dollar intervals'}
     </span>
   `;
   shell.appendChild(legend);
 
   // Dimensions
-  const W = 1080;
-  const ROW_H = 35;
-  const M = { top: 28, right: 156, bottom: 30, left: 292 };
+  const W = compact ? 360 : 1080;
+  const ROW_H = compact ? 60 : 35;
+  const M = compact ? { top: 28, right: 25, bottom: 30, left: 25 } : { top: 28, right: 156, bottom: 30, left: 292 };
   const plotW = W - M.left - M.right;
   const plotH = sorted.length * ROW_H;
   const H = M.top + plotH + M.bottom;
@@ -192,7 +193,7 @@ export function renderComparisonChart(
   svgWrap.className = 'ca-chart-svg-wrap';
   shell.appendChild(svgWrap);
 
-  const ariaLabel = `Horizontal comparison chart of ${sorted.length} California audit cases on a ${isLog ? 'logarithmic ($100K to $250B)' : 'linear'} dollar scale, sorted from largest to smallest.`;
+  const ariaLabel = `Horizontal comparison chart of ${sorted.length} California audit cases on a ${isLog ? 'logarithmic ($100K to $300B)' : 'linear'} dollar scale, sorted from largest to smallest.`;
   const svg = svgEl('svg', {
     class: 'ca-chart-svg',
     viewBox: `0 0 ${W} ${H}`,
@@ -252,6 +253,7 @@ export function renderComparisonChart(
       })
     );
 
+    if (compact && ticks.length > 5 && ticks.indexOf(t) % 2) continue;
     const tickLabel = t === 0 ? '$0' : formatCurrencyShort(t);
     // Top tick label
     gridLayer.appendChild(
@@ -297,7 +299,8 @@ export function renderComparisonChart(
     const stripeKey = patternKeys.includes(colorKey) ? colorKey : 'slate';
 
     const y = M.top + idx * ROW_H;
-    const midY = y + ROW_H / 2;
+    const midY = y + (compact ? 41 : ROW_H / 2);
+    const labelY = compact ? y + 14 : midY;
     const barH = 14;
     const barY = midY - barH / 2;
 
@@ -354,24 +357,24 @@ export function renderComparisonChart(
     g.appendChild(
       svgEl('circle', {
         cx: 10,
-        cy: midY,
+        cy: labelY,
         r: 4,
         fill: color,
       })
     );
 
     // Case title + optional `(subset)` pill tag
-    const maxTitleChars = c.is_subset ? 30 : 38;
-    const titleStr = truncateText(shortLabel, maxTitleChars);
-    const titleX = c.is_subset ? M.left - 62 : M.left - 12;
+    const maxTitleChars = compact ? Math.min(29, 45 - formattedAmount.length) : c.is_subset ? 30 : 38;
+    const titleStr = truncateText(compact && c.is_subset ? '(Subset) ' + shortLabel : shortLabel, maxTitleChars);
+    const titleX = compact ? 20 : c.is_subset ? M.left - 62 : M.left - 12;
 
     g.appendChild(
       svgEl(
         'text',
         {
           x: titleX,
-          y: (midY + 4).toFixed(1),
-          'text-anchor': 'end',
+          y: (labelY + 4).toFixed(1),
+          'text-anchor': compact ? 'start' : 'end',
           fill: c.is_subset ? 'var(--ink-muted, #4e5664)' : 'var(--ink, #151921)',
           'font-size': 11.5,
           'font-weight': c.is_subset ? 500 : 600,
@@ -381,7 +384,7 @@ export function renderComparisonChart(
       )
     );
 
-    if (c.is_subset) {
+    if (c.is_subset && !compact) {
       const pillX = M.left - 56;
       const pillY = midY - 8.5;
       g.appendChild(
@@ -401,7 +404,7 @@ export function renderComparisonChart(
           'text',
           {
             x: pillX + 23,
-            y: midY + 3.2,
+            y: pillY + 11.7,
             'text-anchor': 'middle',
             fill: 'var(--ink-muted, #4e5664)',
             'font-size': 9,
@@ -516,7 +519,7 @@ export function renderComparisonChart(
         'text',
         {
           x: (W - 8).toFixed(1),
-          y: (midY + 4).toFixed(1),
+          y: (labelY + 4).toFixed(1),
           'text-anchor': 'end',
           fill: 'var(--ink, #151921)',
           'font-size': 11,
