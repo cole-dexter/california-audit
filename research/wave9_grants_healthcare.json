@@ -1,0 +1,793 @@
+{
+  "metadata": {
+    "wave": "wave9_grants_healthcare",
+    "title": "California Grants, Healthcare/Behavioral-Health & Stalled Appropriations Forensic Analysis (2014–2026)",
+    "as_of_date": "2026-12-23",
+    "author_agent": "grants-healthcare-hunter",
+    "ethics_and_evidentiary_note": "Strictly separates appropriation-to-delivery lags, geographic misallocation, low utilization, and administrative reporting failures (unverified_spending / improper_payments) from admitted or court-proven fraud (confirmed_fraud). Civil False Claims Act settlements without liability admissions (e.g., Kaiser Permanente $556M settlement) explicitly note that resolved claims are allegations only with no determination of liability. Every figure and URL is verified directly from primary federal and California government documents."
+  },
+  "new_cases": [
+    {
+      "id": "ca-global-wound-care-525m-fca-2026",
+      "title": "Global Wound Care Medical Group $525M False Claims Act Settlement: Admitted Medicare Enrollment Fraud, Graft Kickbacks & False 'Incident To' Billing (Los Angeles, DOJ USAO-EDCA, Dec 2026)",
+      "short_title": "Global Wound Care $525M FCA Settlement",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Admitted Fraud (Civil FCA Settlement & 50-Yr OIG Exclusion)",
+      "agency": "U.S. Department of Justice (USAO-EDCA & Civil Fraud Section) / CMS / HHS-OIG / DCIS / VA OIG",
+      "amount_low_usd": 316000000,
+      "amount_high_usd": 525000000,
+      "amount_display": "$525.0M civil FCA settlement ($316M Medicare payments halted by CMS in Sept 2024; 50-year HHS-OIG exclusion)",
+      "amount_basis": "DOJ USAO-EDCA press release (Dec 21, 2026) announcing a $525 million False Claims Act settlement approved by the U.S. Bankruptcy Court for the Southern District of Texas (Dec 18, 2026), following CMS's September 2024 suspension of approximately $316 million in Medicare payments based on credible allegations of fraud.",
+      "original_estimate_usd": null,
+      "recovered_usd": 316000000,
+      "timeframe": "Jan 2019 – Dec 2026 (billing scheme 2019–Apr 2024; CMS suspension & Ch. 11 bankruptcy 2024; FCA settlement Dec 21, 2026)",
+      "era": "2018–2026",
+      "region": "Los Angeles County (headquartered in Los Angeles; prosecuted in Eastern District of California)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Entirely distinct from la-healthcare-takedown-2026 (Oct 2026 LA criminal hospice/atherectomy/SUD takedown), medical-hospice-fraud-la (Operation Skip Trace), and medical-pharmacy-fraud-randall.",
+      "source_dossier": "wave9_grants_healthcare",
+      "summary": "On December 21, 2026, the U.S. Attorney's Office for the Eastern District of California and DOJ Civil Division announced a $525 million False Claims Act settlement with Los Angeles-based mobile wound-care practice Global Wound Care Medical Group P.C. (GWC)—the largest FCA settlement against a wound-care/skin-substitute provider in U.S. history and the first FCA settlement resolving allegations of Medicare enrollment fraud. In the settlement agreement, GWC formally admitted three schemes: (1) after its predecessor hid an owner's identity and prior felony bank-fraud conviction in 2019 and had its Medicare enrollment revoked by CMS in 2023, the two owners created GWC as a shell continuation using the same patients, offices, name, and logo while concealing their ownership, management company, felony conviction, and prior revocations; (2) from June 2021 to November 2023, GWC paid illegal $25–$100 per-graft 'incentive' kickbacks to independent-contractor clinicians to induce higher volumes of skin-substitute applications; and (3) from January 2019 to April 2024, GWC falsely billed unsupervised nonphysician residential visits at higher physician 'incident to' rates where physicians had little or no role and often had never met the treating clinician. CMS halted approximately $316 million in Medicare payments in September 2024, forcing GWC into Chapter 11 bankruptcy and closure in 2025; GWC also agreed to a 50-year voluntary HHS-OIG exclusion from Medicare, Medicaid, and all federal healthcare programs.",
+      "where_money_went": [
+        {
+          "entity": "Global Wound Care Medical Group P.C. (GWC) & Concealed Management Services Company",
+          "role": "Los Angeles-based mobile wound-care practice formed in 2023 to evade CMS Medicare revocations of its predecessor entity and felony-convicted owner",
+          "amount_note": "Agreed to $525M FCA settlement approved in Chapter 11 bankruptcy (Dec 18, 2026); CMS Center for Program Integrity suspended ~$316M in Medicare payouts in Sept 2024 (>90% of revenue), forcing bankruptcy and cessation of operations in 2025.",
+          "entity_type": "Private Healthcare Provider / Shell Continuation"
+        },
+        {
+          "entity": "Independent-Contractor Mobile Clinicians",
+          "role": "Nonphysician clinicians applying residential skin-substitute wound grafts without direct physician supervision",
+          "amount_note": "Paid admitted Anti-Kickback Statute 'incentive payments' of $25 to $100 per skin-substitute graft applied between June 1, 2021 and November 30, 2023.",
+          "entity_type": "Contracted Medical Clinicians"
+        }
+      ],
+      "oversight_findings": [
+        "Largest False Claims Act settlement against a wound-care / skin-substitute provider in U.S. history ($525M) and first-ever FCA settlement resolving Medicare enrollment fraud (DOJ USAO-EDCA, Dec 21, 2026).",
+        "GWC explicitly admitted concealing a felony bank-fraud conviction and 2023 CMS enrollment revocations by forming a successor entity operating from the same offices with the same patients and logo.",
+        "CMS Center for Program Integrity suspended ~$316M in Medicare payments in Sept 2024 upon credible allegations of fraud, demonstrating high-leverage pre-payment intervention alongside CY 2026 CMS skin-substitute payment reforms projected to cut spending by nearly 90%."
+      ],
+      "agency_response": "DOJ Civil Division, USAO-EDCA, HHS-OIG, DCIS, VA OIG, FBI, CMS, and Railroad Retirement Board OIG pursued coordinated civil FCA and bankruptcy enforcement; GWC entered a 50-year voluntary HHS-OIG exclusion barring participation in Medicare, Medicaid, and all federal healthcare programs.",
+      "reforms_status": "Implemented at federal level. CMS reformed Medicare skin-substitute reimbursement rates for CY 2026 (projected by CMS Administrator to reduce skin-substitute spending by nearly 90%) and deployed pre-payment suspension analytics.",
+      "sources": [
+        {
+          "title": "Global Wound Care Medical Group Enters $525 Million Settlement to Resolve False Claims Act Allegations",
+          "publisher": "U.S. Department of Justice, USAO Eastern District of California",
+          "date": "2026-12-21",
+          "report_id": "USAO-EDCA-2026-12-21",
+          "url": "https://www.justice.gov/usao-edca/pr/global-wound-care-medical-group-enters-525-million-settlement-resolve-false-claims-act"
+        },
+        {
+          "title": "Global Wound Care Medical Group Enters $525M Settlement to Resolve False Claims Act Allegations",
+          "publisher": "U.S. Department of Justice, Office of Public Affairs",
+          "date": "2026-12-21",
+          "report_id": "DOJ-OPA-2026-12-21",
+          "url": "https://www.justice.gov/opa/pr/global-wound-care-medical-group-enters-525m-settlement-resolve-false-claims-act-allegations"
+        }
+      ]
+    },
+    {
+      "id": "ca-kaiser-permanente-556m-ma-fca-2026",
+      "title": "Kaiser Permanente Affiliates $556M Medicare Advantage Risk-Adjustment False Claims Act Settlement (Oakland, CA — DOJ OPA, Jan 2026)",
+      "short_title": "Kaiser Permanente $556M Medicare Advantage FCA Settlement",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "severity_label": "Civil False Claims Act Settlement (No Liability Admission)",
+      "agency": "U.S. Department of Justice (Civil Fraud Section & USAO-NDCA) / HHS-OIG / FBI San Francisco",
+      "amount_low_usd": 556000000,
+      "amount_high_usd": 556000000,
+      "amount_display": "$556.0M civil FCA settlement ($95.0M whistleblower relator share; largest Medicare Advantage risk-adjustment FCA settlement in U.S. history)",
+      "amount_basis": "DOJ Office of Public Affairs Press Release No. 26-24 (Jan 14, 2026) announcing a $556 million civil False Claims Act settlement with five Oakland-headquartered Kaiser Permanente affiliates, including a $95 million relator share for whistleblowers Ronda Osinek and James M. Taylor, M.D. (N.D. Cal.). Per DOJ, claims resolved by the settlement are allegations only with no determination of liability.",
+      "original_estimate_usd": null,
+      "recovered_usd": 556000000,
+      "timeframe": "2009–2018 (alleged retrospective addenda conduct; DOJ complaint Oct 2021; $556M civil settlement Jan 14, 2026)",
+      "era": "2018–2026",
+      "region": "Statewide (Oakland HQ; Northern & Southern California Permanente Medical Groups + Colorado affiliate)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from all existing Medi-Cal fee-for-service and hospice cases; represents California's largest federal Medicare Advantage managed-care risk-adjustment False Claims Act recovery.",
+      "source_dossier": "wave9_grants_healthcare",
+      "summary": "On January 14, 2026, five affiliates of Oakland-headquartered Kaiser Permanente—Kaiser Foundation Health Plan Inc., The Permanente Medical Group Inc., Southern California Permanente Medical Group, Kaiser Foundation Health Plan of Colorado, and Colorado Permanente Medical Group P.C.—agreed to pay $556 million to resolve federal False Claims Act allegations in the largest Medicare Advantage risk-adjustment settlement in U.S. history. In its October 2021 Northern District of California complaint (intervening in qui tam suits filed by former Kaiser employees Ronda Osinek and Dr. James M. Taylor), the United States alleged that from 2009 to 2018 Kaiser systematically mined patient histories and pressured physicians to alter medical records via retrospective 'addenda'—often months or more than a year after visits—to add diagnosis codes unrelated to the clinical encounter in order to inflate CMS capitation payments, while tying physician and facility bonuses to diagnosis targets and disregarding internal compliance warnings. Whistleblowers received a $95 million relator share. Per DOJ's standard legal notice, the claims resolved by the civil settlement are allegations only, and there has been no determination of liability.",
+      "where_money_went": [
+        {
+          "entity": "Kaiser Permanente California & Colorado Affiliates (KFHP, TPMG, SCPMG, KFHP-CO, CPMG)",
+          "role": "Integrated Medicare Advantage Organization (MAO) and affiliated Permanente medical groups headquartered in Oakland, CA",
+          "amount_note": "Paid $556M to the United States to resolve civil FCA allegations of inflated CMS Medicare Advantage risk-adjustment capitation payments (2009–2018) without admission of liability.",
+          "entity_type": "Integrated Health Plan & Medical Groups"
+        },
+        {
+          "entity": "Qui Tam Relators (Ronda Osinek & James M. Taylor, M.D.)",
+          "role": "Former Kaiser Permanente employees who filed FCA whistleblower actions in U.S. District Court, Northern District of California",
+          "amount_note": "Awarded $95,000,000 statutory relator share (17.1% of the $556M recovery) under the False Claims Act.",
+          "entity_type": "Whistleblowers / Qui Tam Relators"
+        }
+      ],
+      "oversight_findings": [
+        "DOJ alleged Kaiser linked physician and facility financial bonuses to aggressive risk-adjustment diagnosis targets and singled out underperforming clinicians while ignoring internal compliance audits and physician warnings.",
+        "Demonstrates systemic fiscal vulnerability of capitated managed-care risk-adjustment scoring across California's largest integrated health plan, resulting in the largest MA risk-adjustment FCA settlement ever recorded ($556M)."
+      ],
+      "agency_response": "DOJ Civil Fraud Section, USAO-NDCA, USAO-CO, HHS-OIG, HHS Office of Audit Services, and FBI San Francisco litigated and settled the consolidated qui tam actions (Nos. 3:13-cv-03891 and 3:21-cv-03894, N.D. Cal.).",
+      "reforms_status": "Settlement finalized Jan 14, 2026 ($556M recovered); CMS continues expanded Risk Adjustment Data Validation (RADV) audits across Medicare Advantage Organizations nationwide.",
+      "sources": [
+        {
+          "title": "Kaiser Permanente Affiliates Pay $556M to Resolve False Claims Act Allegations",
+          "publisher": "U.S. Department of Justice, Office of Public Affairs",
+          "date": "2026-01-14",
+          "report_id": "DOJ-OPA-26-24",
+          "url": "https://www.justice.gov/opa/pr/kaiser-permanente-affiliates-pay-556m-resolve-false-claims-act-allegations"
+        },
+        {
+          "title": "Kaiser Permanente Affiliates Pay $556 Million to Resolve False Claims Act Allegations",
+          "publisher": "U.S. Department of Health and Human Services, Office of Inspector General (HHS-OIG)",
+          "date": "2026-01-14",
+          "report_id": "HHS-OIG-2026-01-14",
+          "url": "https://oig.hhs.gov/fraud/enforcement/kaiser-permanente-affiliates-pay-556-million-to-resolve-false-claims-act-allegations/"
+        }
+      ]
+    },
+    {
+      "id": "dhcs-mfcu-overpayments-and-otp-oig-2026",
+      "title": "California DHCS Unreported Medi-Cal Fraud Overpayments ($113.3M / $47.8M Federal Share, HHS-OIG OAS-25-06-061) & Opioid Treatment Program Improper Claims ($23.1M, A-09-19-02006)",
+      "short_title": "DHCS Unreported MFCU Overpayments & OTP Audit",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "severity_label": "Federal OIG Disallowed / Unreported Medicaid Overpayments",
+      "agency": "California Department of Health Care Services (DHCS) & CA DOJ Division of Medi-Cal Fraud and Elder Abuse (MFCU)",
+      "amount_low_usd": 70880211,
+      "amount_high_usd": 136397090,
+      "amount_display": "$136.4M total improper/unreported Medi-Cal claims ($70.9M federal refund recommended by HHS-OIG; plus $74.9M reported past 1-yr deadline)",
+      "amount_basis": "Sum of two federal HHS-OIG audits of California DHCS: (1) OAS-25-06-061 (Sept 3, 2026) finding DHCS failed to report and return $113,269,575 ($47,769,205 federal share) across 14 FY 2023 MFCU cases plus $27,515 ($11,006 federal share) for one court-ordered award on Form CMS-64, and reported $74.9M ($32.1M federal share) past the 1-year statutory deadline; and (2) A-09-19-02006 (April 20, 2022) finding California improperly claimed at least $23.1M (out of $260M) in federal Medicaid reimbursement for Opioid Treatment Program (OTP) services.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2022–2026 (HHS-OIG OTP audit April 2022; FY 2023 MFCU cases audited in OAS-25-06-061 issued Sept 3, 2026; CMS update due March 2027)",
+      "era": "2018–2026",
+      "region": "Statewide (DHCS Sacramento HQ & CA DOJ MFCU)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from medical-dmfea-ihss-enforcement (which tracks DMFEA prosecution totals) and medical-perm-improper-payments (which tracks CMS PERM sampling); this case documents federal HHS-OIG audits showing DHCS failed to return the federal share of MFCU recoveries and improperly claimed OTP reimbursements.",
+      "source_dossier": "wave9_grants_healthcare",
+      "summary": "A September 3, 2026 federal audit by the HHS Office of Inspector General (OAS-25-06-061) exposed a major fiscal breakdown between the California Department of Health Care Services (DHCS) and the state's Medicaid Fraud Control Unit (MFCU / CA DOJ DMFEA). Out of $231.2 million ($99.3 million federal share) in MFCU-determined Medi-Cal overpayments across 26 FY 2023 cases, DHCS failed to report and return $113,269,575 ($47,769,205 federal share)—49.0% of total overpayment dollars—across 14 cases on Form CMS-64, failed to report $27,515 ($11,006 federal share) from a collected court-ordered award, and missed the statutory 1-year federal reporting deadline on $74.9 million ($32.1 million federal share) across 14 cases. OIG found DHCS waited to report overpayments until installment cash arrived rather than upon final judgment, lacked written reporting policies, and relied on MFCU calculations that unlawfully deducted attorney fees and whistleblower relator shares before applying the federal match (FMAP). This follows HHS-OIG's April 2022 audit (A-09-19-02006) finding California improperly claimed at least $23.1 million (out of $260 million) in Medicaid reimbursements for Opioid Treatment Program services lacking required counseling or documentation.",
+      "where_money_went": [
+        {
+          "entity": "California Department of Health Care Services (DHCS) — Form CMS-64 Federal Reporting",
+          "role": "Single state Medicaid agency legally responsible for reporting and refunding the federal FMAP share of MFCU-determined Medi-Cal overpayments within 1 year of discovery",
+          "amount_note": "Failed to report/return $113,269,575 ($47,769,205 federal share) across 14 of 26 FY 2023 MFCU cases and missed the 1-year federal deadline on $74.9M ($32.1M federal share); all 4 OIG recommendations remained open/unimplemented as of Sept 2026.",
+          "entity_type": "State Agency"
+        },
+        {
+          "entity": "Medi-Cal Opioid Treatment Program (OTP) Providers (A-09-19-02006)",
+          "role": "Drug Medi-Cal OTP clinics reimbursed for methadone/medication-assisted treatment and counseling",
+          "amount_note": "HHS-OIG recommended California refund $23.1M in federal Medicaid reimbursement out of $260M claimed due to noncompliance with federal and state counseling/documentation standards.",
+          "entity_type": "Medicaid Behavioral Health Providers"
+        }
+      ],
+      "oversight_findings": [
+        "HHS-OIG OAS-25-06-061 (Sept 3, 2026): 49.0% ($113.3M of $231.2M) of FY 2023 MFCU-determined Medi-Cal overpayments were not reported or returned on Form CMS-64, and 32.4% ($74.9M) violated the 1-year statutory federal reporting deadline.",
+        "OIG found California improperly deducted attorney fees and state False Claims Act relator shares before calculating the federal FMAP portion, violating CMS State Health Official guidance and Departmental Appeals Board Decision No. 2546.",
+        "HHS-OIG A-09-19-02006 (April 20, 2022): At least $23.1M of $260M in California Medicaid OTP reimbursements were improperly claimed; California agreed to refund $23.1M and strengthen postpayment reviews."
+      ],
+      "agency_response": "In OAS-25-06-061, DHCS concurred with three of four HHS-OIG recommendations (including revising its MFCU notification MOU and adopting written calculation/reporting policies) and did not concur with one recommendation; all four recommendations remained open as of Sept 2026 with a CMS follow-up update expected March 2, 2027. In A-09-19-02006, California concurred with all recommendations.",
+      "reforms_status": "Open / Unimplemented (4 of 4 OAS-25-06-061 recommendations open with CMS as of Dec 2026; next federal tracker update scheduled March 2, 2027).",
+      "sources": [
+        {
+          "title": "California Did Not Report and Return All Medicaid Overpayments for the State's Medicaid Fraud Control Unit Cases (OAS-25-06-061)",
+          "publisher": "U.S. Department of Health and Human Services, Office of Inspector General (HHS-OIG)",
+          "date": "2026-09-03",
+          "report_id": "OAS-25-06-061",
+          "url": "https://oig.hhs.gov/reports/all/2026/california-did-not-report-and-return-all-medicaid-overpayments-for-the-states-medicaid-fraud-control-unit-cases/"
+        },
+        {
+          "title": "California Improperly Claimed at Least $23 Million of $260 Million in Total Medicaid Reimbursement for Opioid Treatment Program Services (A-09-19-02006)",
+          "publisher": "U.S. Department of Health and Human Services, Office of Inspector General (HHS-OIG)",
+          "date": "2022-04-20",
+          "report_id": "A-09-19-02006",
+          "url": "https://oig.hhs.gov/reports/all/2022/california-improperly-claimed-at-least-23-million-of-260-million-in-total-medicaid-reimbursement-for-opioid-treatment-program-services/"
+        }
+      ]
+    },
+    {
+      "id": "ca-bhcip-prop1-behavioral-health-targeting-lag-2026",
+      "title": "Behavioral Health Continuum Infrastructure Program (BHCIP) & Prop 1 ($6.4B Bond): Geographic Misallocation, 0.3% Facility Opening Rate & Youth Access Enforcement Delays (LAO 4954 & CSA 2023-115, 2021–2026)",
+      "short_title": "BHCIP & Prop 1 Behavioral Health Targeting & Delivery Lag",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Geographic Misallocation, Delivery Lag & Enforcement Gap",
+      "agency": "California Department of Health Care Services (DHCS) & Department of Housing and Community Development (HCD)",
+      "amount_low_usd": 6100000000,
+      "amount_high_usd": 8245000000,
+      "amount_display": "$6.10B BHCIP awarded ($4.4B Prop 1 Bond + $1.8B prior) + $2.145B Homekey+ NOFA (only 1 of 334 Bond BHCIP facilities [0.3%] open as of Oct 2026; 55% of prior inpatient beds in 4 lowest-need regions)",
+      "amount_basis": "DHCS & Governor's Office Oct 30, 2026 release reporting $6.1B cumulative BHCIP awards since 2021 (pre-Prop 1 $1.75B–$1.8B after $451M FY 2024–25 budget cut + $4.48B Prop 1 Bond BHCIP Rounds 1–2) plus HCD's $2.145B Homekey+ NOFA (~$1.0B awarded by Oct 26, 2026 with 0% leased up). Cross-matched with LAO Report 4954 (Feb 5, 2025) and CA State Auditor Report 2023-115 (Nov 2023–Apr 2026 responses).",
+      "original_estimate_usd": 2200000000,
+      "recovered_usd": null,
+      "timeframe": "2021–2026 (BHCIP created 2021; CSA 2023-115 Nov 2023; Prop 1 passed Mar 2024; LAO 4954 Feb 2025; first Prop 1 facility opened Oct 30, 2026)",
+      "era": "2018–2026",
+      "region": "Statewide (notably zero pre-Prop 1 BHCIP adult inpatient beds in Southern San Joaquin Valley; 19 of 30 small counties excluded)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from ca-homelessness-24b-state-audit (which audits FY 2018–23 homelessness spending) and ca-dsh-cchcs-registry-staffing-ist-waitlist (state hospitals/IST); focuses on DHCS's $6.1B BHCIP capital grant portfolio, HCD's $2.145B Homekey+ bond housing, and CSA 2023-115 Medi-Cal youth behavioral health enforcement.",
+      "source_dossier": "wave9_grants_healthcare",
+      "summary": "Cross-matching LAO Report 4954 (Feb 5, 2025), DHCS's 2026 Prop 1 disclosures, HCD's Oct 26, 2026 Homekey+ update, and California State Auditor Report 2023-115 reveals a stark gap between California's behavioral health grant announcements and verified on-the-ground service delivery. While DHCS committed $4.48 billion in Proposition 1 Bond BHCIP awards ($3.3B May 2025 + $1.18B March 2026) across 176 projects / 334 facilities—touted as '102% of promised beds'—only 1 of those 334 facilities (0.3%, the outpatient Ritter Center in San Rafael) had opened as of October 30, 2026 (2.7 years post-Prop 1, with full construction pushed to 2028), and HCD's $2.145B Homekey+ program had awarded ~$1.0B (46.6%) with zero units yet leased up. Worse, LAO's audit of the initial $1.8B BHCIP rounds (cut by $451M in FY 2024–25) found that DHCS's 'launch-ready' scoring preference steered 55% of adult inpatient mental health beds to the four regions with the least need, delivered zero adult inpatient beds to the Southern San Joaquin Valley (the highest-need region), excluded 19 of 30 small counties, and spent ~$130M (75% of acute beds) in regions already having sufficient acute capacity. Simultaneously, CSA Report 2023-115 documented that nearly 21% of California children did not receive needed mental health care (38th nationally), yet DHCS deferred monetary sanctions on deficient county behavioral health plans across both FY 2023–24 and FY 2024–25 into Spring 2026 and still had not fully implemented 48-hour urgent appointment or provider-exclusion monitoring.",
+      "where_money_went": [
+        {
+          "entity": "BHCIP Pre-Prop 1 ($1.75B–$1.8B) & Prop 1 Bond BHCIP ($4.48B) Grantees + Third-Party Administrator ($72M)",
+          "role": "Counties, cities, tribes, nonprofits, and for-profit behavioral health facility operators constructing/expanding 543 facilities statewide",
+          "amount_note": "$6.1B awarded since 2021 ($72M paid to TPA AHP for administration); only 1 of 334 Prop 1 Bond BHCIP facilities (0.3%) open as of Oct 30, 2026; 55% of pre-Prop 1 adult inpatient beds went to 4 lowest-need regions.",
+          "entity_type": "Counties, Nonprofits & For-Profit Providers"
+        },
+        {
+          "entity": "HCD / CalVet Homekey+ Permanent Supportive Housing Grantees",
+          "role": "Cities, counties, housing authorities, and tribes developing permanent supportive housing for veterans and homeless residents with behavioral health needs",
+          "amount_note": "~$1.0B awarded out of $2.145B NOFA ($1.033B veteran set-aside + $1.11B general/HHAP) covering 2,905 homes as of Oct 26, 2026, with HCD noting the first projects were only approaching construction completion and lease-up.",
+          "entity_type": "Local Housing Authorities & Developers"
+        },
+        {
+          "entity": "County MHSA / BHSA Behavioral Health Funds",
+          "role": "County mental health departments receiving 1% millionaire surtax revenues transitioning from MHSA to BHSA on July 1, 2026",
+          "amount_note": "LA County alone held a $1.741B year-end MHSA fund balance in FY 2024–25 (LA County FY 24–25 Single Audit) while statewide MHSA/BHSA expenditures reached $3.7B–$4.4B/yr and DHCS deferred county network-adequacy sanctions.",
+          "entity_type": "County Behavioral Health Departments"
+        }
+      ],
+      "oversight_findings": [
+        "LAO Report 4954 (Feb 5, 2025): Pre-Prop 1 BHCIP ($1.8B) addressed only ~10% (~800 beds) of California's ~8,000-bed adult inpatient mental health shortfall (RAND), awarded 55% of beds to the 4 lowest-need regions, delivered 0 beds to Southern San Joaquin Valley (highest need), excluded 19 of 30 small counties, and spent ~$130M on acute beds in regions already having sufficient acute capacity.",
+        "DHCS & Governor's Office (Oct 30, 2026): Despite claiming Bond BHCIP 'delivered 102% of promised beds,' only 1 of 334 funded Bond BHCIP facilities (0.3%, Ritter Center outpatient clinic) was open 2.7 years after voters passed Prop 1 (13 more expected by end of 2026 = 4.2%; full buildout 2028).",
+        "CA State Auditor Report 2023-115 (Nov 28, 2023 & Dec 2025/Apr 2026 follow-ups): Nearly 21% of CA children went without needed mental health care (38th nationally), yet DHCS combined and deferred monetary sanctions for FY 2023–24 and FY 2024–25 county behavioral health plan deficiencies until Spring 2026 and only partially implemented 48-hour urgent care and secret-shopper monitoring."
+      ],
+      "agency_response": "DHCS emphasized that Bond BHCIP committed 100%+ of its statutory bed/slot targets within two years of Prop 1 passage, launched BHSA county integrated plans on July 1, 2026, and stated it would issue combined FY 2023–25 monetary sanctions to noncompliant county BHPs in Spring 2026 while piloting secret-shopper surveys.",
+      "reforms_status": "In progress. BHSA (Prop 1) county reporting and reversion rules took effect July 1, 2026; statutory State Auditor review of BHSA implementation is mandated by Dec 31, 2029; multiple CSA 2023-115 recommendations remain only 'Partially Implemented.'",
+      "sources": [
+        {
+          "title": "Building California's Behavioral Health Infrastructure: Progress Update and Opportunities for the Proposition 1 Bond",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2025-02-05",
+          "report_id": "LAO-4954",
+          "url": "https://lao.ca.gov/Publications/Report/4954"
+        },
+        {
+          "title": "Report 2023-115: Children Enrolled in Medi-Cal Face Challenges in Accessing Behavioral Health Care",
+          "publisher": "California State Auditor",
+          "date": "2023-11-28",
+          "report_id": "2023-115",
+          "url": "https://information.auditor.ca.gov/reports/2023-115/index.html"
+        },
+        {
+          "title": "Report 2023-115 Recommendation 11 Responses (DHCS Annual Follow-Up, Dec 2025)",
+          "publisher": "California State Auditor",
+          "date": "2026-04-30",
+          "report_id": "2023-115-Rec11",
+          "url": "https://information.auditor.ca.gov/reports/responses/2023-115/11"
+        },
+        {
+          "title": "Governor Newsom Announces Opening of First Prop 1-Funded Behavioral Health Facility (Ritter Center)",
+          "publisher": "Office of the Governor of California",
+          "date": "2026-10-30",
+          "report_id": "GOV-2026-10-30",
+          "url": "https://www.gov.ca.gov/2026/10/30/after-record-reductions-in-homelessness-governor-newsom-announces-opening-of-first-prop-1-funded-behavioral-health-facility/"
+        },
+        {
+          "title": "California is Reducing Homelessness, With Voter Approved Proposition 1 Funding Delivering More Affordable Homes (Homekey+ $1B Milestone)",
+          "publisher": "California Department of Housing and Community Development (HCD)",
+          "date": "2026-10-26",
+          "report_id": "HCD-HKPLUS-2026-10-26",
+          "url": "https://www.hcd.ca.gov/about-hcd/newsroom/hkplus-10-26"
+        }
+      ]
+    },
+    {
+      "id": "ca-stalled-grant-pipelines-broadband-water-calaim-2026",
+      "title": "California Multi-Billion Grant Pipeline Stalls: Prop 1 Water Storage ($2.7B, 12-Yr Lag), Last-Mile Broadband ($3.86B FFA/BEAD & $37.6M AVX Rescission) & CalAIM Low Take-Up ($3.35B Incentives)",
+      "short_title": "Stalled CA Grant Pipelines (Water, Broadband & CalAIM)",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Severe Appropriation-to-Delivery Lag & Low Utilization",
+      "agency": "California Water Commission (CWC) / CPUC / DHCS / CARB",
+      "amount_low_usd": 9910000000,
+      "amount_high_usd": 11510000000,
+      "amount_display": "$9.91B–$11.51B across 4 stalled grant pipelines ($2.7B Prop 1 WSIP [0% operational after 12 yrs]; $3.86B FFA/BEAD broadband [$0 BEAD built after 5 yrs, $37.6M AVX rescinded]; $3.35B CalAIM incentives [0.9%–1.8% take-up]; $1.6B HVIP voucher queue)",
+      "amount_basis": "Sum of four verified multi-billion California grant portfolios experiencing severe appropriation-to-delivery lags as of Dec 2026: $2.70B Prop 1 (2014) Water Storage Investment Program (CWC), $2.00B SB 156 Last-Mile Federal Funding Account + $1.86B IIJA BEAD broadband (CPUC), $3.35B CalAIM PATH ($1.85B) & IPP ($1.50B) incentives (DHCS/LAO 5003), plus $1.60B CARB HVIP clean truck/bus voucher portfolio ($1.0B redeemed by Apr 2026; 3,293 unredeemed vs. 350 redeemed in Aug 2026 queue).",
+      "original_estimate_usd": null,
+      "recovered_usd": 37571833,
+      "timeframe": "2014–2026 (Prop 1 WSIP Nov 2014; SB 156 & IIJA BEAD 2021; CalAIM 2022–2026; AVX rescission Oct 29, 2026; BEAD NOA Nov 2, 2026)",
+      "era": "2018–2026",
+      "region": "Statewide",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from ca-middle-mile-broadband-cost-escalation (which covers CDT's $3.25B Middle-Mile backbone) and ca-water-dams-levees-and-delta-conveyance (which covers dam safety/Delta Tunnel); isolates CPUC Last-Mile FFA/BEAD grants, CWC Prop 1 (2014) WSIP storage grants, DHCS CalAIM PATH/IPP utilization, and CARB HVIP voucher redemption lags.",
+      "source_dossier": "wave9_grants_healthcare",
+      "summary": "Cross-matching appropriation ledgers against verified construction, redemption, and utilization reports across four flagship California grant portfolios reveals chronic multi-year delivery lags. Under Proposition 1 (2014), voters approved $2.70 billion for the Water Storage Investment Program (WSIP); 12.1 years later, zero acre-feet of new storage are operational, only 1 of 8 conditionally funded projects (Harvest Water, $291M Prop 1 share, 10.8% of the bond) has reached final funding and construction, while three major projects withdrew or suspended—Temperance Flat (2020), Los Vaqueros Reservoir Expansion (JPA dissolved Dec 2024–Jan 2025, releasing ~$453.7M), and Pacheco Reservoir Expansion ($504M conditional, suspended Aug 26, 2025)—as 10-year construction inflation reached 53%. In last-mile broadband, 5.4 years after SB 156 ($2.0B FFA), CPUC had awarded $1.23B (61.5%) while $550M (27.5%) was delayed to FY 2027–28, and on October 29, 2026 CPUC terminated a $37,571,833 FFA grant to AVX Networks (Resolution T-17934) for compliance failures; meanwhile, California's $1.86B federal BEAD allocation (enacted Nov 2021) did not sign its Notice of Award until November 2, 2026—5.0 years post-enactment with $0 constructed. In Medi-Cal, despite $3.35B in expiring CalAIM PATH ($1.85B) and IPP ($1.50B) incentives, LAO Report 5003 found only 0.9% of MCP enrollees used ECM or Community Supports in 2024 (reaching ~1.8%/1.1% by Q1 2026, with just 111 Transitional Rent users statewide), while LAO Report 5210 flagged that the administration redirected Proposition 35 behavioral health MCO tax funds without complete spending backup.",
+      "where_money_went": [
+        {
+          "entity": "California Water Commission — Prop 1 (2014) WSIP Applicants (Harvest Water, Sites, Los Vaqueros, Pacheco, etc.)",
+          "role": "Local water agencies competing for $2.7B in public-benefit water storage bond grants",
+          "amount_note": "After 12.1 years: 0 acre-feet operational; 1 of 8 projects ($291M Harvest Water, 10.8%) in final construction; 3 collapsed/suspended (including Los Vaqueros JPA dissolution 2024–25 and Pacheco $504M suspension Aug 2025); Sites Reservoir still seeking groundbreaking.",
+          "entity_type": "Water Districts & JPAs"
+        },
+        {
+          "entity": "CPUC Last-Mile Broadband Grantees (FFA $2.0B, BEAD $1.86B, Loan Loss Reserve $750M) & AVX Networks",
+          "role": "ISPs, municipalities, and tribes building last-mile fiber/wireless connections",
+          "amount_note": "FFA awarded $1.23B of $2.0B by Feb 2026 ($550M delayed to FY 2027–28); CPUC rescinded $37,571,833 from AVX Networks (Oct 29, 2026, Res. T-17934) for noncompliance; BEAD ($1.86B) signed NOA Nov 2, 2026 (5.0 yrs after IIJA) with $0 built.",
+          "entity_type": "Telecom Providers & Local Governments"
+        },
+        {
+          "entity": "DHCS CalAIM PATH ($1.85B) & IPP ($1.50B) Grantees and Medi-Cal Managed Care Plans",
+          "role": "Managed care plans and nontraditional community-based social service providers",
+          "amount_note": "$3.35B limited-term incentives expiring FY 2025–27; ECM take-up was 0.9% in 2024 vs. 3%–5% eligible target (CalOptima alone drove ~1/3 of statewide Community Supports); FY 2026–27 budget cut CalAIM by $68M–$197M GF/yr.",
+          "entity_type": "Managed Care Plans & CBOs"
+        },
+        {
+          "entity": "CARB / CALSTART HVIP Clean Truck & Bus Voucher Recipients",
+          "role": "Zero-emission medium/heavy-duty truck and bus manufacturers, dealers, and fleet purchasers",
+          "amount_note": "Reached $1.0B redeemed milestone in April 2026 out of $1.6B+ allocated (~62.5%); Aug 19, 2026 CARB Working Group showed 350 redeemed vs. 3,293 unredeemed vouchers (90.4% unredeemed queue), ~$165M provisionally reserved for Tesla Semi, and $50M previously disbursed for 166 Nikola trucks prior to Nikola's Feb 2025 bankruptcy.",
+          "entity_type": "EV Manufacturers & Commercial Fleets"
+        }
+      ],
+      "oversight_findings": [
+        "Prop 1 (2014) WSIP: 12.1 years after voter approval of $2.7B, 0.0% of storage capacity is operational, 3 of 8 conditional projects withdrew/suspended, and 10-year construction inflation hit 53% (CWC / Valley Water / LVR JPA).",
+        "CPUC Last-Mile Broadband: 5.0 years elapsed from IIJA enactment (Nov 2021) to California's BEAD Notice of Award (Nov 2, 2026) with $0 built; FFA ($2.0B) awarded 61.5% ($1.23B) by Feb 2026 with $550M delayed to FY 2027–28 and $37.57M rescinded from AVX Networks in Oct 2026 (Resolution T-17934).",
+        "LAO Report 5003 (March 6, 2025) & Report 5210 (Oct 19, 2026): Despite $3.35B in expiring CalAIM PATH/IPP grants, 2024 utilization of ECM and Community Supports was just 0.9% (only ~20% of homeless MCP members received ECM in 2023), and the administration redirected Prop 35 behavioral health MCO tax funds without complete backup documentation."
+      ],
+      "agency_response": "CWC reallocated Los Vaqueros funds for inflation relief to remaining WSIP projects (including $219M to Sites Reservoir); CPUC enforced FFA compliance by terminating AVX Networks' $37.57M grant and ratified BEAD implementation (Res. T-17920); DHCS streamlined ECM referrals in 2025 and reported 51% YoY ECM growth to 267,500 members by Q1 2026.",
+      "reforms_status": "Mixed. BEAD entered grant administration Nov 2026; CalAIM Section 1115 waiver received a 1-year extension through Dec 2027 (with Short-Term Post-Hospitalization Housing sunsetting Jan 1, 2027); CARB HVIP revised voucher rollover rules for FY 2026–27.",
+      "sources": [
+        {
+          "title": "The 2025-26 Budget: CalAIM Enhanced Care Management and Community Supports Implementation Update",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2025-03-06",
+          "report_id": "LAO-5003",
+          "url": "https://lao.ca.gov/Publications/Report/5003"
+        },
+        {
+          "title": "The 2026-27 California Spending Plan: Health",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2026-10-19",
+          "report_id": "LAO-5210",
+          "url": "https://lao.ca.gov/Publications/Report/5210"
+        },
+        {
+          "title": "Resolution T-17934: Rescission of Federal Funding Account Award ($37,571,833) to AVX Networks in Orange and Los Angeles Counties",
+          "publisher": "California Public Utilities Commission (CPUC)",
+          "date": "2026-10-29",
+          "report_id": "CPUC-Res-T-17934",
+          "url": "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M627/K316/627316546.pdf"
+        },
+        {
+          "title": "CPUC BEAD Program Status (NTIA Final Proposal Approval & Resolution T-17920 / Nov 2, 2026 Notice of Award)",
+          "publisher": "California Public Utilities Commission (CPUC)",
+          "date": "2026-11-02",
+          "report_id": "CPUC-BEAD-2026",
+          "url": "https://www.cpuc.ca.gov/beadprogram"
+        },
+        {
+          "title": "How the CPUC Last Mile Federal Funding Account is Powering Broadband for All ($1.23B Rounds 1–2)",
+          "publisher": "California Public Utilities Commission (CPUC)",
+          "date": "2026-02-02",
+          "report_id": "CPUC-FFA-2026-02",
+          "url": "https://www.cpuc.ca.gov/news-and-updates/all-news/how-the-cpuc-last-mile-federal-funding-account-is-powering-broadband-for-all"
+        },
+        {
+          "title": "Pacheco Reservoir Expansion Project (Suspended Aug 26, 2025) — $504M Conditional WSIP",
+          "publisher": "Santa Clara Valley Water District (Valley Water)",
+          "date": "2025-08-26",
+          "report_id": "ValleyWater-Pacheco-2025",
+          "url": "https://www.valleywater.org/project-updates/a1-pacheco-reservoir-expansion-project"
+        },
+        {
+          "title": "Fiscal Year 2026-27 Clean Truck and Bus Voucher Incentive Project (HVIP) Working Group Slide Deck (350 Redeemed / 3,293 Unredeemed)",
+          "publisher": "California Air Resources Board (CARB)",
+          "date": "2026-08-19",
+          "report_id": "CARB-HVIP-2026-08-19",
+          "url": "https://ww2.arb.ca.gov/sites/default/files/2026-08/SlideDeck_8.19.26HVIPWG%20ADA.pdf"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [
+    {
+      "id": "CA-CORR-W9-01",
+      "name": "Global Wound Care Medical Group P.C. & Concealed Felony-Convicted Principal",
+      "role": "Los Angeles Mobile Wound-Care Practice & Concealed Management Services Owners",
+      "party": "Nonpartisan / Private",
+      "jurisdiction": "Los Angeles County / Federal (U.S. District Court, Eastern District of California & U.S. Bankruptcy Court, S.D. Tex.)",
+      "status_bucket": "Civil Fraud Settlement (With Formal Admissions & 50-Yr Exclusion)",
+      "legal_status": "Civil FCA Settlement ($525M) Approved Dec 18, 2026; Announced Dec 21, 2026; Formal Admissions of Medicare Enrollment Fraud, AKS Kickbacks & False 'Incident To' Billing; 50-Year HHS-OIG Exclusion; Chapter 11 Liquidation",
+      "amount_usd": 525000000,
+      "amount_display": "$525.0M civil FCA settlement ($316M Medicare payments suspended by CMS Sept 2024; 50-yr exclusion)",
+      "date": "2026-12-21",
+      "era": "2018–2026",
+      "summary": "Following CMS's 2023 Medicare enrollment revocations of a predecessor wound-care practice that had concealed an owner's identity and felony bank-fraud conviction, two owners formed Los Angeles-based Global Wound Care Medical Group P.C. (GWC) as a shell continuation serving the same patients from the same offices under the same logo while hiding their control and management company on Medicare enrollment forms. GWC formally admitted enrollment fraud, paying $25–$100 per-graft kickbacks to independent-contractor clinicians (2021–2023), and falsely billing unsupervised nonphysician visits at higher physician 'incident to' rates (2019–2024).",
+      "money_flow": "Medicare Part B & Federal Health Programs ($316M+ suspended by CMS Sept 2024; $525M FCA settlement) -> Global Wound Care Medical Group P.C. (Los Angeles) -> Concealed Management Services Company & $25–$100/graft kickbacks to independent-contractor clinicians.",
+      "sources": [
+        {
+          "title": "Global Wound Care Medical Group Enters $525 Million Settlement to Resolve False Claims Act Allegations",
+          "publisher": "U.S. Department of Justice, USAO Eastern District of California",
+          "date": "2026-12-21",
+          "report_id": "USAO-EDCA-2026-12-21",
+          "url": "https://www.justice.gov/usao-edca/pr/global-wound-care-medical-group-enters-525-million-settlement-resolve-false-claims-act"
+        }
+      ]
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "ent-global-wound-care",
+      "name": "Global Wound Care Medical Group P.C. (GWC)",
+      "type": "Healthcare Provider",
+      "role": "Los Angeles-based mobile wound-care practice specializing in residential skin-substitute grafts (ceased operations 2025)",
+      "exposure_spend_note": "$525M DOJ False Claims Act settlement (Dec 21, 2026) with formal admissions of Medicare enrollment fraud, $25–$100/graft kickbacks, and false 'incident to' billing; ~$316M Medicare payments halted by CMS in Sept 2024; 50-year HHS-OIG exclusion.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-global-wound-care-525m-fca-2026"
+      ],
+      "corruption_ids": [
+        "CA-CORR-W9-01"
+      ]
+    },
+    {
+      "id": "ent-kaiser-permanente-ca",
+      "name": "Kaiser Permanente California Affiliates (KFHP, TPMG & SCPMG)",
+      "type": "Health Plan / Integrated System",
+      "role": "Oakland-headquartered integrated Medicare Advantage Organization and Permanente Medical Groups",
+      "exposure_spend_note": "$556M DOJ civil False Claims Act settlement (Jan 14, 2026; $95M relator share; no liability admission) resolving allegations of 2009–2018 Medicare Advantage risk-adjustment diagnosis addenda.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-kaiser-permanente-556m-ma-fca-2026"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-california-water-commission",
+      "name": "California Water Commission (CWC)",
+      "type": "Public Agency",
+      "role": "State commission administering the $2.7B Proposition 1 (2014) Water Storage Investment Program (WSIP)",
+      "exposure_spend_note": "Administers $2.70B Prop 1 (2014) WSIP; after 12.1 years, 0 acre-feet operational, 1 of 8 projects ($291M Harvest Water) in construction, and 3 major projects collapsed/suspended (Temperance Flat, Los Vaqueros, Pacheco).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-stalled-grant-pipelines-broadband-water-calaim-2026"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-avx-networks",
+      "name": "AVX Networks",
+      "type": "Private Contractor / Grantee",
+      "role": "Last-Mile broadband grantee awarded $37.57M in Orange & Los Angeles Counties under CPUC Federal Funding Account",
+      "exposure_spend_note": "CPUC Resolution T-17934 (Oct 29, 2026) terminated up to $37,571,833 in FFA broadband grant funding awarded Dec 18, 2025 due to post-award compliance and reimbursement-documentation failures.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-stalled-grant-pipelines-broadband-water-calaim-2026"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-calstart-hvip",
+      "name": "CALSTART / CARB HVIP (Hybrid & Zero-Emission Truck and Bus Voucher Incentive Project)",
+      "type": "Grant Administrator / Program",
+      "role": "Nonprofit administrator of CARB's $1.6B+ commercial clean truck/bus voucher program and $500M ZESBI school bus grants",
+      "exposure_spend_note": "Surpassed $1.0B redeemed milestone in April 2026, while Aug 2026 CARB Working Group showed 3,293 unredeemed vs. 350 redeemed vouchers (90.4% unredeemed queue) and $50M previously disbursed for 166 Nikola trucks prior to Nikola's Feb 2025 bankruptcy.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-stalled-grant-pipelines-broadband-water-calaim-2026"
+      ],
+      "corruption_ids": []
+    }
+  ],
+  "new_timeline_events": [
+    {
+      "id": "tl-2022-04-20-oig-ca-otp-23m",
+      "date": "2022-04-20",
+      "year": 2022,
+      "track": "waste",
+      "title": "HHS-OIG Finds California Improperly Claimed $23.1M in Medicaid Opioid Treatment Reimbursements",
+      "amount_display": "$23.1M federal refund (of $260M OTP claims)",
+      "summary": "HHS-OIG Report A-09-19-02006 determines California DHCS improperly claimed at least $23.1 million out of $260 million in Medicaid Opioid Treatment Program reimbursements lacking required counseling or documentation, recommending a full federal refund.",
+      "linked_case_ids": [
+        "dhcs-mfcu-overpayments-and-otp-oig-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://oig.hhs.gov/reports/all/2022/california-improperly-claimed-at-least-23-million-of-260-million-in-total-medicaid-reimbursement-for-opioid-treatment-program-services/",
+      "source_label": "HHS-OIG Report A-09-19-02006"
+    },
+    {
+      "id": "tl-2023-11-28-csa-2023-115-youth-bh",
+      "date": "2023-11-28",
+      "year": 2023,
+      "track": "waste",
+      "title": "State Auditor Report 2023-115 Flags DHCS Failure to Enforce Medi-Cal Youth Behavioral Health Access",
+      "amount_display": "21% CA children w/ unmet need (38th nationally)",
+      "summary": "California State Auditor Report 2023-115 finds nearly 21% of California children went without needed mental health care while DHCS failed to monitor 48-hour urgent care standards, disclose excluded providers, or impose timely monetary sanctions on deficient county behavioral health plans.",
+      "linked_case_ids": [
+        "ca-bhcip-prop1-behavioral-health-targeting-lag-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://information.auditor.ca.gov/reports/2023-115/index.html",
+      "source_label": "CA State Auditor Report 2023-115"
+    },
+    {
+      "id": "tl-2025-02-05-lao-4954-bhcip-misallocation",
+      "date": "2025-02-05",
+      "year": 2025,
+      "track": "waste",
+      "title": "LAO Report 4954 Exposes Geographic Misallocation in $1.8B BHCIP Behavioral Health Grants",
+      "amount_display": "$1.8B prior BHCIP / $4.4B Prop 1 Bond",
+      "summary": "LAO documents that 55% of adult inpatient mental health beds funded under initial BHCIP rounds went to the four lowest-need regions, zero beds went to Southern San Joaquin Valley (greatest need), 19 of 30 small counties received no awards, and ~$130M funded acute beds in regions already having sufficient acute capacity.",
+      "linked_case_ids": [
+        "ca-bhcip-prop1-behavioral-health-targeting-lag-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://lao.ca.gov/Publications/Report/4954",
+      "source_label": "LAO Report 4954"
+    },
+    {
+      "id": "tl-2025-08-26-pacheco-wsip-suspended",
+      "date": "2025-08-26",
+      "year": 2025,
+      "track": "waste",
+      "title": "Valley Water Suspends $504M-Conditional Pacheco Reservoir, Third Prop 1 (2014) WSIP Collapse",
+      "amount_display": "$504M conditional WSIP ($2.7B bond, 0% built)",
+      "summary": "Nearly 11 years after voters passed the $2.7B Prop 1 (2014) Water Storage Investment Program, Valley Water suspends the Pacheco Reservoir Expansion following the 2024–25 dissolution of the Los Vaqueros Reservoir Expansion JPA (~$453.7M returned), leaving only 1 of 8 WSIP projects in construction.",
+      "linked_case_ids": [
+        "ca-stalled-grant-pipelines-broadband-water-calaim-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.valleywater.org/project-updates/a1-pacheco-reservoir-expansion-project",
+      "source_label": "Valley Water Board Action (Aug 26, 2025)"
+    },
+    {
+      "id": "tl-2026-01-14-kaiser-556m-ma-fca",
+      "date": "2026-01-14",
+      "year": 2026,
+      "track": "fraud",
+      "title": "Kaiser Permanente Affiliates Pay Record $556M to Resolve Medicare Advantage FCA Allegations",
+      "amount_display": "$556M civil FCA settlement ($95M relator share)",
+      "summary": "Five Oakland-headquartered Kaiser Permanente affiliates agree to pay $556 million—the largest Medicare Advantage risk-adjustment FCA settlement in U.S. history—to resolve DOJ allegations of retrospective medical-record addenda (2009–2018) without admission of liability.",
+      "linked_case_ids": [
+        "ca-kaiser-permanente-556m-ma-fca-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.justice.gov/opa/pr/kaiser-permanente-affiliates-pay-556m-resolve-false-claims-act-allegations",
+      "source_label": "DOJ Press Release 26-24"
+    },
+    {
+      "id": "tl-2026-09-03-oig-ca-mfcu-113m",
+      "date": "2026-09-03",
+      "year": 2026,
+      "track": "waste",
+      "title": "HHS-OIG Audit Finds DHCS Failed to Report & Return $113.3M in MFCU Medi-Cal Overpayments",
+      "amount_display": "$113.3M unreported ($47.8M federal share)",
+      "summary": "HHS-OIG Audit OAS-25-06-061 determines California DHCS failed to report and return 49.0% ($113,269,575; $47.77M federal share) of FY 2023 MFCU-determined Medi-Cal fraud overpayments across 14 cases on Form CMS-64 and missed the 1-year federal deadline on $74.9M.",
+      "linked_case_ids": [
+        "dhcs-mfcu-overpayments-and-otp-oig-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://oig.hhs.gov/reports/all/2026/california-did-not-report-and-return-all-medicaid-overpayments-for-the-states-medicaid-fraud-control-unit-cases/",
+      "source_label": "HHS-OIG Report OAS-25-06-061"
+    },
+    {
+      "id": "tl-2026-10-29-cpuc-avx-37m-rescission",
+      "date": "2026-10-29",
+      "year": 2026,
+      "track": "reforms",
+      "title": "CPUC Rescinds $37.57M Last-Mile Broadband Grant From AVX Networks; BEAD NOA Signed 5 Years Post-IIJA",
+      "amount_display": "$37.57M rescinded / $1.86B BEAD NOA",
+      "summary": "CPUC Resolution T-17934 terminates AVX Networks' $37,571,833 Last-Mile Federal Funding Account grant in Orange and LA Counties for post-award compliance failures; four days later (Nov 2, 2026), CPUC signs the $1.86B BEAD Notice of Award five years after federal enactment.",
+      "linked_case_ids": [
+        "ca-stalled-grant-pipelines-broadband-water-calaim-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M627/K316/627316546.pdf",
+      "source_label": "CPUC Resolution T-17934"
+    },
+    {
+      "id": "tl-2026-12-21-global-wound-care-525m-fca",
+      "date": "2026-12-21",
+      "year": 2026,
+      "track": "fraud",
+      "title": "Los Angeles Mobile Wound-Care Firm Enters Record $525M FCA Settlement & 50-Yr OIG Exclusion",
+      "amount_display": "$525M FCA settlement ($316M CMS halt)",
+      "summary": "Global Wound Care Medical Group P.C. (Los Angeles) agrees to a $525M FCA settlement—largest ever against a wound-care provider and first-ever Medicare enrollment-fraud FCA resolution—admitting shell concealment of a felony-convicted owner, $25–$100/graft kickbacks, and false 'incident to' billing.",
+      "linked_case_ids": [
+        "ca-global-wound-care-525m-fca-2026"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-W9-01"
+      ],
+      "source_url": "https://www.justice.gov/usao-edca/pr/global-wound-care-medical-group-enters-525-million-settlement-resolve-false-claims-act",
+      "source_label": "DOJ USAO-EDCA Press Release (Dec 21, 2026)"
+    }
+  ],
+  "new_forensic_discoveries": [
+    {
+      "id": "fd-w9-appropriation-to-delivery-lag-index",
+      "module": "wave9_grants_healthcare",
+      "kicker": "Cross-Portfolio Capital Delivery Index • CWC / CPUC / DHCS / HCD / CARB / LAO (2014–2026)",
+      "stat_display": "$24.71B Authorized → 0%–4.2% Operational",
+      "title": "California's 7-Portfolio 'Appropriation-to-Delivery Lag' Index: $24.7B Authorized Across Water, Broadband, Behavioral Health, Housing & Climate With Near-Zero Verified Operational Delivery",
+      "summary": "Cross-matching voter/legislative authorizations against official agency award and completion ledgers across 7 flagship California grant portfolios totaling $24.71B reveals a structural chasm between 'funds announced' and operational delivery. Prop 1 (2014) Water Storage ($2.70B) stands at 0.0% operational storage after 12.1 years (only 10.8% [$291M Harvest Water] in final construction; 3 of 8 projects collapsed/suspended). Federal BEAD broadband ($1.86B) took 5.0 years just to sign its Notice of Award (Nov 2, 2026; 0.0% built), while SB 156 Last-Mile FFA ($2.00B) awarded 61.5% ($1.23B) after 5.4 years with $550M (27.5%) delayed to FY 2027–28 and $37.57M rescinded from AVX Networks. Under Prop 1 (2024), Bond BHCIP ($4.40B) committed 100%+ of funds yet only 1 of 334 facilities (0.3%) was open as of Oct 30, 2026 (projected 4.2% by year-end), and Homekey+ ($2.145B NOFA) awarded 46.6% (~$1.0B) with 0.0% leased up. Meanwhile, Prop 4 Climate Bond ($10.0B) appropriated 35.0% ($3.5B) in Year 1 (using ~$300M to backfill General Fund cuts), and CARB HVIP ($1.60B+) crossed $1.0B redeemed (62.5%) while carrying a 90.4% unredeemed voucher queue (3,293 unredeemed vs. 350 redeemed in Aug 2026).",
+      "ethics_tag": "Public Delivery Lag & Fiscal Tracking Analysis (Non-Criminal)",
+      "source_url": "https://lao.ca.gov/Publications/Report/4954",
+      "source_label": "LAO Reports 4954/5076/5115, CPUC, DHCS, HCD & CARB (2025–2026)"
+    },
+    {
+      "id": "fd-w9-medi-cal-calaim-dual-blindspot",
+      "module": "wave9_grants_healthcare",
+      "kicker": "DHCS Upstream vs. Downstream Audit • LAO 5003/5210, CSA 2023-115 & HHS-OIG OAS-25-06-061",
+      "stat_display": "0.9%–1.8% CalAIM Take-Up / 49.0% Unreported MFCU",
+      "title": "Medi-Cal's Dual Oversight Blind Spot: $3.35B CalAIM Capacity Grants Reaching <2% of Enrollees While DHCS Failed to Report 49.0% ($113.3M) of MFCU Fraud Overpayments",
+      "summary": "Synthesizing four independent 2023–2026 watchdogs exposes a twin governance breakdown at DHCS. Upstream, despite $3.35B in expiring CalAIM infrastructure grants ($1.85B PATH + $1.50B IPP), LAO Report 5003 found only 0.9% of Medi-Cal managed care enrollees used Enhanced Care Management (vs. 3%–5% eligible target; ~20% of homeless members) and 0.9% used Community Supports in 2024 (with CalOptima alone accounting for ~1/3 of statewide Community Supports); by Q1 2026 take-up reached ~1.8% ECM (267,500) and ~1.1% Community Supports (166,500), with just 111 Transitional Rent users statewide, while CSA 2023-115 showed DHCS deferred county behavioral health sanctions across FY 2023–25. Downstream, HHS-OIG Audit OAS-25-06-061 (Sept 3, 2026) revealed DHCS failed to report and return 49.0% ($113.27M; $47.77M federal share) of FY 2023 MFCU-determined fraud overpayments across 14 of 26 cases on Form CMS-64, and missed the 1-year statutory deadline on 32.4% ($74.9M).",
+      "ethics_tag": "Administrative Oversight & Improper Payment Audit",
+      "source_url": "https://oig.hhs.gov/reports/all/2026/california-did-not-report-and-return-all-medicaid-overpayments-for-the-states-medicaid-fraud-control-unit-cases/",
+      "source_label": "HHS-OIG OAS-25-06-061, LAO 5003/5210 & CSA 2023-115"
+    },
+    {
+      "id": "fd-w9-2026-ca-healthcare-fca-billion-wave",
+      "module": "wave9_grants_healthcare",
+      "kicker": "2026 Federal Healthcare FCA Concentration • DOJ OPA & USAO-EDCA",
+      "stat_display": "$1.081B in 2 CA Settlements (15.9% of US Record)",
+      "title": "Two California-Headquartered Healthcare Entities Accounted for $1.081 Billion in 2026 Federal FCA Settlements—Signaling a Shift to Mega-Scale Systemic Billing Enforcement",
+      "summary": "Cross-matching 2026 DOJ False Claims Act releases reveals an unprecedented concentration of federal healthcare recoveries in California. Just two California-headquartered organizations—Oakland's Kaiser Permanente affiliates ($556M, Jan 14, 2026; largest Medicare Advantage risk-adjustment settlement ever, $95M relator share, no liability admission) and Los Angeles's Global Wound Care Medical Group ($525M, Dec 21, 2026; largest wound-care settlement ever and first Medicare enrollment-fraud FCA resolution, with formal admissions, $316M CMS payment halt, and 50-year OIG exclusion)—generated $1.081 billion in federal FCA resolutions in 11 months. That two-case California total equals 15.9% of the entire United States' record $6.8 billion FY 2025 FCA recovery total across all sectors nationwide.",
+      "ethics_tag": "Mixed Civil FCA Enforcement (1 Admitted Fraud / 1 No-Admission Settlement)",
+      "source_url": "https://www.justice.gov/usao-edca/pr/global-wound-care-medical-group-enters-525-million-settlement-resolve-false-claims-act",
+      "source_label": "DOJ USAO-EDCA (Dec 21, 2026) & DOJ OPA (Jan 14 & Jan 16, 2026)"
+    }
+  ],
+  "reproducible_data": {
+    "appropriation_to_delivery_lag_index": {
+      "as_of_date": "2026-12-23",
+      "portfolio_count": 7,
+      "total_authorized_usd": 24705000000,
+      "portfolios": [
+        {
+          "program": "Prop 1 (2014) Water Storage Investment Program (WSIP)",
+          "agency": "California Water Commission (CWC)",
+          "authorized_date": "2014-11-04",
+          "elapsed_years": 12.1,
+          "authorized_usd": 2700000000,
+          "committed_or_appropriated_usd": 291000000,
+          "committed_pct": 10.8,
+          "operational_or_redeemed_metric": "0 acre-feet operational (0.0%); 1 of 8 projects ($291M Harvest Water) in final construction; 3 collapsed/suspended (Temperance Flat 2020, Los Vaqueros 2024–25, Pacheco $504M Aug 2025)",
+          "operational_delivery_pct": 0.0,
+          "primary_source_url": "https://www.valleywater.org/project-updates/a1-pacheco-reservoir-expansion-project"
+        },
+        {
+          "program": "IIJA Broadband Equity, Access & Deployment (BEAD — CA Allocation)",
+          "agency": "California Public Utilities Commission (CPUC)",
+          "authorized_date": "2021-11-15",
+          "elapsed_years": 5.1,
+          "authorized_usd": 1860000000,
+          "committed_or_appropriated_usd": 0,
+          "committed_pct": 0.0,
+          "operational_or_redeemed_metric": "0 locations constructed (0.0%); CPUC ratified Final Proposal Sept 17, 2026 (Res. T-17920) & signed Notice of Award Nov 2, 2026 (5.0 yrs post-enactment)",
+          "operational_delivery_pct": 0.0,
+          "primary_source_url": "https://www.cpuc.ca.gov/beadprogram"
+        },
+        {
+          "program": "SB 156 Last-Mile Broadband Federal Funding Account (FFA)",
+          "agency": "California Public Utilities Commission (CPUC)",
+          "authorized_date": "2021-07-20",
+          "elapsed_years": 5.4,
+          "authorized_usd": 2000000000,
+          "committed_or_appropriated_usd": 1230000000,
+          "committed_pct": 61.5,
+          "operational_or_redeemed_metric": "$1.23B awarded Rounds 1–2 by Feb 2026; $550M (27.5%) delayed to FY 2027–28; $37.57M rescinded from AVX Networks Oct 29, 2026 (Res. T-17934)",
+          "operational_delivery_pct": null,
+          "primary_source_url": "https://www.cpuc.ca.gov/news-and-updates/all-news/how-the-cpuc-last-mile-federal-funding-account-is-powering-broadband-for-all"
+        },
+        {
+          "program": "Prop 1 (2024) Bond BHCIP Behavioral Health Facilities",
+          "agency": "Department of Health Care Services (DHCS)",
+          "authorized_date": "2024-03-05",
+          "elapsed_years": 2.8,
+          "authorized_usd": 4400000000,
+          "committed_or_appropriated_usd": 4480000000,
+          "committed_pct": 100.0,
+          "operational_or_redeemed_metric": "1 of 334 funded facilities open as of Oct 30, 2026 (0.3%, Ritter Center outpatient); 13 more projected by year-end 2026 (4.2%); full buildout 2028",
+          "operational_delivery_pct": 0.3,
+          "primary_source_url": "https://www.gov.ca.gov/2026/10/30/after-record-reductions-in-homelessness-governor-newsom-announces-opening-of-first-prop-1-funded-behavioral-health-facility/"
+        },
+        {
+          "program": "Prop 1 (2024) Homekey+ Permanent Supportive Housing NOFA",
+          "agency": "Department of Housing and Community Development (HCD) / CalVet",
+          "authorized_date": "2024-03-05",
+          "elapsed_years": 2.8,
+          "authorized_usd": 2145000000,
+          "committed_or_appropriated_usd": 1000000000,
+          "committed_pct": 46.6,
+          "operational_or_redeemed_metric": "~$1.0B awarded (2,905 homes, 828 veteran units) as of Oct 26, 2026; HCD reports first projects 'nearly due to complete construction and begin leasing up' (0.0% leased up)",
+          "operational_delivery_pct": 0.0,
+          "primary_source_url": "https://www.hcd.ca.gov/about-hcd/newsroom/hkplus-10-26"
+        },
+        {
+          "program": "Prop 4 (2024) Climate Resilience Bond",
+          "agency": "CNRA / CalEPA / DWR / SWRCB / CAL FIRE",
+          "authorized_date": "2024-11-05",
+          "elapsed_years": 2.1,
+          "authorized_usd": 10000000000,
+          "committed_or_appropriated_usd": 3500000000,
+          "committed_pct": 35.0,
+          "operational_or_redeemed_metric": "$3.5B appropriated in FY 2025–26 (35.0%); ~$300M offset General Fund cuts (LAO 5076); $1.8B (47%) of $3.8B water chapter remains unappropriated even after FY 2026–27 proposals (LAO 5115)",
+          "operational_delivery_pct": null,
+          "primary_source_url": "https://lao.ca.gov/Publications/Report/5115"
+        },
+        {
+          "program": "CARB HVIP Clean Truck & Bus Voucher Program (Cumulative + Active Queue)",
+          "agency": "California Air Resources Board (CARB) / CALSTART",
+          "authorized_date": "2009-01-01",
+          "elapsed_years": 17.9,
+          "authorized_usd": 1600000000,
+          "committed_or_appropriated_usd": 1600000000,
+          "committed_pct": 100.0,
+          "operational_or_redeemed_metric": "$1.0B redeemed milestone April 2026 (62.5% of $1.6B+ allocated); Aug 19, 2026 CARB Working Group active queue: 350 redeemed vs. 3,293 unredeemed (9.6% redeemed / 90.4% unredeemed)",
+          "operational_delivery_pct": 62.5,
+          "primary_source_url": "https://ww2.arb.ca.gov/sites/default/files/2026-08/SlideDeck_8.19.26HVIPWG%20ADA.pdf"
+        }
+      ]
+    },
+    "dhcs_mfcu_overpayment_audit_oas_25_06_061": {
+      "report_id": "OAS-25-06-061",
+      "issued_date": "2026-09-03",
+      "audit_period": "Federal FY 2023 MFCU cases",
+      "total_cases_reviewed": 26,
+      "total_mfcu_overpayments_usd": 231200000,
+      "total_federal_share_usd": 99300000,
+      "unreported_paid_claims_cases": 14,
+      "unreported_paid_claims_usd": 113269575,
+      "unreported_paid_claims_federal_share_usd": 47769205,
+      "unreported_share_of_total_pct": 49.0,
+      "unreported_court_award_usd": 27515,
+      "unreported_court_award_federal_share_usd": 11006,
+      "late_past_1yr_cases": 14,
+      "late_past_1yr_usd": 74900000,
+      "late_past_1yr_federal_share_usd": 32100000,
+      "late_share_of_total_pct": 32.4,
+      "open_oig_recommendations": 4,
+      "source_url": "https://oig.hhs.gov/reports/all/2026/california-did-not-report-and-return-all-medicaid-overpayments-for-the-states-medicaid-fraud-control-unit-cases/"
+    },
+    "calaim_utilization_vs_incentives": {
+      "path_authorized_usd": 1850000000,
+      "ipp_authorized_usd": 1500000000,
+      "combined_incentives_usd": 3350000000,
+      "medi_cal_monthly_caseload_fy24_25": 15000000,
+      "dhcs_ecm_eligible_estimate_pct_low": 3.0,
+      "dhcs_ecm_eligible_estimate_pct_high": 5.0,
+      "ecm_utilization_2022_pct": 0.6,
+      "ecm_utilization_2024_pct": 0.9,
+      "ecm_members_q1_2026": 267500,
+      "ecm_q1_2026_approx_pct_of_caseload": 1.78,
+      "community_supports_utilization_2022_pct": 0.1,
+      "community_supports_utilization_2024_pct": 0.9,
+      "community_supports_members_q1_2026": 166500,
+      "community_supports_q1_2026_approx_pct_of_caseload": 1.11,
+      "transitional_rent_members_q1_2026": 111,
+      "caloptima_share_of_statewide_cs_note": "Almost one-third of all Community Supports utilization statewide (predominantly Medically Tailored Meals)",
+      "source_urls": [
+        "https://lao.ca.gov/Publications/Report/5003",
+        "https://lao.ca.gov/Publications/Report/5210",
+        "https://www.dhcs.ca.gov/news-type/stakeholder-news/"
+      ]
+    },
+    "ca_2026_mega_healthcare_fca_wave": {
+      "national_fy2025_fca_record_usd": 6800000000,
+      "kaiser_permanente_settlement_usd": 556000000,
+      "kaiser_relator_share_usd": 95000000,
+      "global_wound_care_settlement_usd": 525000000,
+      "global_wound_care_cms_suspended_usd": 316000000,
+      "combined_two_ca_cases_usd": 1081000000,
+      "share_of_fy2025_national_record_pct": 15.9,
+      "source_urls": [
+        "https://www.justice.gov/opa/pr/kaiser-permanente-affiliates-pay-556m-resolve-false-claims-act-allegations",
+        "https://www.justice.gov/usao-edca/pr/global-wound-care-medical-group-enters-525-million-settlement-resolve-false-claims-act",
+        "https://www.justice.gov/opa/pr/false-claims-act-settlements-and-judgments-exceed-68b-fiscal-year-2025"
+      ]
+    }
+  }
+}

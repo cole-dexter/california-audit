@@ -7,10 +7,10 @@
   "license": "CC-BY-4.0 (data) / MIT (code)",
   "non_additive_warning": "DO NOT sum dollar figures across categories, eras, regions, or cases into a single headline total. Specifically: (1) EDD prison-inmate claims ($400M–$810M) are a subset of EDD pandemic UI fraud ($20.0B–$32.6B); (2) Private-insurer fraud schemes (e.g., $1.6B EKRA portion of the Oct 2026 LA healthcare takedown; private/employer-insured workers' comp lien rings) are explicitly separated from California public-program totals; (3) High-Speed Rail ($126.1B–$231.3B), Delta Conveyance ($20.1B), and pre-AB 182 school CAB repayment schedules ($1.405B) are multi-decade capital/debt figures rather than single-year stolen funds; (4) Regional & local audits (LAHSA, SF HSH, CalOptima, Sacramento/San Diego homelessness) include state/federal pass-through grants counted in statewide portfolios; (5) Improper payment rates (CMS PERM, CalFresh PER) and unverified outcomes are not equivalent to proven criminal theft; and (6) Historical 2000–2017 cases are reported in nominal dollars of their respective eras alongside 2018–2026 audits.",
   "stats": {
-    "total_cases": 134,
+    "total_cases": 154,
     "regions": 8,
-    "timeline_events": 94,
-    "corruption_cases": 59,
+    "timeline_events": 124,
+    "corruption_cases": 61,
     "fiscal_years_tracked": 27,
     "failure_playbooks": 6,
     "local_high_risk_entities": 12,
@@ -22,7 +22,7 @@
     "network_edges": 68,
     "high_risk_areas": 8,
     "reforms": 11,
-    "forensic_discoveries": 35,
+    "forensic_discoveries": 47,
     "cab_districts_analyzed": 8,
     "healthcare_fraud_waves": 5,
     "nonprofit_990_orgs": 16,
@@ -30,7 +30,7 @@
     "overtime_outliers": 14,
     "behested_overlaps": 14,
     "multi_domain_actors": 16,
-    "unique_sources": 961
+    "unique_sources": 1040
   },
   "headline_metrics": [
     {
@@ -145,7 +145,7 @@
     },
     {
       "url": "https://california.co-dex.io/forensics",
-      "description": "Original Forensic Discoveries Lab — 35 Discoveries Across 6 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots & Wave 8 Cross-Sector)"
+      "description": "Original Forensic Discoveries Lab — 47 Discoveries Across 7 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8 Cross-Sector & Wave 9 Live Cross-Database)"
     },
     {
       "url": "https://california.co-dex.io/money",
@@ -153,19 +153,19 @@
     },
     {
       "url": "https://california.co-dex.io/cases",
-      "description": "Cases & Ledger — 134 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
+      "description": "Cases & Ledger — 154 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
     },
     {
       "url": "https://california.co-dex.io/regions",
-      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 94-Milestone Chronology (2001–2026)"
+      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 124-Milestone Chronology (2001–2026)"
     },
     {
       "url": "https://california.co-dex.io/politics",
-      "description": "Politicians & Power — 59 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 112 Entities"
+      "description": "Politicians & Power — 61 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 138 Entities"
     },
     {
       "url": "https://california.co-dex.io/oversight",
-      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 961 Verified Primary Source URLs"
+      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,040 Verified Primary Source URLs"
     }
   ],
   "cases_index": [
@@ -1910,6 +1910,266 @@
       "amount_high_usd": 6400000,
       "is_subset": false,
       "url": "https://california.co-dex.io/cases?case=pasadena-underground-utility-fund-embezzlement"
+    },
+    {
+      "id": "ca-global-wound-care-525m-fca-2026",
+      "title": "Global Wound Care Medical Group $525M False Claims Act Settlement: Admitted Medicare Enrollment Fraud, Graft Kickbacks & False 'Incident To' Billing (Los Angeles, DOJ USAO-EDCA, Dec 2026)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "U.S. Department of Justice (USAO-EDCA & Civil Fraud Section) / CMS / HHS-OIG / DCIS / VA OIG",
+      "amount_display": "$525.0M civil FCA settlement ($316M Medicare payments halted by CMS in Sept 2024; 50-year HHS-OIG exclusion)",
+      "amount_low_usd": 316000000,
+      "amount_high_usd": 525000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-global-wound-care-525m-fca-2026"
+    },
+    {
+      "id": "ca-kaiser-permanente-556m-ma-fca-2026",
+      "title": "Kaiser Permanente Affiliates $556M Medicare Advantage Risk-Adjustment False Claims Act Settlement (Oakland, CA — DOJ OPA, Jan 2026)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "agency": "U.S. Department of Justice (Civil Fraud Section & USAO-NDCA) / HHS-OIG / FBI San Francisco",
+      "amount_display": "$556.0M civil FCA settlement ($95.0M whistleblower relator share; largest Medicare Advantage risk-adjustment FCA settlement in U.S. history)",
+      "amount_low_usd": 556000000,
+      "amount_high_usd": 556000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-kaiser-permanente-556m-ma-fca-2026"
+    },
+    {
+      "id": "dhcs-mfcu-overpayments-and-otp-oig-2026",
+      "title": "California DHCS Unreported Medi-Cal Fraud Overpayments ($113.3M / $47.8M Federal Share, HHS-OIG OAS-25-06-061) & Opioid Treatment Program Improper Claims ($23.1M, A-09-19-02006)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "agency": "California Department of Health Care Services (DHCS) & CA DOJ Division of Medi-Cal Fraud and Elder Abuse (MFCU)",
+      "amount_display": "$136.4M total improper/unreported Medi-Cal claims ($70.9M federal refund recommended by HHS-OIG; plus $74.9M reported past 1-yr deadline)",
+      "amount_low_usd": 70880211,
+      "amount_high_usd": 136397090,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=dhcs-mfcu-overpayments-and-otp-oig-2026"
+    },
+    {
+      "id": "ca-bhcip-prop1-behavioral-health-targeting-lag-2026",
+      "title": "Behavioral Health Continuum Infrastructure Program (BHCIP) & Prop 1 ($6.4B Bond): Geographic Misallocation, 0.3% Facility Opening Rate & Youth Access Enforcement Delays (LAO 4954 & CSA 2023-115, 2021–2026)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California Department of Health Care Services (DHCS) & Department of Housing and Community Development (HCD)",
+      "amount_display": "$6.10B BHCIP awarded ($4.4B Prop 1 Bond + $1.8B prior) + $2.145B Homekey+ NOFA (only 1 of 334 Bond BHCIP facilities [0.3%] open as of Oct 2026; 55% of prior inpatient beds in 4 lowest-need regions)",
+      "amount_low_usd": 6100000000,
+      "amount_high_usd": 8245000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-bhcip-prop1-behavioral-health-targeting-lag-2026"
+    },
+    {
+      "id": "ca-stalled-grant-pipelines-broadband-water-calaim-2026",
+      "title": "California Multi-Billion Grant Pipeline Stalls: Prop 1 Water Storage ($2.7B, 12-Yr Lag), Last-Mile Broadband ($3.86B FFA/BEAD & $37.6M AVX Rescission) & CalAIM Low Take-Up ($3.35B Incentives)",
+      "era": "2018–2026",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California Water Commission (CWC) / CPUC / DHCS / CARB",
+      "amount_display": "$9.91B–$11.51B across 4 stalled grant pipelines ($2.7B Prop 1 WSIP [0% operational after 12 yrs]; $3.86B FFA/BEAD broadband [$0 BEAD built after 5 yrs, $37.6M AVX rescinded]; $3.35B CalAIM incentives [0.9%–1.8% take-up]; $1.6B HVIP voucher queue)",
+      "amount_low_usd": 9910000000,
+      "amount_high_usd": 11510000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-stalled-grant-pipelines-broadband-water-calaim-2026"
+    },
+    {
+      "id": "panoche-water-district-federal-water-theft-fraud",
+      "title": "Panoche Water District & Panoche Drainage District: 23-Year $25M Federal Canal Water Theft Conspiracy, $8.47M Repayments & State Embezzlement (1992–2025)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "Panoche Water District (PWD) / Panoche Drainage District (PDD) / U.S. Bureau of Reclamation",
+      "amount_display": "$7.5M–$25M ($25M / 46B gal. DOI OIG 23-yr theft estimate; $7.5M USBR + $970K SLDMWA settlements; $1.5M–$3.5M plea stipulation)",
+      "amount_low_usd": 7500000,
+      "amount_high_usd": 25000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=panoche-water-district-federal-water-theft-fraud"
+    },
+    {
+      "id": "palo-verde-healthcare-district-chapter9-bankruptcy-dhlp",
+      "title": "Palo Verde Healthcare District (Blythe): Chapter 9 Municipal Bankruptcy (6:25-bk-17084-SY), $8.5M State DHLP Loan Deferral & Inpatient Shutdown (2023–2026)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Palo Verde Healthcare District (PVHD) / California Health Facilities Financing Authority (CHFFA) / Riverside LAFCO",
+      "amount_display": "$8.5M state DHLP loan (0%, deferred) within $10M–$50M Chapter 9 bankruptcy liabilities",
+      "amount_low_usd": 8500000,
+      "amount_high_usd": 50000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=palo-verde-healthcare-district-chapter9-bankruptcy-dhlp"
+    },
+    {
+      "id": "west-valley-water-district-sco-internal-controls-audit",
+      "title": "West Valley Water District (Rialto): California State Controller Internal-Controls Audit, Unjustified Retreats ($73.6K), Unapproved Stipends & No-Contract Spending (2018–2023)",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "improper_payments",
+      "agency": "West Valley Water District (WVWD) / California State Controller's Office (SCO)",
+      "amount_display": "$200K–$500K+ (SCO-flagged retreats $73.6K, ~$100K no-contract payment, Hawaii trip $10K, unapproved stipends & litigation)",
+      "amount_low_usd": 200000,
+      "amount_high_usd": 500000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=west-valley-water-district-sco-internal-controls-audit"
+    },
+    {
+      "id": "ca-special-districts-sco-chronic-nonfiling-and-overhead-blindspot",
+      "title": "California Special Districts Chronic SCO Financial Non-Filing (173 Non-Filing Districts, 6,414 Delinquencies) & Small-District Administrative Overhead Gap (FY 2018-19 – FY 2024-25)",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California State Controller's Office (SCO) / ~4,600+ California Special Districts & JPAs",
+      "amount_display": "$17.3M/yr last-reported revenues of 35 chronic non-filers; $117.0M FY25 G&A at 59 ≥50%-overhead water districts (within $114.7B sector)",
+      "amount_low_usd": 17308973,
+      "amount_high_usd": 117043545,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-special-districts-sco-chronic-nonfiling-and-overhead-blindspot"
+    },
+    {
+      "id": "ca-county-grand-jury-special-district-governance-failures-2024-2026",
+      "title": "California County Civil Grand Jury Special-District Governance Breakdowns: Crescent City Harbor ($4.0M Loss), Marin Fragmentation (50+ Districts), Sunnyslope Water & Clovis Cemetery (2024–2026)",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Crescent City Harbor District / Marin County Special Districts (50+) / Sunnyslope County Water District / Clovis Cemetery District / Orange County Water Retailers",
+      "amount_display": "$4.0M–$4.73M+ ($4.00M Crescent City Harbor FY24 net loss + $729K/yr Clovis Cemetery unaudited levies; excludes unquantified Marin 50+-district overhead)",
+      "amount_low_usd": 4003634,
+      "amount_high_usd": 4732589,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-county-grand-jury-special-district-governance-failures-2024-2026"
+    },
+    {
+      "id": "borrego-health-fqhc-medi-cal-collapse",
+      "title": "Borrego Community Health Foundation (EIN 33-0440021): Medi-Cal Dental Encounter-Fee Scheme, DHCS Payment Suspension, Chapter 11 Bankruptcy & -$126.1M Negative Net Assets (2016–2025)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "agency": "California Department of Health Care Services (DHCS) / CA DOJ DMFEA / Borrego Community Health Foundation (EIN 33-0440021)",
+      "amount_display": "-$126.1M net assets (2,541% liab/assets) after $341.6M peak Medi-Cal FQHC revenue & $50M+ bankruptcy asset sale",
+      "amount_low_usd": 126053832,
+      "amount_high_usd": 341636020,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=borrego-health-fqhc-medi-cal-collapse"
+    },
+    {
+      "id": "ca-behavioral-health-nonprofit-insolvency-oversight",
+      "title": "California Behavioral Health Nonprofit Solvency & Compliance Risk: TURN/Mental Health Systems (5-Yr Insolvency, -$8.19M), Behavioral Health Services Inc (99.7% Leverage) & HealthRIGHT 360 ($400.7M SF Spend & Repeat LA County Audit Finding)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California DHCS / San Francisco DPH / LA County DPH-SAPC / San Diego County HHSA",
+      "amount_display": "$320.7M combined FY2024 revenue across 3 strained operators ($400.7M SF payments to HealthRIGHT 360 FY21–26)",
+      "amount_low_usd": 320736668,
+      "amount_high_usd": 400700000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-behavioral-health-nonprofit-insolvency-oversight"
+    },
+    {
+      "id": "fresno-eoc-reserve-depletion-governance-audit",
+      "title": "Fresno County Economic Opportunities Commission (EIN 94-1606519): $14.91M 4-Year Deficits, Dismantled Board Oversight & 2026 Wipfli Forensic Audit ($225.1M Federal Obligations)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "U.S. HHS (Head Start) / California CSD & EDD / Fresno County Economic Opportunities Commission (EIN 94-1606519)",
+      "amount_display": "$14.91M 4-yr Form 990 operating deficits ($15M reserve drain; $225.1M USASpending federal grants FY21–26)",
+      "amount_low_usd": 14910825,
+      "amount_high_usd": 225092838,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=fresno-eoc-reserve-depletion-governance-audit"
+    },
+    {
+      "id": "sd-workforce-partnership-leverage-exec-comp",
+      "title": "San Diego Workforce Partnership (EIN 33-0660504): 91.1% Debt-to-Asset Ratio, 4.91% Officer-Comp Ratio (2.9x Cohort Median) & WIOA Governance Turmoil (2019–2025)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "U.S. Department of Labor (WIOA) / California EDD / San Diego Workforce Partnership Inc (EIN 33-0660504)",
+      "amount_display": "$35.42M FY2024 revenue (91.05% debt/assets; $1.74M officer pay = 4.91% of revenue, 2.91x CA cohort median)",
+      "amount_low_usd": 35418514,
+      "amount_high_usd": 173850000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=sd-workforce-partnership-leverage-exec-comp"
+    },
+    {
+      "id": "ca-passthrough-conduit-hypergrowth-obligation-gap",
+      "title": "California Hyper-Growth Pass-Through Conduits (USDA FFWR, EPA Solar for All & CAL FIRE Clearinghouse): +291% to +28,138% 5-Yr Revenue Surges & $541.7M Federal Obligation Overhang (2019–2026)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "USDA AMS / U.S. EPA / USFS / CAL FIRE (Pass-Through Nonprofit Conduits)",
+      "amount_display": "$575.7M USASpending federal obligations across 4 hyper-growth CA conduits (+291% to +28,138% 5-yr 990 surges)",
+      "amount_low_usd": 541748617,
+      "amount_high_usd": 575699542,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-passthrough-conduit-hypergrowth-obligation-gap"
+    },
+    {
+      "id": "ca-dgs-ncb-sole-source-concentration-2018-2026",
+      "title": "DGS Non-Competitively Bid (NCB) Sole-Source Concentration, Serial Amendment Ratcheting & Budget-Exemption Blind Spots ($7.06B Dedup, 2018–2026)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California Department of General Services (DGS), CDCR, CalHHS, DHCS & HCD",
+      "amount_display": "$7.06B deduplicated sole-source NCBs (+$1.24B / +21.4% post-award amendment growth)",
+      "amount_low_usd": 1244263260,
+      "amount_high_usd": 7062489148,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-dgs-ncb-sole-source-concentration-2018-2026"
+    },
+    {
+      "id": "ca-quest-labcorp-medi-cal-fca-2011",
+      "title": "Quest Diagnostics ($241M) & LabCorp ($49.5M) Record California False Claims Act Medi-Cal Overcharging Settlements (2011)",
+      "era": "2010–2017",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "agency": "Department of Health Care Services (Medi-Cal) / California Attorney General",
+      "amount_display": "$290.5M combined CA FCA settlements ($241M Quest Diagnostics + $49.5M LabCorp)",
+      "amount_low_usd": 241000000,
+      "amount_high_usd": 290500000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-quest-labcorp-medi-cal-fca-2011"
+    },
+    {
+      "id": "ca-bp-energy-dgs-natural-gas-fca-2018",
+      "title": "BP Energy Company $102M California False Claims Act Settlement for Decade-Long DGS Natural Gas Price-Cap Overcharging (2018)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "improper_payments",
+      "agency": "California Department of General Services (DGS) & Statewide Public Agencies / California Attorney General",
+      "amount_display": "$102.0M California False Claims Act settlement (100% recovered)",
+      "amount_low_usd": 102000000,
+      "amount_high_usd": 102000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-bp-energy-dgs-natural-gas-fca-2018"
+    },
+    {
+      "id": "ca-office-depot-schools-procurement-fca-2015",
+      "title": "Office Depot $68.5M California False Claims Act Settlement for School District & Local Government Cooperative Procurement Overcharging (2015)",
+      "era": "2010–2017",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "improper_payments",
+      "agency": "California School Districts, Cities & Counties (Government Purchasing Alliance / U.S. Communities)",
+      "amount_display": "$68.5M California False Claims Act settlement ($23M whistleblower award)",
+      "amount_low_usd": 68500000,
+      "amount_high_usd": 68500000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-office-depot-schools-procurement-fca-2015"
+    },
+    {
+      "id": "ca-dvbe-program-concentration-oversight-gap",
+      "title": "California Disabled Veteran Business Enterprise (DVBE) Program Concentration, Underutilization & SB 588 Oversight Audits (CSA 2018-114 & LAO 5095, 2014–2025)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California Department of General Services (OSDS) & California Department of Veterans Affairs (CalVet)",
+      "amount_display": "$130M of $146M (89.0%) prime DVBE awards captured by just 30 of 1,671 certified firms (1.8%)",
+      "amount_low_usd": 130000000,
+      "amount_high_usd": 146000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-dvbe-program-concentration-oversight-gap"
     }
   ],
   "corruption_cases_index": [
@@ -2443,6 +2703,24 @@
       "status_bucket": "Convicted / Sentenced",
       "amount_display": "$6.4M audited questionable payouts ($3.5M proven at trial; $4,595,891 court-ordered restitution)",
       "url": "https://california.co-dex.io/politics?corruption=CA-CORR-JUST-05"
+    },
+    {
+      "id": "CA-CORR-W9-01",
+      "name": "Global Wound Care Medical Group P.C. & Concealed Felony-Convicted Principal",
+      "party": "Nonpartisan / Private",
+      "era": "2018–2026",
+      "status_bucket": "Civil Fraud Settlement",
+      "amount_display": "$525.0M civil FCA settlement ($316M Medicare payments suspended by CMS Sept 2024; 50-yr exclusion)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W9-01"
+    },
+    {
+      "id": "CA-CORR-SD-01",
+      "name": "Dennis Falaschi (Panoche Water District Federal Water Theft & Tax Fraud)",
+      "party": "Nonpartisan / Appointed Special District General Manager",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$25M total 23-yr federal water theft estimate ($1.5M–$3.5M plea stipulation; ~$8.47M district settlements; $900K+ unreported private water-sale income)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-SD-01"
     }
   ]
 }

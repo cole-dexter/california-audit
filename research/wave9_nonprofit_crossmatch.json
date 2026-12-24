@@ -1,0 +1,2789 @@
+{
+  "metadata": {
+    "wave": "wave9_nonprofit_crossmatch",
+    "generated_date": "2026-12-23",
+    "methodology": "Programmatic cross-match of live USASpending.gov API v2 federal grant awards (FY2021\u2013FY2026, award_type_codes 02\u201305, CA nonprofit recipients) against live ProPublica Nonprofit Explorer API v2 IRS Form 990 e-file multi-year series (FY2018\u2013FY2025) across 114 California 501(c)(3) organizations ($15.09B combined latest-FY revenue), strictly excluding the 16 homelessness nonprofits previously audited in research/07_forensic_990_nonprofits.json.",
+    "excluded_homelessness_eins": [
+      "95-1716914",
+      "95-3950196",
+      "94-3087060",
+      "95-6143865",
+      "82-5408579",
+      "56-2379862",
+      "95-6054617",
+      "94-3096716",
+      "77-0160469",
+      "33-0492302",
+      "95-3874381",
+      "94-2761808",
+      "27-4907397",
+      "94-3112338",
+      "32-0595986",
+      "85-1492798"
+    ],
+    "apis_queried": [
+      "https://projects.propublica.org/nonprofits/api/v2/",
+      "https://api.usaspending.gov/api/v2/search/spending_by_category/recipient/",
+      "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+    ],
+    "evidentiary_standard": "Zero fabricated EINs, numbers, or URLs. Statistical anomalies, balance-sheet insolvency, officer-compensation outliers, and USASpending-vs-990 obligation gaps are classified strictly under unverified_spending or improper_payments (never confirmed_fraud without criminal convictions). Civil RICO allegations and pending criminal charges are explicitly labeled as unproven allegations."
+  },
+  "new_cases": [
+    {
+      "id": "borrego-health-fqhc-medi-cal-collapse",
+      "title": "Borrego Community Health Foundation (EIN 33-0440021): Medi-Cal Dental Encounter-Fee Scheme, DHCS Payment Suspension, Chapter 11 Bankruptcy & -$126.1M Negative Net Assets (2016\u20132025)",
+      "short_title": "Borrego Health FQHC Medi-Cal Collapse",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "severity_label": "DHCS Fraud-Based Payment Suspension, Bankruptcy & -$126.1M Insolvency",
+      "agency": "California Department of Health Care Services (DHCS) / CA DOJ DMFEA / Borrego Community Health Foundation (EIN 33-0440021)",
+      "amount_low_usd": 126053832,
+      "amount_high_usd": 341636020,
+      "amount_display": "-$126.1M net assets (2,541% liab/assets) after $341.6M peak Medi-Cal FQHC revenue & $50M+ bankruptcy asset sale",
+      "amount_basis": "IRS Form 990 FY2024 (EIN 33-0440021) reports $5,164,046 total assets against $131,217,878 total liabilities (-$126,053,832 net assets; 2,540.99% liability-to-asset ratio), following a 76.9% revenue collapse from peak FY2020 revenue of $341,636,020 (when officer compensation spiked +209.2% in one year to $9,504,196) to $79,030,428 in FY2024. Bankruptcy court filings document a $50M+ asset sale to DAP Health and DHCS Medi-Cal overpayment settlement; CA AG DMFEA filed criminal charges (Oct 2024) against one subcontracted dentist for $847,000+ in alleged fraudulent Medi-Cal billing.",
+      "original_estimate_usd": null,
+      "recovered_usd": 50000000,
+      "timeframe": "2016\u20132025 (FBI raid Oct 2020; DHCS suspensions Nov 2020 & Aug 2022; Chapter 11 Sept 2022; CA AG charges Oct 2024; Federal RICO order Sept 2025)",
+      "era": "2018\u20132026",
+      "region": "Southern California (San Diego, Riverside & San Bernardino Counties)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Completely distinct from medical-dmfea-ihss-enforcement and all 16 homelessness nonprofits; examines California's largest nonprofit Federally Qualified Health Center (FQHC) Medi-Cal collapse via live IRS Form 990 series and federal court filings.",
+      "source_dossier": "wave9_nonprofit_crossmatch",
+      "summary": "Borrego Community Health Foundation (EIN 33-0440021), once one of the nation's largest nonprofit Federally Qualified Health Centers (FQHCs) serving ~100,000 low-income Medi-Cal patients across 18 Southern California clinics, suffered a catastrophic financial and compliance collapse tied to subcontracted Medi-Cal dental encounter-fee agreements. Live IRS Form 990 data shows Borrego's revenue surged to $338.09M (FY2019) and $341.64M (FY2020) while officer compensation jumped +209.2% in a single year\u2014from $3,074,155 (FY2019) to $9,504,196 (FY2020)\u2014just before FBI and state agents raided Borrego and its billing contractor, Premier Healthcare Management, in October 2020. DHCS imposed a Medi-Cal payment suspension on dental services in November 2020 based on a credible allegation of fraud and notified Borrego of a full Medi-Cal payment suspension in August 2022 for unresolved billing deficiencies and significant overpayments, forcing Borrego into Chapter 11 bankruptcy on September 12, 2022 (Case No. 22-02384, S.D. Cal.). By FY2024, Borrego's Form 990 revenue had plunged 76.9% to $79.03M while net assets collapsed from +$32.63M (FY2020) to -$126,053,832 ($5.16M assets vs. $131.22M liabilities; 2,540.99% leverage). In bankruptcy, Borrego reached a settlement with DHCS and sold its clinic operations to DAP Health for over $50 million. Borrego's reconstituted board also filed a federal civil RICO lawsuit (Borrego Community Health Foundation v. Hebets et al., 3:22-cv-01056-RBM-SBC, S.D. Cal.) alleging twelve insider schemes\u2014including a March 2016 Dental MSA paying Premier $25 per patient visit after its incorporation 27 days earlier\u2014while CA Attorney General Rob Bonta announced DMFEA criminal charges in October 2024 against a subcontracted Borrego dentist for $847,000+ in alleged fraudulent Medi-Cal billing (defendants in civil and criminal proceedings are presumed innocent unless proven liable or guilty in court).",
+      "where_money_went": [
+        {
+          "entity": "Borrego Community Health Foundation (EIN 33-0440021) Executives & Subcontracted Dental Vendors",
+          "role": "Nonprofit FQHC billing Medi-Cal on an encounter-fee basis and subcontracting private dental practices via Management Services Agreements",
+          "amount_note": "Peak $341.64M FY2020 revenue; FY2020 officer compensation spiked +209.2% to $9.50M; FY2024 net assets collapsed to -$126.05M (2,541% liabilities/assets)",
+          "entity_type": "Nonprofit FQHC (Chapter 11 Debtor)"
+        },
+        {
+          "entity": "Premier Healthcare Management, Inc. & Contracted Dental Providers",
+          "role": "Claims-management MSO and private dental practices subcontracted under Borrego's FQHC Medi-Cal encounter-fee program",
+          "amount_note": "Federal RICO complaint (3:22-cv-01056) alleges $25/visit Dental MSA fees; CA AG DMFEA charged one subcontracted dentist (Oct 2024) with $847,000+ alleged fraudulent Medi-Cal billing",
+          "entity_type": "Private Healthcare Contractors"
+        }
+      ],
+      "oversight_findings": [
+        "IRS Form 990 multi-year forensic analysis (EIN 33-0440021) documents a +209.2% one-year jump in officer compensation ($3.07M FY2019 to $9.50M FY2020) followed by a -76.9% revenue collapse ($341.64M to $79.03M) and -$126.05M negative net assets (2,540.99% liability-to-asset ratio) in FY2024.",
+        "DHCS bankruptcy court answer (Case No. 22-02384, Oct 26, 2022) confirmed Medi-Cal dental payments were suspended Nov 18, 2020 based on a credible allegation of fraud and identified significant Medi-Cal overpayments exceeding withheld amounts.",
+        "U.S. District Court (S.D. Cal.) order in Borrego Community Health Foundation v. Hebets et al. (3:22-cv-01056-RBM-SBC, Sept 30, 2025) detailed civil RICO allegations covering the Premier Healthcare Management Dental MSA ($5 to $25/visit) and twelve alleged insider self-dealing schemes.",
+        "CA Attorney General DMFEA (Oct 17, 2024) filed criminal charges against a Borrego-contracted Southern California dentist alleging $847,000+ in fraudulent Medi-Cal dental billing between 2016 and 2020 (presumed innocent pending trial)."
+      ],
+      "agency_response": "DHCS suspended Borrego's dental Medi-Cal reimbursements in Nov 2020, required an independent monitor (Berkeley Research Group), moved to suspend all Medi-Cal payments in Aug 2022, and later negotiated a bankruptcy settlement enabling the $50M+ transfer of Borrego's 18 clinics to DAP Health to preserve patient care.",
+      "reforms_status": "Bankruptcy asset sale to DAP Health completed; federal civil RICO litigation (3:22-cv-01056) and CA DOJ DMFEA criminal prosecutions remain active through 2025\u20132026.",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Borrego Community Health Foundation (EIN 33-0440021) IRS Form 990 Series (FY2018\u2013FY2024)",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-23",
+          "report_id": "EIN 33-0440021",
+          "url": "https://projects.propublica.org/nonprofits/organizations/330440021"
+        },
+        {
+          "title": "U.S. District Court (S.D. Cal.) Order: Borrego Community Health Foundation v. Hebets et al. (3:22-cv-01056-RBM-SBC)",
+          "publisher": "U.S. Government Publishing Office (GovInfo)",
+          "date": "2025-09-30",
+          "report_id": "3:22-cv-01056-RBM-SBC",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-casd-3_22-cv-01056/pdf/USCOURTS-casd-3_22-cv-01056-5.pdf"
+        },
+        {
+          "title": "Attorney General Bonta Announces Criminal Charges Against Southern California Dentist (Borrego FQHC Contract)",
+          "publisher": "California Department of Justice (OAG DMFEA)",
+          "date": "2024-10-17",
+          "report_id": "OAG-2024-10-17",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-criminal-charges-against-southern-california"
+        },
+        {
+          "title": "DHCS Answer to Complaint in In re Borrego Community Health Foundation (Bankruptcy Case No. 22-02384)",
+          "publisher": "U.S. Bankruptcy Court, S.D. Cal. / Verita Global",
+          "date": "2022-10-26",
+          "report_id": "Case 22-90056-LT Doc 67",
+          "url": "https://www.veritaglobal.net/borregohealth/document/2202384221027000000000001"
+        }
+      ]
+    },
+    {
+      "id": "ca-behavioral-health-nonprofit-insolvency-oversight",
+      "title": "California Behavioral Health Nonprofit Solvency & Compliance Risk: TURN/Mental Health Systems (5-Yr Insolvency, -$8.19M), Behavioral Health Services Inc (99.7% Leverage) & HealthRIGHT 360 ($400.7M SF Spend & Repeat LA County Audit Finding)",
+      "short_title": "Behavioral Health Nonprofit Solvency & Audit Risk",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Technical Insolvency, Extreme Leverage & Repeat Fiscal Compliance Findings",
+      "agency": "California DHCS / San Francisco DPH / LA County DPH-SAPC / San Diego County HHSA",
+      "amount_low_usd": 320736668,
+      "amount_high_usd": 400700000,
+      "amount_display": "$320.7M combined FY2024 revenue across 3 strained operators ($400.7M SF payments to HealthRIGHT 360 FY21\u201326)",
+      "amount_basis": "Exact IRS Form 990 FY2024 combined revenue of three major California behavioral health and addiction-treatment nonprofits: HealthRIGHT 360 ($172,307,053; EIN 94-6129071), Mental Health Systems Inc d/b/a TURN Behavioral Health Services ($102,239,026; EIN 95-3302967), and Behavioral Health Services Inc ($46,190,589; EIN 95-2838006), plus $400.7M in verified San Francisco city vendor payments to HealthRIGHT 360 (FY2021\u2013Nov 2026) and $16.4M Prop 1 Round 2 grant awarded March 2026.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "FY2018\u20132026 (TURN insolvent FY2020\u2013FY2024; LA County Auditor-Controller review Feb 2025; Prop 1 grant March 2026)",
+      "era": "2018\u20132026",
+      "region": "Statewide (San Francisco, Los Angeles, San Diego & Fresno Counties)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from homelessness nonprofit 990 audits and private telehealth fraud cases; focuses on California's core county-contracted 501(c)(3) behavioral health and substance-use treatment operators.",
+      "source_dossier": "wave9_nonprofit_crossmatch",
+      "summary": "Programmatic screening of 114 non-homelessness California nonprofits ($15.09B combined revenue) reveals severe balance-sheet fragility and compliance risk concentrated in publicly funded behavioral health and addiction-treatment contractors\u2014even as California deploys $6.38B in Proposition 1 behavioral health bonds. Mental Health Systems, Inc. d/b/a TURN Behavioral Health Services (EIN 95-3302967, San Diego), which derived 99.2% of its $102.24M FY2024 revenue from contributions and government grants ($101.42M), has operated in technical insolvency (negative net assets) for five consecutive fiscal years (FY2020\u2013FY2024), deteriorating from -$653,759 (FY2020) to -$8,191,598 in FY2024 (121.07% liability-to-asset ratio; -$3.66M operating deficit); in December 2025, San Diego County cancelled a TURN contract amid Proposition 1 funding shifts. In Los Angeles County, Behavioral Health Services, Inc. (EIN 95-2838006, Gardena) posted three consecutive multi-million-dollar operating losses totaling -$9.84M (FY2022\u2013FY2024), erasing 98.6% of its net assets\u2014from $9.06M (FY2021) to just $123,414 (FY2024; 99.71% liability-to-asset ratio)\u2014even as officer compensation jumped +153.1% in a single year to $1,376,813 (2.98% of revenue). Meanwhile, HealthRIGHT 360 (EIN 94-6129071, San Francisco)\u2014which operates ~75% of San Francisco's publicly funded drug treatment beds ($400.7M in city payments FY2021\u2013Nov 2026) and reported $172.31M FY2024 revenue\u2014carried an 82.68% liability-to-asset ratio ($125.32M liabilities) while officer pay rose +244.2% since FY2018 ($567K to $1.95M). On February 18, 2025, the LA County Auditor-Controller issued a Fiscal Compliance Review of HealthRIGHT 360's $10.4M SAPC Drug Medi-Cal contracts citing a repeat Priority 1 finding for improper shared expenditure allocation (previously flagged Dec 2022), alongside 2024 DHCS safety-check findings\u2014yet HealthRIGHT 360 received a $16.4M Proposition 1 Round 2 grant in March 2026. None of these three organizations has been criminally charged; the findings reflect structural solvency, reimbursement-lag, and oversight risks.",
+      "where_money_went": [
+        {
+          "entity": "HealthRIGHT 360 (EIN 94-6129071)",
+          "role": "Multi-county substance use & behavioral health nonprofit contractor (San Francisco, LA & 9 other CA counties)",
+          "amount_note": "$172.31M FY2024 revenue (93.3% grants/contributions); $400.7M SF payments (FY21\u2013Nov 2026); $10.4M LA SAPC audited contracts; $16.4M Prop 1 award (Mar 2026); 82.68% debt/assets",
+          "entity_type": "Nonprofit Behavioral Health Contractor"
+        },
+        {
+          "entity": "Mental Health Systems, Inc. d/b/a TURN Behavioral Health Services (EIN 95-3302967)",
+          "role": "Large county-contracted mental health & addiction treatment operator (San Diego, Fresno, Inland Empire)",
+          "amount_note": "$102.24M FY2024 revenue (99.2% grants/contributions); 5 consecutive years negative net assets reaching -$8.19M (121.07% liab/assets)",
+          "entity_type": "Nonprofit Behavioral Health Contractor"
+        },
+        {
+          "entity": "Behavioral Health Services, Inc. (EIN 95-2838006)",
+          "role": "LA County DPH-SAPC and DMH-funded substance use & mental health nonprofit (Gardena)",
+          "amount_note": "$46.19M FY2024 revenue; -$9.84M cumulative FY2022\u2013FY2024 deficits reduced net assets by 98.6% to $123,414 (99.71% liab/assets) while officer comp rose +153.1% to $1.38M",
+          "entity_type": "Nonprofit Behavioral Health Contractor"
+        }
+      ],
+      "oversight_findings": [
+        "Mental Health Systems Inc / TURN (EIN 95-3302967) IRS Form 990s show 5 consecutive years of negative net assets (FY2020\u2013FY2024), worsening from -$653.8K to -$8.19M (121.07% debt-to-asset ratio) on $102.24M revenue; San Diego County cancelled a TURN contract in Dec 2025.",
+        "Behavioral Health Services Inc (EIN 95-2838006) IRS Form 990s show net assets plunging from $9.06M (FY2021) to $123,414 (FY2024; 99.71% debt-to-asset ratio) amid -$9.84M in 3-year operating losses while officer compensation jumped +153.1% in FY2024 to $1.38M.",
+        "LA County Auditor-Controller Fiscal Compliance Review of HealthRIGHT 360 (Feb 18, 2025) issued a repeat Priority 1 finding (originally cited Dec 29, 2022) for inequitable shared payroll/non-payroll cost allocation across $10.4M in SAPC Drug Medi-Cal contracts, plus undocumented vendor charges.",
+        "CA DHCS 2024 investigation found HealthRIGHT 360 failed to adhere to Hourly Safety Checks policies in San Francisco residential treatment facilities; despite 82.68% leverage and compliance findings, HealthRIGHT 360 won $16.4M in Prop 1 Round 2 funds in March 2026."
+      ],
+      "agency_response": "HealthRIGHT 360 partially disagreed with certain LA County IT encryption findings while agreeing to work with SAPC on cost-allocation resolution, and published an open letter (Feb 28, 2025) defending its harm-reduction treatment operations in San Francisco. TURN Behavioral Health Services published its FY2024 audited financial statements (dated Feb 19, 2025) under Government Auditing Standards.",
+      "reforms_status": "Proposition 1 (March 2024) expanded DHCS contracting and sanction authority over county behavioral health systems, but nonprofit balance-sheet solvency thresholds are not uniformly enforced prior to multi-million-dollar capital awards.",
+      "sources": [
+        {
+          "title": "LA County Auditor-Controller: HealthRIGHT 360 DPH-SAPC Service Provider Fiscal Compliance Review",
+          "publisher": "Los Angeles County Department of Auditor-Controller",
+          "date": "2025-02-18",
+          "report_id": "CMR-1177911",
+          "url": "https://file.lacounty.gov/SDSInter/auditor/cmr/1177911_2025-02-18HealthRIGHT360-ADPHSAPCServiceProvider-FiscalComplianceReview.pdf"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer: Mental Health Systems Inc (EIN 95-3302967) IRS Form 990 Series",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-23",
+          "report_id": "EIN 95-3302967",
+          "url": "https://projects.propublica.org/nonprofits/organizations/953302967"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer: Behavioral Health Services Inc (EIN 95-2838006) IRS Form 990 Series",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-23",
+          "report_id": "EIN 95-2838006",
+          "url": "https://projects.propublica.org/nonprofits/organizations/952838006"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer: HealthRIGHT 360 (EIN 94-6129071) IRS Form 990 Series",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-23",
+          "report_id": "EIN 94-6129071",
+          "url": "https://projects.propublica.org/nonprofits/organizations/946129071"
+        },
+        {
+          "title": "Mental Health Systems, Inc. d/b/a TURN Behavioral Health Services Audited Financial Statements (FY Ended June 30, 2024)",
+          "publisher": "TURN Behavioral Health Services",
+          "date": "2025-02-19",
+          "report_id": "TURN-MHS-FS-6-30-24",
+          "url": "https://turnbhs.org/wp-content/uploads/2025/08/TURN-MHS-FS-6-30-24-Final.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fresno-eoc-reserve-depletion-governance-audit",
+      "title": "Fresno County Economic Opportunities Commission (EIN 94-1606519): $14.91M 4-Year Deficits, Dismantled Board Oversight & 2026 Wipfli Forensic Audit ($225.1M Federal Obligations)",
+      "short_title": "Fresno EOC Reserve Depletion & Forensic Audit",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Unaccounted Reserve Depletion, Governance Collapse & Procurement Bypasses",
+      "agency": "U.S. HHS (Head Start) / California CSD & EDD / Fresno County Economic Opportunities Commission (EIN 94-1606519)",
+      "amount_low_usd": 14910825,
+      "amount_high_usd": 225092838,
+      "amount_display": "$14.91M 4-yr Form 990 operating deficits ($15M reserve drain; $225.1M USASpending federal grants FY21\u201326)",
+      "amount_basis": "Exact IRS Form 990 cumulative operating deficits across FY2021\u2013FY2024 total -$14,910,825 (-$9,392,789 FY2021, -$1,577,307 FY2022, -$2,961,427 FY2023, -$979,302 FY2024), cutting net assets 51.8% from $20,543,977 (FY2020) to $9,899,019 (FY2024) while liability-to-asset ratio surged from 39.83% (FY2019) to 75.38% (FY2024). USASpending.gov records $225,092,838 in direct federal grant obligations (FY2021\u2013FY2026), led by HHS Head Start award 09CH010290 ($205,299,706).",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2020\u20132026 (Deficits FY2021\u2013FY2024; CEO ousted Dec 2024; Emergency $5M bank loan May 2025; Wipfli forensic audit Feb 2026)",
+      "era": "2018\u20132026",
+      "region": "Central Valley (Fresno County)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "New Central Valley anti-poverty / workforce / Head Start nonprofit case not previously covered in audit-dataset.json.",
+      "source_dossier": "wave9_nonprofit_crossmatch",
+      "summary": "Fresno County Economic Opportunities Commission (Fresno EOC, EIN 94-1606519)\u2014one of California's largest Community Action Agencies operating Head Start, WIC, Local Conservation Corps workforce training, and transit programs with $158.89M in FY2024 revenue and $225.09M in direct federal grant obligations on USASpending.gov (FY2021\u2013FY2026)\u2014suffered a severe multi-year reserve collapse while its governing board dismantled internal oversight committees. Live IRS Form 990 filings verify four consecutive years of operating deficits totaling -$14,910,825 (FY2021\u2013FY2024), slashing net assets by 51.8% from $20.54M (FY2020) to $9.90M (FY2024) and pushing liabilities from 39.83% (FY2019) to 75.38% of assets (FY2024), even as officer compensation rose +241.5% ($194,762 FY2019 to $665,086 FY2024). Audit reporting fell more than 15 months behind (the FY2021 audit was not presented until April 2023), obscuring deficits while the board disbanded its Finance Committee in 2024 and consolidated oversight into the Executive Committee. By May 2025, Fresno EOC needed an emergency $5 million bank loan to survive (only one of eight local banks agreed to lend). A forensic audit by Wipfli LLC presented to the board on February 23, 2026 found 'no evidence of abuse' (no criminal fraud), but documented rampant overspending without department budgets, shoddy recordkeeping, and 4,955 (2023) and 4,963 (2024) credit-card purchases\u2014including 14 purchases exceeding $10,000 in 2023\u2014that bypassed purchasing software and built-in approvals, leaving the agency unable to fully account for how ~$15 million in reserves was depleted.",
+      "where_money_went": [
+        {
+          "entity": "Fresno County Economic Opportunities Commission (Fresno EOC, EIN 94-1606519)",
+          "role": "Community Action Agency administering HHS Head Start ($205.3M award 09CH010290), WIC, workforce corps, and transit grants",
+          "amount_note": "-$14.91M cumulative FY2021\u2013FY2024 Form 990 operating deficits; net assets cut 51.8% ($20.54M to $9.90M); 4,955\u20134,963 annual credit card transactions bypassing procurement software",
+          "entity_type": "Nonprofit Community Action Agency"
+        }
+      ],
+      "oversight_findings": [
+        "IRS Form 990 series (EIN 94-1606519) verifies four straight annual operating deficits totaling -$14,910,825 (FY2021\u2013FY2024) and a +35.6 percentage-point surge in debt-to-asset ratio (39.83% to 75.38%) while USASpending.gov logs $225.09M in federal obligations (FY2021\u2013FY2026).",
+        "Wipfli LLC forensic audit (presented Feb 23, 2026) found no evidence of criminal abuse but exposed absent administrative budget controls, shoddy recordkeeping, and 4,955 (2023) and 4,963 (2024) credit-card purchases bypassing procurement approvals (14 over $10,000 in 2023).",
+        "Governance failure: Starting in 2021 and culminating in 2024, the EOC board gutted standing committees\u2014including disbanding the Finance Committee\u2014while annual financial audits ran up to 15+ months late.",
+        "Liquidity crisis: After depleting reserves, only 1 of 8 local banks agreed to extend an emergency $5M rescue loan in May 2025; CEO Emilia Reyes was not renewed (Dec 2024) and ~one-third of the board resigned by early 2026."
+      ],
+      "agency_response": "Fresno EOC declined to renew CEO Emilia Reyes in Dec 2024, hired Interim CEO Brian Angus, commissioned the Wipfli forensic audit following Assemblymember Joaquin Arambula's Nov 2024 intervention, curtailed credit-card bypasses (down to 3,398 in 2025), and reported returning to a small operating surplus in 2025.",
+      "reforms_status": "Restructuring underway under new leadership; board turnover (~1/3 resigned) and restored procurement/credit-card controls implemented in 2025\u20132026.",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Fresno County Economic Opportunities Commission (EIN 94-1606519) IRS Form 990 Series",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-23",
+          "report_id": "EIN 94-1606519",
+          "url": "https://projects.propublica.org/nonprofits/organizations/941606519"
+        },
+        {
+          "title": "USASpending.gov Federal Grant Obligations: Fresno County Economic Opportunities Commission (FY2021\u2013FY2026, $225.1M)",
+          "publisher": "U.S. Department of the Treasury (USASpending.gov)",
+          "date": "2026-12-23",
+          "report_id": "09CH010290",
+          "url": "https://www.usaspending.gov/search"
+        },
+        {
+          "title": "How Fresno EOC Blew Through $15 Million Reserve",
+          "publisher": "Fresnoland",
+          "date": "2026-03-09",
+          "report_id": "Fresnoland-2026-03-09",
+          "url": "https://fresnoland.org/2026/03/09/fresno-eoc-audit/"
+        },
+        {
+          "title": "Fresno EOC Audit: No Evidence of Abuse but Shoddy Records, Out-of-Control Spending",
+          "publisher": "GV Wire",
+          "date": "2026-02-24",
+          "report_id": "GVWire-2026-02-24",
+          "url": "https://gvwire.com/2026/02/24/fresno-eoc-audit-no-evidence-of-abuse-but-shoddy-records-out-of-control-spending/"
+        }
+      ]
+    },
+    {
+      "id": "sd-workforce-partnership-leverage-exec-comp",
+      "title": "San Diego Workforce Partnership (EIN 33-0660504): 91.1% Debt-to-Asset Ratio, 4.91% Officer-Comp Ratio (2.9x Cohort Median) & WIOA Governance Turmoil (2019\u20132025)",
+      "short_title": "San Diego Workforce Partnership Leverage & Exec Pay",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Extreme Officer-Comp & Balance-Sheet Leverage Outlier (Uncharged)",
+      "agency": "U.S. Department of Labor (WIOA) / California EDD / San Diego Workforce Partnership Inc (EIN 33-0660504)",
+      "amount_low_usd": 35418514,
+      "amount_high_usd": 173850000,
+      "amount_display": "$35.42M FY2024 revenue (91.05% debt/assets; $1.74M officer pay = 4.91% of revenue, 2.91x CA cohort median)",
+      "amount_basis": "Exact IRS Form 990 FY2024 (EIN 33-0660504) reports $35,418,514 total revenue (100% contributions/government grants), $24,918,111 liabilities against $27,368,588 assets (91.05% liability-to-asset ratio; $2.45M net assets), and $1,738,500 in officer compensation (4.91% of revenue\u20142.91x the 1.69% median across 114 California nonprofits). Cumulative FY2019\u2013FY2024 revenue totals $181.32M ($173.85M+ public workforce grant volume across 6 years).",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "FY2019\u2013FY2025 (6 straight years >=87% debt/assets; CEO ouster March 2023)",
+      "era": "2018\u20132026",
+      "region": "San Diego County",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "First workforce development / WIOA nonprofit forensic profile in audit-dataset.json; zero overlap with homelessness or EDD UI fraud cases.",
+      "source_dossier": "wave9_nonprofit_crossmatch",
+      "summary": "San Diego Workforce Partnership, Inc. (SDWP, EIN 33-0660504)\u2014the designated 501(c)(3) Workforce Innovation and Opportunity Act (WIOA) regional job-training administrator jointly governed by City and County of San Diego officials\u2014emerged as a dual statistical outlier in our 114-nonprofit California Form 990 sweep. Across six consecutive fiscal years (FY2019\u2013FY2024), SDWP operated with extreme balance-sheet leverage between 87.08% and 93.95% liabilities-to-assets, finishing FY2024 at 91.05% ($24.92M liabilities vs. $27.37M assets; just $2.45M net assets on $35.42M in 100%-grant-funded revenue). Simultaneously, SDWP's officer compensation surged +84.8% over five years\u2014from $940,746 (FY2019, 3.35% of revenue) to $1,738,500 (FY2024, 4.91% of revenue)\u2014nearly triple (2.91x) the 1.69% median officer-comp ratio across the 114-organization California cohort ($15.09B revenue). The pay escalation persisted through acute leadership turmoil: in November 2022, a dozen staffers sent a whistleblower letter to the Policy Board and a former employee filed suit, leading to CEO Peter Callstrom's ouster in March 2023 (a subsequent Policy Board\u2013retained law firm review found discrimination allegations without merit). While SDWP has no recent criminal fraud findings (following an earlier 2017 federal embezzlement guilty plea by a former facilities manager), its sustained >90% leverage and top-decile executive-pay share illustrate how publicly funded WIOA intermediaries absorb rising administrative overhead on razor-thin net-asset cushions.",
+      "where_money_went": [
+        {
+          "entity": "San Diego Workforce Partnership, Inc. (EIN 33-0660504)",
+          "role": "Regional WIOA workforce development & job-training nonprofit intermediary",
+          "amount_note": "$35.42M FY2024 grant revenue; $1.74M officer compensation (4.91% of revenue, +84.8% since FY2019); 91.05% liability-to-asset ratio",
+          "entity_type": "Nonprofit Workforce Development Board"
+        }
+      ],
+      "oversight_findings": [
+        "IRS Form 990 multi-year series (EIN 33-0660504) shows 6 consecutive years (FY2019\u2013FY2024) of >=87% liabilities-to-assets (91.05% in FY2024: $24.92M liabilities vs. $27.37M assets).",
+        "Officer compensation rose +84.8% from $940,746 (FY2019) to $1,738,500 (FY2024, 4.91% of revenue)\u20142.91x the 1.69% median across 114 audited California nonprofits.",
+        "Governance & executive turnover: Policy Board placed longtime CEO Peter Callstrom on paid leave (Nov 2022) and declined to renew his contract (March 2023) amid staff whistleblower complaints and litigation (a third-party law firm review later cleared him of discrimination allegations).",
+        "Prior internal-control history: A former SDWP facilities manager pleaded guilty in federal court (USAO-SDCA, Aug 3, 2017) to embezzling from SDWP facilities funds (2011\u20132016)."
+      ],
+      "agency_response": "SDWP's Policy Board replaced its CEO in 2023, commissioned an independent third-party investigation, and maintains independent annual financial audits (IRS Form 990 Part XII Line 2b) with 32 of 32 voting board members reported as independent.",
+      "reforms_status": "Leadership transition completed; FY2025 summary data on ProPublica indicates revenue expanded to ~$42M with liabilities easing to ~$17M vs. $20.7M assets (~82% leverage).",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: San Diego Workforce Partnership Inc (EIN 33-0660504) IRS Form 990 Series",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-23",
+          "report_id": "EIN 33-0660504",
+          "url": "https://projects.propublica.org/nonprofits/organizations/330660504"
+        },
+        {
+          "title": "Peter Callstrom Out as CEO of San Diego Workforce Partnership",
+          "publisher": "KPBS Public Media",
+          "date": "2023-03-31",
+          "report_id": "KPBS-2023-03-31",
+          "url": "https://www.kpbs.org/news/local/2023/03/31/peter-callstrom-out-as-ceo-of-san-diego-workforce-partnership"
+        },
+        {
+          "title": "Former Facilities Manager Pleads Guilty to Embezzling from San Diego Workforce Partnership",
+          "publisher": "U.S. Department of Justice (USAO-SDCA)",
+          "date": "2017-08-03",
+          "report_id": "USAO-SDCA-2017-08-03",
+          "url": "https://www.justice.gov/usao-sdca/pr/former-facilities-manager-pleads-guilty-embezzling-san-diego-workforce-partnership"
+        }
+      ]
+    },
+    {
+      "id": "ca-passthrough-conduit-hypergrowth-obligation-gap",
+      "title": "California Hyper-Growth Pass-Through Conduits (USDA FFWR, EPA Solar for All & CAL FIRE Clearinghouse): +291% to +28,138% 5-Yr Revenue Surges & $541.7M Federal Obligation Overhang (2019\u20132026)",
+      "short_title": "Hyper-Growth Pass-Through Conduits & Obligation Gap",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Extreme Scaling Velocity & Multi-Year Federal Obligation-to-990 Lag (Uncharged)",
+      "agency": "USDA AMS / U.S. EPA / USFS / CAL FIRE (Pass-Through Nonprofit Conduits)",
+      "amount_low_usd": 541748617,
+      "amount_high_usd": 575699542,
+      "amount_display": "$575.7M USASpending federal obligations across 4 hyper-growth CA conduits (+291% to +28,138% 5-yr 990 surges)",
+      "amount_basis": "Exact USASpending.gov FY2021\u2013FY2026 federal grant obligations across four California pass-through nonprofits: GRID Alternatives ($338,537,627 obligated; $7,621,092 outlaid), Alianza Nacional de Campesinas ($105,334,697 obligated; $48,718,544 outlaid), UFW Foundation ($97,876,293 obligated; $97,720,512 outlaid), and California Fire Safe Council ($33,950,925 obligated; $11,285,948 outlaid) = $575,699,542 total ($541,748,617 across the top three).",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "FY2019\u2013FY2026 (USDA FFWR 2022\u20132024; EPA Solar for All 2024\u20132026; CAL FIRE County Coordinators 2021\u20132026)",
+      "era": "2018\u20132026",
+      "region": "Statewide (Oxnard/Ventura, Los Angeles, Oakland & Sacramento HQ)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from CAL FIRE fuel-break audits and CPUC solar-ratepayer oversight; quantifies the cross-API gap between USASpending.gov federal grant obligations and IRS Form 990 recognized revenue across rapid-scaling California 501(c)(3) conduits.",
+      "source_dossier": "wave9_nonprofit_crossmatch",
+      "summary": "Cross-matching USASpending.gov FY2021\u2013FY2026 federal grant obligations against IRS Form 990 e-files across 114 California nonprofits uncovers an extreme scaling phenomenon in which small advocacy, workforce, or clearinghouse nonprofits absorb tens to hundreds of millions of dollars in federal and state pass-through grants\u2014creating massive gaps between obligated federal funds and Form 990-recognized revenues. Alianza Nacional de Campesinas, Inc. (EIN 47-3486630, Oxnard) exploded +28,138.4% (282.4x) in five years\u2014from $79,962 revenue in FY2019 to $22,580,011 in FY2024\u2014after receiving a $96.49M USDA Farm and Food Workers Relief (FFWR) grant (AM22FFWCA0015; $35.98M outlaid) and an $8.11M HHS grant; its $105.33M in federal obligations is 2.26x its cumulative FY2020\u2013FY2024 Form 990 contributions ($46.54M), while liabilities jumped from 5.86% to 78.97% of assets. UFW Foundation (EIN 95-2703575, Los Angeles) surged +1,092.7% from $5.73M (FY2019) to $68.38M (FY2023) and $50.14M (FY2024) on a $97.84M USDA FFWR grant (AM22FFWCA0005; $96.68M outlaid), with officer compensation rising 10.1x (+913.7%) from $104,448 to $1,058,767. GRID Alternatives (EIN 26-0043353, Oakland) holds $338.54M in USASpending federal obligations\u2014led by two EPA Solar for All awards ($249.80M award 84085801 and $62.45M award 84085701, both bearing EPA 'SPECIAL PAYMENT CONDITION' notices)\u2014yet only $4.80M (1.54%) of those EPA awards has been outlaid, leaving a 2.30x gap against cumulative FY2020\u2013FY2024 990 contributions ($147.27M) as FY2024 officer pay rose +167.7% to $1.40M. In wildfire prevention, California Fire Safe Council (EIN 75-3078419, Sacramento) surged +291.3% over five years ($4.78M FY2019 to $18.69M FY2024) as a CAL FIRE/USFS sub-grant clearinghouse ($33.95M federal obligations) while carrying 72.61% liabilities-to-assets and just $1.80M in net assets. These obligation-to-990 gaps reflect multi-year grant accrual timing and unexpended federal overhang\u2014not proven fraud\u2014but represent a major public-accountability blind spot when small-staff nonprofits scale 4x to 282x overnight.",
+      "where_money_went": [
+        {
+          "entity": "GRID Alternatives (EIN 26-0043353)",
+          "role": "Clean-energy workforce & low-income solar pass-through nonprofit (Oakland)",
+          "amount_note": "$338.54M USASpending federal obligations (FY21\u201326), incl. $312.25M EPA Solar for All (only $4.80M / 1.54% outlaid; Special Payment Condition flags); $46.88M FY2024 990 revenue",
+          "entity_type": "Nonprofit Clean-Energy Workforce Conduit"
+        },
+        {
+          "entity": "Alianza Nacional de Campesinas, Inc. (EIN 47-3486630) & UFW Foundation (EIN 95-2703575)",
+          "role": "USDA FFWR $600 farmworker relief pass-through conduits (Oxnard & Los Angeles)",
+          "amount_note": "$203.21M combined USASpending obligations ($105.33M Alianza; $97.88M UFW); +28,138% (Alianza) and +775% (UFW) 5-yr Form 990 revenue spikes",
+          "entity_type": "Nonprofit Relief Pass-Through Conduits"
+        },
+        {
+          "entity": "California Fire Safe Council, Inc. (EIN 75-3078419)",
+          "role": "Statewide CAL FIRE & USFS wildfire-prevention grant clearinghouse (Sacramento)",
+          "amount_note": "$33.95M USASpending obligations (21 federal grants); +291.3% 5-yr Form 990 revenue surge ($4.78M to $18.69M); 72.61% liab/assets",
+          "entity_type": "Nonprofit Wildfire Grant Clearinghouse"
+        }
+      ],
+      "oversight_findings": [
+        "Alianza Nacional de Campesinas (EIN 47-3486630) scaled 282.4x (+28,138.4%) from $79,962 (FY2019) to $22.58M (FY2024), with $105.33M in USASpending federal obligations vs. $46.54M in cumulative FY2020\u2013FY2024 990 contributions (2.26x overhang; $58.79M unrecognized gap).",
+        "GRID Alternatives (EIN 26-0043353) shows $338.54M in USASpending obligations\u2014including $312.25M across two EPA Solar for All awards carrying explicit 'SPECIAL PAYMENT CONDITION' flags\u2014with only $4.80M (1.54%) outlaid, while officer comp jumped +167.7% in FY2024 ($524.6K to $1.40M).",
+        "UFW Foundation (EIN 95-2703575) scaled 11.9x from $5.73M (FY2019) to $68.38M (FY2023) and $50.14M (FY2024) on $97.84M in USDA FFWR awards while officer compensation expanded 10.1x ($104.4K to $1.06M).",
+        "California Fire Safe Council (EIN 75-3078419) grew +291.3% over 5 years to $18.69M (FY2024) as CAL FIRE/USFS clearinghouse while maintaining only $1.80M in net assets (72.61% debt-to-asset ratio; 1.15 months of expenses)."
+      ],
+      "agency_response": "USDA AMS structured FFWR around $600 flat-rate relief disbursements with applicant identity/employment verification; EPA attached Special Payment Conditions to its 2024 Solar for All awards to GRID Alternatives; CFSC reports disbursing $140M+ across 1,200+ local wildfire projects since inception.",
+      "reforms_status": "No criminal or regulatory enforcement actions against these four conduits; findings document structural federal/state pass-through scaling and reporting-lag risk.",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Alianza Nacional de Campesinas Inc (EIN 47-3486630)",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-23",
+          "report_id": "EIN 47-3486630",
+          "url": "https://projects.propublica.org/nonprofits/organizations/473486630"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer: GRID Alternatives (EIN 26-0043353)",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-23",
+          "report_id": "EIN 26-0043353",
+          "url": "https://projects.propublica.org/nonprofits/organizations/260043353"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer: UFW Foundation (EIN 95-2703575)",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-23",
+          "report_id": "EIN 95-2703575",
+          "url": "https://projects.propublica.org/nonprofits/organizations/952703575"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer: California Fire Safe Council Inc (EIN 75-3078419)",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-23",
+          "report_id": "EIN 75-3078419",
+          "url": "https://projects.propublica.org/nonprofits/organizations/753078419"
+        },
+        {
+          "title": "USDA Agricultural Marketing Service: Farm and Food Worker Relief (FFWR) Grant Program Fact Sheet",
+          "publisher": "U.S. Department of Agriculture (AMS)",
+          "date": "2023-07-01",
+          "report_id": "USDA-AMS-FFWR",
+          "url": "https://www.ams.usda.gov/sites/default/files/media/FFWRfactsheet.pdf"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [],
+  "new_entities": [
+    {
+      "id": "ent-borrego-health",
+      "name": "Borrego Community Health Foundation (EIN 33-0440021)",
+      "type": "Private Contractor",
+      "role": "Former Southern California FQHC nonprofit operating 18 Medi-Cal clinics (Chapter 11 debtor; assets sold to DAP Health)",
+      "exposure_spend_note": "Peak $341.64M FY2020 revenue; FY2020 officer pay spiked +209.2% to $9.50M; FY2024 net assets -$126.05M (2,540.99% liab/assets) following DHCS Medi-Cal payment suspensions and Chapter 11 bankruptcy.",
+      "political_activity_note": null,
+      "case_ids": [
+        "borrego-health-fqhc-medi-cal-collapse"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-mental-health-systems-turn",
+      "name": "Mental Health Systems, Inc. d/b/a TURN Behavioral Health Services (EIN 95-3302967)",
+      "type": "Private Contractor",
+      "role": "County-contracted nonprofit behavioral health and substance-use treatment operator (San Diego HQ)",
+      "exposure_spend_note": "$102.24M FY2024 revenue (99.2% public grants/contributions); 5 consecutive fiscal years of negative net assets (FY2020\u2013FY2024) reaching -$8.19M (121.07% liab/assets).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-behavioral-health-nonprofit-insolvency-oversight"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-behavioral-health-services-inc",
+      "name": "Behavioral Health Services, Inc. (EIN 95-2838006)",
+      "type": "Private Contractor",
+      "role": "Los Angeles County DPH-SAPC and DMH-funded addiction and mental health nonprofit (Gardena)",
+      "exposure_spend_note": "$46.19M FY2024 revenue; -$9.84M cumulative 3-yr deficits cut net assets 98.6% to $123,414 (99.71% liab/assets) while officer comp rose +153.1% to $1.38M.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-behavioral-health-nonprofit-insolvency-oversight"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-healthright-360",
+      "name": "HealthRIGHT 360 (EIN 94-6129071)",
+      "type": "Private Contractor",
+      "role": "Largest publicly funded substance-use and behavioral health nonprofit in San Francisco (operating across 11 CA counties)",
+      "exposure_spend_note": "$172.31M FY2024 revenue (82.68% liab/assets); $400.7M SF payments (FY21\u2013Nov 2026); repeat LA County Priority 1 audit finding (Feb 2025); awarded $16.4M Prop 1 grant (Mar 2026).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-behavioral-health-nonprofit-insolvency-oversight"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-fresno-eoc",
+      "name": "Fresno County Economic Opportunities Commission (Fresno EOC, EIN 94-1606519)",
+      "type": "Private Contractor",
+      "role": "Community Action Agency administering HHS Head Start, WIC, workforce, and transit grants in Fresno County",
+      "exposure_spend_note": "$158.89M FY2024 revenue; $225.09M USASpending federal obligations (FY21\u201326); -$14.91M 4-yr operating deficits; 2026 Wipfli forensic audit cited 4,955\u20134,963 annual credit-card bypasses.",
+      "political_activity_note": null,
+      "case_ids": [
+        "fresno-eoc-reserve-depletion-governance-audit"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-sd-workforce-partnership",
+      "name": "San Diego Workforce Partnership, Inc. (EIN 33-0660504)",
+      "type": "Private Contractor",
+      "role": "Designated WIOA regional workforce development nonprofit for San Diego City and County",
+      "exposure_spend_note": "$35.42M FY2024 grant revenue; 91.05% liab/assets (6 straight years >=87%); $1.74M officer comp (4.91% of revenue, 2.91x CA cohort median).",
+      "political_activity_note": null,
+      "case_ids": [
+        "sd-workforce-partnership-leverage-exec-comp"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-alianza-campesinas",
+      "name": "Alianza Nacional de Campesinas, Inc. (EIN 47-3486630)",
+      "type": "Private Contractor",
+      "role": "Oxnard-based farmworker advocacy nonprofit serving as USDA FFWR $600 relief pass-through conduit",
+      "exposure_spend_note": "+28,138.4% 5-yr revenue surge ($79.96K FY2019 to $22.58M FY2024); $105.33M USASpending federal obligations vs. $46.54M FY2020\u201324 Form 990 contributions (2.26x overhang).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-passthrough-conduit-hypergrowth-obligation-gap"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-grid-alternatives",
+      "name": "GRID Alternatives (EIN 26-0043353)",
+      "type": "Private Contractor",
+      "role": "Oakland-based clean-energy workforce training and low-income solar pass-through nonprofit",
+      "exposure_spend_note": "$338.54M USASpending federal obligations (FY21\u201326), incl. $312.25M EPA Solar for All awards with Special Payment Condition flags and 1.54% ($4.80M) outlaid; $46.88M FY2024 990 revenue.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-passthrough-conduit-hypergrowth-obligation-gap"
+      ],
+      "corruption_ids": []
+    }
+  ],
+  "new_timeline_events": [
+    {
+      "id": "tl-2020-10-20-borrego-fbi-raid",
+      "date": "2020-10-20",
+      "year": 2020,
+      "track": "fraud",
+      "title": "FBI & State Agents Raid Borrego Community Health Foundation & Premier Healthcare Management",
+      "amount_display": "$341.6M peak FY2020 FQHC revenue ($9.50M officer pay)",
+      "summary": "Federal and state agents raid Borrego Health (EIN 33-0440021) and its dental billing MSO Premier Healthcare Management following a year in which Borrego's officer compensation spiked +209.2% to $9.50M; DHCS suspends Medi-Cal dental payments Nov 18, 2020.",
+      "linked_case_ids": [
+        "borrego-health-fqhc-medi-cal-collapse"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.veritaglobal.net/borregohealth/document/2202384221027000000000001",
+      "source_label": "In re Borrego Health (DHCS Answer, Doc 67)"
+    },
+    {
+      "id": "tl-2022-09-12-borrego-chapter-11",
+      "date": "2022-09-12",
+      "year": 2022,
+      "track": "waste",
+      "title": "Borrego Community Health Foundation Files Chapter 11 Bankruptcy After DHCS Full Medi-Cal Suspension Notice",
+      "amount_display": "-$126.1M FY2024 net assets ($50M+ asset sale to DAP Health)",
+      "summary": "Facing a full DHCS Medi-Cal payment suspension for unresolved billing deficiencies and significant overpayments, Borrego files Chapter 11 in S.D. Cal., later settling with DHCS and selling its 18 clinics to DAP Health for $50M+.",
+      "linked_case_ids": [
+        "borrego-health-fqhc-medi-cal-collapse"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://projects.propublica.org/nonprofits/organizations/330440021",
+      "source_label": "ProPublica Form 990 (EIN 33-0440021)"
+    },
+    {
+      "id": "tl-2023-03-31-sdwp-ceo-ouster",
+      "date": "2023-03-31",
+      "year": 2023,
+      "track": "waste",
+      "title": "San Diego Workforce Partnership Policy Board Ousts Longtime CEO Amid Staff Whistleblower Letter",
+      "amount_display": "$1.74M FY2024 officer comp (4.91% of revenue; 91.1% leverage)",
+      "summary": "SDWP's public-sector Policy Board declines to renew CEO Peter Callstrom's contract amid staff complaints and litigation (a third-party law firm review later clears him of discrimination allegations) while SDWP maintains >87%\u201391% debt-to-asset leverage.",
+      "linked_case_ids": [
+        "sd-workforce-partnership-leverage-exec-comp"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.kpbs.org/news/local/2023/03/31/peter-callstrom-out-as-ceo-of-san-diego-workforce-partnership",
+      "source_label": "KPBS Public Media"
+    },
+    {
+      "id": "tl-2024-10-17-oag-borrego-dentist-charges",
+      "date": "2024-10-17",
+      "year": 2024,
+      "track": "fraud",
+      "title": "CA AG DMFEA Announces Criminal Medi-Cal Fraud Charges Against Borrego-Contracted Dentist",
+      "amount_display": "$847,000+ alleged fraudulent Medi-Cal dental billing",
+      "summary": "California Attorney General Rob Bonta announces criminal charges against a Southern California dentist contracted under Borrego Community Health Foundation's FQHC dental encounter-fee program for alleged false Medi-Cal claims (2016\u20132020; presumed innocent pending trial).",
+      "linked_case_ids": [
+        "borrego-health-fqhc-medi-cal-collapse"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-criminal-charges-against-southern-california",
+      "source_label": "CA DOJ OAG Press Release"
+    },
+    {
+      "id": "tl-2025-02-18-la-county-healthright360-audit",
+      "date": "2025-02-18",
+      "year": 2025,
+      "track": "waste",
+      "title": "LA County Auditor-Controller Issues Repeat Priority 1 Cost-Allocation Finding on HealthRIGHT 360",
+      "amount_display": "$10.4M audited LA SAPC Drug Medi-Cal contracts ($172.3M FY24 rev)",
+      "summary": "LA County Auditor-Controller finds HealthRIGHT 360 (EIN 94-6129071) again failed to equitably allocate shared payroll and non-payroll expenses across FY2022\u201323 Drug Medi-Cal contracts\u2014repeating a Dec 2022 finding\u2014while operating at 82.68% debt-to-asset leverage.",
+      "linked_case_ids": [
+        "ca-behavioral-health-nonprofit-insolvency-oversight"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://file.lacounty.gov/SDSInter/auditor/cmr/1177911_2025-02-18HealthRIGHT360-ADPHSAPCServiceProvider-FiscalComplianceReview.pdf",
+      "source_label": "LA County Auditor-Controller Review"
+    },
+    {
+      "id": "tl-2025-05-21-fresno-eoc-emergency-loan",
+      "date": "2025-05-21",
+      "year": 2025,
+      "track": "waste",
+      "title": "Fresno EOC Secures Emergency $5M Bank Rescue Loan After Four Years of Deficits",
+      "amount_display": "-$14.91M 4-yr Form 990 deficits ($5M emergency loan)",
+      "summary": "After four straight operating deficits depleted reserves and seven of eight local banks declined to lend, Fresno EOC (EIN 94-1606519) secures a $5M rescue loan while undergoing restructuring.",
+      "linked_case_ids": [
+        "fresno-eoc-reserve-depletion-governance-audit"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://gvwire.com/2025/05/21/fresno-eoc-spending-depleted-8-million-reserve-agency-needed-5-million-loan-to-survive/",
+      "source_label": "GV Wire"
+    },
+    {
+      "id": "tl-2025-09-30-borrego-rico-order",
+      "date": "2025-09-30",
+      "year": 2025,
+      "track": "fraud",
+      "title": "Federal Court Issues Order in Borrego Health Civil RICO Suit Against Former Insiders & Premier",
+      "amount_display": "$25/visit Dental MSA & 12 alleged insider schemes",
+      "summary": "U.S. District Court (S.D. Cal.) issues ruling in Borrego Community Health Foundation v. Hebets et al. (3:22-cv-01056-RBM-SBC), detailing civil RICO claims against former executives, Premier Healthcare Management, and subcontracted dental practices.",
+      "linked_case_ids": [
+        "borrego-health-fqhc-medi-cal-collapse"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-casd-3_22-cv-01056/pdf/USCOURTS-casd-3_22-cv-01056-5.pdf",
+      "source_label": "GovInfo / U.S. District Court S.D. Cal."
+    },
+    {
+      "id": "tl-2026-02-23-fresno-eoc-wipfli-audit",
+      "date": "2026-02-23",
+      "year": 2026,
+      "track": "reforms",
+      "title": "Wipfli Forensic Audit of Fresno EOC Finds No Criminal Abuse but Rampant Budgetless Spending & Credit-Card Bypasses",
+      "amount_display": "4,963 annual credit-card bypasses ($15M reserve drain)",
+      "summary": "Forensic auditors from Wipfli LLC report to the Fresno EOC board that while no criminal abuse was detected, departments lacked budgets and staff executed 4,955 (2023) and 4,963 (2024) credit-card purchases bypassing procurement software, leaving ~$15M in depleted reserves unaccounted for.",
+      "linked_case_ids": [
+        "fresno-eoc-reserve-depletion-governance-audit"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://fresnoland.org/2026/03/09/fresno-eoc-audit/",
+      "source_label": "Fresnoland / Wipfli Forensic Audit"
+    },
+    {
+      "id": "tl-2026-03-23-healthright360-prop1-award",
+      "date": "2026-03-23",
+      "year": 2026,
+      "track": "waste",
+      "title": "HealthRIGHT 360 Awarded $16.4M Proposition 1 Round 2 Grant Despite 82.7% Leverage & Prior Audit Findings",
+      "amount_display": "$16.4M Prop 1 Round 2 capital grant",
+      "summary": "California awards HealthRIGHT 360 (EIN 94-6129071) $16.4M in Proposition 1 Round 2 behavioral health infrastructure funds for a Pomona facility, illustrating the absence of standardized nonprofit solvency and prior-audit gating in state bond awards.",
+      "linked_case_ids": [
+        "ca-behavioral-health-nonprofit-insolvency-oversight"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.healthright360.org/",
+      "source_label": "HealthRIGHT 360 / CA Prop 1 Round 2"
+    }
+  ],
+  "new_forensic_discoveries": [
+    {
+      "id": "fd-wave9-ca-nonprofit-114-solvency-index",
+      "module": "nonprofit_990",
+      "kicker": "Original 114-Nonprofit Cross-Sector Sweep \u2022 ProPublica 990 \u00d7 USASpending",
+      "stat_display": "16 of 114 \u226580% Leverage / 3 Technically Insolvent",
+      "title": "Programmatic 114-Nonprofit Sweep ($15.09B Revenue) Exposes Technical Insolvency & Balance-Sheet Fragility Across California Behavioral Health and Clinic Contractors",
+      "summary": "Scanning 114 non-homelessness California 501(c)(3) public-grant recipients ($15.09B combined latest-FY revenue; $13.47B assets; $5.85B liabilities; median 48.7% debt-to-asset ratio) via live ProPublica IRS Form 990 and USASpending.gov APIs reveals 16 major operators carrying \u226580% liability-to-asset ratios (11 \u226590%) and 3 operating in technical insolvency (negative net assets): Borrego Community Health Foundation (EIN 33-0440021; -$126.05M net assets, 2,541.0% liab/assets), Mental Health Systems Inc d/b/a TURN Behavioral Health Services (EIN 95-3302967; -$8.19M net assets, 121.1% liab/assets across 5 consecutive insolvent fiscal years FY2020\u2013FY2024 despite $102.24M revenue), and Community Action Partnership of Sonoma County (EIN 94-1648949; -$41.5K, 100.5%). Just above zero sits Behavioral Health Services Inc (EIN 95-2838006; $123.4K net assets, 99.7% liab/assets on $46.19M revenue), alongside HealthRIGHT 360 (EIN 94-6129071; 82.7% liab/assets on $172.31M revenue). California's reliance on thinly capitalized nonprofit contractors to deliver Medi-Cal and Proposition 1 behavioral health services creates acute service-continuity and oversight risk.",
+      "ethics_tag": "Original Empirical Form 990 Balance-Sheet Audit (Financial Distress \u2260 Criminal Fraud)",
+      "source_url": "https://projects.propublica.org/nonprofits/api/v2/",
+      "source_label": "ProPublica Nonprofit Explorer API v2 & USASpending.gov API v2 (114 CA Nonprofits, Dec 2026)"
+    },
+    {
+      "id": "fd-wave9-usaspending-990-obligation-overhang",
+      "module": "nonprofit_990",
+      "kicker": "USASpending \u00d7 IRS Form 990 Cross-Match \u2022 Federal Pass-Through Conduits",
+      "stat_display": "+28,138% 5-Yr Surge / $575.7M Obligated Across 4 Conduits",
+      "title": "Hyper-Growth California Pass-Through Conduits Show 4x\u2013282x 5-Year Revenue Explosions and 2.3x USASpending-to-Form-990 Obligation Overhang",
+      "summary": "Cross-matching USASpending.gov FY2021\u2013FY2026 federal grant obligations against IRS Form 990 revenue/contributions exposes extreme scaling velocity and multi-year obligation-to-recognition gaps across California pass-through nonprofits: Alianza Nacional de Campesinas (EIN 47-3486630) surged +28,138.4% (282.4x) from $79,962 (FY2019) to $22.58M (FY2024) with $105.33M in federal obligations (USDA FFWR AM22FFWCA0015 + HHS) vs. $46.54M in cumulative FY2020\u2013FY2024 Form 990 contributions (2.26x ratio; $58.79M unrecognized overhang). GRID Alternatives (EIN 26-0043353) holds $338.54M in USASpending obligations\u2014including $312.25M across two EPA Solar for All awards bearing 'SPECIAL PAYMENT CONDITION' flags\u2014with only $4.80M (1.54%) outlaid to date (2.30x cumulative FY2020\u2013FY2024 990 contributions). UFW Foundation (EIN 95-2703575) jumped +774.6% over 5 years (peaking at $68.38M in FY2023 on $97.84M USDA FFWR funds), and California Fire Safe Council (EIN 75-3078419) grew +291.3% to $18.69M on CAL FIRE/USFS wildfire pass-throughs. Multi-year federal obligation gaps reflect grant-accrual timing rather than proven misconduct, but expose how rapidly small nonprofits become $100M+ public-fund conduits.",
+      "ethics_tag": "Cross-API Fiscal Reconciliation (Accrual Timing & Scaling Risk \u2014 Not Fraud)",
+      "source_url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+      "source_label": "USASpending.gov API v2 & ProPublica Nonprofit Explorer API v2 (FY2019\u2013FY2026)"
+    },
+    {
+      "id": "fd-wave9-officer-comp-divergence",
+      "module": "nonprofit_990",
+      "kicker": "114-Nonprofit Executive Pay Benchmark \u2022 IRS Form 990 Part IX Line 5",
+      "stat_display": "4.91% Officer Comp (2.91x Median) & +153% to +209% Distress Spikes",
+      "title": "Executive Compensation Surges During Balance-Sheet Stress: Outliers Pay 2.9x Cohort Median or Double Officer Pay Amid Collapsing Net Assets",
+      "summary": "Across 114 California public-grant nonprofits ($15.09B revenue), median officer compensation (IRS Form 990 compnsatncurrofcr / totrevenue) is 1.69% (mean 2.21%). Our cross-match identifies stark outliers where executive pay surged alongside balance-sheet stress or rapid grant inflows: San Diego Workforce Partnership (EIN 33-0660504) paid $1,738,500 in FY2024 officer compensation\u20144.91% of revenue (2.91x the cohort median, up +84.8% since FY2019)\u2014while operating at 91.05% debt-to-asset leverage; Behavioral Health Services Inc (EIN 95-2838006) increased officer pay +153.1% in a single year ($543.9K FY2023 to $1.38M FY2024; 2.98% of revenue) even as 3-year deficits erased 98.6% of net assets down to $123,414; Borrego Community Health Foundation (EIN 33-0440021) spiked officer pay +209.2% in FY2020 to $9.50M immediately before its Oct 2020 FBI raid and Chapter 11 collapse; and Fresno EOC (EIN 94-1606519) raised officer pay +241.5% (FY2019\u2013FY2024) while burning through -$14.91M in operating deficits.",
+      "ethics_tag": "Quantitative IRS Form 990 Governance Benchmark (Compensation Anomaly \u2260 Illegality)",
+      "source_url": "https://projects.propublica.org/nonprofits/api/v2/",
+      "source_label": "ProPublica Nonprofit Explorer API v2 (114-Nonprofit Cohort Benchmark, FY2018\u2013FY2024)"
+    }
+  ],
+  "raw_api_evidence": {
+    "cohort_114_summary": {
+      "n_orgs": 114,
+      "combined_latest_fy_revenue_usd": 15092762240,
+      "combined_latest_fy_assets_usd": 13471755004,
+      "combined_latest_fy_liabilities_usd": 5845917236,
+      "n_negative_net_assets": 3,
+      "n_high_leverage_ge_80pct": 16,
+      "n_high_leverage_ge_90pct": 11,
+      "n_3yr_spike_ge_150pct": 10,
+      "n_5yr_spike_ge_250pct": 9,
+      "median_liab_to_asset_pct": 48.7,
+      "median_officer_comp_pct_rev": 1.69,
+      "mean_officer_comp_pct_rev": 2.21,
+      "median_3yr_growth_pct": 32.3,
+      "median_5yr_growth_pct": 66.6
+    },
+    "high_leverage_and_insolvent_top16": [
+      {
+        "ein": "33-0440021",
+        "name": "Borrego Community Health Foundation",
+        "city": "Borrego Spgs",
+        "sector": "community_clinics",
+        "latest_fy": 2024,
+        "total_revenue_usd": 79030428,
+        "total_expenses_usd": 77490308,
+        "total_assets_usd": 5164046,
+        "total_liabilities_usd": 131217878,
+        "net_assets_usd": -126053832,
+        "liab_to_asset_pct": 2541.0,
+        "officer_comp_usd": 1595474,
+        "officer_comp_pct_rev": 2.02,
+        "growth_3yr_pct": -66.5,
+        "growth_5yr_pct": -76.6,
+        "flags": [
+          "NEGATIVE_NET_ASSETS"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/330440021"
+      },
+      {
+        "ein": "95-3302967",
+        "name": "Mental Health Systems Inc",
+        "city": "San Diego",
+        "sector": "behavioral_health",
+        "latest_fy": 2024,
+        "total_revenue_usd": 102239026,
+        "total_expenses_usd": 105900159,
+        "total_assets_usd": 38884490,
+        "total_liabilities_usd": 47076088,
+        "net_assets_usd": -8191598,
+        "liab_to_asset_pct": 121.1,
+        "officer_comp_usd": 785714,
+        "officer_comp_pct_rev": 0.77,
+        "growth_3yr_pct": 2.8,
+        "growth_5yr_pct": 42.9,
+        "flags": [
+          "NEGATIVE_NET_ASSETS"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/953302967"
+      },
+      {
+        "ein": "94-1648949",
+        "name": "Community Action Partnership Of Sonoma County",
+        "city": "Santa Rosa",
+        "sector": "usaspending_top_ca",
+        "latest_fy": 2024,
+        "total_revenue_usd": 14271370,
+        "total_expenses_usd": 15623716,
+        "total_assets_usd": 7712650,
+        "total_liabilities_usd": 7754103,
+        "net_assets_usd": -41453,
+        "liab_to_asset_pct": 100.5,
+        "officer_comp_usd": 207573,
+        "officer_comp_pct_rev": 1.45,
+        "growth_3yr_pct": 11.8,
+        "growth_5yr_pct": 27.6,
+        "flags": [
+          "NEGATIVE_NET_ASSETS"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/941648949"
+      },
+      {
+        "ein": "94-3176058",
+        "name": "Bay Area Environmental Research Institute",
+        "city": "Moffett Field",
+        "sector": "usaspending_top_ca",
+        "latest_fy": 2024,
+        "total_revenue_usd": 22622849,
+        "total_expenses_usd": 22621948,
+        "total_assets_usd": 5758885,
+        "total_liabilities_usd": 5755715,
+        "net_assets_usd": 3170,
+        "liab_to_asset_pct": 99.9,
+        "officer_comp_usd": 1599507,
+        "officer_comp_pct_rev": 7.07,
+        "growth_3yr_pct": 2.9,
+        "growth_5yr_pct": 3.7,
+        "flags": [
+          "HIGH_LEVERAGE_99.9%",
+          "HIGH_EXEC_COMP_7.07%"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/943176058"
+      },
+      {
+        "ein": "95-2838006",
+        "name": "Behavioral Health Services Inc",
+        "city": "Gardena",
+        "sector": "behavioral_health",
+        "latest_fy": 2024,
+        "total_revenue_usd": 46190589,
+        "total_expenses_usd": 48149433,
+        "total_assets_usd": 42340821,
+        "total_liabilities_usd": 42217407,
+        "net_assets_usd": 123414,
+        "liab_to_asset_pct": 99.7,
+        "officer_comp_usd": 1376813,
+        "officer_comp_pct_rev": 2.98,
+        "growth_3yr_pct": 24.5,
+        "growth_5yr_pct": 55.2,
+        "flags": [
+          "HIGH_LEVERAGE_99.7%"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/952838006"
+      },
+      {
+        "ein": "33-0349488",
+        "name": "Hannas House",
+        "city": "Commerce",
+        "sector": "usaspending_top_ca",
+        "latest_fy": 2024,
+        "total_revenue_usd": 10199083,
+        "total_expenses_usd": 10277162,
+        "total_assets_usd": 2640038,
+        "total_liabilities_usd": 2555090,
+        "net_assets_usd": 84948,
+        "liab_to_asset_pct": 96.8,
+        "officer_comp_usd": 393737,
+        "officer_comp_pct_rev": 3.86,
+        "growth_3yr_pct": 425.1,
+        "growth_5yr_pct": 287.9,
+        "flags": [
+          "3YR_REV_SPIKE_425.1%",
+          "5YR_REV_SPIKE_287.9%",
+          "HIGH_LEVERAGE_96.8%",
+          "USASPENDING_EXCEEDS_990_CONTRIB_1.48x"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/330349488"
+      },
+      {
+        "ein": "23-7275290",
+        "name": "Encompass Community Services",
+        "city": "Santa Cruz",
+        "sector": "usaspending_top_ca",
+        "latest_fy": 2024,
+        "total_revenue_usd": 36753889,
+        "total_expenses_usd": 35252301,
+        "total_assets_usd": 11046243,
+        "total_liabilities_usd": 10595174,
+        "net_assets_usd": 451069,
+        "liab_to_asset_pct": 95.9,
+        "officer_comp_usd": 370318,
+        "officer_comp_pct_rev": 1.01,
+        "growth_3yr_pct": 21.8,
+        "growth_5yr_pct": 18.8,
+        "flags": [
+          "HIGH_LEVERAGE_95.9%"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/237275290"
+      },
+      {
+        "ein": "95-3543275",
+        "name": "Child Development Resources Of Ventura County Inc",
+        "city": "Oxnard",
+        "sector": "usaspending_top_ca",
+        "latest_fy": 2025,
+        "total_revenue_usd": 100878596,
+        "total_expenses_usd": 100898866,
+        "total_assets_usd": 39037539,
+        "total_liabilities_usd": 35997882,
+        "net_assets_usd": 3039657,
+        "liab_to_asset_pct": 92.2,
+        "officer_comp_usd": 454251,
+        "officer_comp_pct_rev": 0.45,
+        "growth_3yr_pct": 62.7,
+        "growth_5yr_pct": 88.2,
+        "flags": [
+          "HIGH_LEVERAGE_92.2%"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/953543275"
+      },
+      {
+        "ein": "94-3030609",
+        "name": "Buck Institute For Research On Aging",
+        "city": "Novato",
+        "sector": "usaspending_top_ca",
+        "latest_fy": 2024,
+        "total_revenue_usd": 69534711,
+        "total_expenses_usd": 61305077,
+        "total_assets_usd": 140312200,
+        "total_liabilities_usd": 129260796,
+        "net_assets_usd": 11051404,
+        "liab_to_asset_pct": 92.1,
+        "officer_comp_usd": 1608632,
+        "officer_comp_pct_rev": 2.31,
+        "growth_3yr_pct": 70.9,
+        "growth_5yr_pct": 92.1,
+        "flags": [
+          "HIGH_LEVERAGE_92.1%"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/943030609"
+      },
+      {
+        "ein": "94-1749823",
+        "name": "Northcoast Childrens Services Inc",
+        "city": "Arcata",
+        "sector": "usaspending_top_ca",
+        "latest_fy": 2024,
+        "total_revenue_usd": 14295537,
+        "total_expenses_usd": 14439071,
+        "total_assets_usd": 4760191,
+        "total_liabilities_usd": 4367410,
+        "net_assets_usd": 392781,
+        "liab_to_asset_pct": 91.7,
+        "officer_comp_usd": 122162,
+        "officer_comp_pct_rev": 0.85,
+        "growth_3yr_pct": 30.4,
+        "growth_5yr_pct": 29.5,
+        "flags": [
+          "HIGH_LEVERAGE_91.7%"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/941749823"
+      },
+      {
+        "ein": "33-0660504",
+        "name": "San Diego Workforce Partnership Inc",
+        "city": "San Diego",
+        "sector": "workforce_econ_dev",
+        "latest_fy": 2024,
+        "total_revenue_usd": 35418514,
+        "total_expenses_usd": 35668470,
+        "total_assets_usd": 27368588,
+        "total_liabilities_usd": 24918111,
+        "net_assets_usd": 2450477,
+        "liab_to_asset_pct": 91.0,
+        "officer_comp_usd": 1738500,
+        "officer_comp_pct_rev": 4.91,
+        "growth_3yr_pct": 28.6,
+        "growth_5yr_pct": 26.0,
+        "flags": [
+          "HIGH_LEVERAGE_91.0%",
+          "HIGH_EXEC_COMP_4.91%"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/330660504"
+      },
+      {
+        "ein": "95-2491790",
+        "name": "Community Action Commission Of Santa Barbara County",
+        "city": "Santa Barbara",
+        "sector": "usaspending_top_ca",
+        "latest_fy": 2024,
+        "total_revenue_usd": 27531130,
+        "total_expenses_usd": 27784983,
+        "total_assets_usd": 13397016,
+        "total_liabilities_usd": 11578961,
+        "net_assets_usd": 1818055,
+        "liab_to_asset_pct": 86.4,
+        "officer_comp_usd": 351059,
+        "officer_comp_pct_rev": 1.28,
+        "growth_3yr_pct": 17.7,
+        "growth_5yr_pct": 21.8,
+        "flags": [
+          "HIGH_LEVERAGE_86.4%",
+          "USASPENDING_EXCEEDS_990_CONTRIB_1.41x"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/952491790"
+      },
+      {
+        "ein": "95-3510046",
+        "name": "Crystal Stairs Inc",
+        "city": "Los Angeles",
+        "sector": "usaspending_top_ca",
+        "latest_fy": 2024,
+        "total_revenue_usd": 365343668,
+        "total_expenses_usd": 360943134,
+        "total_assets_usd": 107208413,
+        "total_liabilities_usd": 91447948,
+        "net_assets_usd": 15760465,
+        "liab_to_asset_pct": 85.3,
+        "officer_comp_usd": 1097817,
+        "officer_comp_pct_rev": 0.3,
+        "growth_3yr_pct": 47.1,
+        "growth_5yr_pct": 100.5,
+        "flags": [
+          "HIGH_LEVERAGE_85.3%"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/953510046"
+      },
+      {
+        "ein": "94-2979073",
+        "name": "Insight Housing",
+        "city": "Berkeley",
+        "sector": "usaspending_top_ca",
+        "latest_fy": 2024,
+        "total_revenue_usd": 29670614,
+        "total_expenses_usd": 29602712,
+        "total_assets_usd": 34792619,
+        "total_liabilities_usd": 28861911,
+        "net_assets_usd": 5930708,
+        "liab_to_asset_pct": 83.0,
+        "officer_comp_usd": 577756,
+        "officer_comp_pct_rev": 1.95,
+        "growth_3yr_pct": 39.1,
+        "growth_5yr_pct": 227.7,
+        "flags": [
+          "HIGH_LEVERAGE_83.0%"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/942979073"
+      },
+      {
+        "ein": "94-6129071",
+        "name": "Healthright 360",
+        "city": "San Francisco",
+        "sector": "behavioral_health",
+        "latest_fy": 2024,
+        "total_revenue_usd": 172307053,
+        "total_expenses_usd": 170067636,
+        "total_assets_usd": 151571257,
+        "total_liabilities_usd": 125316162,
+        "net_assets_usd": 26255095,
+        "liab_to_asset_pct": 82.7,
+        "officer_comp_usd": 1951760,
+        "officer_comp_pct_rev": 1.13,
+        "growth_3yr_pct": 14.5,
+        "growth_5yr_pct": 19.4,
+        "flags": [
+          "HIGH_LEVERAGE_82.7%"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/946129071"
+      },
+      {
+        "ein": "95-2801772",
+        "name": "Centro De Salud De La Comunidad De San Ysidro Inc",
+        "city": "San Ysidro",
+        "sector": "usaspending_top_ca",
+        "latest_fy": 2024,
+        "total_revenue_usd": 615881926,
+        "total_expenses_usd": 621942924,
+        "total_assets_usd": 415495526,
+        "total_liabilities_usd": 336345085,
+        "net_assets_usd": 79150441,
+        "liab_to_asset_pct": 81.0,
+        "officer_comp_usd": 2024162,
+        "officer_comp_pct_rev": 0.33,
+        "growth_3yr_pct": 75.3,
+        "growth_5yr_pct": 207.6,
+        "flags": [
+          "HIGH_LEVERAGE_81.0%"
+        ],
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/952801772"
+      }
+    ],
+    "featured_10_full_api_series": [
+      {
+        "ein": "33-0440021",
+        "ein_raw": "330440021",
+        "name": "Borrego Community Health Foundation",
+        "city": "Borrego Spgs",
+        "state": "CA",
+        "ntee_code": "Z99Z",
+        "sector": "community_clinics",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/330440021",
+        "propublica_api_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/330440021.json",
+        "multi_year_990": [
+          {
+            "tax_year": 2024,
+            "tax_prd": 202406,
+            "total_revenue_usd": 79030428,
+            "total_expenses_usd": 77490308,
+            "surplus_deficit_usd": 1540120,
+            "contributions_grants_usd": 439434,
+            "program_service_revenue_usd": 6976796,
+            "officer_comp_usd": 1595474,
+            "officer_comp_pct_rev": 2.02,
+            "total_assets_usd": 5164046,
+            "total_liabilities_usd": 131217878,
+            "net_assets_usd": -126053832,
+            "liab_to_asset_pct": 2540.99,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F330440021_202406_990_2025122923821738.pdf"
+          },
+          {
+            "tax_year": 2023,
+            "tax_prd": 202306,
+            "total_revenue_usd": 120172246,
+            "total_expenses_usd": 128266674,
+            "surplus_deficit_usd": -8094428,
+            "contributions_grants_usd": 14820252,
+            "program_service_revenue_usd": 105149573,
+            "officer_comp_usd": 1349977,
+            "officer_comp_pct_rev": 1.12,
+            "total_assets_usd": 109223938,
+            "total_liabilities_usd": 172873949,
+            "net_assets_usd": -63650011,
+            "liab_to_asset_pct": 158.27,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2022,
+            "tax_prd": 202206,
+            "total_revenue_usd": 114784862,
+            "total_expenses_usd": 163478038,
+            "surplus_deficit_usd": -48693176,
+            "contributions_grants_usd": 28326489,
+            "program_service_revenue_usd": 85517406,
+            "officer_comp_usd": 2222426,
+            "officer_comp_pct_rev": 1.94,
+            "total_assets_usd": 83784596,
+            "total_liabilities_usd": 139340179,
+            "net_assets_usd": -55555583,
+            "liab_to_asset_pct": 166.31,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_05_2024_prefixes_31-35%2F330440021_202206_990_2024050722385369.pdf"
+          },
+          {
+            "tax_year": 2021,
+            "tax_prd": 202106,
+            "total_revenue_usd": 235823576,
+            "total_expenses_usd": 232056136,
+            "surplus_deficit_usd": 3767440,
+            "contributions_grants_usd": 21191638,
+            "program_service_revenue_usd": 214400145,
+            "officer_comp_usd": 3539784,
+            "officer_comp_pct_rev": 1.5,
+            "total_assets_usd": 85939126,
+            "total_liabilities_usd": 61440072,
+            "net_assets_usd": 24499054,
+            "liab_to_asset_pct": 71.49,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2020,
+            "tax_prd": 202006,
+            "total_revenue_usd": 341636020,
+            "total_expenses_usd": 337811626,
+            "surplus_deficit_usd": 3824394,
+            "contributions_grants_usd": 15034520,
+            "program_service_revenue_usd": 325786956,
+            "officer_comp_usd": 9504196,
+            "officer_comp_pct_rev": 2.78,
+            "total_assets_usd": 94391987,
+            "total_liabilities_usd": 61760228,
+            "net_assets_usd": 32631759,
+            "liab_to_asset_pct": 65.43,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2019,
+            "tax_prd": 201906,
+            "total_revenue_usd": 338088854,
+            "total_expenses_usd": 332057731,
+            "surplus_deficit_usd": 6031123,
+            "contributions_grants_usd": 5906844,
+            "program_service_revenue_usd": 329811742,
+            "officer_comp_usd": 3074155,
+            "officer_comp_pct_rev": 0.91,
+            "total_assets_usd": 94515537,
+            "total_liabilities_usd": 65708174,
+            "net_assets_usd": 28807363,
+            "liab_to_asset_pct": 69.52,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=09_2020_prefixes_32-35%2F330440021_201906_990_2020090117273230.pdf"
+          },
+          {
+            "tax_year": 2018,
+            "tax_prd": 201806,
+            "total_revenue_usd": 236638836,
+            "total_expenses_usd": 235789235,
+            "surplus_deficit_usd": 849601,
+            "contributions_grants_usd": 6472050,
+            "program_service_revenue_usd": 229621622,
+            "officer_comp_usd": 2039851,
+            "officer_comp_pct_rev": 0.86,
+            "total_assets_usd": 67845293,
+            "total_liabilities_usd": 45069053,
+            "net_assets_usd": 22776240,
+            "liab_to_asset_pct": 66.43,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=11_2019_prefixes_31-35%2F330440021_201806_990_2019110416813164.pdf"
+          }
+        ],
+        "usaspending_fy21_26": {
+          "award_count": 0,
+          "total_obligated_usd": 0,
+          "total_outlays_usd": 0,
+          "top_awards": []
+        }
+      },
+      {
+        "ein": "95-3302967",
+        "ein_raw": "953302967",
+        "name": "Mental Health Systems Inc",
+        "city": "San Diego",
+        "state": "CA",
+        "ntee_code": "F300",
+        "sector": "behavioral_health",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/953302967",
+        "propublica_api_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/953302967.json",
+        "multi_year_990": [
+          {
+            "tax_year": 2024,
+            "tax_prd": 202406,
+            "total_revenue_usd": 102239026,
+            "total_expenses_usd": 105900159,
+            "surplus_deficit_usd": -3661133,
+            "contributions_grants_usd": 101419511,
+            "program_service_revenue_usd": 810082,
+            "officer_comp_usd": 785714,
+            "officer_comp_pct_rev": 0.77,
+            "total_assets_usd": 38884490,
+            "total_liabilities_usd": 47076088,
+            "net_assets_usd": -8191598,
+            "liab_to_asset_pct": 121.07,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F953302967_202406_990_2025051223426351.pdf"
+          },
+          {
+            "tax_year": 2023,
+            "tax_prd": 202306,
+            "total_revenue_usd": 99103124,
+            "total_expenses_usd": 102189597,
+            "surplus_deficit_usd": -3086473,
+            "contributions_grants_usd": 98174448,
+            "program_service_revenue_usd": 928615,
+            "officer_comp_usd": 612572,
+            "officer_comp_pct_rev": 0.62,
+            "total_assets_usd": 42247641,
+            "total_liabilities_usd": 46717540,
+            "net_assets_usd": -4469899,
+            "liab_to_asset_pct": 110.58,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_02_2024_prefixes_93-99%2F953302967_202306_990_2024022022297876.pdf"
+          },
+          {
+            "tax_year": 2022,
+            "tax_prd": 202206,
+            "total_revenue_usd": 95186380,
+            "total_expenses_usd": 95946933,
+            "surplus_deficit_usd": -760553,
+            "contributions_grants_usd": 93825969,
+            "program_service_revenue_usd": 1360326,
+            "officer_comp_usd": 799887,
+            "officer_comp_pct_rev": 0.84,
+            "total_assets_usd": 26073589,
+            "total_liabilities_usd": 27339922,
+            "net_assets_usd": -1266333,
+            "liab_to_asset_pct": 104.86,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F953302967_202206_990_2023060121339717.pdf"
+          },
+          {
+            "tax_year": 2021,
+            "tax_prd": 202106,
+            "total_revenue_usd": 99502261,
+            "total_expenses_usd": 99177474,
+            "surplus_deficit_usd": 324787,
+            "contributions_grants_usd": 98637104,
+            "program_service_revenue_usd": 864994,
+            "officer_comp_usd": 696049,
+            "officer_comp_pct_rev": 0.7,
+            "total_assets_usd": 30562198,
+            "total_liabilities_usd": 31032289,
+            "net_assets_usd": -470091,
+            "liab_to_asset_pct": 101.54,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2020,
+            "tax_prd": 202006,
+            "total_revenue_usd": 91461172,
+            "total_expenses_usd": 92565637,
+            "surplus_deficit_usd": -1104465,
+            "contributions_grants_usd": 90082277,
+            "program_service_revenue_usd": 1378881,
+            "officer_comp_usd": 579351,
+            "officer_comp_pct_rev": 0.63,
+            "total_assets_usd": 25108389,
+            "total_liabilities_usd": 25762148,
+            "net_assets_usd": -653759,
+            "liab_to_asset_pct": 102.6,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=04_2021_prefixes_94-95%2F953302967_202006_990_2021040617898878.pdf"
+          },
+          {
+            "tax_year": 2019,
+            "tax_prd": 201906,
+            "total_revenue_usd": 71557460,
+            "total_expenses_usd": 73805429,
+            "surplus_deficit_usd": -2247969,
+            "contributions_grants_usd": 71140104,
+            "program_service_revenue_usd": 1963917,
+            "officer_comp_usd": 586650,
+            "officer_comp_pct_rev": 0.82,
+            "total_assets_usd": 20260780,
+            "total_liabilities_usd": 19637060,
+            "net_assets_usd": 623720,
+            "liab_to_asset_pct": 96.92,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=08_2020_prefixes_95-99%2F953302967_201906_990_2020082717263970.pdf"
+          },
+          {
+            "tax_year": 2018,
+            "tax_prd": 201806,
+            "total_revenue_usd": 64185859,
+            "total_expenses_usd": 67021402,
+            "surplus_deficit_usd": -2835543,
+            "contributions_grants_usd": 62014564,
+            "program_service_revenue_usd": 1796295,
+            "officer_comp_usd": 625018,
+            "officer_comp_pct_rev": 0.97,
+            "total_assets_usd": 30540757,
+            "total_liabilities_usd": 26416553,
+            "net_assets_usd": 4124204,
+            "liab_to_asset_pct": 86.5,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=05_2019_prefixes_94-95%2F953302967_201806_990_2019050216261055.pdf"
+          }
+        ],
+        "usaspending_fy21_26": {
+          "award_count": 25,
+          "total_obligated_usd": 7222779.84,
+          "total_outlays_usd": 5551796.41,
+          "top_awards": [
+            {
+              "award_id": "CA0689L9D012512",
+              "recipient_name": "MENTAL HEALTH SYSTEMS, INC.",
+              "award_amount_usd": 490994.0,
+              "total_outlays_usd": 75291.13,
+              "awarding_agency": "Department of Housing and Urban Development",
+              "start_date": "2026-02-01",
+              "end_date": "2027-01-31",
+              "description": "PURPOSE: THE CONTINUUM OF CARE (COC) PROGRAM IS DESIGNED TO PROMOTE COMMUNITY-WIDE COMMITMENT TO THE GOAL OF ENDING HOMELESSNESS; PROVIDE FUNDING FOR EFFORTS BY"
+            },
+            {
+              "award_id": "CA0693L9D012417",
+              "recipient_name": "MENTAL HEALTH SYSTEMS, INC.",
+              "award_amount_usd": 485347.0,
+              "total_outlays_usd": 355301.57,
+              "awarding_agency": "Department of Housing and Urban Development",
+              "start_date": "2025-07-01",
+              "end_date": "2026-06-30",
+              "description": "PURPOSE: THE CONTINUUM OF CARE (COC) PROGRAM IS DESIGNED TO PROMOTE COMMUNITY-WIDE COMMITMENT TO THE GOAL OF ENDING HOMELESSNESS; PROVIDE FUNDING FOR EFFORTS BY"
+            },
+            {
+              "award_id": "CA0689L9D012411",
+              "recipient_name": "MENTAL HEALTH SYSTEMS, INC.",
+              "award_amount_usd": 467810.0,
+              "total_outlays_usd": 169441.39,
+              "awarding_agency": "Department of Housing and Urban Development",
+              "start_date": "2025-02-01",
+              "end_date": "2026-01-31",
+              "description": "PURPOSE: THE CONTINUUM OF CARE (COC) PROGRAM IS DESIGNED TO PROMOTE COMMUNITY-WIDE COMMITMENT TO THE GOAL OF ENDING HOMELESSNESS; PROVIDE FUNDING FOR EFFORTS BY"
+            },
+            {
+              "award_id": "CA0693L9D012013",
+              "recipient_name": "MENTAL HEALTH SYSTEMS, INC.",
+              "award_amount_usd": 436868.0,
+              "total_outlays_usd": 347011.55,
+              "awarding_agency": "Department of Housing and Urban Development",
+              "start_date": "2021-07-01",
+              "end_date": "2022-06-30",
+              "description": "CONTINUUM OF CARE PROGRAM"
+            },
+            {
+              "award_id": "CA0693L9D012316",
+              "recipient_name": "MENTAL HEALTH SYSTEMS, INC.",
+              "award_amount_usd": 399355.0,
+              "total_outlays_usd": 325368.83,
+              "awarding_agency": "Department of Housing and Urban Development",
+              "start_date": "2024-07-01",
+              "end_date": "2025-06-30",
+              "description": "CONTINUUM OF CARE PROGRAM"
+            }
+          ]
+        }
+      },
+      {
+        "ein": "95-2838006",
+        "ein_raw": "952838006",
+        "name": "Behavioral Health Services Inc",
+        "city": "Gardena",
+        "state": "CA",
+        "ntee_code": "F200",
+        "sector": "behavioral_health",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/952838006",
+        "propublica_api_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/952838006.json",
+        "multi_year_990": [
+          {
+            "tax_year": 2024,
+            "tax_prd": 202406,
+            "total_revenue_usd": 46190589,
+            "total_expenses_usd": 48149433,
+            "surplus_deficit_usd": -1958844,
+            "contributions_grants_usd": 3737313,
+            "program_service_revenue_usd": 42386257,
+            "officer_comp_usd": 1376813,
+            "officer_comp_pct_rev": 2.98,
+            "total_assets_usd": 42340821,
+            "total_liabilities_usd": 42217407,
+            "net_assets_usd": 123414,
+            "liab_to_asset_pct": 99.71,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F952838006_202406_990_2026012323876348.pdf"
+          },
+          {
+            "tax_year": 2023,
+            "tax_prd": 202306,
+            "total_revenue_usd": 41142930,
+            "total_expenses_usd": 44664362,
+            "surplus_deficit_usd": -3521432,
+            "contributions_grants_usd": 3743817,
+            "program_service_revenue_usd": 37135898,
+            "officer_comp_usd": 543945,
+            "officer_comp_pct_rev": 1.32,
+            "total_assets_usd": 34685129,
+            "total_liabilities_usd": 32468166,
+            "net_assets_usd": 2216963,
+            "liab_to_asset_pct": 93.61,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2022,
+            "tax_prd": 202206,
+            "total_revenue_usd": 34303416,
+            "total_expenses_usd": 38664101,
+            "surplus_deficit_usd": -4360685,
+            "contributions_grants_usd": 7369,
+            "program_service_revenue_usd": 34080509,
+            "officer_comp_usd": 315461,
+            "officer_comp_pct_rev": 0.92,
+            "total_assets_usd": 33009285,
+            "total_liabilities_usd": 30058772,
+            "net_assets_usd": 2950513,
+            "liab_to_asset_pct": 91.06,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2021,
+            "tax_prd": 202106,
+            "total_revenue_usd": 37102073,
+            "total_expenses_usd": 37032111,
+            "surplus_deficit_usd": 69962,
+            "contributions_grants_usd": 1016260,
+            "program_service_revenue_usd": 34997657,
+            "officer_comp_usd": 1245018,
+            "officer_comp_pct_rev": 3.36,
+            "total_assets_usd": 30001264,
+            "total_liabilities_usd": 20945171,
+            "net_assets_usd": 9056093,
+            "liab_to_asset_pct": 69.81,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2020,
+            "tax_prd": 202006,
+            "total_revenue_usd": 37844126,
+            "total_expenses_usd": 36385241,
+            "surplus_deficit_usd": 1458885,
+            "contributions_grants_usd": 2096597,
+            "program_service_revenue_usd": 35753716,
+            "officer_comp_usd": 1115190,
+            "officer_comp_pct_rev": 2.95,
+            "total_assets_usd": 42284241,
+            "total_liabilities_usd": 34290935,
+            "net_assets_usd": 7993306,
+            "liab_to_asset_pct": 81.1,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2019,
+            "tax_prd": 201906,
+            "total_revenue_usd": 29753625,
+            "total_expenses_usd": 30754509,
+            "surplus_deficit_usd": -1000884,
+            "contributions_grants_usd": 28625145,
+            "program_service_revenue_usd": 839863,
+            "officer_comp_usd": 940516,
+            "officer_comp_pct_rev": 3.16,
+            "total_assets_usd": 30745310,
+            "total_liabilities_usd": 23887423,
+            "net_assets_usd": 6857887,
+            "liab_to_asset_pct": 77.69,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=02_2021_prefixes_95-99%2F952838006_201906_990_2021022417749620.pdf"
+          },
+          {
+            "tax_year": 2018,
+            "tax_prd": 201806,
+            "total_revenue_usd": 25319678,
+            "total_expenses_usd": 27376063,
+            "surplus_deficit_usd": -2056385,
+            "contributions_grants_usd": 24423807,
+            "program_service_revenue_usd": 906256,
+            "officer_comp_usd": 231800,
+            "officer_comp_pct_rev": 0.92,
+            "total_assets_usd": 25449351,
+            "total_liabilities_usd": 17827595,
+            "net_assets_usd": 7621756,
+            "liab_to_asset_pct": 70.05,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=12_2019_prefixes_94-99%2F952838006_201806_990_2019120916937021.pdf"
+          }
+        ],
+        "usaspending_fy21_26": {
+          "award_count": 9,
+          "total_obligated_usd": 9325042.0,
+          "total_outlays_usd": 7244215.0,
+          "top_awards": [
+            {
+              "award_id": "H79SM085283",
+              "recipient_name": "BEHAVIORAL HEALTH SERVICES, INC.",
+              "award_amount_usd": 3591444.0,
+              "total_outlays_usd": 3591444.0,
+              "awarding_agency": "Department of Health and Human Services",
+              "start_date": "2021-08-31",
+              "end_date": "2023-08-30",
+              "description": "BHS CCBHC - BEHAVIORAL HEALTH SERVICES, INC. WILL EXPAND SERVICES IN THE CREATION OF A CCBHC IN GARDENA, CALIFORNIA SERVING THE BEHAVIORAL AND MEDICAL HEALTH NE"
+            },
+            {
+              "award_id": "H79TI080707",
+              "recipient_name": "BEHAVIORAL HEALTH SERVICES, INC.",
+              "award_amount_usd": 2551250.0,
+              "total_outlays_usd": 1181250.0,
+              "awarding_agency": "Department of Health and Human Services",
+              "start_date": "2018-09-30",
+              "end_date": "2023-09-29",
+              "description": "ALCOHOL AND DRUG ADVOCACY FOR MEN (THE ADAM PROJECT)"
+            },
+            {
+              "award_id": "H8F41148",
+              "recipient_name": "BEHAVIORAL HEALTH SERVICES, INC.",
+              "award_amount_usd": 1450750.0,
+              "total_outlays_usd": 1450750.0,
+              "awarding_agency": "Department of Health and Human Services",
+              "start_date": "2021-04-01",
+              "end_date": "2023-03-31",
+              "description": "AMERICAN RESCUE PLAN ACT FUNDING FOR HEALTH CENTERS"
+            },
+            {
+              "award_id": "H79SP021729",
+              "recipient_name": "BEHAVIORAL HEALTH SERVICES, INC.",
+              "award_amount_usd": 756696.0,
+              "total_outlays_usd": 45869.0,
+              "awarding_agency": "Department of Health and Human Services",
+              "start_date": "2017-09-30",
+              "end_date": "2021-09-29",
+              "description": "TEACH PROJECT (TESTING, EDUCATION AND ACCESS TO COMMUNITY HEALTH)"
+            },
+            {
+              "award_id": "H8D35720",
+              "recipient_name": "BEHAVIORAL HEALTH SERVICES, INC.",
+              "award_amount_usd": 567395.0,
+              "total_outlays_usd": 567395.0,
+              "awarding_agency": "Department of Health and Human Services",
+              "start_date": "2020-04-01",
+              "end_date": "2021-03-31",
+              "description": "HEALTH CENTER CORONAVIRUS AID, RELIEF, AND ECONOMIC SECURITY (CARES) ACT FUNDING"
+            }
+          ]
+        }
+      },
+      {
+        "ein": "94-6129071",
+        "ein_raw": "946129071",
+        "name": "Healthright 360",
+        "city": "San Francisco",
+        "state": "CA",
+        "ntee_code": null,
+        "sector": "behavioral_health",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/946129071",
+        "propublica_api_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/946129071.json",
+        "multi_year_990": [
+          {
+            "tax_year": 2024,
+            "tax_prd": 202406,
+            "total_revenue_usd": 172307053,
+            "total_expenses_usd": 170067636,
+            "surplus_deficit_usd": 2239417,
+            "contributions_grants_usd": 160681797,
+            "program_service_revenue_usd": 11029883,
+            "officer_comp_usd": 1951760,
+            "officer_comp_pct_rev": 1.13,
+            "total_assets_usd": 151571257,
+            "total_liabilities_usd": 125316162,
+            "net_assets_usd": 26255095,
+            "liab_to_asset_pct": 82.68,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F946129071_202406_990_2025122923825679.pdf"
+          },
+          {
+            "tax_year": 2023,
+            "tax_prd": 202306,
+            "total_revenue_usd": 147317593,
+            "total_expenses_usd": 152823692,
+            "surplus_deficit_usd": -5506099,
+            "contributions_grants_usd": 137734066,
+            "program_service_revenue_usd": 7737199,
+            "officer_comp_usd": 1227377,
+            "officer_comp_pct_rev": 0.83,
+            "total_assets_usd": 140761267,
+            "total_liabilities_usd": 116745589,
+            "net_assets_usd": 24015678,
+            "liab_to_asset_pct": 82.94,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2022,
+            "tax_prd": 202206,
+            "total_revenue_usd": 145840992,
+            "total_expenses_usd": 145646363,
+            "surplus_deficit_usd": 194629,
+            "contributions_grants_usd": 134901980,
+            "program_service_revenue_usd": 10075250,
+            "officer_comp_usd": 1357928,
+            "officer_comp_pct_rev": 0.93,
+            "total_assets_usd": 138890733,
+            "total_liabilities_usd": 109368956,
+            "net_assets_usd": 29521777,
+            "liab_to_asset_pct": 78.74,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F946129071_202206_990_2023060921422054.pdf"
+          },
+          {
+            "tax_year": 2021,
+            "tax_prd": 202106,
+            "total_revenue_usd": 150481508,
+            "total_expenses_usd": 149223135,
+            "surplus_deficit_usd": 1258373,
+            "contributions_grants_usd": 137684151,
+            "program_service_revenue_usd": 11992492,
+            "officer_comp_usd": 1265104,
+            "officer_comp_pct_rev": 0.84,
+            "total_assets_usd": 142767180,
+            "total_liabilities_usd": 113440032,
+            "net_assets_usd": 29327148,
+            "liab_to_asset_pct": 79.46,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_07_2022_prefixes_94-99%2F946129071_202106_990_2022071120206608.pdf"
+          },
+          {
+            "tax_year": 2020,
+            "tax_prd": 202006,
+            "total_revenue_usd": 150425649,
+            "total_expenses_usd": 149541090,
+            "surplus_deficit_usd": 884559,
+            "contributions_grants_usd": 146086559,
+            "program_service_revenue_usd": 3762048,
+            "officer_comp_usd": 1273876,
+            "officer_comp_pct_rev": 0.85,
+            "total_assets_usd": 144893742,
+            "total_liabilities_usd": 114152049,
+            "net_assets_usd": 30741693,
+            "liab_to_asset_pct": 78.78,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=05_2021_prefixes_94-95%2F946129071_202006_990_2021052618202756.pdf"
+          },
+          {
+            "tax_year": 2019,
+            "tax_prd": 201906,
+            "total_revenue_usd": 144275651,
+            "total_expenses_usd": 142421044,
+            "surplus_deficit_usd": 1854607,
+            "contributions_grants_usd": 135290077,
+            "program_service_revenue_usd": 6356262,
+            "officer_comp_usd": 751697,
+            "officer_comp_pct_rev": 0.52,
+            "total_assets_usd": 126281533,
+            "total_liabilities_usd": 94378456,
+            "net_assets_usd": 31903077,
+            "liab_to_asset_pct": 74.74,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=02_2021_prefixes_92-95%2F946129071_201906_990_2021020917697736.pdf"
+          },
+          {
+            "tax_year": 2018,
+            "tax_prd": 201806,
+            "total_revenue_usd": 136706149,
+            "total_expenses_usd": 136911014,
+            "surplus_deficit_usd": -204865,
+            "contributions_grants_usd": 124883901,
+            "program_service_revenue_usd": 10149021,
+            "officer_comp_usd": 567094,
+            "officer_comp_pct_rev": 0.41,
+            "total_assets_usd": 123710413,
+            "total_liabilities_usd": 93657366,
+            "net_assets_usd": 30053047,
+            "liab_to_asset_pct": 75.71,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=07_2019_prefixes_88-95%2F946129071_201806_990_2019070516465458.pdf"
+          }
+        ],
+        "usaspending_fy21_26": {
+          "award_count": 14,
+          "total_obligated_usd": 6375549.22,
+          "total_outlays_usd": 5596808.58,
+          "top_awards": [
+            {
+              "award_id": "CE252813",
+              "recipient_name": "HEALTHRIGHT 360",
+              "award_amount_usd": 2500000.0,
+              "total_outlays_usd": 2500000.0,
+              "awarding_agency": "Department of Health and Human Services",
+              "start_date": "2023-09-30",
+              "end_date": "2026-09-29",
+              "description": "CONGRESSIONALLY DIRECTED SPENDING FOR CONSTRUCTION PROJECTS - ADDRESS: 1563 MISSION STREET, SAN FRANCISCO CA 94103 PROJECT DIRECTOR NAME: TONY DUONG, CFO CONTAC"
+            },
+            {
+              "award_id": "H79SM083280",
+              "recipient_name": "HEALTHRIGHT 360",
+              "award_amount_usd": 1310132.67,
+              "total_outlays_usd": 1310132.67,
+              "awarding_agency": "Department of Health and Human Services",
+              "start_date": "2020-05-01",
+              "end_date": "2023-04-30",
+              "description": "CCBHC EXPANSION IN POMONA"
+            },
+            {
+              "award_id": "L2C42389",
+              "recipient_name": "HEALTHRIGHT 360",
+              "award_amount_usd": 954695.36,
+              "total_outlays_usd": 954695.36,
+              "awarding_agency": "Department of Health and Human Services",
+              "start_date": "2021-07-01",
+              "end_date": "2023-06-30",
+              "description": "AMERICAN RESCUE PLAN ACT FUNDING FOR LOOK-ALIKES"
+            },
+            {
+              "award_id": "H79TI081461",
+              "recipient_name": "HEALTHRIGHT 360",
+              "award_amount_usd": 843161.17,
+              "total_outlays_usd": 200385.37,
+              "awarding_agency": "Department of Health and Human Services",
+              "start_date": "2019-02-28",
+              "end_date": "2022-02-27",
+              "description": "HOMELESS OUTREACH FOR MAT EXPANSION (HOME)"
+            },
+            {
+              "award_id": "UD731610",
+              "recipient_name": "HEALTHRIGHT 360",
+              "award_amount_usd": 491159.71,
+              "total_outlays_usd": 0.0,
+              "awarding_agency": "Department of Health and Human Services",
+              "start_date": "2017-11-01",
+              "end_date": "2020-09-29",
+              "description": "NURSE EDUCATION, PRACTICE, QUALITY, AND RETENTION - INTERPROFESSIONAL COLLBORATIVE PRACTICE"
+            }
+          ]
+        }
+      },
+      {
+        "ein": "94-1606519",
+        "ein_raw": "941606519",
+        "name": "Fresno County Economic Opportunities Commission",
+        "city": "Fresno",
+        "state": "CA",
+        "ntee_code": "P200",
+        "sector": "workforce_econ_dev",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/941606519",
+        "propublica_api_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/941606519.json",
+        "multi_year_990": [
+          {
+            "tax_year": 2024,
+            "tax_prd": 202412,
+            "total_revenue_usd": 158886554,
+            "total_expenses_usd": 159865856,
+            "surplus_deficit_usd": -979302,
+            "contributions_grants_usd": 137700607,
+            "program_service_revenue_usd": 13050457,
+            "officer_comp_usd": 665086,
+            "officer_comp_pct_rev": 0.42,
+            "total_assets_usd": 40209042,
+            "total_liabilities_usd": 30310023,
+            "net_assets_usd": 9899019,
+            "liab_to_asset_pct": 75.38,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F941606519_202412_990_2026021923947425.pdf"
+          },
+          {
+            "tax_year": 2023,
+            "tax_prd": 202312,
+            "total_revenue_usd": 155640692,
+            "total_expenses_usd": 158602119,
+            "surplus_deficit_usd": -2961427,
+            "contributions_grants_usd": 145591158,
+            "program_service_revenue_usd": 6342417,
+            "officer_comp_usd": 632494,
+            "officer_comp_pct_rev": 0.41,
+            "total_assets_usd": 48247361,
+            "total_liabilities_usd": 37369040,
+            "net_assets_usd": 10878321,
+            "liab_to_asset_pct": 77.45,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F941606519_202312_990_2025021923104877.pdf"
+          },
+          {
+            "tax_year": 2022,
+            "tax_prd": 202212,
+            "total_revenue_usd": 133989101,
+            "total_expenses_usd": 135566408,
+            "surplus_deficit_usd": -1577307,
+            "contributions_grants_usd": 115130183,
+            "program_service_revenue_usd": 14290036,
+            "officer_comp_usd": 603303,
+            "officer_comp_pct_rev": 0.45,
+            "total_assets_usd": 48216656,
+            "total_liabilities_usd": 34375783,
+            "net_assets_usd": 13840873,
+            "liab_to_asset_pct": 71.29,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_02_2024_prefixes_93-99%2F941606519_202212_990_2024022022298395.pdf"
+          },
+          {
+            "tax_year": 2021,
+            "tax_prd": 202112,
+            "total_revenue_usd": 115983095,
+            "total_expenses_usd": 125375884,
+            "surplus_deficit_usd": -9392789,
+            "contributions_grants_usd": 91926664,
+            "program_service_revenue_usd": 17917320,
+            "officer_comp_usd": 405511,
+            "officer_comp_pct_rev": 0.35,
+            "total_assets_usd": 37375131,
+            "total_liabilities_usd": 20481002,
+            "net_assets_usd": 16894129,
+            "liab_to_asset_pct": 54.8,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_05_2023_prefixes_94-95%2F941606519_202112_990_2023050921189435.pdf"
+          },
+          {
+            "tax_year": 2020,
+            "tax_prd": 202012,
+            "total_revenue_usd": 119547946,
+            "total_expenses_usd": 119264594,
+            "surplus_deficit_usd": 283352,
+            "contributions_grants_usd": 96884642,
+            "program_service_revenue_usd": 16578766,
+            "officer_comp_usd": 647217,
+            "officer_comp_pct_rev": 0.54,
+            "total_assets_usd": 40019040,
+            "total_liabilities_usd": 19475063,
+            "net_assets_usd": 20543977,
+            "liab_to_asset_pct": 48.66,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2019,
+            "tax_prd": 201912,
+            "total_revenue_usd": 108008352,
+            "total_expenses_usd": 109095095,
+            "surplus_deficit_usd": -1086743,
+            "contributions_grants_usd": 96287501,
+            "program_service_revenue_usd": 11603810,
+            "officer_comp_usd": 194762,
+            "officer_comp_pct_rev": 0.18,
+            "total_assets_usd": 33674532,
+            "total_liabilities_usd": 13413907,
+            "net_assets_usd": 20260625,
+            "liab_to_asset_pct": 39.83,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=02_2021_prefixes_92-95%2F941606519_201912_990_2021022417751552.pdf"
+          },
+          {
+            "tax_year": 2018,
+            "tax_prd": 201812,
+            "total_revenue_usd": 108756460,
+            "total_expenses_usd": 109045345,
+            "surplus_deficit_usd": -288885,
+            "contributions_grants_usd": 95434103,
+            "program_service_revenue_usd": 13197160,
+            "officer_comp_usd": 189441,
+            "officer_comp_pct_rev": 0.17,
+            "total_assets_usd": 34564547,
+            "total_liabilities_usd": 13249319,
+            "net_assets_usd": 21315228,
+            "liab_to_asset_pct": 38.33,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=01_2020_prefixes_93-94%2F941606519_201812_990_2020010316995697.pdf"
+          }
+        ],
+        "usaspending_fy21_26": {
+          "award_count": 23,
+          "total_obligated_usd": 225092838.44,
+          "total_outlays_usd": 12910958.85,
+          "top_awards": [
+            {
+              "award_id": "09CH010290",
+              "recipient_name": "FRESNO COUNTY ECONOMIC OPPORTUNITIES COMMISSION",
+              "award_amount_usd": 205299706.26,
+              "total_outlays_usd": 3772681.04,
+              "awarding_agency": "Department of Health and Human Services",
+              "start_date": "2016-01-01",
+              "end_date": "2021-12-30",
+              "description": "HEAD START AND EARLY HEAD START 2017 REFUNDING BUDGET"
+            },
+            {
+              "award_id": "90FK0027",
+              "recipient_name": "FRESNO COUNTY ECONOMIC OPPORTUNITIES COMMISSION",
+              "award_amount_usd": 2848067.89,
+              "total_outlays_usd": 0.0,
+              "awarding_agency": "Department of Health and Human Services",
+              "start_date": "2011-09-30",
+              "end_date": "2015-09-29",
+              "description": "PROVING OUR PARENTING SKILLS PATHWAY TO RESPONSIBLE FATHERHOOD"
+            },
+            {
+              "award_id": "15PBJA23GG05185CVIP",
+              "recipient_name": "FRESNO COUNTY ECONOMIC OPPORTUNITIES COMMISSION",
+              "award_amount_usd": 2000000.0,
+              "total_outlays_usd": 908855.63,
+              "awarding_agency": "Department of Justice",
+              "start_date": "2023-10-01",
+              "end_date": "2026-09-30",
+              "description": "FRESNO ECONOMIC OPPORTUNITIES COMMISSION ADVANCE PEACE (ADVANCE PEACE FRESNO) PROPOSES TO IMPLEMENT THE COMMUNITY BASED VIOLENCE INTERVENTION AND PREVENTION INI"
+            },
+            {
+              "award_id": "23A60YB000017",
+              "recipient_name": "FRESNO COUNTY ECONOMIC OPPORTUNITIES COMMISSION",
+              "award_amount_usd": 1500000.0,
+              "total_outlays_usd": 1495324.28,
+              "awarding_agency": "Department of Labor",
+              "start_date": "2023-06-01",
+              "end_date": "2026-09-30",
+              "description": "APPLICANT NAME: FRESNO COUNTY ECONOMIC OPPORTUNITIES COMMISSIONPROJECT TITLE: YOUTHBUILD FRESNOPROJECT SUMMARY: FRESNO EOC LCC YOUTHBUILD FRESNO (YB) REQUESTS  "
+            },
+            {
+              "award_id": "YB343151960A6",
+              "recipient_name": "FRESNO COUNTY ECONOMIC OPPORTUNITIES COMMISSION",
+              "award_amount_usd": 1340044.16,
+              "total_outlays_usd": 350833.49,
+              "awarding_agency": "Department of Labor",
+              "start_date": "2020-01-01",
+              "end_date": "2024-04-30",
+              "description": "YOUTH BUILD"
+            }
+          ]
+        }
+      },
+      {
+        "ein": "33-0660504",
+        "ein_raw": "330660504",
+        "name": "San Diego Workforce Partnership Inc",
+        "city": "San Diego",
+        "state": "CA",
+        "ntee_code": "J20",
+        "sector": "workforce_econ_dev",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/330660504",
+        "propublica_api_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/330660504.json",
+        "multi_year_990": [
+          {
+            "tax_year": 2024,
+            "tax_prd": 202406,
+            "total_revenue_usd": 35418514,
+            "total_expenses_usd": 35668470,
+            "surplus_deficit_usd": -249956,
+            "contributions_grants_usd": 35418514,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 1738500,
+            "officer_comp_pct_rev": 4.91,
+            "total_assets_usd": 27368588,
+            "total_liabilities_usd": 24918111,
+            "net_assets_usd": 2450477,
+            "liab_to_asset_pct": 91.05,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F330660504_202406_990_2025122923829288.pdf"
+          },
+          {
+            "tax_year": 2023,
+            "tax_prd": 202306,
+            "total_revenue_usd": 33586977,
+            "total_expenses_usd": 33066012,
+            "surplus_deficit_usd": 520965,
+            "contributions_grants_usd": 33663156,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 1597911,
+            "officer_comp_pct_rev": 4.76,
+            "total_assets_usd": 23517954,
+            "total_liabilities_usd": 20817521,
+            "net_assets_usd": 2700433,
+            "liab_to_asset_pct": 88.52,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2022,
+            "tax_prd": 202206,
+            "total_revenue_usd": 29452105,
+            "total_expenses_usd": 28259914,
+            "surplus_deficit_usd": 1192191,
+            "contributions_grants_usd": 29452105,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 1565721,
+            "officer_comp_pct_rev": 5.32,
+            "total_assets_usd": 16862619,
+            "total_liabilities_usd": 14683151,
+            "net_assets_usd": 2179468,
+            "liab_to_asset_pct": 87.08,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F330660504_202206_990_2023060721399959.pdf"
+          },
+          {
+            "tax_year": 2021,
+            "tax_prd": 202106,
+            "total_revenue_usd": 27546774,
+            "total_expenses_usd": 27250117,
+            "surplus_deficit_usd": 296657,
+            "contributions_grants_usd": 27546774,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 1151739,
+            "officer_comp_pct_rev": 4.18,
+            "total_assets_usd": 11460026,
+            "total_liabilities_usd": 10481605,
+            "net_assets_usd": 978421,
+            "liab_to_asset_pct": 91.46,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2020,
+            "tax_prd": 202006,
+            "total_revenue_usd": 27203614,
+            "total_expenses_usd": 27047209,
+            "surplus_deficit_usd": 156405,
+            "contributions_grants_usd": 27203614,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 913537,
+            "officer_comp_pct_rev": 3.36,
+            "total_assets_usd": 9360443,
+            "total_liabilities_usd": 8678679,
+            "net_assets_usd": 681764,
+            "liab_to_asset_pct": 92.72,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=05_2021_prefixes_31-34%2F330660504_202006_990_2021052018152147.pdf"
+          },
+          {
+            "tax_year": 2019,
+            "tax_prd": 201906,
+            "total_revenue_usd": 28113190,
+            "total_expenses_usd": 28177150,
+            "surplus_deficit_usd": -63960,
+            "contributions_grants_usd": 28142330,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 940746,
+            "officer_comp_pct_rev": 3.35,
+            "total_assets_usd": 8687883,
+            "total_liabilities_usd": 8162524,
+            "net_assets_usd": 525359,
+            "liab_to_asset_pct": 93.95,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=09_2020_prefixes_32-35%2F330660504_201906_990_2020091017289814.pdf"
+          },
+          {
+            "tax_year": 2018,
+            "tax_prd": 201806,
+            "total_revenue_usd": 28781917,
+            "total_expenses_usd": 28812353,
+            "surplus_deficit_usd": -30436,
+            "contributions_grants_usd": 28781917,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 878439,
+            "officer_comp_pct_rev": 3.05,
+            "total_assets_usd": 6703880,
+            "total_liabilities_usd": 6114561,
+            "net_assets_usd": 589319,
+            "liab_to_asset_pct": 91.21,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=08_2019_prefixes_31-35%2F330660504_201806_990_2019080916556577.pdf"
+          }
+        ],
+        "usaspending_fy21_26": {
+          "award_count": 3,
+          "total_obligated_usd": 2646916.59,
+          "total_outlays_usd": 771917.62,
+          "top_awards": [
+            {
+              "award_id": "DW370182160A6",
+              "recipient_name": "SAN DIEGO WORKFORCE PARTNERSHIP INC",
+              "award_amount_usd": 1647096.59,
+              "total_outlays_usd": 523518.93,
+              "awarding_agency": "Department of Labor",
+              "start_date": "2021-09-24",
+              "end_date": "2024-09-23",
+              "description": "DISLOCATED WORKER GRANTS"
+            },
+            {
+              "award_id": "24A60CP000228",
+              "recipient_name": "SAN DIEGO WORKFORCE PARTNERSHIP INC",
+              "award_amount_usd": 800000.0,
+              "total_outlays_usd": 248398.69,
+              "awarding_agency": "Department of Labor",
+              "start_date": "2024-05-01",
+              "end_date": "2026-04-30",
+              "description": "SEE NOTICE OF AWARD, ATTACHMENT 1 - TERMS AND CONDITIONS, ATTACHMENT D, STATEMENT OF WORK, ABSTRACT."
+            },
+            {
+              "award_id": "70NANB24H041",
+              "recipient_name": "SAN DIEGO WORKFORCE PARTNERSHIP INC",
+              "award_amount_usd": 199820.0,
+              "total_outlays_usd": 0.0,
+              "awarding_agency": "Department of Commerce",
+              "start_date": "2024-04-01",
+              "end_date": "2027-03-31",
+              "description": "COOPERATIVE AGREEMENT FOR THE CYBERHIRE SAN DIEGO (WITH SAN DIEGO WORKFORCE PARTNERSHIP):PURPOSE: CYBERHIRE ALIGNS TALENT SUPPLY CHAINS WITH DYNAMIC BUSINESS NE"
+            }
+          ]
+        }
+      },
+      {
+        "ein": "47-3486630",
+        "ein_raw": "473486630",
+        "name": "Alianza Nacional De Campesinas Inc",
+        "city": "Oxnard",
+        "state": "CA",
+        "ntee_code": "P84",
+        "sector": "farmworker_relief_conduit",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/473486630",
+        "propublica_api_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/473486630.json",
+        "multi_year_990": [
+          {
+            "tax_year": 2024,
+            "tax_prd": 202412,
+            "total_revenue_usd": 22580011,
+            "total_expenses_usd": 22979051,
+            "surplus_deficit_usd": -399040,
+            "contributions_grants_usd": 22489226,
+            "program_service_revenue_usd": 33937,
+            "officer_comp_usd": 155423,
+            "officer_comp_pct_rev": 0.69,
+            "total_assets_usd": 7839690,
+            "total_liabilities_usd": 6190898,
+            "net_assets_usd": 1648792,
+            "liab_to_asset_pct": 78.97,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F473486630_202412_990_2026020223891913.pdf"
+          },
+          {
+            "tax_year": 2023,
+            "tax_prd": 202312,
+            "total_revenue_usd": 11141757,
+            "total_expenses_usd": 11641605,
+            "surplus_deficit_usd": -499848,
+            "contributions_grants_usd": 11095802,
+            "program_service_revenue_usd": 42428,
+            "officer_comp_usd": 150000,
+            "officer_comp_pct_rev": 1.35,
+            "total_assets_usd": 6374578,
+            "total_liabilities_usd": 4326746,
+            "net_assets_usd": 2047832,
+            "liab_to_asset_pct": 67.88,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F473486630_202312_990_2025021023082339.pdf"
+          },
+          {
+            "tax_year": 2022,
+            "tax_prd": 202212,
+            "total_revenue_usd": 3837371,
+            "total_expenses_usd": 2299969,
+            "surplus_deficit_usd": 1537402,
+            "contributions_grants_usd": 3813535,
+            "program_service_revenue_usd": 5875,
+            "officer_comp_usd": 98108,
+            "officer_comp_pct_rev": 2.56,
+            "total_assets_usd": 6570987,
+            "total_liabilities_usd": 4023307,
+            "net_assets_usd": 2547680,
+            "liab_to_asset_pct": 61.23,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_11_2023_prefixes_47-51%2F473486630_202212_990_2023112021977188.pdf"
+          },
+          {
+            "tax_year": 2021,
+            "tax_prd": 202112,
+            "total_revenue_usd": 8642187,
+            "total_expenses_usd": 8216289,
+            "surplus_deficit_usd": 425898,
+            "contributions_grants_usd": 8620578,
+            "program_service_revenue_usd": 20600,
+            "officer_comp_usd": 165782,
+            "officer_comp_pct_rev": 1.92,
+            "total_assets_usd": 1552318,
+            "total_liabilities_usd": 542040,
+            "net_assets_usd": 1010278,
+            "liab_to_asset_pct": 34.92,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F473486630_202112_990_2023013020843828.pdf"
+          },
+          {
+            "tax_year": 2020,
+            "tax_prd": 202012,
+            "total_revenue_usd": 558129,
+            "total_expenses_usd": 1019458,
+            "surplus_deficit_usd": -461329,
+            "contributions_grants_usd": 523313,
+            "program_service_revenue_usd": 10675,
+            "officer_comp_usd": 102725,
+            "officer_comp_pct_rev": 18.41,
+            "total_assets_usd": 615797,
+            "total_liabilities_usd": 31382,
+            "net_assets_usd": 584415,
+            "liab_to_asset_pct": 5.1,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2019,
+            "tax_prd": 201912,
+            "total_revenue_usd": 79962,
+            "total_expenses_usd": 790423,
+            "surplus_deficit_usd": -710461,
+            "contributions_grants_usd": 66382,
+            "program_service_revenue_usd": 13580,
+            "officer_comp_usd": 153872,
+            "officer_comp_pct_rev": 192.43,
+            "total_assets_usd": 1110818,
+            "total_liabilities_usd": 65074,
+            "net_assets_usd": 1045744,
+            "liab_to_asset_pct": 5.86,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=11_2020_prefixes_45-52%2F473486630_201912_990_2020112517458748.pdf"
+          },
+          {
+            "tax_year": 2018,
+            "tax_prd": 201812,
+            "total_revenue_usd": 1012542,
+            "total_expenses_usd": 258271,
+            "surplus_deficit_usd": 754271,
+            "contributions_grants_usd": 992003,
+            "program_service_revenue_usd": 20539,
+            "officer_comp_usd": 80172,
+            "officer_comp_pct_rev": 7.92,
+            "total_assets_usd": 776213,
+            "total_liabilities_usd": 20008,
+            "net_assets_usd": 756205,
+            "liab_to_asset_pct": 2.58,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=01_2020_prefixes_47-47%2F473486630_201812_990_2020013117093987.pdf"
+          }
+        ],
+        "usaspending_fy21_26": {
+          "award_count": 5,
+          "total_obligated_usd": 105334697.0,
+          "total_outlays_usd": 48718544.41,
+          "top_awards": [
+            {
+              "award_id": "AM22FFWCA0015",
+              "recipient_name": "ALIANZA NACIONAL DE CAMPESINAS INC",
+              "award_amount_usd": 96494150.0,
+              "total_outlays_usd": 35976070.72,
+              "awarding_agency": "Department of Agriculture",
+              "start_date": "2022-10-04",
+              "end_date": "2024-10-04",
+              "description": "THE PURPOSE OF THE PROPOSED PROJECT NATIONAL ALIANZA RELIEF SUPPORT FOR VULNERABLE ESSENTIALWORKERS IS TO DELIVER RELIEF IN THE FORM OF 600 FLAT RATE PAYMENTS T"
+            },
+            {
+              "award_id": "U3S42196",
+              "recipient_name": "ALIANZA NACIONAL DE CAMPESINAS INC",
+              "award_amount_usd": 8105547.0,
+              "total_outlays_usd": 8105547.0,
+              "awarding_agency": "Department of Health and Human Services",
+              "start_date": "2021-06-01",
+              "end_date": "2022-05-31",
+              "description": "COMMUNITY-BASED WORKFORCE TO INCREASE COVID-19 VACCINATIONS IN UNDERSERVED COMMUNITIES"
+            },
+            {
+              "award_id": "15JOVW23GG02608SASP",
+              "recipient_name": "ALIANZA NACIONAL DE CAMPESINAS INC",
+              "award_amount_usd": 385000.0,
+              "total_outlays_usd": 338314.18,
+              "awarding_agency": "Department of Justice",
+              "start_date": "2023-10-01",
+              "end_date": "2026-09-30",
+              "description": "THE SEXUAL ASSAULT SERVICES CULTURALLY SPECIFIC PROGRAM (SAS CULTURALLY SPECIFIC PROGRAM) WAS CREATED BY THE VIOLENCE AGAINST WOMEN AND DEPARTMENT OF JUSTICE RE"
+            },
+            {
+              "award_id": "24760WW000018",
+              "recipient_name": "ALIANZA NACIONAL DE CAMPESINAS INC",
+              "award_amount_usd": 350000.0,
+              "total_outlays_usd": 174781.65,
+              "awarding_agency": "Department of Labor",
+              "start_date": "2024-09-30",
+              "end_date": "2025-05-06",
+              "description": "APPLICANTS NAME: ALIANZA NACIONAL DE CAMPESINAS, INC. PURPOSE OF THE PROJECT: TO ASSIST AND SUPPORT IMMIGRANT AND MIGRANT FARMWORKER WOMEN TO PREVENT AND COMBAT"
+            },
+            {
+              "award_id": "AM24OA000000C002",
+              "recipient_name": "ALIANZA NACIONAL DE CAMPESINAS INC",
+              "award_amount_usd": 0.0,
+              "total_outlays_usd": 4123830.86,
+              "awarding_agency": "Department of Agriculture",
+              "start_date": "2023-12-15",
+              "end_date": "2026-04-20",
+              "description": "FUNDING OPPORTUNITY NUMBER: USDA-FSA-OA-FLSP-G-23-0001. SUPPORT THE FARM LABOR STABILIZATION AND PROTECTION (FLSP) GOAL OF IMPROVING WORKING CONDITIONS ON FARMS"
+            }
+          ]
+        }
+      },
+      {
+        "ein": "95-2703575",
+        "ein_raw": "952703575",
+        "name": "Ufw Foundation",
+        "city": "Los Angeles",
+        "state": "CA",
+        "ntee_code": null,
+        "sector": "farmworker_relief_conduit",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/952703575",
+        "propublica_api_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/952703575.json",
+        "multi_year_990": [
+          {
+            "tax_year": 2024,
+            "tax_prd": 202412,
+            "total_revenue_usd": 50144431,
+            "total_expenses_usd": 47943410,
+            "surplus_deficit_usd": 2201021,
+            "contributions_grants_usd": 50044445,
+            "program_service_revenue_usd": 11050,
+            "officer_comp_usd": 1058767,
+            "officer_comp_pct_rev": 2.11,
+            "total_assets_usd": 15076639,
+            "total_liabilities_usd": 3003980,
+            "net_assets_usd": 12072659,
+            "liab_to_asset_pct": 19.92,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F952703575_202412_990_2026021923948791.pdf"
+          },
+          {
+            "tax_year": 2023,
+            "tax_prd": 202312,
+            "total_revenue_usd": 68377263,
+            "total_expenses_usd": 65160631,
+            "surplus_deficit_usd": 3216632,
+            "contributions_grants_usd": 68337418,
+            "program_service_revenue_usd": 17795,
+            "officer_comp_usd": 818468,
+            "officer_comp_pct_rev": 1.2,
+            "total_assets_usd": 13676940,
+            "total_liabilities_usd": 3802832,
+            "net_assets_usd": 9874108,
+            "liab_to_asset_pct": 27.8,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F952703575_202312_990_2025022823134526.pdf"
+          },
+          {
+            "tax_year": 2022,
+            "tax_prd": 202212,
+            "total_revenue_usd": 13768795,
+            "total_expenses_usd": 12955587,
+            "surplus_deficit_usd": 813208,
+            "contributions_grants_usd": 13523242,
+            "program_service_revenue_usd": 239434,
+            "officer_comp_usd": 694478,
+            "officer_comp_pct_rev": 5.04,
+            "total_assets_usd": 8837921,
+            "total_liabilities_usd": 2181011,
+            "net_assets_usd": 6656910,
+            "liab_to_asset_pct": 24.68,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_01_2024_prefixes_94-95%2F952703575_202212_990_2024010922202038.pdf"
+          },
+          {
+            "tax_year": 2021,
+            "tax_prd": 202112,
+            "total_revenue_usd": 14069050,
+            "total_expenses_usd": 17371746,
+            "surplus_deficit_usd": -3302696,
+            "contributions_grants_usd": 13884997,
+            "program_service_revenue_usd": 8043,
+            "officer_comp_usd": 686396,
+            "officer_comp_pct_rev": 4.88,
+            "total_assets_usd": 8010755,
+            "total_liabilities_usd": 2147106,
+            "net_assets_usd": 5863649,
+            "liab_to_asset_pct": 26.8,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F952703575_202112_990_2023020720932538.pdf"
+          },
+          {
+            "tax_year": 2020,
+            "tax_prd": 202012,
+            "total_revenue_usd": 31185488,
+            "total_expenses_usd": 24091296,
+            "surplus_deficit_usd": 7094192,
+            "contributions_grants_usd": 31170126,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 479101,
+            "officer_comp_pct_rev": 1.54,
+            "total_assets_usd": 10830833,
+            "total_liabilities_usd": 1713184,
+            "net_assets_usd": 9117649,
+            "liab_to_asset_pct": 15.82,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=05_2021_prefixes_94-95%2F952703575_202012_990_2021052618205780.pdf"
+          },
+          {
+            "tax_year": 2019,
+            "tax_prd": 201912,
+            "total_revenue_usd": 5733204,
+            "total_expenses_usd": 5551519,
+            "surplus_deficit_usd": 181685,
+            "contributions_grants_usd": 5593990,
+            "program_service_revenue_usd": 100174,
+            "officer_comp_usd": 104448,
+            "officer_comp_pct_rev": 1.82,
+            "total_assets_usd": 2523409,
+            "total_liabilities_usd": 492273,
+            "net_assets_usd": 2031136,
+            "liab_to_asset_pct": 19.51,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=02_2021_prefixes_95-99%2F952703575_201912_990_2021021917725639.pdf"
+          },
+          {
+            "tax_year": 2018,
+            "tax_prd": 201812,
+            "total_revenue_usd": 5920566,
+            "total_expenses_usd": 6574502,
+            "surplus_deficit_usd": -653936,
+            "contributions_grants_usd": 5792969,
+            "program_service_revenue_usd": 127213,
+            "officer_comp_usd": 93651,
+            "officer_comp_pct_rev": 1.58,
+            "total_assets_usd": 2937877,
+            "total_liabilities_usd": 1088426,
+            "net_assets_usd": 1849451,
+            "liab_to_asset_pct": 37.05,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=02_2020_prefixes_94-99%2F952703575_201812_990_2020020617120604.pdf"
+          }
+        ],
+        "usaspending_fy21_26": {
+          "award_count": 3,
+          "total_obligated_usd": 97876293.0,
+          "total_outlays_usd": 97720511.98,
+          "top_awards": [
+            {
+              "award_id": "AM22FFWCA0005",
+              "recipient_name": "UFW FOUNDATION",
+              "award_amount_usd": 97836293.0,
+              "total_outlays_usd": 96676327.9,
+              "awarding_agency": "Department of Agriculture",
+              "start_date": "2022-10-04",
+              "end_date": "2024-10-04",
+              "description": "THE PURPOSE OF THE UFW FOUNDATION S PROJECT IS TO PROVIDE 600 DISASTER RELIEF PAYMENTS TO 144,943ELIGIBLE FARM WORKERS THROUGHOUT THE UNITED STATES FOR PANDEMIC"
+            },
+            {
+              "award_id": "84101501",
+              "recipient_name": "UFW FOUNDATION",
+              "award_amount_usd": 40000.0,
+              "total_outlays_usd": 40000.0,
+              "awarding_agency": "Environmental Protection Agency",
+              "start_date": "2024-10-01",
+              "end_date": "2025-03-31",
+              "description": "DESCRIPTION:THE PURPOSE OF THE AWARD IS TO PROVIDE TECHNICAL ASSISTANCE ON THE GRANT APPLICATION PROCESS AND DEVELOPING GRANT APPLICATIONS TO ELIGIBLE APPLICANT"
+            },
+            {
+              "award_id": "AM220200XXXXC001",
+              "recipient_name": "UFW FOUNDATION",
+              "award_amount_usd": 0.0,
+              "total_outlays_usd": 1004184.08,
+              "awarding_agency": "Department of Agriculture",
+              "start_date": "2021-11-30",
+              "end_date": "2025-04-06",
+              "description": "IN SEPTEMBER 2021, THE U.S. DEPARTMENT OF AGRICULTURE (USDA), AGRICULTURAL MARKETING SERVICE (AMS) ANNOUNCED THE CREATION OF GRANTS TO PROVIDE RELIEF TO FARM AN"
+            }
+          ]
+        }
+      },
+      {
+        "ein": "75-3078419",
+        "ein_raw": "753078419",
+        "name": "California Fire Safe Council Inc",
+        "city": "Sacramento",
+        "state": "CA",
+        "ntee_code": "M24",
+        "sector": "disaster_wildfire",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/753078419",
+        "propublica_api_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/753078419.json",
+        "multi_year_990": [
+          {
+            "tax_year": 2024,
+            "tax_prd": 202412,
+            "total_revenue_usd": 18693705,
+            "total_expenses_usd": 18740759,
+            "surplus_deficit_usd": -47054,
+            "contributions_grants_usd": 18690468,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 302547,
+            "officer_comp_pct_rev": 1.62,
+            "total_assets_usd": 6564920,
+            "total_liabilities_usd": 4766958,
+            "net_assets_usd": 1797962,
+            "liab_to_asset_pct": 72.61,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F753078419_202412_990_2026020923903038.pdf"
+          },
+          {
+            "tax_year": 2023,
+            "tax_prd": 202312,
+            "total_revenue_usd": 10016941,
+            "total_expenses_usd": 9892628,
+            "surplus_deficit_usd": 124313,
+            "contributions_grants_usd": 10014133,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 132607,
+            "officer_comp_pct_rev": 1.32,
+            "total_assets_usd": 3215216,
+            "total_liabilities_usd": 1842671,
+            "net_assets_usd": 1372545,
+            "liab_to_asset_pct": 57.31,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F753078419_202312_990_2025030523158657.pdf"
+          },
+          {
+            "tax_year": 2022,
+            "tax_prd": 202212,
+            "total_revenue_usd": 8235781,
+            "total_expenses_usd": 7735326,
+            "surplus_deficit_usd": 500455,
+            "contributions_grants_usd": 8234898,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 320385,
+            "officer_comp_pct_rev": 3.89,
+            "total_assets_usd": 3717541,
+            "total_liabilities_usd": 1703005,
+            "net_assets_usd": 2014536,
+            "liab_to_asset_pct": 45.81,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_01_2024_prefixes_75-80%2F753078419_202212_990_2024011022211724.pdf"
+          },
+          {
+            "tax_year": 2021,
+            "tax_prd": 202112,
+            "total_revenue_usd": 7155996,
+            "total_expenses_usd": 7962164,
+            "surplus_deficit_usd": -806168,
+            "contributions_grants_usd": 7155733,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 145403,
+            "officer_comp_pct_rev": 2.03,
+            "total_assets_usd": 3028719,
+            "total_liabilities_usd": 1514638,
+            "net_assets_usd": 1514081,
+            "liab_to_asset_pct": 50.01,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2020,
+            "tax_prd": 202012,
+            "total_revenue_usd": 7442242,
+            "total_expenses_usd": 5536442,
+            "surplus_deficit_usd": 1905800,
+            "contributions_grants_usd": 7442150,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 120047,
+            "officer_comp_pct_rev": 1.61,
+            "total_assets_usd": 3188815,
+            "total_liabilities_usd": 868566,
+            "net_assets_usd": 2320249,
+            "liab_to_asset_pct": 27.24,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2019,
+            "tax_prd": 201912,
+            "total_revenue_usd": 4777215,
+            "total_expenses_usd": 4891478,
+            "surplus_deficit_usd": -114263,
+            "contributions_grants_usd": 4777069,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 194238,
+            "officer_comp_pct_rev": 4.07,
+            "total_assets_usd": 1412568,
+            "total_liabilities_usd": 998125,
+            "net_assets_usd": 414443,
+            "liab_to_asset_pct": 70.66,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=02_2021_prefixes_74-77%2F753078419_201912_990_2021022417747627.pdf"
+          },
+          {
+            "tax_year": 2018,
+            "tax_prd": 201812,
+            "total_revenue_usd": 3960689,
+            "total_expenses_usd": 3817076,
+            "surplus_deficit_usd": 143613,
+            "contributions_grants_usd": 3960644,
+            "program_service_revenue_usd": 0,
+            "officer_comp_usd": 157033,
+            "officer_comp_pct_rev": 3.96,
+            "total_assets_usd": 1005918,
+            "total_liabilities_usd": 561101,
+            "net_assets_usd": 444817,
+            "liab_to_asset_pct": 55.78,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=01_2020_prefixes_74-76%2F753078419_201812_990_2020012817079372.pdf"
+          }
+        ],
+        "usaspending_fy21_26": {
+          "award_count": 21,
+          "total_obligated_usd": 33950924.67,
+          "total_outlays_usd": 11285948.17,
+          "top_awards": [
+            {
+              "award_id": "10DG11052012088",
+              "recipient_name": "CALIFORNIA FIRE SAFE COUNCIL, INC",
+              "award_amount_usd": 4486284.4,
+              "total_outlays_usd": 0.0,
+              "awarding_agency": "Department of Agriculture",
+              "start_date": "2010-07-30",
+              "end_date": "2015-06-30",
+              "description": "2010 CA FSC - COOP FIRE GRANT - SFA EARMARK"
+            },
+            {
+              "award_id": "14DG11052012117",
+              "recipient_name": "CALIFORNIA FIRE SAFE COUNCIL, INC",
+              "award_amount_usd": 3473623.68,
+              "total_outlays_usd": 0.0,
+              "awarding_agency": "Department of Agriculture",
+              "start_date": "2014-06-20",
+              "end_date": "2019-05-31",
+              "description": "CA FSC SFA PRIORITY ALLOCATION GRANT"
+            },
+            {
+              "award_id": "16DG11052012141",
+              "recipient_name": "CALIFORNIA FIRE SAFE COUNCIL, INC",
+              "award_amount_usd": 2640137.11,
+              "total_outlays_usd": 0.0,
+              "awarding_agency": "Department of Agriculture",
+              "start_date": "2016-05-24",
+              "end_date": "2021-07-31",
+              "description": "CA FSC FY16 SFA PRIORITY ALLOCATION - FIRE RISK REDUCTION PROJECTS"
+            },
+            {
+              "award_id": "15DG11052012127",
+              "recipient_name": "CALIFORNIA FIRE SAFE COUNCIL, INC",
+              "award_amount_usd": 2594451.46,
+              "total_outlays_usd": 0.0,
+              "awarding_agency": "Department of Agriculture",
+              "start_date": "2015-06-09",
+              "end_date": "2020-05-31",
+              "description": "CA FSC SFA PRIORITY ALLOCATION GRANT"
+            },
+            {
+              "award_id": "18DG11052012134",
+              "recipient_name": "CALIFORNIA FIRE SAFE COUNCIL, INC",
+              "award_amount_usd": 2548615.57,
+              "total_outlays_usd": 2473291.36,
+              "awarding_agency": "Department of Agriculture",
+              "start_date": "2018-07-18",
+              "end_date": "2023-07-17",
+              "description": "CA FSC PRIORITY ALLOCATION"
+            }
+          ]
+        }
+      },
+      {
+        "ein": "26-0043353",
+        "ein_raw": "260043353",
+        "name": "Grid Alternatives",
+        "city": "Oakland",
+        "state": "CA",
+        "ntee_code": "C35",
+        "sector": "workforce_clean_energy",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/260043353",
+        "propublica_api_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/260043353.json",
+        "multi_year_990": [
+          {
+            "tax_year": 2024,
+            "tax_prd": 202412,
+            "total_revenue_usd": 46882198,
+            "total_expenses_usd": 45057997,
+            "surplus_deficit_usd": 1824201,
+            "contributions_grants_usd": 37628056,
+            "program_service_revenue_usd": 8514707,
+            "officer_comp_usd": 1404503,
+            "officer_comp_pct_rev": 3.0,
+            "total_assets_usd": 63533054,
+            "total_liabilities_usd": 28664700,
+            "net_assets_usd": 34868354,
+            "liab_to_asset_pct": 45.12,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F260043353_202412_990_2026020223892966.pdf"
+          },
+          {
+            "tax_year": 2023,
+            "tax_prd": 202312,
+            "total_revenue_usd": 63276169,
+            "total_expenses_usd": 37598598,
+            "surplus_deficit_usd": 25677571,
+            "contributions_grants_usd": 49435420,
+            "program_service_revenue_usd": 13721664,
+            "officer_comp_usd": 524571,
+            "officer_comp_pct_rev": 0.83,
+            "total_assets_usd": 63289155,
+            "total_liabilities_usd": 30440902,
+            "net_assets_usd": 32848253,
+            "liab_to_asset_pct": 48.1,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F260043353_202312_990_2025021923109621.pdf"
+          },
+          {
+            "tax_year": 2022,
+            "tax_prd": 202212,
+            "total_revenue_usd": 23149824,
+            "total_expenses_usd": 33998773,
+            "surplus_deficit_usd": -10848949,
+            "contributions_grants_usd": 15083598,
+            "program_service_revenue_usd": 8121303,
+            "officer_comp_usd": 392519,
+            "officer_comp_pct_rev": 1.7,
+            "total_assets_usd": 33326272,
+            "total_liabilities_usd": 26381945,
+            "net_assets_usd": 6944327,
+            "liab_to_asset_pct": 79.16,
+            "pdf_url": null
+          },
+          {
+            "tax_year": 2021,
+            "tax_prd": 202112,
+            "total_revenue_usd": 37598833,
+            "total_expenses_usd": 28083267,
+            "surplus_deficit_usd": 9515566,
+            "contributions_grants_usd": 25988291,
+            "program_service_revenue_usd": 11772935,
+            "officer_comp_usd": 335075,
+            "officer_comp_pct_rev": 0.89,
+            "total_assets_usd": 40864368,
+            "total_liabilities_usd": 22824308,
+            "net_assets_usd": 18040060,
+            "liab_to_asset_pct": 55.85,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_03_2023_prefixes_25-30%2F260043353_202112_990_2023031021079810.pdf"
+          },
+          {
+            "tax_year": 2020,
+            "tax_prd": 202012,
+            "total_revenue_usd": 27084220,
+            "total_expenses_usd": 21981341,
+            "surplus_deficit_usd": 5102879,
+            "contributions_grants_usd": 19129764,
+            "program_service_revenue_usd": 8157368,
+            "officer_comp_usd": 879564,
+            "officer_comp_pct_rev": 3.25,
+            "total_assets_usd": 30271553,
+            "total_liabilities_usd": 21852546,
+            "net_assets_usd": 8419007,
+            "liab_to_asset_pct": 72.19,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F260043353_202012_990_2022102420533888.pdf"
+          },
+          {
+            "tax_year": 2019,
+            "tax_prd": 201912,
+            "total_revenue_usd": 16530975,
+            "total_expenses_usd": 21283249,
+            "surplus_deficit_usd": -4752274,
+            "contributions_grants_usd": 6929470,
+            "program_service_revenue_usd": 9282608,
+            "officer_comp_usd": 1273315,
+            "officer_comp_pct_rev": 7.7,
+            "total_assets_usd": 26024978,
+            "total_liabilities_usd": 23996883,
+            "net_assets_usd": 2028095,
+            "liab_to_asset_pct": 92.21,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=03_2021_prefixes_23-26%2F260043353_201912_990_2021030117772608.pdf"
+          },
+          {
+            "tax_year": 2018,
+            "tax_prd": 201812,
+            "total_revenue_usd": 16841873,
+            "total_expenses_usd": 23393211,
+            "surplus_deficit_usd": -6551338,
+            "contributions_grants_usd": 12364267,
+            "program_service_revenue_usd": 4433903,
+            "officer_comp_usd": 569537,
+            "officer_comp_pct_rev": 3.38,
+            "total_assets_usd": 25970541,
+            "total_liabilities_usd": 19190172,
+            "net_assets_usd": 6780369,
+            "liab_to_asset_pct": 73.89,
+            "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=01_2020_prefixes_23-26%2F260043353_201812_990_2020011417024443.pdf"
+          }
+        ],
+        "usaspending_fy21_26": {
+          "award_count": 8,
+          "total_obligated_usd": 338537627.3,
+          "total_outlays_usd": 7621092.07,
+          "top_awards": [
+            {
+              "award_id": "84085801",
+              "recipient_name": "GRID ALTERNATIVES",
+              "award_amount_usd": 249800000.0,
+              "total_outlays_usd": 2291762.38,
+              "awarding_agency": "Environmental Protection Agency",
+              "start_date": "2024-05-01",
+              "end_date": "2025-08-08",
+              "description": "DESCRIPTION:NOTE: A SPECIAL PAYMENT CONDITION APPLIES TO THIS AWARD.\n\nTHIS AGREEMENT PROVIDES FUNDING UNDER THE INFLATION REDUCTION ACT. THE RECIPIENT WILL PROV"
+            },
+            {
+              "award_id": "84085701",
+              "recipient_name": "GRID ALTERNATIVES",
+              "award_amount_usd": 62450000.0,
+              "total_outlays_usd": 2508514.21,
+              "awarding_agency": "Environmental Protection Agency",
+              "start_date": "2024-05-01",
+              "end_date": "2025-08-08",
+              "description": "DESCRIPTION:NOTE: A SPECIAL PAYMENT CONDITION APPLIES TO THIS AWARD.\n\nTHIS AGREEMENT PROVIDES FUNDING UNDER THE INFLATION REDUCTION ACT. THE RECIPIENT WILL PROV"
+            },
+            {
+              "award_id": "96272800",
+              "recipient_name": "GRID ALTERNATIVES",
+              "award_amount_usd": 20096954.0,
+              "total_outlays_usd": 541712.96,
+              "awarding_agency": "Environmental Protection Agency",
+              "start_date": "2025-01-06",
+              "end_date": "2025-05-02",
+              "description": "DESCRIPTION:THIS AGREEMENT PROVIDES FUNDING UNDER THE INFLATION REDUCTION ACT (IRA) TO GRID ALTERNATIVES. SPECIFICALLY, ON THE EAST SIDE OF PUERTO RICO, THE PRO"
+            },
+            {
+              "award_id": "PE350362060A6",
+              "recipient_name": "GRID ALTERNATIVES",
+              "award_amount_usd": 2217936.41,
+              "total_outlays_usd": 727486.94,
+              "awarding_agency": "Department of Labor",
+              "start_date": "2020-07-01",
+              "end_date": "2024-12-31",
+              "description": "REINTEGRATION OF EX-OFFENDERS"
+            },
+            {
+              "award_id": "DEEE0011243",
+              "recipient_name": "GRID ALTERNATIVES",
+              "award_amount_usd": 1500000.0,
+              "total_outlays_usd": 471175.47,
+              "awarding_agency": "Department of Energy",
+              "start_date": "2024-07-01",
+              "end_date": "2025-06-30",
+              "description": "BIPARTISAN INFRASTRUCTURE LAW (BIL): LEVERAGING LOW-INCOME ELECTRICITY DISCOUNTS TO UNLOCK EQUITY AT PUBLIC ELECTRIC VEHICLE CHARGING. \nTHE PROJECT OBJECTIVE IS"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

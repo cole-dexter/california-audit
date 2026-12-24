@@ -1,0 +1,1210 @@
+{
+  "new_cases": [
+    {
+      "id": "ca-dgs-ncb-sole-source-concentration-2018-2026",
+      "title": "DGS Non-Competitively Bid (NCB) Sole-Source Concentration, Serial Amendment Ratcheting & Budget-Exemption Blind Spots ($7.06B Dedup, 2018–2026)",
+      "short_title": "DGS NCB Sole-Source Concentration & Ratcheting",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "High — Systemic Sole-Source Lock-In & Open-Data Tracking Blind Spot",
+      "agency": "California Department of General Services (DGS), CDCR, CalHHS, DHCS & HCD",
+      "amount_low_usd": 1244263260,
+      "amount_high_usd": 7062489148,
+      "amount_display": "$7.06B deduplicated sole-source NCBs (+$1.24B / +21.4% post-award amendment growth)",
+      "amount_basis": "Live forensic deduplication of all 484 rows in DGS's official Nov 2026 Open Data Portal NCB/SCR/LTB file ($8.793B raw -> $7.062B deduplicated across 413 distinct >=$1M contracts after removing $1.731B in chained continuation-row double-counting; +$1.244B post-award amendment growth). Excludes <$1M NCBs, CDT IT NCBs, emergency executive-order awards, and 25+ statutory budget exemptions.",
+      "original_estimate_usd": 5818225888,
+      "recovered_usd": 0,
+      "timeframe": "May 2018–November 2026",
+      "era": "2018–2026",
+      "region": "Statewide",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from ca-pandemic-nobid-procurement (2020 COVID emergency orders bypassed DGS NCB portal) and ca-state-it-oversight-cdt-portfolio (CDT-approved IT NCBs are explicitly excluded from DGS's NCB file per DGS Data Dictionary).",
+      "source_dossier": "research/wave9_procurement_fppc.json",
+      "summary": "An original audit of the California Department of General Services (DGS) official Non-Competitively Bid (NCB), Special Category Request (SCR), and Limited-to-Brand (LTB) open-data registry (484 rows, May 2018–Nov 30, 2026) uncovers $7.062B in deduplicated >=$1M sole-source contracts—and two structural transparency defects: (1) DGS publishes sequential amendments to the same sole-source contract as separate rows without a parent contract ID, creating 52 serial 'staircase' amendment chains (71 continuation rows) that inflate naive sums by +$1.731B ($8.793B raw vs. $7.062B deduplicated); and (2) 155 of 413 distinct sole-source contracts (37.5%) were expanded after award by +$1.244B (+21.4%) without competitive rebidding. Top 10 vendors control 45.9% ($3.243B) and top 4 agencies (DGS PD Acquisitions, CDCR, CalHHS, DHCS) control 50.4% ($3.558B). Meanwhile, California's budget bills increasingly insert statutory exemptions that bypass DGS review altogether.",
+      "where_money_went": "Concentrated in multi-hundred-million-dollar sole-source IT, EBT, wildfire retardant, and prison-reentry contracts: Fidelity Information Services ($789.31M, incl. NCB20222650 $510.09M -> $784.44M EBT), IBM ($374.00M, incl. NCB20181035 $350M DHCS), Perimeter Solutions ($362.31M wildfire retardant), Epidaurus DBA Amity Foundation ($331.75M across 7 distinct CDCR contracts / 4 serial chains), Center Point ($230.65M across 7 CDCR contracts / 2 serial chains), SLSCO Ltd. ($210.03M HCD, 4.41x amendment from $47.63M), and Optum Government Solutions ($206.84M DHCS, 3-step staircase $90.05M -> $198.51M).",
+      "oversight_findings": [
+        "DGS's NCB Open Data Portal lacks a parent contract identifier and normalizes neither vendor names nor chained amendments, producing +$1.731B in double-counting across 52 serial chains (71 continuation rows) when summed naively.",
+        "155 of 413 distinct >=$1M DGS-approved sole-source contracts (37.5%) escalated post-award by +$1.244B (+21.4%), including single-step jumps up to 4.69x (HCD/Prosio NCB20201918, $3.20M -> $15.00M) and 4.41x (HCD/SLSCO NCB20212120, $47.63M -> $210.03M) and multi-step staircases up to 4.36x (SCO/Ernst & Young NCB20242927 -> NCB20242985, $1.19M -> $5.19M).",
+        "In CSA Report 2016-124 follow-up responses, DGS determined it was 'not feasible to identify potential abuse or overuse of the non-competitively bid (NCB) contract acquisition method' solely from existing procurement data; separately, 2024–2026 budget bills enacted 25+ statutory competitive-bid exemptions (e.g., Prop 1 behavioral health, OHCA through 2031, $253M opioid response) that bypass DGS entirely."
+      ],
+      "agency_response": "DGS notes that all NCB, SCR, and LTB approvals undergo written sole-source justification review under Public Contract Code §§ 10301 and 10340 and the State Contracting Manual, and that DGS split its Dispute Resolutions and NCB units in 2023 while launching a 2025 NCB portal modernization survey. Lawful NCB approvals do not indicate fraud.",
+      "reforms_status": "Partial. DGS publishes monthly >=$1M NCB spreadsheets on data.ca.gov, but parent contract IDs, normalized vendor keys, <$1M NCBs, CDT IT NCBs, and statutory budget-exemption contracts remain absent from a unified statewide no-bid ledger.",
+      "sources": [
+        {
+          "title": "DGS-Approved Non-Competitive Bids Open Data File (May 2018–November 2026)",
+          "publisher": "California Department of General Services (data.ca.gov)",
+          "date": "2026-11-30",
+          "report_id": "dgs-approved-non-competitive-bids",
+          "url": "https://publish.data.ca.gov/dataset/de4d1bda-09cf-42d5-a8e7-7d3cddbe34eb/resource/14932789-485b-481b-910a-dafb40d3471c/download/dgs-pd-ncb-file-for-open-data-portal-2026-nov-monthend.xlsx"
+        },
+        {
+          "title": "DGS Procurement Division Non-Competitively Bid (NCB), SCR & LTB Open Data Dictionary",
+          "publisher": "California Department of General Services",
+          "date": "2020-10-01",
+          "report_id": "NCB-Data-Dictionary",
+          "url": "https://publish.data.ca.gov/dataset/de4d1bda-09cf-42d5-a8e7-7d3cddbe34eb/resource/236ec547-42e3-4fa4-90b2-ebaf95da35f2/download/ncb-open-data-dictionary.docx"
+        },
+        {
+          "title": "Report 2016-124 Recommendation Responses: DGS Non-Competitively Bid Oversight",
+          "publisher": "California State Auditor",
+          "date": "2017-05-01",
+          "report_id": "2016-124",
+          "url": "https://information.auditor.ca.gov/reports/responses/2016-124/all"
+        },
+        {
+          "title": "DGS 2025 Year in Review & Procurement Division NCB Activity",
+          "publisher": "California Department of General Services",
+          "date": "2025-12-31",
+          "report_id": "DGS-YIR-2025",
+          "url": "https://www.dgs.ca.gov/-/media/Divisions/DGS/Year-in-Review/2025/160355-DGS-2025YearInReview-ADA.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ca-quest-labcorp-medi-cal-fca-2011",
+      "title": "Quest Diagnostics ($241M) & LabCorp ($49.5M) Record California False Claims Act Medi-Cal Overcharging Settlements (2011)",
+      "short_title": "Quest Diagnostics & LabCorp $290.5M Medi-Cal FCA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Critical — Largest Recovery in California False Claims Act History ($241M)",
+      "agency": "Department of Health Care Services (Medi-Cal) / California Attorney General",
+      "amount_low_usd": 241000000,
+      "amount_high_usd": 290500000,
+      "amount_display": "$290.5M combined CA FCA settlements ($241M Quest Diagnostics + $49.5M LabCorp)",
+      "amount_basis": "Executed California False Claims Act civil settlements: $241.0M Quest Diagnostics (May 19, 2011 — largest single-state FCA recovery in California history, with $70M whistleblower award) plus $49.5M Laboratory Corporation of America (Aug 30, 2011). Civil settlements resolved allegations without admission of liability.",
+      "original_estimate_usd": null,
+      "recovered_usd": 290500000,
+      "timeframe": "1993–2011 (Settled May–August 2011)",
+      "era": "2010–2017",
+      "region": "Statewide",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from medical-perm-improper-payments (2018–2026 PERM error rates) and all existing healthcare cases; represents the single largest recovery in California False Claims Act history.",
+      "source_dossier": "research/wave9_procurement_fppc.json",
+      "summary": "In May 2011, California Attorney General Kamala D. Harris announced a $241 million settlement with Quest Diagnostics—the largest recovery in the history of the California False Claims Act (Cal. Gov. Code § 12650 et seq.)—resolving whistleblower allegations that the state's largest diagnostic laboratory systematically violated California's statutory 'lowest price' rule by overcharging Medi-Cal for more than 15 years while offering deep discounts and kickbacks to private doctors, hospitals, and clinics to induce referrals. Three months later (August 30, 2011), Laboratory Corporation of America (LabCorp) paid $49.5 million to resolve parallel Medi-Cal overcharging and kickback allegations. Both firms retained government contracting eligibility; live USASpending.gov queries confirm Quest ($81.60M) and LabCorp ($155.11M) won $236.71M in subsequent federal contracts performed in California (2016–2026).",
+      "where_money_went": "Inflated Medi-Cal clinical laboratory reimbursements billed above private-payer rates required as a statutory ceiling under California law, cross-subsidizing discounted private-client pricing and kickback inducements. Settlement proceeds returned to California's Medi-Cal program, state treasury, Attorney General's office, and qui tam whistleblowers ($70M relator share in Quest).",
+      "oversight_findings": [
+        "Quest Diagnostics' $241M California FCA settlement (May 19, 2011) remains the largest single-state False Claims Act recovery in California history.",
+        "Whistleblower litigation revealed that DHCS lacked automated rate-benchmarking controls to verify compliance with California's statutory 'most favored nation / lowest price' requirement across Medi-Cal laboratory billings over a 15-year period.",
+        "Quest subsequently paid additional federal FCA settlements of $1.79M (Aug 2015, USAO-EDCA) and $6.0M (Apr 2017, USAO-DC), yet neither Quest nor LabCorp was debarred, winning $236.71M combined in federal contracts performed in California from 2016–2026."
+      ],
+      "agency_response": "Neither Quest Diagnostics nor LabCorp admitted liability under their civil settlement agreements. California's Medi-Cal program subsequently restructured clinical laboratory fee schedules and statutory rate caps.",
+      "reforms_status": "Settled and recovered ($290.5M). Statutory Medi-Cal laboratory reimbursement formulas were overhauled following the 2011 settlements, though vendors retained full public-contracting eligibility.",
+      "sources": [
+        {
+          "title": "Attorney General Kamala D. Harris Announces $241 Million Settlement with Quest Diagnostics",
+          "publisher": "California Department of Justice (Office of the Attorney General)",
+          "date": "2011-05-19",
+          "report_id": "CA-AG-2011-05-19",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-kamala-d-harris-announces-241-million-settlement-quest"
+        },
+        {
+          "title": "Executed Settlement Agreement and Release: State of California & Quest Diagnostics Incorporated",
+          "publisher": "California Department of Justice",
+          "date": "2011-05-19",
+          "report_id": "n2518_quest_settlement",
+          "url": "https://oag.ca.gov/system/files/attachments/press_releases/n2518_quest_settlement.pdf"
+        },
+        {
+          "title": "Quest Diagnostics Pays the United States $1.79 Million to Resolve False Claims Act Allegations",
+          "publisher": "U.S. Department of Justice (USAO-EDCA)",
+          "date": "2015-08-25",
+          "report_id": "USAO-EDCA-2015-08-25",
+          "url": "https://www.justice.gov/usao-edca/pr/quest-diagnostics-pays-united-states-179-million-resolve-false-claims-act-allegations"
+        },
+        {
+          "title": "Top 12 California False Claims Act Cases of All Time (Quest $241M & LabCorp $49.5M)",
+          "publisher": "Cotchett, Pitre & McCarthy LLP (Relators' Counsel Archive)",
+          "date": "2023-02-03",
+          "report_id": "CFCA-Archive",
+          "url": "https://www.cpmlegal.com/blogs-Advocates-For-Justice/top-12-california-false-claims-act-cases-of-all-time"
+        }
+      ]
+    },
+    {
+      "id": "ca-bp-energy-dgs-natural-gas-fca-2018",
+      "title": "BP Energy Company $102M California False Claims Act Settlement for Decade-Long DGS Natural Gas Price-Cap Overcharging (2018)",
+      "short_title": "BP Energy $102M DGS Natural Gas Overcharging FCA",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "High — Decade-Long Statewide Public-Agency Commodity Overbilling",
+      "agency": "California Department of General Services (DGS) & Statewide Public Agencies / California Attorney General",
+      "amount_low_usd": 102000000,
+      "amount_high_usd": 102000000,
+      "amount_display": "$102.0M California False Claims Act settlement (100% recovered)",
+      "amount_basis": "Verified January 11, 2018 California Attorney General press release announcing $102M civil False Claims Act settlement resolving allegations that BP Energy knowingly quoted and charged natural gas prices above contractual price caps to California state and local agencies. BP did not admit liability.",
+      "original_estimate_usd": null,
+      "recovered_usd": 102000000,
+      "timeframe": "2003–2012 (Settled January 2018)",
+      "era": "2018–2026",
+      "region": "Statewide",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from energy-crisis-2000-2001 (DWR electricity crisis) and CPUC/IOU ratepayer cases; involves statewide DGS natural gas procurement contracts.",
+      "source_dossier": "research/wave9_procurement_fppc.json",
+      "summary": "For nearly a decade, BP Energy Company served as the exclusive natural gas supplier under contracts negotiated with the California Department of General Services (DGS), selling hundreds of millions of dollars of gas to state agencies, universities, cities, and counties. On July 3, 2012, former BP employee Chris Schroen filed a California False Claims Act qui tam lawsuit alleging BP knowingly quoted and charged prices exceeding its contractual price cap and provided false and misleading information to conceal the overpricing. After the California Attorney General intervened in 2015, BP agreed on January 11, 2018—on the eve of jury trial in San Francisco County Superior Court—to pay $102 million in damages shared among affected public agencies, the whistleblower, and the Attorney General's office. Unlike several other major FCA-settling vendors, BP lost its exclusive California state natural gas contract and recorded $0 in net new USASpending.gov CA awards (2016–2026).",
+      "where_money_went": "Excess natural gas markups billed above contractual price caps across DGS-negotiated statewide energy supply agreements serving California agencies, public universities, cities, and counties. The $102M settlement was distributed to participating public-agency gas purchasers, the whistleblower, and the California Attorney General.",
+      "oversight_findings": [
+        "DGS's nearly decade-long exclusive natural gas procurement contract lacked independent real-time wholesale-to-invoice price-cap verification, allowing alleged overpricing to persist undetected until an insider whistleblower filed suit in 2012.",
+        "California Attorney General Xavier Becerra intervened in 2015 and secured a $102M settlement on January 11, 2018—the largest whistleblower recovery against an energy company in California False Claims Act history.",
+        "Serves as a rare accountability contrast: BP lost its California state natural gas contract and recorded -$0.07M ($0 net new) in federal California contracts on USASpending.gov from 2016–2026."
+      ],
+      "agency_response": "BP Energy did not admit liability under the civil settlement, stating it believed it 'honestly and fairly met its obligations under its contracts with the state.' DGS transitioned statewide natural gas purchasing to new suppliers.",
+      "reforms_status": "Settled and recovered ($102M). BP no longer holds California's exclusive DGS natural gas supply contract.",
+      "sources": [
+        {
+          "title": "Attorney General Becerra: BP Energy Company Pays $102 Million in Settlement for Overcharging Californians for Natural Gas",
+          "publisher": "California Department of Justice (Office of the Attorney General)",
+          "date": "2018-01-11",
+          "report_id": "CA-AG-2018-01-11",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-becerra-bp-energy-company-pays-102-million-settlement"
+        },
+        {
+          "title": "California Whacks BP for $102 Million for Overcharges (San Francisco Superior Court Settlement)",
+          "publisher": "Courthouse News Service",
+          "date": "2018-01-12",
+          "report_id": "CNS-2018-01-12",
+          "url": "https://www.courthousenews.com/california-whacks-bp-for-102-million-in-overcharges/"
+        }
+      ]
+    },
+    {
+      "id": "ca-office-depot-schools-procurement-fca-2015",
+      "title": "Office Depot $68.5M California False Claims Act Settlement for School District & Local Government Cooperative Procurement Overcharging (2015)",
+      "short_title": "Office Depot $68.5M CA Schools Procurement FCA",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "High — Statewide K–12 & Municipal Cooperative-Purchasing Price-Guarantee Abuse",
+      "agency": "California School Districts, Cities & Counties (Government Purchasing Alliance / U.S. Communities)",
+      "amount_low_usd": 68500000,
+      "amount_high_usd": 68500000,
+      "amount_display": "$68.5M California False Claims Act settlement ($23M whistleblower award)",
+      "amount_basis": "Verified February 11, 2015 California False Claims Act settlement resolving whistleblower David Sherwin's allegations that Office Depot systematically violated its 'lowest price' guarantee to California schools and local agencies buying through a cooperative Government Purchasing Alliance.",
+      "original_estimate_usd": null,
+      "recovered_usd": 68500000,
+      "timeframe": "2001–2011 (Settled February 2015)",
+      "era": "2010–2017",
+      "region": "Statewide (1,000+ California School Districts & County Offices of Education)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from LAUSD iPad rollout and K–12 bond cases; targets statewide cooperative-purchasing ('piggyback') supply contracts across California school districts and municipalities.",
+      "source_dossier": "research/wave9_procurement_fppc.json",
+      "summary": "On February 11, 2015, Office Depot agreed to pay $68.5 million—including a $23 million whistleblower award to former employee David Sherwin—to settle a California False Claims Act lawsuit alleging the vendor fraudulently overcharged California school districts, cities, and counties purchasing office supplies through a cooperative Government Purchasing Alliance. Although the cooperative contract guaranteed participating public agencies Office Depot's lowest government prices, the lawsuit alleged Office Depot gave deeper discounts to select buyers while failing to extend those lower prices statewide—exposing a recurring blind spot in California's reliance on unverified cooperative ('piggyback') master agreements.",
+      "where_money_went": "Excess unit-price markups paid by California K–12 school districts, cities, and counties relying on cooperative purchasing-alliance 'lowest price' guarantees without independent price-book audits. The $68.5M civil settlement reimbursed participating California public entities and funded a $23M qui tam relator share.",
+      "oversight_findings": [
+        "Demonstrated how 'piggyback' cooperative purchasing agreements—widely used by California school districts and cities to avoid conducting individual RFPs—create systemic price-verification blind spots when vendors breach 'most favored customer' pricing clauses.",
+        "Parallel federal procurement pricing fraud appeared the same year in U.S. ex rel. Smith v. VMware & Carahsoft ($75.5M DOJ/GSA FCA settlement, June 30, 2015) over concealed commercial discounts on government IT schedules."
+      ],
+      "agency_response": "Office Depot settled the civil California False Claims Act action for $68.5M without admitting wrongdoing; local agencies and cooperative purchasing alliances subsequently added stricter audit-rights clauses.",
+      "reforms_status": "Settled and recovered ($68.5M). DGS later launched its 2025–2026 Price Checker Market Research Tool and Leveraged Procurement Agreement (LPA) cost-alignment reviews.",
+      "sources": [
+        {
+          "title": "Top 12 California False Claims Act Cases of All Time (Office Depot $68.5M Settlement, Feb 11, 2015)",
+          "publisher": "Cotchett, Pitre & McCarthy LLP",
+          "date": "2023-02-03",
+          "report_id": "CFCA-OfficeDepot-2015",
+          "url": "https://www.cpmlegal.com/blogs-Advocates-For-Justice/top-12-california-false-claims-act-cases-of-all-time"
+        },
+        {
+          "title": "VMware and Carahsoft Agree to Pay $75.5 Million to Settle Claims They Concealed Commercial Pricing (Parallel Cooperative/Schedule Pricing FCA)",
+          "publisher": "U.S. General Services Administration Office of Inspector General (GSA OIG)",
+          "date": "2015-06-30",
+          "report_id": "GSA-OIG-VMware-Carahsoft",
+          "url": "https://www.gsaig.gov/news/vmware-and-carahsoft-agree-pay-755-million-settle-claims-they-concealed-commercial-pricing-and"
+        }
+      ]
+    },
+    {
+      "id": "ca-dvbe-program-concentration-oversight-gap",
+      "title": "California Disabled Veteran Business Enterprise (DVBE) Program Concentration, Underutilization & SB 588 Oversight Audits (CSA 2018-114 & LAO 5095, 2014–2025)",
+      "short_title": "DVBE Program Concentration & SB 588 Oversight Gap",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Medium-High — 89% Prime Dollar Capture by 1.8% of Certified Firms & 39% Agency Non-Compliance",
+      "agency": "California Department of General Services (OSDS) & California Department of Veterans Affairs (CalVet)",
+      "amount_low_usd": 130000000,
+      "amount_high_usd": 146000000,
+      "amount_display": "$130M of $146M (89.0%) prime DVBE awards captured by just 30 of 1,671 certified firms (1.8%)",
+      "amount_basis": "California State Auditor Report 2018-114 (FY 2017–18 prime DVBE award concentration: $130M to 30 firms out of $146M across 133 prime-awarded firms and 1,671 certified DVBEs) paired with LAO Report 5095 (Dec 2, 2025) statutory review of SB 588 enforcement (2021–2025).",
+      "original_estimate_usd": null,
+      "recovered_usd": 0,
+      "timeframe": "2014–2025",
+      "era": "2018–2026",
+      "region": "Statewide",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from calvet-veterans-homes-and-west-la-va-land-use (which covers Yountville/Barstow Veterans Homes IT and West LA VA campus leasing, not the statewide DGS/CalVet DVBE contracting program).",
+      "source_dossier": "research/wave9_procurement_fppc.json",
+      "summary": "California requires state agencies to strive to award at least 3% of annual contract dollars to certified Disabled Veteran Business Enterprises (DVBEs). Yet consecutive California State Auditor reviews (Reports 2013-115 and 2018-114) and a December 2, 2025 Legislative Analyst's Office (LAO) statutory evaluation (Report 5095) found severe concentration and uneven enforcement. In FY 2017–18, only 133 of 1,671 certified DVBE firms (8.0%) received direct prime contracts, and just 30 firms (1.8%) captured $130M of $146M (89.0%) in prime DVBE dollars. Even after AB 230 (2019) and SB 588 (2020) reforms, LAO found that 39% of mandatory-reporting state entities missed the 3% goal in FY 2023–24, only 2 DVBE firms were suspended statewide as of December 2024 out of 230 OSDS investigations (2021–April 2025), and SB 588's flat $10,000 withholding penalty coincided with a 53.1% drop in small (<$10K) DVBE subcontracts (742 in FY 2020–21 to 348 in FY 2023–24) while creating minimal deterrence on multi-million-dollar prime contracts.",
+      "where_money_went": "Prime DVBE contract dollars heavily concentrated among 30 incumbent certified firms (89% of FY 2017–18 prime volume), while underutilization—prime contractors failing to give DVBE subcontractors the share committed in their bids—accounted for 34 of 67 (50.7%) alleged program abuse investigations from 2021 through April 2025.",
+      "oversight_findings": [
+        "CSA Report 2018-114 (Feb 2019): Only 133 of 1,671 certified DVBE firms (8.0%) won prime state contracts in FY 2017–18; 30 firms (1.8%) captured $130M of $146M (89.0%), and DGS could not even quantify how many DVBEs benefited as subcontractors.",
+        "LAO Report 5095 (Dec 2, 2025): Although statewide aggregation met the 3% goal in 9 of 10 years, 39% of mandatory-reporting state entities failed to meet 3% individually in FY 2023–24 (only 57% met it).",
+        "Of 230 OSDS investigations (Jan 2021–Apr 2025: 163 compliance reviews + 67 alleged abuse cases), 64% closed with 'no violation,' 33% resulted in sanctions (mostly warnings/discontinuations), and only 2 DVBE firms were suspended statewide as of Dec 2024.",
+        "SB 588's flat $10,000 final-payment withholding cap provides weak leverage on $1M+ prime contracts yet coincided with a -53.1% decline in small (<$10K) DVBE subcontracts (742 in FY 2020–21 -> 348 in FY 2023–24); Caltrans sent 0 direct DVBE award notifications vs. 3,070 automatic FI$Cal notifications."
+      ],
+      "agency_response": "DGS generally agreed with CSA 2018-114 recommendations, noted California met the 3% aggregate statewide goal for 9 of 10 years, and implemented FI$Cal automated DVBE notifications (3,070 in 2024) and SB 588 withholding workflows; LAO recommended considering a sliding-scale withholding penalty and a follow-up compliance audit.",
+      "reforms_status": "In transition. AB 230 (2019) and SB 588 (2020) established certification, substitution, and $10,000 withholding rules, but LAO (Dec 2025) found inconsistent non-FI$Cal reporting, 39% agency non-compliance, and indeterminate deterrence.",
+      "sources": [
+        {
+          "title": "Disabled Veteran Business Enterprise Program Review (SB 588 Statutory Evaluation)",
+          "publisher": "California Legislative Analyst's Office (LAO)",
+          "date": "2025-12-02",
+          "report_id": "LAO-5095",
+          "url": "https://lao.ca.gov/Publications/Report/5095"
+        },
+        {
+          "title": "Report 2018-114: Disabled Veteran Business Enterprise Program — DGS and CalVet Have Failed to Maximize Participation and to Accurately Measure Program Success",
+          "publisher": "California State Auditor",
+          "date": "2019-02-14",
+          "report_id": "2018-114",
+          "url": "https://information.auditor.ca.gov/reports/2018-114/summary.html"
+        },
+        {
+          "title": "Report 2018-114 Full Audit PDF (Disabled Veteran Business Enterprise Program)",
+          "publisher": "California State Auditor",
+          "date": "2019-02-14",
+          "report_id": "2018-114",
+          "url": "https://information.auditor.ca.gov/pdfs/reports/2018-114.pdf"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [],
+  "new_entities": [
+    {
+      "id": "ent-ca-dgs",
+      "name": "California Department of General Services (DGS)",
+      "type": "Public Agency",
+      "role": "Statewide central procurement authority administering Non-Competitively Bid (NCB) approvals, Leveraged Procurement Agreements (LPAs), and OSDS SB/DVBE certifications",
+      "exposure_spend_note": "Approved $7.062B (deduplicated; $8.793B raw) in >=$1M NCB/SCR/LTB sole-source contracts (May 2018–Nov 2026), negotiated the decade-long BP Energy natural gas contract ($102M FCA settlement), and oversees the 3% DVBE program.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-dgs-ncb-sole-source-concentration-2018-2026",
+        "ca-bp-energy-dgs-natural-gas-fca-2018",
+        "ca-dvbe-program-concentration-oversight-gap"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-quest-diagnostics",
+      "name": "Quest Diagnostics Incorporated",
+      "type": "Private Contractor",
+      "role": "Largest clinical diagnostic laboratory provider in California's Medi-Cal program and federal healthcare contractor",
+      "exposure_spend_note": "Paid $241.0M California False Claims Act settlement (May 2011 — largest in CA FCA history; no admission of liability) plus $7.79M in federal FCA settlements (2015/2017); subsequently won $81.60M in federal contracts performed in California (2016–2026, USASpending.gov).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-quest-labcorp-medi-cal-fca-2011"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-bp-energy",
+      "name": "BP Energy Company",
+      "type": "Private Contractor",
+      "role": "Former exclusive natural gas supplier to California state agencies, universities, cities, and counties under DGS master contracts (~2003–2012)",
+      "exposure_spend_note": "Paid $102.0M California False Claims Act settlement (Jan 11, 2018; no admission of liability) over alleged natural gas price-cap overcharging; lost exclusive state gas contract ($0 net new USASpending.gov CA awards 2016–2026).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-bp-energy-dgs-natural-gas-fca-2018"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-office-depot",
+      "name": "Office Depot (ODP Business Solutions)",
+      "type": "Private Contractor",
+      "role": "Office supplies vendor under cooperative Government Purchasing Alliance contracts serving California K–12 schools and municipalities",
+      "exposure_spend_note": "Paid $68.5M California False Claims Act settlement (Feb 11, 2015; $23M whistleblower award; no admission of liability) over alleged violations of lowest-price guarantees to California schools and local governments.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-office-depot-schools-procurement-fca-2015"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-carahsoft",
+      "name": "Carahsoft Technology Corp.",
+      "type": "Private Contractor",
+      "role": "Major public-sector IT software reseller and master aggregator on federal GSA schedules and California DGS leveraged procurement contracts",
+      "exposure_spend_note": "Paid $75.5M joint DOJ/GSA False Claims Act settlement with VMware (June 30, 2015; no admission of liability) over alleged commercial pricing misrepresentations; subsequently won $420.04M in federal contracts performed in California (2016–2026, USASpending.gov — 5.56x settlement).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-office-depot-schools-procurement-fca-2015"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-epidaurus-amity",
+      "name": "Epidaurus DBA Amity Foundation",
+      "type": "Private Contractor",
+      "role": "Nonprofit prison-reentry and substance-use treatment contractor; #1 repeat sole-source NCB vendor at CDCR",
+      "exposure_spend_note": "Held 14 raw rows / 7 distinct >=$1M DGS-approved NCB contracts at CDCR totaling $331.75M deduplicated ($831.99M raw before deduplicating 4 serial amendment chains, incl. +$105.30M in post-award no-bid amendments, 2018–2026; lawful NCB waivers, not fraud).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-dgs-ncb-sole-source-concentration-2018-2026"
+      ],
+      "corruption_ids": []
+    }
+  ],
+  "new_timeline_events": [
+    {
+      "id": "tl-2011-05-19-quest-241m-cfca",
+      "date": "2011-05-19",
+      "year": 2011,
+      "track": "fraud",
+      "title": "Quest Diagnostics Pays Record $241M California False Claims Act Medi-Cal Settlement",
+      "amount_display": "$241.0M CA FCA recovery (+$49.5M LabCorp Aug 2011)",
+      "summary": "AG Kamala Harris announces a $241M settlement with Quest Diagnostics—the largest recovery in California False Claims Act history—resolving 15+ years of alleged Medi-Cal lab overcharging and kickbacks, followed by LabCorp's $49.5M settlement in August 2011.",
+      "linked_case_ids": [
+        "ca-quest-labcorp-medi-cal-fca-2011"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://oag.ca.gov/news/press-releases/attorney-general-kamala-d-harris-announces-241-million-settlement-quest",
+      "source_label": "California Attorney General Press Release (May 19, 2011)"
+    },
+    {
+      "id": "tl-2015-02-11-office-depot-68-5m-cfca",
+      "date": "2015-02-11",
+      "year": 2015,
+      "track": "fraud",
+      "title": "Office Depot Pays $68.5M California False Claims Act Settlement for School Overcharging",
+      "amount_display": "$68.5M CA FCA settlement ($23M relator award)",
+      "summary": "Office Depot settles whistleblower David Sherwin's California False Claims Act lawsuit for $68.5M over allegations it breached lowest-price guarantees to California school districts and local agencies buying through a Government Purchasing Alliance.",
+      "linked_case_ids": [
+        "ca-office-depot-schools-procurement-fca-2015"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.cpmlegal.com/blogs-Advocates-For-Justice/top-12-california-false-claims-act-cases-of-all-time",
+      "source_label": "Cotchett, Pitre & McCarthy CA FCA Archive"
+    },
+    {
+      "id": "tl-2018-01-11-bp-energy-102m-cfca",
+      "date": "2018-01-11",
+      "year": 2018,
+      "track": "fraud",
+      "title": "BP Energy Pays $102M California False Claims Act Settlement Over DGS Natural Gas Overbilling",
+      "amount_display": "$102.0M CA FCA settlement",
+      "summary": "On the eve of jury trial, BP Energy agrees to pay $102M to settle AG Becerra's California False Claims Act intervention alleging a decade of natural gas overcharging above DGS contractual price caps across state and local agencies.",
+      "linked_case_ids": [
+        "ca-bp-energy-dgs-natural-gas-fca-2018"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://oag.ca.gov/news/press-releases/attorney-general-becerra-bp-energy-company-pays-102-million-settlement",
+      "source_label": "California Attorney General Press Release (Jan 11, 2018)"
+    },
+    {
+      "id": "tl-2025-01-01-levine-act-sb1243-rollback",
+      "date": "2025-01-01",
+      "year": 2025,
+      "track": "politics",
+      "title": "SB 1243 & SB 1181 Take Effect, Loosening California's Section 84308 (Levine Act) Pay-to-Play Rules",
+      "amount_display": "$250 -> $500 threshold (+100%); <$50K contracts exempt",
+      "summary": "Two years after SB 1439 extended Levine Act pay-to-play bans to local elected officials, SB 1243 and SB 1181 double the disqualifying contribution threshold to $500, extend the cure window from 14 to 30 days, exempt contracts under $50,000, and de-aggregate agent/lobbyist contributions from contractor limits.",
+      "linked_case_ids": [
+        "ca-dgs-ncb-sole-source-concentration-2018-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.fppc.ca.gov/learn/pay-to-play-limits-and-prohibitions/",
+      "source_label": "FPPC Section 84308 Pay-to-Play Guidance (2025)"
+    },
+    {
+      "id": "tl-2025-12-02-lao-5095-dvbe-review",
+      "date": "2025-12-02",
+      "year": 2025,
+      "track": "reforms",
+      "title": "LAO Report 5095 Exposes 39% Agency DVBE Non-Compliance & -53% Drop in Small DVBE Subcontracts",
+      "amount_display": "39% agencies missed 3% goal; 2 suspended firms of 230 probes",
+      "summary": "LAO's statutory SB 588 review reveals 39% of mandatory-reporting state entities missed the 3% DVBE goal in FY 2023–24, 64% of 230 OSDS investigations closed with no violation (only 2 firms suspended statewide), and the flat $10,000 withholding cap coincided with a 53.1% decline in <$10K DVBE subcontracts.",
+      "linked_case_ids": [
+        "ca-dvbe-program-concentration-oversight-gap"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://lao.ca.gov/Publications/Report/5095",
+      "source_label": "LAO Report 5095 (Dec 2, 2025)"
+    }
+  ],
+  "new_forensic_discoveries": [
+    {
+      "id": "fd-dgs-ncb-staircase-doublecount",
+      "module": "payroll_it",
+      "kicker": "Live DGS Open-Data Procurement Forensics • May 2018–Nov 2026",
+      "stat_display": "$7.06B Dedup (+$1.24B / +21.4% Amendments) • 52 Serial Chains ($1.73B Double-Count)",
+      "title": "DGS's Official Sole-Source Registry Hides 52 Serial 'Staircase' Chains (+$1.73B Double-Count) & +$1.24B in Post-Award No-Bid Escalation",
+      "summary": "Algorithmic auditing of all 484 rows in DGS's official Nov 30, 2026 Non-Competitively Bid (NCB/SCR/LTB >=$1M) Open Data file ($8.793B raw) uncovers a major open-data accounting trap: DGS records sequential amendments to the same sole-source contract as brand-new rows without a parent contract ID, creating 52 serial 'staircase' amendment chains (71 continuation rows) that inflate naive totals by +$1.731B. After deduplication across 413 distinct contracts ($5.818B original -> $7.062B effective), 155 sole-source contracts (37.5%) escalated post-award by +$1.244B (+21.4%) without rebidding—led by CalHHS/FIS ($510.09M -> $784.44M, +$274.35M), HCD/SLSCO ($47.63M -> $210.03M, 4.41x), DHCS/Optum's 3-step staircase ($90.05M -> $198.51M, 2.20x), and SCO/Ernst & Young's 2-step chain ($1.19M -> $5.19M, 4.36x). Top 10 vendors control 45.9% ($3.243B) and top 4 agencies (DGS PD, CDCR, CalHHS, DHCS) control 50.4% ($3.558B)—excluding <$1M NCBs, CDT IT NCBs, and 25+ statutory budget exemptions.",
+      "ethics_tag": "Lawful Statutory Sole-Source Contracting & Open-Data Audit — Not Fraud",
+      "source_url": "https://publish.data.ca.gov/dataset/de4d1bda-09cf-42d5-a8e7-7d3cddbe34eb/resource/14932789-485b-481b-910a-dafb40d3471c/download/dgs-pd-ncb-file-for-open-data-portal-2026-nov-monthend.xlsx",
+      "source_label": "CA DGS Procurement Division Official NCB Open Data File (Nov 2026)"
+    },
+    {
+      "id": "fd-fca-vendors-post-settlement-continuity",
+      "module": "political_nexus",
+      "kicker": "Live USASpending.gov + DGS NCB × DOJ/CA-AG FCA Cross-Match • 2011–2026",
+      "stat_display": "$1.199B Post-FCA CA Awards • 2.94x Aggregate Ratio (15.6x IBM / 5.56x Carahsoft)",
+      "title": "Four Major False Claims Act Vendors Paid $408.5M in Settlements — Then Won $1.20B in Subsequent California Federal & Sole-Source Contracts",
+      "summary": "Cross-matching primary DOJ/CA-AG civil False Claims Act (FCA) settlements against live USASpending.gov API v2 California contract obligations (2016–2026, award types A–D) and DGS's NCB sole-source registry (2018–2026) demonstrates how civil settlements without debarment preserve massive public-contract pipelines. Across four major vendors with $408.49M in verified FCA settlements, subsequent California federal and DGS sole-source awards totaled $1,199.07M (2.94x penalties): IBM ($34.7M across 3 DOJ FCA settlements -> $374.00M CA DGS NCB + $168.32M USASpending CA = $542.32M, 15.63x); Carahsoft ($75.5M 2015 VMware/GSA FCA -> $420.04M USASpending CA, 5.56x); LabCorp ($49.5M 2011 CA FCA -> $155.11M USASpending CA, 3.13x); and Quest Diagnostics ($241M 2011 record CA FCA + $7.79M federal -> $81.60M USASpending CA, 0.33x). By contrast, BP Energy ($102M 2018 CA FCA) lost its exclusive DGS gas contract and recorded $0 in net new CA federal awards.",
+      "ethics_tag": "Empirical Public-Record Cross-Match (Civil FCA Settlements Without Debarment; Post-Settlement Contracting Lawful)",
+      "source_url": "https://api.usaspending.gov/api/v2/search/spending_by_category/recipient/",
+      "source_label": "Live USASpending.gov API v2 (Dec 23, 2026), CA DGS NCB File & DOJ/CA-AG FCA Releases"
+    },
+    {
+      "id": "fd-dvbe-levine-act-oversight-paradox",
+      "module": "hidden_blindspots",
+      "kicker": "Procurement Equity & Pay-to-Play Design Audit • CSA 2018-114, LAO 5095 & FPPC § 84308",
+      "stat_display": "1.8% Firms = 89% DVBE Prime $ • -53.1% Small Subcontracts • +100% Levine Threshold",
+      "title": "California's Dual Procurement Integrity Paradox: 1.8% DVBE Capture, SB 588's Small-Firm Penalty Trap & the 2025 Levine Act Rollback",
+      "summary": "Synthesizing CSA Report 2018-114, LAO Report 5095 (Dec 2, 2025), and FPPC's 2025 Section 84308 statutory changes exposes a structural inversion across California's procurement-equity and pay-to-play rules. In the DVBE program, 30 firms (1.8% of 1,671 certified DVBEs) captured $130M of $146M (89.0%) in prime awards, 39% of mandatory-reporting state agencies missed the 3% goal in FY 2023–24, and 230 OSDS investigations (2021–Apr 2025) yielded 64% no-violation and just 2 suspended firms statewide—while SB 588's flat $10,000 withholding cap (0.1%–1.0% on $1M–$10M+ primes) coincided with a -53.1% drop in <$10K DVBE subcontracts (742 to 348). Simultaneously, two years after SB 1439 extended Section 84308 pay-to-play rules to local elected officials, SB 1243 & SB 1181 (eff. Jan 1, 2025) doubled the contribution threshold (+100%, $250 -> $500), extended the cure window (+114%, 14 -> 30 days), exempted contracts under $50,000, and de-aggregated agent/lobbyist contributions from contractor limits.",
+      "ethics_tag": "Statutory & Oversight Design Audit (Lawful Policy & Contracting Frameworks — Not Fraud)",
+      "source_url": "https://lao.ca.gov/Publications/Report/5095",
+      "source_label": "LAO Report 5095 (Dec 2, 2025), CSA Report 2018-114 & FPPC Section 84308 Portal"
+    }
+  ],
+  "reproducible_data": {
+    "generated_at_utc": "2026-12-23T23:46:00Z",
+    "dgs_ncb_live_audit_2018_2026": {
+      "source_file_url": "https://publish.data.ca.gov/dataset/de4d1bda-09cf-42d5-a8e7-7d3cddbe34eb/resource/14932789-485b-481b-910a-dafb40d3471c/download/dgs-pd-ncb-file-for-open-data-portal-2026-nov-monthend.xlsx",
+      "data_dictionary_url": "https://publish.data.ca.gov/dataset/de4d1bda-09cf-42d5-a8e7-7d3cddbe34eb/resource/236ec547-42e3-4fa4-90b2-ebaf95da35f2/download/ncb-open-data-dictionary.docx",
+      "date_range": "2018-05-02 to 2026-11-30",
+      "raw_row_count": 484,
+      "raw_original_usd": 7538167776.97,
+      "raw_effective_usd": 8793185651.22,
+      "serial_chains_detected": 52,
+      "continuation_rows_deduplicated": 71,
+      "naive_double_count_inflation_usd": 1730696503.07,
+      "distinct_contract_count": 413,
+      "expanded_contract_count": 155,
+      "expanded_contract_pct": 37.5,
+      "dedup_original_usd": 5818225887.9,
+      "dedup_effective_usd": 7062489148.15,
+      "dedup_amendment_growth_usd": 1244263260.25,
+      "dedup_amendment_growth_pct": 21.4,
+      "top_10_vendors_share_pct": 45.9,
+      "top_4_agencies_share_pct": 50.4,
+      "top_10_agencies": [
+        {
+          "agency": "General Services, Department of - PD Acquisitions",
+          "distinct_contracts": 29,
+          "serial_chains": 3,
+          "effective_usd": 993056080.41,
+          "amendment_delta_usd": 43507113.04,
+          "share_pct": 14.1
+        },
+        {
+          "agency": "Corrections & Rehabilitation, Department of",
+          "distinct_contracts": 63,
+          "serial_chains": 9,
+          "effective_usd": 970650622.32,
+          "amendment_delta_usd": 256684807.8,
+          "share_pct": 13.7
+        },
+        {
+          "agency": "Health & Human Services Agency",
+          "distinct_contracts": 5,
+          "serial_chains": 1,
+          "effective_usd": 806114170.15,
+          "amendment_delta_usd": 274347619.0,
+          "share_pct": 11.4
+        },
+        {
+          "agency": "Health Care Services, Department of",
+          "distinct_contracts": 12,
+          "serial_chains": 3,
+          "effective_usd": 788097982.44,
+          "amendment_delta_usd": 146726160.82,
+          "share_pct": 11.2
+        },
+        {
+          "agency": "Housing & Community Development, Department of",
+          "distinct_contracts": 7,
+          "serial_chains": 1,
+          "effective_usd": 292514281.55,
+          "amendment_delta_usd": 184641207.34,
+          "share_pct": 4.1
+        },
+        {
+          "agency": "General Services, Department of",
+          "distinct_contracts": 35,
+          "serial_chains": 4,
+          "effective_usd": 222827893.12,
+          "amendment_delta_usd": 8788754.2,
+          "share_pct": 3.2
+        },
+        {
+          "agency": "Controller's Office, State",
+          "distinct_contracts": 11,
+          "serial_chains": 2,
+          "effective_usd": 216902134.44,
+          "amendment_delta_usd": 5468132.0,
+          "share_pct": 3.1
+        },
+        {
+          "agency": "Water Resources, Department of",
+          "distinct_contracts": 4,
+          "serial_chains": 0,
+          "effective_usd": 208411217.0,
+          "amendment_delta_usd": 12621628.0,
+          "share_pct": 3.0
+        },
+        {
+          "agency": "High-Speed Rail Authority",
+          "distinct_contracts": 7,
+          "serial_chains": 1,
+          "effective_usd": 207496391.95,
+          "amendment_delta_usd": 31910990.0,
+          "share_pct": 2.9
+        },
+        {
+          "agency": "Department of Health Care Access and Information",
+          "distinct_contracts": 1,
+          "serial_chains": 0,
+          "effective_usd": 204602494.0,
+          "amendment_delta_usd": 0.0,
+          "share_pct": 2.9
+        }
+      ],
+      "top_12_vendors": [
+        {
+          "vendor": "Fidelity Information Services, LLC (FIS)",
+          "distinct_contracts": 2,
+          "serial_chains": 0,
+          "effective_usd": 789308895.05,
+          "amendment_delta_usd": 274347619.0,
+          "share_pct": 11.2
+        },
+        {
+          "vendor": "IBM Corporation",
+          "distinct_contracts": 2,
+          "serial_chains": 0,
+          "effective_usd": 374000000.0,
+          "amendment_delta_usd": 0.0,
+          "share_pct": 5.3
+        },
+        {
+          "vendor": "Perimeter Solutions LP",
+          "distinct_contracts": 3,
+          "serial_chains": 0,
+          "effective_usd": 362310706.76,
+          "amendment_delta_usd": 0.0,
+          "share_pct": 5.1
+        },
+        {
+          "vendor": "Epidaurus DBA Amity Foundation",
+          "distinct_contracts": 7,
+          "serial_chains": 4,
+          "effective_usd": 331745759.69,
+          "amendment_delta_usd": 105295817.67,
+          "share_pct": 4.7
+        },
+        {
+          "vendor": "Various",
+          "distinct_contracts": 8,
+          "serial_chains": 1,
+          "effective_usd": 328767810.73,
+          "amendment_delta_usd": 0.0,
+          "share_pct": 4.7
+        },
+        {
+          "vendor": "Center Point, Inc.",
+          "distinct_contracts": 7,
+          "serial_chains": 2,
+          "effective_usd": 230653195.98,
+          "amendment_delta_usd": 69170312.92,
+          "share_pct": 3.3
+        },
+        {
+          "vendor": "SLSCO, Ltd.",
+          "distinct_contracts": 1,
+          "serial_chains": 0,
+          "effective_usd": 210027500.0,
+          "amendment_delta_usd": 162400000.0,
+          "share_pct": 3.0
+        },
+        {
+          "vendor": "Optum Government Solutions, Inc.",
+          "distinct_contracts": 2,
+          "serial_chains": 1,
+          "effective_usd": 206839893.5,
+          "amendment_delta_usd": 109089878.17,
+          "share_pct": 2.9
+        },
+        {
+          "vendor": "Ecosystem Investment Partners (EIP)",
+          "distinct_contracts": 2,
+          "serial_chains": 0,
+          "effective_usd": 204821217.0,
+          "amendment_delta_usd": 10821342.0,
+          "share_pct": 2.9
+        },
+        {
+          "vendor": "Unleashing Leaders, Inc.",
+          "distinct_contracts": 1,
+          "serial_chains": 0,
+          "effective_usd": 204602494.0,
+          "amendment_delta_usd": 0.0,
+          "share_pct": 2.9
+        },
+        {
+          "vendor": "Intellectual Technology, Inc.",
+          "distinct_contracts": 2,
+          "serial_chains": 0,
+          "effective_usd": 199462563.72,
+          "amendment_delta_usd": 65447362.37,
+          "share_pct": 2.8
+        },
+        {
+          "vendor": "California Communications Access Foundation (CCAF)",
+          "distinct_contracts": 1,
+          "serial_chains": 0,
+          "effective_usd": 154816000.0,
+          "amendment_delta_usd": 61471500.0,
+          "share_pct": 2.2
+        }
+      ],
+      "by_start_year": [
+        {
+          "year": 2018,
+          "distinct_contracts": 45,
+          "original_usd": 954773758.33,
+          "effective_usd": 1069202027.06
+        },
+        {
+          "year": 2019,
+          "distinct_contracts": 61,
+          "original_usd": 494598841.7,
+          "effective_usd": 563464622.72
+        },
+        {
+          "year": 2020,
+          "distinct_contracts": 56,
+          "original_usd": 371274619.21,
+          "effective_usd": 442185388.29
+        },
+        {
+          "year": 2021,
+          "distinct_contracts": 72,
+          "original_usd": 815507115.68,
+          "effective_usd": 990322208.29
+        },
+        {
+          "year": 2022,
+          "distinct_contracts": 31,
+          "original_usd": 221666030.08,
+          "effective_usd": 409011642.47
+        },
+        {
+          "year": 2023,
+          "distinct_contracts": 38,
+          "original_usd": 1314665498.75,
+          "effective_usd": 1842019895.54
+        },
+        {
+          "year": 2024,
+          "distinct_contracts": 47,
+          "original_usd": 554724992.18,
+          "effective_usd": 587383633.59
+        },
+        {
+          "year": 2025,
+          "distinct_contracts": 35,
+          "original_usd": 698173362.33,
+          "effective_usd": 751737077.63
+        },
+        {
+          "year": 2026,
+          "distinct_contracts": 27,
+          "original_usd": 390135443.34,
+          "effective_usd": 403505642.4
+        }
+      ],
+      "top_serial_chains": [
+        {
+          "agency": "Health Care Services, Department of",
+          "vendor": "Optum Government Solutions, Inc.",
+          "start_year": 2018,
+          "end_year": 2021,
+          "steps": 3,
+          "ncb_numbers": [
+            "NCB20181015",
+            "NCB20181110",
+            "NCB20201628"
+          ],
+          "original_usd": 90052941.45,
+          "effective_usd": 198509210.18,
+          "amendment_delta_usd": 108456268.73,
+          "multiplier": 2.2
+        },
+        {
+          "agency": "Corrections & Rehabilitation, Department of",
+          "vendor": "Center Point, Inc.",
+          "start_year": 2023,
+          "end_year": 2025,
+          "steps": 3,
+          "ncb_numbers": [
+            "NCB20222534",
+            "NCB20232888",
+            "NCB20243040"
+          ],
+          "original_usd": 75755207.95,
+          "effective_usd": 107663474.83,
+          "amendment_delta_usd": 31908266.88,
+          "multiplier": 1.42
+        },
+        {
+          "agency": "Corrections & Rehabilitation, Department of",
+          "vendor": "Epidaurus DBA Amity Foundation",
+          "start_year": 2023,
+          "end_year": 2025,
+          "steps": 3,
+          "ncb_numbers": [
+            "NCB20222533",
+            "NCB20232885",
+            "NCB20243038"
+          ],
+          "original_usd": 72343095.0,
+          "effective_usd": 105752464.34,
+          "amendment_delta_usd": 33409369.34,
+          "multiplier": 1.46
+        },
+        {
+          "agency": "Corrections & Rehabilitation, Department of",
+          "vendor": "Epidaurus DBA Amity Foundation",
+          "start_year": 2023,
+          "end_year": 2025,
+          "steps": 3,
+          "ncb_numbers": [
+            "NCB20222537",
+            "NCB20232886",
+            "NCB20243036"
+          ],
+          "original_usd": 72267490.0,
+          "effective_usd": 104594677.5,
+          "amendment_delta_usd": 32327187.5,
+          "multiplier": 1.45
+        },
+        {
+          "agency": "Corrections & Rehabilitation, Department of",
+          "vendor": "Epidaurus DBA Amity Foundation",
+          "start_year": 2023,
+          "end_year": 2025,
+          "steps": 3,
+          "ncb_numbers": [
+            "NCB20222536",
+            "NCB20232887",
+            "NCB20243037"
+          ],
+          "original_usd": 63742921.0,
+          "effective_usd": 94374541.5,
+          "amendment_delta_usd": 30631620.5,
+          "multiplier": 1.48
+        },
+        {
+          "agency": "Corrections & Rehabilitation, Department of",
+          "vendor": "Center Point, Inc.",
+          "start_year": 2023,
+          "end_year": 2025,
+          "steps": 3,
+          "ncb_numbers": [
+            "NCB20222479",
+            "NCB20232883",
+            "NCB20243041"
+          ],
+          "original_usd": 64972645.95,
+          "effective_usd": 93300307.83,
+          "amendment_delta_usd": 28327661.88,
+          "multiplier": 1.44
+        },
+        {
+          "agency": "Corrections & Rehabilitation, Department of",
+          "vendor": "Phoenix House of California",
+          "start_year": 2023,
+          "end_year": 2025,
+          "steps": 3,
+          "ncb_numbers": [
+            "NCB20222478",
+            "NCB20232884",
+            "NCB20243039"
+          ],
+          "original_usd": 51116850.81,
+          "effective_usd": 75047435.9,
+          "amendment_delta_usd": 23930585.09,
+          "multiplier": 1.47
+        },
+        {
+          "agency": "Children & Families Commission",
+          "vendor": "Rescue Agency Public Benefit, LLC",
+          "start_year": 2023,
+          "end_year": 2024,
+          "steps": 2,
+          "ncb_numbers": [
+            "NCB20222641",
+            "NCB20232875"
+          ],
+          "original_usd": 55841190.0,
+          "effective_usd": 65841190.0,
+          "amendment_delta_usd": 10000000.0,
+          "multiplier": 1.18
+        },
+        {
+          "agency": "Transportation, Department of",
+          "vendor": "Various",
+          "start_year": 2019,
+          "end_year": 2022,
+          "steps": 2,
+          "ncb_numbers": [
+            "NCB20191274",
+            "NCB20212166"
+          ],
+          "original_usd": 65000000.0,
+          "effective_usd": 65000000.0,
+          "amendment_delta_usd": 0.0,
+          "multiplier": 1.0
+        },
+        {
+          "agency": "General Services, Department of - PD Acquisitions",
+          "vendor": "Survey Equipment",
+          "start_year": 2021,
+          "end_year": 2021,
+          "steps": 3,
+          "ncb_numbers": [
+            "NCB20201745",
+            "NCB20201940",
+            "NCB20201972"
+          ],
+          "original_usd": 20000000.0,
+          "effective_usd": 33500000.0,
+          "amendment_delta_usd": 13500000.0,
+          "multiplier": 1.68
+        },
+        {
+          "agency": "Health Care Services, Department of",
+          "vendor": "Health Services Advisory Group, Inc.",
+          "start_year": 2018,
+          "end_year": 2019,
+          "steps": 2,
+          "ncb_numbers": [
+            "NCB20181039",
+            "NCB20181239"
+          ],
+          "original_usd": 25400000.0,
+          "effective_usd": 29872000.0,
+          "amendment_delta_usd": 4472000.0,
+          "multiplier": 1.18
+        },
+        {
+          "agency": "Housing & Community Development, Department of",
+          "vendor": "Horne, LLP",
+          "start_year": 2023,
+          "end_year": 2024,
+          "steps": 2,
+          "ncb_numbers": [
+            "NCB20222604",
+            "NCB20232803"
+          ],
+          "original_usd": 17514770.4,
+          "effective_usd": 23982104.4,
+          "amendment_delta_usd": 6467334.0,
+          "multiplier": 1.37
+        }
+      ],
+      "top_amendment_multipliers": [
+        {
+          "agency": "Housing & Community Development, Department of",
+          "vendor": "Prosio Communications, Inc.",
+          "start_year": 2021,
+          "end_year": 2021,
+          "steps": 1,
+          "ncb_numbers": [
+            "NCB20201918"
+          ],
+          "original_usd": 3197163.0,
+          "effective_usd": 15000000.0,
+          "amendment_delta_usd": 11802837.0,
+          "multiplier": 4.69
+        },
+        {
+          "agency": "Housing & Community Development, Department of",
+          "vendor": "SLSCO, Ltd.",
+          "start_year": 2022,
+          "end_year": 2022,
+          "steps": 1,
+          "ncb_numbers": [
+            "NCB20212120"
+          ],
+          "original_usd": 47627500.0,
+          "effective_usd": 210027500.0,
+          "amendment_delta_usd": 162400000.0,
+          "multiplier": 4.41
+        },
+        {
+          "agency": "Controller's Office, State",
+          "vendor": "Ernst & Young LLP",
+          "start_year": 2024,
+          "end_year": 2024,
+          "steps": 2,
+          "ncb_numbers": [
+            "NCB20242927",
+            "NCB20242985"
+          ],
+          "original_usd": 1194476.0,
+          "effective_usd": 5194108.0,
+          "amendment_delta_usd": 3999632.0,
+          "multiplier": 4.35
+        },
+        {
+          "agency": "General Services, Department of - PD Acquisitions",
+          "vendor": "Beam Global",
+          "start_year": 2021,
+          "end_year": 2021,
+          "steps": 1,
+          "ncb_numbers": [
+            "NCB20212005"
+          ],
+          "original_usd": 5000000.0,
+          "effective_usd": 17000000.0,
+          "amendment_delta_usd": 12000000.0,
+          "multiplier": 3.4
+        },
+        {
+          "agency": "Health Care Services, Department of",
+          "vendor": "Deloitte Consulting LLP",
+          "start_year": 2024,
+          "end_year": 2024,
+          "steps": 1,
+          "ncb_numbers": [
+            "NCB20232688"
+          ],
+          "original_usd": 2355840.0,
+          "effective_usd": 7619040.0,
+          "amendment_delta_usd": 5263200.0,
+          "multiplier": 3.23
+        },
+        {
+          "agency": "Financial Information System for California - FI$Cal",
+          "vendor": "LCS Technologies, Inc.",
+          "start_year": 2019,
+          "end_year": 2019,
+          "steps": 1,
+          "ncb_numbers": [
+            "NCB20181165"
+          ],
+          "original_usd": 1500000.0,
+          "effective_usd": 3500000.0,
+          "amendment_delta_usd": 2000000.0,
+          "multiplier": 2.33
+        },
+        {
+          "agency": "Treasurer, State",
+          "vendor": "TIAA-CREF Tuition Financing, Inc.",
+          "start_year": 2026,
+          "end_year": 2026,
+          "steps": 1,
+          "ncb_numbers": [
+            "NCB20263315"
+          ],
+          "original_usd": 7156969.15,
+          "effective_usd": 16156969.15,
+          "amendment_delta_usd": 9000000.0,
+          "multiplier": 2.26
+        },
+        {
+          "agency": "Health Care Services, Department of",
+          "vendor": "Optum Government Solutions, Inc.",
+          "start_year": 2018,
+          "end_year": 2021,
+          "steps": 3,
+          "ncb_numbers": [
+            "NCB20181015",
+            "NCB20181110",
+            "NCB20201628"
+          ],
+          "original_usd": 90052941.45,
+          "effective_usd": 198509210.18,
+          "amendment_delta_usd": 108456268.73,
+          "multiplier": 2.2
+        },
+        {
+          "agency": "Peace Officer Standards & Training, Commission on",
+          "vendor": "Allen Communications Learnin Services",
+          "start_year": 2021,
+          "end_year": 2021,
+          "steps": 1,
+          "ncb_numbers": [
+            "NCB20201697"
+          ],
+          "original_usd": 1374842.2,
+          "effective_usd": 2999575.2,
+          "amendment_delta_usd": 1624733.0,
+          "multiplier": 2.18
+        },
+        {
+          "agency": "Finance, Department of",
+          "vendor": "Filsinger Energy Partners, Inc.",
+          "start_year": 2020,
+          "end_year": 2020,
+          "steps": 2,
+          "ncb_numbers": [
+            "NCB20191384",
+            "NCB20191579"
+          ],
+          "original_usd": 2200000.0,
+          "effective_usd": 4700000.0,
+          "amendment_delta_usd": 2500000.0,
+          "multiplier": 2.14
+        }
+      ]
+    },
+    "fca_vendors_usaspending_dgs_crossmatch": {
+      "api_endpoint": "https://api.usaspending.gov/api/v2/search/spending_by_category/recipient/",
+      "query_date_utc": "2026-12-23",
+      "query_filters": {
+        "time_period": "2016-01-01 to 2026-12-31",
+        "place_of_performance": "USA / CA",
+        "award_type_codes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "vendors": [
+        {
+          "vendor": "Carahsoft Technology Corp.",
+          "fca_settlement_usd": 75500000,
+          "fca_date": "2015-06-30",
+          "fca_basis": "DOJ/GSA civil False Claims Act settlement with VMware resolving allegations of concealing commercial pricing practices and overcharging government agencies (U.S. ex rel. Smith v. VMware, Inc. et al., E.D. Va.; no admission of liability).",
+          "fca_source_url": "https://www.gsaig.gov/news/vmware-and-carahsoft-agree-pay-755-million-settle-claims-they-concealed-commercial-pricing-and",
+          "usaspending_ca_2016_2026_usd": 420040000,
+          "dgs_ncb_2018_2026_usd": 0,
+          "combined_post_fca_ca_usd": 420040000,
+          "post_award_to_settlement_ratio": 5.56,
+          "status_note": "Continued winning federal IT contracts performed in California; also holds major California DGS leveraged procurement (CMAS/SLP/NASPO) reseller agreements."
+        },
+        {
+          "vendor": "IBM Corporation",
+          "fca_settlement_usd": 34700000,
+          "fca_date": "2007-08-16 / 2019-06-14 / 2026-04-10",
+          "fca_basis": "Three DOJ civil False Claims Act settlements: $2.9M (2007 GSA IT kickback allegations), $14.8M (June 2019 Maryland Health Benefit Exchange IT procurement misrepresentation allegations), and $17.0M (April 2026 Civil Division Fraud Section FCA settlement; no admission of liability).",
+          "fca_source_url": "https://www.justice.gov/archives/opa/pr/ibm-agrees-pay-148-million-settle-false-claims-act-allegations-related-maryland-health",
+          "usaspending_ca_2016_2026_usd": 168320000,
+          "dgs_ncb_2018_2026_usd": 374000000,
+          "combined_post_fca_ca_usd": 542320000,
+          "post_award_to_settlement_ratio": 15.63,
+          "status_note": "Includes $350.0M DHCS sole-source NCB (NCB20181035) and $24.0M CDT Special Category Request (488) in DGS NCB registry plus $168.32M in USASpending.gov CA federal contracts."
+        },
+        {
+          "vendor": "Laboratory Corporation of America (LabCorp)",
+          "fca_settlement_usd": 49500000,
+          "fca_date": "2011-08-30",
+          "fca_basis": "California False Claims Act settlement resolving allegations of Medi-Cal laboratory overcharging and kickbacks (companion action to Quest Diagnostics).",
+          "fca_source_url": "https://www.cpmlegal.com/blogs-Advocates-For-Justice/top-12-california-false-claims-act-cases-of-all-time",
+          "usaspending_ca_2016_2026_usd": 155110000,
+          "dgs_ncb_2018_2026_usd": 0,
+          "combined_post_fca_ca_usd": 155110000,
+          "post_award_to_settlement_ratio": 3.13,
+          "status_note": "Includes $92.25M Laboratory Corporation of America and $62.76M Monogram Biosciences Inc. CA federal contracts (2016–2026)."
+        },
+        {
+          "vendor": "Quest Diagnostics Incorporated",
+          "fca_settlement_usd": 248790000,
+          "fca_date": "2011-05-19 / 2015-08-25 / 2017-04-28",
+          "fca_basis": "$241.0M California False Claims Act settlement (May 2011 — largest recovery in California FCA history, resolving 15+ years of Medi-Cal overcharging and kickback allegations), plus $1.79M (Aug 2015 USAO-EDCA) and $6.0M (Apr 2017 USAO-DC) federal FCA settlements.",
+          "fca_source_url": "https://oag.ca.gov/news/press-releases/attorney-general-kamala-d-harris-announces-241-million-settlement-quest",
+          "usaspending_ca_2016_2026_usd": 81600000,
+          "dgs_ncb_2018_2026_usd": 0,
+          "combined_post_fca_ca_usd": 81600000,
+          "post_award_to_settlement_ratio": 0.33,
+          "status_note": "Retained Medi-Cal provider eligibility and won $81.60M in USASpending.gov CA federal contracts (2016–2026), incl. $64.72M Quest Diagnostics Inc. and $17.51M Quest Diagnostics Nichols Institute."
+        },
+        {
+          "vendor": "Office Depot / ODP Business Solutions (Contrast Case)",
+          "fca_settlement_usd": 68500000,
+          "fca_date": "2015-02-11",
+          "fca_basis": "California False Claims Act settlement (whistleblower David Sherwin) resolving allegations of overcharging California school districts and local agencies under a Government Purchasing Alliance.",
+          "fca_source_url": "https://www.cpmlegal.com/blogs-Advocates-For-Justice/top-12-california-false-claims-act-cases-of-all-time",
+          "usaspending_ca_2016_2026_usd": 670000,
+          "dgs_ncb_2018_2026_usd": 0,
+          "combined_post_fca_ca_usd": 670000,
+          "post_award_to_settlement_ratio": 0.01,
+          "status_note": "Minimal post-settlement federal CA contract volume ($0.67M net)."
+        },
+        {
+          "vendor": "BP Energy Company (Contrast Case — Contract Terminated)",
+          "fca_settlement_usd": 102000000,
+          "fca_date": "2018-01-11",
+          "fca_basis": "California False Claims Act settlement (AG Becerra; whistleblower Chris Schroen) resolving allegations of knowingly quoting and charging natural gas prices above contractual price caps to CA state and local agencies over ~10 years.",
+          "fca_source_url": "https://oag.ca.gov/news/press-releases/attorney-general-becerra-bp-energy-company-pays-102-million-settlement",
+          "usaspending_ca_2016_2026_usd": -70000,
+          "dgs_ncb_2018_2026_usd": 0,
+          "combined_post_fca_ca_usd": 0,
+          "post_award_to_settlement_ratio": 0.0,
+          "status_note": "Contrast case: lost exclusive California DGS natural gas contract and recorded $0 in net new USASpending.gov CA contracts (-$0.07M de-obligations)."
+        }
+      ],
+      "four_continuing_vendors_summary": {
+        "vendors": [
+          "Carahsoft Technology Corp.",
+          "IBM Corporation",
+          "Laboratory Corporation of America",
+          "Quest Diagnostics Incorporated"
+        ],
+        "combined_fca_settlements_usd": 408490000,
+        "combined_post_fca_ca_contracts_usd": 1199070000,
+        "aggregate_post_award_to_settlement_ratio": 2.94
+      }
+    },
+    "dvbe_and_levine_act_metrics": {
+      "dvbe_csa_2018_114_fy2017_18": {
+        "certified_dvbe_firms": 1671,
+        "firms_receiving_prime_contracts": 133,
+        "prime_participation_rate_pct": 8.0,
+        "total_prime_dvbe_awards_usd": 146000000,
+        "top_30_firms_awards_usd": 130000000,
+        "top_30_firms_share_of_dollars_pct": 89.0,
+        "top_30_firms_share_of_certified_pct": 1.8
+      },
+      "dvbe_lao_5095_dec_2025": {
+        "statewide_3pct_goal_met_years_of_10": 9,
+        "mandatory_entities_meeting_goal_fy23_24_pct": 57,
+        "mandatory_entities_missing_goal_fy23_24_pct": 39,
+        "osds_investigations_2021_to_apr_2025": 230,
+        "certification_compliance_reviews": 163,
+        "alleged_program_abuse_cases": 67,
+        "underutilization_cases": 34,
+        "underutilization_share_of_abuse_pct": 50.7,
+        "closed_cases_no_violation_pct": 64,
+        "closed_cases_sanction_pct": 33,
+        "closed_cases_mixed_pct": 3,
+        "suspended_dvbe_firms_dec_2024": 2,
+        "sb588_withholding_cap_usd": 10000,
+        "small_subcontracts_under_10k_fy20_21": 742,
+        "small_subcontracts_under_10k_fy23_24": 348,
+        "small_subcontracts_change_pct": -53.1,
+        "approved_substitutions_2021_2025_min": 50,
+        "fiscal_auto_notifications_2024": 3070
+      },
+      "levine_act_section_84308_shift_2025": {
+        "sb1439_effective_date": "2023-01-01",
+        "sb1243_sb1181_effective_date": "2025-01-01",
+        "threshold_before_usd": 250,
+        "threshold_after_usd": 500,
+        "threshold_change_pct": 100.0,
+        "cure_return_window_before_days": 14,
+        "cure_return_window_after_days": 30,
+        "cure_window_change_pct": 114.3,
+        "newly_exempt_contract_ceiling_usd": 50000,
+        "agent_contributions_deaggregated": true
+      }
+    }
+  }
+}

@@ -1,0 +1,714 @@
+{
+  "metadata": {
+    "title": "Wave 9 Original Cross-Database Forensic Discoveries (Grants/Healthcare, Special Districts, 114-Nonprofit 990×USASpending & DGS NCB/FCA/DVBE)",
+    "as_of_date": "2026-12-23",
+    "generated_at_utc": "2026-12-24T00:10:05Z",
+    "generator_script": "scripts/forensic_wave9_original.py",
+    "counts": {
+      "headline_discoveries": 12,
+      "appropriation_portfolios": 7,
+      "sco_delinquency_instances_7yr": 6414,
+      "water_districts_analyzed": 544,
+      "grand_jury_counties": 6,
+      "nonprofits_crossmatched": 114,
+      "dgs_ncb_distinct_contracts": 413,
+      "fca_vendors_crossmatched": 6
+    },
+    "ethics_disclaimer": "Non-partisan primary-source forensic cross-database analysis. Appropriation lag, balance-sheet leverage, sole-source NCB amendments, civil False Claims Act settlements without admission of liability, and statutory reporting delinquencies are NOT criminal fraud unless separately established by court conviction or formal admission."
+  },
+  "headline_discoveries": [
+    {
+      "id": "fd-w9-appropriation-to-delivery-lag-index",
+      "module": "wave9_grants_healthcare",
+      "kicker": "Cross-Portfolio Capital Delivery Index • CWC / CPUC / DHCS / HCD / CARB / LAO (2014–2026)",
+      "stat_display": "$24.71B Authorized → 0%–4.2% Operational",
+      "title": "California's 7-Portfolio 'Appropriation-to-Delivery Lag' Index: $24.7B Authorized Across Water, Broadband, Behavioral Health, Housing & Climate With Near-Zero Verified Operational Delivery",
+      "summary": "Cross-matching voter/legislative authorizations against official agency award and completion ledgers across 7 flagship California grant portfolios totaling $24.71B reveals a structural chasm between 'funds announced' and operational delivery. Prop 1 (2014) Water Storage ($2.70B) stands at 0.0% operational storage after 12.1 years (only 10.8% [$291M Harvest Water] in final construction; 3 of 8 projects collapsed/suspended). Federal BEAD broadband ($1.86B) took 5.0 years just to sign its Notice of Award (Nov 2, 2026; 0.0% built), while SB 156 Last-Mile FFA ($2.00B) awarded 61.5% ($1.23B) after 5.4 years with $550M (27.5%) delayed to FY 2027–28 and $37.57M rescinded from AVX Networks. Under Prop 1 (2024), Bond BHCIP ($4.40B) committed 100%+ of funds yet only 1 of 334 facilities (0.3%) was open as of Oct 30, 2026 (projected 4.2% by year-end), and Homekey+ ($2.145B NOFA) awarded 46.6% (~$1.0B) with 0.0% leased up. Meanwhile, Prop 4 Climate Bond ($10.0B) appropriated 35.0% ($3.5B) in Year 1 (using ~$300M to backfill General Fund cuts), and CARB HVIP ($1.60B+) crossed $1.0B redeemed (62.5%) while carrying a 90.4% unredeemed voucher queue (3,293 unredeemed vs. 350 redeemed in Aug 2026).",
+      "ethics_tag": "Public Delivery Lag & Fiscal Tracking Analysis (Non-Criminal)",
+      "source_url": "https://lao.ca.gov/Publications/Report/4954",
+      "source_label": "LAO Reports 4954/5076/5115, CPUC, DHCS, HCD & CARB (2025–2026)"
+    },
+    {
+      "id": "fd-w9-medi-cal-calaim-dual-blindspot",
+      "module": "wave9_grants_healthcare",
+      "kicker": "DHCS Upstream vs. Downstream Audit • LAO 5003/5210, CSA 2023-115 & HHS-OIG OAS-25-06-061",
+      "stat_display": "0.9%–1.8% CalAIM Take-Up / 49.0% Unreported MFCU",
+      "title": "Medi-Cal's Dual Oversight Blind Spot: $3.35B CalAIM Capacity Grants Reaching <2% of Enrollees While DHCS Failed to Report 49.0% ($113.3M) of MFCU Fraud Overpayments",
+      "summary": "Synthesizing four independent 2023–2026 watchdogs exposes a twin governance breakdown at DHCS. Upstream, despite $3.35B in expiring CalAIM infrastructure grants ($1.85B PATH + $1.50B IPP), LAO Report 5003 found only 0.9% of Medi-Cal managed care enrollees used Enhanced Care Management (vs. 3%–5% eligible target; ~20% of homeless members) and 0.9% used Community Supports in 2024 (with CalOptima alone accounting for ~1/3 of statewide Community Supports); by Q1 2026 take-up reached ~1.8% ECM (267,500) and ~1.1% Community Supports (166,500), with just 111 Transitional Rent users statewide, while CSA 2023-115 showed DHCS deferred county behavioral health sanctions across FY 2023–25. Downstream, HHS-OIG Audit OAS-25-06-061 (Sept 3, 2026) revealed DHCS failed to report and return 49.0% ($113.27M; $47.77M federal share) of FY 2023 MFCU-determined fraud overpayments across 14 of 26 cases on Form CMS-64, and missed the 1-year statutory deadline on 32.4% ($74.9M).",
+      "ethics_tag": "Administrative Oversight & Improper Payment Audit",
+      "source_url": "https://oig.hhs.gov/reports/all/2026/california-did-not-report-and-return-all-medicaid-overpayments-for-the-states-medicaid-fraud-control-unit-cases/",
+      "source_label": "HHS-OIG OAS-25-06-061, LAO 5003/5210 & CSA 2023-115"
+    },
+    {
+      "id": "fd-w9-2026-ca-healthcare-fca-billion-wave",
+      "module": "wave9_grants_healthcare",
+      "kicker": "2026 Federal Healthcare FCA Concentration • DOJ OPA & USAO-EDCA",
+      "stat_display": "$1.081B in 2 CA Settlements (15.9% of US Record)",
+      "title": "Two California-Headquartered Healthcare Entities Accounted for $1.081 Billion in 2026 Federal FCA Settlements—Signaling a Shift to Mega-Scale Systemic Billing Enforcement",
+      "summary": "Cross-matching 2026 DOJ False Claims Act releases reveals an unprecedented concentration of federal healthcare recoveries in California. Just two California-headquartered organizations—Oakland's Kaiser Permanente affiliates ($556M, Jan 14, 2026; largest Medicare Advantage risk-adjustment settlement ever, $95M relator share, no liability admission) and Los Angeles's Global Wound Care Medical Group ($525M, Dec 21, 2026; largest wound-care settlement ever and first Medicare enrollment-fraud FCA resolution, with formal admissions, $316M CMS payment halt, and 50-year OIG exclusion)—generated $1.081 billion in federal FCA resolutions in 11 months. That two-case California total equals 15.9% of the entire United States' record $6.8 billion FY 2025 FCA recovery total across all sectors nationwide.",
+      "ethics_tag": "Mixed Civil FCA Enforcement (1 Admitted Fraud / 1 No-Admission Settlement)",
+      "source_url": "https://www.justice.gov/usao-edca/pr/global-wound-care-medical-group-enters-525-million-settlement-resolve-false-claims-act",
+      "source_label": "DOJ USAO-EDCA (Dec 21, 2026) & DOJ OPA (Jan 14 & Jan 16, 2026)"
+    },
+    {
+      "id": "fd-special-district-7yr-sco-nonfiling-ledger",
+      "module": "hidden_blindspots",
+      "kicker": "7-Year SCO Non-Compliance Ledger • FY 2018-19 to FY 2024-25",
+      "stat_display": "6,414 Delinquencies • Non-Filers +118.5% (27 → 59) • 36 Chronic",
+      "title": "Special District Reporting Dark Zones: 173 Districts Failed to File With SCO Over 7 Years While Statewide Revenues Surged +26.8% to $114.68B",
+      "summary": "Cross-matching all 7 consecutive California State Controller's Office late/non-filing datasets (FY 2018-19 through FY 2024-25, updated Oct. 28, 2026) exposes 6,414 delinquent filings (6,110 Filed Late + 304 Failed to File) across 2,427 unique late filers and 173 unique non-filers. Annual 'Failed to File' counts more than doubled from 27 (FY18-19) and 18 (FY19-20) to 59 in FY 2024-25 (959 total delinquent = 20.5% of active filers). Thirty-six chronic non-filers failed to file 3–6 times—35 of which reported $17.31M in combined annual revenues before going dark, led by Clovis Cemetery District (5 straight missed years despite $728,955/yr in tax levies), WateReuse Finance Authority ($2.60M), and Sultana CSD ($5.14M). Tulare County alone accounted for 45 non-filing instances (14.8% statewide; 20.3% in FY25). Meanwhile, total special-district revenues jumped from $90.47B (FY22) to $114.68B (FY25), generating a 4-year cumulative revenue-over-expenditure surplus of $21.02B.",
+      "ethics_tag": "Structural Oversight Gap (Audit Compliance Deficiency, Not Criminal Fraud)",
+      "source_url": "https://bythenumbers.sco.ca.gov/Special-Districts/Special-Districts-that-filed-late-or-failed-to-fil/p5m8-v9vf",
+      "source_label": "CA State Controller's Office Socrata Datasets (FY 2018-19 – FY 2024-25, Oct. 2026)"
+    },
+    {
+      "id": "fd-small-water-district-ga-overhead-penalty",
+      "module": "hidden_blindspots",
+      "kicker": "Small-District Fragmentation Tax • FY 2024-25 SCO Water Enterprise Analysis",
+      "stat_display": "2.14× Higher G&A Overhead (26.8% Tiny vs. 12.5% Large) • 59 ≥50% G&A",
+      "title": "The Small-District Overhead Tax: Tiny Independent Water Districts Spend 2.14× More of Their Operating Budgets on Administration Than Large Utilities",
+      "summary": "Analyzing all 544 independent California water enterprise districts (OpEx ≥ $100K, G&A > $0) in SCO's Oct. 28, 2026 FY 2024-25 expenditure dataset (m9u3-wdam) reveals a steep structural fragmentation penalty: weighted General & Administrative (G&A) share falls monotonically with scale from 26.78% in tiny districts ($100K–$1M OpEx, n=205; mean 28.08%) and 24.58% in small districts ($1M–$5M, n=143) to 22.38% in mid-sized districts ($5M–$25M, n=120) and just 12.52% in large utilities ($25M+, n=76). Fully 59 independent water districts (10.8% of the cohort; 31 of 205 tiny districts = 15.1%) spent ≥50% of all operating expenses on G&A, totaling $117.04M in G&A out of $197.42M in OpEx (59.29% aggregate)—though a subset of ≥70%-G&A entities are legally wholesale/planning or groundwater sustainability agencies rather than retail pipe operators. This empirical curve directly corroborates the June 2026 Marin County Civil Grand Jury's warning on duplicated special-district overhead.",
+      "ethics_tag": "Structural Oversight Blind Spot (Not All Special Districts Are Mismanaged)",
+      "source_url": "https://districts.bythenumbers.sco.ca.gov/",
+      "source_label": "CA State Controller's Office Special Districts Expenditures (m9u3-wdam, Oct. 28, 2026)"
+    },
+    {
+      "id": "fd-grand-jury-special-district-governance-synthesis-2024-2026",
+      "module": "hidden_blindspots",
+      "kicker": "Cross-County Civil Grand Jury Synthesis • 6 Counties (2024–2026)",
+      "stat_display": "6 Counties • 50+ Marin Districts • $4.0M Harbor Loss • 5-Yr Audit Gap",
+      "title": "California's Shadow Watchdogs: 2024–2026 County Civil Grand Juries Expose Repeating Audit, Rate-Setting & Fragmentation Failures Across Special Districts",
+      "summary": "Synthesizing six primary 2024–2026 California Civil Grand Jury investigations (Marin, Del Norte, Fresno, San Benito, Orange, and San Luis Obispo Counties) documents recurring governance failures in special districts rarely covered by statewide press: Del Norte jurors (July 2025) issued 19 findings after Crescent City Harbor District swung to a $4.00M FY24 net loss with 16 inconsistent reporting formats and no FY24 budget comparison; Marin jurors (June 2026) documented duplicated admin systems across 50+ districts where lack of board term limits deters consolidation; Fresno jurors (May 2024) exposed ~5 years without external audits at Clovis Cemetery District despite $728,955/yr in property-tax levies; San Benito jurors (June 2026) issued 17 recommendations after Sunnyslope County Water District imposed a premature sewer rate hike requiring rollbacks and refunds; Orange County (June 2026) found ~45% of water retailers omitted 2025 PFAS advisories; and San Luis Obispo (April 2026) flagged basic governance and mapping breakdowns at Santa Margarita Cemetery District.",
+      "ethics_tag": "Internal-Control & Oversight Gap (Not Criminal Fraud)",
+      "source_url": "https://www.marincounty.gov/departments/grand-jury/civil-grand-jury-reports/2025-2026-civil-grand-jury-reports/better-service-lower-cost-optimizing-essential-services-future-marin",
+      "source_label": "Marin, Del Norte, Fresno, San Benito, Orange & SLO Civil Grand Juries (2024–2026)"
+    },
+    {
+      "id": "fd-wave9-ca-nonprofit-114-solvency-index",
+      "module": "nonprofit_990",
+      "kicker": "Original 114-Nonprofit Cross-Sector Sweep • ProPublica 990 × USASpending",
+      "stat_display": "16 of 114 ≥80% Leverage / 3 Technically Insolvent",
+      "title": "Programmatic 114-Nonprofit Sweep ($15.09B Revenue) Exposes Technical Insolvency & Balance-Sheet Fragility Across California Behavioral Health and Clinic Contractors",
+      "summary": "Scanning 114 non-homelessness California 501(c)(3) public-grant recipients ($15.09B combined latest-FY revenue; $13.47B assets; $5.85B liabilities; median 48.7% debt-to-asset ratio) via live ProPublica IRS Form 990 and USASpending.gov APIs reveals 16 major operators carrying ≥80% liability-to-asset ratios (11 ≥90%) and 3 operating in technical insolvency (negative net assets): Borrego Community Health Foundation (EIN 33-0440021; -$126.05M net assets, 2,541.0% liab/assets), Mental Health Systems Inc d/b/a TURN Behavioral Health Services (EIN 95-3302967; -$8.19M net assets, 121.1% liab/assets across 5 consecutive insolvent fiscal years FY2020–FY2024 despite $102.24M revenue), and Community Action Partnership of Sonoma County (EIN 94-1648949; -$41.5K, 100.5%). Just above zero sits Behavioral Health Services Inc (EIN 95-2838006; $123.4K net assets, 99.7% liab/assets on $46.19M revenue), alongside HealthRIGHT 360 (EIN 94-6129071; 82.7% liab/assets on $172.31M revenue). California's reliance on thinly capitalized nonprofit contractors to deliver Medi-Cal and Proposition 1 behavioral health services creates acute service-continuity and oversight risk.",
+      "ethics_tag": "Original Empirical Form 990 Balance-Sheet Audit (Financial Distress ≠ Criminal Fraud)",
+      "source_url": "https://projects.propublica.org/nonprofits/api/v2/",
+      "source_label": "ProPublica Nonprofit Explorer API v2 & USASpending.gov API v2 (114 CA Nonprofits, Dec 2026)"
+    },
+    {
+      "id": "fd-wave9-usaspending-990-obligation-overhang",
+      "module": "nonprofit_990",
+      "kicker": "USASpending × IRS Form 990 Cross-Match • Federal Pass-Through Conduits",
+      "stat_display": "+28,138% 5-Yr Surge / $575.7M Obligated Across 4 Conduits",
+      "title": "Hyper-Growth California Pass-Through Conduits Show 4x–282x 5-Year Revenue Explosions and 2.3x USASpending-to-Form-990 Obligation Overhang",
+      "summary": "Cross-matching USASpending.gov FY2021–FY2026 federal grant obligations against IRS Form 990 revenue/contributions exposes extreme scaling velocity and multi-year obligation-to-recognition gaps across California pass-through nonprofits: Alianza Nacional de Campesinas (EIN 47-3486630) surged +28,138.4% (282.4x) from $79,962 (FY2019) to $22.58M (FY2024) with $105.33M in federal obligations (USDA FFWR AM22FFWCA0015 + HHS) vs. $46.54M in cumulative FY2020–FY2024 Form 990 contributions (2.26x ratio; $58.79M unrecognized overhang). GRID Alternatives (EIN 26-0043353) holds $338.54M in USASpending obligations—including $312.25M across two EPA Solar for All awards bearing 'SPECIAL PAYMENT CONDITION' flags—with only $4.80M (1.54%) outlaid to date (2.30x cumulative FY2020–FY2024 990 contributions). UFW Foundation (EIN 95-2703575) jumped +774.6% over 5 years (peaking at $68.38M in FY2023 on $97.84M USDA FFWR funds), and California Fire Safe Council (EIN 75-3078419) grew +291.3% to $18.69M on CAL FIRE/USFS wildfire pass-throughs. Multi-year federal obligation gaps reflect grant-accrual timing rather than proven misconduct, but expose how rapidly small nonprofits become $100M+ public-fund conduits.",
+      "ethics_tag": "Cross-API Fiscal Reconciliation (Accrual Timing & Scaling Risk — Not Fraud)",
+      "source_url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+      "source_label": "USASpending.gov API v2 & ProPublica Nonprofit Explorer API v2 (FY2019–FY2026)"
+    },
+    {
+      "id": "fd-wave9-officer-comp-divergence",
+      "module": "nonprofit_990",
+      "kicker": "114-Nonprofit Executive Pay Benchmark • IRS Form 990 Part IX Line 5",
+      "stat_display": "4.91% Officer Comp (2.91x Median) & +153% to +209% Distress Spikes",
+      "title": "Executive Compensation Surges During Balance-Sheet Stress: Outliers Pay 2.9x Cohort Median or Double Officer Pay Amid Collapsing Net Assets",
+      "summary": "Across 114 California public-grant nonprofits ($15.09B revenue), median officer compensation (IRS Form 990 compnsatncurrofcr / totrevenue) is 1.69% (mean 2.21%). Our cross-match identifies stark outliers where executive pay surged alongside balance-sheet stress or rapid grant inflows: San Diego Workforce Partnership (EIN 33-0660504) paid $1,738,500 in FY2024 officer compensation—4.91% of revenue (2.91x the cohort median, up +84.8% since FY2019)—while operating at 91.05% debt-to-asset leverage; Behavioral Health Services Inc (EIN 95-2838006) increased officer pay +153.1% in a single year ($543.9K FY2023 to $1.38M FY2024; 2.98% of revenue) even as 3-year deficits erased 98.6% of net assets down to $123,414; Borrego Community Health Foundation (EIN 33-0440021) spiked officer pay +209.2% in FY2020 to $9.50M immediately before its Oct 2020 FBI raid and Chapter 11 collapse; and Fresno EOC (EIN 94-1606519) raised officer pay +241.5% (FY2019–FY2024) while burning through -$14.91M in operating deficits.",
+      "ethics_tag": "Quantitative IRS Form 990 Governance Benchmark (Compensation Anomaly ≠ Illegality)",
+      "source_url": "https://projects.propublica.org/nonprofits/api/v2/",
+      "source_label": "ProPublica Nonprofit Explorer API v2 (114-Nonprofit Cohort Benchmark, FY2018–FY2024)"
+    },
+    {
+      "id": "fd-dgs-ncb-staircase-doublecount",
+      "module": "payroll_it",
+      "kicker": "Live DGS Open-Data Procurement Forensics • May 2018–Nov 2026",
+      "stat_display": "$7.06B Dedup (+$1.24B / +21.4% Amendments) • 52 Serial Chains ($1.73B Double-Count)",
+      "title": "DGS's Official Sole-Source Registry Hides 52 Serial 'Staircase' Chains (+$1.73B Double-Count) & +$1.24B in Post-Award No-Bid Escalation",
+      "summary": "Algorithmic auditing of all 484 rows in DGS's official Nov 30, 2026 Non-Competitively Bid (NCB/SCR/LTB >=$1M) Open Data file ($8.793B raw) uncovers a major open-data accounting trap: DGS records sequential amendments to the same sole-source contract as brand-new rows without a parent contract ID, creating 52 serial 'staircase' amendment chains (71 continuation rows) that inflate naive totals by +$1.731B. After deduplication across 413 distinct contracts ($5.818B original -> $7.062B effective), 155 sole-source contracts (37.5%) escalated post-award by +$1.244B (+21.4%) without rebidding—led by CalHHS/FIS ($510.09M -> $784.44M, +$274.35M), HCD/SLSCO ($47.63M -> $210.03M, 4.41x), DHCS/Optum's 3-step staircase ($90.05M -> $198.51M, 2.20x), and SCO/Ernst & Young's 2-step chain ($1.19M -> $5.19M, 4.36x). Top 10 vendors control 45.9% ($3.243B) and top 4 agencies (DGS PD, CDCR, CalHHS, DHCS) control 50.4% ($3.558B)—excluding <$1M NCBs, CDT IT NCBs, and 25+ statutory budget exemptions.",
+      "ethics_tag": "Lawful Statutory Sole-Source Contracting & Open-Data Audit — Not Fraud",
+      "source_url": "https://publish.data.ca.gov/dataset/de4d1bda-09cf-42d5-a8e7-7d3cddbe34eb/resource/14932789-485b-481b-910a-dafb40d3471c/download/dgs-pd-ncb-file-for-open-data-portal-2026-nov-monthend.xlsx",
+      "source_label": "CA DGS Procurement Division Official NCB Open Data File (Nov 2026)"
+    },
+    {
+      "id": "fd-fca-vendors-post-settlement-continuity",
+      "module": "political_nexus",
+      "kicker": "Live USASpending.gov + DGS NCB × DOJ/CA-AG FCA Cross-Match • 2011–2026",
+      "stat_display": "$1.199B Post-FCA CA Awards • 2.94x Aggregate Ratio (15.6x IBM / 5.56x Carahsoft)",
+      "title": "Four Major False Claims Act Vendors Paid $408.5M in Settlements — Then Won $1.20B in Subsequent California Federal & Sole-Source Contracts",
+      "summary": "Cross-matching primary DOJ/CA-AG civil False Claims Act (FCA) settlements against live USASpending.gov API v2 California contract obligations (2016–2026, award types A–D) and DGS's NCB sole-source registry (2018–2026) demonstrates how civil settlements without debarment preserve massive public-contract pipelines. Across four major vendors with $408.49M in verified FCA settlements, subsequent California federal and DGS sole-source awards totaled $1,199.07M (2.94x penalties): IBM ($34.7M across 3 DOJ FCA settlements -> $374.00M CA DGS NCB + $168.32M USASpending CA = $542.32M, 15.63x); Carahsoft ($75.5M 2015 VMware/GSA FCA -> $420.04M USASpending CA, 5.56x); LabCorp ($49.5M 2011 CA FCA -> $155.11M USASpending CA, 3.13x); and Quest Diagnostics ($241M 2011 record CA FCA + $7.79M federal -> $81.60M USASpending CA, 0.33x). By contrast, BP Energy ($102M 2018 CA FCA) lost its exclusive DGS gas contract and recorded $0 in net new CA federal awards.",
+      "ethics_tag": "Empirical Public-Record Cross-Match (Civil FCA Settlements Without Debarment; Post-Settlement Contracting Lawful)",
+      "source_url": "https://api.usaspending.gov/api/v2/search/spending_by_category/recipient/",
+      "source_label": "Live USASpending.gov API v2 (Dec 23, 2026), CA DGS NCB File & DOJ/CA-AG FCA Releases"
+    },
+    {
+      "id": "fd-dvbe-levine-act-oversight-paradox",
+      "module": "hidden_blindspots",
+      "kicker": "Procurement Equity & Pay-to-Play Design Audit • CSA 2018-114, LAO 5095 & FPPC § 84308",
+      "stat_display": "1.8% Firms = 89% DVBE Prime $ • -53.1% Small Subcontracts • +100% Levine Threshold",
+      "title": "California's Dual Procurement Integrity Paradox: 1.8% DVBE Capture, SB 588's Small-Firm Penalty Trap & the 2025 Levine Act Rollback",
+      "summary": "Synthesizing CSA Report 2018-114, LAO Report 5095 (Dec 2, 2025), and FPPC's 2025 Section 84308 statutory changes exposes a structural inversion across California's procurement-equity and pay-to-play rules. In the DVBE program, 30 firms (1.8% of 1,671 certified DVBEs) captured $130M of $146M (89.0%) in prime awards, 39% of mandatory-reporting state agencies missed the 3% goal in FY 2023–24, and 230 OSDS investigations (2021–Apr 2025) yielded 64% no-violation and just 2 suspended firms statewide—while SB 588's flat $10,000 withholding cap (0.1%–1.0% on $1M–$10M+ primes) coincided with a -53.1% drop in <$10K DVBE subcontracts (742 to 348). Simultaneously, two years after SB 1439 extended Section 84308 pay-to-play rules to local elected officials, SB 1243 & SB 1181 (eff. Jan 1, 2025) doubled the contribution threshold (+100%, $250 -> $500), extended the cure window (+114%, 14 -> 30 days), exempted contracts under $50,000, and de-aggregated agent/lobbyist contributions from contractor limits.",
+      "ethics_tag": "Statutory & Oversight Design Audit (Lawful Policy & Contracting Frameworks — Not Fraud)",
+      "source_url": "https://lao.ca.gov/Publications/Report/5095",
+      "source_label": "LAO Report 5095 (Dec 2, 2025), CSA Report 2018-114 & FPPC Section 84308 Portal"
+    }
+  ],
+  "appropriation_to_delivery_lag_index": {
+    "as_of_date": "2026-12-23",
+    "portfolio_count": 7,
+    "total_authorized_usd": 24705000000,
+    "total_authorized_b": 24.7,
+    "total_committed_or_appropriated_usd": 12101000000,
+    "total_committed_or_appropriated_b": 12.1,
+    "committed_share_pct": 49.0,
+    "zero_or_sub_1pct_operational_count": 4,
+    "hvip_aug2026_active_queue_unredeemed_pct": 90.4,
+    "portfolios": [
+      {
+        "program": "Prop 1 (2014) Water Storage Investment Program (WSIP)",
+        "agency": "California Water Commission (CWC)",
+        "authorized_date": "2014-11-04",
+        "elapsed_years": 12.1,
+        "authorized_usd": 2700000000,
+        "committed_or_appropriated_usd": 291000000,
+        "committed_pct": 10.8,
+        "operational_or_redeemed_metric": "0 acre-feet operational (0.0%); 1 of 8 projects ($291M Harvest Water) in final construction; 3 collapsed/suspended (Temperance Flat 2020, Los Vaqueros 2024–25, Pacheco $504M Aug 2025)",
+        "operational_delivery_pct": 0.0,
+        "primary_source_url": "https://www.valleywater.org/project-updates/a1-pacheco-reservoir-expansion-project"
+      },
+      {
+        "program": "IIJA Broadband Equity, Access & Deployment (BEAD — CA Allocation)",
+        "agency": "California Public Utilities Commission (CPUC)",
+        "authorized_date": "2021-11-15",
+        "elapsed_years": 5.1,
+        "authorized_usd": 1860000000,
+        "committed_or_appropriated_usd": 0,
+        "committed_pct": 0.0,
+        "operational_or_redeemed_metric": "0 locations constructed (0.0%); CPUC ratified Final Proposal Sept 17, 2026 (Res. T-17920) & signed Notice of Award Nov 2, 2026 (5.0 yrs post-enactment)",
+        "operational_delivery_pct": 0.0,
+        "primary_source_url": "https://www.cpuc.ca.gov/beadprogram"
+      },
+      {
+        "program": "SB 156 Last-Mile Broadband Federal Funding Account (FFA)",
+        "agency": "California Public Utilities Commission (CPUC)",
+        "authorized_date": "2021-07-20",
+        "elapsed_years": 5.4,
+        "authorized_usd": 2000000000,
+        "committed_or_appropriated_usd": 1230000000,
+        "committed_pct": 61.5,
+        "operational_or_redeemed_metric": "$1.23B awarded Rounds 1–2 by Feb 2026; $550M (27.5%) delayed to FY 2027–28; $37.57M rescinded from AVX Networks Oct 29, 2026 (Res. T-17934)",
+        "operational_delivery_pct": null,
+        "primary_source_url": "https://www.cpuc.ca.gov/news-and-updates/all-news/how-the-cpuc-last-mile-federal-funding-account-is-powering-broadband-for-all"
+      },
+      {
+        "program": "Prop 1 (2024) Bond BHCIP Behavioral Health Facilities",
+        "agency": "Department of Health Care Services (DHCS)",
+        "authorized_date": "2024-03-05",
+        "elapsed_years": 2.8,
+        "authorized_usd": 4400000000,
+        "committed_or_appropriated_usd": 4480000000,
+        "committed_pct": 100.0,
+        "operational_or_redeemed_metric": "1 of 334 funded facilities open as of Oct 30, 2026 (0.3%, Ritter Center outpatient); 13 more projected by year-end 2026 (4.2%); full buildout 2028",
+        "operational_delivery_pct": 0.3,
+        "primary_source_url": "https://www.gov.ca.gov/2026/10/30/after-record-reductions-in-homelessness-governor-newsom-announces-opening-of-first-prop-1-funded-behavioral-health-facility/"
+      },
+      {
+        "program": "Prop 1 (2024) Homekey+ Permanent Supportive Housing NOFA",
+        "agency": "Department of Housing and Community Development (HCD) / CalVet",
+        "authorized_date": "2024-03-05",
+        "elapsed_years": 2.8,
+        "authorized_usd": 2145000000,
+        "committed_or_appropriated_usd": 1000000000,
+        "committed_pct": 46.6,
+        "operational_or_redeemed_metric": "~$1.0B awarded (2,905 homes, 828 veteran units) as of Oct 26, 2026; HCD reports first projects 'nearly due to complete construction and begin leasing up' (0.0% leased up)",
+        "operational_delivery_pct": 0.0,
+        "primary_source_url": "https://www.hcd.ca.gov/about-hcd/newsroom/hkplus-10-26"
+      },
+      {
+        "program": "Prop 4 (2024) Climate Resilience Bond",
+        "agency": "CNRA / CalEPA / DWR / SWRCB / CAL FIRE",
+        "authorized_date": "2024-11-05",
+        "elapsed_years": 2.1,
+        "authorized_usd": 10000000000,
+        "committed_or_appropriated_usd": 3500000000,
+        "committed_pct": 35.0,
+        "operational_or_redeemed_metric": "$3.5B appropriated in FY 2025–26 (35.0%); ~$300M offset General Fund cuts (LAO 5076); $1.8B (47%) of $3.8B water chapter remains unappropriated even after FY 2026–27 proposals (LAO 5115)",
+        "operational_delivery_pct": null,
+        "primary_source_url": "https://lao.ca.gov/Publications/Report/5115"
+      },
+      {
+        "program": "CARB HVIP Clean Truck & Bus Voucher Program (Cumulative + Active Queue)",
+        "agency": "California Air Resources Board (CARB) / CALSTART",
+        "authorized_date": "2009-01-01",
+        "elapsed_years": 17.9,
+        "authorized_usd": 1600000000,
+        "committed_or_appropriated_usd": 1600000000,
+        "committed_pct": 100.0,
+        "operational_or_redeemed_metric": "$1.0B redeemed milestone April 2026 (62.5% of $1.6B+ allocated); Aug 19, 2026 CARB Working Group active queue: 350 redeemed vs. 3,293 unredeemed (9.6% redeemed / 90.4% unredeemed)",
+        "operational_delivery_pct": 62.5,
+        "primary_source_url": "https://ww2.arb.ca.gov/sites/default/files/2026-08/SlideDeck_8.19.26HVIPWG%20ADA.pdf"
+      }
+    ]
+  },
+  "medi_cal_calaim_dual_blindspot": {
+    "calaim_path_usd": 1850000000,
+    "calaim_ipp_usd": 1500000000,
+    "calaim_combined_incentives_usd": 3350000000,
+    "ecm_utilization_2024_pct": 0.9,
+    "community_supports_utilization_2024_pct": 0.9,
+    "ecm_q1_2026_pct": 1.78,
+    "community_supports_q1_2026_pct": 1.11,
+    "transitional_rent_members_q1_2026": 111,
+    "oig_report_id": "OAS-25-06-061",
+    "oig_total_cases_reviewed": 26,
+    "oig_total_mfcu_overpayments_usd": 231200000,
+    "oig_unreported_cases": 14,
+    "oig_unreported_usd": 113269575,
+    "oig_unreported_federal_share_usd": 47769205,
+    "oig_unreported_share_pct": 49.0,
+    "oig_late_past_1yr_usd": 74900000,
+    "oig_late_share_pct": 32.4,
+    "oig_otp_improper_claims_usd": 23100000,
+    "source_url": "https://oig.hhs.gov/reports/all/2026/california-did-not-report-and-return-all-medicaid-overpayments-for-the-states-medicaid-fraud-control-unit-cases/"
+  },
+  "ca_2026_mega_fca_wave": {
+    "national_fy2025_fca_record_usd": 6800000000,
+    "kaiser_permanente_settlement_usd": 556000000,
+    "kaiser_relator_share_usd": 95000000,
+    "kaiser_relator_share_pct": 17.1,
+    "global_wound_care_settlement_usd": 525000000,
+    "global_wound_care_cms_suspended_usd": 316000000,
+    "combined_two_ca_cases_usd": 1081000000,
+    "combined_two_ca_cases_b": 1.081,
+    "share_of_fy2025_national_record_pct": 15.9,
+    "source_urls": [
+      "https://www.justice.gov/opa/pr/kaiser-permanente-affiliates-pay-556m-resolve-false-claims-act-allegations",
+      "https://www.justice.gov/usao-edca/pr/global-wound-care-medical-group-enters-525-million-settlement-resolve-false-claims-act",
+      "https://www.justice.gov/opa/pr/false-claims-act-settlements-and-judgments-exceed-68b-fiscal-year-2025"
+    ]
+  },
+  "sco_7yr_special_district_delinquency": {
+    "years_covered": 7,
+    "total_delinquent_instances": 6414,
+    "total_failed_to_file_instances": 304,
+    "total_filed_late_instances": 6110,
+    "fy19_failed_to_file": 27,
+    "fy25_failed_to_file": 59,
+    "failed_to_file_growth_fy19_to_fy25_pct": 118.52,
+    "unique_districts_failed_to_file": 173,
+    "unique_districts_filed_late": 2427,
+    "chronic_nonfilers_3plus_years": 36,
+    "chronic_nonfilers_with_prior_sco_rev": 35,
+    "chronic_nonfilers_last_reported_annual_rev_usd": 17308973.0,
+    "fy22_statewide_rev_usd": 90465165128,
+    "fy25_statewide_rev_usd": 114677837797,
+    "fy25_statewide_exp_usd": 108606452566,
+    "rev_growth_fy22_to_fy25_pct": 26.76,
+    "exp_growth_fy22_to_fy25_pct": 29.49,
+    "cumulative_4yr_surplus_usd": 21024210028,
+    "top_10_counties_by_7yr_nonfilings": [
+      [
+        "Tulare",
+        45
+      ],
+      [
+        "Fresno",
+        29
+      ],
+      [
+        "Plumas",
+        25
+      ],
+      [
+        "Stanislaus",
+        16
+      ],
+      [
+        "Los Angeles",
+        15
+      ],
+      [
+        "Monterey",
+        13
+      ],
+      [
+        "Kern",
+        11
+      ],
+      [
+        "Shasta",
+        10
+      ],
+      [
+        "San Bernardino",
+        9
+      ],
+      [
+        "Humboldt",
+        8
+      ]
+    ],
+    "yearly_summary": [
+      {
+        "fiscal_year": "FY 2018-19",
+        "dataset_id": "uiun-snc7",
+        "total_delinquent": 672,
+        "failed_to_file": 27,
+        "filed_late": 645
+      },
+      {
+        "fiscal_year": "FY 2019-20",
+        "dataset_id": "rbwh-942r",
+        "total_delinquent": 1105,
+        "failed_to_file": 18,
+        "filed_late": 1087
+      },
+      {
+        "fiscal_year": "FY 2020-21",
+        "dataset_id": "fbdc-d5ib",
+        "total_delinquent": 955,
+        "failed_to_file": 44,
+        "filed_late": 911
+      },
+      {
+        "fiscal_year": "FY 2021-22",
+        "dataset_id": "udxr-rcgh",
+        "total_delinquent": 942,
+        "failed_to_file": 45,
+        "filed_late": 897
+      },
+      {
+        "fiscal_year": "FY 2022-23",
+        "dataset_id": "en47-vkkk",
+        "total_delinquent": 945,
+        "failed_to_file": 60,
+        "filed_late": 885
+      },
+      {
+        "fiscal_year": "FY 2023-24",
+        "dataset_id": "9whd-sig6",
+        "total_delinquent": 836,
+        "failed_to_file": 51,
+        "filed_late": 785
+      },
+      {
+        "fiscal_year": "FY 2024-25",
+        "dataset_id": "p5m8-v9vf",
+        "total_delinquent": 959,
+        "failed_to_file": 59,
+        "filed_late": 900
+      }
+    ]
+  },
+  "water_district_ga_overhead_penalty": {
+    "total_districts_analyzed": 544,
+    "tiny_weighted_ga_pct": 26.78,
+    "large_weighted_ga_pct": 12.52,
+    "tiny_vs_large_weighted_ga_multiple": 2.14,
+    "districts_over_50pct_ga": 59,
+    "districts_over_50pct_ga_share_pct": 10.8,
+    "districts_over_50pct_ga_total_ga_usd": 117043545.0,
+    "districts_over_50pct_ga_total_opex_usd": 197422273.0,
+    "districts_over_50pct_ga_weighted_pct": 59.3,
+    "size_tier_breakdown": [
+      {
+        "tier": "Tiny ($100K–$1M)",
+        "count": 205,
+        "median_ga_pct": 19.33,
+        "mean_ga_pct": 28.08,
+        "weighted_ga_pct": 26.78,
+        "districts_over_50pct_ga": 31
+      },
+      {
+        "tier": "Small ($1M–$5M)",
+        "count": 143,
+        "median_ga_pct": 20.11,
+        "mean_ga_pct": 24.88,
+        "weighted_ga_pct": 24.58,
+        "districts_over_50pct_ga": 19
+      },
+      {
+        "tier": "Mid ($5M–$25M)",
+        "count": 120,
+        "median_ga_pct": 21.11,
+        "mean_ga_pct": 22.77,
+        "weighted_ga_pct": 22.38,
+        "districts_over_50pct_ga": 7
+      },
+      {
+        "tier": "Large ($25M+)",
+        "count": 76,
+        "median_ga_pct": 17.31,
+        "mean_ga_pct": 17.22,
+        "weighted_ga_pct": 12.52,
+        "districts_over_50pct_ga": 2
+      }
+    ],
+    "analytical_caveat": "High G&A ratios in some water districts reflect legal structure (e.g., groundwater sustainability agencies, wholesale/conservation agencies like BAWSCA, or administrative-only districts without retail distribution pipes) rather than misconduct."
+  },
+  "grand_jury_6county_synthesis": {
+    "county_count": 6,
+    "counties": [
+      "Marin",
+      "Del Norte",
+      "Fresno",
+      "San Benito",
+      "Orange",
+      "San Luis Obispo"
+    ],
+    "reports": [
+      {
+        "county": "Marin",
+        "report_date": "2026-06-11",
+        "report_title": "Better Service at Lower Cost — Optimizing Essential Services for the Future of Marin",
+        "target_district": "50+ Marin County Special Districts (Fire, Water, Sanitation, CSDs)",
+        "key_metric": "50+ fragmented districts; 7 findings, 9 recommendations",
+        "governance_failure_type": "Administrative duplication, lack of term limits deterring consolidation, non-standardized KPIs",
+        "source_url": "https://www.marincounty.gov/departments/grand-jury/civil-grand-jury-reports/2025-2026-civil-grand-jury-reports/better-service-lower-cost-optimizing-essential-services-future-marin"
+      },
+      {
+        "county": "Del Norte",
+        "report_date": "2025-07-07",
+        "report_title": "Crescent City Harbor District: Brown Act Violations and Fiscal and General Management",
+        "target_district": "Crescent City Harbor District",
+        "key_metric": "$4,003,634 FY24 net loss (vs. +$212,853 FY23); 16 inconsistent report formats; 19 findings, 19 recs",
+        "governance_failure_type": "Missing budget-vs-actual controls, inconsistent financial reporting, Brown Act violations",
+        "source_url": "https://www.ccharbor.com/files/ea449169c/Grand.Jury.Report.2025.07.pdf"
+      },
+      {
+        "county": "Fresno",
+        "report_date": "2024-05-03",
+        "report_title": "Is Something Missing in the Clovis Cemetery District? & Fresno County Special District Website Transparency",
+        "target_district": "Clovis Cemetery District",
+        "key_metric": "~5 years without external audit; 5 straight years SCO Failed to File; $728,955/yr tax levies",
+        "governance_failure_type": "Multi-year audit delinquency, website/SB 929 transparency gaps",
+        "source_url": "https://www.fresno.courts.ca.gov/divisions/jury-service/report-response"
+      },
+      {
+        "county": "San Benito",
+        "report_date": "2026-06-11",
+        "report_title": "The Waters Are Murky: An Investigation into Transparency Issues at Sunnyslope County Water District",
+        "target_district": "Sunnyslope County Water District",
+        "key_metric": "8 findings, 17 recommendations; premature sewer rate increase rolled back & refunded",
+        "governance_failure_type": "Premature rate-setting, conflict-of-interest procedures, transparency & contract disclosure gaps",
+        "source_url": "https://www.sanbenito.courts.ca.gov/news/2025-2026-san-benito-county-civil-grand-jury-releases-final-report"
+      },
+      {
+        "county": "Orange",
+        "report_date": "2026-06-09",
+        "report_title": "PFAS and Public Awareness: A Closer Look at Orange County Drinking Water",
+        "target_district": "Orange County Water District (OCWD) & 15+ Orange County Water Retailers",
+        "key_metric": "~55% included PFAS advisories in 2025 CCRs (~45% omitted)",
+        "governance_failure_type": "Fragmented public health & water-quality disclosure across overlapping water districts",
+        "source_url": "https://www.ocgrandjury.org/2025-2026-reports-order-release"
+      },
+      {
+        "county": "San Luis Obispo",
+        "report_date": "2026-04-27",
+        "report_title": "A Final Resting Place's Unrest: Revitalizing Santa Margarita's Cemetery District",
+        "target_district": "Santa Margarita Cemetery District",
+        "key_metric": "4 formal recommendations (governance org chart, transaction controls, burial mapping)",
+        "governance_failure_type": "Lack of written governance/transaction procedures and basic operational record-keeping",
+        "source_url": "https://grandjuryhub.org/san-luis-obispo/2025-2026"
+      }
+    ]
+  },
+  "nonprofit_114_solvency_index": {
+    "cohort_n_orgs": 114,
+    "combined_latest_fy_revenue_usd": 15092762240,
+    "combined_latest_fy_revenue_b": 15.09,
+    "combined_latest_fy_assets_usd": 13471755004,
+    "combined_latest_fy_liabilities_usd": 5845917236,
+    "cohort_aggregate_liab_to_asset_pct": 43.4,
+    "median_liab_to_asset_pct": 48.7,
+    "n_negative_net_assets": 3,
+    "n_high_leverage_ge_80pct": 16,
+    "n_high_leverage_ge_90pct": 11,
+    "insolvent_orgs": [
+      {
+        "ein": "33-0440021",
+        "name": "Borrego Community Health Foundation",
+        "latest_fy": 2024,
+        "total_revenue_usd": 79030428,
+        "net_assets_usd": -126053832,
+        "liab_to_asset_pct": 2541.0
+      },
+      {
+        "ein": "95-3302967",
+        "name": "Mental Health Systems Inc",
+        "latest_fy": 2024,
+        "total_revenue_usd": 102239026,
+        "net_assets_usd": -8191598,
+        "liab_to_asset_pct": 121.1
+      },
+      {
+        "ein": "94-1648949",
+        "name": "Community Action Partnership Of Sonoma County",
+        "latest_fy": 2024,
+        "total_revenue_usd": 14271370,
+        "net_assets_usd": -41453,
+        "liab_to_asset_pct": 100.5
+      }
+    ]
+  },
+  "usaspending_990_obligation_overhang": {
+    "conduit_count": 4,
+    "combined_usaspending_obligated_usd": 575699541.97,
+    "combined_usaspending_obligated_m": 575.7,
+    "combined_usaspending_outlays_usd": 165346096.63,
+    "grid_epa_solar_for_all_obligated_usd": 312250000.0,
+    "grid_epa_solar_for_all_outlays_usd": 4800276.59,
+    "grid_epa_solar_for_all_outlay_pct": 1.54,
+    "conduits": [
+      {
+        "ein": "47-3486630",
+        "name": "Alianza Nacional De Campesinas Inc",
+        "usaspending_obligated_usd": 105334697.0,
+        "usaspending_outlays_usd": 48718544.41,
+        "outlay_execution_pct": 46.25,
+        "form990_fy20_24_contributions_usd": 46542454,
+        "obligation_to_990_contrib_ratio": 2.26,
+        "fy2024_revenue_usd": 22580011
+      },
+      {
+        "ein": "26-0043353",
+        "name": "Grid Alternatives",
+        "usaspending_obligated_usd": 338537627.3,
+        "usaspending_outlays_usd": 7621092.07,
+        "outlay_execution_pct": 2.25,
+        "form990_fy20_24_contributions_usd": 147265129,
+        "obligation_to_990_contrib_ratio": 2.3,
+        "fy2024_revenue_usd": 46882198
+      },
+      {
+        "ein": "95-2703575",
+        "name": "Ufw Foundation",
+        "usaspending_obligated_usd": 97876293.0,
+        "usaspending_outlays_usd": 97720511.98,
+        "outlay_execution_pct": 99.84,
+        "form990_fy20_24_contributions_usd": 176960228,
+        "obligation_to_990_contrib_ratio": 0.55,
+        "fy2024_revenue_usd": 50144431
+      },
+      {
+        "ein": "75-3078419",
+        "name": "California Fire Safe Council Inc",
+        "usaspending_obligated_usd": 33950924.67,
+        "usaspending_outlays_usd": 11285948.17,
+        "outlay_execution_pct": 33.24,
+        "form990_fy20_24_contributions_usd": 51537382,
+        "obligation_to_990_contrib_ratio": 0.66,
+        "fy2024_revenue_usd": 18693705
+      }
+    ]
+  },
+  "officer_comp_divergence_under_distress": {
+    "cohort_median_officer_comp_pct_rev": 1.69,
+    "cohort_mean_officer_comp_pct_rev": 2.21,
+    "sdwp_fy24_comp_usd": 1738500,
+    "sdwp_fy24_comp_pct_rev": 4.91,
+    "sdwp_vs_median_multiple": 2.91,
+    "borrego_fy19_to_fy20_comp_jump_pct": 209.2,
+    "borrego_fy20_peak_comp_usd": 9504196,
+    "bhs_fy23_to_fy24_comp_jump_pct": 153.1,
+    "bhs_fy21_to_fy24_net_assets_drop_pct": -98.6,
+    "fresno_eoc_fy19_to_fy24_comp_growth_pct": 241.5,
+    "fresno_eoc_4yr_cumulative_surplus_deficit_usd": -14910825
+  },
+  "dgs_ncb_staircase_doublecount": {
+    "date_range": "2018-05-02 to 2026-11-30",
+    "raw_row_count": 484,
+    "distinct_contract_count": 413,
+    "serial_chains_detected": 52,
+    "continuation_rows_deduplicated": 71,
+    "raw_effective_usd": 8793185651.22,
+    "dedup_effective_usd": 7062489148.15,
+    "naive_double_count_inflation_usd": 1730696503.07,
+    "dedup_original_usd": 5818225887.9,
+    "dedup_amendment_growth_usd": 1244263260.25,
+    "dedup_amendment_growth_pct": 21.4,
+    "expanded_contract_count": 155,
+    "expanded_contract_pct": 37.5,
+    "top_10_vendors_usd": 3243077472.71,
+    "top_10_vendors_share_pct": 45.9,
+    "top_4_agencies_usd": 3557918855.32,
+    "top_4_agencies_share_pct": 50.4,
+    "source_file_url": "https://publish.data.ca.gov/dataset/de4d1bda-09cf-42d5-a8e7-7d3cddbe34eb/resource/14932789-485b-481b-910a-dafb40d3471c/download/dgs-pd-ncb-file-for-open-data-portal-2026-nov-monthend.xlsx"
+  },
+  "post_fca_vendor_contracting_continuity": {
+    "continuing_vendor_count": 4,
+    "contrast_vendor_count": 2,
+    "combined_fca_settlements_usd": 408490000,
+    "combined_post_fca_ca_contracts_usd": 1199070000,
+    "aggregate_post_award_to_settlement_ratio": 2.94,
+    "vendors": [
+      {
+        "vendor": "Carahsoft Technology Corp.",
+        "fca_settlement_usd": 75500000,
+        "usaspending_ca_2016_2026_usd": 420040000,
+        "dgs_ncb_2018_2026_usd": 0,
+        "combined_post_fca_ca_usd": 420040000,
+        "post_award_to_settlement_ratio": 5.56
+      },
+      {
+        "vendor": "IBM Corporation",
+        "fca_settlement_usd": 34700000,
+        "usaspending_ca_2016_2026_usd": 168320000,
+        "dgs_ncb_2018_2026_usd": 374000000,
+        "combined_post_fca_ca_usd": 542320000,
+        "post_award_to_settlement_ratio": 15.63
+      },
+      {
+        "vendor": "Laboratory Corporation of America (LabCorp)",
+        "fca_settlement_usd": 49500000,
+        "usaspending_ca_2016_2026_usd": 155110000,
+        "dgs_ncb_2018_2026_usd": 0,
+        "combined_post_fca_ca_usd": 155110000,
+        "post_award_to_settlement_ratio": 3.13
+      },
+      {
+        "vendor": "Quest Diagnostics Incorporated",
+        "fca_settlement_usd": 248790000,
+        "usaspending_ca_2016_2026_usd": 81600000,
+        "dgs_ncb_2018_2026_usd": 0,
+        "combined_post_fca_ca_usd": 81600000,
+        "post_award_to_settlement_ratio": 0.33
+      },
+      {
+        "vendor": "Office Depot / ODP Business Solutions (Contrast Case)",
+        "fca_settlement_usd": 68500000,
+        "usaspending_ca_2016_2026_usd": 670000,
+        "dgs_ncb_2018_2026_usd": 0,
+        "combined_post_fca_ca_usd": 670000,
+        "post_award_to_settlement_ratio": 0.01
+      },
+      {
+        "vendor": "BP Energy Company (Contrast Case — Contract Terminated)",
+        "fca_settlement_usd": 102000000,
+        "usaspending_ca_2016_2026_usd": -70000,
+        "dgs_ncb_2018_2026_usd": 0,
+        "combined_post_fca_ca_usd": 0,
+        "post_award_to_settlement_ratio": 0.0
+      }
+    ]
+  },
+  "dvbe_levine_act_oversight_paradox": {
+    "dvbe_certified_firms": 1671,
+    "dvbe_top30_share_of_certified_pct": 1.8,
+    "dvbe_top30_share_of_prime_dollars_pct": 89.0,
+    "dvbe_mandatory_entities_missing_goal_pct": 39,
+    "dvbe_osds_investigations": 230,
+    "dvbe_closed_no_violation_pct": 64,
+    "dvbe_suspended_firms_dec_2024": 2,
+    "dvbe_small_subcontracts_change_pct": -53.1,
+    "levine_threshold_before_usd": 250,
+    "levine_threshold_after_usd": 500,
+    "levine_threshold_change_pct": 100.0,
+    "levine_cure_before_days": 14,
+    "levine_cure_after_days": 30,
+    "levine_cure_change_pct": 114.3,
+    "levine_exempt_contract_ceiling_usd": 50000
+  },
+  "methodology_and_ethics_disclaimer": {
+    "methodology": "All 12 Wave 9 cross-database discoveries are deterministically recomputed and assertion-verified in `scripts/forensic_wave9_original.py` directly from primary machine-readable tables embedded in `research/wave9_*.json`: live SCO Socrata API (`bythenumbers.sco.ca.gov`, 7 delinquency datasets + `m9u3-wdam`), ProPublica Nonprofit Explorer API v2 × USASpending.gov API v2 (114 CA 501(c)(3)s), DGS Open Data Portal NCB/SCR/LTB registry (Nov 30, 2026, 484 rows), HHS-OIG OAS-25-06-061, DOJ/CA-AG FCA settlements, LAO Reports 4954/5003/5095/5115/5210, CSA 2018-114/2023-115, and 6 County Civil Grand Jury reports (2024–2026).",
+    "non_additive_and_scope_note": "Metrics across bond/grant authorizations, healthcare FCA recoveries, special-district operating budgets, nonprofit Form 990 balance sheets, and federal/state procurement contracts are strictly non-additive and must never be summed into a single waste figure.",
+    "ethics_and_non_partisan_notice": "Civil False Claims Act settlements without admission of liability, lawful sole-source amendments, administrative G&A ratios in wholesale/planning water agencies, and multi-year federal grant obligations outpacing lagged IRS Form 990 filings are explicitly distinguished from court-proven criminal fraud."
+  }
+}
