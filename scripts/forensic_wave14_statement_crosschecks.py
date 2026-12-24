@@ -12,9 +12,8 @@ forensic discoveries directly from the 4 Wave 14 research JSON files:
      (10 major agencies, 148 overdue CSA recommendations >1 yr across 38 entities,
      top 3 state agencies = 50.5%, 30.2% local vs. 18.1% state non-implementation = 1.67x)
   3. Public Official Claims vs. Fiscal Ledgers & Sworn-Filing Enforcement
-     (10 officials with strict 4D / 4R / 2NP partisan balance: $74.29B unsanctioned
-     macro-fiscal/program gaps with $0 fines vs. $192K fines & 41 months incarceration
-     across 6 sworn-filing/investigative cases)
+     (10 officials: 4 D / 4 R / 2 NP; four non-additive fiscal/program comparisons
+     and six separate sworn-filing/investigative enforcement records)
   4. Ballot-Measure Voter-Guide Promises, Municipal Bond Official Statements &
      Contractor Certifications (6 SEC municipal-bond actions covering $2.508B debt
      yielding $470.5K civil penalties = 0.019%, -34% to +136% ballot-promise drift,
@@ -74,6 +73,7 @@ VALID_VERDICT_TIERS = {
     "court_or_enforcement_verified",
     "audit_contradicted",
     "primary_data_discrepancy",
+    "contextual_comparison",
 }
 
 # Explicit mapping from Wave 14 statement_checks whose raw linked_case_id referenced
@@ -192,8 +192,9 @@ def compute_statement_checks_summary(checks: list[dict[str, Any]]) -> dict[str, 
     }, f"Unexpected category counts: {dict(by_category)}"
     assert by_verdict == {
         "court_or_enforcement_verified": 16,
-        "audit_contradicted": 14,
-        "primary_data_discrepancy": 9,
+        "audit_contradicted": 12,
+        "primary_data_discrepancy": 7,
+        "contextual_comparison": 4,
     }, f"Unexpected verdict counts: {dict(by_verdict)}"
     assert official_parties == {
         "Democratic": 4,
@@ -296,49 +297,50 @@ def compute_agency_compliance_gap(agy_data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def compute_official_accountability_asymmetry(off_data: dict[str, Any]) -> dict[str, Any]:
-    """Discovery 3: Public Official Claims vs. Fiscal Ledgers & Sworn-Filing Enforcement (4D/4R/2NP)."""
+def compute_official_statement_comparisons(off_data: dict[str, Any]) -> dict[str, Any]:
+    """Keep unlike fiscal measures and enforcement records separate, never sum them."""
     rd = off_data["forensic_discovery"]["reproducible_data"]
     macro = rd["macro_fiscal_and_program_group"]
     sworn = rd["sworn_filing_and_investigative_group"]
-    comp = macro["component_gaps_usd"]
-
-    macro_sum = (
-        comp["newsom_2024_lao_fiscal_outlook_gap"]
-        + comp["schwarzenegger_2009_two_year_budget_gap"]
-        + comp["bass_la_homelessness_unquantified_am_pool"]
-        + comp["faulconer_101_ash_repair_overrun_plus_undisclosed_fees"]
-    )
-    fppc_sum = sum(sworn["fppc_fines_by_case_usd"].values())
-    prison_sum = sum(sworn["incarceration_by_case_months"].values())
-
-    assert macro["count"] == 4
+    # Fail closed on an additive total, a purported gap or penalty comparison.
+    assert set(macro) == {"count", "officials", "party_split", "comparisons", "aggregation_policy"}
+    assert macro["aggregation_policy"] == "non_additive"
+    expected = {
+        "STMT-W14-OFF-01": {"administration_projected_shortfall", "lao_scored_budget_problem_approx", "lao_prior_forecast_approx"},
+        "STMT-W14-OFF-02": {"budget_solution_package", "projected_shortfall_approx", "temporary_tax_increases_approx"},
+        "STMT-W14-OFF-05": {"funding_identified_approx", "expenditure_not_fully_quantified", "estimated_unused_bed_cost"},
+        "STMT-W14-OFF-06": {"projected_improvement_cost_difference", "seller_paid_advisor_fees_approx"},
+    }
+    comparisons = macro["comparisons"]
+    assert macro["count"] == len(comparisons) == 4
+    assert {row["statement_id"] for row in comparisons} == set(expected)
+    assert {x["id"] for x in off_data["statement_checks"] if x["verdict_tier"] == "contextual_comparison"} == set(expected)
     assert sworn["count"] == 6
     assert macro["count"] + sworn["count"] == len(off_data["statement_checks"]) == 10
-    assert macro_sum == macro["combined_fiscal_or_program_gap_usd"] == 74_285_400_000
-    assert macro["direct_statutory_fines_usd"] == 0
-    assert macro["incarceration_months"] == 0
-    assert fppc_sum == sworn["fppc_total_fines_usd"] == 137_000
-    assert sworn["criminal_fines_usd"] == 55_000
-    assert fppc_sum + sworn["criminal_fines_usd"] == 192_000
-    assert prison_sum == sworn["combined_incarceration_months"] == 41
-    assert sworn["lifetime_office_bans"] == 1
+    for row in comparisons:
+        assert set(row) == {"statement_id", "measures", "limitation"}
+        assert row["limitation"]
+        kinds = [m["measure_type"] for m in row["measures"]]
+        assert len(kinds) == len(set(kinds)) and set(kinds) == expected[row["statement_id"]]
+        for m in row["measures"]:
+            assert set(m) == {"measure_type", "amount_usd", "period", "scope", "source_url"}
+            assert m["period"] and m["scope"] and m["source_url"].startswith("https://")
+            if m["measure_type"] == "expenditure_not_fully_quantified":
+                assert m["amount_usd"] is None, "Unknown expenditure amount must remain unknown"
+            else:
+                assert type(m["amount_usd"]) is int and m["amount_usd"] >= 0
 
     return {
         "total_officials_checked": 10,
         "partisan_balance": {"Democratic": 4, "Republican": 4, "Nonpartisan": 2},
-        "unsanctioned_macro_group_count": macro["count"],
-        "unsanctioned_macro_combined_gap_usd": macro_sum,
-        "unsanctioned_macro_direct_fines_usd": macro["direct_statutory_fines_usd"],
+        "fiscal_program_group_count": macro["count"],
+        "aggregation_policy": macro["aggregation_policy"],
+        "comparisons": copy.deepcopy(comparisons),
         "sworn_filing_group_count": sworn["count"],
-        "fppc_enforcement_cases": sworn["fppc_enforcement_cases"],
-        "fppc_total_counts": sworn["fppc_total_counts"],
-        "fppc_total_fines_usd": fppc_sum,
-        "criminal_conviction_cases": sworn["criminal_conviction_cases"],
-        "criminal_fines_usd": sworn["criminal_fines_usd"],
-        "combined_fines_usd": fppc_sum + sworn["criminal_fines_usd"],
-        "combined_incarceration_months": prison_sum,
-        "lifetime_office_bans": sworn["lifetime_office_bans"],
+        "enforcement_records": {
+            "fppc_fines_by_case_usd": copy.deepcopy(sworn["fppc_fines_by_case_usd"]),
+            "incarceration_by_case_months": copy.deepcopy(sworn["incarceration_by_case_months"]),
+        },
     }
 
 
@@ -425,7 +427,7 @@ def build_wave14_forensics() -> dict[str, Any]:
     checks_summary = compute_statement_checks_summary(checks)
     d1_ngo = compute_ngo_statement_analytics(ngo_data)
     d2_agy = compute_agency_compliance_gap(agy_data)
-    d3_off = compute_official_accountability_asymmetry(off_data)
+    d3_off = compute_official_statement_comparisons(off_data)
     d4_bnd = compute_ballot_bond_contractor_divergence(bnd_data)
     headline_discoveries = collect_wave14_discoveries()
 
@@ -448,8 +450,9 @@ def build_wave14_forensics() -> dict[str, Any]:
             },
             "ethics_disclaimer": (
                 "Strict evidentiary separation is enforced across all 39 Wave 14 statement cross-checks: "
-                "(1) Three distinct verdict tiers separate court/enforcement-verified findings (16) from "
-                "audit-contradicted claims (14) and primary-data discrepancies (9); "
+                "(1) Four distinct evidence tiers separate court/enforcement-verified findings (16), "
+                "audit-contradicted claims (12), primary-data discrepancies (7), and contextual comparisons (4) "
+                "that do not establish a direct contradiction; "
                 "(2) Civil SEC municipal-bond settlements and California False Claims Act procurement "
                 "settlements entered without admitting or denying liability are classified as "
                 "improper_payments, never confirmed_fraud; "
@@ -463,20 +466,20 @@ def build_wave14_forensics() -> dict[str, Any]:
         "statement_checks_summary": checks_summary,
         "ngo_statement_vs_990_analytics": d1_ngo,
         "agency_compliance_credibility_gap": d2_agy,
-        "official_accountability_asymmetry": d3_off,
+        "official_statement_comparisons": d3_off,
         "ballot_bond_contractor_divergence": d4_bnd,
         "methodology_and_ethics_disclaimer": {
             "methodology": (
-                "All 39 Wave 14 statement cross-checks and 4 quantitative discoveries are deterministically "
+                "All 39 Wave 14 statement cross-checks and 4 discoveries are deterministically "
                 "normalized and assertion-verified in `scripts/forensic_wave14_statement_crosschecks.py` "
                 "directly from `research/wave14_*.json`. Every record pairs a dated verbatim or official "
-                "public claim (with primary claim_source_url) against a contradictory primary government, "
+                "public claim (with claim_source_url) against a relevant primary government, "
                 "court, regulatory, IRS Form 990, or audit record (with contradiction_source_url)."
             ),
             "non_additive_and_scope_note": (
-                "Dollar gaps across macro budget forecasts ($74.29B), municipal bond volumes ($2.508B), "
+                "The official fiscal/program comparisons are non-additive: projections, packages, identified funding, estimates and fees must be read separately. Municipal bond volumes ($2.508B), "
                 "multi-year NGO operating deficits (-$92.10M), ballot-measure appropriations ($2.065B Prop 39), "
-                "and civil/criminal fines ($470.5K SEC; $192K official FPPC/criminal; $4.49M CA FCA) measure "
+                "and civil/criminal fines ($470.5K SEC; $4.49M CA FCA) measure "
                 "distinct fiscal categories and are strictly non-additive."
             ),
             "ethics_and_non_partisan_notice": (

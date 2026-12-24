@@ -205,6 +205,7 @@ const STATEMENT_VERDICTS = [
   { id: 'court_or_enforcement_verified', label: 'Court / Enforcement Verified', tone: 'tone-crimson' },
   { id: 'audit_contradicted', label: 'Audit Contradicted', tone: 'tone-amber' },
   { id: 'primary_data_discrepancy', label: 'Primary-Data Discrepancy', tone: 'tone-cobalt' },
+  { id: 'contextual_comparison', label: 'Contextual Comparison', tone: 'tone-slate' },
 ];
 
 function statementCategoryLabel(cat) {
@@ -313,6 +314,7 @@ export function initForensicLab(container, dataset, callbacks = {}) {
     court_or_enforcement_verified: statementChecks.filter((s) => s.verdict_tier === 'court_or_enforcement_verified').length,
     audit_contradicted: statementChecks.filter((s) => s.verdict_tier === 'audit_contradicted').length,
     primary_data_discrepancy: statementChecks.filter((s) => s.verdict_tier === 'primary_data_discrepancy').length,
+    contextual_comparison: statementChecks.filter((s) => s.verdict_tier === 'contextual_comparison').length,
   };
   const stmtCategoryCounts = {
     all: statementChecks.length,
@@ -407,14 +409,14 @@ export function initForensicLab(container, dataset, callbacks = {}) {
       <div class="stmt-section-header">
         <div>
           <h3 id="statement-checks-heading" class="sub-heading">Public Statement vs. Primary Record Cross-Checks</h3>
-          <p class="stmt-methodology-note">Every entry pairs a verbatim public statement against a primary-source government, tax, audit, or court record.</p>
+          <p class="stmt-methodology-note">Entries compare dated public statements or filings with relevant government, tax, audit, or court records; contextual comparisons do not establish a direct contradiction.</p>
         </div>
       </div>
 
       <div class="highlights-strip stmt-summary-strip">
         <div class="highlight-box">
           <div class="highlight-box-val">${statementChecks.length}</div>
-          <div class="highlight-box-label">Verified Statement Checks</div>
+          <div class="highlight-box-label">Statement Checks</div>
           <p class="highlight-box-note">Cross-checked across officials, state &amp; local agencies, nonprofits, and bond/contract disclosures.</p>
         </div>
         <div class="highlight-box">
@@ -431,6 +433,11 @@ export function initForensicLab(container, dataset, callbacks = {}) {
           <div class="highlight-box-val">${stmtVerdictCounts.primary_data_discrepancy}</div>
           <div class="highlight-box-label">Primary-Data Discrepancy</div>
           <p class="highlight-box-note">Contradicted by IRS Form 990 filings, LAO budget analyses, or statutory public data ledgers.</p>
+        </div>
+        <div class="highlight-box">
+          <div class="highlight-box-val">${stmtVerdictCounts.contextual_comparison}</div>
+          <div class="highlight-box-label">Contextual Comparison</div>
+          <p class="highlight-box-note">Different forecasts, time periods or scopes; not a direct contradiction or loss finding.</p>
         </div>
       </div>
 
@@ -2302,7 +2309,7 @@ export function initForensicLab(container, dataset, callbacks = {}) {
             </div>
             ${item.dollar_impact_or_gap ? `
               <div class="stmt-impact-pill">
-                <span class="stmt-impact-label">Dollar Impact / Gap</span>
+                <span class="stmt-impact-label">${item.verdict_tier === "contextual_comparison" ? "Reported Measures" : "Dollar Impact / Gap"}</span>
                 <span class="stmt-impact-val">${escapeHtml(item.dollar_impact_or_gap)}</span>
               </div>
             ` : ''}

@@ -2,7 +2,7 @@
   "metadata": {
     "title": "Wave 14 Public-Statement vs. Primary-Record Cross-Checks (2000–2026): NGOs, Agencies, Public Officials, Ballot Measures, Bonds & Contractors",
     "as_of_date": "2026-12-24",
-    "generated_at_utc": "2026-12-24T12:28:08Z",
+    "generated_at_utc": "2026-12-24T19:55:09Z",
     "generator_script": "scripts/forensic_wave14_statement_crosschecks.py",
     "counts": {
       "headline_discoveries": 4,
@@ -15,9 +15,10 @@
         "ballot_bond_contractor": 10
       },
       "by_verdict_tier": {
-        "primary_data_discrepancy": 9,
-        "audit_contradicted": 14,
-        "court_or_enforcement_verified": 16
+        "primary_data_discrepancy": 7,
+        "audit_contradicted": 12,
+        "court_or_enforcement_verified": 16,
+        "contextual_comparison": 4
       },
       "public_official_partisan_balance": {
         "Democratic": 4,
@@ -28,7 +29,7 @@
       "wave14_new_corruption_cases": 6,
       "wave14_new_entities": 17
     },
-    "ethics_disclaimer": "Strict evidentiary separation is enforced across all 39 Wave 14 statement cross-checks: (1) Three distinct verdict tiers separate court/enforcement-verified findings (16) from audit-contradicted claims (14) and primary-data discrepancies (9); (2) Civil SEC municipal-bond settlements and California False Claims Act procurement settlements entered without admitting or denying liability are classified as improper_payments, never confirmed_fraud; (3) Public-official checks maintain strict non-partisan balance (4 Democratic, 4 Republican, 2 Nonpartisan); and (4) Primary-data discrepancies (e.g., IRS Form 990 accounting vs. marketing ratios or macro budget-projection divergences) document verifiable numerical gaps without alleging criminal fraud."
+    "ethics_disclaimer": "Strict evidentiary separation is enforced across all 39 Wave 14 statement cross-checks: (1) Four distinct evidence tiers separate court/enforcement-verified findings (16), audit-contradicted claims (12), primary-data discrepancies (7), and contextual comparisons (4) that do not establish a direct contradiction; (2) Civil SEC municipal-bond settlements and California False Claims Act procurement settlements entered without admitting or denying liability are classified as improper_payments, never confirmed_fraud; (3) Public-official checks maintain strict non-partisan balance (4 Democratic, 4 Republican, 2 Nonpartisan); and (4) Primary-data discrepancies (e.g., IRS Form 990 accounting vs. marketing ratios or macro budget-projection divergences) document verifiable numerical gaps without alleging criminal fraud."
   },
   "headline_discoveries": [
     {
@@ -216,9 +217,9 @@
       "id": "fd-wave14-official-claims-vs-ledgers",
       "module": "political_nexus",
       "kicker": "Wave 14 Bipartisan Statement Cross-Check • 2004–2026 Primary-Record Audit",
-      "stat_display": "10 Verified Discrepancies (4 D / 4 R / 2 NP) • $74.29B Unsanctioned Macro-Fiscal/Program Gaps vs. $192K Fines & 41 Months Prison on Sworn Filings",
-      "title": "The Disclosure-to-Ledger Accountability Gap: California Enforces Sworn Personal/Campaign Filings With Fines and Prison While $74.29B in Bipartisan Macro-Fiscal and Program Claims Carry Zero Statutory Sanction",
-      "summary": "Cross-checking 10 strictly bipartisan and nonpartisan California public official statements and sworn filings (4 Democratic, 4 Republican, 2 Nonpartisan; 2004–2026) against primary-source ledgers, nonpartisan audits, FPPC enforcement orders, and federal/state court records exposes a stark structural asymmetry in California public accountability. Across 4 macro-fiscal and municipal program discrepancies—Governor Gavin Newsom's $37.86B vs. LAO's $58B/$68B 2024–25 deficit framing, Governor Arnold Schwarzenegger's 2004 Prop 57 'without raising taxes' ballot pledge vs. his 2009 $12.5B temporary tax hikes and $41.7B gap, Los Angeles Mayor Karen Bass's 'inside for good' claims vs. the City Controller's <20% permanent-housing / $218M unused-bed audit and $2.3B A&M accounting gap, and San Diego Mayor Kevin Faulconer's 101 Ash Street review defense vs. City Auditor OCA-22-002's $136M repair overrun—the combined non-overlapping fiscal and program divergence totals $74.29 billion ($74,285,400,000), yet carries $0 in statutory fines or legal sanctions against the officials. By contrast, all 6 sworn-filing and investigative false-statement cases (McCarty, Brough, Sidhu, Wright, Baca, Ottoboni) involved far smaller direct personal/campaign sums (~$1.7M–$1.8M) but triggered 100% of formal enforcement penalties: $137,000 in FPPC fines across 30 counts, $55,000 in federal criminal fines, 41 months of combined incarceration, and 1 lifetime public-office ban.",
+      "stat_display": "10 Statement Cross-Checks (4 D / 4 R / 2 NP) • 4 fiscal/program comparisons; 6 enforcement records",
+      "title": "Public statements and primary records: four fiscal and program comparisons, six enforcement cases",
+      "summary": "Four fiscal and program comparisons must be interpreted separately. FY 2024–25 budget: $37.86B administration projection, about $58B LAO scoring of the January proposal, and $68B earlier December outlook; differing definitions and forecasts, not losses. Proposition 57 and 2009 budget: $41.7B in February budget solutions, including about $6B later rejected, for a roughly $40B shortfall; $12.5B in temporary tax increases, not a measured cost caused by the 2004 bond. LA homelessness: about $2.3B of funding identified across three programs (expenditure amount not fully quantified), and a separate FY 2019–2023 interim-housing estimate of $218M in unused-bed costs; not an Inside Safe loss total. 101 Ash: $136M projected improvement-cost difference, distinct from $9.4M seller-paid advisor fees on two acquisitions. The six separate sworn-filing/investigative enforcement cases remain documented in the statement checks. No combined loss, penalty comparison or inference of statutory liability is supported by these unlike measures.",
       "reproducible_data": {
         "total_statement_checks": 10,
         "era_span": "2004–2026",
@@ -229,8 +230,7 @@
         },
         "verdict_tier_breakdown": {
           "court_or_enforcement_verified": 6,
-          "audit_contradicted": 2,
-          "primary_data_discrepancy": 2
+          "contextual_comparison": 4
         },
         "macro_fiscal_and_program_group": {
           "count": 4,
@@ -241,17 +241,110 @@
             "Kevin Faulconer (R)"
           ],
           "party_split": "2 Democratic / 2 Republican",
-          "combined_fiscal_or_program_gap_usd": 74285400000,
-          "component_gaps_usd": {
-            "newsom_2024_lao_fiscal_outlook_gap": 30140000000,
-            "schwarzenegger_2009_two_year_budget_gap": 41700000000,
-            "bass_la_homelessness_unquantified_am_pool": 2300000000,
-            "bass_la_controller_unused_beds_subset": 218000000,
-            "faulconer_101_ash_repair_overrun_plus_undisclosed_fees": 145400000,
-            "note": "Exact non-overlapping sum = $30.14B (Newsom vs. LAO $68B) + $41.70B (Schwarzenegger FY 2008–10 gap) + $2.30B (LA unquantified homelessness pool, excluding $218M Controller unused-bed subset to avoid double-counting) + $136M (101 Ash repair overrun) + $9.4M (undisclosed Hughes broker fees) = $74,285,400,000 ($74.29B)."
-          },
-          "direct_statutory_fines_usd": 0,
-          "incarceration_months": 0
+          "comparisons": [
+            {
+              "statement_id": "STMT-W14-OFF-01",
+              "measures": [
+                {
+                  "measure_type": "administration_projected_shortfall",
+                  "amount_usd": 37860000000,
+                  "period": "January 2024",
+                  "scope": "FY 2024–25 budget proposal",
+                  "source_url": "https://www.gov.ca.gov/2024/01/10/2024-25-state-budget-proposal-protects-core-priorities-and-ensures-fiscal-stability/"
+                },
+                {
+                  "measure_type": "lao_scored_budget_problem_approx",
+                  "amount_usd": 58000000000,
+                  "period": "January 2024",
+                  "scope": "LAO scoring of January proposal",
+                  "source_url": "https://lao.ca.gov/Publications/Report/4825"
+                },
+                {
+                  "measure_type": "lao_prior_forecast_approx",
+                  "amount_usd": 68000000000,
+                  "period": "December 2023",
+                  "scope": "Earlier LAO outlook, different forecast",
+                  "source_url": "https://lao.ca.gov/Publications/Report/4825"
+                }
+              ],
+              "limitation": "Different estimates and scoring bases; not audited losses."
+            },
+            {
+              "statement_id": "STMT-W14-OFF-02",
+              "measures": [
+                {
+                  "measure_type": "budget_solution_package",
+                  "amount_usd": 41700000000,
+                  "period": "February 2009",
+                  "scope": "FY 2008–09 and 2009–10 package including measures later rejected",
+                  "source_url": "https://www.lao.ca.gov/2009/spend_plan/spending_plan_09-10.aspx"
+                },
+                {
+                  "measure_type": "projected_shortfall_approx",
+                  "amount_usd": 40000000000,
+                  "period": "February 2009",
+                  "scope": "Shortfall before package, not attributable to Proposition 57",
+                  "source_url": "https://www.lao.ca.gov/2009/spend_plan/spending_plan_09-10.aspx"
+                },
+                {
+                  "measure_type": "temporary_tax_increases_approx",
+                  "amount_usd": 12500000000,
+                  "period": "February 2009",
+                  "scope": "One component of the package",
+                  "source_url": "https://www.lao.ca.gov/2009/spend_plan/spending_plan_09-10.aspx"
+                }
+              ],
+              "limitation": "Historical fiscal context, not a causal measure of the 2004 bond. Components overlap."
+            },
+            {
+              "statement_id": "STMT-W14-OFF-05",
+              "measures": [
+                {
+                  "measure_type": "funding_identified_approx",
+                  "amount_usd": 2300000000,
+                  "period": "2025 court assessment",
+                  "scope": "Three City Programs, not Inside Safe alone",
+                  "source_url": "https://www.cacd.uscourts.gov/sites/default/files/Dkt%20991%20Order%20on%20Settlement%20Compliance.pdf#page=25"
+                },
+                {
+                  "measure_type": "expenditure_not_fully_quantified",
+                  "amount_usd": null,
+                  "period": "2025 court assessment",
+                  "scope": "Amount not established by assessors",
+                  "source_url": "https://www.cacd.uscourts.gov/sites/default/files/Dkt%20991%20Order%20on%20Settlement%20Compliance.pdf#page=25"
+                },
+                {
+                  "measure_type": "estimated_unused_bed_cost",
+                  "amount_usd": 218000000,
+                  "period": "FY 2019–2023",
+                  "scope": "City-funded interim housing, separate cohort",
+                  "source_url": "https://controller.lacity.gov/landings/homeless-pathway-audit"
+                }
+              ],
+              "limitation": "Identified funding is not missing money; scopes cannot be assumed to match."
+            },
+            {
+              "statement_id": "STMT-W14-OFF-06",
+              "measures": [
+                {
+                  "measure_type": "projected_improvement_cost_difference",
+                  "amount_usd": 136000000,
+                  "period": "July 2021 audit",
+                  "scope": "101 Ash: $141M estimated vs. $5M originally presented (includes future required work)",
+                  "source_url": "https://www.sandiego.gov/sites/default/files/22-002_building_acquisition_process.pdf#page=29"
+                },
+                {
+                  "measure_type": "seller_paid_advisor_fees_approx",
+                  "amount_usd": 9400000,
+                  "period": "July 2021 audit",
+                  "scope": "101 Ash and Civic Center Plaza together",
+                  "source_url": "https://www.sandiego.gov/sites/default/files/22-002_building_acquisition_process.pdf#page=37"
+                }
+              ],
+              "limitation": "Separate cost-estimate difference and fees, not an audited combined overrun."
+            }
+          ],
+          "aggregation_policy": "non_additive"
         },
         "sworn_filing_and_investigative_group": {
           "count": 6,
@@ -283,9 +376,9 @@
           "lifetime_office_bans": 1
         }
       },
-      "ethics_tag": "Non-Partisan Primary-Record Cross-Check (4D / 4R / 2NP)",
-      "source_url": "https://www.fppc.ca.gov/enforcement/enforcement-decisions.html",
-      "source_label": "LAO, California DOF, FPPC Enforcement Decisions & U.S. DOJ / Court Records (2009–2025)"
+      "source_url": "https://lao.ca.gov/Publications/Report/4825",
+      "source_label": "LAO budget reports, California voter guide, LA Controller, federal court Dkt. 991 and San Diego City Auditor OCA-22-002; individual records link to sources.",
+      "ethics_tag": "Non-Partisan Primary-Record Cross-Check (4D / 4R / 2NP)"
     },
     {
       "id": "fd-wave14-ballot-and-bond-promise-divergence",
@@ -374,9 +467,10 @@
       "ballot_bond_contractor": 10
     },
     "by_verdict_tier": {
-      "primary_data_discrepancy": 9,
-      "audit_contradicted": 14,
-      "court_or_enforcement_verified": 16
+      "primary_data_discrepancy": 7,
+      "audit_contradicted": 12,
+      "court_or_enforcement_verified": 16,
+      "contextual_comparison": 4
     },
     "public_official_partisan_balance": {
       "Democratic": 4,
@@ -455,25 +549,131 @@
       "primary_data_discrepancy": 2
     }
   },
-  "official_accountability_asymmetry": {
+  "official_statement_comparisons": {
     "total_officials_checked": 10,
     "partisan_balance": {
       "Democratic": 4,
       "Republican": 4,
       "Nonpartisan": 2
     },
-    "unsanctioned_macro_group_count": 4,
-    "unsanctioned_macro_combined_gap_usd": 74285400000,
-    "unsanctioned_macro_direct_fines_usd": 0,
+    "fiscal_program_group_count": 4,
+    "aggregation_policy": "non_additive",
+    "comparisons": [
+      {
+        "statement_id": "STMT-W14-OFF-01",
+        "measures": [
+          {
+            "measure_type": "administration_projected_shortfall",
+            "amount_usd": 37860000000,
+            "period": "January 2024",
+            "scope": "FY 2024–25 budget proposal",
+            "source_url": "https://www.gov.ca.gov/2024/01/10/2024-25-state-budget-proposal-protects-core-priorities-and-ensures-fiscal-stability/"
+          },
+          {
+            "measure_type": "lao_scored_budget_problem_approx",
+            "amount_usd": 58000000000,
+            "period": "January 2024",
+            "scope": "LAO scoring of January proposal",
+            "source_url": "https://lao.ca.gov/Publications/Report/4825"
+          },
+          {
+            "measure_type": "lao_prior_forecast_approx",
+            "amount_usd": 68000000000,
+            "period": "December 2023",
+            "scope": "Earlier LAO outlook, different forecast",
+            "source_url": "https://lao.ca.gov/Publications/Report/4825"
+          }
+        ],
+        "limitation": "Different estimates and scoring bases; not audited losses."
+      },
+      {
+        "statement_id": "STMT-W14-OFF-02",
+        "measures": [
+          {
+            "measure_type": "budget_solution_package",
+            "amount_usd": 41700000000,
+            "period": "February 2009",
+            "scope": "FY 2008–09 and 2009–10 package including measures later rejected",
+            "source_url": "https://www.lao.ca.gov/2009/spend_plan/spending_plan_09-10.aspx"
+          },
+          {
+            "measure_type": "projected_shortfall_approx",
+            "amount_usd": 40000000000,
+            "period": "February 2009",
+            "scope": "Shortfall before package, not attributable to Proposition 57",
+            "source_url": "https://www.lao.ca.gov/2009/spend_plan/spending_plan_09-10.aspx"
+          },
+          {
+            "measure_type": "temporary_tax_increases_approx",
+            "amount_usd": 12500000000,
+            "period": "February 2009",
+            "scope": "One component of the package",
+            "source_url": "https://www.lao.ca.gov/2009/spend_plan/spending_plan_09-10.aspx"
+          }
+        ],
+        "limitation": "Historical fiscal context, not a causal measure of the 2004 bond. Components overlap."
+      },
+      {
+        "statement_id": "STMT-W14-OFF-05",
+        "measures": [
+          {
+            "measure_type": "funding_identified_approx",
+            "amount_usd": 2300000000,
+            "period": "2025 court assessment",
+            "scope": "Three City Programs, not Inside Safe alone",
+            "source_url": "https://www.cacd.uscourts.gov/sites/default/files/Dkt%20991%20Order%20on%20Settlement%20Compliance.pdf#page=25"
+          },
+          {
+            "measure_type": "expenditure_not_fully_quantified",
+            "amount_usd": null,
+            "period": "2025 court assessment",
+            "scope": "Amount not established by assessors",
+            "source_url": "https://www.cacd.uscourts.gov/sites/default/files/Dkt%20991%20Order%20on%20Settlement%20Compliance.pdf#page=25"
+          },
+          {
+            "measure_type": "estimated_unused_bed_cost",
+            "amount_usd": 218000000,
+            "period": "FY 2019–2023",
+            "scope": "City-funded interim housing, separate cohort",
+            "source_url": "https://controller.lacity.gov/landings/homeless-pathway-audit"
+          }
+        ],
+        "limitation": "Identified funding is not missing money; scopes cannot be assumed to match."
+      },
+      {
+        "statement_id": "STMT-W14-OFF-06",
+        "measures": [
+          {
+            "measure_type": "projected_improvement_cost_difference",
+            "amount_usd": 136000000,
+            "period": "July 2021 audit",
+            "scope": "101 Ash: $141M estimated vs. $5M originally presented (includes future required work)",
+            "source_url": "https://www.sandiego.gov/sites/default/files/22-002_building_acquisition_process.pdf#page=29"
+          },
+          {
+            "measure_type": "seller_paid_advisor_fees_approx",
+            "amount_usd": 9400000,
+            "period": "July 2021 audit",
+            "scope": "101 Ash and Civic Center Plaza together",
+            "source_url": "https://www.sandiego.gov/sites/default/files/22-002_building_acquisition_process.pdf#page=37"
+          }
+        ],
+        "limitation": "Separate cost-estimate difference and fees, not an audited combined overrun."
+      }
+    ],
     "sworn_filing_group_count": 6,
-    "fppc_enforcement_cases": 3,
-    "fppc_total_counts": 30,
-    "fppc_total_fines_usd": 137000,
-    "criminal_conviction_cases": 3,
-    "criminal_fines_usd": 55000,
-    "combined_fines_usd": 192000,
-    "combined_incarceration_months": 41,
-    "lifetime_office_bans": 1
+    "enforcement_records": {
+      "fppc_fines_by_case_usd": {
+        "kevin_mccarty_22_434": 29500,
+        "bill_brough_19_963": 100000,
+        "brendan_ottoboni_23_717": 7500
+      },
+      "incarceration_by_case_months": {
+        "harry_sidhu_cdca": 2,
+        "rod_wright_lasc": 3,
+        "lee_baca_cdca": 36
+      }
+    }
   },
   "ballot_bond_contractor_divergence": {
     "sec_bond_cases": 6,
@@ -489,8 +689,8 @@
     "combined_ca_fca_contractor_recoveries_usd": 4488000
   },
   "methodology_and_ethics_disclaimer": {
-    "methodology": "All 39 Wave 14 statement cross-checks and 4 quantitative discoveries are deterministically normalized and assertion-verified in `scripts/forensic_wave14_statement_crosschecks.py` directly from `research/wave14_*.json`. Every record pairs a dated verbatim or official public claim (with primary claim_source_url) against a contradictory primary government, court, regulatory, IRS Form 990, or audit record (with contradiction_source_url).",
-    "non_additive_and_scope_note": "Dollar gaps across macro budget forecasts ($74.29B), municipal bond volumes ($2.508B), multi-year NGO operating deficits (-$92.10M), ballot-measure appropriations ($2.065B Prop 39), and civil/criminal fines ($470.5K SEC; $192K official FPPC/criminal; $4.49M CA FCA) measure distinct fiscal categories and are strictly non-additive.",
+    "methodology": "All 39 Wave 14 statement cross-checks and 4 discoveries are deterministically normalized and assertion-verified in `scripts/forensic_wave14_statement_crosschecks.py` directly from `research/wave14_*.json`. Every record pairs a dated verbatim or official public claim (with claim_source_url) against a relevant primary government, court, regulatory, IRS Form 990, or audit record (with contradiction_source_url).",
+    "non_additive_and_scope_note": "The official fiscal/program comparisons are non-additive: projections, packages, identified funding, estimates and fees must be read separately. Municipal bond volumes ($2.508B), multi-year NGO operating deficits (-$92.10M), ballot-measure appropriations ($2.065B Prop 39), and civil/criminal fines ($470.5K SEC; $4.49M CA FCA) measure distinct fiscal categories and are strictly non-additive.",
     "ethics_and_non_partisan_notice": "Public-official cross-checks are strictly balanced (4 Democratic / 4 Republican / 2 Nonpartisan). Civil no-admission settlements (SEC, CA FCA) are explicitly labeled as such and never classified as confirmed criminal fraud."
   }
 }
