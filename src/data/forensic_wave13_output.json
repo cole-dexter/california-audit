@@ -1,0 +1,170 @@
+{
+  "metadata": {
+    "title": "Wave 13 Complete 26-Year Coverage (2000–2026): Historical Era Shifts, Municipal/Tax Convictions & Healthcare/Benefit Criminal Migration",
+    "as_of_date": "2026-12-24",
+    "generated_at_utc": "2026-12-24T11:47:47Z",
+    "generator_script": "scripts/forensic_wave13_complete_coverage.py",
+    "counts": {
+      "headline_discoveries": 4,
+      "era_2000_2009_total_cases": 18,
+      "era_2010_2017_total_cases": 55,
+      "muni_tax_convicted_defendants": 14,
+      "health_benefit_convicted_defendants_all_9": 78,
+      "wave13_total_new_cases": 34,
+      "wave13_total_new_corruption_cases": 28
+    },
+    "ethics_disclaimer": "Strict evidentiary separation is enforced across all Wave 13 cohorts: (1) Tenet Healthcare / Redding Medical Center civil False Claims Act settlements (2003–2006) without criminal admission remain classified as improper_payments, never confirmed_fraud; (2) Commercial-insurer losses in CRLA sober-living convictions ($44.0M paid / $175M billed) are tagged private_insurer_excluded=true and strictly separated from public-program taxpayer loss totals; (3) Any unadjudicated or pending defendants referenced for context (e.g., March 2026 SDCA EBT indictments) are excluded from conviction totals and presumed innocent; and (4) Historical 2000–2017 cases are reported in nominal dollars of their respective eras."
+  },
+  "headline_discoveries": [
+    {
+      "id": "fd-wave13-era-2000-2009-structural-regime-shift",
+      "module": "longitudinal_26yr",
+      "kicker": "26-Year Longitudinal Regime Shift • 2000–2009 Baseline vs. 2018–2026 Modern Era",
+      "stat_display": "0.0% → 29.8% Unverified Spending Share • 11.0%–12.9% → 1.8%–2.9% Recovery Rate • 4 Recurring Corruption Hubs",
+      "title": "From Discrete Cash Bribery & Megaproject Overruns to Unmonitored Pass-Through Billions: California's 2000–2009 Baseline (18 Cases) Exposes a Structural Collapse in Spending Verification & Recovery Rates by 2018–2026",
+      "summary": "Doubling California Audit's 2000–2009 historical coverage from 9 to 18 primary-source-verified cases (and more than doubling the 2000–2009 corruption docket from 5 to 11 convicted networks) reveals a stark structural shift in how California loses public funds across a quarter-century. In the 2000–2009 baseline era (18 non-subset cases; $54.65B–$63.93B exposure), 61.1% of cases (11/18) were confirmed criminal fraud—dominated by discrete municipal pay-to-play bribery (Carson, South Gate, Lynwood, San Diego Strippergate, LA Commissioner Leland Wong, SF Supervisor Ed Jew), public-contract invoice padding (LADWP/Fleishman-Hillard), and regulatory/grant diversion (CDI/Quackenbush, SOS/Shelley/Julie Lee)—while 33.3% (6/18) were physical capital or court-mandated cost overruns (Bay Bridge Eastern Span $6.5B, Plata Prison Healthcare Receivership $8.0B plan, LAUSD Belmont $400M+, CCMS $500M) and 5.6% (1/18) were civil FCA improper-payment settlements (Tenet/Redding). Crucially, ZERO 2000–2009 cases (0.0%) fell into the 'unverified_spending' blind-spot category. By 2018–2026 (151 cases; 147 non-subset; $453.89B–$735.46B exposure), as California's budget tripled past $300B+ into decentralized pass-through grants (homelessness, behavioral health, climate, pandemic UI/PPP, Medi-Cal managed care), 'unverified_spending' exploded from 0.0% to 29.8% (45/151) and 'improper_payments' rose from 5.6% to 16.6% (25/151), while verified recovery rates collapsed from 11.0%–12.9% ($7.03B recovered in 2000–2009) to just 1.8%–2.9% ($12.98B recovered in 2018–2026). Furthermore, four exact 2000–2009 jurisdictions—LADWP, Los Angeles City Hall/Commissions, San Francisco Land-Use/Permits, and South Bay/Southeast LA Cities—recur directly in 2018–2026 federal corruption convictions, proving multi-decade institutional persistence rather than isolated bad actors.",
+      "ethics_tag": "Longitudinal Comparative Analysis (Verified 2000–2009 vs. 2018–2026 Dataset Cohorts)",
+      "source_url": "https://lao.ca.gov/analysis_2009/crim_justice/cj_anl09004002.aspx",
+      "source_label": "California Audit 26-Year Dataset Synthesis (CSA, LAO, DOJ, HHS-OIG & Court Records, 2000–2026)"
+    },
+    {
+      "id": "fd-wave13-2010-2017-municipal-insolvency-bond-tax-governance-wave",
+      "module": "longitudinal_26yr",
+      "kicker": "2010–2017 Historical Era Synthesis • Municipal Insolvency, Higher-Ed Bonds & Tax/Legislative Governance",
+      "stat_display": "55 Era Cases • $6.43B Audited College Bonds • $1.2B–$1.7B+ Ch. 9 Debt • $47.8M–$350M BOE Misallocation • 3 Suspended Senators",
+      "title": "California's 2010–2017 Local-Governance & Tax-Agency Breakdown Wave: Quantifying Post-Recession Chapter 9 Insolvencies, $6.43B in Unmonitored Community-College Bonds, Elected Tax-Board Dismantling & 2014 Legislative/Municipal Convictions",
+      "summary": "Integrating 8 newly verified Wave 13 cases with the 47 existing 2010–2017 cases in audit-dataset.json (bringing the 2010–2017 era ledger to 55 cases and 23 corruption entries) reveals a structural post-Great Recession governance wave across four interlocking public-finance failure modes: (1) Municipal Insolvency & Cash-Control Breakdown — Alongside the $1.2B–$1.7B+ Chapter 9 bankruptcies of Vallejo, Stockton, and San Bernardino (ca-municipal-bankruptcies-stockton-sb-vallejo) and the Bell/Beaumont/Vernon scandals, Southeast LA's City of Maywood (CSA 2015-803, the inaugural High-Risk Local Government audit under Gov. Code § 8546.10) accumulated >$15M in overdue debt (>2x operating costs) across 6 consecutive general-fund deficit years while Compton's Deputy Treasurer Salvador Galvan skimmed $3,721,924 in cash (up to $8,000/day) unchecked for 6.5 years; (2) Community-College Capital & OPEB Bond Blind Spot — LACCD ($5.725B Props A/AA/J; $140M questioned by SCO in 2011; 0 of 6 Prop A/AA baseline budgets reconciled per KPMG) and Peralta CCD ($700.1M initial GO/OPEB bonds; $205M OPEB bond/swap debt; 69.9% 'excessively high' FCMAT insolvency risk score; ACCJC probation) exposed $6.425B in higher-education bond/OPEB debt to decentralized oversight failure; (3) Elected Tax-Agency & Benefit-Intermediary Collapse — The elected Board of Equalization's $47.8M–$350M sales-tax misallocation and AB 102 dismantling (ca-boe-sales-tax-misallocation-collapse) paralleled DHCS's failure to police its $8.6B-cap Delta Dental contract (CSA 2013-125: 43.9% child utilization, 12th worst in U.S., and >$70K paid for deceased beneficiaries); and (4) Confirmed 2010–2017 Political & Regulatory Convictions — Wave 13's 4 new criminal cases add 12 convicted defendants (11 individuals + 1 entity), 198 initial federal prison months (16.5 years: Galvan 78m, Azano 36m, Samuel In 30m, Raoul Germain 21m, Hugo Gonzalez 18m, Ravneet Singh 15m/12m) plus 90 days jail for State Sen. Rod Wright (completing the March 28, 2014 three-senator suspension triad with Yee and Calderon that triggered Prop 50), $3,730,924 in restitution, and $560,955 in federal criminal fines.",
+      "ethics_tag": "Multi-Agency Primary Audit & Federal/State Criminal Conviction Synthesis (2010–2017)",
+      "source_url": "https://information.auditor.ca.gov/pdfs/reports/2015-803.pdf",
+      "source_label": "CSA Reports 2013-125 & 2015-803, FCMAT 2011/2019, KPMG/LACCD Audits & DOJ USAO-CDCA/SDCA (2011–2020)"
+    },
+    {
+      "id": "forensic-w13-muni-tax-conviction-synthesis",
+      "module": "hidden_blindspots",
+      "kicker": "WAVE 13 PUBLIC-SECTOR & TAX-FRAUD CONVICTIONS · 9 PROVEN CASES (2021–2026)",
+      "stat_display": "$578.4M Proven Loss · 104.0 Yrs Prison · $553.7M Restitution",
+      "title": "Tax-Credit & Payroll-Tax Conspiracies Account for 99.3% ($574.1M) of Newly Uncovered California Tax-Dollar Convictions, While Local Tax & Grant Embezzlers Exploited 4.5-Year Control Gaps",
+      "summary": "Quantitative forensic synthesis of 9 newly compiled, court-convicted California public-sector embezzlement, municipal bribery, and federal tax-fraud prosecutions (2021–2026 across Los Angeles, Orange County, Santa Clara, Alameda/East Bay, Sacramento, Fresno, and Imperial Counties) documents $578,398,262 in verified actual/admitted taxpayer losses ($1,219,929,089 in total claimed/exposed fraud), $553,726,358 in court-ordered restitution (95.73% of actual loss), and 1,248 months (104.00 years) of combined federal prison sentences across 12 already-sentenced defendants (14 total convicted individuals, with 2 guilty-plea defendants awaiting sentencing in 2026–2027). Disaggregating by fraud channel exposes a sharp structural bifurcation: (1) Refundable Tax-Credit & Payroll-Tax Schemes (4 cases: Washakie/Dermen $511M biofuel credits, BaronHR/Perez $59.2M payroll-tax evasion, Elijah Farm/Gregory $2.77M paid of $65.3M ERC claims, Vivid/Comeau $1.15M payroll taxes) generated 99.27% ($574,150,015) of verified losses and 93.03% (1,161 months) of prison time, running an average of 7.4 years (89.0 months) before interdiction due to automated self-certified IRS filings and nominee entity-hopping; (2) Local Public-Tax & Federal-Grant Nonprofit Pass-Throughs (3 cases: Fresno Measure P/Caldwell $1.8M+, Sacramento 4-nonprofit/CDPH Abrusci $1.59M, LA YPI/Slingerland $822K) ran a mean 59.3 months (4.94 years) undetected through single-official bank/reporting authority—detected only upon bounced checks or bankruptcy; and (3) Municipal Pay-to-Play Bribery (2 cases: Calexico Romero/Suarez-Soto and San Leandro Azevedo) relied on cash envelopes and spousal-name shell LLCs to steer local cannabis and modular-housing approvals. Across all 9 cases, mean scheme duration was 60.8 months (5.06 years), while confirmed cash/asset recovery ($10.1M yacht auction in Washakie) currently trails court-ordered restitution ($553.7M) by >98%.",
+      "ethics_tag": "PROVEN CRIMINAL CONVICTIONS — VERIFIED DOJ .GOV SENTENCING & PLEA RECORDS",
+      "source_url": "https://www.justice.gov/archives/opa/pr/los-angeles-businessman-utah-fuel-plant-operators-and-employees-sentenced-prison-billion",
+      "source_label": "DOJ OPA & USAO-CDCA/NDCA/EDCA/SDCA Primary Releases (2021–2026)"
+    },
+    {
+      "id": "fd-wave13-health-benefit-criminal-migration-2014-2026",
+      "module": "hidden_blindspots",
+      "kicker": "California Healthcare, Sober-Living, Pharmacy & Benefit Criminal Docket • 2014–2026",
+      "stat_display": "78 Convicted • 202.4 Yrs Prison • $1.59B Billed • $327.44M Restitution • $169.97M Seized",
+      "title": "Policy-Transition Arbitrage, Recidivist Evasion & Asset-Seizure Breakthroughs: Quantitative Audit of 78 Convicted California Healthcare & Benefit Fraud Defendants ($1.59B Billed, $327.44M Restitution, 2014–2026)",
+      "summary": "Aggregating 9 court-adjudicated California healthcare, sober-living, pharmacy, lab, Medi-Cal/IHSS, and EBT/CalFresh criminal fraud rings (8 new Wave 13 cases plus the Operation Spinal Cap / Michael Drobot corruption nexus, all backed by verified DOJ, CA OAG, LADA, and CDI primary records) documents 78 convicted defendants (guilty pleas or jury verdicts), 2,429 documented custodial months (202.42 years, excluding Bathum's 632-month sex-assault sentence and Shams's consecutive 36-month EDNY term), $1,593,147,042 in fraudulent billed volume ($1.01B across the 8 brand-new cases alone; $357.85M in proven public-program paid losses excluding CRLA's $44M commercial-insurer payout), $327,440,834 in court-ordered criminal restitution/fines, and $169,968,610 in hard asset seizures and forfeitures. Four structural forensic patterns govern California's 2014–2026 healthcare and benefit criminal fraud migration: (1) Policy-Transition Arbitrage — syndicates systematically blitz temporary oversight gaps, peaking in Monte Vista Pharmacy's $178.75M drain during Medi-Cal Rx's 11-month prior-authorization suspension ($16.25M/month — the highest monthly theft velocity of any single-pharmacy Medi-Cal fraud on record), alongside pandemic COVID-19 lab waivers (HCPL $369M, Arrayit $77M), California's spinal-hardware pass-through loophole (Pacific Hospital $580M+), and pre-chip magnetic-stripe EBT cards (>$310M statewide theft, June 2022–Jan. 2026); (2) Serial Recidivism & Exclusion Evasion — 4 of 9 clusters were led by previously convicted, Medicare-excluded, or fugitive offenders (Imran Shams excluded since 1990/2001 yet billed $369M via straw ownership; Nita Palma excluded for prior kickbacks yet controlled 2–5 hospices via relatives; Paul Randall executed the $269.1M Medi-Cal blitz while on federal pretrial release in CR 20-00031-GW; EBT skimmers included INTERPOL fugitive Duduianu and deported felon Marian); (3) Proactive Data-Analytics vs. Complaint Lag — DOJ Data Analytics caught extreme billing outliers within 3–4 years (Mailyan at 6x the next highest neurologist cohort; Arrayit as #1 U.S. per-patient allergy biller), whereas kickback and IHSS schemes without automated cross-checks ran 9–15 years undetected (Pacific Hospital 15 yrs; Martinez-Gruninger IHSS 12 yrs); and (4) Pre-Sentencing Asset-Seizure Breakthrough — aggressive 2024–2026 federal freezes captured $169.97M up front (70.8% of Randall's $178.75M Medi-Cal payout; 48.7% of Mailyan's $32.90M Medicare loss; 31.1% of HCPL's $46.74M loss), dramatically outperforming traditional post-conviction restitution collection.",
+      "ethics_tag": "Confirmed Criminal Convictions Only (Guilty Pleas & Jury Verdicts, 2014–2026); Unadjudicated Co-Defendants Presumed Innocent",
+      "source_url": "https://www.justice.gov/opa/pr/california-man-sentenced-30-years-orchestrating-270m-medication-reimbursement-fraud-scheme",
+      "source_label": "DOJ OPA, USAO-CDCA/NDCA/SDCA/OR, CA OAG DMFEA, LADA & CDI Primary Releases (2018–2026)"
+    }
+  ],
+  "era_2000_2009_regime_shift": {
+    "era_2000_2009_total_cases": 18,
+    "era_2000_2009_wave13_new_cases": 9,
+    "era_2000_2009_corruption_cases_total": 11,
+    "era_2000_2009_confirmed_fraud_share_pct": 61.1,
+    "era_2000_2009_unverified_spending_share_pct": 0.0,
+    "era_2018_2026_unverified_spending_share_pct": 29.8,
+    "era_2000_2009_exposure_low_usd": 54651577583,
+    "era_2000_2009_exposure_high_usd": 63932227842,
+    "era_2000_2009_recovered_usd": 7032436512,
+    "era_2000_2009_recovery_rate_pct_of_low": 12.87,
+    "era_2000_2009_recovery_rate_pct_of_high": 11.0,
+    "era_2018_2026_recovery_rate_pct_of_low": 2.86,
+    "era_2018_2026_recovery_rate_pct_of_high": 1.76,
+    "recurring_institutional_hubs_count": 4,
+    "recurring_institutional_hubs": [
+      "Los Angeles Department of Water and Power (LADWP)",
+      "City of Los Angeles City Hall & Commissions",
+      "San Francisco Land-Use & Permit Pipeline",
+      "South Bay / Southeast Los Angeles County Municipalities"
+    ]
+  },
+  "era_2010_2017_governance_wave": {
+    "combined_2010_2017_cases": 55,
+    "wave13_new_cases": 8,
+    "combined_2010_2017_corruption_cases": 23,
+    "wave13_new_corruption_cases": 4,
+    "wave13_convicted_defendants": 12,
+    "wave13_federal_prison_months_initial": 198,
+    "wave13_federal_prison_years_initial": 16.5,
+    "wave13_federal_prison_months_post_resentencing": 195,
+    "wave13_confirmed_restitution_usd": 3730924,
+    "wave13_confirmed_criminal_fines_usd": 560955,
+    "community_college_audited_bond_exposure_usd": 6425100000,
+    "dentical_child_utilization_pct_ffy2013": 43.9,
+    "maywood_overdue_debt_usd_fy2015": 15000000,
+    "peralta_fcmat_insolvency_risk_score_pct_2019": 69.9,
+    "wave13_vector_sum_low_usd": 364962847,
+    "wave13_vector_sum_high_usd": 15049602886,
+    "vector_count": 4
+  },
+  "muni_tax_convictions_analytics": {
+    "total_cases": 9,
+    "total_convicted_defendants": 14,
+    "sentenced_cases_count": 7,
+    "awaiting_sentencing_cases_count": 2,
+    "total_actual_admitted_loss_usd": 578398262,
+    "total_claimed_high_exposure_usd": 1219929089,
+    "total_court_ordered_restitution_usd": 553726358,
+    "restitution_to_actual_loss_pct": 95.73,
+    "confirmed_asset_recovery_usd": 10100000,
+    "combined_prison_months_all_sentenced": 1248,
+    "combined_prison_years_all_sentenced": 104.0,
+    "combined_prison_months_lead_defendants": 708,
+    "mean_scheme_duration_months": 60.8,
+    "mean_scheme_duration_years": 5.07,
+    "tax_fraud_share_of_actual_loss_pct": 99.27,
+    "category_breakdown": {
+      "Tax-Credit & Payroll-Tax Fraud": {
+        "cases": 4,
+        "actual_loss_usd": 574150015,
+        "restitution_ordered_usd": 552975888,
+        "combined_prison_months": 1161,
+        "mean_duration_months": 89.0
+      },
+      "Federal-Grant & Nonprofit Embezzlement": {
+        "cases": 2,
+        "actual_loss_usd": 2411247,
+        "restitution_ordered_usd": 750470,
+        "combined_prison_months": 6,
+        "mean_duration_months": 67.0
+      },
+      "Municipal & Local Public-Tax Embezzlement/Bribery": {
+        "cases": 3,
+        "actual_loss_usd": 1837000,
+        "restitution_ordered_usd": 0,
+        "combined_prison_months": 81,
+        "mean_duration_months": 19.0
+      }
+    }
+  },
+  "health_benefit_criminal_migration": {
+    "total_clusters": 9,
+    "new_cases_added": 8,
+    "new_corruption_cases_added": 9,
+    "total_convicted_defendants_all_9": 78,
+    "total_convicted_defendants_8_new_cases": 54,
+    "total_documented_custodial_months_all_9": 2429,
+    "total_documented_custodial_years_all_9": 202.42,
+    "total_documented_custodial_months_8_new_cases": 2282,
+    "total_fraudulent_billed_volume_all_9_usd": 1593147042,
+    "total_fraudulent_billed_volume_8_new_cases_usd": 1013147042,
+    "public_program_proven_paid_loss_7_new_public_cases_usd": 357852233,
+    "commercial_insurer_paid_loss_excluded_usd": 44000000,
+    "total_court_ordered_restitution_and_fines_usd": 327440834,
+    "total_hard_asset_seizures_and_forfeitures_usd": 169968610,
+    "pre_sentencing_asset_recovery_rate_top_4_fed_cases_pct": 58.3,
+    "monte_vista_medi_cal_monthly_theft_velocity_usd": 16249687,
+    "recidivist_or_excluded_led_clusters": 4,
+    "statewide_ca_ebt_skimming_backdrop_june2022_jan2026_usd": 310000000
+  },
+  "methodology_and_ethics_disclaimer": {
+    "methodology": "All 4 Wave 13 quantitative forensic discoveries are deterministically recomputed and assertion-verified in `scripts/forensic_wave13_complete_coverage.py` directly from primary-source `reproducible_data` tables embedded in `research/wave13_*.json`: longitudinal 2000–2009 vs. 2018–2026 dataset comparison, 2010–2017 municipal insolvency/community-college bond/tax-governance synthesis, 9-case municipal & federal tax-fraud conviction ledger (DOJ OPA / USAO-CDCA/NDCA/EDCA/SDCA), and 9-cluster healthcare, Medi-Cal Rx, lab, hospice, sober-living & EBT conviction and hard-asset seizure analysis.",
+    "non_additive_and_scope_note": "Historical 2000–2017 nominal capital/bond exposures (e.g., $6.425B LACCD/Peralta bonds, $8.0B Plata healthcare receivership), federal tax-credit/payroll-tax losses, healthcare/Medi-Cal public-program losses ($357.85M across 7 new public cases), and excluded private commercial-insurer losses ($44.0M CRLA) measure distinct fiscal categories and are strictly non-additive.",
+    "ethics_and_non_partisan_notice": "Every Wave 13 criminal conviction record is backed by primary federal/state court or prosecutor releases (guilty pleas or jury verdicts); civil FCA settlements without criminal conviction remain improper_payments; and unadjudicated defendants are presumed innocent."
+  }
+}

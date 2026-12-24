@@ -7,10 +7,10 @@
   "license": "CC-BY-4.0 (data) / MIT (code)",
   "non_additive_warning": "DO NOT sum dollar figures across categories, eras, regions, or cases into a single headline total. Specifically: (1) EDD prison-inmate claims ($400M–$810M) are a subset of EDD pandemic UI fraud ($20.0B–$32.6B); (2) Private-insurer fraud schemes (e.g., $1.6B EKRA portion of the Oct 2026 LA healthcare takedown; private/employer-insured workers' comp lien rings) are explicitly separated from California public-program totals; (3) High-Speed Rail ($126.1B–$231.3B), Delta Conveyance ($20.1B), and pre-AB 182 school CAB repayment schedules ($1.405B) are multi-decade capital/debt figures rather than single-year stolen funds; (4) Regional & local audits (LAHSA, SF HSH, CalOptima, Sacramento/San Diego homelessness) include state/federal pass-through grants counted in statewide portfolios; (5) Improper payment rates (CMS PERM, CalFresh PER) and unverified outcomes are not equivalent to proven criminal theft; and (6) Historical 2000–2017 cases are reported in nominal dollars of their respective eras alongside 2018–2026 audits.",
   "stats": {
-    "total_cases": 207,
+    "total_cases": 241,
     "regions": 8,
-    "timeline_events": 189,
-    "corruption_cases": 85,
+    "timeline_events": 231,
+    "corruption_cases": 113,
     "fiscal_years_tracked": 27,
     "failure_playbooks": 6,
     "local_high_risk_entities": 12,
@@ -22,7 +22,7 @@
     "network_edges": 68,
     "high_risk_areas": 8,
     "reforms": 11,
-    "forensic_discoveries": 76,
+    "forensic_discoveries": 80,
     "cab_districts_analyzed": 8,
     "healthcare_fraud_waves": 5,
     "nonprofit_990_orgs": 16,
@@ -30,7 +30,7 @@
     "overtime_outliers": 14,
     "behested_overlaps": 14,
     "multi_domain_actors": 16,
-    "unique_sources": 1177
+    "unique_sources": 1284
   },
   "headline_metrics": [
     {
@@ -145,7 +145,7 @@
     },
     {
       "url": "https://california.co-dex.io/forensics",
-      "description": "Original Forensic Discoveries Lab — 76 Discoveries Across 10 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–11 Cross-Database Breakthroughs & Wave 12 Proven Convictions, CSA Whistleblower Funnel & FPPC Inverse Deterrence)"
+      "description": "Original Forensic Discoveries Lab — 80 Discoveries Across 11 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–12 Breakthroughs & Wave 13 Complete 26-Year Coverage)"
     },
     {
       "url": "https://california.co-dex.io/money",
@@ -153,19 +153,19 @@
     },
     {
       "url": "https://california.co-dex.io/cases",
-      "description": "Cases & Ledger — 207 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
+      "description": "Cases & Ledger — 241 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
     },
     {
       "url": "https://california.co-dex.io/regions",
-      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 189-Milestone Chronology (2001–2026)"
+      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 231-Milestone Chronology (1999–2026)"
     },
     {
       "url": "https://california.co-dex.io/politics",
-      "description": "Politicians & Power — 85 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 205 Entities"
+      "description": "Politicians & Power — 113 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 240 Entities"
     },
     {
       "url": "https://california.co-dex.io/oversight",
-      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,177 Verified Primary Source URLs"
+      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,284 Verified Primary Source URLs"
     }
   ],
   "cases_index": [
@@ -2859,6 +2859,448 @@
       "amount_high_usd": 686300,
       "is_subset": false,
       "url": "https://california.co-dex.io/cases?case=ca-fppc-revolving-door-and-straw-donor-jimenez-north-star-treisman-2024-2026"
+    },
+    {
+      "id": "cdi-quackenbush-craaf-earthquake-scandal-2000",
+      "title": "California Department of Insurance (Chuck Quackenbush) $12.8M–$13M CRAAF Northridge Earthquake Settlement Scandal & Federal Fraud Convictions (2000–2005)",
+      "era": "2000–2009",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Department of Insurance (CDI) / California Research and Assistance Fund (CRAF)",
+      "amount_display": "$12.8M–$13.0M diverted insurer settlements ($263K proven federal kickback theft)",
+      "amount_low_usd": 12800000,
+      "amount_high_usd": 13000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=cdi-quackenbush-craaf-earthquake-scandal-2000"
+    },
+    {
+      "id": "lausd-belmont-learning-complex-toxic-overrun-2000-2008",
+      "title": "LAUSD Belmont Learning Complex (Edward R. Roybal Learning Center) Toxic Oil-Field & Earthquake-Fault School Construction Fiasco ($200M → $400M+, 1999–2008)",
+      "era": "2000–2009",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "agency": "Los Angeles Unified School District (LAUSD) / California Department of Toxic Substances Control (DTSC)",
+      "amount_display": "$400M+ final cost (+$200M+ over $200M baseline; $123M+ sunk before Jan. 2000 halt)",
+      "amount_low_usd": 200000000,
+      "amount_high_usd": 400000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=lausd-belmont-learning-complex-toxic-overrun-2000-2008"
+    },
+    {
+      "id": "ladwp-fleishman-hillard-dowie-overbilling-fraud-2004-2006",
+      "title": "LADWP / Fleishman-Hillard Public-Contract Overbilling Conspiracy: Douglas Dowie (42 Mos.) & John Stodder Jr. (15 Mos.) Federal Wire-Fraud Convictions & $6M City Settlement (2000–2011)",
+      "era": "2000–2009",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "Los Angeles Department of Water and Power (LADWP) / City of Los Angeles",
+      "amount_display": "$6.0M civil settlement ($500K+ criminal overbilling proven at trial; ~$50K/mo LADWP padding)",
+      "amount_low_usd": 500000,
+      "amount_high_usd": 6000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ladwp-fleishman-hillard-dowie-overbilling-fraud-2004-2006"
+    },
+    {
+      "id": "ca-plata-prison-healthcare-receivership-2006-2009",
+      "title": "California Prison Healthcare Federal Receivership (Plata v. Schwarzenegger): Constitutional Takeover & $8.0B Medical Construction Program Escalation (2006–2009)",
+      "era": "2000–2009",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "cost_overruns",
+      "agency": "California Department of Corrections and Rehabilitation (CDCR) / California Prison Health Care Receivership Corp. (CCHCS)",
+      "amount_display": "$8.0B proposed prison medical construction program ($6B 7 new medical prisons + $1B 32-prison upgrades + $1B dental; $1B+/yr operating cost)",
+      "amount_low_usd": 7000000000,
+      "amount_high_usd": 8000000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-plata-prison-healthcare-receivership-2006-2009"
+    },
+    {
+      "id": "la-harbor-airport-commissioner-leland-wong-bribery-2006-2008",
+      "title": "City of Los Angeles Harbor & Airport Commissioner Leland Wong Pay-to-Play Bribery, Conflict-of-Interest & Embezzlement Conviction (14 Counts, 5 Yrs Prison, 2002–2010)",
+      "era": "2000–2009",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "City of Los Angeles Board of Harbor Commissioners & Board of Airport Commissioners (LAWA / Port of LA)",
+      "amount_display": "$400K proven ($100K secret Evergreen Marine Corp. payments + $300K Kaiser ticket embezzlement; $138K+ restitution/fines)",
+      "amount_low_usd": 400000,
+      "amount_high_usd": 400000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=la-harbor-airport-commissioner-leland-wong-bribery-2006-2008"
+    },
+    {
+      "id": "ca-sos-kevin-shelley-hava-misuse-julie-lee-fraud-2004-2008",
+      "title": "California Secretary of State Kevin Shelley Federal HAVA Election-Funds Mismanagement ($2.92M EAC Clawback, CSA 2004-139) & Fundraiser Julie Lee State-Grant Campaign-Laundering Conviction (2004–2008)",
+      "era": "2000–2009",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Office of the Secretary of State (SOS) / U.S. Election Assistance Commission (EAC)",
+      "amount_display": "$3.42M ($2.92M EAC federal HAVA repayment + $500K diverted state community-center grant)",
+      "amount_low_usd": 3417583,
+      "amount_high_usd": 3417583,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-sos-kevin-shelley-hava-misuse-julie-lee-fraud-2004-2008"
+    },
+    {
+      "id": "sf-supervisor-ed-jew-permit-extortion-2007-2009",
+      "title": "San Francisco District 4 Supervisor Ed Jew Permit-Shakedown Extortion, Bribery & Perjury Convictions (64 Mos. Federal Prison, 2007–2009)",
+      "era": "2000–2009",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "City and County of San Francisco Board of Supervisors (District 4) / SF Planning Department",
+      "amount_display": "$80K–$84K extorted/solicited from small businesses (64 mos. federal prison + 12 mos. county jail; $12K fines)",
+      "amount_low_usd": 80000,
+      "amount_high_usd": 84000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=sf-supervisor-ed-jew-permit-extortion-2007-2009"
+    },
+    {
+      "id": "city-of-carson-waste-hauling-bribery-ring-2002-2005",
+      "title": "City of Carson & West Basin Water District Federal Municipal Bribery Ring: Mayor Daryl Sweeney (71 Mos.), 10 Guilty Pleas & $60M BFI Waste-Hauling Extortion Scheme (2002–2005)",
+      "era": "2000–2009",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "City of Carson (Los Angeles County) / West Basin Municipal Water District",
+      "amount_display": "$600K solicited bribe on $60M rigged 10-yr BFI trash contract (10 federal guilty pleas; Sweeney 71 mos. prison)",
+      "amount_low_usd": 600000,
+      "amount_high_usd": 60000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=city-of-carson-waste-hauling-bribery-ring-2002-2005"
+    },
+    {
+      "id": "tenet-redding-medical-center-unnecessary-cardiac-fca-2003-2006",
+      "title": "Tenet Healthcare / Redding Medical Center Unnecessary Cardiac-Surgery & Medicare Outlier Billing Civil False Claims Act Settlements ($54M Redding + $900M National & Forced Hospital Divestiture, 2003–2006)",
+      "era": "2000–2009",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "agency": "U.S. Department of Justice (DOJ Civil Division & USAO-CDCA) / HHS Office of Inspector General (HHS-OIG) / Medicare & Medi-Cal",
+      "amount_display": "$54.0M Redding Medical Center FCA settlement (Aug. 2003) + $900M+ Tenet national FCA settlement (June 2006)",
+      "amount_low_usd": 54000000,
+      "amount_high_usd": 954000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=tenet-redding-medical-center-unnecessary-cardiac-fca-2003-2006"
+    },
+    {
+      "id": "laccd-5-7b-bond-construction-waste-overruns",
+      "title": "Los Angeles Community College District (LACCD) $5.725B Bond Construction Program Waste, Abandoned Projects & Oversight Breakdown (Props A, AA & Measure J, 2001–2017)",
+      "era": "2010–2017",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "agency": "Los Angeles Community College District (LACCD) / BuildLACCD",
+      "amount_display": "$140M+ questioned/abandoned ($5.725B Props A/AA/J bond program)",
+      "amount_low_usd": 140000000,
+      "amount_high_usd": 5725000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=laccd-5-7b-bond-construction-waste-overruns"
+    },
+    {
+      "id": "peralta-ccd-fiscal-opeb-bond-oversight-collapse",
+      "title": "Peralta Community College District Decade-Long Fiscal, 2005 OPEB Bond-Swap & Internal-Controls Collapse (FCMAT 2011 & 2019 Audits, 69.9% Insolvency Risk & ACCJC Probation)",
+      "era": "2010–2017",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Peralta Community College District (Alameda County — Laney, Merritt, Berkeley City & College of Alameda)",
+      "amount_display": "$205M OPEB bond/swap debt ($700.1M initial GO & OPEB bonds; 69.9% FCMAT insolvency risk)",
+      "amount_low_usd": 205000000,
+      "amount_high_usd": 700100000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=peralta-ccd-fiscal-opeb-bond-oversight-collapse"
+    },
+    {
+      "id": "ca-denti-cal-csa-2013-125-oversight-failure",
+      "title": "California Denti-Cal Program Oversight Collapse, 43.9% Child Utilization & Deceased-Beneficiary Reimbursements (CSA Report 2013-125, Dec. 2014)",
+      "era": "2010–2017",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "agency": "California Department of Health Care Services (DHCS) / Delta Dental of California (Fiscal Intermediary)",
+      "amount_display": ">$70K paid for deceased beneficiaries ($8.6B max Delta Dental contract; 56.1% of 5.1M kids unserved)",
+      "amount_low_usd": 70000,
+      "amount_high_usd": 8600000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-denti-cal-csa-2013-125-oversight-failure"
+    },
+    {
+      "id": "ca-sen-rod-wright-perjury-voter-fraud-2014",
+      "title": "State Sen. Roderick 'Rod' Wright Eight-Count Felony Perjury & Voter-Fraud Conviction, Senate Suspension & Resignation (2010–2014)",
+      "era": "2010–2017",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California State Senate (Districts 25 & 35) / Los Angeles County District Attorney",
+      "amount_display": "8 felony convictions ($1.18M campaign funds raised across 2008 & 2012 Senate races; 6-mo. paid suspension)",
+      "amount_low_usd": 570968,
+      "amount_high_usd": 1180962,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-sen-rod-wright-perjury-voter-fraud-2014"
+    },
+    {
+      "id": "city-of-compton-salvador-galvan-3-72m-cash-embezzlement",
+      "title": "City of Compton Deputy City Treasurer Salvador Galvan $3.72M City Hall Cash Embezzlement & Money-Laundering Convictions (2010–2017, USAO-CDCA)",
+      "era": "2010–2017",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "City of Compton Treasurer's Office / DOJ USAO-CDCA / FBI",
+      "amount_display": "$3,721,924 embezzled (78 mos. federal prison + full restitution)",
+      "amount_low_usd": 3721924,
+      "amount_high_usd": 3721924,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=city-of-compton-salvador-galvan-3-72m-cash-embezzlement"
+    },
+    {
+      "id": "city-of-maywood-high-risk-insolvency-csa-2015-803",
+      "title": "City of Maywood Six-Year General Fund Deficit, $15M+ Overdue Debt, Non-Competitive Contracting & Brown Act Violations (CSA High-Risk Report 2015-803, Oct. 2016)",
+      "era": "2010–2017",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "City of Maywood (Southeast Los Angeles County) / California State Auditor",
+      "amount_display": ">$15M overdue debt (>2x annual operating budget; 6 consecutive GF deficit years)",
+      "amount_low_usd": 15000000,
+      "amount_high_usd": 18900000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=city-of-maywood-high-risk-insolvency-csa-2015-803"
+    },
+    {
+      "id": "san-diego-azano-foreign-campaign-money-conspiracy",
+      "title": "San Diego 2012 Mayoral Race $600K Illegal Foreign Campaign-Money Conspiracy (Jose Susumo Azano Matsura, Ravneet Singh & Co-Conspirators — USAO-SDCA, 2012–2020)",
+      "era": "2010–2017",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "City of San Diego Elections / DOJ USAO-SDCA / FBI / IRS-CI / SDPD",
+      "amount_display": "~$600,000 illegal foreign campaign money ($560,955 criminal fine; 36-mo. & 12-mo. prison terms)",
+      "amount_low_usd": 560955,
+      "amount_high_usd": 600000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=san-diego-azano-foreign-campaign-money-conspiracy"
+    },
+    {
+      "id": "la-ladbs-building-inspector-federal-bribery-ring",
+      "title": "Los Angeles Department of Building and Safety (LADBS) Inspector Federal Bribery Ring: Samuel In (30 Mos.), Raoul Germain (21 Mos.) & Hugo Gonzalez (18 Mos.) (2010–2014, USAO-CDCA)",
+      "era": "2010–2017",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "City of Los Angeles Department of Building and Safety (LADBS) / DOJ USAO-CDCA / FBI",
+      "amount_display": "$39K+ admitted cash bribes (69 mos. combined federal prison across 3 LADBS inspectors)",
+      "amount_low_usd": 39000,
+      "amount_high_usd": 100000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=la-ladbs-building-inspector-federal-bribery-ring"
+    },
+    {
+      "id": "ca-washakie-dermen-biodiesel-tax-credit-fraud-2010-2023",
+      "title": "Los Angeles Businessman Lev Dermen & Washakie Renewable Energy $1.0B Biodiesel Tax-Credit Fraud ($511M Paid)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "IRS / U.S. EPA (Renewable Fuel Tax Credit & RIN Program); DOJ Tax Division & USAO-UT",
+      "amount_display": "$511M IRS Payout ($1.0B+ Claimed; $65M EPA RINs)",
+      "amount_low_usd": 511000000,
+      "amount_high_usd": 1065000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-washakie-dermen-biodiesel-tax-credit-fraud-2010-2023"
+    },
+    {
+      "id": "ca-oc-perez-baronhr-payroll-tax-evasion-2009-2025",
+      "title": "Orange County Staffing Owner Luis E. Perez (BaronHR) $59.2M Federal Payroll-Tax Evasion",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "IRS / Social Security & Medicare Trust Funds; USAO-CDCA & DOJ Tax Division",
+      "amount_display": "$59.2M Admitted Tax Evasion ($38.05M Restitution)",
+      "amount_low_usd": 59226894,
+      "amount_high_usd": 84226894,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-oc-perez-baronhr-payroll-tax-evasion-2009-2025"
+    },
+    {
+      "id": "ca-la-gregory-elijah-farm-erc-tax-fraud-2020-2025",
+      "title": "Hollywood Man Kevin J. Gregory $65.3M Bogus COVID-19 Employee Retention Credit (ERC) Fraud",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "IRS (COVID-19 Employee Retention Credit & Paid Sick/Family Leave Credit); USAO-CDCA",
+      "amount_display": "$2.77M IRS Payout ($65.3M Claimed in Bogus ERC)",
+      "amount_low_usd": 2769173,
+      "amount_high_usd": 65300000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-la-gregory-elijah-farm-erc-tax-fraud-2020-2025"
+    },
+    {
+      "id": "ca-fresno-arts-council-measure-p-caldwell-2022-2026",
+      "title": "Fresno Arts Council Operations Manager Suliana Caldwell $1.8M+ Measure P Public Tax Funds Embezzlement",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "City & County of Fresno / Fresno Arts Council (Measure P Public Tax Initiative); USAO-EDCA",
+      "amount_display": "$1.8M+ Embezzled (Voter-Approved Measure P Tax Funds)",
+      "amount_low_usd": 1800000,
+      "amount_high_usd": 1800000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-fresno-arts-council-measure-p-caldwell-2022-2026"
+    },
+    {
+      "id": "ca-sacramento-abrusci-four-nonprofits-cdph-2016-2026",
+      "title": "Sacramento Nonprofit Executive Richard Alan Abrusci $1.59M Multi-Nonprofit & Forged CDPH Contract Embezzlement",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Department of Public Health (CDPH) Impersonated / 4 Sacramento Public-Service Nonprofits; USAO-EDCA",
+      "amount_display": "$1,589,289 Embezzled Across 4 Nonprofits (2016–2023)",
+      "amount_low_usd": 1589289,
+      "amount_high_usd": 1589289,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-sacramento-abrusci-four-nonprofits-cdph-2016-2026"
+    },
+    {
+      "id": "ca-santa-clara-comeau-vivid-payroll-tax-2010-2025",
+      "title": "Silicon Valley CEO John Comeau (Vivid Inc.) 10-Year $1.15M Employment-Tax Withholding Fraud",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "IRS / Social Security Administration; DOJ Tax Division & USAO-NDCA",
+      "amount_display": "$1,153,948 IRS Tax Loss & Restitution (10-Yr Scheme)",
+      "amount_low_usd": 1153948,
+      "amount_high_usd": 1153948,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-santa-clara-comeau-vivid-payroll-tax-2010-2025"
+    },
+    {
+      "id": "ca-la-ypi-slingerland-wioa-grant-tax-fraud-2015-2023",
+      "title": "Youth Policy Institute (YPI) CEO Howard Dixon Slingerland Federal WIOA Grant Misapplication & Tax Evasion",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "U.S. Dept. of Labor (WIOA Grant), LAUSD & IRS; USAO-CDCA",
+      "amount_display": "$822K Grant Misapplication/Tax Fraud ($750,470 Restitution)",
+      "amount_low_usd": 750470,
+      "amount_high_usd": 821958,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-la-ypi-slingerland-wioa-grant-tax-fraud-2015-2023"
+    },
+    {
+      "id": "ca-calexico-romero-suarez-soto-cannabis-bribery-2019-2021",
+      "title": "City of Calexico Mayor Pro Tem David Romero & Commissioner Bruno Suarez-Soto Cannabis-Permit Bribery Convictions",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "City of Calexico (City Council & Economic Development Commission); USAO-SDCA & DOJ Public Integrity",
+      "amount_display": "$35,000 Cash Bribes (24 Months Federal Prison Each)",
+      "amount_low_usd": 35000,
+      "amount_high_usd": 35000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-calexico-romero-suarez-soto-cannabis-bribery-2019-2021"
+    },
+    {
+      "id": "ca-san-leandro-azevedo-housing-bribery-2023-2026",
+      "title": "Former San Leandro City Councilmember Bryan Azevedo Modular-Housing Contract Bribery Conviction",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "City of San Leandro (City Council); USAO-NDCA",
+      "amount_display": "$2,000 Cash + Paid Vietnam Trip & Sales-Kickback Pact",
+      "amount_low_usd": 2000,
+      "amount_high_usd": 2000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-san-leandro-azevedo-housing-bribery-2023-2026"
+    },
+    {
+      "id": "ca-cdca-randall-monte-vista-270m-medi-cal-rx-2026",
+      "title": "Monte Vista Pharmacy $269.1M Medi-Cal Rx Prior-Authorization Suspension Fraud Ring: Paul Richard Randall (30 Yrs, $178.75M Restitution, $126.5M Seized), Kyrollos Mekail & Patricia Anderson (DOJ OPA / CDCA, Sept. 2026)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Department of Health Care Services (Medi-Cal Rx) / U.S. DOJ National Fraud Enforcement Division / USAO-CDCA / HHS-OIG / FBI / CA DOJ",
+      "amount_display": "$178.75M paid / $269.12M billed ($126.5M seized)",
+      "amount_low_usd": 178746556,
+      "amount_high_usd": 269120829,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-cdca-randall-monte-vista-270m-medi-cal-rx-2026"
+    },
+    {
+      "id": "ca-cdca-mailyan-45m-medicare-botox-fraud-2026",
+      "title": "Healthy Way Medical Center (Glendale) $45M Medicare Botox Phantom-Billing & Obstruction Conviction: Dr. Violetta Mailyan (15 Yrs Prison, $32.90M Restitution & $16.03M Forfeiture — DOJ OPA, Oct. 2026)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "Centers for Medicare & Medicaid Services (Medicare) / U.S. DOJ National Fraud Enforcement Division / HHS-OIG / FBI",
+      "amount_display": "$32.90M restitution / $45.0M billed ($16.03M forfeited)",
+      "amount_low_usd": 32904049,
+      "amount_high_usd": 45000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-cdca-mailyan-45m-medicare-botox-fraud-2026"
+    },
+    {
+      "id": "ca-cdca-hcpl-navarro-shams-369m-covid-rpp-lab-fraud-2024-2025",
+      "title": "Health Care Providers Laboratory (Baldwin Park / Glendale) $369M COVID-19 & Respiratory Pathogen Panel Fraud Ring: Serial Excluded Fraudster Imran Shams (10 Yrs) & Lourdes Navarro (9 Yrs, $46.74M Restitution — DOJ OPA / CDCA, 2024–2025)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "Centers for Medicare & Medicaid Services (Medicare) / HRSA COVID-19 Uninsured Program / CDPH / U.S. DOJ Criminal Division / USAO-CDCA / HHS-OIG / FBI",
+      "amount_display": "$46.74M paid & restitution / $369M billed ($14.52M forfeited)",
+      "amount_low_usd": 46735400,
+      "amount_high_usd": 369000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-cdca-hcpl-navarro-shams-369m-covid-rpp-lab-fraud-2024-2025"
+    },
+    {
+      "id": "ca-ndca-arrayit-mark-schena-77m-allergy-covid-lab-fraud-2023",
+      "title": "Arrayit Corp. (Sunnyvale / Los Altos) $77M Allergy & COVID-19 Testing EKRA Kickback & Securities Fraud: Mark Schena Sentenced to 8 Years Federal Prison & $24M Restitution (DOJ USAO-NDCA, Oct. 2023)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "Centers for Medicare & Medicaid Services (Medicare) / U.S. DOJ Criminal Division / USAO-NDCA / HHS-OIG / FBI / USPIS",
+      "amount_display": "$24.0M restitution / >$77M fraudulent claims",
+      "amount_low_usd": 24000000,
+      "amount_high_usd": 77000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-ndca-arrayit-mark-schena-77m-allergy-covid-lab-fraud-2023"
+    },
+    {
+      "id": "ca-socal-sober-living-bathum-and-oc-ekra-convictions-2020-2025",
+      "title": "Southern California & Orange County Sober-Living 'Body-Brokering' Criminal Convictions: Community Recovery of LA ($175M Billed / $44M Paid — Bathum 72 Yrs 8 Mos & Wallace 11 Yrs) & Federal OC EKRA Ring (Mahoney 41 Mos / $2.9M Kickbacks & Moore 84 Mos)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Department of Insurance (CDI) / Los Angeles County District Attorney / U.S. DOJ USAO-CDCA Sober Homes Initiative / FBI / IRS-CI",
+      "amount_display": "$44.0M paid / $175M billed (Commercial Insurers) + $6.28M OC EKRA Kickbacks",
+      "amount_low_usd": 44000000,
+      "amount_high_usd": 175000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-socal-sober-living-bathum-and-oc-ekra-convictions-2020-2025"
+    },
+    {
+      "id": "ca-cdca-socal-medicare-hospice-conviction-wave-2025-2026",
+      "title": "Southern California Medicare Hospice & Sham-Lab Criminal Conviction Wave (2025–2026): Fichidzhyan 5-Defendant Straw-Owner Ring ($16M, 12 Yrs), Shaklian ($14.1M), Excluded Operator Palma ($10.6M, 9 Yrs), Dr. Keech ($10.1M Plea) & OC Nurse Galbraith ($2.14M) — $53.1M Combined",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "Centers for Medicare & Medicaid Services (Medicare) / U.S. DOJ Criminal Division & National Fraud Enforcement Division / USAO-CDCA / HHS-OIG / FBI",
+      "amount_display": "$50.61M paid / $53.07M billed ($41.64M restitution ordered; 488 mos. prison)",
+      "amount_low_usd": 50613681,
+      "amount_high_usd": 53069737,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-cdca-socal-medicare-hospice-conviction-wave-2025-2026"
+    },
+    {
+      "id": "ca-oag-dmfea-medi-cal-hiv-dental-ihss-convictions-2023-2026",
+      "title": "California OAG DMFEA Medi-Cal Criminal Convictions (2023–2026): 'God's Property' >$20M HIV Prescription Diversion Ring (El-Nachef, Fleming & Abrons), Borrego-Contracted U-First Dental Split-Billing ($770K) & 12-Year IHSS Caregiver Fraud ($413.6K)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Office of the Attorney General — Division of Medi-Cal Fraud & Elder Abuse (DMFEA) / DHCS / CDSS IHSS",
+      "amount_display": "$21.18M+ proven Medi-Cal loss ($20M+ HIV ring + $770K dental + $413.6K IHSS)",
+      "amount_low_usd": 21183881,
+      "amount_high_usd": 21183881,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-oag-dmfea-medi-cal-hiv-dental-ihss-convictions-2023-2026"
+    },
+    {
+      "id": "ca-doj-organized-ebt-calfresh-skimming-convictions-2024-2026",
+      "title": "California Organized EBT / CalFresh & CalWORKs Skimming Criminal Convictions (2024–2026): Florin Duduianu (5 Yrs), Sorin-Miguel Ghiorghe (3 Yrs), Marius Marian ($508K NDCA Plea), LA Task Force Pleas & West Coast $2.4M Interstate Ring Amid $310M+ Statewide EBT Theft",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Department of Social Services (CDSS — CalFresh & CalWORKs EBT) / U.S. DOJ (USAO-CDCA, USAO-NDCA, USAO-SDCA, USAO-OR) / USSS / FBI / HSI / USDA-OIG",
+      "amount_display": "$3.67M proven convicted theft ($310M+ statewide CDSS EBT theft backdrop)",
+      "amount_low_usd": 3668666,
+      "amount_high_usd": 3772595,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-doj-organized-ebt-calfresh-skimming-convictions-2024-2026"
     }
   ],
   "corruption_cases_index": [
@@ -3626,6 +4068,258 @@
       "status_bucket": "FPPC Civil Fine",
       "amount_display": "$25,500 Combined FPPC Fines ($3K Jimenez on $650K Accenture Pitch = 0.46%; $22.5K North Star on $6.3K Straw Ring = 357.1%)",
       "url": "https://california.co-dex.io/politics?corruption=CA-FPPC-08"
+    },
+    {
+      "id": "CA-CORR-W13-E00-01",
+      "name": "George Grays, Brian 'B.T.' Thompson & Ron Weekley (CDI / Quackenbush CRAAF Scandal)",
+      "party": "Republican (Quackenbush CDI Administration Appointee & Associates)",
+      "era": "2000–2009",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$12.8M–$13.0M diverted CRAF settlements ($263K proven federal kickback theft)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-E00-01"
+    },
+    {
+      "id": "CA-CORR-W13-E00-02",
+      "name": "Douglas R. Dowie & John Stodder Jr. (Fleishman-Hillard / LADWP Overbilling Conspiracy)",
+      "party": "Democratic-Aligned Political Fundraiser / Private Municipal Contractor (Hahn Administration Confidant)",
+      "era": "2000–2009",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$6.0M civil settlement ($500K+ proven criminal overbilling)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-E00-02"
+    },
+    {
+      "id": "CA-CORR-W13-E00-03",
+      "name": "Leland Wong (Former Los Angeles Harbor & Airport Commissioner)",
+      "party": "Democratic (Mayor James K. Hahn Appointee & Fundraiser)",
+      "era": "2000–2009",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$400K ($100K secret Evergreen payments + $300K Kaiser ticket embezzlement)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-E00-03"
+    },
+    {
+      "id": "CA-CORR-W13-E00-04",
+      "name": "Julie Lee (Secretary of State Kevin Shelley Campaign State-Grant Laundering)",
+      "party": "Democratic (Fundraiser for Secretary of State Kevin Shelley)",
+      "era": "2000–2009",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$500K state grant laundered into campaign (+$2.92M related HAVA clawback)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-E00-04"
+    },
+    {
+      "id": "CA-CORR-W13-E00-05",
+      "name": "Ed Jew (Former San Francisco District 4 Supervisor)",
+      "party": "Democratic (Former Republican/Independent)",
+      "era": "2000–2009",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$80K extorted ($40K FBI sting cash; $12K total fines)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-E00-05"
+    },
+    {
+      "id": "CA-CORR-W13-E00-06",
+      "name": "Daryl Sweeney, Pete Fajardo, Manuel Ontal Jr., Raunda Frank, Robert Pryce Jr. & Edward McDonald (City of Carson & West Basin MWD Bribery Ring)",
+      "party": "Nonpartisan Local Officials (Carson City Council & West Basin MWD)",
+      "era": "2000–2009",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$600K solicited BFI bribe ($60M rigged waste contract; 10 guilty pleas + McDonald verdict)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-E00-06"
+    },
+    {
+      "id": "CA-CORR-W13-E10-01",
+      "name": "Roderick D. 'Rod' Wright (Former California State Senator, SD-25 / SD-35)",
+      "party": "Democratic",
+      "era": "2010–2017",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "8 felony counts ($1.18M campaign funds raised in 2008 & 2012 Senate races)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-E10-01"
+    },
+    {
+      "id": "CA-CORR-W13-E10-02",
+      "name": "Salvador Galvan & Rosa Maria Galvan (City of Compton Deputy Treasurer)",
+      "party": "Nonpartisan / Municipal Finance Official",
+      "era": "2010–2017",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$3,721,924 cash embezzled (78 mos. federal prison)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-E10-02"
+    },
+    {
+      "id": "CA-CORR-W13-E10-03",
+      "name": "Jose Susumo Azano Matsura, Ravneet Singh, Edward Hester, Marc Chase, Marco Polo Cortes & Ernesto Encinas (San Diego Foreign Campaign-Money Conspiracy)",
+      "party": "Nonpartisan / Bipartisan San Diego Mayoral Race Targets — Dumanis & Filner",
+      "era": "2010–2017",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "~$600,000 illegal foreign campaign funds ($560,955 fine; 36-mo. & 12-mo. prison terms)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-E10-03"
+    },
+    {
+      "id": "CA-CORR-W13-E10-04",
+      "name": "Samuel In, Raoul Germain & Hugo Joel Gonzalez (Los Angeles Department of Building and Safety Bribery Ring)",
+      "party": "Nonpartisan / Municipal Regulatory Inspectors",
+      "era": "2010–2017",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$39K+ admitted cash bribes (69 mos. combined federal prison)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-E10-04"
+    },
+    {
+      "id": "CA-CORR-W13-MUNI-01",
+      "name": "Lev Aslan Dermen (aka Levon Termendzhyan) & Kingston Family (Washakie Renewable Energy)",
+      "party": "Private Business / Tax-Credit Fraud Ring",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$511M IRS payout ($1.0B+ claimed; $65M EPA RINs)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-MUNI-01"
+    },
+    {
+      "id": "CA-CORR-W13-MUNI-02",
+      "name": "Luis E. Perez (BaronHR / Checkmates Staffing Inc.)",
+      "party": "Private Business / Payroll-Tax Fraud Defendant",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$59.2M admitted payroll-tax evasion ($38.05M restitution)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-MUNI-02"
+    },
+    {
+      "id": "CA-CORR-W13-MUNI-03",
+      "name": "Kevin J. Gregory (Elijah USA Farm Holdings)",
+      "party": "Private Individual / COVID Tax-Credit Fraud Defendant",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$2.77M IRS payout ($65.3M bogus ERC claims)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-MUNI-03"
+    },
+    {
+      "id": "CA-CORR-W13-MUNI-04",
+      "name": "Suliana Caldwell (Fresno Arts Council / Measure P)",
+      "party": "Nonpartisan / Public-Tax Grant Administrator",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$1.8M+ stolen Measure P public tax funds (33 mos. prison)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-MUNI-04"
+    },
+    {
+      "id": "CA-CORR-W13-MUNI-05",
+      "name": "Richard Alan Abrusci (Resolution Arrangement Services / 4 Sacramento Nonprofits)",
+      "party": "Nonprofit Executive / Fraud Defendant",
+      "era": "2018–2026",
+      "status_bucket": "Guilty Plea",
+      "amount_display": "$1,589,289 embezzled across 4 nonprofits (incl. forged CDPH email)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-MUNI-05"
+    },
+    {
+      "id": "CA-CORR-W13-MUNI-06",
+      "name": "John Comeau (Vivid Inc.)",
+      "party": "Private Business / Payroll-Tax Fraud Defendant",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$1,153,948 IRS payroll-tax loss & restitution",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-MUNI-06"
+    },
+    {
+      "id": "CA-CORR-W13-MUNI-07",
+      "name": "Howard Dixon Slingerland (Youth Policy Institute Inc.)",
+      "party": "Nonprofit Executive / Federal Grant Fraud Defendant",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$822K WIOA grant/tax fraud ($750,470 restitution)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-MUNI-07"
+    },
+    {
+      "id": "CA-CORR-W13-MUNI-08",
+      "name": "David Romero & Bruno Suarez-Soto (City of Calexico)",
+      "party": "Nonpartisan Municipal Office (Imperial County)",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$35,000 cash bribes (24 mos. prison each)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-MUNI-08"
+    },
+    {
+      "id": "CA-CORR-W13-MUNI-09",
+      "name": "Bryan Azevedo (City of San Leandro)",
+      "party": "Nonpartisan Municipal Office (Alameda County)",
+      "era": "2018–2026",
+      "status_bucket": "Guilty Plea",
+      "amount_display": "$2,000 cash + 10-day Vietnam trip & housing kickback pact",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-MUNI-09"
+    },
+    {
+      "id": "CA-CORR-W13-HB-01",
+      "name": "Michael D. Drobot, Dr. Lokesh Tantuwaya, Dr. William Payne & Pacific Hospital 'Operation Spinal Cap' Ring (Sen. Ron Calderon Nexus)",
+      "party": "Nonpartisan / Healthcare Executives & Surgeons — Bribed Democratic State Sen. Ron Calderon, CA-CORR-HIST-03",
+      "era": "2010–2017",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": ">$500M–$580M+ fraudulent spinal-surgery bills (>$40M kickbacks; $10M Drobot forfeiture)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-HB-01"
+    },
+    {
+      "id": "CA-CORR-W13-HB-02",
+      "name": "Paul Richard Randall, Kyrollos Mekail & Patricia Anderson (Monte Vista Pharmacy $269.1M Medi-Cal Rx Fraud Ring)",
+      "party": "Nonpartisan / Healthcare & Pharmacy Criminal Defendants",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$178.75M Medi-Cal restitution ($269.12M billed; $126.5M seized; 30 yrs prison)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-HB-02"
+    },
+    {
+      "id": "CA-CORR-W13-HB-03",
+      "name": "Dr. Violetta Mailyan (Healthy Way Medical Center — $45M Medicare Botox Fraud & Obstruction)",
+      "party": "Nonpartisan / Healthcare Criminal Defendant",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$32.90M restitution / $45M billed ($16.03M forfeited; 15 yrs prison)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-HB-03"
+    },
+    {
+      "id": "CA-CORR-W13-HB-04",
+      "name": "Imran Shams & Lourdes Navarro (Health Care Providers Laboratory — $369M COVID-19 & RPP Lab Fraud)",
+      "party": "Nonpartisan / Healthcare Criminal Defendants",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$46.74M restitution / $369M billed ($14.52M forfeited; 19 yrs combined CDCA prison)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-HB-04"
+    },
+    {
+      "id": "CA-CORR-W13-HB-05",
+      "name": "Mark Schena (Arrayit Corporation — $77M Allergy & COVID-19 Lab Kickback & Securities Fraud)",
+      "party": "Nonpartisan / Healthcare & Corporate Criminal Defendant",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$24.0M restitution (>$77M fraudulent claims; 8 yrs prison)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-HB-05"
+    },
+    {
+      "id": "CA-CORR-W13-HB-06",
+      "name": "Christopher Bathum, Kirsten Wallace (CRLA), Casey Mahoney & Darius Moore (SoCal & Orange County Sober-Living Body-Brokering Convictions)",
+      "party": "Nonpartisan / Addiction-Treatment & Sober-Living Criminal Defendants",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$44M commercial insurer loss ($175M billed) + $6.28M OC EKRA kickbacks",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-HB-06"
+    },
+    {
+      "id": "CA-CORR-W13-HB-07",
+      "name": "Petros Fichidzhyan, Sophia Shaklian, Nita Palma, Dr. Richard Keech & Lynn Galbraith (SoCal Medicare Hospice Conviction Wave)",
+      "party": "Nonpartisan / Healthcare Criminal Defendants",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$50.61M Medicare paid ($41.64M restitution ordered; 488 mos. prison)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-HB-07"
+    },
+    {
+      "id": "CA-CORR-W13-HB-08",
+      "name": "Oscar B. Abrons III, Steven Fleming, Dr. Mohamed El-Nachef, Dr. Magaly Velasquez & Maki Martinez-Gruninger (CA OAG DMFEA Medi-Cal Convictions)",
+      "party": "Nonpartisan / Medi-Cal Provider & Benefit Criminal Defendants",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$21.18M+ proven Medi-Cal loss (180+ custodial mos. across 7 convicts)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-HB-08"
+    },
+    {
+      "id": "CA-CORR-W13-HB-09",
+      "name": "Florin Duduianu, Sorin-Miguel Ghiorghe, Marius Marian & West Coast Interstate EBT/CalFresh Skimming Convicts",
+      "party": "Nonpartisan / Public-Benefit Criminal Defendants",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$3.67M proven convicted EBT theft ($310M+ statewide CDSS theft backdrop)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W13-HB-09"
     }
   ]
 }

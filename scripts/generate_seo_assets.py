@@ -21,12 +21,12 @@ LASTMOD = "2026-12-24"
 
 ROUTES = [
     ("/", "1.0", "weekly", "Overview — Front-Page Broadsheet, 6 Non-Overlapping Benchmarks & Evidentiary Taxonomy"),
-    ("/forensics", "0.95", "weekly", "Original Forensic Discoveries Lab — 76 Discoveries Across 10 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–11 Cross-Database Breakthroughs & Wave 12 Proven Convictions, CSA Whistleblower Funnel & FPPC Inverse Deterrence)"),
+    ("/forensics", "0.95", "weekly", "Original Forensic Discoveries Lab — 80 Discoveries Across 11 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–12 Breakthroughs & Wave 13 Complete 26-Year Coverage)"),
     ("/money", "0.9", "weekly", "Money & Budget — 4-View Interactive Sankey Flow Explorer & FY 2019–27 Macro Budget Scale"),
-    ("/cases", "0.95", "weekly", "Cases & Ledger — 207 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
-    ("/regions", "0.9", "weekly", "Regions & Timeline — 8-Region Interactive California Audit Map & 189-Milestone Chronology (2001–2026)"),
-    ("/politics", "0.9", "weekly", "Politicians & Power — 85 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 205 Entities"),
-    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,177 Verified Primary Source URLs"),
+    ("/cases", "0.95", "weekly", "Cases & Ledger — 241 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
+    ("/regions", "0.9", "weekly", "Regions & Timeline — 8-Region Interactive California Audit Map & 231-Milestone Chronology (1999–2026)"),
+    ("/politics", "0.9", "weekly", "Politicians & Power — 113 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 240 Entities"),
+    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,284 Verified Primary Source URLs"),
 ]
 
 
