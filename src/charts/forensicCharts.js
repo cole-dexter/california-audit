@@ -4609,14 +4609,187 @@ export function renderBreakthroughVisualChart(container, forensicLab) {
     panelCWrap.appendChild(svg);
   }
 
-  // Accessible collapsible WCAG semantic data table covering all 3 panels
+  /* -------- Panel D: Wave 11–12 Surges, Closeouts & Deterrence Gaps -------- */
+  const wave1112Rows = [
+    {
+      label: 'CA Q4xxx Skin-Substitute Surge',
+      stat: '6.66×',
+      sub: '$150.1M → $999.55M (CY22–24) · 0 OIG excl.',
+      pct: 100,
+      tone: getColorVar('crimson'),
+      detail: '400 CA Medicare NPIs billed $999.55M in Q4xxx skin substitutes in CY24; 10 unreported solo/PA/NP outliers collected $313.08M.',
+    },
+    {
+      label: 'FEMA PA Unclosed CA Projects',
+      stat: '$8.80B',
+      sub: '42.6% unclosed · 100% CalRecycle debris open',
+      pct: 42.6,
+      tone: getColorVar('amber'),
+      detail: 'Across 14,156 CA FEMA Public Assistance projects ($20.65B, 2017–2026), $8.80B remains unclosed — including 95.9% of 2018 Camp/Woolsey Fires.',
+    },
+    {
+      label: 'FPPC Inverse Deterrence Gap',
+      stat: '15.6×',
+      sub: '4.40% mega-scale vs. 68.74% small-scale fine',
+      pct: 78,
+      tone: getColorVar('ochre'),
+      detail: 'Flat $5,000/count statutory cap produced a 0.0004% fine on $2.25B conflicted CalPERS deals vs. 68.74% median on <$100K violations.',
+    },
+    {
+      label: 'OAG/DA Embezzlement Detection Lag',
+      stat: '4.53 yrs',
+      sub: '75% of convicted thefts ran ≥3 yrs undetected',
+      pct: 75,
+      tone: getColorVar('cobalt'),
+      detail: 'Across 8 newly compiled CA OAG & County DA public-theft convictions ($4.09M restitution), mean detection lag was 54.4 months.',
+    },
+  ];
+
+  const panelDWrap = makePanelCard(
+    'Panel D · Waves 11–12',
+    'tone-cobalt',
+    'Billing Surges & Deterrence Gaps',
+    '6.66× · 15.6×',
+    'Unreported CMS skin-graft surge, $8.80B FEMA closeout lag, FPPC cap gap & detection lag.'
+  );
+
+  {
+    const W = 380;
+    const H = 228;
+    const svg = svgEl('svg', {
+      class: 'ca-chart-svg breakthrough-panel-svg',
+      viewBox: `0 0 ${W} ${H}`,
+      role: 'img',
+      'aria-label':
+        'Wave 11-12 visual summary: 6.66x CA Q4xxx skin-substitute surge to $999.55M, $8.80B FEMA PA unclosed balance, 15.6x FPPC inverse deterrence gap, and 4.53-year OAG/DA embezzlement detection lag.',
+    });
+
+    const rowH = 54;
+    const startY = 8;
+    const barX = 12;
+    const barW = 264;
+
+    wave1112Rows.forEach((row, i) => {
+      const y = startY + i * rowH;
+      const g = svgEl('g', {
+        class: 'ca-interactive',
+        tabindex: '0',
+        role: 'group',
+        'aria-label': `${row.label}: ${row.stat} (${row.sub}).`,
+      });
+
+      g.appendChild(
+        svgEl('rect', {
+          class: 'ca-row-hit',
+          x: 4,
+          y: y - 2,
+          width: W - 8,
+          height: rowH - 4,
+          rx: 4,
+        })
+      );
+
+      g.appendChild(
+        svgEl(
+          'text',
+          {
+            x: barX,
+            y: y + 13,
+            fill: 'var(--ink, #141820)',
+            'font-size': 11,
+            'font-weight': 600,
+          },
+          row.label
+        )
+      );
+
+      g.appendChild(
+        svgEl(
+          'text',
+          {
+            x: barX,
+            y: y + 26,
+            fill: 'var(--ink-muted, #444d5c)',
+            'font-size': 9.4,
+            class: 'ca-mono',
+          },
+          row.sub
+        )
+      );
+
+      g.appendChild(
+        svgEl('rect', {
+          x: barX,
+          y: y + 32,
+          width: barW,
+          height: 11,
+          rx: 3,
+          fill: 'var(--surface-well, #f0eae0)',
+          stroke: 'var(--rule, #dcd4c6)',
+          'stroke-width': 0.9,
+        })
+      );
+
+      const fillW = Math.max(6, (Math.min(100, row.pct) / 100) * barW);
+      g.appendChild(
+        svgEl('rect', {
+          x: barX,
+          y: y + 32,
+          width: fillW.toFixed(1),
+          height: 11,
+          rx: 3,
+          fill: row.tone,
+        })
+      );
+
+      g.appendChild(
+        svgEl(
+          'text',
+          {
+            x: W - 12,
+            y: y + 42,
+            'text-anchor': 'end',
+            fill: row.tone,
+            'font-size': 13,
+            'font-weight': 700,
+            class: 'ca-mono',
+          },
+          row.stat
+        )
+      );
+
+      const showTip = (e, useElem) => {
+        tooltip.style.setProperty('--tooltip-accent', row.tone);
+        tooltip.innerHTML = `
+          <div class="ca-tooltip-kicker">Waves 11–12 Verified Finding</div>
+          <div class="ca-tooltip-title">${escapeHtml(row.label)}</div>
+          <div class="ca-tooltip-value">${escapeHtml(row.stat)} · ${escapeHtml(row.sub)}</div>
+          <p class="ca-tooltip-body">${escapeHtml(row.detail)}</p>
+        `;
+        if (useElem) positionTooltipForElement(tooltip, shell, g);
+        else positionTooltip(tooltip, shell, e.clientX, e.clientY);
+      };
+
+      g.addEventListener('pointerenter', (e) => showTip(e, false));
+      g.addEventListener('pointermove', (e) => positionTooltip(tooltip, shell, e.clientX, e.clientY));
+      g.addEventListener('pointerleave', () => hideTooltip(tooltip));
+      g.addEventListener('focus', (e) => showTip(e, true));
+      g.addEventListener('blur', () => hideTooltip(tooltip));
+
+      svg.appendChild(g);
+    });
+
+    panelDWrap.appendChild(svg);
+  }
+
+  // Accessible collapsible WCAG semantic data table covering all 4 panels
   const details = document.createElement('details');
   details.className = 'sr-table-toggle';
   details.innerHTML = `
-    <summary>View At-a-Glance Visual Highlights data table (3 cross-database panels)</summary>
+    <summary>View At-a-Glance Visual Highlights data table (4 cross-database panels)</summary>
     <div class="sr-table-wrap">
       <table>
-        <caption>Cross-Database Visual Highlights: Appropriation-to-Delivery Lag, 39.00x SCPRS Cap Cliff, Medicare Hospice Vanishing Wave, and Municipal Risk Blind Spot</caption>
+        <caption>Cross-Database Visual Highlights: Appropriation-to-Delivery Lag, 39.00x SCPRS Cap Cliff, Medicare Hospice & Municipal Blind Spots, and Wave 11–12 Surges & Deterrence Gaps</caption>
         <thead>
           <tr>
             <th scope="col">Panel</th>
@@ -4650,6 +4823,17 @@ export function renderBreakthroughVisualChart(container, forensicLab) {
                 <td>Panel C: Blind Spots</td>
                 <td><strong>${escapeHtml(r.label)}</strong></td>
                 <td class="ca-num"><strong>${r.pct.toFixed(1)}%</strong></td>
+                <td>${escapeHtml(r.detail)}</td>
+              </tr>`
+            )
+            .join('')}
+          ${wave1112Rows
+            .map(
+              (r) => `
+              <tr>
+                <td>Panel D: Waves 11–12</td>
+                <td><strong>${escapeHtml(r.label)}</strong></td>
+                <td class="ca-num"><strong>${escapeHtml(r.stat)}</strong></td>
                 <td>${escapeHtml(r.detail)}</td>
               </tr>`
             )

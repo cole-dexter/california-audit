@@ -759,6 +759,18 @@ export function renderPoliticsExplorer(
   const corrStatusEl = container.querySelector('#corr-count-status');
   const corrGridEl = container.querySelector('#corruption-cards-grid');
 
+  const CORR_PAGE_SIZE = 18;
+  let corrVisibleLimit = CORR_PAGE_SIZE;
+  let corrFilteredList = [];
+
+  let corrDisclosure = container.querySelector('#corr-disclosure');
+  if (!corrDisclosure && corrGridEl?.parentNode) {
+    corrDisclosure = document.createElement('div');
+    corrDisclosure.id = 'corr-disclosure';
+    corrDisclosure.className = 'cards-disclosure';
+    corrGridEl.parentNode.insertBefore(corrDisclosure, corrGridEl.nextSibling);
+  }
+
   function renderCorruptionCards() {
     const filtered = politics.corruption_cases.filter((c) => {
       if (eraFilter !== 'all' && c.era !== eraFilter) return false;
@@ -766,15 +778,21 @@ export function renderPoliticsExplorer(
       if (statusFilter !== 'All' && c.status_bucket !== statusFilter) return false;
       return true;
     });
+    corrFilteredList = filtered;
 
-    corrStatusEl.textContent = `Showing ${filtered.length} of ${politics.corruption_cases.length} documented legal & enforcement cases${eraFilter !== 'all' ? ` · Era ${eraFilter}` : ''}`;
+    const visible = filtered.slice(0, corrVisibleLimit);
+    corrStatusEl.textContent = `Showing ${visible.length} of ${filtered.length} matching legal & enforcement cases (${politics.corruption_cases.length} total)${eraFilter !== 'all' ? ` · Era ${eraFilter}` : ''}`;
 
     if (filtered.length === 0) {
       corrGridEl.innerHTML = '<p class="mono-meta">No cases match the selected era, party, and disposition filters.</p>';
+      if (corrDisclosure) {
+        corrDisclosure.innerHTML = '';
+        corrDisclosure.hidden = true;
+      }
       return;
     }
 
-    corrGridEl.innerHTML = filtered.map((c) => {
+    corrGridEl.innerHTML = visible.map((c) => {
       const isPending = c.status_bucket === 'Pending Indictment';
       const isFppc = c.status_bucket === 'FPPC Civil Fine';
       const tone = isPending ? 'tone-amber' : isFppc ? 'tone-ochre' : 'tone-crimson';
@@ -819,10 +837,42 @@ export function renderPoliticsExplorer(
         </article>
       `;
     }).join('');
+
+    if (corrDisclosure) {
+      if (filtered.length > CORR_PAGE_SIZE) {
+        const remaining = Math.max(0, filtered.length - visible.length);
+        corrDisclosure.hidden = false;
+        corrDisclosure.innerHTML = `
+          <span class="mono-meta">Showing ${visible.length} of ${filtered.length} matching legal cases</span>
+          <div class="disclosure-btn-group">
+            ${remaining > 0 ? `<button type="button" id="corr-load-more-btn" class="btn-disclosure">Load ${Math.min(CORR_PAGE_SIZE, remaining)} More</button>` : ''}
+            <button type="button" id="corr-show-all-btn" class="btn-disclosure btn-disclosure-subtle" aria-expanded="${remaining === 0 ? 'true' : 'false'}">
+              ${remaining === 0 ? `Collapse to Top ${CORR_PAGE_SIZE}` : `Show All ${filtered.length}`}
+            </button>
+          </div>
+        `;
+      } else {
+        corrDisclosure.innerHTML = '';
+        corrDisclosure.hidden = true;
+      }
+    }
   }
+
+  corrDisclosure?.addEventListener('click', (e) => {
+    if (e.target.closest('#corr-load-more-btn')) {
+      corrVisibleLimit += CORR_PAGE_SIZE;
+      renderCorruptionCards();
+      return;
+    }
+    if (e.target.closest('#corr-show-all-btn')) {
+      corrVisibleLimit = corrVisibleLimit >= corrFilteredList.length ? CORR_PAGE_SIZE : corrFilteredList.length;
+      renderCorruptionCards();
+    }
+  });
 
   eraSel?.addEventListener('change', () => {
     eraFilter = eraSel.value || 'all';
+    corrVisibleLimit = CORR_PAGE_SIZE;
     renderCorruptionCards();
   });
 
@@ -830,6 +880,7 @@ export function renderPoliticsExplorer(
     const btn = e.target.closest('[data-party]');
     if (!btn) return;
     partyFilter = btn.dataset.party;
+    corrVisibleLimit = CORR_PAGE_SIZE;
     for (const b of partyPills.querySelectorAll('[data-party]')) {
       const active = b === btn;
       b.classList.toggle('is-active', active);
@@ -842,6 +893,7 @@ export function renderPoliticsExplorer(
     const btn = e.target.closest('[data-status]');
     if (!btn) return;
     statusFilter = btn.dataset.status;
+    corrVisibleLimit = CORR_PAGE_SIZE;
     for (const b of statusPills.querySelectorAll('[data-status]')) {
       const active = b === btn;
       b.classList.toggle('is-active', active);
@@ -854,7 +906,7 @@ export function renderPoliticsExplorer(
     const btn = e.target.closest('[data-corr-id]');
     if (!btn) return;
     const found = politics.corruption_cases.find((item) => item.id === btn.dataset.corrId);
-    if (found && onSelectCorruption) onSelectCorruption(found);
+    if (found && onSelectCorruption) onSelectCorruption(found, corrFilteredList);
   });
 
   renderCorruptionCards();

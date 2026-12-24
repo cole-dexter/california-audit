@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "title": "California Public Spending Audit (2000–2026)",
+    "subtitle": "An Independent, Source-Verified 26-Year Accounting of Fraud, Unaccounted Outcomes, Cost Overruns, Regional Audits, Political Money Flows, and Original Forensic Data Discoveries (2000–2026)",
+    "coverage_span": "2000–2026 (26-Year Audit)",
+    "as_of_date": "December 24, 2026",
+    "methodology_note": "Strictly separates six non-interchangeable categories across 26 years (2000–2026) and four governors: (1) Confirmed Criminal Fraud (convictions, guilty pleas, final restitution judgments, and state-reimbursed electronic benefit thefts), (2) Estimated / Suspected Fraud (agency estimates, State Auditor risk flags, and active criminal indictments where defendants are presumed innocent), (3) Improper Payments & Error Exposure (compliance-measured overpayments, underpayments, and documentation gaps under CMS PERM, USDA SNAP PER, and DOL PIIA — NOT solely criminal fraud), (4) Unverified / Unaccounted Outcomes (allocations lacking consistent outcome verification), (5) Cost Overruns & Scrapped Projects, and (6) Legal Political & Lobbying Flows (constitutionally protected advocacy strictly separated from criminal bribery).",
+    "non_additive_warning": "DO NOT sum dollar figures across categories, eras, regions, or cases into a single headline total. Specifically: (1) EDD prison-inmate claims ($400M–$810M) are a subset of EDD pandemic UI fraud ($20.0B–$32.6B); (2) Private-insurer fraud schemes (e.g., $1.6B EKRA portion of the Oct 2026 LA healthcare takedown; private/employer-insured workers' comp lien rings) are explicitly separated from California public-program totals; (3) High-Speed Rail ($126.1B–$231.3B), Delta Conveyance ($20.1B), and pre-AB 182 school CAB repayment schedules ($1.405B) are multi-decade capital/debt figures rather than single-year stolen funds; (4) Regional & local audits (LAHSA, SF HSH, CalOptima, Sacramento/San Diego homelessness) include state/federal pass-through grants counted in statewide portfolios; (5) Improper payment rates (CMS PERM, CalFresh PER) and unverified outcomes are not equivalent to proven criminal theft; and (6) Historical 2000–2017 cases are reported in nominal dollars of their respective eras alongside 2018–2026 audits.",
+    "stats": {
+      "total_cases": 207,
+      "regions": 8,
+      "timeline_events": 189,
+      "corruption_cases": 85,
+      "fiscal_years_tracked": 27,
+      "failure_playbooks": 6,
+      "local_high_risk_entities": 12,
+      "lobbying_entities": 15,
+      "ballot_measures": 11,
+      "pacs_ies": 12,
+      "vendor_matrix": 12,
+      "network_nodes": 40,
+      "network_edges": 68,
+      "high_risk_areas": 8,
+      "reforms": 11,
+      "forensic_discoveries": 76,
+      "cab_districts_analyzed": 8,
+      "healthcare_fraud_waves": 5,
+      "nonprofit_990_orgs": 16,
+      "it_projects_analyzed": 12,
+      "overtime_outliers": 14,
+      "behested_overlaps": 14,
+      "multi_domain_actors": 16,
+      "unique_sources": 1177
+    }
+  },
+  "headline_metrics": [
+    {
+      "id": "kpi-edd-pandemic-fraud",
+      "label": "EDD Pandemic Fraud Range",
+      "value_display": "$20.0B–$32.6B",
+      "sublabel": "Estimated fraud; $5.9B+ recovered (733 convictions)",
+      "taxonomy_id": "estimated_fraud",
+      "context_note": "Majority in federal self-certified PUA out of ~$177B paid (2020–21); EDD also logged ~$8.9B unverified claims. Excludes separate $1.5B CY 2023–24 improper payments.",
+      "source_short": "CA State Auditor 2020-628.2 / EDD 2026"
+    },
+    {
+      "id": "kpi-homelessness-unverified",
+      "label": "Homelessness Unverified Allocation",
+      "value_display": "$24.0B",
+      "sublabel": "FY 2018–23 allocated; 3 of 5 audited programs lacked outcome data",
+      "taxonomy_id": "unverified_spending",
+      "context_note": "Allocated across 30+ programs and 9 agencies; Homekey & CalWORKs HSP were likely cost-effective, while HHAP, SRAP & ERF lacked consistent outcome data.",
+      "source_short": "CA State Auditor 2023-102.1 (Apr 2024)"
+    },
+    {
+      "id": "kpi-hsr-escalation",
+      "label": "High-Speed Rail Escalation",
+      "value_display": "$33B → $126B–$231B",
+      "sublabel": "$15.88B spent through Aug 2026; zero mainline track laid",
+      "taxonomy_id": "cost_overruns",
+      "context_note": "Multi-decade Phase 1 projected capital cost (+282% to +601% from 2008 Prop 1A); Merced–Bakersfield segment est. $35.7B–$45.3B; $4.18B federal grants revoked in 2025.",
+      "source_short": "CHSRA 2026 Business Plan / OIG / LAO"
+    },
+    {
+      "id": "kpi-confirmed-non-edd-fraud",
+      "label": "Confirmed Non-EDD Fraud & Recoveries",
+      "value_display": "$1.90B–$2.07B",
+      "sublabel": "Medi-Cal DMFEA/Rx, EBT theft, CalRecycle CRV, A3 Education",
+      "taxonomy_id": "confirmed_fraud",
+      "context_note": "Strictly excludes EDD pandemic recoveries to prevent double-counting. Comprises $1.16B+ DMFEA recoveries, $361M EBT theft, $178.7M Randall Rx, $140.5M+ CRV, $50M–$80M A3, SBA/FEMA.",
+      "source_short": "HHS-OIG / US DOJ / CA DOJ / CDSS (2021–26)"
+    },
+    {
+      "id": "kpi-lobbying-spend",
+      "label": "California Lobbying Spend (Legal)",
+      "value_display": "$1.025B",
+      "sublabel": "2023–24 legislative session; record ~$540M in 2024",
+      "taxonomy_id": "legal_political",
+      "context_note": "Lawful, constitutionally protected lobbying across 3,500+ employers (led by WSPA $24.2M, PacifiCorp $18.4M, PG&E, Chevron, SEIU, CTA) — strictly distinct from corruption.",
+      "source_short": "CA Secretary of State CAL-ACCESS / CalMatters"
+    },
+    {
+      "id": "kpi-budget-baseline",
+      "label": "FY 2026–27 State Budget Baseline",
+      "value_display": "$351.7B / $538.9B",
+      "sublabel": "State Funds / All Funds (incl. $187.2B Federal) — scale benchmark",
+      "taxonomy_id": "legal_political",
+      "context_note": "Scale denominator for California's $4.5T economy (4th largest globally, 39.2M residents): 1% of All Funds = $5.39B; Medi-Cal alone is ~$220B/yr All Funds.",
+      "source_short": "CA DOF July 2026 Chart B, p. 2"
+    }
+  ],
+  "taxonomy": [
+    {
+      "id": "confirmed_fraud",
+      "label": "Confirmed Criminal Fraud",
+      "short_label": "Confirmed Fraud",
+      "color_key": "crimson",
+      "description": "Criminal convictions, guilty pleas, final criminal or civil restitution judgments, and verified electronic benefit thefts reimbursed by the State.",
+      "badge_tone": "danger"
+    },
+    {
+      "id": "estimated_fraud",
+      "label": "Estimated / Suspected Fraud",
+      "short_label": "Estimated Fraud",
+      "color_key": "amber",
+      "description": "Official agency fraud estimates, State Auditor flagged fraud exposure, and active criminal indictments where defendants are presumed innocent pending trial.",
+      "badge_tone": "warning"
+    },
+    {
+      "id": "improper_payments",
+      "label": "Improper Payments & Error Exposure",
+      "short_label": "Improper Payments",
+      "color_key": "ochre",
+      "description": "Overpayments, underpayments, unallowable reimbursements, and insufficient-documentation errors measured under federal/state compliance standards (CMS PERM, USDA SNAP PER, DOL PIIA) — not solely criminal fraud.",
+      "badge_tone": "caution"
+    },
+    {
+      "id": "unverified_spending",
+      "label": "Unverified / Unaccounted Outcomes",
+      "short_label": "Unverified Outcomes",
+      "color_key": "slate",
+      "description": "Public allocations and pass-through grants where auditors found missing outcome tracking, weak contract monitoring, or lack of verified cost-effectiveness — not proof that funds were stolen or produced zero services.",
+      "badge_tone": "neutral"
+    },
+    {
+      "id": "cost_overruns",
+      "label": "Cost Overruns & Scrapped Projects",
+      "short_label": "Cost Overruns",
+      "color_key": "cobalt",
+      "description": "Multi-year capital infrastructure, state IT modernization, and operating escalations with documented baseline resets, schedule slippage, or terminated sunk expenditures.",
+      "badge_tone": "info"
+    },
+    {
+      "id": "legal_political",
+      "label": "Legal Political & Lobbying Flows",
+      "short_label": "Legal Political",
+      "color_key": "teal",
+      "description": "Constitutionally protected or statutorily permitted lobbying, ballot measure campaigns, independent expenditures, and Form 803 behested payments — strictly separated from bribery or criminal corruption.",
+      "badge_tone": "accent"
+    }
+  ],
+  "counts": {
+    "entities": 205,
+    "high_risk_areas": 0,
+    "reforms": 0,
+    "lobbying_spenders": 15,
+    "ballot_measures": 11,
+    "latest_budget_billions": 538.9,
+    "by_taxonomy": {
+      "estimated_fraud": 7,
+      "improper_payments": 34,
+      "confirmed_fraud": 66,
+      "unverified_spending": 55,
+      "cost_overruns": 44,
+      "legal_political": 1
+    }
+  }
+}

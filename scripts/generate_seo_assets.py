@@ -253,6 +253,46 @@ def write_summary_json(ds: dict) -> None:
     )
 
 
+def write_runtime_split_assets(ds: dict) -> None:
+    """Emit public/data/audit-dataset.json for async SPA loading and a tiny
+    src/data/overview-lite.json (~6 KB) so the initial JS bundle drops from ~3.2 MB
+    to ~40 KB while rendering the Overview synchronously on frame 1."""
+    data_dir = PUBLIC_DIR / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    # Compact JSON for fast transfer over Cloudflare Brotli
+    (data_dir / "audit-dataset.json").write_text(
+        json.dumps(ds, separators=(",", ":"), ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    by_taxonomy: dict[str, int] = {}
+    for c in ds["cases"]:
+        tid = c.get("taxonomy_id", "unverified_spending")
+        by_taxonomy[tid] = by_taxonomy.get(tid, 0) + 1
+
+    hist = ds.get("budget_context", {}).get("historical_budgets", [])
+    latest_budget = hist[-1]["total_all_funds_billions"] if hist else 538.9
+
+    overview_lite = {
+        "meta": ds["meta"],
+        "headline_metrics": ds["headline_metrics"],
+        "taxonomy": ds["taxonomy"],
+        "counts": {
+            "entities": len(ds.get("entity_directory", [])),
+            "high_risk_areas": len(ds.get("oversight_and_reforms", {}).get("high_risk_areas", [])),
+            "reforms": len(ds.get("oversight_and_reforms", {}).get("reforms", [])),
+            "lobbying_spenders": max(0, len(ds.get("politics", {}).get("top_lobbying_spenders", [])) - 1),
+            "ballot_measures": len(ds.get("politics", {}).get("ballot_measure_spending", [])),
+            "latest_budget_billions": latest_budget,
+            "by_taxonomy": by_taxonomy,
+        },
+    }
+    (ROOT / "src" / "data" / "overview-lite.json").write_text(
+        json.dumps(overview_lite, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+
 def main() -> None:
     PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
     ds = load_dataset()
@@ -260,12 +300,15 @@ def main() -> None:
     write_llms_txt(ds)
     write_llms_full_txt(ds)
     write_summary_json(ds)
+    write_runtime_split_assets(ds)
     print(
-        f"Generated SEO & LLM assets: "
+        f"Generated SEO, LLM & split-bundle assets: "
         f"sitemap.xml ({len(ROUTES) + 3} URLs), "
         f"llms.txt ({(PUBLIC_DIR / 'llms.txt').stat().st_size} B), "
         f"llms-full.txt ({(PUBLIC_DIR / 'llms-full.txt').stat().st_size} B), "
-        f"data/audit-summary.json ({(PUBLIC_DIR / 'data' / 'audit-summary.json').stat().st_size} B)"
+        f"data/audit-summary.json ({(PUBLIC_DIR / 'data' / 'audit-summary.json').stat().st_size} B), "
+        f"data/audit-dataset.json ({(PUBLIC_DIR / 'data' / 'audit-dataset.json').stat().st_size} B), "
+        f"overview-lite.json ({(ROOT / 'src' / 'data' / 'overview-lite.json').stat().st_size} B)"
     )
 
 

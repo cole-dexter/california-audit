@@ -79,10 +79,108 @@ function renderMoneyFlowSteps(flowText) {
 }
 
 export function createDossierDialog(dialogEl, dataset, lookups) {
+  const headerEl = dialogEl.querySelector('.dossier-header');
   const kickerEl = dialogEl.querySelector('#dossier-dialog-kicker');
   const titleEl = dialogEl.querySelector('#dossier-dialog-title');
   const bodyEl = dialogEl.querySelector('#dossier-dialog-body');
   const closeBtn = dialogEl.querySelector('#dossier-close-btn');
+
+  // Journalist Toolbar (Copy Link, Copy Citation, Prev/Next Dossier Navigation)
+  let toolbarEl = dialogEl.querySelector('#dossier-journalist-toolbar');
+  if (!toolbarEl && headerEl) {
+    toolbarEl = document.createElement('div');
+    toolbarEl.id = 'dossier-journalist-toolbar';
+    toolbarEl.className = 'dossier-toolbar';
+    toolbarEl.innerHTML = `
+      <div class="dossier-toolbar-nav" id="dossier-nav-group" hidden>
+        <button type="button" class="dossier-tool-btn" id="dossier-prev-btn" aria-label="Previous dossier">← Prev</button>
+        <span class="dossier-nav-pos mono" id="dossier-nav-pos"></span>
+        <button type="button" class="dossier-tool-btn" id="dossier-next-btn" aria-label="Next dossier">Next →</button>
+      </div>
+      <div class="dossier-toolbar-actions">
+        <button type="button" class="dossier-tool-btn" id="dossier-copy-link-btn">Copy Link</button>
+        <button type="button" class="dossier-tool-btn" id="dossier-copy-cite-btn">Copy Citation</button>
+      </div>
+    `;
+    headerEl.appendChild(toolbarEl);
+  }
+
+  const navGroupEl = dialogEl.querySelector('#dossier-nav-group');
+  const prevBtn = dialogEl.querySelector('#dossier-prev-btn');
+  const nextBtn = dialogEl.querySelector('#dossier-next-btn');
+  const navPosEl = dialogEl.querySelector('#dossier-nav-pos');
+  const copyLinkBtn = dialogEl.querySelector('#dossier-copy-link-btn');
+  const copyCiteBtn = dialogEl.querySelector('#dossier-copy-cite-btn');
+
+  let currentMeta = {
+    shareUrl: window.location.href,
+    citationText: '',
+    navList: null,
+    navIndex: -1,
+    onNavigate: null,
+  };
+
+  async function copyWithFeedback(btn, text, successLabel) {
+    const original = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = original;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      btn.textContent = successLabel;
+      btn.classList.add('is-copied');
+      window.setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('is-copied');
+      }, 1800);
+    } catch {
+      btn.textContent = 'Copy failed';
+      window.setTimeout(() => {
+        btn.textContent = original;
+      }, 1500);
+    }
+  }
+
+  copyLinkBtn?.addEventListener('click', () => {
+    copyWithFeedback(copyLinkBtn, currentMeta.shareUrl || window.location.href, 'Link Copied ✓');
+  });
+
+  copyCiteBtn?.addEventListener('click', () => {
+    const fallback = `California Public Spending Audit (2026). "${titleEl.textContent}." ${currentMeta.shareUrl || window.location.href}`;
+    copyWithFeedback(copyCiteBtn, currentMeta.citationText || fallback, 'Citation Copied ✓');
+  });
+
+  function stepModal(delta) {
+    if (!currentMeta.navList || currentMeta.navList.length <= 1 || !currentMeta.onNavigate) return;
+    const len = currentMeta.navList.length;
+    const nextIdx = (currentMeta.navIndex + delta + len) % len;
+    currentMeta.onNavigate(currentMeta.navList[nextIdx], currentMeta.navList);
+  }
+
+  prevBtn?.addEventListener('click', () => stepModal(-1));
+  nextBtn?.addEventListener('click', () => stepModal(1));
+
+  dialogEl.addEventListener('keydown', (e) => {
+    if (!dialogEl.open) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepModal(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepModal(1);
+    }
+  });
 
   closeBtn.addEventListener('click', () => {
     dialogEl.close('close-button');
@@ -108,11 +206,35 @@ export function createDossierDialog(dialogEl, dataset, lookups) {
     });
   }
 
-  function showModalWithContent(kickerHtml, titleText, bodyHtml) {
+  function showModalWithContent(kickerHtml, titleText, bodyHtml, meta = {}) {
     kickerEl.innerHTML = kickerHtml;
     titleEl.textContent = titleText;
     bodyEl.innerHTML = bodyHtml;
     bodyEl.scrollTop = 0;
+
+    const baseOrigin = 'https://california.co-dex.io';
+    const shareUrl = meta.sharePath ? `${baseOrigin}${meta.sharePath}` : window.location.href;
+    const asOf = dataset?.meta?.as_of_date || 'December 2026';
+    const citationText =
+      meta.citationText ||
+      `California Public Spending Audit (${asOf}). "${titleText}." Primary-source verified audit dossier. ${shareUrl}`;
+
+    currentMeta = {
+      shareUrl,
+      citationText,
+      navList: Array.isArray(meta.navList) && meta.navList.length > 1 ? meta.navList : null,
+      navIndex: typeof meta.navIndex === 'number' ? meta.navIndex : -1,
+      onNavigate: typeof meta.onNavigate === 'function' ? meta.onNavigate : null,
+    };
+
+    if (navGroupEl && navPosEl) {
+      if (currentMeta.navList && currentMeta.navIndex >= 0) {
+        navGroupEl.hidden = false;
+        navPosEl.textContent = `${currentMeta.navIndex + 1} / ${currentMeta.navList.length}`;
+      } else {
+        navGroupEl.hidden = true;
+      }
+    }
 
     if (!dialogEl.open) {
       dialogEl.showModal();
@@ -147,7 +269,7 @@ export function createDossierDialog(dialogEl, dataset, lookups) {
     }
   });
 
-  function openCase(caseItem) {
+  function openCase(caseItem, navList = null) {
     if (!caseItem) return;
     const tax = lookups.taxonomyMap.get(caseItem.taxonomy_id);
     const toneClass = tax ? `tone-${tax.color_key}` : 'tone-slate';
@@ -290,10 +412,18 @@ export function createDossierDialog(dialogEl, dataset, lookups) {
       </section>
     `;
 
-    showModalWithContent(kickerHtml, caseItem.title, bodyHtml);
+    const list = Array.isArray(navList) && navList.length ? navList : dataset.cases;
+    const idx = list.findIndex((c) => c.id === caseItem.id);
+    showModalWithContent(kickerHtml, caseItem.title, bodyHtml, {
+      sharePath: `/cases?case=${encodeURIComponent(caseItem.id)}`,
+      citationText: `California Public Spending Audit (${dataset?.meta?.as_of_date || 'December 2026'}). "${caseItem.title}" (${caseItem.agency}, ${caseItem.timeframe}; ${formatRangeShort(caseItem.amount_low_usd, caseItem.amount_high_usd)}). https://california.co-dex.io/cases?case=${encodeURIComponent(caseItem.id)}`,
+      navList: list,
+      navIndex: idx,
+      onNavigate: (item, l) => openCase(item, l),
+    });
   }
 
-  function openCorruptionCase(corrItem) {
+  function openCorruptionCase(corrItem, navList = null) {
     if (!corrItem) return;
     const isPending = corrItem.status_bucket === 'Pending Indictment';
     const isFppc = corrItem.status_bucket === 'FPPC Civil Fine';
@@ -366,7 +496,15 @@ export function createDossierDialog(dialogEl, dataset, lookups) {
       </section>
     `;
 
-    showModalWithContent(kickerHtml, corrItem.name, bodyHtml);
+    const list = Array.isArray(navList) && navList.length ? navList : dataset.politics.corruption_cases;
+    const idx = list.findIndex((c) => c.id === corrItem.id);
+    showModalWithContent(kickerHtml, corrItem.name, bodyHtml, {
+      sharePath: `/politics?corruption=${encodeURIComponent(corrItem.id)}`,
+      citationText: `California Public Spending Audit (${dataset?.meta?.as_of_date || 'December 2026'}). "${corrItem.name}" (${corrItem.status_bucket}, ${corrItem.date}; ${corrItem.amount_display}). https://california.co-dex.io/politics?corruption=${encodeURIComponent(corrItem.id)}`,
+      navList: list,
+      navIndex: idx,
+      onNavigate: (item, l) => openCorruptionCase(item, l),
+    });
   }
 
   function openEntity(entity) {

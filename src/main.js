@@ -1,7 +1,9 @@
 /**
  * California Public Spending Audit — Main Application Entry Point (7-View Dynamic SPA)
+ * Initial bundle renders Overview synchronously from overview-lite.json (~9 KB)
+ * while the full dataset (/data/audit-dataset.json) loads asynchronously.
  */
-import dataset from './data/audit-dataset.json';
+import overviewLite from './data/overview-lite.json';
 import { formatBillions } from './charts/helpers.js';
 import { createDossierDialog, escapeHtml, formatRangeShort } from './components/caseDialog.js';
 import { initGlobalSearch } from './components/globalSearch.js';
@@ -53,30 +55,65 @@ function initThemeToggle() {
 }
 
 // ==========================================================================
-// 2. Lookups & Helpers
+// 2. Async Full Dataset Loader, Lookups & Dossier Dialog
 // ==========================================================================
-const taxonomyMap = new Map(dataset.taxonomy.map((t) => [t.id, t]));
-const casesById = new Map(dataset.cases.map((c) => [c.id, c]));
-const corruptionById = new Map(dataset.politics.corruption_cases.map((c) => [c.id, c]));
-const entitiesById = new Map(dataset.entity_directory.map((e) => [e.id, e]));
-const orgs990ById = new Map((dataset.forensic_lab?.nonprofit_990?.organizations || []).map((o) => [o.id, o]));
+let dataset = null;
+const taxonomyMap = new Map(overviewLite.taxonomy.map((t) => [t.id, t]));
+let casesById = new Map();
+let corruptionById = new Map();
+let entitiesById = new Map();
+let orgs990ById = new Map();
+let lookups = { taxonomyMap, casesById, corruptionById, entitiesById, orgs990ById };
 
-const lookups = { taxonomyMap, casesById, corruptionById, entitiesById, orgs990ById };
-
-// ==========================================================================
-// 3. Dossier Modal Dialog
-// ==========================================================================
 const dialogEl = document.getElementById('dossier-dialog');
-const dossierDialog = createDossierDialog(dialogEl, dataset, lookups);
+let dossierDialog = null;
+let datasetLoadPromise = null;
+let onDatasetReadyCallbacks = [];
+
+function ensureDatasetLoaded() {
+  if (dataset) return Promise.resolve(dataset);
+  if (datasetLoadPromise) return datasetLoadPromise;
+
+  datasetLoadPromise = fetch('/data/audit-dataset.json')
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status} loading audit-dataset.json`);
+      return res.json();
+    })
+    .then((loaded) => {
+      dataset = loaded;
+      casesById = new Map(dataset.cases.map((c) => [c.id, c]));
+      corruptionById = new Map(dataset.politics.corruption_cases.map((c) => [c.id, c]));
+      entitiesById = new Map(dataset.entity_directory.map((e) => [e.id, e]));
+      orgs990ById = new Map((dataset.forensic_lab?.nonprofit_990?.organizations || []).map((o) => [o.id, o]));
+      lookups = { taxonomyMap, casesById, corruptionById, entitiesById, orgs990ById };
+      dossierDialog = createDossierDialog(dialogEl, dataset, lookups);
+      for (const cb of onDatasetReadyCallbacks) {
+        try {
+          cb(dataset);
+        } catch (err) {
+          console.error('[California Audit] Dataset ready callback error:', err);
+        }
+      }
+      onDatasetReadyCallbacks = [];
+      return dataset;
+    })
+    .catch((err) => {
+      datasetLoadPromise = null;
+      console.error('[California Audit] Failed to load full dataset:', err);
+      throw err;
+    });
+
+  return datasetLoadPromise;
+}
 
 // ==========================================================================
 // 4. Hero, Methodology, 6 Non-Overlapping KPIs, Taxonomy Bar & Chapters Grid
 // ==========================================================================
 function renderHeroSection(actions) {
-  const { meta, headline_metrics, taxonomy, cases } = dataset;
+  const { meta, headline_metrics, taxonomy, counts } = overviewLite;
   const forensicCount = meta.stats.forensic_discoveries ?? 76;
   const fyCount = meta.stats.fiscal_years_tracked ?? 27;
-  const latestBudgetVal = dataset.budget_context.historical_budgets.at(-1).total_all_funds_billions;
+  const latestBudgetVal = counts.latest_budget_billions ?? 538.9;
   const latestBudgetDisplay = formatBillions(latestBudgetVal);
 
   const asofEl = document.getElementById('masthead-asof');
@@ -98,7 +135,7 @@ function renderHeroSection(actions) {
       `A 26-year (2000–2026), source-verified examination of ${meta.stats.total_cases} statewide and regional public spending audits across ` +
       `${meta.stats.regions} California regions, ${forensicCount} original forensic data discoveries, ` +
       `${meta.stats.corruption_cases} criminal corruption and FPPC enforcement cases, ` +
-      `${meta.stats.timeline_events} accountability milestones (2001–2026), ${dataset.entity_directory.length} cross-audit entities, ` +
+      `${meta.stats.timeline_events} accountability milestones (2001–2026), ${counts.entities} cross-audit entities, ` +
       `${fyCount} fiscal years (FY 2000–01 to FY 2026–27) culminating in a ${latestBudgetDisplay} All-Funds state budget, and ${meta.stats.unique_sources} source URLs as of ${meta.as_of_date}.`;
   }
 
@@ -107,7 +144,7 @@ function renderHeroSection(actions) {
     const items = [
       { num: String(meta.stats.total_cases), label: 'Audited Cases' },
       { num: String(meta.stats.corruption_cases), label: 'Legal / FPPC Cases' },
-      { num: String(dataset.entity_directory.length), label: 'Entities' },
+      { num: String(counts.entities), label: 'Entities' },
       { num: String(meta.stats.timeline_events), label: 'Timeline Milestones (2001–2026)' },
       { num: String(forensicCount), label: 'Forensic Discoveries' },
       { num: String(meta.stats.unique_sources), label: 'Verified Primary Sources' },
@@ -160,6 +197,7 @@ function renderHeroSection(actions) {
     const action = kpiTargets[card.dataset.kpiId];
     if (!action) return;
     if (action.type === 'case') {
+      await ensureDatasetLoaded();
       const target = casesById.get(action.id);
       if (target) dossierDialog.openCase(target);
     } else if (action.type === 'filter') {
@@ -175,8 +213,8 @@ function renderHeroSection(actions) {
   const taxBar = document.getElementById('taxonomy-bar');
   taxBar.innerHTML = taxonomy.map((t) => {
     const count = t.id === 'legal_political'
-      ? `${dataset.politics.top_lobbying_spenders.length - 1} spenders · ${dataset.politics.ballot_measure_spending.length} props`
-      : `${cases.filter((c) => c.taxonomy_id === t.id).length} audit cases`;
+      ? `${counts.lobbying_spenders} spenders · ${counts.ballot_measures} props`
+      : `${counts.by_taxonomy?.[t.id] || 0} audit cases`;
     return `
       <button type="button" class="taxonomy-pill tone-${escapeHtml(t.color_key)}" data-tax-filter="${escapeHtml(t.id)}">
         <span class="taxonomy-pill-head">
@@ -202,8 +240,8 @@ function renderHeroSection(actions) {
   // 6-Card "Explore Audit Chapters" Directory
   const chaptersGrid = document.getElementById('chapter-cards-grid');
   if (chaptersGrid) {
-    const highRiskCount = dataset.oversight_and_reforms?.high_risk_areas?.length || 8;
-    const reformsCount = dataset.oversight_and_reforms?.reforms?.length || 11;
+    const highRiskCount = counts.high_risk_areas || 8;
+    const reformsCount = counts.reforms || 11;
     const chapters = [
       {
         route: 'forensics',
@@ -246,9 +284,9 @@ function renderHeroSection(actions) {
         href: '/politics',
         kicker: 'Chapter V',
         title: 'Politicians & Power',
-        metric: `${meta.stats.corruption_cases} Legal/FPPC · ${dataset.entity_directory.length} Entities`,
+        metric: `${meta.stats.corruption_cases} Legal/FPPC · ${counts.entities} Entities`,
         tone: 'tone-teal',
-        desc: `Strict legal-vs-illegal separation across criminal prosecutions, lobbying, 2026 election money, vendor political footprints, a 40-node Relationship Network, and ${dataset.entity_directory.length} cross-audit entities.`,
+        desc: `Strict legal-vs-illegal separation across criminal prosecutions, lobbying, 2026 election money, vendor political footprints, a 40-node Relationship Network, and ${counts.entities} cross-audit entities.`,
       },
       {
         route: 'oversight',
@@ -468,6 +506,7 @@ function initBudgetSection(renderBudgetTrajectoryChart, renderBudgetBreakdownCha
 // 7. Interactive Audit Case Comparison & Explorer
 // ==========================================================================
 function initCasesExplorer(renderComparisonChart) {
+  const filterBar = document.getElementById('cases-filter-bar');
   const eraSel = document.getElementById('cases-era-filter');
   const domainSel = document.getElementById('cases-domain-filter');
   const taxSel = document.getElementById('cases-taxonomy-filter');
@@ -481,9 +520,53 @@ function initCasesExplorer(renderComparisonChart) {
   const casesDisclosure = document.getElementById('cases-disclosure');
 
   let scaleMode = 'log';
-  let showAllCases = false;
-  const CASES_DEFAULT_LIMIT = 12;
-  const CASES_AUTO_EXPAND_MAX = 16;
+  let activeLens = 'all';
+  let chartLimit = 25;
+  const CASES_PAGE_SIZE = 24;
+  let visibleCardLimit = CASES_PAGE_SIZE;
+
+  // Inject 1-click Investigative Lens pills above the filter bar
+  let lensBar = document.getElementById('cases-lens-bar');
+  if (!lensBar && filterBar?.parentNode) {
+    lensBar = document.createElement('div');
+    lensBar.id = 'cases-lens-bar';
+    lensBar.className = 'investigative-lens-bar';
+    lensBar.setAttribute('role', 'group');
+    lensBar.setAttribute('aria-label', 'Quick investigative lenses');
+    const lenses = [
+      { id: 'all', label: `All Cases (${dataset.cases.length})` },
+      { id: 'confirmed_fraud', label: `Proven Criminal Fraud (${dataset.cases.filter((c) => c.taxonomy_id === 'confirmed_fraud').length})` },
+      { id: 'billion_plus', label: `$1B+ Megaprojects & Losses (${dataset.cases.filter((c) => (c.amount_high_usd || 0) >= 1e9).length})` },
+      { id: 'recent_2025_2026', label: 'Recent 2025–2026 Audits' },
+      { id: 'with_recovery', label: `With Verified Recoveries (${dataset.cases.filter((c) => (c.recovered_usd || 0) > 0).length})` },
+    ];
+    lensBar.innerHTML =
+      `<span class="lens-bar-label mono">Quick Lenses:</span>` +
+      lenses
+        .map(
+          (l) =>
+            `<button type="button" class="pill-btn lens-pill${l.id === 'all' ? ' is-active' : ''}" data-case-lens="${escapeHtml(l.id)}" aria-pressed="${l.id === 'all' ? 'true' : 'false'}">${escapeHtml(l.label)}</button>`
+        )
+        .join('');
+    filterBar.parentNode.insertBefore(lensBar, filterBar);
+  }
+
+  // Inject Top 25 | Top 50 | All chart depth toggle above the comparison chart
+  let chartCapBar = document.getElementById('comparison-chart-cap-bar');
+  if (!chartCapBar && chartStage?.parentNode) {
+    chartCapBar = document.createElement('div');
+    chartCapBar.id = 'comparison-chart-cap-bar';
+    chartCapBar.className = 'chart-cap-bar';
+    chartCapBar.innerHTML = `
+      <span class="chart-cap-note mono" id="comparison-chart-cap-note"></span>
+      <div class="segmented-control" role="group" aria-label="Comparison chart visible rows">
+        <button type="button" class="seg-btn is-active" data-chart-limit="25" aria-pressed="true">Top 25</button>
+        <button type="button" class="seg-btn" data-chart-limit="50" aria-pressed="false">Top 50</button>
+        <button type="button" class="seg-btn" data-chart-limit="all" aria-pressed="false">All</button>
+      </div>
+    `;
+    chartStage.parentNode.insertBefore(chartCapBar, chartStage);
+  }
 
   if (eraSel) {
     const eraOrder = ['2018–2026', '2010–2017', '2000–2009'];
@@ -504,6 +587,18 @@ function initCasesExplorer(renderComparisonChart) {
   taxSel.innerHTML = `<option value="all">All Spending Categories</option>` +
     caseTaxonomies.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.label)}</option>`).join('');
 
+  function matchesLens(c) {
+    if (activeLens === 'all') return true;
+    if (activeLens === 'confirmed_fraud') return c.taxonomy_id === 'confirmed_fraud';
+    if (activeLens === 'billion_plus') return (c.amount_high_usd || 0) >= 1e9;
+    if (activeLens === 'recent_2025_2026') {
+      const tf = `${c.timeframe || ''} ${c.summary || ''}`;
+      return /2025|2026/.test(tf);
+    }
+    if (activeLens === 'with_recovery') return (c.recovered_usd || 0) > 0;
+    return true;
+  }
+
   function updateCasesView() {
     const era = eraSel?.value || 'all';
     const domain = domainSel.value;
@@ -513,6 +608,7 @@ function initCasesExplorer(renderComparisonChart) {
 
     const filtered = dataset.cases
       .filter((c) => {
+        if (!matchesLens(c)) return false;
         if (era !== 'all' && c.era !== era) return false;
         if (domain !== 'all' && c.domain !== domain) return false;
         if (taxId !== 'all' && c.taxonomy_id !== taxId) return false;
@@ -528,9 +624,24 @@ function initCasesExplorer(renderComparisonChart) {
 
     countEl.textContent = `Displaying ${filtered.length} of ${dataset.cases.length} audited cases (${scaleMode === 'log' ? 'Logarithmic' : 'Linear'} scale)${era !== 'all' ? ` · Era ${era}` : ''}${excludeSubsets ? ' · EDD inmate subset excluded' : ''}`;
 
-    renderComparisonChart(chartStage, filtered, taxonomyMap, {
+    const chartSlice =
+      chartLimit === 'all' || filtered.length <= chartLimit
+        ? filtered
+        : filtered.slice(0, chartLimit);
+
+    const capNote = document.getElementById('comparison-chart-cap-note');
+    if (capNote) {
+      capNote.textContent =
+        chartSlice.length < filtered.length
+          ? `Chart showing top ${chartSlice.length} of ${filtered.length} matching cases by upper dollar scale`
+          : `Chart showing all ${filtered.length} matching cases`;
+    }
+    const allChartBtn = chartCapBar?.querySelector('[data-chart-limit="all"]');
+    if (allChartBtn) allChartBtn.textContent = `All (${filtered.length})`;
+
+    renderComparisonChart(chartStage, chartSlice, taxonomyMap, {
       scaleMode,
-      onSelectCase: (item) => dossierDialog.openCase(item),
+      onSelectCase: (item) => dossierDialog.openCase(item, filtered),
     });
 
     if (filtered.length === 0) {
@@ -542,10 +653,7 @@ function initCasesExplorer(renderComparisonChart) {
       return;
     }
 
-    const needsToggle = filtered.length > CASES_AUTO_EXPAND_MAX;
-    const visibleCards = needsToggle && !showAllCases
-      ? filtered.slice(0, CASES_DEFAULT_LIMIT)
-      : filtered;
+    const visibleCards = filtered.slice(0, visibleCardLimit);
 
     cardsGrid.innerHTML = visibleCards.map((c) => {
       const tax = taxonomyMap.get(c.taxonomy_id);
@@ -574,32 +682,68 @@ function initCasesExplorer(renderComparisonChart) {
     }).join('');
 
     if (casesDisclosure) {
-      if (needsToggle) {
+      if (filtered.length > CASES_PAGE_SIZE) {
+        const remaining = Math.max(0, filtered.length - visibleCards.length);
         casesDisclosure.hidden = false;
         casesDisclosure.innerHTML = `
-          <button
-            type="button"
-            id="cases-show-all-btn"
-            class="btn-disclosure"
-            aria-expanded="${showAllCases ? 'true' : 'false'}"
-            aria-controls="case-cards-grid"
-          >
-            ${showAllCases
-              ? `Show fewer cases (top ${CASES_DEFAULT_LIMIT} of ${filtered.length})`
-              : `Show all ${filtered.length} matching cases`}
-          </button>
+          <span class="mono-meta">Showing ${visibleCards.length} of ${filtered.length} matching cases</span>
+          <div class="disclosure-btn-group">
+            ${remaining > 0 ? `<button type="button" id="cases-load-more-btn" class="btn-disclosure">Load ${Math.min(CASES_PAGE_SIZE, remaining)} More</button>` : ''}
+            <button
+              type="button"
+              id="cases-show-all-btn"
+              class="btn-disclosure btn-disclosure-subtle"
+              aria-expanded="${remaining === 0 ? 'true' : 'false'}"
+              aria-controls="case-cards-grid"
+            >
+              ${remaining === 0 ? `Collapse to Top ${CASES_PAGE_SIZE}` : `Show All ${filtered.length}`}
+            </button>
+          </div>
         `;
       } else {
         casesDisclosure.innerHTML = '';
         casesDisclosure.hidden = true;
       }
     }
+
+    // Store current filtered list for modal Prev/Next stepping
+    cardsGrid._filteredCases = filtered;
   }
 
+  const syncLensButtons = () => {
+    if (!lensBar) return;
+    for (const b of lensBar.querySelectorAll('[data-case-lens]')) {
+      const active = b.dataset.caseLens === activeLens;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    }
+  };
+
   const onFilterChange = () => {
-    showAllCases = false;
+    visibleCardLimit = CASES_PAGE_SIZE;
     updateCasesView();
   };
+
+  lensBar?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-case-lens]');
+    if (!btn) return;
+    activeLens = btn.dataset.caseLens;
+    syncLensButtons();
+    visibleCardLimit = CASES_PAGE_SIZE;
+    updateCasesView();
+  });
+
+  chartCapBar?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-chart-limit]');
+    if (!btn) return;
+    chartLimit = btn.dataset.chartLimit === 'all' ? 'all' : Number(btn.dataset.chartLimit);
+    for (const b of chartCapBar.querySelectorAll('[data-chart-limit]')) {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    }
+    updateCasesView();
+  });
 
   eraSel?.addEventListener('change', onFilterChange);
   domainSel.addEventListener('change', onFilterChange);
@@ -608,9 +752,16 @@ function initCasesExplorer(renderComparisonChart) {
   excludeSubsetsCb.addEventListener('change', onFilterChange);
 
   casesDisclosure?.addEventListener('click', (e) => {
-    if (!e.target.closest('#cases-show-all-btn')) return;
-    showAllCases = !showAllCases;
-    updateCasesView();
+    if (e.target.closest('#cases-load-more-btn')) {
+      visibleCardLimit += CASES_PAGE_SIZE;
+      updateCasesView();
+      return;
+    }
+    if (e.target.closest('#cases-show-all-btn')) {
+      const total = cardsGrid._filteredCases?.length || dataset.cases.length;
+      visibleCardLimit = visibleCardLimit >= total ? CASES_PAGE_SIZE : total;
+      updateCasesView();
+    }
   });
 
   scaleButtons.forEach((btn) => {
@@ -626,12 +777,14 @@ function initCasesExplorer(renderComparisonChart) {
   });
 
   resetBtn.addEventListener('click', () => {
+    activeLens = 'all';
+    syncLensButtons();
     if (eraSel) eraSel.value = 'all';
     domainSel.value = 'all';
     taxSel.value = 'all';
     searchInput.value = '';
     excludeSubsetsCb.checked = true;
-    showAllCases = false;
+    visibleCardLimit = CASES_PAGE_SIZE;
     updateCasesView();
   });
 
@@ -639,17 +792,19 @@ function initCasesExplorer(renderComparisonChart) {
     const btn = e.target.closest('[data-open-case-card]');
     if (!btn) return;
     const target = casesById.get(btn.dataset.openCaseCard);
-    if (target) dossierDialog.openCase(target);
+    if (target) dossierDialog.openCase(target, cardsGrid._filteredCases);
   });
 
   updateCasesView();
 
   return function applyTaxonomyFilter(taxId) {
+    activeLens = 'all';
+    syncLensButtons();
     if (eraSel) eraSel.value = 'all';
     domainSel.value = 'all';
     taxSel.value = taxId;
     searchInput.value = '';
-    showAllCases = false;
+    visibleCardLimit = CASES_PAGE_SIZE;
     updateCasesView();
   };
 }
@@ -977,22 +1132,26 @@ function runInitializer(label, fn, fallback = null) {
 
 runInitializer('theme toggle', () => initThemeToggle());
 
-const openCaseSafe = (caseOrId) => {
+const openCaseSafe = async (caseOrId, navList = null) => {
+  await ensureDatasetLoaded();
   const target = typeof caseOrId === 'string' ? casesById.get(caseOrId) : caseOrId;
-  if (target) dossierDialog.openCase(target);
+  if (target) dossierDialog.openCase(target, navList);
 };
 
-const openCorruptionSafe = (corrOrId) => {
+const openCorruptionSafe = async (corrOrId, navList = null) => {
+  await ensureDatasetLoaded();
   const target = typeof corrOrId === 'string' ? corruptionById.get(corrOrId) : corrOrId;
-  if (target) dossierDialog.openCorruptionCase(target);
+  if (target) dossierDialog.openCorruptionCase(target, navList);
 };
 
-const openEntitySafe = (entOrId) => {
+const openEntitySafe = async (entOrId) => {
+  await ensureDatasetLoaded();
   const target = typeof entOrId === 'string' ? entitiesById.get(entOrId) : entOrId;
   if (target) dossierDialog.openEntity(target);
 };
 
-const openOrg990Safe = (orgOrId) => {
+const openOrg990Safe = async (orgOrId) => {
+  await ensureDatasetLoaded();
   const target = typeof orgOrId === 'string' ? orgs990ById.get(orgOrId) : orgOrId;
   if (target) dossierDialog.openNonprofit990Dossier(target);
 };
@@ -1067,6 +1226,8 @@ const viewApis = {
 };
 
 async function mountView(viewId) {
+  await ensureDatasetLoaded();
+
   if (viewId === 'forensics') {
     const { initForensicLab } = await import('./components/forensicLab.js');
     viewApis.forensics = runInitializer(
@@ -1219,7 +1380,7 @@ function ensureViewMounted(viewId) {
   return p;
 }
 
-function applyDeepLinkQuery(viewId, query) {
+async function applyDeepLinkQuery(viewId, query) {
   if (!query || typeof query !== 'object') return;
 
   if (query.tab !== undefined) {
@@ -1231,12 +1392,13 @@ function applyDeepLinkQuery(viewId, query) {
   }
 
   if (query.case) {
-    openCaseSafe(query.case);
+    await openCaseSafe(query.case);
   } else if (query.corruption) {
-    openCorruptionSafe(query.corruption);
+    await openCorruptionSafe(query.corruption);
   } else if (query.entity) {
-    openEntitySafe(query.entity);
+    await openEntitySafe(query.entity);
   } else if (query.q) {
+    await ensureDatasetLoaded();
     window.setTimeout(() => {
       globalSearchApi?.open?.();
       const input = document.querySelector('#search-dialog input[type="search"], #search-dialog .search-input');
@@ -1251,7 +1413,7 @@ function applyDeepLinkQuery(viewId, query) {
 let router = null;
 let globalSearchApi = null;
 
-// Render Overview immediately (initial load only runs Overview + Global Search + Dossier Dialog)
+// Render Overview immediately from overview-lite.json (~9 KB)
 runInitializer('hero section', () =>
   renderHeroSection({
     navigateTo: (viewId, opts) => router?.navigate(viewId, opts),
@@ -1266,47 +1428,60 @@ runInitializer('hero section', () =>
   })
 );
 
-globalSearchApi = runInitializer('global search', () =>
-  initGlobalSearch(
-    document.getElementById('search-dialog'),
-    document.getElementById('global-search-trigger'),
-    dataset,
-    {
-      onOpenCase: openCaseSafe,
-      onOpenCorruption: openCorruptionSafe,
-      onOpenEntity: openEntitySafe,
-      onOpenOrg990: openOrg990Safe,
-      onSelectRegion: async (regionOrId) => {
-        const regionId = typeof regionOrId === 'string' ? regionOrId : regionOrId?.id;
-        await router.navigate('regions', { sectionId: 'regions' });
-        if (!regionId) return;
-        viewApis.regions?.selectRegion?.(regionId);
-      },
-      onJumpSection: async (sectionOrSelector, options = {}) => {
-        if (!sectionOrSelector) return;
-        const target = resolveSectionRoute(sectionOrSelector);
-        await router.navigate(target.viewId, { sectionId: target.sectionId });
+// Wire Global Search as soon as full dataset resolves (and prefetch in background immediately)
+onDatasetReadyCallbacks.push((loadedDataset) => {
+  globalSearchApi = runInitializer('global search', () =>
+    initGlobalSearch(
+      document.getElementById('search-dialog'),
+      document.getElementById('global-search-trigger'),
+      loadedDataset,
+      {
+        onOpenCase: openCaseSafe,
+        onOpenCorruption: openCorruptionSafe,
+        onOpenEntity: openEntitySafe,
+        onOpenOrg990: openOrg990Safe,
+        onSelectRegion: async (regionOrId) => {
+          const regionId = typeof regionOrId === 'string' ? regionOrId : regionOrId?.id;
+          await router.navigate('regions', { sectionId: 'regions' });
+          if (!regionId) return;
+          viewApis.regions?.selectRegion?.(regionId);
+        },
+        onJumpSection: async (sectionOrSelector, options = {}) => {
+          if (!sectionOrSelector) return;
+          const target = resolveSectionRoute(sectionOrSelector);
+          await router.navigate(target.viewId, { sectionId: target.sectionId });
 
-        if (typeof options.forensicTab === 'number') {
-          viewApis.forensics?.activateTab?.(options.forensicTab);
-        }
-        if (typeof options.politicsTab === 'number') {
-          viewApis.politics?.activateTab?.(options.politicsTab);
-        }
-        if (options.eventId) {
-          window.setTimeout(() => viewApis.regions?.focusEvent?.(options.eventId), 120);
-        }
-      },
-    }
-  )
-);
+          if (typeof options.forensicTab === 'number') {
+            viewApis.forensics?.activateTab?.(options.forensicTab);
+          }
+          if (typeof options.politicsTab === 'number') {
+            viewApis.politics?.activateTab?.(options.politicsTab);
+          }
+          if (options.eventId) {
+            window.setTimeout(() => viewApis.regions?.focusEvent?.(options.eventId), 120);
+          }
+        },
+      }
+    )
+  );
+});
+
+// If user clicks Search before background fetch completes, load & open seamlessly
+document.getElementById('global-search-trigger')?.addEventListener('click', async () => {
+  if (globalSearchApi) return;
+  await ensureDatasetLoaded();
+  globalSearchApi?.open?.();
+});
+
+// Start non-blocking background fetch of full dataset immediately after Overview paints
+ensureDatasetLoaded().catch(() => {});
 
 router = initRouter({
   routes: SPA_ROUTES,
   defaultView: 'overview',
   async onRouteChange({ viewId, query }) {
     await ensureViewMounted(viewId);
-    applyDeepLinkQuery(viewId, query);
+    await applyDeepLinkQuery(viewId, query);
   },
 });
 
