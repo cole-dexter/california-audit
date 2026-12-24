@@ -1,0 +1,1295 @@
+{
+  "new_cases": [
+    {
+      "id": "ca-scprs-sbdvbe-threshold-bunching-split-pos",
+      "title": "California State Procurement Threshold Bunching & Split Purchase Orders: 39x Cliff at $250K SB/DVBE Cap & CCHCS 16x $249,999 Same-Day Cluster (SCPRS Audit)",
+      "short_title": "SCPRS 39x $250K Threshold Bunching & Split POs",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "High — Systemic Statutory-Threshold Bunching & Split-PO Oversight Red Flag",
+      "agency": "California Department of General Services (DGS), Correctional Health Care Services (CCHCS), Caltrans, DSH, Military Department & EDD",
+      "amount_low_usd": 20283972,
+      "amount_high_usd": 60280084,
+      "amount_display": "$20.3M (170 Split-PO Clusters) – $60.3M (882 Right-Below-Cap POs)",
+      "amount_basis": "Low: exact combined dollar volume of 170 7-day same-agency/same-vendor split-PO clusters exceeding statutory caps ($20,283,972.39) across SB/DVBE Option ($12.42M), Informal Competitive ($6.84M), and Fair & Reasonable ($1.02M). High: exact dollar volume of 882 POs bunched immediately below statutory ceilings ($48.11M SB/DVBE $240K–$249,999.99 + $9.72M Informal $49K–$49,999.99 + $2.45M Fair & Reasonable $4.9K–$4,999.99 = $60,280,083.77). Statistical bunching is an empirical oversight red flag, not proof of criminal fraud.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "FY 2012–13 through FY 2014–15 (DGS SCPRS Open Data Portal extract, last updated Oct 2, 2026)",
+      "era": "2010–2017",
+      "region": "Statewide",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from existing DGS NCB >=$1M sole-source registry (2018–2026) and DVBE program audits; analyzes transaction-level SCPRS purchase orders (344,504 line items / 200,456 unique POs) across statutory competitive-bidding thresholds.",
+      "source_dossier": "research/wave10_procurement_anomalies.json",
+      "summary": "Programmatic forensic auditing of all 344,504 line items (200,456 unique Department×PO awards) in DGS's official SCPRS Purchase Order dataset reveals extreme statistical bunching immediately below California's statutory competitive-bidding ceilings. Under Government Code §14838.5 (SB/DVBE Option, capped at $249,999.99), PO counts drop by 39.00x across the $250,000 boundary (117 POs in $249,000–$249,999.99 vs. 3 in $250,000–$250,999.99; 32.20x in ±$5K; 19.40x in ±$10K), with 49 POs priced at exactly $249,999.00 and 17 at $249,999.99. At the $5,000 Fair & Reasonable no-bid cap, counts drop 5.23x (492 POs in $4,900–$4,999.99 vs. 94 in $5,000.01–$5,100), including 157 POs at $4,999.99 and 107 at $4,999.00; Informal Competitive awards drop 2.65x across the $50,000 cap (196 vs. 74). Same-agency/same-vendor 7-day clustering flags 170 split-PO clusters totaling $20,283,972.39, led by Correctional Health Care Services issuing 16 consecutive $249,999.00 SB/DVBE Option POs (12-00555 through 12-00570) on a single day (2/12/2015, purchase date 6/18/2013) to Pacific Coast Hearing Aid Service for $3,999,984.00.",
+      "where_money_went": "Top 7-day split-PO clusters exceeding statutory ceilings: (1) Correctional Health Care Services → Pacific Coast Hearing Aid Service (Supplier #1755485): 16 consecutive SB/DVBE Option POs (12-00555–12-00570) on 2/12/2015 at exactly $249,999.00 each = $3,999,984.00 for 'Hearing Aid Services and Devices'; (2) California Military Department → Pac-West General (#1114949): 4 sequential SB/DVBE Option POs (C0252, C0253, C0255, C0256) in 7 days at $219,600.00 each = $878,400.00 for 'Roof Replacement'; (3) Caltrans → alliance distributing (#39393): 3 same-day SB/DVBE Option POs on 9/7/2012 at $228,760.00 each = $686,280.00 for 'MULCH'; (4) EDD → SR Trucking & Moving Inc. (#24273): 2 same-day SB/DVBE Option POs (M389630, M389701) on 12/28/2012 at exactly $249,999.00 each = $499,998.00; (5) Dept. of State Hospitals → Brickley Environmental (#29864): 2 same-day SB/DVBE Option POs (15-30190, 15-30195) on 4/17/2015 = $493,830.00; (6) CAL FIRE → Executive Communication System (#1027072): 4 consecutive same-day Informal Competitive POs (CF130647–CF130650) on 2/25/2014 at $46,920.00 each = $187,680.00; (7) CHP → Aramark Uniform & Career Apparel LLC (#1738205): 5 same-day Fair & Reasonable POs on 10/29/2013 at $4,999.00–$4,999.99 = $24,998.96.",
+      "oversight_findings": [
+        "SB/DVBE Option ($250K statutory cap under Gov. Code §14838.5) exhibits a 39.00x volume cliff in ±$1,000 bins (117 vs. 3 POs) and 32.20x in ±$5,000 bins (161 vs. 5), concentrated at Caltrans (26 POs, $6.46M), Dept. of State Hospitals (25 POs, $6.23M), CCHCS (19 POs, $4.75M), and Cal EMA (14 POs, $3.50M).",
+        "CCHCS issued 16 consecutive POs (12-00555 through 12-00570) to Pacific Coast Hearing Aid Service, all priced at $249,999.00 ($1 below the SB/DVBE Option ceiling) with identical Purchase Date (6/18/2013) and Creation Date (2/12/2015), totaling $3,999,984.00—followed by a Formal Competitive award (13-00163) to the same vendor for $1,249,995.00 (5 × $249,999).",
+        "Fair & Reasonable (<$5,000 no-bid cap in FY 2012–15) exhibits a 5.23x cliff (492 vs. 94 POs in ±$100) with 264 POs at exactly $4,999.00 or $4,999.99, and 88 7-day split-PO clusters ($1.02M) where repeated same-vendor orders breached $5,000."
+      ],
+      "agency_response": "Under California State Contracting Manual (SCM) Vol. 2, order splitting to avoid competitive bidding or statutory approval thresholds is prohibited, though agencies may legitimately issue separate POs for distinct facilities, districts, or funding appropriations. Because SCPRS public data omits facility-level delivery sites on many records, statistical bunching and same-day clusters represent empirical audit red flags requiring contract-file verification rather than proof of unlawful splitting.",
+      "reforms_status": "Gap Persists. Although California transitioned procurement from eSCPRS (Bidsync) to FI$Cal/Cal eProcure after 2015, DGS has never published a post-2015 bulk SCPRS purchase-order CSV on data.ca.gov—leaving a decade-long bulk open-data blind spot for automated split-order screening.",
+      "sources": [
+        {
+          "title": "DGS SCPRS Purchase Order Data 2012–2015 (CSV, 344,504 Line Items)",
+          "publisher": "California Department of General Services (data.ca.gov)",
+          "date": "2026-10-02",
+          "report_id": "purchase-order-data-2012-2015",
+          "url": "https://publish.data.ca.gov/dataset/ae343670-f827-4bc8-9d44-2af937d60190/resource/bb82edc5-9c78-44e2-8947-68ece26197c5/download/purchase-order-data-2012-2015-.csv"
+        },
+        {
+          "title": "Purchase Order Data — California Open Data Portal Package",
+          "publisher": "California Department of General Services (data.ca.gov)",
+          "date": "2026-10-02",
+          "report_id": "purchase-order-data",
+          "url": "https://data.ca.gov/dataset/purchase-order-data"
+        }
+      ]
+    },
+    {
+      "id": "ca-cdiac-k12-school-bond-issuance-fee-extraction-2020-2026",
+      "title": "California K–12 School Bond Small-Tranche Issuance Fee Extraction: 161 GO Bonds Paying 5.0%–13.2% Upfront COI ($29.3M) & 99.7% Negotiated Advisor Concentration (CDIAC DebtWatch, 2020–2026)",
+      "short_title": "K–12 School Bond Issuance Fee Outliers (5%–13.2% COI)",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "High — Regressive Issuance-Cost Drain on Voter-Approved School & CFD Bonds",
+      "agency": "California K–12 School Districts, Mello-Roos CFDs & Municipal Advisory/Underwriting Firms (CDIAC DebtWatch)",
+      "amount_low_usd": 29264186,
+      "amount_high_usd": 742978274,
+      "amount_display": "$29.3M (161 High-Fee K–12 GO Bonds ≥5% COI) – $743.0M (All K–12 COI, 2020–2026)",
+      "amount_basis": "Low: exact upfront issuance costs ($29,264,186) paid on 161 California K–12 General Obligation bonds (≥$1M par, $429,436,756 par) with 5.0%–13.2% COI (weighted average 6.81%, 8.1x the K–12 statewide average). High: total K–12 issuance costs ($742,978,274) across 2,407 sold issues ($88.12B par, 2020–2026) in live CDIAC DebtWatch data. High issuance fees reflect structural small-tranche fixed-cost overhead and negotiated-sale concentration, not criminal fraud.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "January 2020 – December 2026 (Live CDIAC DebtWatch API)",
+      "era": "2018–2026",
+      "region": "Statewide",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from earlier Prop 39 pay-to-play cases (Sweetwater/Centinela) and 2000–2013 Poway CABs; analyzes live 2020–2026 CDIAC issuance-cost filings across 9,229 California public debt issues ($579.49B par, $4.654B total COI).",
+      "source_dossier": "research/wave10_procurement_anomalies.json",
+      "summary": "Live programmatic auditing of 12,443 sold California public debt issuances (2020–2026) from the State Treasurer's CDIAC DebtWatch API (9,229 issues with clean COI totaling $579.49B par and $4.654B in issuance costs) reveals a stark regressive fee tax on small and rural K–12 school districts. Across 2,407 K–12 school bond issues ($88.12B par, $743.0M COI), 161 General Obligation bond series ≥$1M ($429.4M par) paid 5.0% to 13.2% of principal ($29.26M combined, weighted average 6.81%) straight to underwriters, municipal advisors, bond counsel, and issuance expenses—over 8x the 0.84% K–12 statewide weighted average. In apples-to-apples $1M–$15M K–12 GO public sales, Isom Advisors (Division of Urban Futures, Inc.) advised 319 deals (99.7% negotiated) at a 3.32% median COI ($65,125 median FA fee, $65.21M total COI) and advised 11 of the 12 highest-COI% K–12 GO bonds in California (10.29%–12.92%), compared to 2.40% median COI ($35,562 median FA fee) at Fieldman Rolapp and 1.87% at Keygent LLC. Separately, Mello-Roos CFDs (706 issues, $9.25B par) paid $293.7M in COI—a 4.21% median COI, the highest of any California public issuer sector.",
+      "where_money_went": "Across all 2,407 K–12 bond issues (2020–2026): $284.4M to underwriters, $138.3M to bond/disclosure counsel, $127.9M to financial/municipal advisors, and $49.7M to credit enhancement. Extreme K–12 GO bond COI% outliers (≥$1M par): Los Olivos SD (2021-1044, $144,781 / 13.20% on $1.10M), Bridgeville Elementary (2020-0851, $155,071 / 12.92% on $1.20M), Heber Elementary (2024-0150, $188,345 / 12.56% on $1.50M in Mar 2024 AND 2025-0988, $208,500 / 10.43% on $2.00M in Jun 2025 = $396,845 combined), El Nido Elementary (2020-1118 & 2020-1123, two same-day $1.70M GO bonds on 7/15/2020 each charged $200,925 / 11.82% = $401,850 combined, incl. $130,000 FA fees), Orange Center SD (2025-1139, $115,000 / 11.50% on $1.00M), San Lucas Union Elementary (2023-0895, $217,968 / 10.90% on $2.00M), and Brawley Union HSD (2026-0327, May 2026, $262,351 / 5.25% on $5.00M—including a $109,571 financial advisor fee alone, 2.19% of par).",
+      "oversight_findings": [
+        "205 California K–12 debt issues ≥$1M ($573.3M par) paid ≥5.0% COI ($38.83M combined), including 161 pure General Obligation school construction bonds ($429.4M par, $29.26M COI).",
+        "In $5M–$15M K–12 public bond sales, 90.5% (555 of 613) were sold via negotiated sale rather than competitive bid, carrying a +46 bps (+27%) higher median COI (2.181% vs. 1.718%).",
+        "In apples-to-apples $1M–$15M K–12 GO public sales, Isom Advisors (Urban Futures) advised 319 deals (99.7% negotiated) with a 3.32% median COI and $65,125 median FA fee—including 11 of California's 12 highest-COI% K–12 GO bonds—while Fieldman Rolapp (63 deals, 73.0% negotiated) posted 2.40% median COI and $35,562 median FA fee.",
+        "Statewide, CDIAC DebtWatch filings also contain unvalidated data-entry outliers (e.g., SF PUC 2026-0127 reporting an $80,000,000 FA fee on a $26.69M bond), underscoring automated validation gaps in public debt transparency."
+      ],
+      "agency_response": "Municipal advisors and school districts note that fixed legal, rating, disclosure, and election-compliance costs represent a larger percentage of principal on small $1M–$5M rural school bond series constrained by assessed-valuation tax-rate caps under Prop 39 (Ed. Code §15268–15270), and that negotiated sales are commonly used for smaller or lower-rated rural credits.",
+      "reforms_status": "Unaddressed. California caps Prop 39 bond tax rates and requires CDIAC cost-of-issuance reporting under SB 1029 (2016), but imposes no statutory cap on total COI% or municipal advisor fees as a share of bond proceeds, nor mandatory pooling for small rural school districts.",
+      "sources": [
+        {
+          "title": "California State Treasurer CDIAC DebtWatch Live Issuance API (2020–2026, 12,443 Sold Issues)",
+          "publisher": "California Debt and Investment Advisory Commission (CDIAC)",
+          "date": "2026-12-24",
+          "report_id": "debtwatch-issues-2020-2026",
+          "url": "https://debtwatch.treasurer.ca.gov/"
+        },
+        {
+          "title": "CDIAC DebtWatch Issue Search REST Endpoint",
+          "publisher": "California State Treasurer's Office",
+          "date": "2026-12-24",
+          "report_id": "debtwatch-api-issues",
+          "url": "https://debtwatch.treasurer.ca.gov/api/dataset/issues/search"
+        }
+      ]
+    },
+    {
+      "id": "ca-cdiac-post-ab182-cabs-and-acta-fee-outliers-2020-2026",
+      "title": "Post-AB 182 Capital Appreciation Bond Persistence ($10.99B / 213 Issues, $2.81B K–12) & Alameda Corridor Transportation Authority $48.1M Issuance-Cost Outliers (CDIAC DebtWatch, 2020–2026)",
+      "short_title": "Post-AB 182 CABs ($11.0B) & ACTA $48.1M COI",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "severity_label": "High — High-Cost Back-Loaded Debt Persistence & Multi-Million Issuance Fees",
+      "agency": "Alameda Corridor Transportation Authority (ACTA), Colton Joint USD, Chino Valley USD, Chaffey Joint Union HSD & Statewide CAB Issuers",
+      "amount_low_usd": 48103433,
+      "amount_high_usd": 155870858,
+      "amount_display": "$48.1M (ACTA 3 CAB Deals COI) – $155.9M (213 Statewide CABs COI on $10.99B Par)",
+      "amount_basis": "Low: exact total issuance costs ($48,103,433) paid by Alameda Corridor Transportation Authority across 3 JP Morgan-underwritten CAB restructurings (2022–2026, $1.163B par), including $31.23M credit enhancement and $6.51M underwriter fees. High: total issuance costs ($155,870,858) across all 213 California CAB issues ($10.99B par, 2020–2026), including 146 K–12 school CABs ($2.81B par). Lawful debt structuring under AB 182; not criminal fraud.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "January 2020 – December 2026 (Live CDIAC DebtWatch API)",
+      "era": "2018–2026",
+      "region": "Southern California",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Extends historical Poway USD pre-2013 CAB coverage with live 2020–2026 CDIAC DebtWatch tracking showing $10.99B in post-AB 182 CABs and ACTA's $48.1M issuance-cost outliers.",
+      "source_dossier": "research/wave10_procurement_anomalies.json",
+      "summary": "More than a decade after the Poway USD Capital Appreciation Bond (CAB) scandal prompted California's AB 182 (2013) restrictions, live 2020–2026 CDIAC DebtWatch filings show 213 California public debt issues totaling $10.990 billion in initial principal ($155.87M in upfront issuance costs) still contained Capital Appreciation Bonds. Among them are 146 K–12 school district CAB issues totaling $2.810 billion ($40.80M COI), led by Colton Joint USD ($151.06M, Nov 2025), Chino Valley USD ($140.50M in 2022 + $100.00M in 2024 = $240.50M), Chaffey Joint Union HSD ($100.00M in 2023 + $75.00M in 2024 = $175.00M), and Sanger USD ($96.79M, Aug 2026). Meanwhile, the Alameda Corridor Transportation Authority (ACTA) executed three consecutive JP Morgan-underwritten CAB restructurings totaling $1.163 billion par (2022-1095, 2023-1566, 2026-1210) that incurred $48.10 million in issuance costs—including 7.27% ($15.71M on $216.23M par) in January 2024 and 4.06% ($29.70M on $730.94M par) in July 2022, driven by $31.23M in credit enhancement fees and $6.51M in underwriter compensation at 5.52%–6.31% TIC.",
+      "where_money_went": "ACTA 3-deal CAB issuance costs ($48.10M total on $1.163B par): 2022-1095 (7/14/2022, $730.94M par, 5.521% TIC) paid $29,695,011 COI (4.06%: $19.20M credit enhancement, $3.55M JP Morgan underwriter fees, $6.59M other issuance expenses); 2023-1566 (1/23/2024, $216.23M par, 6.159% TIC) paid $15,711,459 COI (7.27%: $12.03M credit enhancement, $1.85M JP Morgan underwriter fees, $1.83M other expenses); 2026-1210 (9/30/2026, $216.07M par, 6.312% TIC) paid $2,696,963 COI (1.25%: $1.10M JP Morgan underwriter fees, $830K bond counsel, $380K FA). Largest 2020–2026 K–12 CAB issuers: Chino Valley USD ($240.5M, Stifel/Keygent), Chaffey Joint Union HSD ($175.0M, Piper Sandler/KeyAnalytics), Colton Joint USD ($151.1M, Stifel/Columbia Capital), Sanger USD ($96.8M, Stifel/Keygent), Rialto USD ($80.0M, Piper Sandler/KeyAnalytics).",
+      "oversight_findings": [
+        "ACTA's 2023-1566 ($15.71M COI / 7.27% of par) and 2022-1095 ($29.70M COI / 4.06% of par) represent among the largest single-deal non-conduit issuance-cost outlays in California public finance during 2020–2026, reflecting recurring debt-service deferral and bond-insurance costs on the Ports of LA/Long Beach rail corridor.",
+        "Despite AB 182's 4-to-1 repayment-ratio cap and 25-year maturity ceiling for school CABs, 146 K–12 school district issues ($2.81B par) still used CAB components in 2020–2026—heavily concentrated in Inland Empire and Central Valley growth districts underwritten by Stifel Nicolaus and Piper Sandler.",
+        "JP Morgan Securities LLC underwrote all three ACTA CAB restructurings ($6.51M combined underwriter fees across $1.163B par)."
+      ],
+      "agency_response": "ACTA and K–12 issuers state that CAB structures comply with AB 182 statutory caps (for K–12) or revenue-bond covenants (for ACTA), and that bond insurance/credit enhancement is purchased when projected interest-rate savings exceed upfront insurance premiums.",
+      "reforms_status": "Partial. AB 182 (2013) curbed the worst pre-2013 40-year, 10x-repayment school CABs, but CABs remain widely used ($10.99B statewide in 2020–2026) and non-school transportation/JPA authorities like ACTA face no AB 182 maturity or repayment-ratio limits.",
+      "sources": [
+        {
+          "title": "California State Treasurer CDIAC DebtWatch Live Issuance API (2020–2026 CABs & ACTA Filings)",
+          "publisher": "California Debt and Investment Advisory Commission (CDIAC)",
+          "date": "2026-12-24",
+          "report_id": "debtwatch-cabs-2020-2026",
+          "url": "https://debtwatch.treasurer.ca.gov/"
+        },
+        {
+          "title": "CDIAC DebtWatch Issue Search REST Endpoint (ACTA 2022-1095, 2023-1566, 2026-1210)",
+          "publisher": "California State Treasurer's Office",
+          "date": "2026-12-24",
+          "report_id": "debtwatch-acta-2022-2026",
+          "url": "https://debtwatch.treasurer.ca.gov/api/dataset/issues/search"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [],
+  "new_entities": [
+    {
+      "id": "ent-pacific-coast-hearing-aid-service",
+      "name": "Pacific Coast Hearing Aid Service (DGS Supplier #1755485)",
+      "type": "Vendor / Contractor",
+      "role": "Certified California Small Business / Microbusiness vendor supplying hearing aid services and devices to Correctional Health Care Services",
+      "exposure_spend_note": "Received $5.258M across 27 SCPRS POs (FY 2012–15), including 16 consecutive same-day SB/DVBE Option POs (12-00555–12-00570) priced at exactly $249,999.00 each ($3,999,984.00 total) on 2/12/2015 ($1 below the $250K statutory cap).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-scprs-sbdvbe-threshold-bunching-split-pos"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-isom-advisors-urban-futures",
+      "name": "Isom Advisors (A Division of Urban Futures, Inc.)",
+      "type": "Financial / Municipal Advisor",
+      "role": "Dominant California K–12 school district municipal advisory firm structuring General Obligation bonds and Certificates of Participation",
+      "exposure_spend_note": "Advised 319 K–12 GO public bond sales ($1M–$15M tier, 2020–2026; 99.7% negotiated) with 3.32% median COI ($65,125 median FA fee; $65.21M total COI), including 11 of California's 12 highest-COI% K–12 GO bonds (10.29%–12.92% COI) and Brawley Union HSD's $109,571 FA fee on a $5.0M GO bond (May 2026).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-cdiac-k12-school-bond-issuance-fee-extraction-2020-2026"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-alameda-corridor-transportation-authority",
+      "name": "Alameda Corridor Transportation Authority (ACTA)",
+      "type": "Public Agency",
+      "role": "Joint powers authority operating the 20-mile freight rail expressway linking the Ports of Los Angeles and Long Beach to transcontinental rail yards",
+      "exposure_spend_note": "Issued $1.163B in 3 JP Morgan-underwritten Capital Appreciation Bond restructurings (2022–2026) incurring $48.10M in total issuance costs (4.06% in 2022, 7.27% in 2024, 1.25% in 2026), including $31.23M in credit enhancement fees.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-cdiac-post-ab182-cabs-and-acta-fee-outliers-2020-2026"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-cdiac-debtwatch",
+      "name": "California Debt and Investment Advisory Commission (CDIAC / DebtWatch)",
+      "type": "Public Agency",
+      "role": "State Treasurer's Office public-debt clearinghouse tracking all state and local bond issuances, costs of issuance, and annual debt transparency reports",
+      "exposure_spend_note": "Live DebtWatch API recorded 12,443 sold California public debt issues in 2020–2026 (9,229 with clean COI totaling $579.49B par and $4.654B in issuance costs).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-cdiac-k12-school-bond-issuance-fee-extraction-2020-2026",
+        "ca-cdiac-post-ab182-cabs-and-acta-fee-outliers-2020-2026"
+      ],
+      "corruption_ids": []
+    }
+  ],
+  "new_timeline_events": [
+    {
+      "id": "tl-2015-02-12-cchcs-16x-249999-split-pos",
+      "date": "2015-02-12",
+      "year": 2015,
+      "track": "waste",
+      "title": "CCHCS Logs 16 Consecutive $249,999 SB/DVBE Option POs ($4.00M) on One Day",
+      "amount_display": "$4.00M (16 × $249,999.00 POs)",
+      "summary": "Correctional Health Care Services enters 16 consecutive SCPRS purchase orders (12-00555 through 12-00570) to Pacific Coast Hearing Aid Service, each priced exactly $1 below California's $250,000 SB/DVBE Option statutory cap—the single largest split-PO cluster in DGS's 200,456-PO registry.",
+      "linked_case_ids": [
+        "ca-scprs-sbdvbe-threshold-bunching-split-pos"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://publish.data.ca.gov/dataset/ae343670-f827-4bc8-9d44-2af937d60190/resource/bb82edc5-9c78-44e2-8947-68ece26197c5/download/purchase-order-data-2012-2015-.csv",
+      "source_label": "CA DGS SCPRS Purchase Order Open Data CSV (data.ca.gov)"
+    },
+    {
+      "id": "tl-2024-01-23-acta-7-27pct-cab-coi",
+      "date": "2024-01-23",
+      "year": 2024,
+      "track": "waste",
+      "title": "Alameda Corridor Transportation Authority Pays $15.71M (7.27%) Issuance Cost on $216M CAB Restructuring",
+      "amount_display": "$15.71M COI (7.27% of $216.2M par; $48.1M across 3 deals)",
+      "summary": "ACTA closes CDIAC 2023-1566 (JP Morgan underwriter, 6.159% TIC) with $15.71M in issuance costs ($12.03M credit enhancement + $1.85M underwriter fees), following its $29.70M (4.06%) July 2022 CAB deal and ahead of a $2.70M September 2026 CAB restructuring.",
+      "linked_case_ids": [
+        "ca-cdiac-post-ab182-cabs-and-acta-fee-outliers-2020-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://debtwatch.treasurer.ca.gov/",
+      "source_label": "CA State Treasurer CDIAC DebtWatch Live API (2023-1566)"
+    },
+    {
+      "id": "tl-2026-05-21-brawley-uhsd-5-25pct-go-coi",
+      "date": "2026-05-21",
+      "year": 2026,
+      "track": "waste",
+      "title": "Brawley Union HSD Pays $262K (5.25%) COI—Including $109.6K FA Fee—on $5.0M School GO Bond",
+      "amount_display": "$262,351 COI (5.25% of $5.0M par)",
+      "summary": "CDIAC 2026-0327 exemplifies California's regressive small-district school bond fee structure: 161 K–12 GO bonds ≥$1M (2020–2026) paid 5.0%–13.2% upfront COI ($29.26M combined), with 11 of the top 12 advised by Isom Advisors.",
+      "linked_case_ids": [
+        "ca-cdiac-k12-school-bond-issuance-fee-extraction-2020-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://debtwatch.treasurer.ca.gov/",
+      "source_label": "CA State Treasurer CDIAC DebtWatch Live API (2026-0327)"
+    }
+  ],
+  "new_forensic_discoveries": [
+    {
+      "id": "fd-scprs-39x-sbdvbe-threshold-cliff",
+      "module": "payroll_it",
+      "kicker": "Live DGS SCPRS Open-Data Forensics • 200,456 Purchase Orders",
+      "stat_display": "39.00x Cliff at $250K Cap • 16× $249,999 Same-Day CCHCS Split ($4.00M)",
+      "title": "California State POs Exhibit a 39x Cliff Below the $250K SB/DVBE Statutory Cap—Including 16 Consecutive $249,999 Same-Day Orders",
+      "summary": "Algorithmic bunching analysis of all 344,504 rows (200,456 unique POs) in DGS's official SCPRS open-data CSV uncovers a massive 39.00x discontinuity at California's $250,000 SB/DVBE Option statutory ceiling (117 POs in $249K–$249,999.99 vs. 3 in $250K–$250,999.99; 32.20x in ±$5K), with 49 POs priced at exactly $249,999.00 and 17 at $249,999.99. Fair & Reasonable (<$5K) drops 5.23x (492 vs. 94; 264 POs at $4,999.00/$4,999.99) and Informal Competitive (<$50K) drops 2.65x (196 vs. 74). 7-day same-agency/same-vendor clustering flags 170 split-PO clusters ($20.28M), topped by CCHCS's 16 consecutive $249,999.00 POs (12-00555–12-00570) on 2/12/2015 to Pacific Coast Hearing Aid Service ($4.00M).",
+      "ethics_tag": "Statistical Procurement Oversight Red Flag — Not Proof of Criminal Fraud",
+      "source_url": "https://publish.data.ca.gov/dataset/ae343670-f827-4bc8-9d44-2af937d60190/resource/bb82edc5-9c78-44e2-8947-68ece26197c5/download/purchase-order-data-2012-2015-.csv",
+      "source_label": "CA DGS SCPRS Purchase Order Open Data CSV (Updated Oct 2026)"
+    },
+    {
+      "id": "fd-cdiac-k12-bond-fee-extraction-2020-2026",
+      "module": "hidden_blindspots",
+      "kicker": "Live CDIAC DebtWatch API Forensics • 2020–2026 (9,229 Sold Bonds)",
+      "stat_display": "161 K–12 GO Bonds ≥5% COI ($29.3M) • 3.32% vs. 1.87% Advisor Gap",
+      "title": "161 California K–12 School GO Bonds Paid 5.0%–13.2% Upfront Issuance Fees—With 11 of Top 12 Advised by One Firm (99.7% Negotiated)",
+      "summary": "Live querying of all 12,443 sold 2020–2026 California bonds from the State Treasurer's CDIAC DebtWatch API ($579.49B par, $4.654B total COI) reveals that 161 K–12 General Obligation school bonds ≥$1M ($429.4M par) paid 5.0%–13.2% of proceeds ($29.26M) in upfront issuance costs—8.1x the K–12 average. On apples-to-apples $1M–$15M K–12 GO public sales, Isom Advisors (Urban Futures) structured 319 deals (99.7% negotiated) at a 3.32% median COI ($65,125 median FA fee) and advised 11 of the top 12 highest-COI% K–12 GO bonds (up to 12.92% at Bridgeville Elementary, 12.56% & 10.43% at Heber Elementary, 11.82%×2 same-day at El Nido Elementary, and a $109,571 FA fee on Brawley Union HSD's $5M May 2026 GO bond), versus 2.40% median COI ($35,562 FA fee) at Fieldman Rolapp and 1.87% at Keygent LLC.",
+      "ethics_tag": "Public Finance Fee & Market-Structure Audit — Lawful Negotiated Bond Sales",
+      "source_url": "https://debtwatch.treasurer.ca.gov/",
+      "source_label": "CA State Treasurer CDIAC DebtWatch Live API (Dec 2026)"
+    },
+    {
+      "id": "fd-cdiac-post-ab182-cabs-and-acta-48m-coi",
+      "module": "longitudinal_26yr",
+      "kicker": "Live CDIAC DebtWatch API Forensics • Post-AB 182 CAB Tracking (2020–2026)",
+      "stat_display": "$10.99B in Post-AB 182 CABs (213 Issues) • ACTA $48.1M COI (Up to 7.27%)",
+      "title": "Post-AB 182 Capital Appreciation Bonds Still Topped $10.99B (2020–2026)—Led by $2.81B in K–12 CABs & ACTA's $48.1M Issuance-Cost Outliers",
+      "summary": "Despite California's 2013 AB 182 crackdown on Poway-style Capital Appreciation Bonds, live CDIAC DebtWatch data shows 213 California CAB issues totaling $10.990B par ($155.87M COI) were sold in 2020–2026—including 146 K–12 school district CABs ($2.810B par; led by Chino Valley USD $240.5M, Chaffey Joint Union HSD $175.0M, Colton Joint USD $151.1M, Sanger USD $96.8M). Meanwhile, Alameda Corridor Transportation Authority paid $48.10M in issuance costs across 3 JP Morgan-underwritten CAB restructurings ($1.163B par, 2022–2026), peaking at 7.27% ($15.71M on $216.23M par) in Jan 2024 and 4.06% ($29.70M on $730.94M par) in Jul 2022.",
+      "ethics_tag": "Public Debt Structuring & Cost-of-Issuance Audit — Not Fraud",
+      "source_url": "https://debtwatch.treasurer.ca.gov/",
+      "source_label": "CA State Treasurer CDIAC DebtWatch Live API (2020–2026)"
+    }
+  ],
+  "reproducible_data": {
+    "generated_at_utc": "2026-12-24T00:57:25Z",
+    "scprs_threshold_bunching_audit": {
+      "source_url": "https://publish.data.ca.gov/dataset/ae343670-f827-4bc8-9d44-2af937d60190/resource/bb82edc5-9c78-44e2-8947-68ece26197c5/download/purchase-order-data-2012-2015-.csv",
+      "total_line_items": 344504,
+      "unique_dept_po_awards": 200456,
+      "statutory_threshold_cliffs": {
+        "sbdvbe_250k_1k_window": {
+          "method": "SB/DVBE Option",
+          "below_range": "$249,000.00-$249,999.99",
+          "above_range": "$250,000.00-$250,999.99",
+          "below_count": 117,
+          "above_count": 3,
+          "ratio": 39.0,
+          "below_total_usd": 29230399.11,
+          "above_total_usd": 750824.52
+        },
+        "sbdvbe_250k_5k_window": {
+          "method": "SB/DVBE Option",
+          "below_range": "$245,000.00-$249,999.99",
+          "above_range": "$250,000.00-$254,999.99",
+          "below_count": 161,
+          "above_count": 5,
+          "ratio": 32.2,
+          "below_total_usd": 40098189.29,
+          "above_total_usd": 1256366.74
+        },
+        "sbdvbe_250k_10k_window": {
+          "method": "SB/DVBE Option",
+          "below_range": "$240,000.00-$249,999.99",
+          "above_range": "$250,000.00-$259,999.99",
+          "below_count": 194,
+          "above_count": 10,
+          "ratio": 19.4,
+          "below_total_usd": 48109393.64,
+          "above_total_usd": 2544992.46
+        },
+        "sbdvbe_250k_50k_window": {
+          "method": "SB/DVBE Option",
+          "below_range": "$200,000.00-$249,999.99",
+          "above_range": "$250,000.00-$299,999.99",
+          "below_count": 498,
+          "above_count": 40,
+          "ratio": 12.45,
+          "below_total_usd": 115452417.28,
+          "above_total_usd": 10695442.69
+        },
+        "informal_50k_1k_window": {
+          "method": "Informal Competitive",
+          "below_range": "$49,000.00-$49,999.99",
+          "above_range": "$50,000.00-$50,999.99",
+          "below_count": 196,
+          "above_count": 74,
+          "ratio": 2.65,
+          "below_total_usd": 9720042.05,
+          "above_total_usd": 3727684.85
+        },
+        "informal_50k_5k_window": {
+          "method": "Informal Competitive",
+          "below_range": "$45,000.00-$49,999.99",
+          "above_range": "$50,000.00-$54,999.99",
+          "below_count": 682,
+          "above_count": 294,
+          "ratio": 2.32,
+          "below_total_usd": 32484283.2,
+          "above_total_usd": 15429134.03
+        },
+        "fair_reasonable_5k_100_window": {
+          "method": "Fair and Reasonable",
+          "below_range": "$4,900.00-$4,999.99",
+          "above_range": "$5,000.00-$5,099.99",
+          "below_count": 492,
+          "above_count": 94,
+          "ratio": 5.23,
+          "below_total_usd": 2450648.08,
+          "above_total_usd": 474882.51
+        },
+        "fair_reasonable_5k_500_window": {
+          "method": "Fair and Reasonable",
+          "below_range": "$4,500.00-$4,999.99",
+          "above_range": "$5,000.00-$5,499.99",
+          "below_count": 934,
+          "above_count": 403,
+          "ratio": 2.32,
+          "below_total_usd": 4528032.59,
+          "above_total_usd": 2113902.01
+        }
+      },
+      "exact_boundary_spikes": {
+        "sbdvbe_exact_249999_00": 49,
+        "sbdvbe_exact_249999_99": 17,
+        "fair_reasonable_exact_4999_99": 157,
+        "fair_reasonable_exact_4999_00": 107
+      },
+      "sbdvbe_200k_300k_histogram": [
+        {
+          "bucket": "$200,000-$209,999.99",
+          "po_count": 47
+        },
+        {
+          "bucket": "$210,000-$219,999.99",
+          "po_count": 76
+        },
+        {
+          "bucket": "$220,000-$229,999.99",
+          "po_count": 127
+        },
+        {
+          "bucket": "$230,000-$239,999.99",
+          "po_count": 54
+        },
+        {
+          "bucket": "$240,000-$249,999.99",
+          "po_count": 194
+        },
+        {
+          "bucket": "$250,000-$259,999.99",
+          "po_count": 10
+        },
+        {
+          "bucket": "$260,000-$269,999.99",
+          "po_count": 20
+        },
+        {
+          "bucket": "$270,000-$279,999.99",
+          "po_count": 6
+        },
+        {
+          "bucket": "$280,000-$289,999.99",
+          "po_count": 3
+        },
+        {
+          "bucket": "$290,000-$299,999.99",
+          "po_count": 1
+        }
+      ],
+      "top_sbdvbe_agencies_245k_250k": [
+        {
+          "agency": "Transportation, Department of",
+          "below_245k_250k_count": 26,
+          "below_total_usd": 6464327.15,
+          "above_250k_255k_count": 1
+        },
+        {
+          "agency": "State Hospitals, Department of",
+          "below_245k_250k_count": 25,
+          "below_total_usd": 6234795.04,
+          "above_250k_255k_count": 0
+        },
+        {
+          "agency": "Correctional Health Care Services",
+          "below_245k_250k_count": 19,
+          "below_total_usd": 4749355.99,
+          "above_250k_255k_count": 0
+        },
+        {
+          "agency": "California Emergency Management Agency",
+          "below_245k_250k_count": 14,
+          "below_total_usd": 3499387.0,
+          "above_250k_255k_count": 0
+        },
+        {
+          "agency": "California Department of Technology",
+          "below_245k_250k_count": 9,
+          "below_total_usd": 2232982.74,
+          "above_250k_255k_count": 0
+        },
+        {
+          "agency": "Employment Development Department",
+          "below_245k_250k_count": 6,
+          "below_total_usd": 1499905.98,
+          "above_250k_255k_count": 1
+        },
+        {
+          "agency": "Health Care Services, Department of",
+          "below_245k_250k_count": 5,
+          "below_total_usd": 1238423.64,
+          "above_250k_255k_count": 0
+        },
+        {
+          "agency": "General Services, Department of",
+          "below_245k_250k_count": 5,
+          "below_total_usd": 1244935.15,
+          "above_250k_255k_count": 0
+        },
+        {
+          "agency": "Water Resources, Department of",
+          "below_245k_250k_count": 5,
+          "below_total_usd": 1247528.98,
+          "above_250k_255k_count": 0
+        },
+        {
+          "agency": "Highway Patrol, California",
+          "below_245k_250k_count": 4,
+          "below_total_usd": 991782.05,
+          "above_250k_255k_count": 0
+        }
+      ],
+      "split_po_7day_summary": {
+        "total_clusters": 170,
+        "total_combined_usd": 20283972.39,
+        "sbdvbe_clusters": 18,
+        "sbdvbe_combined_usd": 12424471.45,
+        "informal_clusters": 64,
+        "informal_combined_usd": 6839142.15,
+        "fair_reasonable_clusters": 88,
+        "fair_reasonable_combined_usd": 1020358.79
+      },
+      "top_sbdvbe_split_clusters": [
+        {
+          "department": "Correctional Health Care Services",
+          "supplier_name": "Pacific Coast Hearing Aid Service",
+          "supplier_code": "1755485",
+          "po_count": 16,
+          "combined_usd": 3999984.0,
+          "start_date": "2/12/2015",
+          "end_date": "2/12/2015",
+          "item_sample": "Hearing Aid Services and Devices",
+          "po_numbers": [
+            "12-00555",
+            "12-00556",
+            "12-00557",
+            "12-00558",
+            "12-00559",
+            "12-00560",
+            "12-00561",
+            "12-00562",
+            "12-00563",
+            "12-00564",
+            "12-00565",
+            "12-00566",
+            "12-00567",
+            "12-00568",
+            "12-00569",
+            "12-00570"
+          ],
+          "individual_amounts_usd": [
+            249999.0,
+            249999.0,
+            249999.0,
+            249999.0,
+            249999.0,
+            249999.0,
+            249999.0,
+            249999.0,
+            249999.0,
+            249999.0,
+            249999.0,
+            249999.0,
+            249999.0,
+            249999.0,
+            249999.0,
+            249999.0
+          ]
+        },
+        {
+          "department": "Military Department",
+          "supplier_name": "Pac-West General",
+          "supplier_code": "1114949",
+          "po_count": 4,
+          "combined_usd": 878400.0,
+          "start_date": "10/29/2013",
+          "end_date": "11/5/2013",
+          "item_sample": "Roof Replacement",
+          "po_numbers": [
+            "C0255",
+            "C0253",
+            "C0252",
+            "C0256"
+          ],
+          "individual_amounts_usd": [
+            219600.0,
+            219600.0,
+            219600.0,
+            219600.0
+          ]
+        },
+        {
+          "department": "Transportation, Department of",
+          "supplier_name": "alliance distributing",
+          "supplier_code": "39393",
+          "po_count": 3,
+          "combined_usd": 686280.0,
+          "start_date": "9/7/2012",
+          "end_date": "9/7/2012",
+          "item_sample": "MULCH",
+          "po_numbers": [
+            "PO-2660-071300000064",
+            "PO-2660-071300000066",
+            "PO-2660-071300000067"
+          ],
+          "individual_amounts_usd": [
+            228760.0,
+            228760.0,
+            228760.0
+          ]
+        },
+        {
+          "department": "Employment Development Department",
+          "supplier_name": "SR Trucking & Moving Inc.",
+          "supplier_code": "24273",
+          "po_count": 2,
+          "combined_usd": 499998.0,
+          "start_date": "12/28/2012",
+          "end_date": "12/28/2012",
+          "item_sample": "Moving",
+          "po_numbers": [
+            "M389630",
+            "M389701"
+          ],
+          "individual_amounts_usd": [
+            249999.0,
+            249999.0
+          ]
+        },
+        {
+          "department": "State Hospitals, Department of",
+          "supplier_name": "BRICKLEY ENVIRONMENTAL",
+          "supplier_code": "29864",
+          "po_count": 2,
+          "combined_usd": 493830.0,
+          "start_date": "4/17/2015",
+          "end_date": "4/17/2015",
+          "item_sample": "lead paint removal",
+          "po_numbers": [
+            "15-30190",
+            "15-30195"
+          ],
+          "individual_amounts_usd": [
+            245445.0,
+            248385.0
+          ]
+        },
+        {
+          "department": "Transportation, Department of",
+          "supplier_name": "Blue Angel Agility LLC",
+          "supplier_code": "1450540",
+          "po_count": 2,
+          "combined_usd": 488721.5,
+          "start_date": "12/6/2012",
+          "end_date": "12/12/2012",
+          "item_sample": "ASPHALT DELIVERED /PLANT OPENING FEES",
+          "po_numbers": [
+            "PO-2660-041300000159",
+            "PO-2660-041300000166"
+          ],
+          "individual_amounts_usd": [
+            249937.5,
+            238784.0
+          ]
+        },
+        {
+          "department": "Transportation, Department of",
+          "supplier_name": "L. A. THOMPSON CONSTRUCTION INC.",
+          "supplier_code": "18136",
+          "po_count": 2,
+          "combined_usd": 463002.0,
+          "start_date": "3/21/2013",
+          "end_date": "3/27/2013",
+          "item_sample": "asphalt",
+          "po_numbers": [
+            "71300000384",
+            "71300000403"
+          ],
+          "individual_amounts_usd": [
+            231501.0,
+            231501.0
+          ]
+        },
+        {
+          "department": "Corrections and Rehabilitation, Department of",
+          "supplier_name": "Secure Detention Products",
+          "supplier_code": "45018",
+          "po_count": 2,
+          "combined_usd": 462830.57,
+          "start_date": "6/26/2015",
+          "end_date": "6/29/2015",
+          "item_sample": "Plumbing Supplies - for voc. program",
+          "po_numbers": [
+            "4500289765",
+            "4500288289"
+          ],
+          "individual_amounts_usd": [
+            218325.57,
+            244505.0
+          ]
+        }
+      ],
+      "top_informal_split_clusters": [
+        {
+          "department": "Highway Patrol, California",
+          "supplier_name": "Servi-Tech Controls, Inc.",
+          "supplier_code": "32233",
+          "po_count": 6,
+          "combined_usd": 264558.0,
+          "start_date": "3/29/2013",
+          "end_date": "3/29/2013",
+          "item_sample": "HVAC Maintenance and Repair Services",
+          "po_numbers": [
+            "13C420000",
+            "13C424000",
+            "13C426000",
+            "13C440000",
+            "13C450000",
+            "13C481001"
+          ],
+          "individual_amounts_usd": [
+            45880.0,
+            45856.0,
+            43264.0,
+            42220.0,
+            43204.0,
+            44134.0
+          ]
+        },
+        {
+          "department": "Veterans Affairs, Department of",
+          "supplier_name": "Clover Stornetta Farms Inc.",
+          "supplier_code": "1719480",
+          "po_count": 4,
+          "combined_usd": 188658.56,
+          "start_date": "7/30/2013",
+          "end_date": "8/5/2013",
+          "item_sample": "Holderman Hospital - Milk",
+          "po_numbers": [
+            "35544",
+            "35545",
+            "37071",
+            "37072"
+          ],
+          "individual_amounts_usd": [
+            47350.0,
+            43308.56,
+            49000.0,
+            49000.0
+          ]
+        },
+        {
+          "department": "Forestry and Fire Protection, Department of",
+          "supplier_name": "Executive Communication System",
+          "supplier_code": "1027072",
+          "po_count": 4,
+          "combined_usd": 187680.0,
+          "start_date": "2/25/2014",
+          "end_date": "2/25/2014",
+          "item_sample": "Logging Recorder",
+          "po_numbers": [
+            "CF130647",
+            "CF130648",
+            "CF130649",
+            "CF130650"
+          ],
+          "individual_amounts_usd": [
+            46920.0,
+            46920.0,
+            46920.0,
+            46920.0
+          ]
+        },
+        {
+          "department": "Corrections and Rehabilitation, Department of",
+          "supplier_name": "A-1 Plastics",
+          "supplier_code": "1758374",
+          "po_count": 4,
+          "combined_usd": 177660.0,
+          "start_date": "1/7/2014",
+          "end_date": "1/9/2014",
+          "item_sample": "casework",
+          "po_numbers": [
+            "4500214559",
+            "4500214626",
+            "4500203179",
+            "4500203193"
+          ],
+          "individual_amounts_usd": [
+            44450.0,
+            45285.0,
+            44450.0,
+            43475.0
+          ]
+        },
+        {
+          "department": "Corrections and Rehabilitation, Department of",
+          "supplier_name": "HDR DISTRIBUTING CO.",
+          "supplier_code": "1757013",
+          "po_count": 3,
+          "combined_usd": 144365.31,
+          "start_date": "3/23/2015",
+          "end_date": "3/30/2015",
+          "item_sample": "produce",
+          "po_numbers": [
+            "4500254024",
+            "4500244258",
+            "4500275433"
+          ],
+          "individual_amounts_usd": [
+            48708.76,
+            47298.2,
+            48358.35
+          ]
+        },
+        {
+          "department": "Highway Patrol, California",
+          "supplier_name": "5 Star Janitorial",
+          "supplier_code": "52629",
+          "po_count": 3,
+          "combined_usd": 143762.69,
+          "start_date": "10/23/2013",
+          "end_date": "10/23/2013",
+          "item_sample": "Janitorial Services",
+          "po_numbers": [
+            "12C440000",
+            "12C760000",
+            "12C770000"
+          ],
+          "individual_amounts_usd": [
+            47395.68,
+            47473.1,
+            48893.91
+          ]
+        }
+      ],
+      "top_fair_reasonable_split_clusters": [
+        {
+          "department": "Highway Patrol, California",
+          "supplier_name": "Aramark Uniform & Career Apparel LLC",
+          "supplier_code": "1738205",
+          "po_count": 5,
+          "combined_usd": 24998.96,
+          "start_date": "10/29/2013",
+          "end_date": "10/29/2013",
+          "item_sample": "Protective Clothing/Operational Supplies",
+          "po_numbers": [
+            "13C025002",
+            "13C260000",
+            "13C440001",
+            "13C675001",
+            "13C708"
+          ],
+          "individual_amounts_usd": [
+            4999.99,
+            4999.0,
+            4999.99,
+            4999.99,
+            4999.99
+          ]
+        },
+        {
+          "department": "General Services, Department of",
+          "supplier_name": "ht graphics supply inc",
+          "supplier_code": "57418",
+          "po_count": 5,
+          "combined_usd": 22493.2,
+          "start_date": "7/25/2012",
+          "end_date": "8/1/2012",
+          "item_sample": "anti-static solution",
+          "po_numbers": [
+            "3164743",
+            "3164745",
+            "3164814",
+            "3164825",
+            "3164828"
+          ],
+          "individual_amounts_usd": [
+            4272.4,
+            4749.5,
+            4369.75,
+            4323.0,
+            4778.55
+          ]
+        },
+        {
+          "department": "Correctional Health Care Services",
+          "supplier_name": "American Medical Service Co.",
+          "supplier_code": "1008",
+          "po_count": 4,
+          "combined_usd": 19998.97,
+          "start_date": "10/28/2014",
+          "end_date": "10/29/2014",
+          "item_sample": "ADEC Certified Technician for ADEC DENTAL Equipment Repairs",
+          "po_numbers": [
+            "7500006646",
+            "7500006648",
+            "14-00174",
+            "7500006655"
+          ],
+          "individual_amounts_usd": [
+            4999.99,
+            4999.99,
+            4999.0,
+            4999.99
+          ]
+        },
+        {
+          "department": "Air Resources Board",
+          "supplier_name": "Harris Industrial Gases",
+          "supplier_code": "5801",
+          "po_count": 4,
+          "combined_usd": 19776.64,
+          "start_date": "10/16/2014",
+          "end_date": "10/17/2014",
+          "item_sample": "LIQUID NITROGEN",
+          "po_numbers": [
+            "ARB135200",
+            "ARB135216",
+            "ARB135223",
+            "ARB135228"
+          ],
+          "individual_amounts_usd": [
+            4950.0,
+            4930.0,
+            4920.0,
+            4976.64
+          ]
+        },
+        {
+          "department": "Correctional Health Care Services",
+          "supplier_name": "SIEMENS HEALTHCARE DIAGNOSTICS INC",
+          "supplier_code": "1029100",
+          "po_count": 4,
+          "combined_usd": 18790.68,
+          "start_date": "8/14/2013",
+          "end_date": "8/21/2013",
+          "item_sample": "Reagents",
+          "po_numbers": [
+            "4500194043",
+            "4500194532",
+            "4500194767",
+            "4500194962"
+          ],
+          "individual_amounts_usd": [
+            4512.0,
+            4873.46,
+            4625.28,
+            4779.94
+          ]
+        },
+        {
+          "department": "Correctional Health Care Services",
+          "supplier_name": "SIEMENS HEALTHCARE DIAGNOSTICS INC",
+          "supplier_code": "1029100",
+          "po_count": 4,
+          "combined_usd": 18413.98,
+          "start_date": "12/23/2013",
+          "end_date": "12/27/2013",
+          "item_sample": "Lab Reagents",
+          "po_numbers": [
+            "4500213045",
+            "4500213097",
+            "4500213592",
+            "4500213666"
+          ],
+          "individual_amounts_usd": [
+            4593.54,
+            4410.0,
+            4798.13,
+            4612.31
+          ]
+        }
+      ]
+    },
+    "cdiac_debtwatch_2020_2026_audit": {
+      "api_endpoint": "https://debtwatch.treasurer.ca.gov/api/dataset/issues/search",
+      "total_records_fetched_2020_2026": 12757,
+      "total_sold_issues_2020_2026": 12443,
+      "clean_coi_sold_issues": 9229,
+      "clean_coi_total_principal_usd": 579491168158.61,
+      "clean_coi_total_issuance_costs_usd": 4654482642.49,
+      "issuer_group_summary": [
+        {
+          "issuer_group": "JPA & Marks-Roos Authorities",
+          "sold_issues_with_clean_coi": 3023,
+          "total_principal_usd": 136449049557.76,
+          "total_coi_usd": 1792279749.1,
+          "weighted_coi_pct": 1.314,
+          "median_coi_pct": 1.934
+        },
+        {
+          "issuer_group": "K-12 School Districts",
+          "sold_issues_with_clean_coi": 2407,
+          "total_principal_usd": 88121113873.6,
+          "total_coi_usd": 742978273.7,
+          "weighted_coi_pct": 0.843,
+          "median_coi_pct": 1.258
+        },
+        {
+          "issuer_group": "Community Facilities Districts (Mello-Roos)",
+          "sold_issues_with_clean_coi": 706,
+          "total_principal_usd": 9245459277.95,
+          "total_coi_usd": 293713957.1,
+          "weighted_coi_pct": 3.177,
+          "median_coi_pct": 4.21
+        },
+        {
+          "issuer_group": "City Governments",
+          "sold_issues_with_clean_coi": 679,
+          "total_principal_usd": 50391398750.29,
+          "total_coi_usd": 251539690.17,
+          "weighted_coi_pct": 0.499,
+          "median_coi_pct": 1.023
+        },
+        {
+          "issuer_group": "County Governments",
+          "sold_issues_with_clean_coi": 287,
+          "total_principal_usd": 39879944318.34,
+          "total_coi_usd": 163608525.65,
+          "weighted_coi_pct": 0.41,
+          "median_coi_pct": 0.603
+        },
+        {
+          "issuer_group": "Transportation Districts",
+          "sold_issues_with_clean_coi": 106,
+          "total_principal_usd": 26614020247.35,
+          "total_coi_usd": 151952423.86,
+          "weighted_coi_pct": 0.571,
+          "median_coi_pct": 0.503
+        }
+      ],
+      "k12_school_district_summary": {
+        "sold_issues_with_clean_coi": 2407,
+        "total_principal_usd": 88121113873.6,
+        "total_coi_usd": 742978273.7,
+        "underwriter_fees_usd": 284438538.39,
+        "financial_advisor_fees_usd": 127918566.25,
+        "bond_and_disclosure_counsel_fees_usd": 138257202.01,
+        "credit_enhancement_fees_usd": 49719070.09,
+        "all_k12_ge_1m_coi_ge_5pct_count": 205,
+        "all_k12_ge_1m_coi_ge_5pct_coi_usd": 38830969.76,
+        "go_bonds_ge_1m_coi_ge_5pct_count": 161,
+        "go_bonds_ge_1m_coi_ge_5pct_par_usd": 429436756.25,
+        "go_bonds_ge_1m_coi_ge_5pct_coi_usd": 29264185.79
+      },
+      "k12_go_1m_15m_advisor_comparison": [
+        {
+          "advisor": "Isom Advisors, A Division of Urban Futures, Inc",
+          "deal_count": 319,
+          "negotiated_pct": 99.7,
+          "median_principal_usd": 5710000.0,
+          "median_coi_pct": 3.32,
+          "median_fa_fee_usd": 65125.0,
+          "total_coi_usd": 65211004.23
+        },
+        {
+          "advisor": "Dale Scott & Company Inc",
+          "deal_count": 76,
+          "negotiated_pct": 86.8,
+          "median_principal_usd": 6782500.0,
+          "median_coi_pct": 3.0,
+          "median_fa_fee_usd": 70325.0,
+          "total_coi_usd": 15676140.23
+        },
+        {
+          "advisor": "Fieldman Rolapp & Associates Inc",
+          "deal_count": 63,
+          "negotiated_pct": 73.0,
+          "median_principal_usd": 7055000.0,
+          "median_coi_pct": 2.4,
+          "median_fa_fee_usd": 35562.18,
+          "total_coi_usd": 11014087.9
+        },
+        {
+          "advisor": "Keygent LLC",
+          "deal_count": 46,
+          "negotiated_pct": 97.8,
+          "median_principal_usd": 8397500.0,
+          "median_coi_pct": 1.87,
+          "median_fa_fee_usd": 45674.07,
+          "total_coi_usd": 7110114.27
+        },
+        {
+          "advisor": "KNN Public Finance",
+          "deal_count": 41,
+          "negotiated_pct": 87.8,
+          "median_principal_usd": 7470000.0,
+          "median_coi_pct": 2.32,
+          "median_fa_fee_usd": 50500.0,
+          "total_coi_usd": 6824207.4
+        },
+        {
+          "advisor": "Eastshore Consulting LLC",
+          "deal_count": 26,
+          "negotiated_pct": 100.0,
+          "median_principal_usd": 4200000.0,
+          "median_coi_pct": 2.93,
+          "median_fa_fee_usd": 41119.32,
+          "total_coi_usd": 3798268.2
+        },
+        {
+          "advisor": "CFW Advisory Services, LLC",
+          "deal_count": 25,
+          "negotiated_pct": 100.0,
+          "median_principal_usd": 7305000.0,
+          "median_coi_pct": 2.73,
+          "median_fa_fee_usd": 65750.0,
+          "total_coi_usd": 5379192.49
+        },
+        {
+          "advisor": "Piper Sandler & Co",
+          "deal_count": 25,
+          "negotiated_pct": 48.0,
+          "median_principal_usd": 10000000.0,
+          "median_coi_pct": 2.27,
+          "median_fa_fee_usd": 52500.0,
+          "total_coi_usd": 5096183.48
+        }
+      ],
+      "top_k12_go_coi_outliers": [
+        {
+          "cdiac_number": "2021-1044",
+          "sale_date": "2021-10-05",
+          "issuer": "Los Olivos School District",
+          "county": "Santa Barbara",
+          "principal_usd": 1097022.6,
+          "total_coi_usd": 144780.56,
+          "coi_pct": 13.2,
+          "sale_type": "Negotiated",
+          "financial_advisor": "Dale Scott & Company Inc",
+          "fa_fee_usd": 0,
+          "lead_underwriter": "Stifel Nicolaus & Company Inc"
+        },
+        {
+          "cdiac_number": "2020-0851",
+          "sale_date": "2020-05-20",
+          "issuer": "Bridgeville Elementary School District",
+          "county": "Humboldt",
+          "principal_usd": 1200000.0,
+          "total_coi_usd": 155070.8,
+          "coi_pct": 12.92,
+          "sale_type": "Negotiated",
+          "financial_advisor": "Isom Advisors, A Division of Urban Futures, Inc",
+          "fa_fee_usd": 60000.0,
+          "lead_underwriter": "D.A. Davidson & Co."
+        },
+        {
+          "cdiac_number": "2024-0150",
+          "sale_date": "2024-03-27",
+          "issuer": "Heber Elementary School District",
+          "county": "Imperial",
+          "principal_usd": 1500000.0,
+          "total_coi_usd": 188345.0,
+          "coi_pct": 12.56,
+          "sale_type": "Negotiated",
+          "financial_advisor": "Isom Advisors, A Division of Urban Futures, Inc",
+          "fa_fee_usd": 60000.0,
+          "lead_underwriter": "Stifel Nicolaus & Company Inc"
+        },
+        {
+          "cdiac_number": "2020-1123",
+          "sale_date": "2020-07-15",
+          "issuer": "El Nido Elementary School District",
+          "county": "Merced",
+          "principal_usd": 1700000.0,
+          "total_coi_usd": 200924.55,
+          "coi_pct": 11.82,
+          "sale_type": "Negotiated",
+          "financial_advisor": "Isom Advisors, A Division of Urban Futures, Inc",
+          "fa_fee_usd": 65000.0,
+          "lead_underwriter": "OConnor & Company Securities Inc"
+        },
+        {
+          "cdiac_number": "2020-1118",
+          "sale_date": "2020-07-15",
+          "issuer": "El Nido Elementary School District",
+          "county": "Merced",
+          "principal_usd": 1700000.0,
+          "total_coi_usd": 200924.55,
+          "coi_pct": 11.82,
+          "sale_type": "Negotiated",
+          "financial_advisor": "Isom Advisors, A Division of Urban Futures, Inc",
+          "fa_fee_usd": 65000.0,
+          "lead_underwriter": "OConnor & Company Securities Inc"
+        },
+        {
+          "cdiac_number": "2025-1139",
+          "sale_date": "2025-08-12",
+          "issuer": "Orange Center School District",
+          "county": "Fresno",
+          "principal_usd": 1000000.0,
+          "total_coi_usd": 115000.0,
+          "coi_pct": 11.5,
+          "sale_type": "Negotiated",
+          "financial_advisor": "Isom Advisors, A Division of Urban Futures, Inc",
+          "fa_fee_usd": 41000.0,
+          "lead_underwriter": "D.A. Davidson & Co."
+        },
+        {
+          "cdiac_number": "2020-1138",
+          "sale_date": "2020-06-16",
+          "issuer": "Waukena Joint Union School District",
+          "county": "Tulare",
+          "principal_usd": 1648099.8,
+          "total_coi_usd": 186575.01,
+          "coi_pct": 11.32,
+          "sale_type": "Negotiated",
+          "financial_advisor": "Isom Advisors, A Division of Urban Futures, Inc",
+          "fa_fee_usd": 65000.0,
+          "lead_underwriter": "O'Connor & Company Securities Inc"
+        },
+        {
+          "cdiac_number": "2020-0843",
+          "sale_date": "2020-07-22",
+          "issuer": "Westside Elementary School District",
+          "county": "Fresno",
+          "principal_usd": 1747263.25,
+          "total_coi_usd": 191225.59,
+          "coi_pct": 10.94,
+          "sale_type": "Negotiated",
+          "financial_advisor": "Isom Advisors, A Division of Urban Futures, Inc",
+          "fa_fee_usd": 70000.0,
+          "lead_underwriter": "OConnor & Company Securities Inc"
+        },
+        {
+          "cdiac_number": "2023-0895",
+          "sale_date": "2023-08-15",
+          "issuer": "San Lucas Union Elementary School District",
+          "county": "Monterey",
+          "principal_usd": 2000000.0,
+          "total_coi_usd": 217967.91,
+          "coi_pct": 10.9,
+          "sale_type": "Negotiated",
+          "financial_advisor": "Isom Advisors, A Division of Urban Futures, Inc",
+          "fa_fee_usd": 55000.0,
+          "lead_underwriter": "D.A. Davidson & Co."
+        },
+        {
+          "cdiac_number": "2023-1310",
+          "sale_date": "2024-01-10",
+          "issuer": "Reef-Sunset Unified School District",
+          "county": "Kings",
+          "principal_usd": 1778681.75,
+          "total_coi_usd": 190519.82,
+          "coi_pct": 10.71,
+          "sale_type": "Negotiated",
+          "financial_advisor": "Isom Advisors, A Division of Urban Futures, Inc",
+          "fa_fee_usd": 65125.0,
+          "lead_underwriter": "RBC Capital Markets"
+        },
+        {
+          "cdiac_number": "2025-0988",
+          "sale_date": "2025-06-24",
+          "issuer": "Heber Elementary School District",
+          "county": "Imperial",
+          "principal_usd": 2000000.0,
+          "total_coi_usd": 208500.0,
+          "coi_pct": 10.43,
+          "sale_type": "Negotiated",
+          "financial_advisor": "Isom Advisors, A Division of Urban Futures, Inc",
+          "fa_fee_usd": 65000.0,
+          "lead_underwriter": "Stifel Nicolaus & Company Inc"
+        },
+        {
+          "cdiac_number": "2020-0631",
+          "sale_date": "2020-06-10",
+          "issuer": "Three Rivers Union School District",
+          "county": "Tulare",
+          "principal_usd": 1479776.2,
+          "total_coi_usd": 152330.85,
+          "coi_pct": 10.29,
+          "sale_type": "Negotiated",
+          "financial_advisor": "Isom Advisors, A Division of Urban Futures, Inc",
+          "fa_fee_usd": 55000.0,
+          "lead_underwriter": "OConnor & Company Securities Inc"
+        }
+      ],
+      "post_ab182_cabs_2020_2026": {
+        "statewide_cab_count": 213,
+        "statewide_cab_principal_usd": 10990429927.56,
+        "statewide_cab_coi_usd": 155870857.83,
+        "k12_cab_count": 146,
+        "k12_cab_principal_usd": 2810430413.98,
+        "k12_cab_coi_usd": 40803653.09,
+        "acta_deals": [
+          {
+            "cdiac_number": "2022-1095",
+            "sale_date": "2022-07-14",
+            "principal_usd": 730938259.25,
+            "total_coi_usd": 29695011.16,
+            "coi_pct": 4.06,
+            "credit_enhancement_fee_usd": 19200273.58,
+            "underwriter_fees_usd": 3552533.92,
+            "tic_interest_rate": 5.521,
+            "lead_underwriter": "JP Morgan Securities LLC"
+          },
+          {
+            "cdiac_number": "2023-1566",
+            "sale_date": "2024-01-23",
+            "principal_usd": 216232755.3,
+            "total_coi_usd": 15711458.8,
+            "coi_pct": 7.27,
+            "credit_enhancement_fee_usd": 12029108.89,
+            "underwriter_fees_usd": 1849517.34,
+            "tic_interest_rate": 6.159,
+            "lead_underwriter": "JP Morgan Securities LLC"
+          },
+          {
+            "cdiac_number": "2026-1210",
+            "sale_date": "2026-09-30",
+            "principal_usd": 216069793.8,
+            "total_coi_usd": 2696963.37,
+            "coi_pct": 1.25,
+            "credit_enhancement_fee_usd": 0,
+            "underwriter_fees_usd": 1103051.37,
+            "tic_interest_rate": 6.312,
+            "lead_underwriter": "JP Morgan Securities LLC"
+          }
+        ]
+      }
+    }
+  }
+}

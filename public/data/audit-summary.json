@@ -2,14 +2,14 @@
   "name": "California Public Spending Audit (2000–2026)",
   "canonical_url": "https://california.co-dex.io/",
   "repository_url": "https://github.com/cole-dexter/california-audit",
-  "as_of_date": "December 23, 2026",
+  "as_of_date": "December 24, 2026",
   "coverage_span": "2000–2026 (26-Year Audit)",
   "license": "CC-BY-4.0 (data) / MIT (code)",
   "non_additive_warning": "DO NOT sum dollar figures across categories, eras, regions, or cases into a single headline total. Specifically: (1) EDD prison-inmate claims ($400M–$810M) are a subset of EDD pandemic UI fraud ($20.0B–$32.6B); (2) Private-insurer fraud schemes (e.g., $1.6B EKRA portion of the Oct 2026 LA healthcare takedown; private/employer-insured workers' comp lien rings) are explicitly separated from California public-program totals; (3) High-Speed Rail ($126.1B–$231.3B), Delta Conveyance ($20.1B), and pre-AB 182 school CAB repayment schedules ($1.405B) are multi-decade capital/debt figures rather than single-year stolen funds; (4) Regional & local audits (LAHSA, SF HSH, CalOptima, Sacramento/San Diego homelessness) include state/federal pass-through grants counted in statewide portfolios; (5) Improper payment rates (CMS PERM, CalFresh PER) and unverified outcomes are not equivalent to proven criminal theft; and (6) Historical 2000–2017 cases are reported in nominal dollars of their respective eras alongside 2018–2026 audits.",
   "stats": {
-    "total_cases": 154,
+    "total_cases": 168,
     "regions": 8,
-    "timeline_events": 124,
+    "timeline_events": 144,
     "corruption_cases": 61,
     "fiscal_years_tracked": 27,
     "failure_playbooks": 6,
@@ -22,7 +22,7 @@
     "network_edges": 68,
     "high_risk_areas": 8,
     "reforms": 11,
-    "forensic_discoveries": 47,
+    "forensic_discoveries": 60,
     "cab_districts_analyzed": 8,
     "healthcare_fraud_waves": 5,
     "nonprofit_990_orgs": 16,
@@ -30,7 +30,7 @@
     "overtime_outliers": 14,
     "behested_overlaps": 14,
     "multi_domain_actors": 16,
-    "unique_sources": 1040
+    "unique_sources": 1075
   },
   "headline_metrics": [
     {
@@ -145,7 +145,7 @@
     },
     {
       "url": "https://california.co-dex.io/forensics",
-      "description": "Original Forensic Discoveries Lab — 47 Discoveries Across 7 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8 Cross-Sector & Wave 9 Live Cross-Database)"
+      "description": "Original Forensic Discoveries Lab — 60 Discoveries Across 8 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8 Cross-Sector, Wave 9 Live Cross-Database & Wave 10 Breakthroughs)"
     },
     {
       "url": "https://california.co-dex.io/money",
@@ -153,19 +153,19 @@
     },
     {
       "url": "https://california.co-dex.io/cases",
-      "description": "Cases & Ledger — 154 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
+      "description": "Cases & Ledger — 168 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
     },
     {
       "url": "https://california.co-dex.io/regions",
-      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 124-Milestone Chronology (2001–2026)"
+      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 144-Milestone Chronology (2001–2026)"
     },
     {
       "url": "https://california.co-dex.io/politics",
-      "description": "Politicians & Power — 61 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 138 Entities"
+      "description": "Politicians & Power — 61 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 159 Entities"
     },
     {
       "url": "https://california.co-dex.io/oversight",
-      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,040 Verified Primary Source URLs"
+      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,075 Verified Primary Source URLs"
     }
   ],
   "cases_index": [
@@ -2170,6 +2170,188 @@
       "amount_high_usd": 146000000,
       "is_subset": false,
       "url": "https://california.co-dex.io/cases?case=ca-dvbe-program-concentration-oversight-gap"
+    },
+    {
+      "id": "ca-oig-2026-hospice-exclusion-surge-and-vanishing-wave",
+      "title": "California Medicare Hospice Post-2024 'Vanishing Wave' ($1.25B to 911 Deactivated Agencies) & Unreported Nov–Dec 2026 HHS-OIG Exclusion Surge (132 Hospices = 91.7% of U.S. Total)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "Centers for Medicare & Medicaid Services (CMS) / HHS Office of Inspector General (OIG) / California DHCS & CDPH",
+      "amount_display": "$1.25B FY2024 Medicare payouts to 911 subsequently vanished CA hospices ($1.48B incl. 240 HHAs); $152.9M to 105 hospices OIG-excluded in Nov–Dec 2026",
+      "amount_low_usd": 152902257,
+      "amount_high_usd": 1480769221,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-oig-2026-hospice-exclusion-surge-and-vanishing-wave"
+    },
+    {
+      "id": "ca-non-la-border-and-hha-post-acute-shell-clusters-2026",
+      "title": "Non-LA Border-Hopping Post-Acute Clusters (Montclair $28.9M & Simi Valley $12.6M) & Untouched LA Home Health Agency Mega-Clusters Still Active in October 2026",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Centers for Medicare & Medicaid Services (CMS) / California Department of Public Health (CDPH)",
+      "amount_display": "$41.44M (2024 Medicare payouts to 34 active agencies in Montclair & Simi Valley border clusters); $78.46M incl. top 4 LA HHA mega-buildings",
+      "amount_low_usd": 41439642,
+      "amount_high_usd": 78456843,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-non-la-border-and-hha-post-acute-shell-clusters-2026"
+    },
+    {
+      "id": "ca-temecula-medical-supplies-dme-oig-exclusion-2026",
+      "title": "Temecula Medical Supplies, Inc. (NPI 1063294221): $9.12M Single-Year Medicare DMEPOS Billing Blitz (10,338 Beneficiaries, 1.00 Claim/Bene) Followed by Mandatory HHS-OIG 1128(a) Exclusion (June 2026)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "Centers for Medicare & Medicaid Services (CMS) / HHS Office of Inspector General (OIG)",
+      "amount_display": "$9.12M Medicare DMEPOS paid in 2024 ($24.04M submitted charges; 10,338 beneficiaries) prior to June 19, 2026 OIG 1128(a) exclusion",
+      "amount_low_usd": 9117497,
+      "amount_high_usd": 24037705,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-temecula-medical-supplies-dme-oig-exclusion-2026"
+    },
+    {
+      "id": "ca-483-cities-fy25-retirement-inversion-csa-blindspot",
+      "title": "California 483-City FY 2024–25 Retirement Liability Inversion & CSA High-Risk Blind Spot: 35 Cities Over 100% of Annual Revenue, 13 Double-Inversion Deficits & 4 Prematurely Exited Cities",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "cost_overruns",
+      "agency": "California Cities (483 Reporting Municipalities) / California State Controller's Office (SCO) / California State Auditor (CSA)",
+      "amount_display": "$66.20B statewide municipal unfunded retirement debt ($55.17B net pension + $11.03B net OPEB across 483 cities in FY 2024–25; $12.88B concentrated in 35 cities >100% of annual revenue)",
+      "amount_low_usd": 66200000000,
+      "amount_high_usd": 66200000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-483-cities-fy25-retirement-inversion-csa-blindspot"
+    },
+    {
+      "id": "ca-public-retirement-9yr-chronic-adc-deficiency-ucrp-jrs-ggt",
+      "title": "California Public Retirement 9-Year Chronic Actuarial Underfunding: $5.54B UCRP, $1.46B Judges' Retirement I & $29.5M Golden Gate Transit Consecutive ADC Deficiencies (FY 2016–17 to FY 2024–25)",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "cost_overruns",
+      "agency": "University of California Retirement Plan (UCRP) / Judges' Retirement System I / Golden Gate Transit Amalgamated Plan / Kaweah Delta Hospital District",
+      "amount_display": "$7.03B cumulative 9-year ADC deficiency across California's only three 9-for-9 chronic underfunders ($5.543B UCRP + $1.459B JRS I + $29.52M Golden Gate Transit), plus $9.05M Kaweah Delta Hospital 2-yr shortfall",
+      "amount_low_usd": 7030920000,
+      "amount_high_usd": 7039970000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-public-retirement-9yr-chronic-adc-deficiency-ucrp-jrs-ggt"
+    },
+    {
+      "id": "ca-rural-counties-and-transit-fy25-opeb-pension-inversion",
+      "title": "California Rural County & Transit Operator FY 2024–25 OPEB-Driven Balance-Sheet Inversion: 4 Rural Counties & 6 Major Transit Agencies Exceed 100% of Annual Revenue",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "cost_overruns",
+      "agency": "Mariposa, Inyo, Glenn & Trinity Counties / Los Angeles County / Santa Cruz Metro, SFMTA, San Diego Transit, LA Metro, BART & Golden Gate Transit",
+      "amount_display": "$74.56B combined FY 2024–25 unfunded retirement debt across 57 CA counties ($68.82B: $45.62B pension + $23.20B OPEB) & CA transit operators ($5.74B: $3.16B pension + $2.58B OPEB)",
+      "amount_low_usd": 74560000000,
+      "amount_high_usd": 74560000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-rural-counties-and-transit-fy25-opeb-pension-inversion"
+    },
+    {
+      "id": "ca-non-safety-municipal-overtime-multipliers-ladwp-lawa-sf-2025-2026",
+      "title": "Non-Fire/Non-Sheriff Municipal Overtime Multipliers (CY 2025 – FY 2026): LADWP $242.2M (Up to 3.55x Base), LAWA Airport Security (2.04x) & SF Juvenile Probation/911 Dispatch (Up to 2.06x Base)",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "cost_overruns",
+      "agency": "Los Angeles Department of Water and Power (LADWP) / Los Angeles World Airports (LAWA) / San Francisco Juvenile Probation, Emergency Management (DEM), SFMTA & DPH",
+      "amount_display": "$457.6M+ combined single-year non-fire/non-police/non-sheriff overtime across LADWP ($242.2M), LAWA ($48.9M), SFMTA ($82.4M), SF DPH ($71.2M), SF DEM ($9.0M) & SF Juvenile Probation ($3.9M) within $1.01B LA City CY 2025 OT",
+      "amount_low_usd": 457600000,
+      "amount_high_usd": 1010276870,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-non-safety-municipal-overtime-multipliers-ladwp-lawa-sf-2025-2026"
+    },
+    {
+      "id": "ca-scprs-sbdvbe-threshold-bunching-split-pos",
+      "title": "California State Procurement Threshold Bunching & Split Purchase Orders: 39x Cliff at $250K SB/DVBE Cap & CCHCS 16x $249,999 Same-Day Cluster (SCPRS Audit)",
+      "era": "2010–2017",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California Department of General Services (DGS), Correctional Health Care Services (CCHCS), Caltrans, DSH, Military Department & EDD",
+      "amount_display": "$20.3M (170 Split-PO Clusters) – $60.3M (882 Right-Below-Cap POs)",
+      "amount_low_usd": 20283972,
+      "amount_high_usd": 60280084,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-scprs-sbdvbe-threshold-bunching-split-pos"
+    },
+    {
+      "id": "ca-cdiac-k12-school-bond-issuance-fee-extraction-2020-2026",
+      "title": "California K–12 School Bond Small-Tranche Issuance Fee Extraction: 161 GO Bonds Paying 5.0%–13.2% Upfront COI ($29.3M) & 99.7% Negotiated Advisor Concentration (CDIAC DebtWatch, 2020–2026)",
+      "era": "2018–2026",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "agency": "California K–12 School Districts, Mello-Roos CFDs & Municipal Advisory/Underwriting Firms (CDIAC DebtWatch)",
+      "amount_display": "$29.3M (161 High-Fee K–12 GO Bonds ≥5% COI) – $743.0M (All K–12 COI, 2020–2026)",
+      "amount_low_usd": 29264186,
+      "amount_high_usd": 742978274,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-cdiac-k12-school-bond-issuance-fee-extraction-2020-2026"
+    },
+    {
+      "id": "ca-cdiac-post-ab182-cabs-and-acta-fee-outliers-2020-2026",
+      "title": "Post-AB 182 Capital Appreciation Bond Persistence ($10.99B / 213 Issues, $2.81B K–12) & Alameda Corridor Transportation Authority $48.1M Issuance-Cost Outliers (CDIAC DebtWatch, 2020–2026)",
+      "era": "2018–2026",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "cost_overruns",
+      "agency": "Alameda Corridor Transportation Authority (ACTA), Colton Joint USD, Chino Valley USD, Chaffey Joint Union HSD & Statewide CAB Issuers",
+      "amount_display": "$48.1M (ACTA 3 CAB Deals COI) – $155.9M (213 Statewide CABs COI on $10.99B Par)",
+      "amount_low_usd": 48103433,
+      "amount_high_usd": 155870858,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-cdiac-post-ab182-cabs-and-acta-fee-outliers-2020-2026"
+    },
+    {
+      "id": "marsell-wellness-center-orr-zero-990-blindspot",
+      "title": "Marsell Wellness Center (EIN 88-3892382): $33.56M-$101.99M HHS Unaccompanied-Children Shelter Grants to New 501(c)(3) Reporting $0 Revenue, $0 Payroll & $1 Assets on Sole Form 990-EZ (2024-2026)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "U.S. HHS Administration for Children and Families (ORR) / Marsell Wellness Center (EIN 88-3892382)",
+      "amount_display": "$33.56M FY2025 HHS ORR grant transactions ($101.99M cumulative USASpending obligations) vs. $0 revenue / $0 wages / $1 assets on sole Form 990-EZ",
+      "amount_low_usd": 33555285,
+      "amount_high_usd": 101989477,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=marsell-wellness-center-orr-zero-990-blindspot"
+    },
+    {
+      "id": "pacific-clinics-head-start-irs-auto-revocation-drawdowns",
+      "title": "Pacific Clinics Head Start (EIN 87-4397535): $14.49M in Federal Head Start Obligations Issued After IRS Auto-Revocation (Nov 2024) With Zero Standalone Form 990s on Public Record ($69.61M Cumulative)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "U.S. HHS Administration for Children and Families (Head Start) / Pacific Clinics Head Start (EIN 87-4397535)",
+      "amount_display": "$14.49M HHS Head Start grants obligated Feb-June 2025 AFTER Nov 15, 2024 IRS auto-revocation ($69.61M cumulative; 0 standalone 990s)",
+      "amount_low_usd": 14492622,
+      "amount_high_usd": 69605058,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=pacific-clinics-head-start-irs-auto-revocation-drawdowns"
+    },
+    {
+      "id": "ca-wildfire-micro-conduits-zero-payroll-insolvency",
+      "title": "California Rural Wildfire Grant Micro-Conduits: Fire Safe Council of Siskiyou County ($11.26M USFS, 6 Straight Years $0 Payroll & -$225K Insolvency), Clear Lake ERC ($17.81M, +2,810% Spike) & Cultural Fire Mgmt Council ($7.62M, $938.6K Officer Pay on $581K Rev)",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "unverified_spending",
+      "agency": "USDA Forest Service (USFS) / CAL FIRE / Northern California Wildfire Nonprofit Conduits",
+      "amount_display": "$36.69M USFS wildfire grants across 3 rural CA micro-conduits ($11.26M to zero-payroll insolvent Siskiyou FSC; $8.48M outlaid)",
+      "amount_low_usd": 11264216,
+      "amount_high_usd": 36688811,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-wildfire-micro-conduits-zero-payroll-insolvency"
+    },
+    {
+      "id": "ca-marine-sanctuary-foundation-noaa-71m-exec-pay-spike",
+      "title": "California Marine Sanctuary Foundation (EIN 94-3225675): $71.10M NOAA Climate Grant (16x Annual Revenue, 74.5x Net Assets) Coincides With +385.4% One-Year Officer Pay Surge to $734,098 (16.5% of Revenue) & 81.0% Leverage",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "unverified_spending",
+      "agency": "U.S. Department of Commerce (NOAA) / California Marine Sanctuary Foundation (EIN 94-3225675)",
+      "amount_display": "$71.10M NOAA grant ($8.91M outlaid) to $4.45M/yr NGO as FY2024 officer pay spiked +385.4% to $734,098 (16.5% of revenue; 81.0% leverage)",
+      "amount_low_usd": 8906301,
+      "amount_high_usd": 71100000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-marine-sanctuary-foundation-noaa-71m-exec-pay-spike"
     }
   ],
   "corruption_cases_index": [

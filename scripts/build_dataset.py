@@ -35,6 +35,11 @@ Reads:
   - research/wave9_nonprofit_crossmatch.json
   - research/wave9_procurement_fppc.json
   - src/data/forensic_wave9_output.json (generated via scripts/forensic_wave9_original.py)
+  - research/wave10_healthcare_billing.json
+  - research/wave10_payroll_pensions.json
+  - research/wave10_procurement_anomalies.json
+  - research/wave10_nonprofit_shells.json
+  - src/data/forensic_wave10_output.json (generated via scripts/forensic_wave10_breakthroughs.py)
   - data/budget_context.json
 
 Produces:
@@ -59,6 +64,7 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 from forensic_wave8_discoveries import build_wave8_forensics
 from forensic_wave9_original import build_wave9_forensics
+from forensic_wave10_breakthroughs import build_wave10_forensics
 
 RESEARCH_DIR = ROOT / "research"
 DATA_DIR = ROOT / "data"
@@ -93,6 +99,10 @@ WAVE9_GRANTS_PATH = RESEARCH_DIR / "wave9_grants_healthcare.json"
 WAVE9_SD_PATH = RESEARCH_DIR / "wave9_special_districts.json"
 WAVE9_NONPROFIT_PATH = RESEARCH_DIR / "wave9_nonprofit_crossmatch.json"
 WAVE9_PROC_PATH = RESEARCH_DIR / "wave9_procurement_fppc.json"
+WAVE10_HEALTHCARE_PATH = RESEARCH_DIR / "wave10_healthcare_billing.json"
+WAVE10_PAYROLL_PATH = RESEARCH_DIR / "wave10_payroll_pensions.json"
+WAVE10_PROCUREMENT_PATH = RESEARCH_DIR / "wave10_procurement_anomalies.json"
+WAVE10_NONPROFIT_PATH = RESEARCH_DIR / "wave10_nonprofit_shells.json"
 BUDGET_PATH = DATA_DIR / "budget_context.json"
 
 OUT_JSON = OUT_DIR / "audit-dataset.json"
@@ -935,6 +945,9 @@ WAVE8_ERA_OVERRIDES: dict[str, str] = {
 
 DOMAIN_ALIASES: dict[str, str] = {
     "Housing & Homelessness": "Homelessness & Housing",
+    "Cost Overruns & Waste": "Corrections & Utilities",
+    "Education & Childcare": "Healthcare & Public Benefits",
+    "Climate, Energy & Wildfire": "Corrections & Utilities",
 }
 
 
@@ -947,8 +960,10 @@ def resolve_case_era(case_id: str, raw_era: str | None = None) -> str:
         return CASE_ERA_MAP[case_id]
     if case_id in WAVE8_ERA_OVERRIDES:
         return WAVE8_ERA_OVERRIDES[case_id]
-    if raw_era and raw_era.strip() in VALID_ERAS:
-        return raw_era.strip()
+    if raw_era:
+        cleaned = raw_era.strip().replace("-", "–")
+        if cleaned in VALID_ERAS:
+            return cleaned
     return "2018–2026"
 
 
@@ -1129,6 +1144,10 @@ def build_cases(
     w9_sd_data: dict[str, Any],
     w9_nonprofit_data: dict[str, Any],
     w9_proc_data: dict[str, Any],
+    w10_healthcare_data: dict[str, Any],
+    w10_payroll_data: dict[str, Any],
+    w10_procurement_data: dict[str, Any],
+    w10_nonprofit_data: dict[str, Any],
 ) -> list[dict[str, Any]]:
     cases: list[dict[str, Any]] = []
     overlap_waste_case: dict[str, Any] | None = None
@@ -1203,7 +1222,7 @@ def build_cases(
     for raw in p7_muni_data.get("new_cases", []):
         cases.append(normalize_prebuilt_case(raw, "22_cities_counties_courts_hidden"))
 
-    # Merge Wave 8 & Wave 9 discovery dossiers with strict ID & normalized-title deduplication (28 + 20 cases -> 154 total)
+    # Merge Wave 8, Wave 9 & Wave 10 discovery dossiers with strict ID & normalized-title deduplication (28 + 20 + 14 cases -> 168 total)
     seen_ids = {c["id"] for c in cases}
     seen_titles = {normalize_text_key(c["title"]) for c in cases}
     for dossier_name, payload in (
@@ -1215,9 +1234,17 @@ def build_cases(
         ("wave9_special_districts", w9_sd_data),
         ("wave9_nonprofit_crossmatch", w9_nonprofit_data),
         ("wave9_procurement_fppc", w9_proc_data),
+        ("wave10_healthcare_billing", w10_healthcare_data),
+        ("wave10_payroll_pensions", w10_payroll_data),
+        ("wave10_procurement_anomalies", w10_procurement_data),
+        ("wave10_nonprofit_shells", w10_nonprofit_data),
     ):
         for raw in payload.get("new_cases", []):
             norm_case = normalize_prebuilt_case(raw, dossier_name)
+            if dossier_name.startswith("wave10_"):
+                assert norm_case["taxonomy_id"] in {"unverified_spending", "cost_overruns", "improper_payments"}, (
+                    f"Wave 10 evidentiary guard failed on {norm_case['id']}: {norm_case['taxonomy_id']}"
+                )
             tkey = normalize_text_key(norm_case["title"])
             if norm_case["id"] in seen_ids or tkey in seen_titles:
                 continue
@@ -1282,6 +1309,12 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             # Wave 9 additions
             "ca-global-wound-care-525m-fca-2026",
             "ca-behavioral-health-nonprofit-insolvency-oversight",
+            # Wave 10 additions
+            "ca-oig-2026-hospice-exclusion-surge-and-vanishing-wave",
+            "ca-non-la-border-and-hha-post-acute-shell-clusters-2026",
+            "ca-non-safety-municipal-overtime-multipliers-ladwp-lawa-sf-2025-2026",
+            "ca-cdiac-post-ab182-cabs-and-acta-fee-outliers-2020-2026",
+            "pacific-clinics-head-start-irs-auto-revocation-drawdowns",
         ],
         "corruption": [
             "CA-CORR-HIST-03",
@@ -1336,6 +1369,10 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             # Wave 9 additions
             "ca-behavioral-health-nonprofit-insolvency-oversight",
             "ca-county-grand-jury-special-district-governance-failures-2024-2026",
+            # Wave 10 additions
+            "ca-non-safety-municipal-overtime-multipliers-ladwp-lawa-sf-2025-2026",
+            "ca-public-retirement-9yr-chronic-adc-deficiency-ucrp-jrs-ggt",
+            "ca-rural-counties-and-transit-fy25-opeb-pension-inversion",
         ],
         "corruption": [
             "CA-CORR-HIST-02",
@@ -1373,6 +1410,9 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             # Wave 9 additions
             "ca-kaiser-permanente-556m-ma-fca-2026",
             "ca-passthrough-conduit-hypergrowth-obligation-gap",
+            # Wave 10 additions
+            "ca-483-cities-fy25-retirement-inversion-csa-blindspot",
+            "ca-rural-counties-and-transit-fy25-opeb-pension-inversion",
         ],
         "corruption": [
             "CA-CORR-16",
@@ -1429,6 +1469,8 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             "borrego-health-fqhc-medi-cal-collapse",
             "sd-workforce-partnership-leverage-exec-comp",
             "ca-behavioral-health-nonprofit-insolvency-oversight",
+            # Wave 10 additions
+            "ca-rural-counties-and-transit-fy25-opeb-pension-inversion",
         ],
         "corruption": [
             "CA-CORR-HIST-04",
@@ -1485,6 +1527,11 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             "ca-bp-energy-dgs-natural-gas-fca-2018",
             "ca-office-depot-schools-procurement-fca-2015",
             "ca-dvbe-program-concentration-oversight-gap",
+            # Wave 10 additions
+            "ca-483-cities-fy25-retirement-inversion-csa-blindspot",
+            "ca-public-retirement-9yr-chronic-adc-deficiency-ucrp-jrs-ggt",
+            "ca-scprs-sbdvbe-threshold-bunching-split-pos",
+            "ca-cdiac-k12-school-bond-issuance-fee-extraction-2020-2026",
         ],
         "corruption": [
             "CA-CORR-HIST-01",
@@ -1518,6 +1565,9 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             "panoche-water-district-federal-water-theft-fraud",
             "fresno-eoc-reserve-depletion-governance-audit",
             "ca-special-districts-sco-chronic-nonfiling-and-overhead-blindspot",
+            # Wave 10 additions
+            "ca-rural-counties-and-transit-fy25-opeb-pension-inversion",
+            "ca-wildfire-micro-conduits-zero-payroll-insolvency",
         ],
         "corruption": [
             "CA-CORR-EDU-03",
@@ -1580,6 +1630,13 @@ REGION_HIST_ENRICH: dict[str, dict[str, list[str]]] = {
             "ca-stalled-grant-pipelines-broadband-water-calaim-2026",
             "ca-passthrough-conduit-hypergrowth-obligation-gap",
             "ca-dgs-ncb-sole-source-concentration-2018-2026",
+            # Wave 10 additions
+            "ca-oig-2026-hospice-exclusion-surge-and-vanishing-wave",
+            "ca-non-la-border-and-hha-post-acute-shell-clusters-2026",
+            "ca-temecula-medical-supplies-dme-oig-exclusion-2026",
+            "marsell-wellness-center-orr-zero-990-blindspot",
+            "ca-cdiac-post-ab182-cabs-and-acta-fee-outliers-2020-2026",
+            "ca-marine-sanctuary-foundation-noaa-71m-exec-pay-spike",
         ],
         "corruption": [
             "CA-CORR-HIST-06",
@@ -2796,8 +2853,19 @@ def build_timeline_events(
     w9_sd_data: dict[str, Any],
     w9_nonprofit_data: dict[str, Any],
     w9_proc_data: dict[str, Any],
+    w10_healthcare_data: dict[str, Any],
+    w10_payroll_data: dict[str, Any],
+    w10_procurement_data: dict[str, Any],
+    w10_nonprofit_data: dict[str, Any],
 ) -> list[dict[str, Any]]:
-    """Build chronologically sorted 124-event audit, politics, and accountability timeline (2001–2026)."""
+    """Build chronologically sorted audit, politics, and accountability timeline (2001–2026)."""
+    track_aliases = {
+        "reform": "reforms",
+        "oversight": "waste",
+        "overrun": "waste",
+        "audit": "waste",
+        "enforcement": "fraud",
+    }
     events: list[dict[str, Any]] = []
     seen_tl_ids: set[str] = set()
     seen_tl_titles: set[str] = set()
@@ -2813,6 +2881,10 @@ def build_timeline_events(
         + list(w9_sd_data.get("new_timeline_events", []))
         + list(w9_nonprofit_data.get("new_timeline_events", []))
         + list(w9_proc_data.get("new_timeline_events", []))
+        + list(w10_healthcare_data.get("new_timeline_events", []))
+        + list(w10_payroll_data.get("new_timeline_events", []))
+        + list(w10_procurement_data.get("new_timeline_events", []))
+        + list(w10_nonprofit_data.get("new_timeline_events", []))
     )
     for raw in combined_raw:
         ev_id = raw["id"].strip()
@@ -2832,12 +2904,13 @@ def build_timeline_events(
             for corid in bf["corruption"]:
                 if corid not in linked_corr:
                     linked_corr.append(corid)
+        raw_track = raw["track"].strip()
         events.append(
             {
                 "id": ev_id,
                 "date": raw["date"].strip(),
                 "year": int(raw["year"]),
-                "track": raw["track"].strip(),
+                "track": track_aliases.get(raw_track, raw_track),
                 "title": title,
                 "amount_display": raw["amount_display"].strip(),
                 "summary": raw["summary"].strip(),
@@ -4232,6 +4305,10 @@ def build_entity_directory(
     w9_sd_data: dict[str, Any],
     w9_nonprofit_data: dict[str, Any],
     w9_proc_data: dict[str, Any],
+    w10_healthcare_data: dict[str, Any],
+    w10_payroll_data: dict[str, Any],
+    w10_procurement_data: dict[str, Any],
+    w10_nonprofit_data: dict[str, Any],
 ) -> list[dict[str, Any]]:
     """Cross-audit index of 138 recurring agencies, contractors, interest groups, and corruption defendants."""
     entities: list[dict[str, Any]] = [
@@ -5189,6 +5266,10 @@ def build_entity_directory(
         w9_sd_data,
         w9_nonprofit_data,
         w9_proc_data,
+        w10_healthcare_data,
+        w10_payroll_data,
+        w10_procurement_data,
+        w10_nonprofit_data,
     ):
         for raw in payload.get("new_entities", []):
             eid = raw["id"].strip()
@@ -5397,8 +5478,9 @@ def build_forensic_lab(
     f16_data: dict[str, Any],
     wave8_data: dict[str, Any],
     wave9_data: dict[str, Any],
+    wave10_data: dict[str, Any],
 ) -> dict[str, Any]:
-    """Normalize and assemble Phase 3–9 Original Forensic Data Discoveries Lab (7 modules, 47 discoveries)."""
+    """Normalize and assemble Phase 3–10 Original Forensic Data Discoveries Lab (8 modules, 60 discoveries)."""
     # --- 1. Nonprofit 990 & Single Audit Forensics (07) ---
     orgs_990 = []
     for raw_org in f990_data["organizations"]:
@@ -5828,15 +5910,48 @@ def build_forensic_lab(
             }
         )
 
+    # --- 8. Wave 10 Breakthrough Unreported Discoveries (CMS/HHS-OIG, SCO FY25 483-City Inversion, SCPRS/CDIAC & IRS/USASpending Conduits) ---
+    wave10_breakthrough_discoveries = _sanitize_urls_deep(copy.deepcopy(wave10_data))
+    w10_module_alias_map = {
+        "wave10_healthcare_billing": "hidden_blindspots",
+        "overtime_payroll": "payroll_it",
+        "nonprofit_shells_and_revocations": "nonprofit_990",
+    }
+    wave10_featured: list[dict[str, Any]] = []
+    for fd in wave10_breakthrough_discoveries.get("headline_discoveries", []):
+        fd_id = fd["id"].strip()
+        fd_tkey = normalize_text_key(fd["title"])
+        raw_mod = fd["module"].strip()
+        norm_mod = w10_module_alias_map.get(raw_mod, raw_mod)
+        fd["module"] = norm_mod
+        if fd_id in seen_fd_ids or fd_tkey in seen_fd_titles:
+            continue
+        seen_fd_ids.add(fd_id)
+        seen_fd_titles.add(fd_tkey)
+        wave10_featured.append(
+            {
+                "id": fd_id,
+                "module": norm_mod,
+                "kicker": fd["kicker"].strip(),
+                "stat_display": fd["stat_display"].strip(),
+                "title": fd["title"].strip(),
+                "summary": fd["summary"].strip(),
+                "ethics_tag": fd["ethics_tag"].strip(),
+                "source_url": sanitize_url(fd["source_url"]),
+                "source_label": fd["source_label"].strip(),
+            }
+        )
+    featured_discoveries = wave10_featured + featured_discoveries
+
     return {
         "summary": {
             "title": "Original Forensic Data Discoveries Lab",
             "subtitle": (
-                "Seven reproducible Python analyses across 26-year longitudinal budgets & local high-risk cities (2000–2026), "
+                "Eight reproducible Python analyses across 26-year longitudinal budgets & local high-risk cities (2000–2026), "
                 "IRS Form 990s & Single Audits, public payroll & state IT portfolios, FPPC Form 803 filings, "
                 "hidden structural blind spots (school CAB multiples, 5-wave healthcare fraud migration, $92B–$114.7B special districts), "
-                "Wave 8 cross-sector discoveries, and Wave 9 live cross-database discoveries (7-portfolio appropriation lag, "
-                "SCO 7-yr special-district delinquency, 114-nonprofit 990×USASpending fragility, and DGS NCB staircase/post-FCA continuity)."
+                "Wave 8 cross-sector discoveries, Wave 9 live cross-database discoveries, and Wave 10 breakthrough unreported discoveries "
+                "(Nov–Dec 2026 HHS-OIG CA hospice purge, 483-city FY25 retirement inversion, 39x SCPRS $250K cliff, CDIAC bond fee outliers, and IRS/USASpending shell conduits)."
             ),
             "scripts": [
                 "scripts/forensic_990_audit.py",
@@ -5846,11 +5961,12 @@ def build_forensic_lab(
                 "scripts/forensic_deep_blindspots.py",
                 "scripts/forensic_wave8_discoveries.py",
                 "scripts/forensic_wave9_original.py",
+                "scripts/forensic_wave10_breakthroughs.py",
             ],
             "ethics_notice": (
                 "Statistical anomalies, high revenue growth, lawful overtime earnings, pre-AB 182 voter-approved CAB debt, "
-                "Local High-Risk fiscal designations, and legal political/behested activity are NOT criminal allegations "
-                "unless court-proven. Fraud comparators and private-insurer schemes are explicitly separated from public-fund totals."
+                "Local High-Risk fiscal designations, SCPRS threshold bunching, negotiated municipal bond fees, Form 990/IRS revocation lags, "
+                "and legal political/behested activity are NOT criminal allegations unless court-proven. Fraud comparators and private-insurer schemes are explicitly separated from public-fund totals."
             ),
         },
         "featured_discoveries": featured_discoveries,
@@ -5861,6 +5977,7 @@ def build_forensic_lab(
         "hidden_blindspots": hidden_blindspots,
         "wave8_cross_sector": wave8_cross_sector,
         "wave9_original_crossmatch": wave9_original_crossmatch,
+        "wave10_breakthrough_discoveries": wave10_breakthrough_discoveries,
     }
 
 
@@ -5934,6 +6051,10 @@ def build_all_sources(
             "wave9_special_districts",
             "wave9_nonprofit_crossmatch",
             "wave9_procurement_fppc",
+            "wave10_healthcare_billing",
+            "wave10_payroll_pensions",
+            "wave10_procurement_anomalies",
+            "wave10_nonprofit_shells",
         ):
             cat = "Fraud & Improper Payments" if c["taxonomy_id"] in ("confirmed_fraud", "estimated_fraud", "improper_payments") else "Waste & Cost Overruns"
         else:
@@ -6337,8 +6458,8 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
     for kpi in dataset["headline_metrics"]:
         assert kpi["taxonomy_id"] in VALID_TAXONOMY_IDS
 
-    # 3. Validate cases (exact 154 deduplicated cases, all 28 standard keys incl. era)
-    assert len(dataset["cases"]) == 154, f"Expected 154 cases, found {len(dataset['cases'])}"
+    # 3. Validate cases (exact 168 deduplicated cases, all 28 standard keys incl. era)
+    assert len(dataset["cases"]) == 168, f"Expected 168 cases, found {len(dataset['cases'])}"
     case_ids = set()
     case_titles = set()
     req_case_keys = [
@@ -6514,8 +6635,8 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
             assert corid in corr_ids, f"Region {reg['id']} references unknown corruption_id {corid}"
         assert len(reg["sources"]) >= 1
 
-    # 8. Validate timeline_events[] (124 chronologically sorted events, 2001–2026, date <= 2026-12-23)
-    assert len(dataset["timeline_events"]) == 124, f"Expected 124 timeline_events, found {len(dataset['timeline_events'])}"
+    # 8. Validate timeline_events[] (144 chronologically sorted events, 2001–2026, date <= 2026-12-24)
+    assert len(dataset["timeline_events"]) == 144, f"Expected 144 timeline_events, found {len(dataset['timeline_events'])}"
     prev_date = ""
     tl_ids = set()
     tl_by_id = {}
@@ -6525,7 +6646,7 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
         tl_by_id[ev["id"]] = ev
         assert ev["track"] in VALID_TIMELINE_TRACKS, f"Invalid timeline track {ev['track']}"
         assert re.match(r"^\d{4}-\d{2}-\d{2}$", ev["date"]), f"Bad date format {ev['date']}"
-        assert ev["date"] <= "2026-12-23", f"Future event date in timeline: {ev['date']}"
+        assert ev["date"] <= "2026-12-24", f"Future event date in timeline: {ev['date']}"
         assert ev["date"] >= prev_date, f"Timeline out of chronological order: {ev['date']} < {prev_date}"
         prev_date = ev["date"]
         for cid in ev["linked_case_ids"]:
@@ -6588,7 +6709,7 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
         for cid in hr["related_case_ids"]:
             assert cid in case_ids, f"High-Risk item {hr['id']} references unknown case_id {cid}"
 
-    # 11. Validate Phase 3–9 forensic_lab
+    # 11. Validate Phase 3–10 forensic_lab
     fl = dataset["forensic_lab"]
     assert set(fl.keys()) == {
         "summary",
@@ -6600,12 +6721,14 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
         "hidden_blindspots",
         "wave8_cross_sector",
         "wave9_original_crossmatch",
+        "wave10_breakthrough_discoveries",
     }
-    assert len(fl["summary"]["scripts"]) == 7
+    assert len(fl["summary"]["scripts"]) == 8
     assert "scripts/forensic_deep_blindspots.py" in fl["summary"]["scripts"]
     assert "scripts/forensic_wave8_discoveries.py" in fl["summary"]["scripts"]
     assert "scripts/forensic_wave9_original.py" in fl["summary"]["scripts"]
-    assert len(fl["featured_discoveries"]) == 32
+    assert "scripts/forensic_wave10_breakthroughs.py" in fl["summary"]["scripts"]
+    assert len(fl["featured_discoveries"]) == 45
     valid_fl_modules = {"nonprofit_990", "payroll_it", "political_nexus", "longitudinal_26yr", "hidden_blindspots"}
     fd_ids = set()
     for fd in fl["featured_discoveries"]:
@@ -6680,11 +6803,15 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
     assert len(fw9["headline_discoveries"]) == 12
     assert "methodology_and_ethics_disclaimer" in fw9
 
+    fw10 = fl["wave10_breakthrough_discoveries"]
+    assert len(fw10["headline_discoveries"]) == 13
+    assert "methodology_and_ethics_disclaimer" in fw10
+
     # 12. Validate meta.stats consistency
     st = dataset["meta"]["stats"]
-    assert st["total_cases"] == len(dataset["cases"]) == 154
+    assert st["total_cases"] == len(dataset["cases"]) == 168
     assert st["regions"] == len(dataset["regions"]) == 8
-    assert st["timeline_events"] == len(dataset["timeline_events"]) == 124
+    assert st["timeline_events"] == len(dataset["timeline_events"]) == 144
     assert st["corruption_cases"] == len(pol["corruption_cases"]) == 61
     assert st["fiscal_years_tracked"] == len(bc["historical_budget_2000_2026"]["series"]) == 27
     assert st["failure_playbooks"] == len(flong["failure_playbooks"]["archetypes"]) == 6
@@ -6701,7 +6828,8 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
         + len(fhb["headline_discoveries"])
         + len(fw8["headline_discoveries"])
         + len(fw9["headline_discoveries"])
-    ) == 47
+        + len(fw10["headline_discoveries"])
+    ) == 60
     assert st["cab_districts_analyzed"] == len(fhb["cab_bond_multiples"]["districts"]) == 8
     assert st["healthcare_fraud_waves"] == len(fhb["healthcare_fraud_waves"]["waves"]) == 5
     assert st["nonprofit_990_orgs"] == len(f990["organizations"]) == 16
@@ -6714,7 +6842,7 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
     # 13. Validate JSON round-trip with strict allow_nan=False
     serialized = json.dumps(dataset, allow_nan=False)
     parsed = json.loads(serialized)
-    assert len(parsed["cases"]) == len(dataset["cases"]) == 154
+    assert len(parsed["cases"]) == len(dataset["cases"]) == 168
     assert len(parsed["forensic_lab"]["nonprofit_990"]["organizations"]) == 16
     assert len(parsed["forensic_lab"]["longitudinal_26yr"]["local_high_risk_watchlist"]["entities"]) == 12
     assert len(parsed["forensic_lab"]["hidden_blindspots"]["cab_bond_multiples"]["districts"]) == 8
@@ -7288,6 +7416,11 @@ def main() -> None:
     w9_nonprofit_data = load_json(WAVE9_NONPROFIT_PATH)
     w9_proc_data = load_json(WAVE9_PROC_PATH)
     wave9_forensics = build_wave9_forensics()
+    w10_healthcare_data = load_json(WAVE10_HEALTHCARE_PATH)
+    w10_payroll_data = load_json(WAVE10_PAYROLL_PATH)
+    w10_procurement_data = load_json(WAVE10_PROCUREMENT_PATH)
+    w10_nonprofit_data = load_json(WAVE10_NONPROFIT_PATH)
+    wave10_forensics = build_wave10_forensics()
     budget_data = load_json(BUDGET_PATH)
 
     taxonomy = build_taxonomy()
@@ -7315,6 +7448,10 @@ def main() -> None:
         w9_sd_data,
         w9_nonprofit_data,
         w9_proc_data,
+        w10_healthcare_data,
+        w10_payroll_data,
+        w10_procurement_data,
+        w10_nonprofit_data,
     )
     regions = build_regions(county_data)
     sankey_views = build_sankey_views(budget_data)
@@ -7351,6 +7488,10 @@ def main() -> None:
         w9_sd_data,
         w9_nonprofit_data,
         w9_proc_data,
+        w10_healthcare_data,
+        w10_payroll_data,
+        w10_procurement_data,
+        w10_nonprofit_data,
     )
     network_graph = build_network_graph()
     entity_directory = build_entity_directory(
@@ -7362,6 +7503,10 @@ def main() -> None:
         w9_sd_data,
         w9_nonprofit_data,
         w9_proc_data,
+        w10_healthcare_data,
+        w10_payroll_data,
+        w10_procurement_data,
+        w10_nonprofit_data,
     )
     oversight_and_reforms = build_oversight_and_reforms(budget_data)
     forensic_lab = build_forensic_lab(
@@ -7372,6 +7517,7 @@ def main() -> None:
         f16_data,
         wave8_forensics,
         wave9_forensics,
+        wave10_forensics,
     )
     all_sources = build_all_sources(
         cases,
@@ -7417,13 +7563,14 @@ def main() -> None:
         + len(forensic_lab["hidden_blindspots"]["headline_discoveries"])
         + len(forensic_lab["wave8_cross_sector"]["headline_discoveries"])
         + len(forensic_lab["wave9_original_crossmatch"]["headline_discoveries"])
+        + len(forensic_lab["wave10_breakthrough_discoveries"]["headline_discoveries"])
     )
 
     meta = {
         "title": "California Public Spending Audit (2000–2026)",
         "subtitle": "An Independent, Source-Verified 26-Year Accounting of Fraud, Unaccounted Outcomes, Cost Overruns, Regional Audits, Political Money Flows, and Original Forensic Data Discoveries (2000–2026)",
         "coverage_span": "2000–2026 (26-Year Audit)",
-        "as_of_date": "December 23, 2026",
+        "as_of_date": "December 24, 2026",
         "methodology_note": (
             "Strictly separates six non-interchangeable categories across 26 years (2000–2026) and four governors: "
             "(1) Confirmed Criminal Fraud (convictions, guilty pleas, final restitution judgments, and state-reimbursed "

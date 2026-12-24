@@ -17,16 +17,16 @@ DATASET_PATH = ROOT / "src" / "data" / "audit-dataset.json"
 PUBLIC_DIR = ROOT / "public"
 BASE_URL = "https://california.co-dex.io"
 REPO_URL = "https://github.com/cole-dexter/california-audit"
-LASTMOD = "2026-12-23"
+LASTMOD = "2026-12-24"
 
 ROUTES = [
     ("/", "1.0", "weekly", "Overview — Front-Page Broadsheet, 6 Non-Overlapping Benchmarks & Evidentiary Taxonomy"),
-    ("/forensics", "0.95", "weekly", "Original Forensic Discoveries Lab — 47 Discoveries Across 7 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8 Cross-Sector & Wave 9 Live Cross-Database)"),
+    ("/forensics", "0.95", "weekly", "Original Forensic Discoveries Lab — 60 Discoveries Across 8 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8 Cross-Sector, Wave 9 Live Cross-Database & Wave 10 Breakthroughs)"),
     ("/money", "0.9", "weekly", "Money & Budget — 4-View Interactive Sankey Flow Explorer & FY 2019–27 Macro Budget Scale"),
-    ("/cases", "0.95", "weekly", "Cases & Ledger — 154 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
-    ("/regions", "0.9", "weekly", "Regions & Timeline — 8-Region Interactive California Audit Map & 124-Milestone Chronology (2001–2026)"),
-    ("/politics", "0.9", "weekly", "Politicians & Power — 61 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 138 Entities"),
-    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,040 Verified Primary Source URLs"),
+    ("/cases", "0.95", "weekly", "Cases & Ledger — 168 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
+    ("/regions", "0.9", "weekly", "Regions & Timeline — 8-Region Interactive California Audit Map & 144-Milestone Chronology (2001–2026)"),
+    ("/politics", "0.9", "weekly", "Politicians & Power — 61 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 159 Entities"),
+    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,075 Verified Primary Source URLs"),
 ]
 
 

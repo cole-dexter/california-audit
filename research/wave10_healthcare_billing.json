@@ -1,0 +1,1290 @@
+{
+  "metadata": {
+    "wave": "wave10_healthcare_billing",
+    "title": "Live CMS / HHS-OIG / NPPES California Healthcare Program-Integrity Cross-Match (Oct\u2013Dec 2026)",
+    "as_of_date": "2026-12-24",
+    "author_agent": "medicare-oig-hunter",
+    "ethics_and_evidentiary_note": "Every NPI, CCN, address, exclusion date, and Medicare payment figure is extracted verbatim from live federal open datasets queried on December 24, 2026 (CMS Hospice & Home Health Enrollments Oct 2026, CMS FY/CY 2024 Post-Acute Utilization, CMS 2024 DMEPOS Supplier Utilization, HHS-OIG LEIE Updated Dec 10, 2026, and CMS NPPES NPI Registry API v2.1). No provider is accused of criminal fraud unless convicted; enrollment deactivations, state-action 1128(b)(5) exclusions, per-beneficiary cap-proxy anomalies, and executive-suite co-location clusters are strictly classified as improper_payments or unverified_spending with explicit methodological caveats."
+  },
+  "new_cases": [
+    {
+      "id": "ca-oig-2026-hospice-exclusion-surge-and-vanishing-wave",
+      "title": "California Medicare Hospice Post-2024 'Vanishing Wave' ($1.25B to 911 Deactivated Agencies) & Unreported Nov\u2013Dec 2026 HHS-OIG Exclusion Surge (132 Hospices = 91.7% of U.S. Total)",
+      "short_title": "CA Hospice $1.25B Vanishing Wave & Dec 2026 OIG Purge",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "severity_label": "Mass Regulatory Attrition & Federal Exclusion Surge (Non-Criminal / Administrative Enforcement)",
+      "agency": "Centers for Medicare & Medicaid Services (CMS) / HHS Office of Inspector General (OIG) / California DHCS & CDPH",
+      "amount_low_usd": 152902257,
+      "amount_high_usd": 1480769221,
+      "amount_display": "$1.25B FY2024 Medicare payouts to 911 subsequently vanished CA hospices ($1.48B incl. 240 HHAs); $152.9M to 105 hospices OIG-excluded in Nov\u2013Dec 2026",
+      "amount_basis": "Programmatic cross-match of live CMS FY2024 Medicare Post-Acute Care Utilization (Hospice, 1,819 CA providers totaling $4.31B; Home Health, 2,240 CA providers totaling $3.26B) against live CMS October 2026 Active Enrollments (1,136 CA hospice CCNs; 2,894 CA HHA CCNs) and HHS-OIG LEIE (Dec 10, 2026 release). Lower bound ($152.90M) represents verified FY2024 Medicare payouts to 105 California hospices formally excluded by HHS-OIG in 2026; upper bound ($1.48B) represents combined 2024 Medicare payouts to 1,151 CA hospices (911; $1.246B) and HHAs (240; $234.7M) absent from Oct 2026 active CMS enrollment.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "FY 2024 \u2013 Dec 20, 2026 (2024 Medicare billing vs. Oct 2026 CMS enrollment & Nov\u2013Dec 2026 OIG exclusions)",
+      "era": "2018\u20132026",
+      "region": "Statewide (concentrated in Los Angeles, San Bernardino, Riverside, Orange, San Diego & Ventura Counties)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Figures reflect federal Medicare Fee-For-Service payouts only; Medi-Cal and commercial/Medicare Advantage payouts are excluded.",
+      "overlap_note": "Distinct from criminal DOJ prosecutions in medical-hospice-fraud-la ('Operation Skip Trace') and la-healthcare-takedown-2026; captures statewide administrative Medicare enrollment attrition and the unreported Nov\u2013Dec 2026 HHS-OIG 1128(b)(5) exclusion wave.",
+      "source_dossier": "research/wave10_healthcare_billing.json",
+      "summary": "A live programmatic cross-match of CMS and HHS-OIG datasets reveals two previously unreported late-2026 structural shocks in California's Medicare post-acute sector. First, exactly 911 of California's 1,819 FY2024 Medicare-billing hospices (50.1%) were no longer actively enrolled in Medicare as of October 2026, after collecting $1,246,097,227 (28.9% of California's $4.31B FY2024 hospice spend) in a single fiscal year; those 911 vanished agencies billed +28.4% more per patient ($24,985.91 vs. $19,462.13) and +41.7% longer stays (115.9 vs. 81.8 days/beneficiary) than the 908 surviving agencies. Second, in November\u2013December 2026 alone, HHS-OIG executed an unreported exclusion surge hitting 121 California hospices (49 on Nov 19 and 72 on Dec 20, 2026), bringing California's 2026 total to 132 excluded hospices \u2014 a 26x increase over 2025 (5) and 91.7% of all 144 hospice exclusions nationwide. Yet 136 of 138 (98.6%) California healthcare organizations excluded by HHS-OIG in 2024\u20132026 still display status 'Active' in CMS's live NPPES NPI Registry as of December 24, 2026.",
+      "where_money_went": "Federal Medicare Part A hospice and home health reimbursements paid to 911 subsequently deactivated/revoked California hospices ($1,246,097,227 in FY2024) and 240 deactivated HHAs ($234,671,994 in CY2024). Within the 132 hospices excluded by HHS-OIG in 2026, 105 matched FY2024 Medicare billers collected $152,902,257 across 5,527 beneficiaries \u2014 led by Tranquil Hospice, Inc (Glendale, $7.20M, excl. Dec 20, 2026), Rise N Shine Hospice Inc (Tarzana, $6.32M / $43,886 per beneficiary, excl. Dec 20, 2026), Life Renewal Hospice Care, Inc (Van Nuys, $5.33M), Care And Support Hospice, Inc (Temecula/formerly Montclair, $5.24M), and Vana Hospice, Inc (North Hollywood, $4.57M, excl. Oct 14, 2026 under 1128(b)(7)).",
+      "oversight_findings": "1. 50.1% Hospice Attrition: 911 of 1,819 FY2024 CA billing hospices ($1.246B) absent from Oct 2026 CMS active enrollments; vanished cohort averaged $24,986/bene and 115.9 days/bene vs. $19,462/bene and 81.8 days/bene for survivors. 2. 91.7% National Share of OIG Exclusions: 132 of 144 U.S. hospice OIG exclusions in 2026 were in California (121 in Nov\u2013Dec 2026), predominantly under Social Security Act 1128(b)(5) following state licensing/Medi-Cal revocations. 3. FY2024 Cap Proxy Excess: 170 CA hospices (9.3%) exceeded the FY2024 $33,494.01 statutory aggregate cap proxy by $43.17M; 127 subsequently vanished ($36.37M excess), while 43 remain actively enrolled in Oct 2026 ($74.89M FY2024 pay, $6.80M excess), topped by Pasadena's Gentle Care Hospice Services Corp. (CCN B31505, $53,431/bene, 256.0 days/bene, 1.02 nursing visits/week \u2014 also listed on CMS's FY2026 Hospice APU Non-Compliant quality list). 4. NPPES Deactivation Gap: 136 of 138 (98.6%) CA healthcare organizations excluded by HHS-OIG in 2024\u20132026 remain listed as 'Active' (status 'A') in NPPES despite removal from Medicare FFS enrollment, creating a credentialing blind spot for commercial and Medi-Cal managed care payers.",
+      "agency_response": "CMS imposed Provisional Periods of Enhanced Oversight (PPEO) in California starting July 2023 and expanded revocations through 2025\u20132026; CDPH issued Emergency Hospice Regulations (DPH-18-002E) on June 1, 2026; HHS-OIG followed state revocations with mass 1128(b)(5) federal exclusions in Nov\u2013Dec 2026. Caveat: absence from Oct 2026 active enrollment can reflect voluntary closure, acquisition/CHOW, or administrative deactivation as well as involuntary revocation, and per-beneficiary FY2024 averages are a statistical proxy rather than MAC-adjudicated hospice cap determinations.",
+      "reforms_status": "Partially implemented \u2014 Medicare FFS enrollment systems properly removed all 138 OIG-excluded 2024\u20132026 CA organizations (0 remaining in Oct 2026 FFS enrollment), but NPPES NPI Registry remains unlinked (98.6% still Active) and 43 FY2024 cap-proxy outlier hospices remain actively enrolled.",
+      "sources": [
+        {
+          "title": "HHS-OIG List of Excluded Individuals/Entities (LEIE) Live Downloadable CSV (Updated Dec 10, 2026)",
+          "url": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+          "type": "Federal Enforcement Dataset"
+        },
+        {
+          "title": "CMS Hospice Enrollments Dataset API (2026-10-01 Release, UUID 25704213-e833-4b8b-9dbc-58dd17149209)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/25704213-e833-4b8b-9dbc-58dd17149209/data?filter[STATE]=CA",
+          "type": "Federal Enrollment API"
+        },
+        {
+          "title": "CMS Medicare Post-Acute Care Utilization \u2014 Hospice by Geography and Provider (FY 2024, UUID 4e73f1b5-82cb-4682-8ad2-28493f0b6840)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/4e73f1b5-82cb-4682-8ad2-28493f0b6840/data?filter[STATE]=CA",
+          "type": "Federal Utilization API"
+        },
+        {
+          "title": "CMS FY2026 Hospice Non-Compliant for Annual Payment Update (APU) List (includes CCN B31505)",
+          "url": "https://www.cms.gov/files/document/pac-hospice-fy2026-apu-non-compliant.pdf",
+          "type": "Federal Quality Compliance Report"
+        },
+        {
+          "title": "CDPH Emergency Regulations for Hospice Agencies (DPH-18-002E, June 1, 2026)",
+          "url": "https://www.cdph.ca.gov/documents/ols/dph-18-002e_foe.pdf",
+          "type": "State Regulatory Filing"
+        }
+      ]
+    },
+    {
+      "id": "ca-non-la-border-and-hha-post-acute-shell-clusters-2026",
+      "title": "Non-LA Border-Hopping Post-Acute Clusters (Montclair $28.9M & Simi Valley $12.6M) & Untouched LA Home Health Agency Mega-Clusters Still Active in October 2026",
+      "short_title": "Montclair/Simi Border Clusters & LA HHA Mega-Clusters (2026)",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Geographic Shell-Cluster Risk Signature (Unverified Spending / Audit Target)",
+      "agency": "Centers for Medicare & Medicaid Services (CMS) / California Department of Public Health (CDPH)",
+      "amount_low_usd": 41439642,
+      "amount_high_usd": 78456843,
+      "amount_display": "$41.44M (2024 Medicare payouts to 34 active agencies in Montclair & Simi Valley border clusters); $78.46M incl. top 4 LA HHA mega-buildings",
+      "amount_basis": "Exact sum of FY2024 Hospice and CY2024 Home Health Agency Medicare payments (CMS Post-Acute Care Utilization APIs) joined by CCN to active October 2026 CMS Enrollments at four border-county buildings \u2014 4959 Palo Verde St ($21.42M) and 5050 Palo Verde St ($7.44M) in Montclair (San Bernardino County) plus 5924 E Los Angeles Ave ($6.94M) and 2139 Tapo St ($5.64M) in Simi Valley (Ventura County) = $41,439,642 \u2014 plus the top four surviving LA County HHA-dominated mega-buildings (14545 Friar St $7.80M, 12444 Victory Blvd $10.34M, 225 E Broadway $16.90M, 14531 Hamlin St $1.97M = $37,017,201; combined $78,456,843).",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "FY/CY 2024 Medicare utilization cross-matched to October 1, 2026 active CMS enrollments",
+      "era": "2018\u20132026",
+      "region": "San Bernardino County (Montclair), Ventura County (Simi Valley) & Los Angeles County (Van Nuys, North Hollywood, Glendale)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Reflects Medicare Fee-For-Service payments only; Medi-Cal and commercial billings by the same agencies are not included.",
+      "overlap_note": "Extends beyond prior LA County hospice-only coverage (medical-hospice-fraud-la) to document unreported non-LA border-county clusters in San Bernardino and Ventura Counties plus surviving 2026 LA County Home Health Agency clusters.",
+      "source_dossier": "research/wave10_healthcare_billing.json",
+      "summary": "While federal and state regulators focused intensely on Los Angeles County hospices, a live spatial clustering audit of October 2026 CMS Hospice and Home Health Enrollments reveals that the single highest-dollar Medicare post-acute building cluster in California is NOT in Los Angeles County \u2014 it sits one mile east of the LA County line at 4959 Palo Verde St in Montclair (San Bernardino County), where 11 active agencies (6 hospices + 5 HHAs) in sub-divided executive-suite cubicles (e.g., STE 103A-6, 208C-1, 106C-3, 206C-5) collected $21,419,295 in 2024 Medicare payments. Combined with 6 active agencies across the street at 5050 Palo Verde St ($7.44M), a single 200-yard block in Montclair houses 17 active Medicare agencies collecting $28.86M annually. Across the northwest LA border in Simi Valley (Ventura County), two office buildings \u2014 5924 E Los Angeles Ave (9 agencies, $6.94M) and 2139 Tapo St (8 agencies, $5.64M) \u2014 house 17 active agencies collecting $12.58M. Meanwhile, inside LA County, Home Health Agencies remain heavily clustered in the exact San Fernando Valley and Glendale buildings scrutinized for hospice shells: 42 active HHAs at 14545 Friar St (Van Nuys), 30 at 12444 Victory Blvd (North Hollywood), and 25 at 225 E Broadway (Glendale, $16.90M).",
+      "where_money_went": "2024 Medicare Part A hospice and home health payments to actively enrolled agencies at clustered commercial office suites: 4959 Palo Verde St, Montclair ($21,419,295 across 11 agencies, led by Calstro Hospice Inc at $11.09M, Angels on Earth Hospice at $3.94M, and Lady of Joy Hospice Inc at $3.36M for just 93 beneficiaries = $36,079/bene); 5050 Palo Verde St, Montclair ($7,438,878 across 6 agencies); 5924 E Los Angeles Ave, Simi Valley ($6,939,230 across 9 agencies); 2139 Tapo St, Simi Valley ($5,642,239 across 8 agencies, including Serenity Hospice Care Provider at $38,669/bene); plus 126 active agencies across four LA County HHA-heavy buildings ($37,017,201).",
+      "oversight_findings": "1. Border-County Spillover: Montclair (91763, San Bernardino County) and Simi Valley (93063, Ventura County) sit immediately outside LA County's jurisdictional boundary yet exhibit the identical sub-divided executive-suite clustering signature. Notably, Care And Support Hospice, Inc. (CCN A01797, $5.24M in FY2024), historically listed at 4959 Palo Verde St STE 206A before moving to Temecula, was hit with a Dec 20, 2026 HHS-OIG 1128(b)(5) exclusion. 2. Untouched LA HHA Density: While 50.1% of CA's FY2024 hospices exited active enrollment by Oct 2026, only 10.7% of CA's CY2024 HHAs exited, leaving 14545 Friar St (Van Nuys) with 46 active Medicare agencies (42 HHAs + 4 hospices) and 225 E Broadway (Glendale) with 26 active agencies ($16.90M). 3. Zero Prior Media Reporting: Web search confirms zero major media reports on the Montclair Palo Verde St cluster, the Simi Valley clusters, or the surviving 42-HHA Van Nuys cluster.",
+      "agency_response": "CMS and CDPH have concentrated hospice moratoria and enhanced oversight on newly enrolling providers; co-location in commercial executive suites is not itself unlawful, and individual agencies at these addresses may operate legitimate clinical programs. However, multi-agency executive-suite clustering paired with >$33,494/beneficiary hospice billing represents a primary federal program-integrity audit signature.",
+      "reforms_status": "Unaddressed outside LA hospice moratoria \u2014 California's hospice moratorium does not restrict existing Home Health Agency suite clustering or border-county executive-suite concentrations.",
+      "sources": [
+        {
+          "title": "CMS Hospice Enrollments Dataset API (2026-10-01 Release, UUID 25704213-e833-4b8b-9dbc-58dd17149209)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/25704213-e833-4b8b-9dbc-58dd17149209/data?filter[STATE]=CA",
+          "type": "Federal Enrollment API"
+        },
+        {
+          "title": "CMS Home Health Agency Enrollments Dataset API (2026-10-01 Release, UUID 15f64ab4-3172-4a27-b589-ebd67a6d28aa)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/15f64ab4-3172-4a27-b589-ebd67a6d28aa/data?filter[STATE]=CA",
+          "type": "Federal Enrollment API"
+        },
+        {
+          "title": "CMS Medicare Post-Acute Care Utilization \u2014 Home Health Agency (CY 2024, UUID 43ef03ce-2b60-40a8-958e-146195b5fec7)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/43ef03ce-2b60-40a8-958e-146195b5fec7/data?filter[STATE]=CA",
+          "type": "Federal Utilization API"
+        },
+        {
+          "title": "CMS Medicare Post-Acute Care Utilization \u2014 Hospice (FY 2024, UUID 4e73f1b5-82cb-4682-8ad2-28493f0b6840)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/4e73f1b5-82cb-4682-8ad2-28493f0b6840/data?filter[STATE]=CA",
+          "type": "Federal Utilization API"
+        }
+      ]
+    },
+    {
+      "id": "ca-temecula-medical-supplies-dme-oig-exclusion-2026",
+      "title": "Temecula Medical Supplies, Inc. (NPI 1063294221): $9.12M Single-Year Medicare DMEPOS Billing Blitz (10,338 Beneficiaries, 1.00 Claim/Bene) Followed by Mandatory HHS-OIG 1128(a) Exclusion (June 2026)",
+      "short_title": "Temecula Medical Supplies $9.12M DME & OIG 1128(a) Exclusion",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "severity_label": "Mandatory HHS-OIG 1128(a) Exclusion Following $9.12M DME Billing Spike",
+      "agency": "Centers for Medicare & Medicaid Services (CMS) / HHS Office of Inspector General (OIG)",
+      "amount_low_usd": 9117497,
+      "amount_high_usd": 24037705,
+      "amount_display": "$9.12M Medicare DMEPOS paid in 2024 ($24.04M submitted charges; 10,338 beneficiaries) prior to June 19, 2026 OIG 1128(a) exclusion",
+      "amount_basis": "Exact 2024 CMS Medicare Durable Medical Equipment, Devices & Supplies by Supplier dataset (UUID a2d56d3f-3531-4315-9d87-e29986516b41) record for NPI 1063294221 ($24,037,705.00 submitted charges; $11,694,334.66 Medicare allowed; $9,117,496.87 Medicare paid across 10,338 beneficiaries and 10,341 claims), cross-matched by exact 10-digit NPI to HHS-OIG LEIE (Dec 10, 2026) showing mandatory exclusion code 1128Aa effective June 19, 2026.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "CY 2024 billing \u2013 June 19, 2026 HHS-OIG mandatory exclusion",
+      "era": "2018\u20132026",
+      "region": "Riverside County (Temecula, CA 92590)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": true,
+      "private_insurer_excluded_note": "Reflects federal Medicare Part B DMEPOS payments only; commercial health plan claims (where CIP/BenefitPlans also excluded the supplier on Sept 11, 2025) are excluded.",
+      "overlap_note": "Previously unreported in California media and absent from all existing dataset cases; represents a Riverside County DMEPOS enforcement action caught via live NPI cross-matching.",
+      "source_dossier": "research/wave10_healthcare_billing.json",
+      "summary": "Cross-matching all 5,172 California Medicare DMEPOS suppliers in CMS's 2024 utilization file against the live December 2026 HHS-OIG LEIE exclusion database flags Temecula Medical Supplies, Inc. (NPI 1063294221, 43180 Business Park Dr Ste 104, Temecula, CA 92590) as the sole 2024 CA DMEPOS supplier subsequently hit with a federal OIG exclusion. In 2024 alone, this single business-park suite billed Medicare $24,037,705 and collected $9,117,496.87 across 10,338 beneficiaries and 10,341 claims \u2014 an extraordinary 1.0003 claims-per-beneficiary ratio (39,989 services, $882 average Medicare payout per beneficiary) characteristic of high-volume single-shipment DME billing. HHS-OIG imposed a mandatory 1128Aa exclusion effective June 19, 2026, following an earlier private-plan exclusion effective September 11, 2025.",
+      "where_money_went": "$9,117,496.87 in CY 2024 federal Medicare Part B DMEPOS reimbursements paid to Temecula Medical Supplies, Inc. (Other Medical Supply Company, NPI 1063294221) in Temecula, Riverside County.",
+      "oversight_findings": "1. Extreme Single-Claim Volume Signature: 10,338 distinct beneficiaries generated 10,341 claims (1.0003 claims/bene) for $9.12M in a single calendar year from one Temecula business-park suite. 2. Private-to-Federal Exclusion Lag: Private benefit-plan exclusion notices listed Temecula Medical Supplies effective Sept 11, 2025, nine months before HHS-OIG's mandatory 1128Aa exclusion took effect on June 19, 2026. 3. Proper Deactivation Confirmed: Unlike 98.6% of recent OIG-excluded California hospices, NPI 1063294221 has been removed from both CMS Medicare FFS enrollment and active NPPES search results.",
+      "agency_response": "HHS-OIG placed Temecula Medical Supplies, Inc. under mandatory exclusion (1128Aa) on June 19, 2026, barring all federal healthcare program participation. Caveat: the public OIG LEIE CSV records the mandatory statutory authority (1128Aa) and effective date without publishing the underlying adjudicatory docket or restitution amount.",
+      "reforms_status": "Excluded from federal healthcare programs (June 19, 2026) and removed from active NPPES/Medicare FFS rolls.",
+      "sources": [
+        {
+          "title": "CMS Medicare DMEPOS by Supplier Dataset API (CY 2024, UUID a2d56d3f-3531-4315-9d87-e29986516b41, NPI 1063294221)",
+          "url": "https://data.cms.gov/data-api/v1/dataset/a2d56d3f-3531-4315-9d87-e29986516b41/data?filter[Suplr_NPI]=1063294221",
+          "type": "Federal Utilization API"
+        },
+        {
+          "title": "HHS-OIG List of Excluded Individuals/Entities (LEIE) Live CSV (Updated Dec 10, 2026 \u2014 NPI 1063294221)",
+          "url": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+          "type": "Federal Enforcement Dataset"
+        },
+        {
+          "title": "CIP Excluded Providers Notice (Effective Sept 11, 2025 \u2014 Temecula Medical Supplies)",
+          "url": "https://www.benefitplans.org/excludedlist.html",
+          "type": "Health Plan Exclusion Notice"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [],
+  "new_entities": [
+    {
+      "id": "ent-montclair-palo-verde-cluster",
+      "name": "4959 & 5050 Palo Verde St Post-Acute Office Cluster (Montclair, CA 91763)",
+      "type": "Geographic Cluster / Commercial Office Complex",
+      "role": "San Bernardino County border-corridor executive-suite complex housing 17 active Medicare-enrolled hospices and home health agencies (1 mile east of LA County line)",
+      "exposure_spend_note": "$28,858,173 in combined FY/CY 2024 Medicare payments ($21.42M across 11 agencies at 4959 Palo Verde St \u2014 highest-dollar post-acute building cluster in CA \u2014 plus $7.44M across 6 agencies at 5050 Palo Verde St); includes Lady of Joy Hospice ($36,079/bene) and former tenant Care And Support Hospice (OIG-excluded Dec 20, 2026 after $5.24M FY2024 billing).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-non-la-border-and-hha-post-acute-shell-clusters-2026"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-simi-valley-border-clusters",
+      "name": "5924 E Los Angeles Ave & 2139 Tapo St Post-Acute Clusters (Simi Valley, CA 93063)",
+      "type": "Geographic Cluster / Commercial Office Complex",
+      "role": "Ventura County border-corridor office buildings housing 17 active Medicare-enrolled hospices and home health agencies immediately outside northwest LA County",
+      "exposure_spend_note": "$12,581,469 in combined FY/CY 2024 Medicare payments ($6.94M across 9 agencies at 5924 E Los Angeles Ave; $5.64M across 8 agencies at 2139 Tapo St, including Serenity Hospice Care Provider at $38,669/beneficiary).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-non-la-border-and-hha-post-acute-shell-clusters-2026"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-gentle-care-hospice-pasadena",
+      "name": "Gentle Care Hospice Services Corp. (CCN B31505 / NPI 1184222630)",
+      "type": "Healthcare Provider",
+      "role": "Active Medicare-enrolled hospice in Pasadena, CA (490 S Rosemead Blvd)",
+      "exposure_spend_note": "Highest FY2024 per-beneficiary Medicare payout among still-active Oct 2026 CA hospices >=$1M: $2,778,394 across 52 beneficiaries ($53,431/bene \u2014 +59.5% above FY2024 $33,494.01 statutory cap proxy), 256.0 days/bene, 1.02 nursing visits/week; also listed on CMS FY2026 Hospice APU Non-Compliant quality list.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-oig-2026-hospice-exclusion-surge-and-vanishing-wave"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-temecula-medical-supplies",
+      "name": "Temecula Medical Supplies, Inc. (NPI 1063294221)",
+      "type": "Healthcare Provider (DMEPOS Supplier)",
+      "role": "Riverside County medical supply company (43180 Business Park Dr Ste 104, Temecula, CA 92590)",
+      "exposure_spend_note": "$9,117,496.87 in CY 2024 Medicare DMEPOS payments ($24.04M submitted charges) across 10,338 beneficiaries and 10,341 claims (1.0003 claims/bene); hit with mandatory HHS-OIG 1128Aa exclusion effective June 19, 2026.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-temecula-medical-supplies-dme-oig-exclusion-2026"
+      ],
+      "corruption_ids": []
+    }
+  ],
+  "new_timeline_events": [
+    {
+      "id": "tl-2025-09-11-temecula-dme-cip-excl",
+      "date": "2025-09-11",
+      "year": 2025,
+      "track": "fraud",
+      "title": "Temecula Medical Supplies Listed on Private Health-Plan Exclusion Notice After $9.12M 2024 Medicare DME Blitz",
+      "amount_display": "$9.12M (CY 2024 Medicare DME)",
+      "summary": "Benefit-plan exclusion notices flag Temecula Medical Supplies (NPI 1063294221) nine months ahead of federal HHS-OIG exclusion, after the supplier billed $24.04M and collected $9.12M from Medicare in 2024 across 10,338 beneficiaries (1.0003 claims/beneficiary).",
+      "linked_case_ids": [
+        "ca-temecula-medical-supplies-dme-oig-exclusion-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.benefitplans.org/excludedlist.html",
+      "source_label": "CIP Excluded Providers / CMS 2024 DMEPOS"
+    },
+    {
+      "id": "tl-2026-06-01-cdph-hospice-emergency-regs",
+      "date": "2026-06-01",
+      "year": 2026,
+      "track": "reform",
+      "title": "CDPH Issues Emergency Hospice Regulations (DPH-18-002E) Amid Statewide Post-Acute Crackdown",
+      "amount_display": "911 CA hospices exited ($1.25B FY24)",
+      "summary": "California Department of Public Health issues emergency hospice regulations establishing stricter geographic service-area, staffing, and ownership controls as half (50.1%) of California's FY2024 Medicare-billing hospices exit active federal enrollment.",
+      "linked_case_ids": [
+        "ca-oig-2026-hospice-exclusion-surge-and-vanishing-wave"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.cdph.ca.gov/documents/ols/dph-18-002e_foe.pdf",
+      "source_label": "CDPH DPH-18-002E Finding of Emergency"
+    },
+    {
+      "id": "tl-2026-06-19-temecula-dme-oig-1128aa",
+      "date": "2026-06-19",
+      "year": 2026,
+      "track": "fraud",
+      "title": "HHS-OIG Imposes Mandatory 1128Aa Exclusion on Temecula Medical Supplies, Inc. (NPI 1063294221)",
+      "amount_display": "$9.12M Medicare DME (2024)",
+      "summary": "HHS-OIG adds Temecula Medical Supplies, Inc. to the federal LEIE under mandatory authority 1128Aa, barring the $9.12M Riverside County DMEPOS biller from all federal healthcare programs.",
+      "linked_case_ids": [
+        "ca-temecula-medical-supplies-dme-oig-exclusion-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+      "source_label": "HHS-OIG LEIE (Dec 10, 2026)"
+    },
+    {
+      "id": "tl-2026-10-01-cms-enroll-vanishing-wave",
+      "date": "2026-10-01",
+      "year": 2026,
+      "track": "waste",
+      "title": "CMS Oct 2026 Enrollment Roster Reveals 50.1% Hospice Vanishing Wave & Persistent Montclair/Simi/Van Nuys Clusters",
+      "amount_display": "$1.48B (1,151 vanished) / $78.5M (top clusters)",
+      "summary": "Live CMS October 2026 enrollment data show 911 of 1,819 FY2024 CA hospices ($1.246B) and 240 HHAs ($234.7M) are gone from active Medicare rolls, while border-county clusters in Montclair ($28.86M) and Simi Valley ($12.58M) and LA HHA mega-buildings (42 HHAs at 14545 Friar St) remain active.",
+      "linked_case_ids": [
+        "ca-oig-2026-hospice-exclusion-surge-and-vanishing-wave",
+        "ca-non-la-border-and-hha-post-acute-shell-clusters-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://data.cms.gov/data-api/v1/dataset/25704213-e833-4b8b-9dbc-58dd17149209/data?filter[STATE]=CA",
+      "source_label": "CMS Hospice & HHA Enrollments (Oct 2026)"
+    },
+    {
+      "id": "tl-2026-12-20-oig-ca-hospice-purge",
+      "date": "2026-12-20",
+      "year": 2026,
+      "track": "fraud",
+      "title": "Unreported HHS-OIG Exclusion Surge Hits 121 California Hospices in Nov\u2013Dec 2026 (91.7% of U.S. Total)",
+      "amount_display": "$152.9M FY2024 Medicare (105 matched)",
+      "summary": "HHS-OIG excludes 49 California hospices on Nov 19 and 72 more on Dec 20, 2026 (132 total in 2026 = 91.7% of all U.S. hospice exclusions, up 26x from 5 in 2025). 105 matched agencies collected $152.90M in FY2024 Medicare payouts, yet 98.6% of recent OIG-excluded CA organizations remain listed 'Active' in CMS's NPPES NPI Registry.",
+      "linked_case_ids": [
+        "ca-oig-2026-hospice-exclusion-surge-and-vanishing-wave"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+      "source_label": "HHS-OIG LEIE (Dec 10, 2026) & NPPES API"
+    }
+  ],
+  "new_forensic_discoveries": [
+    {
+      "id": "fd-w10-oig-2026-hospice-purge-and-nppes-gap",
+      "module": "wave10_healthcare_billing",
+      "kicker": "Live HHS-OIG LEIE x CMS Utilization x NPPES Cross-Match (Dec 24, 2026)",
+      "stat_display": "132 CA Hospices (91.7% of U.S.) \u2022 $1.25B Vanished \u2022 98.6% Active in NPPES",
+      "title": "Unreported Nov\u2013Dec 2026 HHS-OIG Exclusion Tsunami Hits 121 California Hospices ($152.9M FY24 Spend) Amid a $1.246B Post-2024 Vanishing Wave \u2014 While 98.6% Remain 'Active' in NPPES",
+      "summary": "Cross-matching live December 2026 HHS-OIG LEIE exclusions against CMS FY2024 Medicare Hospice Utilization and October 2026 Active Enrollments uncovers an unreported nationwide concentration: 132 of 144 U.S. hospice OIG exclusions in 2026 (91.7%) were in California, with 121 hitting in just two batches (49 on Nov 19; 72 on Dec 20) \u2014 a 26x surge over 2025. 105 matched agencies collected $152.90M in FY2024 Medicare payouts. More broadly, 911 of 1,819 FY2024 CA billing hospices (50.1%, $1.246B) vanished from active CMS enrollment by Oct 2026 after billing +28.4% more per patient ($24,986 vs. $19,462) and +41.7% longer stays (115.9 vs. 81.8 days) than surviving agencies. Critically, while Medicare FFS removed all 138 recent OIG-excluded CA organizations, 136 of 138 (98.6%) still show status 'A' (Active) in CMS's public NPPES NPI Registry.",
+      "ethics_tag": "Live Federal Open-Data Cross-Match (Administrative Exclusions & Enrollment Attrition)",
+      "source_url": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+      "source_label": "HHS-OIG LEIE (Dec 10, 2026), CMS Oct 2026 Enrollments & NPPES API v2.1"
+    },
+    {
+      "id": "fd-w10-non-la-border-and-hha-clusters",
+      "module": "wave10_healthcare_billing",
+      "kicker": "Live CMS Oct 2026 Spatial Address Clustering (Non-LA Border & HHA Shadow)",
+      "stat_display": "$28.86M (Montclair Block) \u2022 $12.58M (Simi Valley) \u2022 42 HHAs in 1 Van Nuys Bldg",
+      "title": "California's #1 Highest-Dollar Post-Acute Building Cluster Is Outside LA County (Montclair, $21.4M) \u2014 While LA's Home Health Mega-Clusters Survive Untouched",
+      "summary": "Normalized address clustering across all 4,030 active Oct 2026 CA Medicare Hospice and HHA enrollments joined to 2024 Medicare payouts shows that 4959 Palo Verde St in Montclair (San Bernardino County, 1 mile east of the LA border) leads the entire state in clustered Medicare payouts: 11 active agencies (6 hospices, 5 HHAs) in sub-divided cubicles (STE 103A-6, 208C-1, 106C-3, 206C-5) collected $21.42M in 2024 \u2014 and $28.86M combined with 5050 Palo Verde St across the street. Simi Valley (Ventura County) houses 17 more active agencies ($12.58M) across two buildings. Inside LA County, Home Health Agencies bypassed the hospice purge: 14545 Friar St (Van Nuys) still holds 42 active HHAs + 4 hospices, 12444 Victory Blvd holds 30 HHAs + 5 hospices, and 225 E Broadway (Glendale) holds 25 HHAs + 1 hospice ($16.90M).",
+      "ethics_tag": "Empirical Geographic Concentration & Program-Integrity Risk Indicator (Non-Criminal)",
+      "source_url": "https://data.cms.gov/data-api/v1/dataset/15f64ab4-3172-4a27-b589-ebd67a6d28aa/data?filter[STATE]=CA",
+      "source_label": "CMS Oct 2026 HHA & Hospice Enrollments + FY/CY 2024 Utilization APIs"
+    },
+    {
+      "id": "fd-w10-active-hospice-cap-outliers-and-temecula-dme",
+      "module": "wave10_healthcare_billing",
+      "kicker": "Live FY2024 Medicare Cap Proxy & DMEPOS-OIG Cross-Match",
+      "stat_display": "43 Active Hospices >$33.5K/Bene ($74.9M) \u2022 $9.12M OIG-Excluded Temecula DME",
+      "title": "43 Still-Active CA Hospices Exceeded the FY2024 $33,494 Statutory Cap Proxy \u2014 Plus an Unreported $9.12M Temecula DME Biller Excluded Under OIG 1128(a)",
+      "summary": "170 California hospices (9.3%) exceeded the FY2024 Medicare Hospice Aggregate Cap proxy ($33,494.01/beneficiary) by $43.17M; while 127 exited active enrollment by Oct 2026, 43 agencies ($74.89M FY2024 Medicare pay; $6.80M cap-proxy excess) remain actively enrolled, led by Pasadena's Gentle Care Hospice Services Corp. ($53,431/bene, 256.0 days/bene, 1.02 nurse visits/week \u2014 also on CMS's FY2026 APU Non-Compliant list) and two co-located Sherman Oaks hospices at 15130 Ventura Blvd both exceeding $42,000/bene. Separately, cross-matching 5,172 CA 2024 DMEPOS suppliers against OIG LEIE uncovered Temecula Medical Supplies, Inc. (NPI 1063294221), which collected $9.12M across 10,338 beneficiaries (1.0003 claims/bene) before mandatory OIG 1128Aa exclusion on June 19, 2026.",
+      "ethics_tag": "Empirical Billing Outlier & Federal Exclusion Cross-Match",
+      "source_url": "https://data.cms.gov/data-api/v1/dataset/a2d56d3f-3531-4315-9d87-e29986516b41/data?filter[Suplr_NPI]=1063294221",
+      "source_label": "CMS FY/CY 2024 Hospice & DMEPOS APIs + HHS-OIG LEIE"
+    }
+  ],
+  "reproducible_data": {
+    "query_date_utc": "2026-12-24",
+    "live_endpoints": {
+      "cms_hospice_enrollments_2026_10": "https://data.cms.gov/data-api/v1/dataset/25704213-e833-4b8b-9dbc-58dd17149209/data?filter[STATE]=CA&size=5000",
+      "cms_hha_enrollments_2026_10": "https://data.cms.gov/data-api/v1/dataset/15f64ab4-3172-4a27-b589-ebd67a6d28aa/data?filter[STATE]=CA&size=5000",
+      "cms_hospice_utilization_fy2024": "https://data.cms.gov/data-api/v1/dataset/4e73f1b5-82cb-4682-8ad2-28493f0b6840/data?filter[STATE]=CA&size=5000",
+      "cms_hha_utilization_cy2024": "https://data.cms.gov/data-api/v1/dataset/43ef03ce-2b60-40a8-958e-146195b5fec7/data?filter[STATE]=CA&size=5000",
+      "cms_dmepos_supplier_cy2024": "https://data.cms.gov/data-api/v1/dataset/a2d56d3f-3531-4315-9d87-e29986516b41/data?filter[Suplr_Prvdr_State_Abrvtn]=CA&size=5000",
+      "cms_ffs_provider_enrollment_2026_10": "https://data.cms.gov/data-api/v1/dataset/2457ea29-fc82-48b0-86ec-3b0755de7515/data?filter[NPI]={NPI}",
+      "hhs_oig_leie_csv_2026_12_10": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+      "cms_nppes_api_v2_1": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number={NPI}"
+    },
+    "attrition_summary_2024_vs_oct2026": {
+      "ca_hospice_fy2024_billing_count": 1819,
+      "ca_hospice_fy2024_total_medicare_usd": 4310175574.0,
+      "ca_hospice_oct2026_active_ccns": 1136,
+      "ca_hospice_vanished_count": 911,
+      "ca_hospice_vanished_pct": 50.1,
+      "ca_hospice_vanished_fy2024_medicare_usd": 1246097227.0,
+      "ca_hospice_vanished_share_of_spend_pct": 28.9,
+      "ca_hospice_vanished_avg_pay_per_bene_usd": 24985.91,
+      "ca_hospice_vanished_avg_days_per_bene": 115.9,
+      "ca_hospice_survivor_avg_pay_per_bene_usd": 19462.13,
+      "ca_hospice_survivor_avg_days_per_bene": 81.8,
+      "ca_hha_cy2024_billing_count": 2240,
+      "ca_hha_cy2024_total_medicare_usd": 3255106057.0,
+      "ca_hha_vanished_count": 240,
+      "ca_hha_vanished_pct": 10.7,
+      "ca_hha_vanished_cy2024_medicare_usd": 234671994.0,
+      "combined_vanished_agencies": 1151,
+      "combined_vanished_2024_medicare_usd": 1480769221.0
+    },
+    "oig_leie_2026_hospice_surge": {
+      "ca_hospice_exclusions_by_year": {
+        "2018": 2,
+        "2019": 6,
+        "2020": 3,
+        "2021": 1,
+        "2022": 0,
+        "2023": 2,
+        "2024": 7,
+        "2025": 5,
+        "2026": 132
+      },
+      "ca_hospice_exclusions_2026_by_month": {
+        "2026-04": 1,
+        "2026-06": 1,
+        "2026-07": 1,
+        "2026-08": 4,
+        "2026-10": 4,
+        "2026-11": 49,
+        "2026-12": 72
+      },
+      "us_total_hospice_exclusions_2026": 144,
+      "ca_share_of_us_2026_pct": 91.7,
+      "matched_fy2024_billing_hospices_count": 105,
+      "matched_fy2024_medicare_payout_usd": 152902257.0,
+      "nppes_active_gap_2024_2026_ca_orgs": {
+        "total_tested": 138,
+        "still_active_in_nppes": 136,
+        "pct_active_in_nppes": 98.6,
+        "still_in_oct2026_cms_ffs": 0
+      },
+      "top_15_matched_2026_excluded_ca_hospices": [
+        {
+          "npi": "1316401151",
+          "ccn": "B21682",
+          "provider_name": "Tranquil Hospice, Inc",
+          "leie_busname": "TRANQUIL HOSPICE, INC",
+          "city": "GLENDALE",
+          "zip": "91205",
+          "excl_date": "20261220",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 7203460.0,
+          "fy2024_beneficiaries": 223,
+          "fy2024_pay_per_beneficiary_usd": 32302.51
+        },
+        {
+          "npi": "1447836341",
+          "ccn": "B51664",
+          "provider_name": "Rise N Shine Hospice Inc",
+          "leie_busname": "RISE N SHINE HOSPICE INC",
+          "city": "TARZANA",
+          "zip": "91356",
+          "excl_date": "20261220",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 6319519.0,
+          "fy2024_beneficiaries": 144,
+          "fy2024_pay_per_beneficiary_usd": 43885.55
+        },
+        {
+          "npi": "1124638366",
+          "ccn": "B31618",
+          "provider_name": "Life Renewal Hospice Care, Inc",
+          "leie_busname": "LIFE RENEWAL HOSPICE CARE INC",
+          "city": "VAN NUYS",
+          "zip": "91406",
+          "excl_date": "20261220",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 5326441.0,
+          "fy2024_beneficiaries": 178,
+          "fy2024_pay_per_beneficiary_usd": 29923.83
+        },
+        {
+          "npi": "1912545922",
+          "ccn": "A01797",
+          "provider_name": "Care And Support Hospice, Inc",
+          "leie_busname": "CARE AND SUPPORT HOSPICE, INC",
+          "city": "TEMECULA",
+          "zip": "92592",
+          "excl_date": "20261220",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 5242371.0,
+          "fy2024_beneficiaries": 196,
+          "fy2024_pay_per_beneficiary_usd": 26746.79
+        },
+        {
+          "npi": "1962038208",
+          "ccn": "B31587",
+          "provider_name": "Vana Hospice, Inc",
+          "leie_busname": "VANA HOSPICE, INC",
+          "city": "NORTH HOLLYWOOD",
+          "zip": "91606",
+          "excl_date": "20261014",
+          "excl_type": "1128b7",
+          "fy2024_medicare_payment_usd": 4571884.0,
+          "fy2024_beneficiaries": 157,
+          "fy2024_pay_per_beneficiary_usd": 29120.28
+        },
+        {
+          "npi": "1730701418",
+          "ccn": "B21584",
+          "provider_name": "Healthy Lifestyle Hospice Care, Inc",
+          "leie_busname": "HEALTHY LIFESTYLE HOSPICE CARE",
+          "city": "GLENDALE",
+          "zip": "91203",
+          "excl_date": "20261220",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 3541912.0,
+          "fy2024_beneficiaries": 98,
+          "fy2024_pay_per_beneficiary_usd": 36141.96
+        },
+        {
+          "npi": "1245639616",
+          "ccn": "921722",
+          "provider_name": "Vista Hospice Care Inc",
+          "leie_busname": "VISTA HOSPICE CARE INC",
+          "city": "VISTA",
+          "zip": "92083",
+          "excl_date": "20261220",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 3245139.0,
+          "fy2024_beneficiaries": 109,
+          "fy2024_pay_per_beneficiary_usd": 29771.92
+        },
+        {
+          "npi": "1649885468",
+          "ccn": "B21789",
+          "provider_name": "Eagles Wings Hospice Llc",
+          "leie_busname": "EAGLES WINGS HOSPICE LLC",
+          "city": "TEMECULA",
+          "zip": "92590",
+          "excl_date": "20261220",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 3173320.0,
+          "fy2024_beneficiaries": 113,
+          "fy2024_pay_per_beneficiary_usd": 28082.48
+        },
+        {
+          "npi": "1629694872",
+          "ccn": "B21517",
+          "provider_name": "Joy Hospice Care, Inc",
+          "leie_busname": "JOY HOSPICE CARE INC",
+          "city": "TARZANA",
+          "zip": "91356",
+          "excl_date": "20261220",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 2798831.0,
+          "fy2024_beneficiaries": 110,
+          "fy2024_pay_per_beneficiary_usd": 25443.92
+        },
+        {
+          "npi": "1417500133",
+          "ccn": "A11603",
+          "provider_name": "Central Hospice Care Inc",
+          "leie_busname": "CENTRAL HOSPICE CARE, INC",
+          "city": "UPLAND",
+          "zip": "91786",
+          "excl_date": "20261220",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 2726493.0,
+          "fy2024_beneficiaries": 100,
+          "fy2024_pay_per_beneficiary_usd": 27264.93
+        },
+        {
+          "npi": "1225429418",
+          "ccn": "751782",
+          "provider_name": "Doctors Preferred Hospice, Inc",
+          "leie_busname": "DOCTORS PREFERRED HOSPICE INC",
+          "city": "NORTH HOLLYWOOD",
+          "zip": "91606",
+          "excl_date": "20261220",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 2625670.0,
+          "fy2024_beneficiaries": 61,
+          "fy2024_pay_per_beneficiary_usd": 43043.77
+        },
+        {
+          "npi": "1295326452",
+          "ccn": "B31589",
+          "provider_name": "Exquisite Touch Hospice",
+          "leie_busname": "EXQUISITE TOUCH HOSPICE",
+          "city": "WEST COVINA",
+          "zip": "91790",
+          "excl_date": "20261119",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 2615495.0,
+          "fy2024_beneficiaries": 153,
+          "fy2024_pay_per_beneficiary_usd": 17094.74
+        },
+        {
+          "npi": "1992344915",
+          "ccn": "B21561",
+          "provider_name": "Mona Hospice, Inc",
+          "leie_busname": "MONA HOSPICE INC",
+          "city": "VAN NUYS",
+          "zip": "91411",
+          "excl_date": "20261220",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 2543999.0,
+          "fy2024_beneficiaries": 70,
+          "fy2024_pay_per_beneficiary_usd": 36342.84
+        },
+        {
+          "npi": "1811407604",
+          "ccn": "A11581",
+          "provider_name": "Go For Help Hospice, Inc",
+          "leie_busname": "GO FOR HELP HOSPICE, INC",
+          "city": "VALLEY VILLAGE",
+          "zip": "91607",
+          "excl_date": "20261220",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 2416808.0,
+          "fy2024_beneficiaries": 134,
+          "fy2024_pay_per_beneficiary_usd": 18035.88
+        },
+        {
+          "npi": "1124448857",
+          "ccn": "A01751",
+          "provider_name": "Guardian Angels Hospice Care Inc",
+          "leie_busname": "GUARDIAN ANGELS HOSPICE CARE I",
+          "city": "VAN NUYS",
+          "zip": "91401",
+          "excl_date": "20261220",
+          "excl_type": "1128b5",
+          "fy2024_medicare_payment_usd": 2355105.0,
+          "fy2024_beneficiaries": 68,
+          "fy2024_pay_per_beneficiary_usd": 34633.9
+        }
+      ]
+    },
+    "fy2024_hospice_cap_proxy_analysis": {
+      "fy2024_statutory_cap_usd": 33494.01,
+      "total_ca_hospices_over_cap": 170,
+      "total_cap_proxy_excess_usd": 43166793.27,
+      "vanished_over_cap_count": 127,
+      "vanished_over_cap_excess_usd": 36367438.6,
+      "still_active_oct2026_over_cap_count": 43,
+      "still_active_oct2026_over_cap_fy2024_pay_usd": 74892677.0,
+      "still_active_oct2026_over_cap_excess_usd": 6799354.67,
+      "top_12_still_active_cap_outliers": [
+        {
+          "ccn": "B31505",
+          "npi": "1184222630",
+          "provider_name": "Gentle Care Hospice Services Corp.",
+          "address": "490 S ROSEMEAD BLVD STE 3",
+          "city": "Pasadena",
+          "zip": "91107",
+          "fy2024_medicare_payment_usd": 2778394.0,
+          "fy2024_beneficiaries": 52,
+          "fy2024_pay_per_beneficiary_usd": 53430.65,
+          "fy2024_days_per_beneficiary": 256.0,
+          "fy2024_nursing_visits_per_week": 1.02,
+          "cap_proxy_excess_usd": 1036705.48
+        },
+        {
+          "ccn": "B31769",
+          "npi": "1821602822",
+          "provider_name": "Real Mind Hospice & Palliative Care, Inc",
+          "address": "15130 VENTURA BLVD STE 318",
+          "city": "Sherman Oaks",
+          "zip": "91403",
+          "fy2024_medicare_payment_usd": 1664927.0,
+          "fy2024_beneficiaries": 38,
+          "fy2024_pay_per_beneficiary_usd": 43813.87,
+          "fy2024_days_per_beneficiary": 207.4,
+          "fy2024_nursing_visits_per_week": 1.06,
+          "cap_proxy_excess_usd": 392154.62
+        },
+        {
+          "ccn": "751654",
+          "npi": "1447682430",
+          "provider_name": "Nova Home Hospice Inc",
+          "address": "1551 W. 13TH STREET SUITE 104",
+          "city": "Upland",
+          "zip": "91786",
+          "fy2024_medicare_payment_usd": 1486605.0,
+          "fy2024_beneficiaries": 35,
+          "fy2024_pay_per_beneficiary_usd": 42474.43,
+          "fy2024_days_per_beneficiary": 208.2,
+          "fy2024_nursing_visits_per_week": 0.98,
+          "cap_proxy_excess_usd": 314314.65
+        },
+        {
+          "ccn": "751501",
+          "npi": "1194097741",
+          "provider_name": "Sacred Life Hospice",
+          "address": "15130 VENTURA BLVD STE 304",
+          "city": "Sherman Oaks",
+          "zip": "91403",
+          "fy2024_medicare_payment_usd": 1517168.0,
+          "fy2024_beneficiaries": 36,
+          "fy2024_pay_per_beneficiary_usd": 42143.56,
+          "fy2024_days_per_beneficiary": 197.1,
+          "fy2024_nursing_visits_per_week": 1.83,
+          "cap_proxy_excess_usd": 311383.64
+        },
+        {
+          "ccn": "B21683",
+          "npi": "1457821639",
+          "provider_name": "Radiant Hospice, Inc",
+          "address": "19725 SHERMAN WAY STE 295D",
+          "city": "Winnetka",
+          "zip": "91306",
+          "fy2024_medicare_payment_usd": 1122515.0,
+          "fy2024_beneficiaries": 28,
+          "fy2024_pay_per_beneficiary_usd": 40089.82,
+          "fy2024_days_per_beneficiary": 199.3,
+          "fy2024_nursing_visits_per_week": 1.12,
+          "cap_proxy_excess_usd": 184682.72
+        },
+        {
+          "ccn": "A01692",
+          "npi": "1053818062",
+          "provider_name": "Warm Care Hospice And Palliative Care",
+          "address": "12550 BROOKHURST ST STE C",
+          "city": "Garden Grove",
+          "zip": "92840",
+          "fy2024_medicare_payment_usd": 2597137.0,
+          "fy2024_beneficiaries": 65,
+          "fy2024_pay_per_beneficiary_usd": 39955.95,
+          "fy2024_days_per_beneficiary": 188.8,
+          "fy2024_nursing_visits_per_week": 1.0,
+          "cap_proxy_excess_usd": 420026.35
+        },
+        {
+          "ccn": "A01741",
+          "npi": "1811454283",
+          "provider_name": "Universal Health Net Monterey, Inc",
+          "address": "824 MUNRAS AVE STE C",
+          "city": "Monterey",
+          "zip": "93940",
+          "fy2024_medicare_payment_usd": 1371828.0,
+          "fy2024_beneficiaries": 35,
+          "fy2024_pay_per_beneficiary_usd": 39195.09,
+          "fy2024_days_per_beneficiary": 152.9,
+          "fy2024_nursing_visits_per_week": 1.13,
+          "cap_proxy_excess_usd": 199537.65
+        },
+        {
+          "ccn": "B41661",
+          "npi": "1700431392",
+          "provider_name": "Assistive Hospice And Palliative Care",
+          "address": "4540 KEARNY VILLA RD STE 213",
+          "city": "San Diego",
+          "zip": "92123",
+          "fy2024_medicare_payment_usd": 3736359.0,
+          "fy2024_beneficiaries": 101,
+          "fy2024_pay_per_beneficiary_usd": 36993.65,
+          "fy2024_days_per_beneficiary": 178.0,
+          "fy2024_nursing_visits_per_week": 1.32,
+          "cap_proxy_excess_usd": 353463.99
+        },
+        {
+          "ccn": "B31540",
+          "npi": "1558724716",
+          "provider_name": "Ivs Hospice, Inc",
+          "address": "7034 VAN NUYS BLVD STE F",
+          "city": "Van Nuys",
+          "zip": "91405",
+          "fy2024_medicare_payment_usd": 1649062.0,
+          "fy2024_beneficiaries": 45,
+          "fy2024_pay_per_beneficiary_usd": 36645.82,
+          "fy2024_days_per_beneficiary": 175.1,
+          "fy2024_nursing_visits_per_week": 1.08,
+          "cap_proxy_excess_usd": 141831.55
+        },
+        {
+          "ccn": "B31550",
+          "npi": "1316546351",
+          "provider_name": "Kindness Hospice Care, Inc",
+          "address": "12444 VICTORY BLVD STE 208",
+          "city": "N Hollywood",
+          "zip": "91606",
+          "fy2024_medicare_payment_usd": 2960584.0,
+          "fy2024_beneficiaries": 81,
+          "fy2024_pay_per_beneficiary_usd": 36550.42,
+          "fy2024_days_per_beneficiary": 172.0,
+          "fy2024_nursing_visits_per_week": 1.01,
+          "cap_proxy_excess_usd": 247569.19
+        },
+        {
+          "ccn": "B21785",
+          "npi": "1922612118",
+          "provider_name": "Well Care Hospice Inc",
+          "address": "1543 E PALMDALE BLVD STE J",
+          "city": "Palmdale",
+          "zip": "93550",
+          "fy2024_medicare_payment_usd": 2672879.0,
+          "fy2024_beneficiaries": 74,
+          "fy2024_pay_per_beneficiary_usd": 36119.99,
+          "fy2024_days_per_beneficiary": 171.2,
+          "fy2024_nursing_visits_per_week": 1.05,
+          "cap_proxy_excess_usd": 194322.26
+        },
+        {
+          "ccn": "B21630",
+          "npi": "1760004147",
+          "provider_name": "Lady Of Joy Hospice, Inc",
+          "address": "4959 PALO VERDE ST STE 103A-6",
+          "city": "Montclair",
+          "zip": "91763",
+          "fy2024_medicare_payment_usd": 3355308.0,
+          "fy2024_beneficiaries": 93,
+          "fy2024_pay_per_beneficiary_usd": 36078.58,
+          "fy2024_days_per_beneficiary": 179.2,
+          "fy2024_nursing_visits_per_week": 2.07,
+          "cap_proxy_excess_usd": 240365.07
+        }
+      ]
+    },
+    "border_county_and_la_hha_clusters_oct2026": {
+      "montclair_4959_palo_verde_st": {
+        "county": "San Bernardino",
+        "unique_npis": 11,
+        "total_2024_medicare_usd": 21419295.0,
+        "agencies": [
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1245603109",
+            "ccn": "921600",
+            "organization_name": "CALSTRO HOSPICE INC",
+            "dba": null,
+            "incorporation_date": "2018-08-27",
+            "address": "4959 PALO VERDE ST STE 108B",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 11085440.0,
+            "beneficiaries_2024": 564
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1093082281",
+            "ccn": "551703",
+            "organization_name": "ANGELS ON EARTH HOSPICE",
+            "dba": null,
+            "incorporation_date": "2011-05-13",
+            "address": "4959 PALO VERDE ST STE 202A",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 3939900.0,
+            "beneficiaries_2024": 217
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1760004147",
+            "ccn": "B21630",
+            "organization_name": "LADY OF JOY HOSPICE INC",
+            "dba": null,
+            "incorporation_date": "2020-03-27",
+            "address": "4959 PALO VERDE ST STE 103A-6",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 3355308.0,
+            "beneficiaries_2024": 93
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1083609853",
+            "ccn": "058063",
+            "organization_name": "PRIORITY ONE HOME HEALTH SERVICES INC",
+            "dba": null,
+            "incorporation_date": "2000-06-08",
+            "address": "4959 PALO VERDE ST STE 108C",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 1434491.0,
+            "beneficiaries_2024": 198
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1063744688",
+            "ccn": "059310",
+            "organization_name": "ACES HOME HEALTHCARE SERVICES, INC.",
+            "dba": null,
+            "incorporation_date": "2003-07-10",
+            "address": "4959 PALO VERDE ST STE 102B",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 453744.0,
+            "beneficiaries_2024": 44
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1649880964",
+            "ccn": "B51618",
+            "organization_name": "SUMMER BREEZE HEALTHCARE",
+            "dba": null,
+            "incorporation_date": "2020-06-22",
+            "address": "4959 PALO VERDE ST STE 106C-3",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 441898.0,
+            "beneficiaries_2024": 27
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1376160358",
+            "ccn": "A11756",
+            "organization_name": "LIVING ANGELS HOSPICE CARE",
+            "dba": null,
+            "incorporation_date": "2020-05-14",
+            "address": "4959 PALO VERDE ST STE 208C-1",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 316450.0,
+            "beneficiaries_2024": 20
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1720334626",
+            "ccn": "551742",
+            "organization_name": "PRIORITY ONE HOSPICE, INC.",
+            "dba": null,
+            "incorporation_date": "2012-08-11",
+            "address": "4959 PALO VERDE ST STE 107C",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 234349.0,
+            "beneficiaries_2024": 15
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1881127215",
+            "ccn": "559169",
+            "organization_name": "ADVANCED WELLNESS HOMECARE INC",
+            "dba": null,
+            "incorporation_date": null,
+            "address": "4959 PALO VERDE ST STE 206C-5",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 115299.0,
+            "beneficiaries_2024": 14
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1427150978",
+            "ccn": "059032",
+            "organization_name": "ANGELS ON EARTH HOME HEALTH INC",
+            "dba": null,
+            "incorporation_date": "2009-11-15",
+            "address": "4959 PALO VERDE ST STE 201A",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 42416.0,
+            "beneficiaries_2024": 11
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1073712097",
+            "ccn": "058347",
+            "organization_name": "METRO CARE HOME HEALTH SERVICES, INC.",
+            "dba": null,
+            "incorporation_date": "2004-08-25",
+            "address": "4959 PALO VERDE ST STE 104A",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 0.0,
+            "beneficiaries_2024": 0
+          }
+        ]
+      },
+      "montclair_5050_palo_verde_st": {
+        "county": "San Bernardino",
+        "unique_npis": 6,
+        "total_2024_medicare_usd": 7438878.0,
+        "agencies": [
+          {
+            "provider_type": "HHA",
+            "npi": "1972864981",
+            "ccn": "059482",
+            "organization_name": "ONORIA HEALTH CARE PROVIDER INC. HOME HEALTH AND HOSPICE SERVICES",
+            "dba": null,
+            "incorporation_date": "2012-01-04",
+            "address": "5050 PALO VERDE ST STE 120",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 3662987.0,
+            "beneficiaries_2024": 499
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1912333790",
+            "ccn": "921555",
+            "organization_name": "CINTA HOSPICE CARE INC",
+            "dba": null,
+            "incorporation_date": "2013-09-03",
+            "address": "5050 PALO VERDE ST STE 101",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 2245708.0,
+            "beneficiaries_2024": 105
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1487203832",
+            "ccn": "559655",
+            "organization_name": "BRIGHTLANE HEALTHCARE INC",
+            "dba": null,
+            "incorporation_date": "2016-08-30",
+            "address": "5050 PALO VERDE ST STE 212",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 1310983.0,
+            "beneficiaries_2024": 271
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1033301270",
+            "ccn": "058436",
+            "organization_name": "VISION 6 CORP",
+            "dba": "INLAND VALLEY HOME HEALTH AGENCY",
+            "incorporation_date": "2004-11-12",
+            "address": "5050 PALO VERDE ST STE 209",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 219200.0,
+            "beneficiaries_2024": 31
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1225581366",
+            "ccn": "B51727",
+            "organization_name": "ALORIA HEALTHCARE",
+            "dba": null,
+            "incorporation_date": "2016-07-12",
+            "address": "5050 PALO VERDE ST STE 213",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 0.0,
+            "beneficiaries_2024": 0
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1730730805",
+            "ccn": "559679",
+            "organization_name": "SIMA CORPORATE GROUP",
+            "dba": null,
+            "incorporation_date": "2008-08-11",
+            "address": "5050 PALO VERDE ST STE 125",
+            "city": "MONTCLAIR",
+            "zip": "91763",
+            "pay_2024_usd": 0.0,
+            "beneficiaries_2024": 0
+          }
+        ]
+      },
+      "simi_valley_5924_e_los_angeles_ave": {
+        "county": "Ventura",
+        "unique_npis": 9,
+        "total_2024_medicare_usd": 6939230.0,
+        "agencies": [
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1487025458",
+            "ccn": "A01546",
+            "organization_name": "FAITHFUL HOSPICE CARE INC",
+            "dba": null,
+            "incorporation_date": "2017-01-19",
+            "address": "5924 E LOS ANGELES AVE STE F",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 1910460.0,
+            "beneficiaries_2024": 92
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1487101739",
+            "ccn": "921632",
+            "organization_name": "FREE SPIRIT HOSPICE INC",
+            "dba": "AASTA HOSPICE",
+            "incorporation_date": "2016-07-19",
+            "address": "5924 E LOS ANGELES AVE STE R",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 1909888.0,
+            "beneficiaries_2024": 87
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1093961823",
+            "ccn": "059083",
+            "organization_name": "DEPENDABLE HOME CARE SERVICES INC",
+            "dba": null,
+            "incorporation_date": "2008-06-24",
+            "address": "5924 E LOS ANGELES AVE STE O",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 1492506.0,
+            "beneficiaries_2024": 117
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1063896835",
+            "ccn": "921745",
+            "organization_name": "AMERICUS HOSPICE INC",
+            "dba": null,
+            "incorporation_date": "2015-04-20",
+            "address": "5924 E LOS ANGELES AVENUE STE T",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 946648.0,
+            "beneficiaries_2024": 53
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1366082349",
+            "ccn": "B41734",
+            "organization_name": "AGAPE HOSPICE CARE, INC.",
+            "dba": null,
+            "incorporation_date": "2019-09-16",
+            "address": "5924 E LOS ANGELES AVE STE L",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 345596.0,
+            "beneficiaries_2024": 13
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1720588288",
+            "ccn": "757401",
+            "organization_name": "ABSOLUTE COMFORT HOME HEALTHCARE INC",
+            "dba": null,
+            "incorporation_date": "2018-01-26",
+            "address": "5924 E LOS ANGELES AVE STE J",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 334132.0,
+            "beneficiaries_2024": 39
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1073149563",
+            "ccn": "B51660",
+            "organization_name": "ALPHA HOSPICE CARE INC.",
+            "dba": null,
+            "incorporation_date": "2019-10-14",
+            "address": "5924 E LOS ANGELES AVE STE U",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 0.0,
+            "beneficiaries_2024": 0
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1851968168",
+            "ccn": "757373",
+            "organization_name": "WELLBE HOME HEALTH INC",
+            "dba": null,
+            "incorporation_date": "2021-05-23",
+            "address": "5924 E LOS ANGELES AVE STE Q",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 0.0,
+            "beneficiaries_2024": 0
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1972173128",
+            "ccn": "757588",
+            "organization_name": "WESTMED HOME HEALTH INC",
+            "dba": null,
+            "incorporation_date": "2021-04-11",
+            "address": "5924 E LOS ANGELES AVE STE P",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 0.0,
+            "beneficiaries_2024": 0
+          }
+        ]
+      },
+      "simi_valley_2139_tapo_st": {
+        "county": "Ventura",
+        "unique_npis": 8,
+        "total_2024_medicare_usd": 5642239.0,
+        "agencies": [
+          {
+            "provider_type": "HHA",
+            "npi": "1366528408",
+            "ccn": "058442",
+            "organization_name": "SUMMIT HOME HEALTH, INC",
+            "dba": "ANGELS OF SUMMIT HOME HEALTH",
+            "incorporation_date": "2006-06-29",
+            "address": "2139 TAPO ST STE 210",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 2436515.0,
+            "beneficiaries_2024": 222
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1952675233",
+            "ccn": "059522",
+            "organization_name": "UNIVERSAL PREVENTIVE HOME HEALTH CARE, INC.",
+            "dba": null,
+            "incorporation_date": "2012-02-28",
+            "address": "2139 TAPO ST 205",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 1479042.0,
+            "beneficiaries_2024": 109
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1003212010",
+            "ccn": "751673",
+            "organization_name": "SERENITY HOSPICE CARE PROVIDER, INC",
+            "dba": "GOOD HEART HOSPICE & PALLIATIVE CARE SIMI VALLEY",
+            "incorporation_date": null,
+            "address": "2139 TAPO ST STE 212",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 850711.0,
+            "beneficiaries_2024": 22
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1710358320",
+            "ccn": "921730",
+            "organization_name": "UNITED HEARTS HOSPICE HEALTH SERVICES INC",
+            "dba": null,
+            "incorporation_date": "2015-08-03",
+            "address": "2139 TAPO ST STE 219",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 416265.0,
+            "beneficiaries_2024": 22
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1619532702",
+            "ccn": "757167",
+            "organization_name": "CARE FIRST HOME HEALTH CARE INC",
+            "dba": "OPTIMAL CARE FIRST",
+            "incorporation_date": "2019-03-25",
+            "address": "2139 TAPO ST STE 206",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 323928.0,
+            "beneficiaries_2024": 33
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1750046694",
+            "ccn": "757722",
+            "organization_name": "VALEO HOME HEALTH CARE, INC",
+            "dba": null,
+            "incorporation_date": null,
+            "address": "2139 TAPO ST STE 222",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 135778.0,
+            "beneficiaries_2024": 35
+          },
+          {
+            "provider_type": "HOSPICE",
+            "npi": "1932501814",
+            "ccn": "B51749",
+            "organization_name": "COMFORT CARE HOSPICE PROVIDERS",
+            "dba": null,
+            "incorporation_date": "2014-08-19",
+            "address": "2139 TAPO ST STE 209",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 0.0,
+            "beneficiaries_2024": 0
+          },
+          {
+            "provider_type": "HHA",
+            "npi": "1023773256",
+            "ccn": "757985",
+            "organization_name": "VITA HOME HEALTH CARE INC",
+            "dba": null,
+            "incorporation_date": null,
+            "address": "2139 TAPO ST STE 214",
+            "city": "SIMI VALLEY",
+            "zip": "93063",
+            "pay_2024_usd": 0.0,
+            "beneficiaries_2024": 0
+          }
+        ]
+      },
+      "top_la_county_hha_mega_buildings_oct2026": [
+        {
+          "address": "14545 FRIAR ST, VAN NUYS 91411",
+          "active_hhas": 42,
+          "active_hospices": 4,
+          "total_npis": 46,
+          "pay_2024_usd": 7803954.0
+        },
+        {
+          "address": "12444 VICTORY BLVD, NORTH HOLLYWOOD 91606",
+          "active_hhas": 30,
+          "active_hospices": 5,
+          "total_npis": 35,
+          "pay_2024_usd": 10337286.0
+        },
+        {
+          "address": "225 E BROADWAY, GLENDALE 91205",
+          "active_hhas": 25,
+          "active_hospices": 1,
+          "total_npis": 26,
+          "pay_2024_usd": 16901846.0
+        },
+        {
+          "address": "14531 HAMLIN ST, VAN NUYS 91411",
+          "active_hhas": 19,
+          "active_hospices": 0,
+          "total_npis": 19,
+          "pay_2024_usd": 1974115.0
+        }
+      ]
+    },
+    "temecula_medical_supplies_dme_2024_oig_2026": {
+      "npi": "1063294221",
+      "supplier_name": "Temecula Medical Supplies",
+      "leie_busname": "TEMECULA MEDICAL SUPPLIES, INC",
+      "address": "43180 Business Park Dr Ste 104, Temecula, CA 92590",
+      "specialty": "Other Medical Supply Company",
+      "cy2024_beneficiaries": 10338,
+      "cy2024_claims": 10341,
+      "cy2024_claims_per_beneficiary": 1.0003,
+      "cy2024_services": 39989,
+      "cy2024_submitted_charges_usd": 24037705.0,
+      "cy2024_medicare_allowed_usd": 11694334.66,
+      "cy2024_medicare_paid_usd": 9117496.87,
+      "oig_excl_date": "2026-06-19",
+      "oig_excl_type": "1128Aa",
+      "nppes_status_2026_12_24": "REMOVED/NONE",
+      "cms_ffs_oct2026_enrolled": false
+    }
+  }
+}

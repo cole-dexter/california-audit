@@ -1,0 +1,970 @@
+{
+  "metadata": {
+    "wave": "wave10_nonprofit_shells",
+    "generated_date": "2026-12-24",
+    "methodology": "Live programmatic cross-match of top 400 California nonprofit federal grant recipients from USASpending.gov API v2 (FY2024-FY2026, award_type_codes 02-05, place_of_performance CA; 230 non-university/non-hospital/non-government candidates >= $5M) against ProPublica Nonprofit Explorer API v2 (IRS Form 990/990-EZ multi-year series) and the live IRS Auto-Revocation of Exemption List (1,229,612 revoked EINs from apps.irs.gov/pub/epostcard/data-download-revocation.zip), strictly excluding all 37 EINs previously examined in audit-dataset.json and wave9_nonprofit_crossmatch.json. Novelty verified via Google Search confirming zero major California media reporting on the flagged financial/revocation anomalies.",
+    "apis_queried": [
+      "https://api.usaspending.gov/api/v2/search/spending_by_category/recipient/",
+      "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+      "https://api.usaspending.gov/api/v2/search/spending_by_transaction/",
+      "https://api.usaspending.gov/api/v2/recipient/{recipient_id}/?year=all",
+      "https://projects.propublica.org/nonprofits/api/v2/search.json",
+      "https://projects.propublica.org/nonprofits/api/v2/organizations/{ein}.json",
+      "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip"
+    ],
+    "screening_funnel": {
+      "usaspending_ca_nonprofit_recipients_pulled": 400,
+      "candidates_gte_5m_excluding_univ_hosp_gov": 230,
+      "excluded_previously_audited_eins": 37,
+      "irs_auto_revocation_records_loaded": 1229612,
+      "initial_flagged_anomalies": 25,
+      "verified_exact_match_featured_nonprofits": 6
+    },
+    "evidentiary_standard": "Zero fabricated EINs, UEIs, award IDs, dollar figures, or URLs. Every figure is extracted verbatim from live USASpending.gov API v2, ProPublica Nonprofit Explorer API v2, and IRS Auto-Revocation files. No organization is accused of criminal fraud; all zero-payroll, IRS auto-revocation, technical-insolvency, and hyper-scaling pass-through anomalies are classified strictly under unverified_spending with explicit non-accusatory framing noting plausible administrative, fiscal-year timing, or entity-conversion explanations."
+  },
+  "new_cases": [
+    {
+      "id": "marsell-wellness-center-orr-zero-990-blindspot",
+      "title": "Marsell Wellness Center (EIN 88-3892382): $33.56M-$101.99M HHS Unaccompanied-Children Shelter Grants to New 501(c)(3) Reporting $0 Revenue, $0 Payroll & $1 Assets on Sole Form 990-EZ (2024-2026)",
+      "short_title": "Marsell Wellness Center $102M ORR Grant / $0 990 Blindspot",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Zero-Disclosure Public 990 Transparency Blindspot on $33.56M-$101.99M Federal Shelter Grants",
+      "agency": "U.S. HHS Administration for Children and Families (ORR) / Marsell Wellness Center (EIN 88-3892382)",
+      "amount_low_usd": 33555285,
+      "amount_high_usd": 101989477,
+      "amount_display": "$33.56M FY2025 HHS ORR grant transactions ($101.99M cumulative USASpending obligations) vs. $0 revenue / $0 wages / $1 assets on sole Form 990-EZ",
+      "amount_basis": "Live USASpending.gov API v2 logs $33,555,285.00 in itemized July-September 2025 HHS/ACF Office of Refugee Resettlement (ORR) Cooperative Agreement transactions across four awards (90ZU0641 $9,593,218; 90ZU0638 $9,354,910; 90ZU0640 $9,784,006; 90ZU0639 $4,823,151) and $101,989,477.00 in total all-time obligations across 40 transactions on USASpending's recipient profile (UEI PGFUJQE2S778). Live ProPublica Nonprofit Explorer API v2 shows IRS tax-exempt ruling date 2024-10-01 and only one public return (FY2024 Form 990-EZ) reporting $0 revenue, $0 expenses, $0 wages, $0 payroll tax, $0 officer pay, and $1 in total assets.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "Oct 2024-2026 (IRS 501(c)(3) ruling Oct 2024; FY2024 Form 990-EZ $0/$1 assets; $33.56M ORR awards July-Sept 2025; $101.99M cumulative)",
+      "era": "2018-2026",
+      "region": "Inland Empire (Ontario, San Bernardino County)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Completely distinct from all existing cases in audit-dataset.json and wave9_nonprofit_crossmatch.json; first forensic audit of an Ontario, CA HHS/ORR unaccompanied-children shelter recipient.",
+      "source_dossier": "wave10_nonprofit_shells",
+      "summary": "Programmatic cross-matching of live USASpending.gov federal grant records against ProPublica Nonprofit Explorer IRS Form 990 filings uncovered an extraordinary, previously unreported public-accountability blind spot in Ontario, California: Marsell Wellness Center (EIN 88-3892382; UEI PGFUJQE2S778). Granted IRS 501(c)(3) tax-exempt status on October 1, 2024, Marsell Wellness Center has filed only one public IRS information return\u2014a FY2024 Form 990-EZ reporting $0 in total revenue, $0 in expenses, $0 in salaries and wages, $0 in payroll taxes, $0 in officer compensation, and $1 in total assets. Yet between July 8 and September 12, 2025, HHS's Administration for Children and Families (Office of Refugee Resettlement) obligated $33,555,285.00 to Marsell Wellness Center across four Unaccompanied Children residential shelter and transitional/long-term foster care cooperative agreements (90ZU0641 for $9,593,218; 90ZU0638 for $9,354,910; 90ZU0640 for $9,784,006; and 90ZU0639 for $4,823,151, with $3,089,222 already outlaid on 90ZU0639 alone), while USASpending's live all-time recipient profile records $101,989,477.00 across 40 federal transactions. Marsell operates counseling and foster-family offices in Ontario and surrounding Inland Empire communities (with an NPI registered in Dec 2022) and is referenced in a 9th Circuit appellate record (No. 25-2358) as housing minors in ORR custody; no criminal fraud or wrongdoing is alleged or proven. Rather, the $0-revenue/$1-asset sole Form 990-EZ reflects an acute transparency gap\u2014potentially stemming from late-2024 nonprofit conversion or Form 990 filing lag\u2014in which over $33.5M to $101.99M in federal child-custody funds flowed to a newly exempt entity before any public IRS Form 990 disclosure of executive pay, related-party contracts, or staffing.",
+      "where_money_went": [
+        {
+          "entity": "Marsell Wellness Center (EIN 88-3892382; UEI PGFUJQE2S778)",
+          "role": "Ontario, CA 501(c)(3) HHS/ACF Office of Refugee Resettlement (ORR) residential shelter & transitional/long-term foster care provider",
+          "amount_note": "$33,555,285 itemized FY2025 ORR awards (90ZU0638, 90ZU0639, 90ZU0640, 90ZU0641); $101,989,477 cumulative USASpending recipient total across 40 transactions vs. $0 rev / $0 payroll / $1 assets on FY2024 Form 990-EZ",
+          "entity_type": "Nonprofit Federal Shelter Grantee"
+        }
+      ],
+      "oversight_findings": [
+        "Live USASpending.gov API v2 documents $33,555,285.00 in itemized HHS/ACF ORR obligations between July 8 and Sept 12, 2025 (awards 90ZU0641, 90ZU0638, 90ZU0640, 90ZU0639) and $101,989,477.00 cumulative obligations across 40 transactions.",
+        "Live ProPublica Nonprofit Explorer API v2 confirms IRS tax-exempt ruling date 2024-10-01 and only a single public filing (FY2024 Form 990-EZ) reporting $0 revenue, $0 expenses, $0 wages, $0 payroll tax, $0 officer compensation, and $1 total assets.",
+        "Public oversight gap: because full Form 990 e-files lag federal disbursements by 12-24 months for newly exempt entities, taxpayers have zero public IRS visibility into Marsell's executive pay, board independence, staffing, or subcontractor flows during $33.56M-$101.99M in federal child-shelter awards.",
+        "Novelty verification (Dec 2026): zero major California newspapers (LA Times, CalMatters, SF Chronicle, Press-Enterprise) have reported on Marsell Wellness Center's $33.56M-$101.99M ORR funding or $0-revenue/$1-asset 990 disclosure gap."
+      ],
+      "agency_response": "HHS/ACF ORR awards residential shelter and transitional foster care cooperative agreements under standing announcements with federal program monitoring; Marsell Wellness Center has not been publicly charged or sanctioned.",
+      "reforms_status": "No public FY2025 Form 990 or Federal Audit Clearinghouse Single Audit is yet indexed on ProPublica as of Dec 2026.",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Marsell Wellness Center (EIN 88-3892382) IRS Form 990-EZ (FY2024)",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-24",
+          "report_id": "EIN 88-3892382",
+          "url": "https://projects.propublica.org/nonprofits/organizations/883892382"
+        },
+        {
+          "title": "USASpending.gov Recipient Profile: Marsell Wellness Center (UEI PGFUJQE2S778, $101.99M Cumulative / $33.56M FY2025 ORR Awards)",
+          "publisher": "U.S. Department of the Treasury (USASpending.gov)",
+          "date": "2026-12-24",
+          "report_id": "UEI PGFUJQE2S778",
+          "url": "https://www.usaspending.gov/recipient/144cf50a-c8ef-3081-a862-4b14552be37f-R/all"
+        },
+        {
+          "title": "HHS TAGGS Award Detail: Marsell Wellness Center Award 90ZU0641 (ORR Residential Shelter/TFC)",
+          "publisher": "U.S. Department of Health and Human Services (TAGGS)",
+          "date": "2026-12-24",
+          "report_id": "90ZU0641",
+          "url": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=90ZU0641&arg_ProgOfficeCode=40"
+        }
+      ]
+    },
+    {
+      "id": "pacific-clinics-head-start-irs-auto-revocation-drawdowns",
+      "title": "Pacific Clinics Head Start (EIN 87-4397535): $14.49M in Federal Head Start Obligations Issued After IRS Auto-Revocation (Nov 2024) With Zero Standalone Form 990s on Public Record ($69.61M Cumulative)",
+      "short_title": "Pacific Clinics Head Start IRS Auto-Revocation & $14.49M Grants",
+      "domain": "Education & Childcare",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "IRS Automatic Tax-Exemption Revocation During Active Multi-Million-Dollar Federal Grant Disbursements",
+      "agency": "U.S. HHS Administration for Children and Families (Head Start) / Pacific Clinics Head Start (EIN 87-4397535)",
+      "amount_low_usd": 14492622,
+      "amount_high_usd": 69605058,
+      "amount_display": "$14.49M HHS Head Start grants obligated Feb-June 2025 AFTER Nov 15, 2024 IRS auto-revocation ($69.61M cumulative; 0 standalone 990s)",
+      "amount_basis": "Live IRS Auto-Revocation database (apps.irs.gov) confirms EIN 87-4397535 (PACIFIC CLINICS HEAD START, Pasadena, CA) was automatically revoked on 15-NOV-2024 (posted 15-JUL-2025; later retroactively reinstated 15-NOV-2024 with Oct 2026 ruling date). Live USASpending.gov API v2 transaction ledger shows HHS/ACF obligated $14,492,622.00 under Head Start award 09CH012216 across two transactions AFTER the revocation date ($7,246,311 on 2025-02-10 and $7,246,311 on 2025-06-06), out of $55,234,441.42 itemized FY2022-FY2025 grant transactions and $69,605,058.42 cumulative all-time obligations across 24 transactions. ProPublica Nonprofit Explorer shows 0 standalone Form 990 filings for EIN 87-4397535.",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "2022-2026 (IRS auto-revocation effective Nov 15, 2024; $14.49M HHS grants Feb & June 2025; IRS revocation posted July 15, 2025; retroactive reinstatement ruling Oct 2026)",
+      "era": "2018-2026",
+      "region": "Los Angeles County (Pasadena)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from all LAUSD, charter, and behavioral health cases; first live cross-match proving federal Head Start obligations continued to an IRS auto-revoked California subsidiary EIN.",
+      "source_dossier": "wave10_nonprofit_shells",
+      "summary": "Cross-referencing the live IRS Auto-Revocation of Exemption List (1,229,612 revoked entities) against USASpending.gov FY2024-FY2026 federal grant transactions uncovered an unreported federal grant-compliance breakdown involving Pacific Clinics Head Start (EIN 87-4397535; UEI VQ3QMJP671W9, Pasadena, CA). Under Internal Revenue Code section 6033(j), the IRS automatically revokes tax-exempt status when an organization fails to file a required annual Form 990 for three consecutive years. Live IRS revocation records confirm EIN 87-4397535 was automatically revoked effective November 15, 2024 (publicly posted July 15, 2025), and ProPublica Nonprofit Explorer contains zero standalone Form 990 filings for the entity. Nevertheless, USASpending.gov transaction records verify that HHS/ACF obligated $14,492,622.00 in Head Start and Early Head Start funding (award 09CH012216) to EIN 87-4397535 in two tranches after its revocation date\u2014$7,246,311 on February 10, 2025 and $7,246,311 on June 6, 2025\u2014bringing cumulative all-time federal obligations to $69,605,058.42 across 24 transactions ($55,234,441.42 itemized FY2022-FY2025). The entity was subsequently granted retroactive IRS reinstatement to November 15, 2024 (with a new ProPublica ruling date of October 1, 2026), and appears as a related affiliate of parent nonprofit Pacific Clinics. While this indicates a subsidiary tax-filing compliance lapse rather than criminal fraud, it demonstrates that federal Head Start payment systems do not halt eight-figure disbursements when a grantee's standalone EIN loses tax-exempt status for three consecutive years of missing Form 990s.",
+      "where_money_went": [
+        {
+          "entity": "Pacific Clinics Head Start (EIN 87-4397535; UEI VQ3QMJP671W9)",
+          "role": "Pasadena-based Head Start & Early Head Start nonprofit affiliate receiving direct HHS/ACF grants",
+          "amount_note": "$14,492,622 obligated Feb-June 2025 after Nov 15, 2024 IRS auto-revocation; $55,234,441 itemized FY22-25 grants; $69,605,058 cumulative USASpending total; 0 standalone 990s on ProPublica",
+          "entity_type": "Nonprofit Head Start Grantee (Subsidiary)"
+        }
+      ],
+      "oversight_findings": [
+        "Live IRS Auto-Revocation database confirms EIN 87-4397535 (PACIFIC CLINICS HEAD START) was auto-revoked on 15-NOV-2024 and posted 15-JUL-2025 for three consecutive years of missing standalone Form 990 filings.",
+        "Live USASpending.gov transaction ledger proves HHS/ACF obligated $14,492,622.00 under award 09CH012216 ($7,246,311 on 2025-02-10 and $7,246,311 on 2025-06-06) during the revoked window prior to the July 15, 2025 posting and subsequent retroactive reinstatement.",
+        "Cumulative USASpending obligations to EIN 87-4397535 reached $69,605,058.42 across 24 transactions while ProPublica Nonprofit Explorer lists 0 standalone Form 990s (FilingsWithData=0, WithoutData=0).",
+        "Novelty verification (Dec 2026): zero California news outlets have reported the IRS auto-revocation of Pacific Clinics Head Start during active $14.49M federal Head Start disbursements."
+      ],
+      "agency_response": "The IRS subsequently granted retroactive reinstatement to 15-NOV-2024 (ruling date 2026-10-01); parent organization Pacific Clinics publishes its own consolidated Form 990s listing Pacific Clinics Head Start as a related entity.",
+      "reforms_status": "Federal grant disbursement controls (SAM.gov / HHS Payment Management System) lack automated real-time blocking against IRS 6033(j) auto-revocation notices prior to retroactive reinstatement.",
+      "sources": [
+        {
+          "title": "IRS Auto-Revocation of Exemption List: Pacific Clinics Head Start (EIN 87-4397535, Revoked 15-NOV-2024, Posted 15-JUL-2025)",
+          "publisher": "Internal Revenue Service (TEOS)",
+          "date": "2026-12-24",
+          "report_id": "EIN 87-4397535",
+          "url": "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip"
+        },
+        {
+          "title": "USASpending.gov Recipient Profile: Pacific Clinics Head Start (UEI VQ3QMJP671W9, $69.61M Cumulative Obligations)",
+          "publisher": "U.S. Department of the Treasury (USASpending.gov)",
+          "date": "2026-12-24",
+          "report_id": "UEI VQ3QMJP671W9",
+          "url": "https://www.usaspending.gov/recipient/0dc8387a-d58f-aa82-fdee-3166c8c9cab2-R/all"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer: Pacific Clinics Head Start (EIN 87-4397535, 0 Standalone Filings)",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-24",
+          "report_id": "EIN 87-4397535",
+          "url": "https://projects.propublica.org/nonprofits/organizations/874397535"
+        }
+      ]
+    },
+    {
+      "id": "ca-wildfire-micro-conduits-zero-payroll-insolvency",
+      "title": "California Rural Wildfire Grant Micro-Conduits: Fire Safe Council of Siskiyou County ($11.26M USFS, 6 Straight Years $0 Payroll & -$225K Insolvency), Clear Lake ERC ($17.81M, +2,810% Spike) & Cultural Fire Mgmt Council ($7.62M, $938.6K Officer Pay on $581K Rev)",
+      "short_title": "Rural Wildfire Micro-Conduits: $0 Payroll & Insolvency",
+      "domain": "Climate, Energy & Wildfire",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Zero-Payroll Technical Insolvency, +2,810% Scaling Velocity & Extreme 990 Payroll Classification Anomalies",
+      "agency": "USDA Forest Service (USFS) / CAL FIRE / Northern California Wildfire Nonprofit Conduits",
+      "amount_low_usd": 11264216,
+      "amount_high_usd": 36688811,
+      "amount_display": "$36.69M USFS wildfire grants across 3 rural CA micro-conduits ($11.26M to zero-payroll insolvent Siskiyou FSC; $8.48M outlaid)",
+      "amount_basis": "Exact live USASpending.gov API v2 USDA Forest Service grant obligations across three Northern California wildfire nonprofits: Fire Safe Council of Siskiyou County ($11,264,216 obligated; $3,601,046.74 outlaid; EIN 58-2679050), Clear Lake Environmental Research Center ($17,807,799 obligated; $3,908,306.70 outlaid; EIN 47-1489147), and Cultural Fire Management Council ($7,616,796 obligated; $966,698.42 outlaid; EIN 47-5001679) = $36,688,811.00 obligated ($8,476,051.86 outlaid).",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "FY2019-FY2026 (USFS Community Wildfire Defense & fuels-reduction awards Nov 2023-2030; FY2024 Form 990s)",
+      "era": "2018-2026",
+      "region": "Northern California (Siskiyou, Lake & Humboldt/Hoopa Counties)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Completely distinct from California Fire Safe Council (EIN 75-3078419 in wave9) and CAL FIRE state fuel-break audits; examines three rural county-level USFS wildfire nonprofits never previously audited.",
+      "source_dossier": "wave10_nonprofit_shells",
+      "summary": "Live cross-matching of USDA Forest Service Community Wildfire Defense and fuels-reduction grants against IRS Form 990 filings exposes acute capacity, solvency, and payroll-reporting anomalies across three small Northern California wildfire nonprofits absorbing $36.69 million in federal obligations ($8.48M already outlaid). Most strikingly, Fire Safe Council of Siskiyou County (EIN 58-2679050, Mount Shasta) received $11,264,216 in USFS grants\u2014led by a $9,997,998 award (23DG11052012452, $3.21M outlaid) and an $893,800 award in Aug 2025\u2014yet reported $0 in salaries and wages, $0 in payroll taxes, and $0 in officer compensation across SIX consecutive IRS Form 990 filings (FY2019-FY2024, with all three officers reporting $0 pay). After revenue jumped +1,176.5% from $56,829 (FY2020) to $725,446 (FY2024), a -$430,680 FY2024 operating deficit pushed the zero-payroll organization into technical insolvency: -$225,021 net assets ($162,762 assets vs. $387,783 liabilities; 238.3% leverage), meaning its federal obligations are 15.5x its annual 990 revenue. In Lake County, Clear Lake Environmental Research Center (EIN 47-1489147, Lakeport) secured $17,807,799 in USFS awards ($3.91M outlaid) after scaling +2,810.0% (29.1x) in four years\u2014from $118,542 revenue and -$11,439 negative net assets in FY2020 to $3,449,544 revenue in FY2024 on just $555,197 in non-executive wages ($52,821 payroll tax). In Hoopa, Cultural Fire Management Council (EIN 47-5001679) received a $7,616,796 USFS grant (24DG11052012451, $966.7K outlaid) after reporting $0 payroll taxes for five straight years (FY2020-FY2024) and an anomalous FY2024 Form 990 in which revenue fell -77.0% to $581,248, non-executive wages dropped to $0, and officer compensation jumped from $0 (FY2023) to $938,639 (161.5% of total revenue and 70.4% of expenses\u2014consistent with either extreme executive concentration or misclassified staff payroll). None of these three nonprofits is accused of fraud; they illustrate how billions in federal wildfire funds are routed through micro-staffed or zero-W2 rural pass-through entities operating on fragile balance sheets.",
+      "where_money_went": [
+        {
+          "entity": "Fire Safe Council of Siskiyou County (EIN 58-2679050; UEI NR1YLLJBCYN3)",
+          "role": "Mount Shasta wildfire prevention nonprofit contracting defensible-space projects (e.g., 500-home project with CORE)",
+          "amount_note": "$11,264,216 USFS grants ($3,601,047 outlaid); 6 straight years (FY19-24) of $0 wages / $0 payroll tax / $0 officer pay; FY2024 technical insolvency at -$225,021 net assets (238.3% leverage)",
+          "entity_type": "Zero-Payroll Wildfire Pass-Through Nonprofit"
+        },
+        {
+          "entity": "Clear Lake Environmental Research Center (EIN 47-1489147; UEI V7ZFYLYCDW83)",
+          "role": "Lakeport wildfire & fuels-reduction nonprofit sub-awarding to local crews and fire safe councils",
+          "amount_note": "$17,807,799 USFS grants ($3,908,307 outlaid); +2,810% 4-yr revenue surge ($118.5K FY20 to $3.45M FY24) on $555,197 wages & $744,857 net assets",
+          "entity_type": "Micro-Staffed Wildfire Grant Conduit"
+        },
+        {
+          "entity": "Cultural Fire Management Council (EIN 47-5001679; UEI XPJVXZ99HLA8)",
+          "role": "Hoopa prescribed-fire nonprofit awarded $7.62M USFS Phase 1 grant (Sept 2025)",
+          "amount_note": "$7,616,796 USFS grant ($966,698 outlaid); 5 straight years $0 payroll tax; FY2024 reported $0 non-exec wages vs. $938,639 officer comp (161.5% of $581,248 revenue)",
+          "entity_type": "Rural Wildfire Nonprofit Grantee"
+        }
+      ],
+      "oversight_findings": [
+        "Fire Safe Council of Siskiyou County (EIN 58-2679050) reported $0 salaries/wages, $0 payroll taxes, and $0 officer pay for 6 consecutive fiscal years (FY2019-FY2024) while swinging to -$225,021 negative net assets (238.3% debt-to-asset ratio) in FY2024 despite $11.26M in USFS grant obligations.",
+        "Clear Lake Environmental Research Center (EIN 47-1489147) expanded 29.1x (+2,810%) from FY2020 ($118,542, insolvent at -$11,439 net assets) to FY2024 ($3.45M) while absorbing $17.81M in USFS grants\u20145.2x its latest annual 990 revenue.",
+        "Cultural Fire Management Council (EIN 47-5001679) recorded $0 payroll tax across FY2020-FY2024 and an abrupt FY2024 Form 990 shift showing $0 non-executive wages alongside $938,639 in officer compensation (161.5% of total revenue; 70.4% of expenses) shortly before receiving a $7.62M USFS award.",
+        "Novelty verification (Dec 2026): zero California media outlets have reported Siskiyou FSC's zero-payroll technical insolvency or CFMC's 161.5%-of-revenue officer-compensation anomaly."
+      ],
+      "agency_response": "Siskiyou FSC reported to the Siskiyou County Board of Supervisors (Aug 2026) that it coordinates defensible-space treatments with partner Community Organized Relief Effort (CORE); CLERC publicly notes it sub-awards CAL FIRE/USFS funds to local fire districts and fire safe councils.",
+      "reforms_status": "No federal or state enforcement actions; findings highlight structural sub-recipient monitoring risks when zero-W2 or micro-staffed rural nonprofits manage $7M-$18M federal wildfire portfolios.",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: Fire Safe Council of Siskiyou County (EIN 58-2679050) FY2019-FY2024 Form 990 Series",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-24",
+          "report_id": "EIN 58-2679050",
+          "url": "https://projects.propublica.org/nonprofits/organizations/582679050"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer: Clear Lake Environmental Research Center (EIN 47-1489147) FY2020-FY2024 Form 990 Series",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-24",
+          "report_id": "EIN 47-1489147",
+          "url": "https://projects.propublica.org/nonprofits/organizations/471489147"
+        },
+        {
+          "title": "ProPublica Nonprofit Explorer: Cultural Fire Management Council (EIN 47-5001679) FY2020-FY2024 Form 990 Series",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-24",
+          "report_id": "EIN 47-5001679",
+          "url": "https://projects.propublica.org/nonprofits/organizations/475001679"
+        },
+        {
+          "title": "USASpending.gov Federal Grant Awards: USFS Awards 23DG11052012452, 23DG11052012457, 24DG11052012186 & 24DG11052012451",
+          "publisher": "U.S. Department of the Treasury (USASpending.gov)",
+          "date": "2026-12-24",
+          "report_id": "USFS-CA-2023-2025",
+          "url": "https://www.usaspending.gov/search"
+        }
+      ]
+    },
+    {
+      "id": "ca-marine-sanctuary-foundation-noaa-71m-exec-pay-spike",
+      "title": "California Marine Sanctuary Foundation (EIN 94-3225675): $71.10M NOAA Climate Grant (16x Annual Revenue, 74.5x Net Assets) Coincides With +385.4% One-Year Officer Pay Surge to $734,098 (16.5% of Revenue) & 81.0% Leverage",
+      "short_title": "CA Marine Sanctuary Foundation $71.1M NOAA Grant & +385% Officer Pay",
+      "domain": "Climate, Energy & Wildfire",
+      "taxonomy_id": "unverified_spending",
+      "severity_label": "Extreme Officer-Compensation Spike (+385.4%), 16x Pass-Through Scaling & Thin Capital Base (Uncharged)",
+      "agency": "U.S. Department of Commerce (NOAA) / California Marine Sanctuary Foundation (EIN 94-3225675)",
+      "amount_low_usd": 8906301,
+      "amount_high_usd": 71100000,
+      "amount_display": "$71.10M NOAA grant ($8.91M outlaid) to $4.45M/yr NGO as FY2024 officer pay spiked +385.4% to $734,098 (16.5% of revenue; 81.0% leverage)",
+      "amount_basis": "Live USASpending.gov API v2 logs NOAA award NA24NOSX473C0102 for $71,100,000.00 (2024-10-01 to 2029-09-30; $8,906,301.25 already outlaid). Live ProPublica Nonprofit Explorer API v2 (EIN 94-3225675) shows FY2024 total revenue of $4,452,900, non-executive salaries of $902,929, officer compensation spiking +385.4% in one year from $151,248 (FY2023) to $734,098 (FY2024; 16.49% of revenue), and $4,060,307 liabilities against $5,015,121 assets (80.96% leverage; $954,814 net assets).",
+      "original_estimate_usd": null,
+      "recovered_usd": null,
+      "timeframe": "FY2019-FY2029 (NOAA $71.1M award Oct 2024-Sept 2029; FY2024 officer comp +385.4% surge)",
+      "era": "2018-2026",
+      "region": "Central Coast (Monterey Bay)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from EPA Solar for All and USDA FFWR conduits in wave9; first forensic analysis of California's largest single nonprofit NOAA IRA Climate Resilience Regional Challenge award.",
+      "source_dossier": "wave10_nonprofit_shells",
+      "summary": "In October 2024, NOAA obligated $71,100,000.00 under the Inflation Reduction Act Climate Resilience Regional Challenge (award NA24NOSX473C0102; $8,906,301.25 already outlaid) to the California Marine Sanctuary Foundation (CMSF, EIN 94-3225675; UEI JAEJU1YFDBN3), a small Monterey conservation nonprofit whose FY2024 Form 990 revenue was just $4,452,900 (up from $664,697 in FY2019). The $71.10 million federal award is 16.0x CMSF's latest annual revenue and 74.5x its entire net-asset cushion ($954,814), while CMSF carries an 80.96% liability-to-asset ratio ($4,060,307 liabilities vs. $5,015,121 assets) as it oversees budgeting and compliance across 21 to 30 regional partner organizations and subcontractors. Live IRS Form 990 multi-year filings reveal an unreported executive-compensation inflection coinciding with the federal windfall: CMSF's reported officer compensation (Part IX Line 5) jumped +385.4% in a single fiscal year\u2014from $151,248 in FY2023 (5.91% of revenue) to $734,098 in FY2024 (16.49% of total revenue, or 9.76x the 1.69% median across 114 California nonprofits audited in Wave 9)\u2014nearly matching its entire non-executive staff payroll of $902,929 (which actually fell -6.6% from $966,900 in FY2023). While adding senior finance/program officers to administer a $71.1M federal pass-through portfolio may explain part of the increase and no illegality is alleged, the combination of 16x pass-through scaling, 81.0% balance-sheet leverage, and a +385% single-year officer-pay surge warrants heightened public oversight.",
+      "where_money_went": [
+        {
+          "entity": "California Marine Sanctuary Foundation (EIN 94-3225675; UEI JAEJU1YFDBN3)",
+          "role": "Lead nonprofit fiscal intermediary overseeing $71.10M NOAA Monterey Bay climate resilience grant across 21-30 subcontractors",
+          "amount_note": "$71,100,000 NOAA award ($8,906,301 outlaid); FY2024 officer comp jumped +385.4% ($151.2K to $734.1K = 16.5% of $4.45M rev) while non-exec wages fell -6.6% to $902.9K; 80.96% debt/assets",
+          "entity_type": "Nonprofit Climate Pass-Through Intermediary"
+        }
+      ],
+      "oversight_findings": [
+        "Live USASpending.gov API v2 confirms NOAA award NA24NOSX473C0102 ($71,100,000 obligated; $8,906,301.25 outlaid)\u201416.0x CMSF's FY2024 Form 990 revenue ($4.45M) and 74.5x its $954,814 net assets.",
+        "Live ProPublica IRS Form 990 series documents a +385.4% single-year jump in officer compensation from $151,248 (FY2023) to $734,098 (FY2024, 16.49% of revenue), even as non-executive wages declined -6.6% ($966,900 to $902,929).",
+        "Thin equity cushion for managing 21-30 subcontractors: CMSF ended FY2024 with 80.96% liabilities-to-assets ($4.06M liabilities vs. $5.02M assets).",
+        "Novelty verification (Dec 2026): while Monterey local press covered the July 2024 grant announcement, zero reporting has examined CMSF's +385.4% FY2024 officer-pay surge or 81.0% leverage."
+      ],
+      "agency_response": "CMSF publicly outlines its role overseeing budgeting, compliance, and evaluation across 30 partner organizations under NOAA's Climate Resilience Regional Challenge.",
+      "reforms_status": "No enforcement actions; FY2025-FY2026 Federal Single Audits and Form 990s will be critical to track sub-recipient disbursements across the $71.1M award.",
+      "sources": [
+        {
+          "title": "ProPublica Nonprofit Explorer: California Marine Sanctuary Foundation (EIN 94-3225675) FY2019-FY2024 Form 990 Series",
+          "publisher": "ProPublica / IRS",
+          "date": "2026-12-24",
+          "report_id": "EIN 94-3225675",
+          "url": "https://projects.propublica.org/nonprofits/organizations/943225675"
+        },
+        {
+          "title": "NOAA Press Release: $71.1 Million Climate Resilience Regional Challenge Award to California Marine Sanctuary Foundation",
+          "publisher": "National Oceanic and Atmospheric Administration (NOAA)",
+          "date": "2024-07-26",
+          "report_id": "NA24NOSX473C0102",
+          "url": "https://www.noaa.gov/news-release/noaa-ira-crrc-awards-California-2024"
+        },
+        {
+          "title": "USASpending.gov Federal Grant Award NA24NOSX473C0102 (California Marine Sanctuary Foundation)",
+          "publisher": "U.S. Department of the Treasury (USASpending.gov)",
+          "date": "2026-12-24",
+          "report_id": "NA24NOSX473C0102",
+          "url": "https://www.usaspending.gov/search"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [],
+  "new_entities": [
+    {
+      "id": "ent-marsell-wellness-center",
+      "name": "Marsell Wellness Center (EIN 88-3892382)",
+      "type": "Private Contractor",
+      "role": "Ontario, CA 501(c)(3) HHS/ACF Office of Refugee Resettlement (ORR) residential shelter & foster-care grantee (exempt Oct 2024)",
+      "exposure_spend_note": "$33.56M itemized July-Sept 2025 HHS ORR awards ($101.99M cumulative USASpending obligations across 40 transactions) vs. $0 revenue, $0 wages, $0 payroll tax & $1 assets on sole FY2024 Form 990-EZ.",
+      "political_activity_note": null,
+      "case_ids": [
+        "marsell-wellness-center-orr-zero-990-blindspot"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-pacific-clinics-head-start",
+      "name": "Pacific Clinics Head Start (EIN 87-4397535)",
+      "type": "Private Contractor",
+      "role": "Pasadena-based Head Start & Early Head Start nonprofit affiliate receiving direct HHS/ACF grants",
+      "exposure_spend_note": "$14.49M HHS Head Start grants obligated Feb-June 2025 AFTER Nov 15, 2024 IRS auto-revocation ($69.61M cumulative USASpending obligations; 0 standalone Form 990s on ProPublica; later retroactively reinstated).",
+      "political_activity_note": null,
+      "case_ids": [
+        "pacific-clinics-head-start-irs-auto-revocation-drawdowns"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-fire-safe-council-siskiyou",
+      "name": "Fire Safe Council of Siskiyou County (EIN 58-2679050)",
+      "type": "Private Contractor",
+      "role": "Mount Shasta rural wildfire prevention pass-through nonprofit administering USFS defensible-space grants",
+      "exposure_spend_note": "$11.26M USFS obligations ($3.60M outlaid; 15.5x FY2024 rev) despite 6 straight years (FY19-24) of $0 wages / $0 payroll tax / $0 officer pay and FY2024 technical insolvency (-$225,021 net assets; 238.3% leverage).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-wildfire-micro-conduits-zero-payroll-insolvency"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-clear-lake-erc",
+      "name": "Clear Lake Environmental Research Center (EIN 47-1489147)",
+      "type": "Private Contractor",
+      "role": "Lakeport wildfire fuels-reduction & environmental research nonprofit sub-granting federal/state funds",
+      "exposure_spend_note": "$17.81M USFS obligations ($3.91M outlaid); +2,810% 4-yr Form 990 revenue surge ($118.5K FY20 to $3.45M FY24) on $555,197 wages & $744,857 net assets.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-wildfire-micro-conduits-zero-payroll-insolvency"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-cultural-fire-mgmt-council",
+      "name": "Cultural Fire Management Council (EIN 47-5001679)",
+      "type": "Private Contractor",
+      "role": "Hoopa prescribed-fire nonprofit awarded $7.62M USFS Phase 1 wildfire grant",
+      "exposure_spend_note": "$7.62M USFS grant ($966.7K outlaid); 5 straight years $0 payroll tax; FY2024 Form 990 reported $0 non-exec wages vs. $938,639 officer compensation (161.5% of $581.2K revenue).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-wildfire-micro-conduits-zero-payroll-insolvency"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-ca-marine-sanctuary-foundation",
+      "name": "California Marine Sanctuary Foundation (EIN 94-3225675)",
+      "type": "Private Contractor",
+      "role": "Monterey coastal conservation nonprofit serving as lead intermediary for $71.10M NOAA IRA climate resilience grant",
+      "exposure_spend_note": "$71.10M NOAA grant ($8.91M outlaid; 16.0x FY24 rev, 74.5x net assets); FY2024 officer compensation jumped +385.4% ($151.2K to $734.1K = 16.5% of rev) on 80.96% debt-to-asset ratio.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-marine-sanctuary-foundation-noaa-71m-exec-pay-spike"
+      ],
+      "corruption_ids": []
+    }
+  ],
+  "new_timeline_events": [
+    {
+      "id": "tl-w10-siskiyou-fsc-10m-usfs",
+      "date": "2023-11-26",
+      "year": 2023,
+      "track": "audit",
+      "title": "Zero-Payroll Siskiyou Fire Safe Council Awarded $10.0M USFS Grant Prior to -$225K Insolvency",
+      "amount_display": "$10.0M USFS award ($11.26M total; $0 wages FY19-24)",
+      "summary": "USDA Forest Service obligated $9,997,998 (award 23DG11052012452) to Fire Safe Council of Siskiyou County (EIN 58-2679050), which reported $0 wages, $0 payroll taxes, and $0 officer compensation across FY2019-FY2024 before swinging to -$225,021 negative net assets in FY2024.",
+      "linked_case_ids": [
+        "ca-wildfire-micro-conduits-zero-payroll-insolvency"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://projects.propublica.org/nonprofits/organizations/582679050",
+      "source_label": "ProPublica / USASpending"
+    },
+    {
+      "id": "tl-w10-cmsf-71m-noaa",
+      "date": "2024-10-01",
+      "year": 2024,
+      "track": "audit",
+      "title": "California Marine Sanctuary Foundation Obligated $71.1M NOAA Grant as Officer Pay Spikes +385%",
+      "amount_display": "$71.1M NOAA award ($734K officer pay = 16.5% rev)",
+      "summary": "NOAA obligated $71,100,000 (NA24NOSX473C0102; $8.91M outlaid) to Monterey's $4.45M/yr California Marine Sanctuary Foundation (EIN 94-3225675), whose FY2024 Form 990 recorded a +385.4% single-year jump in officer compensation ($151.2K to $734.1K) and 80.96% leverage.",
+      "linked_case_ids": [
+        "ca-marine-sanctuary-foundation-noaa-71m-exec-pay-spike"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://projects.propublica.org/nonprofits/organizations/943225675",
+      "source_label": "ProPublica / NOAA"
+    },
+    {
+      "id": "tl-w10-marsell-ruling",
+      "date": "2024-10-01",
+      "year": 2024,
+      "track": "audit",
+      "title": "Marsell Wellness Center Granted 501(c)(3) Status; Sole Form 990-EZ Reports $0 Revenue & $1 Assets",
+      "amount_display": "$0 revenue / $0 payroll / $1 assets (FY2024 990-EZ)",
+      "summary": "Ontario-based Marsell Wellness Center (EIN 88-3892382) received IRS 501(c)(3) tax-exempt status on Oct 1, 2024; its only public Form 990-EZ (FY2024) reports $0 revenue, $0 expenses, $0 payroll, and $1 in assets.",
+      "linked_case_ids": [
+        "marsell-wellness-center-orr-zero-990-blindspot"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://projects.propublica.org/nonprofits/organizations/883892382",
+      "source_label": "ProPublica Nonprofit Explorer"
+    },
+    {
+      "id": "tl-w10-pacific-clinics-hs-revoked",
+      "date": "2024-11-15",
+      "year": 2024,
+      "track": "enforcement",
+      "title": "IRS Auto-Revokes Pacific Clinics Head Start (EIN 87-4397535) for 3 Years of Missing Form 990s",
+      "amount_display": "$69.61M cumulative Head Start grants",
+      "summary": "IRS automatically revoked tax-exempt status for Pacific Clinics Head Start (EIN 87-4397535) effective Nov 15, 2024 (posted July 15, 2025) after three consecutive years without standalone Form 990 filings.",
+      "linked_case_ids": [
+        "pacific-clinics-head-start-irs-auto-revocation-drawdowns"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+      "source_label": "IRS Auto-Revocation List"
+    },
+    {
+      "id": "tl-w10-pacific-clinics-hs-post-rev-grants",
+      "date": "2025-06-06",
+      "year": 2025,
+      "track": "audit",
+      "title": "HHS Obligates $14.49M in Head Start Funds to Auto-Revoked Pacific Clinics Head Start EIN",
+      "amount_display": "$14.49M post-revocation obligations (Feb & June 2025)",
+      "summary": "Between Feb 10 and June 6, 2025\u2014after its Nov 15, 2024 IRS auto-revocation\u2014HHS/ACF obligated $14,492,622 across two tranches under award 09CH012216 to EIN 87-4397535 prior to retroactive reinstatement.",
+      "linked_case_ids": [
+        "pacific-clinics-head-start-irs-auto-revocation-drawdowns"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.usaspending.gov/recipient/0dc8387a-d58f-aa82-fdee-3166c8c9cab2-R/all",
+      "source_label": "USASpending.gov"
+    },
+    {
+      "id": "tl-w10-marsell-orr-33m",
+      "date": "2025-09-12",
+      "year": 2025,
+      "track": "audit",
+      "title": "HHS ORR Obligates $33.56M in Unaccompanied-Children Grants to Marsell Wellness Center ($101.99M Cumulative)",
+      "amount_display": "$33.56M (Jul-Sep 2025) / $101.99M cumulative",
+      "summary": "Between July 8 and Sept 12, 2025, HHS/ACF ORR obligated $33,555,285 across four shelter/foster-care cooperative agreements (90ZU0638-90ZU0641) to Ontario's Marsell Wellness Center (EIN 88-3892382), bringing cumulative USASpending obligations to $101.99M with no full Form 990 on public record.",
+      "linked_case_ids": [
+        "marsell-wellness-center-orr-zero-990-blindspot"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.usaspending.gov/recipient/144cf50a-c8ef-3081-a862-4b14552be37f-R/all",
+      "source_label": "USASpending.gov"
+    }
+  ],
+  "new_forensic_discoveries": [
+    {
+      "id": "disc-w10-marsell-zero-990-102m",
+      "module": "nonprofit_shells_and_revocations",
+      "kicker": "Live USASpending x ProPublica 990 Cross-Match",
+      "stat_display": "$33.56M-$101.99M vs. $0 Rev / $1 Assets",
+      "title": "New Ontario 501(c)(3) Drew $33.56M-$101.99M in HHS ORR Child-Shelter Grants With $0 Revenue & $1 Assets on Sole Public Form 990-EZ",
+      "summary": "Marsell Wellness Center (EIN 88-3892382, exempt Oct 2024) received $33,555,285 in itemized July-Sept 2025 HHS/ACF ORR shelter/foster-care awards ($101,989,477 cumulative on USASpending) while its only public Form 990-EZ (FY2024) reports $0 revenue, $0 wages, $0 officer pay, and $1 total assets\u2014exposing a 12-to-24-month IRS transparency blind spot for newly exempt federal shelter grantees (uncharged).",
+      "ethics_tag": "Unverified Spending / Public Disclosure Lag (Uncharged)",
+      "source_url": "https://projects.propublica.org/nonprofits/organizations/883892382",
+      "source_label": "ProPublica / USASpending.gov"
+    },
+    {
+      "id": "disc-w10-irs-revoked-head-start",
+      "module": "nonprofit_shells_and_revocations",
+      "kicker": "Live IRS Auto-Revocation x USASpending Cross-Match",
+      "stat_display": "$14.49M Post-Revocation ($69.61M Total)",
+      "title": "HHS Obligated $14.49M in Head Start Grants to Pasadena Nonprofit After IRS Auto-Revocation With Zero Standalone Form 990s",
+      "summary": "Cross-matching all 1,229,612 records in the live IRS Auto-Revocation database against USASpending.gov proved Pacific Clinics Head Start (EIN 87-4397535) was auto-revoked Nov 15, 2024 (posted July 15, 2025) for 3 years of missing 990s, yet received $14,492,622 in Feb-June 2025 HHS Head Start obligations ($69.61M cumulative) before retroactive reinstatement.",
+      "ethics_tag": "Federal Grant Compliance Gap (Uncharged)",
+      "source_url": "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+      "source_label": "IRS TEOS / USASpending.gov"
+    },
+    {
+      "id": "disc-w10-zero-payroll-wildfire-conduits",
+      "module": "nonprofit_shells_and_revocations",
+      "kicker": "Zero-Payroll & Hyper-Scaling Rural Conduits",
+      "stat_display": "$11.26M USFS on $0 Payroll & -$225K Net",
+      "title": "Zero-Payroll Insolvent Siskiyou Wildfire Nonprofit Holds $11.26M in USFS Grants; Monterey NOAA Conduit Officer Pay Jumps +385%",
+      "summary": "Fire Safe Council of Siskiyou County (EIN 58-2679050) logged 6 straight years (FY19-24) of $0 wages, $0 payroll tax, and $0 officer pay while falling to -$225,021 net assets (238.3% leverage) on $11.26M in USFS grants (15.5x rev). Meanwhile, Monterey's California Marine Sanctuary Foundation (EIN 94-3225675) received a $71.10M NOAA grant (16x rev, 74.5x net assets) as FY2024 officer pay spiked +385.4% to $734,098 (16.5% of revenue).",
+      "ethics_tag": "Pass-Through Capacity & Governance Risk (Uncharged)",
+      "source_url": "https://projects.propublica.org/nonprofits/organizations/582679050",
+      "source_label": "ProPublica / USASpending.gov"
+    }
+  ],
+  "reproducible_data": {
+    "query_timestamp_utc": "2026-12-24T00:55:00Z",
+    "featured_nonprofits": [
+      {
+        "name": "Marsell Wellness Center",
+        "ein": "88-3892382",
+        "uei": "PGFUJQE2S778",
+        "city": "Ontario",
+        "state": "CA",
+        "ruling_date": "2024-10-01",
+        "irs_auto_revoked": false,
+        "usaspending_fy25_itemized_usd": 33555285.0,
+        "usaspending_all_time_recipient_usd": 101989477.0,
+        "usaspending_all_time_tx_count": 40,
+        "key_awards": [
+          {
+            "award_id": "90ZU0641",
+            "agency": "HHS/ACF ORR",
+            "amount_usd": 9593218.0,
+            "action_dates": [
+              "2025-07-08"
+            ]
+          },
+          {
+            "award_id": "90ZU0638",
+            "agency": "HHS/ACF ORR",
+            "amount_usd": 9354910.0,
+            "action_dates": [
+              "2025-07-08"
+            ]
+          },
+          {
+            "award_id": "90ZU0640",
+            "agency": "HHS/ACF ORR",
+            "amount_usd": 9784006.0,
+            "action_dates": [
+              "2025-07-08",
+              "2025-07-28"
+            ]
+          },
+          {
+            "award_id": "90ZU0639",
+            "agency": "HHS/ACF ORR",
+            "amount_usd": 4823151.0,
+            "outlays_usd": 3089222.0,
+            "action_dates": [
+              "2025-07-08",
+              "2025-09-12"
+            ]
+          }
+        ],
+        "latest_990": {
+          "tax_year": 2024,
+          "form_type": "990-EZ",
+          "total_revenue_usd": 0,
+          "total_expenses_usd": 0,
+          "other_salaries_wages_usd": 0,
+          "payroll_tax_usd": 0,
+          "officer_comp_usd": 0,
+          "total_assets_usd": 1,
+          "total_liabilities_usd": 0,
+          "net_assets_usd": 0
+        }
+      },
+      {
+        "name": "Pacific Clinics Head Start",
+        "ein": "87-4397535",
+        "uei": "VQ3QMJP671W9",
+        "city": "Pasadena",
+        "state": "CA",
+        "ruling_date": "2026-10-01",
+        "irs_auto_revoked": true,
+        "irs_revocation_record": {
+          "revocation_date": "15-NOV-2024",
+          "posting_date": "15-JUL-2025",
+          "reinstatement_date": "15-NOV-2024"
+        },
+        "usaspending_post_revocation_2025_usd": 14492622.0,
+        "usaspending_fy22_25_itemized_usd": 55234441.42,
+        "usaspending_all_time_recipient_usd": 69605058.42,
+        "usaspending_all_time_tx_count": 24,
+        "key_awards": [
+          {
+            "award_id": "09CH012216",
+            "agency": "HHS/ACF Head Start",
+            "post_revocation_txs": [
+              {
+                "date": "2025-02-10",
+                "amount_usd": 7246311.0
+              },
+              {
+                "date": "2025-06-06",
+                "amount_usd": 7246311.0
+              }
+            ]
+          },
+          {
+            "award_id": "09CH012179",
+            "agency": "HHS/ACF Head Start",
+            "amount_usd": 11138563.42,
+            "outlays_usd": 11138563.42
+          },
+          {
+            "award_id": "09HE001430",
+            "agency": "HHS/ACF CARES/ARP",
+            "amount_usd": 840460.0,
+            "outlays_usd": 840460.0
+          }
+        ],
+        "latest_990": null,
+        "standalone_990_count_propublica": 0
+      },
+      {
+        "name": "Fire Safe Council of Siskiyou County",
+        "ein": "58-2679050",
+        "uei": "NR1YLLJBCYN3",
+        "city": "Mount Shasta",
+        "state": "CA",
+        "ruling_date": "2004-04-01",
+        "irs_auto_revoked": false,
+        "usaspending_total_obligated_usd": 11264216.0,
+        "usaspending_total_outlays_usd": 3601046.74,
+        "key_awards": [
+          {
+            "award_id": "23DG11052012452",
+            "agency": "USDA Forest Service",
+            "amount_usd": 9997998.0,
+            "outlays_usd": 3211667.03,
+            "period": "2023-11-26..2028-07-31"
+          },
+          {
+            "award_id": "25CA11051400008",
+            "agency": "USDA Forest Service",
+            "amount_usd": 893800.0,
+            "outlays_usd": 77606.18,
+            "period": "2025-08-30..2030-08-29"
+          },
+          {
+            "award_id": "20CA11051400021",
+            "agency": "USDA Forest Service",
+            "amount_usd": 372418.0,
+            "outlays_usd": 311773.53,
+            "period": "2020-09-25..2026-09-24"
+          }
+        ],
+        "form_990_series": [
+          {
+            "tax_year": 2024,
+            "rev": 725446,
+            "exp": 1156126,
+            "wages": 0,
+            "payroll_tax": 0,
+            "officer_comp": 0,
+            "assets": 162762,
+            "liab": 387783,
+            "net_assets": -225021
+          },
+          {
+            "tax_year": 2023,
+            "rev": 759703,
+            "exp": 733098,
+            "wages": 0,
+            "payroll_tax": 0,
+            "officer_comp": 0,
+            "assets": 205659,
+            "liab": 0,
+            "net_assets": 205659
+          },
+          {
+            "tax_year": 2022,
+            "rev": 523695,
+            "exp": 558046,
+            "wages": 0,
+            "payroll_tax": 0,
+            "officer_comp": 0,
+            "assets": 179054,
+            "liab": 0,
+            "net_assets": 179054
+          },
+          {
+            "tax_year": 2021,
+            "rev": 326622,
+            "exp": 262823,
+            "wages": 0,
+            "payroll_tax": 0,
+            "officer_comp": 0,
+            "assets": 213405,
+            "liab": 0,
+            "net_assets": 213405
+          },
+          {
+            "tax_year": 2020,
+            "rev": 56829,
+            "exp": 70644,
+            "wages": 0,
+            "payroll_tax": 0,
+            "officer_comp": 0,
+            "assets": 149606,
+            "liab": 0,
+            "net_assets": 0
+          },
+          {
+            "tax_year": 2019,
+            "rev": 90895,
+            "exp": 92070,
+            "wages": 0,
+            "payroll_tax": 0,
+            "officer_comp": 0,
+            "assets": 163421,
+            "liab": 0,
+            "net_assets": 0
+          }
+        ]
+      },
+      {
+        "name": "California Marine Sanctuary Foundation",
+        "ein": "94-3225675",
+        "uei": "JAEJU1YFDBN3",
+        "city": "Monterey",
+        "state": "CA",
+        "ruling_date": "1996-04-01",
+        "irs_auto_revoked": false,
+        "usaspending_total_obligated_usd": 71100000.0,
+        "usaspending_total_outlays_usd": 8906301.25,
+        "key_awards": [
+          {
+            "award_id": "NA24NOSX473C0102",
+            "agency": "DOC/NOAA",
+            "amount_usd": 71100000.0,
+            "outlays_usd": 8906301.25,
+            "period": "2024-10-01..2029-09-30"
+          }
+        ],
+        "form_990_series": [
+          {
+            "tax_year": 2024,
+            "rev": 4452900,
+            "exp": 4296322,
+            "wages": 902929,
+            "payroll_tax": 126496,
+            "officer_comp": 734098,
+            "assets": 5015121,
+            "liab": 4060307,
+            "net_assets": 954814
+          },
+          {
+            "tax_year": 2023,
+            "rev": 2558872,
+            "exp": 2444348,
+            "wages": 966900,
+            "payroll_tax": 87167,
+            "officer_comp": 151248,
+            "assets": 4449235,
+            "liab": 3651544,
+            "net_assets": 797691
+          },
+          {
+            "tax_year": 2022,
+            "rev": 1475305,
+            "exp": 1355983,
+            "wages": 517806,
+            "payroll_tax": 118530,
+            "officer_comp": 130105,
+            "assets": 3867406,
+            "liab": 3184005,
+            "net_assets": 683401
+          },
+          {
+            "tax_year": 2021,
+            "rev": 2008358,
+            "exp": 1959630,
+            "wages": 475043,
+            "payroll_tax": 45297,
+            "officer_comp": 114894,
+            "assets": 2494586,
+            "liab": 2017721,
+            "net_assets": 476865
+          },
+          {
+            "tax_year": 2020,
+            "rev": 1855403,
+            "exp": 1694422,
+            "wages": 469523,
+            "payroll_tax": 41890,
+            "officer_comp": 77344,
+            "assets": 3387107,
+            "liab": 2958970,
+            "net_assets": 428137
+          },
+          {
+            "tax_year": 2019,
+            "rev": 664697,
+            "exp": 1240569,
+            "wages": 372023,
+            "payroll_tax": 33332,
+            "officer_comp": 26940,
+            "assets": 3128101,
+            "liab": 2865040,
+            "net_assets": 263061
+          }
+        ]
+      },
+      {
+        "name": "Clear Lake Environmental Research Center",
+        "ein": "47-1489147",
+        "uei": "V7ZFYLYCDW83",
+        "city": "Lakeport",
+        "state": "CA",
+        "ruling_date": "2015-07-01",
+        "irs_auto_revoked": false,
+        "usaspending_total_obligated_usd": 17807799.0,
+        "usaspending_total_outlays_usd": 3908306.7,
+        "key_awards": [
+          {
+            "award_id": "23DG11052012457",
+            "agency": "USDA Forest Service",
+            "amount_usd": 9805642.0,
+            "outlays_usd": 3149551.72,
+            "period": "2023-11-20..2028-03-31"
+          },
+          {
+            "award_id": "24DG11052012186",
+            "agency": "USDA Forest Service",
+            "amount_usd": 8002157.0,
+            "outlays_usd": 758754.98,
+            "period": "2025-08-11..2029-12-31"
+          }
+        ],
+        "form_990_series": [
+          {
+            "tax_year": 2024,
+            "rev": 3449544,
+            "exp": 3520979,
+            "wages": 555197,
+            "payroll_tax": 52821,
+            "officer_comp": 139627,
+            "assets": 1443665,
+            "liab": 698808,
+            "net_assets": 744857
+          },
+          {
+            "tax_year": 2023,
+            "rev": 2966712,
+            "exp": 2273799,
+            "wages": 342582,
+            "payroll_tax": 36147,
+            "officer_comp": 121320,
+            "assets": 1994239,
+            "liab": 1158814,
+            "net_assets": 835425
+          },
+          {
+            "tax_year": 2022,
+            "rev": 1651083,
+            "exp": 1540885,
+            "wages": 181476,
+            "payroll_tax": 26737,
+            "officer_comp": 148752,
+            "assets": 277512,
+            "liab": 135000,
+            "net_assets": 142512
+          },
+          {
+            "tax_year": 2021,
+            "rev": 619695,
+            "exp": 575942,
+            "wages": 58107,
+            "payroll_tax": 10194,
+            "officer_comp": 71196,
+            "assets": 870813,
+            "liab": 838499,
+            "net_assets": 32314
+          },
+          {
+            "tax_year": 2020,
+            "rev": 118542,
+            "exp": 119457,
+            "wages": 16918,
+            "payroll_tax": 5727,
+            "officer_comp": 47296,
+            "assets": 269613,
+            "liab": 281052,
+            "net_assets": -11439
+          }
+        ]
+      },
+      {
+        "name": "Cultural Fire Management Council",
+        "ein": "47-5001679",
+        "uei": "XPJVXZ99HLA8",
+        "city": "Hoopa",
+        "state": "CA",
+        "ruling_date": "2015-09-01",
+        "irs_auto_revoked": false,
+        "usaspending_total_obligated_usd": 7616796.0,
+        "usaspending_total_outlays_usd": 966698.42,
+        "key_awards": [
+          {
+            "award_id": "24DG11052012451",
+            "agency": "USDA Forest Service",
+            "amount_usd": 7616796.0,
+            "outlays_usd": 966698.42,
+            "period": "2025-09-02..2029-12-31"
+          }
+        ],
+        "form_990_series": [
+          {
+            "tax_year": 2024,
+            "rev": 581248,
+            "exp": 1332749,
+            "wages": 0,
+            "payroll_tax": 0,
+            "officer_comp": 938639,
+            "assets": 1507138,
+            "liab": 29173,
+            "net_assets": 1477965
+          },
+          {
+            "tax_year": 2023,
+            "rev": 2525269,
+            "exp": 1037021,
+            "wages": 688172,
+            "payroll_tax": 0,
+            "officer_comp": 0,
+            "assets": 2264912,
+            "liab": 31893,
+            "net_assets": 2233019
+          },
+          {
+            "tax_year": 2022,
+            "rev": 977943,
+            "exp": 765728,
+            "wages": 499099,
+            "payroll_tax": 0,
+            "officer_comp": 2376,
+            "assets": 730713,
+            "liab": 26716,
+            "net_assets": 703997
+          },
+          {
+            "tax_year": 2021,
+            "rev": 647126,
+            "exp": 481905,
+            "wages": 302811,
+            "payroll_tax": 0,
+            "officer_comp": 2950,
+            "assets": 517603,
+            "liab": 79275,
+            "net_assets": 438328
+          },
+          {
+            "tax_year": 2020,
+            "rev": 359776,
+            "exp": 108810,
+            "wages": 53773,
+            "payroll_tax": 0,
+            "officer_comp": 0,
+            "assets": 281680,
+            "liab": 12433,
+            "net_assets": 269247
+          }
+        ]
+      }
+    ],
+    "ca_doj_rct_note": "Direct automated TLS queries to rct.doj.ca.gov from this sandbox closed with SSL EOF; live IRS Auto-Revocation verification (1,229,612 records) was executed programmatically via apps.irs.gov and cross-checked against Google Search for CA DOJ Registry of Charitable Trusts delinquency notices."
+  }
+}

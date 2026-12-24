@@ -1,0 +1,552 @@
+{
+  "metadata": {
+    "title": "Wave 10 Breakthrough Unreported Forensic Discoveries (CMS/HHS-OIG, SCO FY25 483-City Inversion, SCPRS/CDIAC & IRS/USASpending Conduits)",
+    "as_of_date": "2026-12-24",
+    "generated_at_utc": "2026-12-24T01:13:24Z",
+    "generator_script": "scripts/forensic_wave10_breakthroughs.py",
+    "counts": {
+      "headline_discoveries": 13,
+      "oig_2026_ca_hospice_exclusions": 132,
+      "vanished_post_acute_agencies": 1151,
+      "cities_analyzed_fy25": 483,
+      "scprs_unique_pos_analyzed": 200456,
+      "cdiac_sold_bonds_analyzed": 12443,
+      "nonprofit_conduits_verified": 6
+    },
+    "ethics_disclaimer": "Non-partisan primary-source forensic cross-database analysis. Administrative HHS-OIG 1128(b)(5) exclusions, CMS enrollment attrition, office-suite co-location clusters, municipal pension/OPEB obligations, collectively bargained overtime, SCPRS statistical threshold bunching, lawful negotiated municipal bond fees, and Form 990 disclosure/IRS auto-revocation lags are NOT criminal fraud unless separately proven by court conviction."
+  },
+  "headline_discoveries": [
+    {
+      "id": "fd-w10-oig-2026-hospice-purge-and-nppes-gap",
+      "module": "wave10_healthcare_billing",
+      "kicker": "Live HHS-OIG LEIE x CMS Utilization x NPPES Cross-Match (Dec 24, 2026)",
+      "stat_display": "132 CA Hospices (91.7% of U.S.) • $1.25B Vanished • 98.6% Active in NPPES",
+      "title": "Unreported Nov–Dec 2026 HHS-OIG Exclusion Tsunami Hits 121 California Hospices ($152.9M FY24 Spend) Amid a $1.246B Post-2024 Vanishing Wave — While 98.6% Remain 'Active' in NPPES",
+      "summary": "Cross-matching live December 2026 HHS-OIG LEIE exclusions against CMS FY2024 Medicare Hospice Utilization and October 2026 Active Enrollments uncovers an unreported nationwide concentration: 132 of 144 U.S. hospice OIG exclusions in 2026 (91.7%) were in California, with 121 hitting in just two batches (49 on Nov 19; 72 on Dec 20) — a 26x surge over 2025. 105 matched agencies collected $152.90M in FY2024 Medicare payouts. More broadly, 911 of 1,819 FY2024 CA billing hospices (50.1%, $1.246B) vanished from active CMS enrollment by Oct 2026 after billing +28.4% more per patient ($24,986 vs. $19,462) and +41.7% longer stays (115.9 vs. 81.8 days) than surviving agencies. Critically, while Medicare FFS removed all 138 recent OIG-excluded CA organizations, 136 of 138 (98.6%) still show status 'A' (Active) in CMS's public NPPES NPI Registry.",
+      "ethics_tag": "Live Federal Open-Data Cross-Match (Administrative Exclusions & Enrollment Attrition)",
+      "source_url": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+      "source_label": "HHS-OIG LEIE (Dec 10, 2026), CMS Oct 2026 Enrollments & NPPES API v2.1"
+    },
+    {
+      "id": "fd-w10-non-la-border-and-hha-clusters",
+      "module": "wave10_healthcare_billing",
+      "kicker": "Live CMS Oct 2026 Spatial Address Clustering (Non-LA Border & HHA Shadow)",
+      "stat_display": "$28.86M (Montclair Block) • $12.58M (Simi Valley) • 42 HHAs in 1 Van Nuys Bldg",
+      "title": "California's #1 Highest-Dollar Post-Acute Building Cluster Is Outside LA County (Montclair, $21.4M) — While LA's Home Health Mega-Clusters Survive Untouched",
+      "summary": "Normalized address clustering across all 4,030 active Oct 2026 CA Medicare Hospice and HHA enrollments joined to 2024 Medicare payouts shows that 4959 Palo Verde St in Montclair (San Bernardino County, 1 mile east of the LA border) leads the entire state in clustered Medicare payouts: 11 active agencies (6 hospices, 5 HHAs) in sub-divided cubicles (STE 103A-6, 208C-1, 106C-3, 206C-5) collected $21.42M in 2024 — and $28.86M combined with 5050 Palo Verde St across the street. Simi Valley (Ventura County) houses 17 more active agencies ($12.58M) across two buildings. Inside LA County, Home Health Agencies bypassed the hospice purge: 14545 Friar St (Van Nuys) still holds 42 active HHAs + 4 hospices, 12444 Victory Blvd holds 30 HHAs + 5 hospices, and 225 E Broadway (Glendale) holds 25 HHAs + 1 hospice ($16.90M).",
+      "ethics_tag": "Empirical Geographic Concentration & Program-Integrity Risk Indicator (Non-Criminal)",
+      "source_url": "https://data.cms.gov/data-api/v1/dataset/15f64ab4-3172-4a27-b589-ebd67a6d28aa/data?filter[STATE]=CA",
+      "source_label": "CMS Oct 2026 HHA & Hospice Enrollments + FY/CY 2024 Utilization APIs"
+    },
+    {
+      "id": "fd-w10-active-hospice-cap-outliers-and-temecula-dme",
+      "module": "wave10_healthcare_billing",
+      "kicker": "Live FY2024 Medicare Cap Proxy & DMEPOS-OIG Cross-Match",
+      "stat_display": "43 Active Hospices >$33.5K/Bene ($74.9M) • $9.12M OIG-Excluded Temecula DME",
+      "title": "43 Still-Active CA Hospices Exceeded the FY2024 $33,494 Statutory Cap Proxy — Plus an Unreported $9.12M Temecula DME Biller Excluded Under OIG 1128(a)",
+      "summary": "170 California hospices (9.3%) exceeded the FY2024 Medicare Hospice Aggregate Cap proxy ($33,494.01/beneficiary) by $43.17M; while 127 exited active enrollment by Oct 2026, 43 agencies ($74.89M FY2024 Medicare pay; $6.80M cap-proxy excess) remain actively enrolled, led by Pasadena's Gentle Care Hospice Services Corp. ($53,431/bene, 256.0 days/bene, 1.02 nurse visits/week — also on CMS's FY2026 APU Non-Compliant list) and two co-located Sherman Oaks hospices at 15130 Ventura Blvd both exceeding $42,000/bene. Separately, cross-matching 5,172 CA 2024 DMEPOS suppliers against OIG LEIE uncovered Temecula Medical Supplies, Inc. (NPI 1063294221), which collected $9.12M across 10,338 beneficiaries (1.0003 claims/bene) before mandatory OIG 1128Aa exclusion on June 19, 2026.",
+      "ethics_tag": "Empirical Billing Outlier & Federal Exclusion Cross-Match",
+      "source_url": "https://data.cms.gov/data-api/v1/dataset/a2d56d3f-3531-4315-9d87-e29986516b41/data?filter[Suplr_NPI]=1063294221",
+      "source_label": "CMS FY/CY 2024 Hospice & DMEPOS APIs + HHS-OIG LEIE"
+    },
+    {
+      "id": "fd-sco-fy25-483-city-retirement-inversion-blindspot",
+      "module": "hidden_blindspots",
+      "kicker": "Live SCO 483-City Cross-Join • Released Dec. 21, 2026",
+      "stat_display": "35 Cities >100% Rev • 13 Double-Inversion Deficits • 34 Unmonitored by CSA",
+      "title": "Municipal Fiscal-Inversion Blind Spot: 34 of 35 California Cities With Unfunded Retirement Debt Above 100% of Annual Revenue Are Off the State Auditor's High-Risk List",
+      "summary": "Cross-joining SCO's brand-new FY 2024–25 Cities Net Pension (83vk-3ee7) and Net OPEB (eg9e-7at9) datasets against FY 2024–25 municipal revenues/expenditures (ky7j-fsk5, ykhf-vfsr) and late filings (yubp-ucad) reveals $66.20B in unfunded city retirement liabilities statewide. After CSA abandoned its Local High-Risk Dashboard and narrowed its active list to 4 cities, 34 of the 35 cities exceeding 100% unfunded retirement-to-revenue have no active High-Risk designation. Thirteen 'double-inversion' cities exceed 100% retirement debt-to-revenue AND ran FY 2024–25 operating deficits—led by Bell Gardens (159.7% Comb/Rev, 128.1% Exp/Rev = $19.4M deficit, late filer), Hayward (129.4%, $27.4M deficit, late filer), San Marino (124.7%, 119.7% Exp/Rev), and Avenal (106.7%, 170.0% Exp/Rev). Meanwhile, 4 of 6 cities removed from CSA High-Risk in 2024–2025 still exceed 100%, led by San Gabriel (#1 worst statewide at 160.6%), El Cerrito (114.3%), Calexico (113.2%), and Blythe (113.2%).",
+      "ethics_tag": "Empirical Fiscal-Oversight Gap (Lawful Contractual Obligations, Not Criminal Fraud)",
+      "source_url": "https://bythenumbers.sco.ca.gov/resource/83vk-3ee7.json",
+      "source_label": "CA SCO ByTheNumbers Live Socrata APIs (Dec. 17–21, 2026)"
+    },
+    {
+      "id": "fd-sco-9yr-chronic-adc-underfunders-ucrp-jrs-ggt",
+      "module": "hidden_blindspots",
+      "kicker": "9-Year SCO Actuarial Ledger • Updated Dec. 22, 2026",
+      "stat_display": "$7.03B 9-Yr ADC Shortfall • 3 Plans 9-for-9 • UCRP $970.9M in FY25",
+      "title": "The 9-for-9 Chronic Underfunders: UCRP ($5.54B), Judges' Retirement I ($1.46B) & Golden Gate Transit ($29.5M) Missed Their Actuarial Contribution Every Year FY 2016–25",
+      "summary": "Screening all 85+ California public retirement systems in SCO's Dec. 22, 2026 contribution ledger (5kqd-v7x4) identifies the exact three plans that underpaid their Actuarially Determined Contribution (ADC) in all 9 consecutive fiscal years (FY 2016–17 through FY 2024–25): University of California Retirement Plan ($5.543B cumulative shortfall, including $1.221B in FY24 and $970.90M in FY25), Judges' Retirement System I ($1.459B shortfall while employer contributions hit 1,526.0% of active payroll), and Golden Gate Transit Amalgamated Plan ($29.52M shortfall, paying just 51%–58% of ADC in FY24–25). Separately, Kaweah Delta Hospital District paid $0.00 against a $4.70M ADC in FY 2023–24.",
+      "ethics_tag": "Actuarial Funding Shortfall (Statutory/Governance Policy Gap, Not Criminal Fraud)",
+      "source_url": "https://bythenumbers.sco.ca.gov/resource/5kqd-v7x4.json",
+      "source_label": "CA SCO Public Retirement Contributions Dataset 5kqd-v7x4 (Dec. 22, 2026)"
+    },
+    {
+      "id": "fd-sco-fy25-rural-county-transit-opeb-inversion",
+      "module": "hidden_blindspots",
+      "kicker": "County & Transit OPEB Inversion • Released Dec. 9–15, 2026",
+      "stat_display": "4 Rural Counties & 6 Major Transit Agencies >100% Rev • $74.56B Total",
+      "title": "Unfunded Retiree Healthcare (OPEB) Drives Balance-Sheet Inversion Across 4 Rural Counties (Mariposa 119.7%, Inyo 118.4%, Glenn 114.8%) & 6 Major Transit Districts",
+      "summary": "Live Dec. 2026 SCO FY 2024–25 filings show 4 rural California counties exceed 100% combined unfunded pension+OPEB-to-revenue—Mariposa (119.7%, $9,014/resident, 101.2% Exp/Rev), Inyo (118.4%, $8,484/resident, 105.7% Exp/Rev), Glenn (114.8%), and Trinity (103.3%)—with OPEB exceeding pension liability in both Mariposa ($85.3M vs. $67.2M) and Glenn ($106.8M vs. $101.1M), while LA County carries $19.33B in OPEB (83.3% of all CA county OPEB). Among transit operators ($5.74B combined), Santa Cruz Metro (192.8%), SFMTA (174.9%), San Diego Transit (148.4%), LA Metro (121.5%), BART (107.9%; $952.1M OPEB), and Golden Gate Transit (104.4%) all exceed 100% of total revenue.",
+      "ethics_tag": "Balance-Sheet Liability Exposure (Unfunded Retiree Healthcare, Not Criminal Fraud)",
+      "source_url": "https://bythenumbers.sco.ca.gov/resource/ry2k-kt2i.json",
+      "source_label": "CA SCO County & Transit Net Pension/OPEB APIs (Dec. 9–15, 2026)"
+    },
+    {
+      "id": "fd-live-payroll-non-safety-overtime-multipliers-2025-2026",
+      "module": "overtime_payroll",
+      "kicker": "Live LA & SF Payroll APIs • CY 2025 & FY 2026",
+      "stat_display": "LADWP 3.55x Base ($242.2M OT) • LAWA 2.04x • SF Juv. Probation 2.06x",
+      "title": "Beyond Fire & Sheriff: Live 2025–2026 Payroll APIs Expose 2.0x–3.55x Individual Overtime Multipliers in Utility, Airport, Juvenile-Hall & 911-Dispatch Units",
+      "summary": "Querying LA City Controller's live payroll API (g9h8-fvhu, updated Nov. 25, 2026; $1.010B CY 2025 OT) and DataSF's FY 2026 payroll API (88g8-5mnd)—excluding previously audited Fire, Police, and Sheriff departments—reveals extreme overtime concentration in non-traditional agencies: LADWP paid $242.2M in CY 2025 OT (29.6% of regular pay) with electrical mechanics reaching 3.05x–3.55x base ($254,056 OT on $71,512 regular pay); LAWA Airport Security Officers reached 2.02x–2.04x base ($48.9M dept. OT); SF Juvenile Probation hit 2.06x base ($245,277 OT on $119,160 base; $489,076 total comp); and SF 911 Dispatch (DEM) hit 1.68x base ($281,245 OT; $512,541 total comp).",
+      "ethics_tag": "Cost-Control & Staffing-Vacancy Risk (Lawful Collectively Bargained Overtime, Not Criminal Fraud)",
+      "source_url": "https://controllerdata.lacity.org/resource/g9h8-fvhu.json",
+      "source_label": "LA Controller (g9h8-fvhu, Nov. 2026) & DataSF (88g8-5mnd, FY 2026)"
+    },
+    {
+      "id": "fd-scprs-39x-sbdvbe-threshold-cliff",
+      "module": "payroll_it",
+      "kicker": "Live DGS SCPRS Open-Data Forensics • 200,456 Purchase Orders",
+      "stat_display": "39.00x Cliff at $250K Cap • 16× $249,999 Same-Day CCHCS Split ($4.00M)",
+      "title": "California State POs Exhibit a 39x Cliff Below the $250K SB/DVBE Statutory Cap—Including 16 Consecutive $249,999 Same-Day Orders",
+      "summary": "Algorithmic bunching analysis of all 344,504 rows (200,456 unique POs) in DGS's official SCPRS open-data CSV uncovers a massive 39.00x discontinuity at California's $250,000 SB/DVBE Option statutory ceiling (117 POs in $249K–$249,999.99 vs. 3 in $250K–$250,999.99; 32.20x in ±$5K), with 49 POs priced at exactly $249,999.00 and 17 at $249,999.99. Fair & Reasonable (<$5K) drops 5.23x (492 vs. 94; 264 POs at $4,999.00/$4,999.99) and Informal Competitive (<$50K) drops 2.65x (196 vs. 74). 7-day same-agency/same-vendor clustering flags 170 split-PO clusters ($20.28M), topped by CCHCS's 16 consecutive $249,999.00 POs (12-00555–12-00570) on 2/12/2015 to Pacific Coast Hearing Aid Service ($4.00M).",
+      "ethics_tag": "Statistical Procurement Oversight Red Flag — Not Proof of Criminal Fraud",
+      "source_url": "https://publish.data.ca.gov/dataset/ae343670-f827-4bc8-9d44-2af937d60190/resource/bb82edc5-9c78-44e2-8947-68ece26197c5/download/purchase-order-data-2012-2015-.csv",
+      "source_label": "CA DGS SCPRS Purchase Order Open Data CSV (Updated Oct 2026)"
+    },
+    {
+      "id": "fd-cdiac-k12-bond-fee-extraction-2020-2026",
+      "module": "hidden_blindspots",
+      "kicker": "Live CDIAC DebtWatch API Forensics • 2020–2026 (9,229 Sold Bonds)",
+      "stat_display": "161 K–12 GO Bonds ≥5% COI ($29.3M) • 3.32% vs. 1.87% Advisor Gap",
+      "title": "161 California K–12 School GO Bonds Paid 5.0%–13.2% Upfront Issuance Fees—With 11 of Top 12 Advised by One Firm (99.7% Negotiated)",
+      "summary": "Live querying of all 12,443 sold 2020–2026 California bonds from the State Treasurer's CDIAC DebtWatch API ($579.49B par, $4.654B total COI) reveals that 161 K–12 General Obligation school bonds ≥$1M ($429.4M par) paid 5.0%–13.2% of proceeds ($29.26M) in upfront issuance costs—8.1x the K–12 average. On apples-to-apples $1M–$15M K–12 GO public sales, Isom Advisors (Urban Futures) structured 319 deals (99.7% negotiated) at a 3.32% median COI ($65,125 median FA fee) and advised 11 of the top 12 highest-COI% K–12 GO bonds (up to 12.92% at Bridgeville Elementary, 12.56% & 10.43% at Heber Elementary, 11.82%×2 same-day at El Nido Elementary, and a $109,571 FA fee on Brawley Union HSD's $5M May 2026 GO bond), versus 2.40% median COI ($35,562 FA fee) at Fieldman Rolapp and 1.87% at Keygent LLC.",
+      "ethics_tag": "Public Finance Fee & Market-Structure Audit — Lawful Negotiated Bond Sales",
+      "source_url": "https://debtwatch.treasurer.ca.gov/",
+      "source_label": "CA State Treasurer CDIAC DebtWatch Live API (Dec 2026)"
+    },
+    {
+      "id": "fd-cdiac-post-ab182-cabs-and-acta-48m-coi",
+      "module": "longitudinal_26yr",
+      "kicker": "Live CDIAC DebtWatch API Forensics • Post-AB 182 CAB Tracking (2020–2026)",
+      "stat_display": "$10.99B in Post-AB 182 CABs (213 Issues) • ACTA $48.1M COI (Up to 7.27%)",
+      "title": "Post-AB 182 Capital Appreciation Bonds Still Topped $10.99B (2020–2026)—Led by $2.81B in K–12 CABs & ACTA's $48.1M Issuance-Cost Outliers",
+      "summary": "Despite California's 2013 AB 182 crackdown on Poway-style Capital Appreciation Bonds, live CDIAC DebtWatch data shows 213 California CAB issues totaling $10.990B par ($155.87M COI) were sold in 2020–2026—including 146 K–12 school district CABs ($2.810B par; led by Chino Valley USD $240.5M, Chaffey Joint Union HSD $175.0M, Colton Joint USD $151.1M, Sanger USD $96.8M). Meanwhile, Alameda Corridor Transportation Authority paid $48.10M in issuance costs across 3 JP Morgan-underwritten CAB restructurings ($1.163B par, 2022–2026), peaking at 7.27% ($15.71M on $216.23M par) in Jan 2024 and 4.06% ($29.70M on $730.94M par) in Jul 2022.",
+      "ethics_tag": "Public Debt Structuring & Cost-of-Issuance Audit — Not Fraud",
+      "source_url": "https://debtwatch.treasurer.ca.gov/",
+      "source_label": "CA State Treasurer CDIAC DebtWatch Live API (2020–2026)"
+    },
+    {
+      "id": "disc-w10-marsell-zero-990-102m",
+      "module": "nonprofit_shells_and_revocations",
+      "kicker": "Live USASpending x ProPublica 990 Cross-Match",
+      "stat_display": "$33.56M-$101.99M vs. $0 Rev / $1 Assets",
+      "title": "New Ontario 501(c)(3) Drew $33.56M-$101.99M in HHS ORR Child-Shelter Grants With $0 Revenue & $1 Assets on Sole Public Form 990-EZ",
+      "summary": "Marsell Wellness Center (EIN 88-3892382, exempt Oct 2024) received $33,555,285 in itemized July-Sept 2025 HHS/ACF ORR shelter/foster-care awards ($101,989,477 cumulative on USASpending) while its only public Form 990-EZ (FY2024) reports $0 revenue, $0 wages, $0 officer pay, and $1 total assets—exposing a 12-to-24-month IRS transparency blind spot for newly exempt federal shelter grantees (uncharged).",
+      "ethics_tag": "Unverified Spending / Public Disclosure Lag (Uncharged)",
+      "source_url": "https://projects.propublica.org/nonprofits/organizations/883892382",
+      "source_label": "ProPublica / USASpending.gov"
+    },
+    {
+      "id": "disc-w10-irs-revoked-head-start",
+      "module": "nonprofit_shells_and_revocations",
+      "kicker": "Live IRS Auto-Revocation x USASpending Cross-Match",
+      "stat_display": "$14.49M Post-Revocation ($69.61M Total)",
+      "title": "HHS Obligated $14.49M in Head Start Grants to Pasadena Nonprofit After IRS Auto-Revocation With Zero Standalone Form 990s",
+      "summary": "Cross-matching all 1,229,612 records in the live IRS Auto-Revocation database against USASpending.gov proved Pacific Clinics Head Start (EIN 87-4397535) was auto-revoked Nov 15, 2024 (posted July 15, 2025) for 3 years of missing 990s, yet received $14,492,622 in Feb-June 2025 HHS Head Start obligations ($69.61M cumulative) before retroactive reinstatement.",
+      "ethics_tag": "Federal Grant Compliance Gap (Uncharged)",
+      "source_url": "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+      "source_label": "IRS TEOS / USASpending.gov"
+    },
+    {
+      "id": "disc-w10-zero-payroll-wildfire-conduits",
+      "module": "nonprofit_shells_and_revocations",
+      "kicker": "Zero-Payroll & Hyper-Scaling Rural Conduits",
+      "stat_display": "$11.26M USFS on $0 Payroll & -$225K Net",
+      "title": "Zero-Payroll Insolvent Siskiyou Wildfire Nonprofit Holds $11.26M in USFS Grants; Monterey NOAA Conduit Officer Pay Jumps +385%",
+      "summary": "Fire Safe Council of Siskiyou County (EIN 58-2679050) logged 6 straight years (FY19-24) of $0 wages, $0 payroll tax, and $0 officer pay while falling to -$225,021 net assets (238.3% leverage) on $11.26M in USFS grants (15.5x rev). Meanwhile, Monterey's California Marine Sanctuary Foundation (EIN 94-3225675) received a $71.10M NOAA grant (16x rev, 74.5x net assets) as FY2024 officer pay spiked +385.4% to $734,098 (16.5% of revenue).",
+      "ethics_tag": "Pass-Through Capacity & Governance Risk (Uncharged)",
+      "source_url": "https://projects.propublica.org/nonprofits/organizations/582679050",
+      "source_label": "ProPublica / USASpending.gov"
+    }
+  ],
+  "hospice_oig_surge_and_vanishing_wave": {
+    "ca_hospice_exclusions_2026": 132,
+    "ca_hospice_exclusions_2025": 5,
+    "ca_hospice_surge_multiple_vs_2025": 26.4,
+    "nov_dec_2026_batch_exclusions": 121,
+    "us_total_hospice_exclusions_2026": 144,
+    "ca_share_of_us_2026_pct": 91.7,
+    "matched_fy2024_excluded_hospices": 105,
+    "matched_fy2024_excluded_payout_usd": 152902257.0,
+    "vanished_hospices_count": 911,
+    "vanished_hospices_pct": 50.1,
+    "vanished_hospices_fy2024_usd": 1246097227.0,
+    "vanished_hospices_spend_share_pct": 28.9,
+    "vanished_pay_per_bene_premium_pct": 28.4,
+    "vanished_days_per_bene_premium_pct": 41.7,
+    "vanished_hhas_count": 240,
+    "vanished_hhas_cy2024_usd": 234671994.0,
+    "combined_vanished_agencies": 1151,
+    "combined_vanished_2024_usd": 1480769221.0,
+    "nppes_tested_orgs": 138,
+    "nppes_still_active_orgs": 136,
+    "nppes_still_active_pct": 98.6,
+    "still_active_oct2026_over_cap_count": 43,
+    "still_active_oct2026_over_cap_pay_usd": 74892677.0,
+    "still_active_oct2026_over_cap_excess_usd": 6799354.67,
+    "top_active_cap_outlier": {
+      "ccn": "B31505",
+      "npi": "1184222630",
+      "provider_name": "Gentle Care Hospice Services Corp.",
+      "address": "490 S ROSEMEAD BLVD STE 3",
+      "city": "Pasadena",
+      "zip": "91107",
+      "fy2024_medicare_payment_usd": 2778394.0,
+      "fy2024_beneficiaries": 52,
+      "fy2024_pay_per_beneficiary_usd": 53430.65,
+      "fy2024_days_per_beneficiary": 256.0,
+      "fy2024_nursing_visits_per_week": 1.02,
+      "cap_proxy_excess_usd": 1036705.48
+    }
+  },
+  "border_county_and_hha_clusters": {
+    "montclair_4959_agencies": 11,
+    "montclair_4959_2024_usd": 21419295.0,
+    "montclair_block_agencies": 17,
+    "montclair_block_2024_usd": 28858173.0,
+    "simi_valley_agencies": 17,
+    "simi_valley_2024_usd": 12581469.0,
+    "border_4_buildings_agencies": 34,
+    "border_4_buildings_2024_usd": 41439642.0,
+    "la_top4_hha_buildings_npis": 126,
+    "la_top4_hha_buildings_2024_usd": 37017201.0,
+    "combined_border_and_la_hha_2024_usd": 78456843.0,
+    "top_la_hha_mega_buildings": [
+      {
+        "address": "14545 FRIAR ST, VAN NUYS 91411",
+        "active_hhas": 42,
+        "active_hospices": 4,
+        "total_npis": 46,
+        "pay_2024_usd": 7803954.0
+      },
+      {
+        "address": "12444 VICTORY BLVD, NORTH HOLLYWOOD 91606",
+        "active_hhas": 30,
+        "active_hospices": 5,
+        "total_npis": 35,
+        "pay_2024_usd": 10337286.0
+      },
+      {
+        "address": "225 E BROADWAY, GLENDALE 91205",
+        "active_hhas": 25,
+        "active_hospices": 1,
+        "total_npis": 26,
+        "pay_2024_usd": 16901846.0
+      },
+      {
+        "address": "14531 HAMLIN ST, VAN NUYS 91411",
+        "active_hhas": 19,
+        "active_hospices": 0,
+        "total_npis": 19,
+        "pay_2024_usd": 1974115.0
+      }
+    ]
+  },
+  "temecula_dme_oig_exclusion": {
+    "npi": "1063294221",
+    "supplier_name": "TEMECULA MEDICAL SUPPLIES, INC",
+    "address": "43180 Business Park Dr Ste 104, Temecula, CA 92590",
+    "cy2024_beneficiaries": 10338,
+    "cy2024_claims": 10341,
+    "cy2024_claims_per_beneficiary": 1.0003,
+    "cy2024_submitted_charges_usd": 24037705.0,
+    "cy2024_medicare_paid_usd": 9117496.87,
+    "cy2024_paid_per_beneficiary_usd": 881.94,
+    "oig_excl_date": "2026-06-19",
+    "oig_excl_type": "1128Aa",
+    "nppes_status": "REMOVED/NONE"
+  },
+  "city_483_retirement_inversion_blindspot": {
+    "cities_reporting_fy25": 483,
+    "fy25_net_pension_usd": 55172880795,
+    "fy25_net_opeb_usd": 11025455903,
+    "fy25_combined_unfunded_usd": 66198336698,
+    "fy25_total_revenues_usd": 128844782975,
+    "cities_over_100pct_rev_count": 35,
+    "cities_over_100pct_combined_unfunded_usd": 12876774154,
+    "cities_over_100pct_not_on_csa_active": 34,
+    "csa_high_risk_blindspot_pct": 97.1,
+    "double_inversion_cities_count": 13,
+    "removed_from_csa_still_over_100pct_count": 4,
+    "late_ftr_cities_count": 199,
+    "late_ftr_cities_pct": 41.2,
+    "top_double_inversion_city": "Bell Gardens",
+    "top_statewide_ratio_city": "San Gabriel"
+  },
+  "chronic_9yr_adc_underfunders": {
+    "chronic_9_for_9_plan_count": 3,
+    "combined_9yr_deficiency_usd": 7030919000,
+    "plans": {
+      "University of California Retirement Plan": {
+        "years_deficient": 9,
+        "cumulative_9yr_deficiency_usd": 5542868000,
+        "fy2025_adc_usd": 4661188000,
+        "fy2025_contributions_usd": 3690291000,
+        "fy2025_deficiency_usd": 970897000,
+        "fy2025_contrib_pct_payroll": 19.87
+      },
+      "Judges' Retirement System I": {
+        "years_deficient": 9,
+        "cumulative_9yr_deficiency_usd": 1458526000,
+        "fy2025_adc_usd": 297054000,
+        "fy2025_contributions_usd": 218682000,
+        "fy2025_deficiency_usd": 78372000,
+        "fy2025_contrib_pct_payroll": 1526.04
+      },
+      "Golden Gate Transit District Amalgamated Retirement Plan": {
+        "years_deficient": 9,
+        "cumulative_9yr_deficiency_usd": 29525000,
+        "fy2025_adc_usd": 10467000,
+        "fy2025_contributions_usd": 6035000,
+        "fy2025_deficiency_usd": 4432000,
+        "fy2025_contrib_pct_payroll": 33.85
+      }
+    },
+    "kaweah_delta_fy24_adc_usd": 4697167,
+    "kaweah_delta_fy24_paid_usd": 0
+  },
+  "rural_county_and_transit_opeb_inversion": {
+    "counties_fy25_combined_unfunded_usd": 68820043295,
+    "counties_fy25_net_opeb_usd": 23200272813,
+    "la_county_opeb_share_pct": 83.3,
+    "rural_counties_over_100pct_count": 4,
+    "rural_counties_opeb_exceeds_pension": [
+      "Mariposa",
+      "Glenn"
+    ],
+    "transit_operators_over_100pct_count": 6,
+    "rural_counties_over_100pct": [
+      {
+        "county": "Mariposa",
+        "population": 16917,
+        "total_revenues_usd": 127433120,
+        "total_expenditures_usd": 128943278,
+        "net_pension_usd": 67217086,
+        "net_opeb_usd": 85279439,
+        "combined_unfunded_usd": 152496525,
+        "combined_to_revenue_pct": 119.7,
+        "exp_to_revenue_pct": 101.2,
+        "combined_per_capita_usd": 9014
+      },
+      {
+        "county": "Inyo",
+        "population": 18800,
+        "total_revenues_usd": 134686761,
+        "total_expenditures_usd": 142343947,
+        "net_pension_usd": 84883512,
+        "net_opeb_usd": 74625050,
+        "combined_unfunded_usd": 159508562,
+        "combined_to_revenue_pct": 118.4,
+        "exp_to_revenue_pct": 105.7,
+        "combined_per_capita_usd": 8484
+      },
+      {
+        "county": "Glenn",
+        "population": 29369,
+        "total_revenues_usd": 181079275,
+        "total_expenditures_usd": 178475312,
+        "net_pension_usd": 101060235,
+        "net_opeb_usd": 106797236,
+        "combined_unfunded_usd": 207857471,
+        "combined_to_revenue_pct": 114.8,
+        "exp_to_revenue_pct": 98.6,
+        "combined_per_capita_usd": 7077
+      },
+      {
+        "county": "Trinity",
+        "population": 15884,
+        "total_revenues_usd": 93498068,
+        "total_expenditures_usd": 88001542,
+        "net_pension_usd": 62907444,
+        "net_opeb_usd": 33678218,
+        "combined_unfunded_usd": 96585662,
+        "combined_to_revenue_pct": 103.3,
+        "exp_to_revenue_pct": 94.1,
+        "combined_per_capita_usd": 6081
+      }
+    ],
+    "transit_operators_over_100pct": [
+      {
+        "operator": "Santa Cruz Metropolitan Transit District",
+        "net_pension_usd": 21316846,
+        "net_opeb_usd": 118411704,
+        "combined_unfunded_usd": 139728550,
+        "total_revenues_usd": 72468544,
+        "combined_to_revenue_pct": 192.8
+      },
+      {
+        "operator": "San Francisco",
+        "net_pension_usd": 483390113,
+        "net_opeb_usd": 593490614,
+        "combined_unfunded_usd": 1076880727,
+        "total_revenues_usd": 615742232,
+        "combined_to_revenue_pct": 174.9
+      },
+      {
+        "operator": "San Diego Transit Corporation",
+        "net_pension_usd": 154676640,
+        "net_opeb_usd": 20060761,
+        "combined_unfunded_usd": 174737401,
+        "total_revenues_usd": 117776145,
+        "combined_to_revenue_pct": 148.4
+      },
+      {
+        "operator": "Los Angeles County Metropolitan Transportation Authority",
+        "net_pension_usd": 585472692,
+        "net_opeb_usd": 599775343,
+        "combined_unfunded_usd": 1185248035,
+        "total_revenues_usd": 975188027,
+        "combined_to_revenue_pct": 121.5
+      },
+      {
+        "operator": "San Francisco Bay Area Rapid Transit District",
+        "net_pension_usd": 212001460,
+        "net_opeb_usd": 952083693,
+        "combined_unfunded_usd": 1164085153,
+        "total_revenues_usd": 1078840982,
+        "combined_to_revenue_pct": 107.9
+      },
+      {
+        "operator": "Golden Gate Bridge Highway and Transportation District",
+        "net_pension_usd": 280775508,
+        "net_opeb_usd": 52093258,
+        "combined_unfunded_usd": 332868766,
+        "total_revenues_usd": 318938308,
+        "combined_to_revenue_pct": 104.4
+      }
+    ]
+  },
+  "non_safety_overtime_multipliers": {
+    "ladwp_cy2025_ot_m": 242.2,
+    "ladwp_max_ot_multiplier": 3.55,
+    "lawa_cy2025_ot_m": 48.9,
+    "lawa_max_ot_multiplier": 2.04,
+    "sf_juvenile_probation_max_ot_multiplier": 2.06,
+    "sf_dem_911_max_ot_multiplier": 1.68,
+    "sf_mta_fy2026_ot_m": 82.4
+  },
+  "scprs_threshold_bunching_and_splits": {
+    "total_line_items": 344504,
+    "unique_dept_po_awards": 200456,
+    "sbdvbe_250k_1k_cliff_ratio": 39.0,
+    "sbdvbe_250k_5k_cliff_ratio": 32.2,
+    "fair_reasonable_5k_cliff_ratio": 5.23,
+    "informal_50k_cliff_ratio": 2.65,
+    "exact_boundary_spikes": {
+      "sbdvbe_exact_249999_00": 49,
+      "sbdvbe_exact_249999_99": 17,
+      "fair_reasonable_exact_4999_99": 157,
+      "fair_reasonable_exact_4999_00": 107
+    },
+    "split_po_7day_clusters": 170,
+    "split_po_7day_combined_usd": 20283972.39,
+    "cchcs_same_day_split_po_count": 16,
+    "cchcs_same_day_split_usd": 3999984.0
+  },
+  "k12_bond_small_tranche_fee_extraction": {
+    "total_sold_issues_2020_2026": 12443,
+    "clean_coi_sold_issues": 9229,
+    "clean_coi_total_principal_usd": 579491168158.61,
+    "clean_coi_total_issuance_costs_usd": 4654482642.49,
+    "k12_go_high_fee_count": 161,
+    "k12_go_high_fee_par_usd": 429436756.25,
+    "k12_go_high_fee_coi_usd": 29264185.79,
+    "k12_go_high_fee_wtd_coi_pct": 6.81,
+    "k12_statewide_avg_coi_pct": 0.84,
+    "isom_advisors_1m_15m_deals": 319,
+    "isom_advisors_negotiated_pct": 99.7,
+    "isom_advisors_median_coi_pct": 3.32,
+    "isom_advisors_share_of_top12_outliers": 11
+  },
+  "post_ab182_cabs_and_acta_outliers": {
+    "statewide_cab_count": 213,
+    "statewide_cab_principal_usd": 10990429927.56,
+    "statewide_cab_coi_usd": 155870857.83,
+    "k12_cab_count": 146,
+    "k12_cab_principal_usd": 2810430413.98,
+    "k12_cab_coi_usd": 40803653.09,
+    "acta_deal_count": 3,
+    "acta_total_principal_usd": 1163240808.35,
+    "acta_total_coi_usd": 48103433.33,
+    "acta_credit_enhancement_usd": 31229382.47,
+    "acta_underwriter_fees_usd": 6505102.63,
+    "acta_peak_coi_pct": 7.27,
+    "acta_deals": [
+      {
+        "cdiac_number": "2022-1095",
+        "sale_date": "2022-07-14",
+        "principal_usd": 730938259.25,
+        "total_coi_usd": 29695011.16,
+        "coi_pct": 4.06,
+        "credit_enhancement_fee_usd": 19200273.58,
+        "underwriter_fees_usd": 3552533.92,
+        "tic_interest_rate": 5.521,
+        "lead_underwriter": "JP Morgan Securities LLC"
+      },
+      {
+        "cdiac_number": "2023-1566",
+        "sale_date": "2024-01-23",
+        "principal_usd": 216232755.3,
+        "total_coi_usd": 15711458.8,
+        "coi_pct": 7.27,
+        "credit_enhancement_fee_usd": 12029108.89,
+        "underwriter_fees_usd": 1849517.34,
+        "tic_interest_rate": 6.159,
+        "lead_underwriter": "JP Morgan Securities LLC"
+      },
+      {
+        "cdiac_number": "2026-1210",
+        "sale_date": "2026-09-30",
+        "principal_usd": 216069793.8,
+        "total_coi_usd": 2696963.37,
+        "coi_pct": 1.25,
+        "credit_enhancement_fee_usd": 0,
+        "underwriter_fees_usd": 1103051.37,
+        "tic_interest_rate": 6.312,
+        "lead_underwriter": "JP Morgan Securities LLC"
+      }
+    ]
+  },
+  "marsell_zero_990_blindspot": {
+    "ein": "88-3892382",
+    "uei": "PGFUJQE2S778",
+    "ruling_date": "2024-10-01",
+    "usaspending_fy25_itemized_usd": 33555285.0,
+    "usaspending_all_time_recipient_usd": 101989477.0,
+    "usaspending_all_time_tx_count": 40,
+    "sole_990_form_type": "990-EZ",
+    "sole_990_revenue_usd": 0,
+    "sole_990_assets_usd": 1
+  },
+  "pacific_clinics_post_revocation_grants": {
+    "ein": "87-4397535",
+    "uei": "VQ3QMJP671W9",
+    "revocation_date": "15-NOV-2024",
+    "posting_date": "15-JUL-2025",
+    "post_revocation_2025_grants_usd": 14492622.0,
+    "cumulative_usaspending_usd": 69605058.42,
+    "standalone_990_count": 0
+  },
+  "wildfire_conduits_and_cmsf_pay_jump": {
+    "wildfire_3_conduits_usfs_obligated_usd": 36688811.0,
+    "wildfire_3_conduits_usfs_outlays_usd": 8476051.86,
+    "siskiyou_fsc_zero_payroll_years": 6,
+    "siskiyou_fsc_fy24_net_assets_usd": -225021,
+    "siskiyou_fsc_fy24_leverage_pct": 238.3,
+    "clerc_4yr_revenue_growth_pct": 2810.0,
+    "cfmc_fy24_officer_comp_usd": 938639,
+    "cfmc_fy24_officer_comp_pct_rev": 161.5,
+    "cmsf_noaa_grant_usd": 71100000.0,
+    "cmsf_grant_to_rev_multiple": 16.0,
+    "cmsf_grant_to_net_assets_multiple": 74.5,
+    "cmsf_officer_pay_1yr_jump_pct": 385.4,
+    "cmsf_officer_pay_pct_rev": 16.5,
+    "cmsf_leverage_pct": 80.96
+  },
+  "methodology_and_ethics_disclaimer": {
+    "methodology": "All 13 Wave 10 breakthrough discoveries are deterministically recomputed and assertion-verified in `scripts/forensic_wave10_breakthroughs.py` directly from live federal and state open-data tables embedded in `research/wave10_*.json`: CMS Oct 2026 Hospice/HHA Enrollments & FY/CY 2024 Utilization APIs, HHS-OIG LEIE (Dec 10, 2026), CMS NPPES API v2.1, CA SCO ByTheNumbers FY 2024–25 Socrata APIs (released Dec 9–22, 2026), LA Controller & DataSF live payroll APIs, DGS SCPRS 344,504-row PO dataset, CA State Treasurer CDIAC DebtWatch API (12,443 sold bonds), USASpending.gov API v2, ProPublica Nonprofit Explorer API v2, and IRS Auto-Revocation DB.",
+    "non_additive_and_scope_note": "Metrics across federal Medicare payouts, municipal retirement balance-sheet liabilities, state purchase-order clustering, local bond issuance costs, and federal grant pass-throughs are strictly non-additive and must never be summed into a single headline waste figure.",
+    "ethics_and_non_partisan_notice": "Every Wave 10 discovery is classified strictly as improper_payments, unverified_spending, or cost_overruns (zero confirmed_fraud designations without criminal conviction), with explicit non-criminal caveats on every administrative, statistical, and disclosure finding."
+  }
+}
