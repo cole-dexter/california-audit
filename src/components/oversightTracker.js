@@ -31,6 +31,10 @@ export function renderOversightTracker(
 
   container.innerHTML = `
     <!-- 1. HIGH-RISK LIST -->
+    <div class="oversight-jumps">
+      <button class="btn-primary" id="find-sources">Search ${allSources.length.toLocaleString('en-US')} sources</button>
+      <button class="btn-secondary" id="find-reforms">Track ${oversight.reforms_tracker.length} reforms</button>
+    </div>
     <div class="oversight-block">
       <div class="oversight-block-header">
         <h3 class="oversight-block-title">California State Auditor Active High-Risk List (${hr.total_active_designations} Designations)</h3>
@@ -107,8 +111,7 @@ export function renderOversightTracker(
       </div>
     </div>
 
-    <!-- 4. REFORMS TRACKER -->
-    <div class="oversight-block">
+    <div class="oversight-block" id="reform-tracker">
       <div class="oversight-block-header">
         <h3 class="oversight-block-title">Accountability Reforms Tracker (${oversight.reforms_tracker.length})</h3>
         <span class="mono-meta" id="reforms-count-status" role="status"></span>
@@ -138,7 +141,7 @@ export function renderOversightTracker(
         <div class="sources-disclosure-inner">
           <div class="filter-bar" style="margin-top:1rem">
             <div class="filter-field filter-field-grow">
-              <label for="sources-search-input">Search 192 primary sources</label>
+              <label for="sources-search-input">Search ${allSources.length} primary sources</label>
               <input type="search" id="sources-search-input" placeholder="Search by report ID (e.g., 2023-102.1), publisher (DOJ, LAO, CSA), or keyword…">
             </div>
             <div class="pill-row" role="group" aria-label="Filter sources by category" id="sources-cat-pills" style="margin-bottom:0">
@@ -206,6 +209,15 @@ export function renderOversightTracker(
 
   // Sources archive filter
   const sourceSearchInput = container.querySelector('#sources-search-input');
+  container.querySelector('#find-sources').addEventListener('click', () => {
+    const archive = container.querySelector('#sources-archive-details');
+    archive.open = true;
+    sourceSearchInput.focus({ preventScroll: true });
+    archive.scrollIntoView();
+  });
+  container.querySelector('#find-reforms').addEventListener('click', () => {
+    container.querySelector('#reform-tracker').scrollIntoView();
+  });
   const sourceCatPills = container.querySelector('#sources-cat-pills');
   const sourceCountEl = container.querySelector('#sources-count-status');
   const sourceListEl = container.querySelector('#sources-list-el');

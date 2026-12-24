@@ -3,6 +3,7 @@
  * Initial bundle renders Overview synchronously from overview-lite.json (~9 KB)
  * while the full dataset (/data/audit-dataset.json) loads asynchronously.
  */
+import { renderOverview, renderBudgetTrend } from './components/overview.js';
 import overviewLite from './data/overview-lite.json';
 import { formatBillions } from './charts/helpers.js';
 import { createDossierDialog, escapeHtml, formatRangeShort } from './components/caseDialog.js';
@@ -112,7 +113,6 @@ function ensureDatasetLoaded() {
 function renderHeroSection(actions) {
   const { meta, headline_metrics, taxonomy, counts } = overviewLite;
   const forensicCount = meta.stats.forensic_discoveries ?? 76;
-  const fyCount = meta.stats.fiscal_years_tracked ?? 27;
   const latestBudgetVal = counts.latest_budget_billions ?? 538.9;
   const latestBudgetDisplay = formatBillions(latestBudgetVal);
 
@@ -122,37 +122,12 @@ function renderHeroSection(actions) {
   if (footerAsof) {
     footerAsof.textContent = `Dataset verified as of ${meta.as_of_date} · ${meta.stats.unique_sources} source URLs · ${forensicCount} original forensic discoveries.`;
   }
-  const oversightLead = document.getElementById('oversight-lead');
-  if (oversightLead) {
-    oversightLead.textContent =
-      `Active California State Auditor High-Risk designations, institutional blind spots, systemic root causes, ` +
-      `legislative reform progress, and all ${meta.stats.unique_sources} source citations.`;
-  }
-
-  const heroDeck = document.getElementById('hero-deck');
-  if (heroDeck) {
-    heroDeck.textContent =
-      `A 26-year (2000–2026), source-verified examination of ${meta.stats.total_cases} statewide and regional public spending audits across ` +
-      `${meta.stats.regions} California regions, ${forensicCount} original forensic data discoveries, ` +
-      `${meta.stats.corruption_cases} criminal corruption and FPPC enforcement cases, ` +
-      `${meta.stats.timeline_events} accountability milestones (2001–2026), ${counts.entities} cross-audit entities, ` +
-      `${fyCount} fiscal years (FY 2000–01 to FY 2026–27) culminating in a ${latestBudgetDisplay} All-Funds state budget, and ${meta.stats.unique_sources} source URLs as of ${meta.as_of_date}.`;
-  }
-
-  const statStrip = document.getElementById('hero-stat-strip');
-  if (statStrip) {
-    const items = [
-      { num: String(meta.stats.total_cases), label: 'Audited Cases' },
-      { num: String(meta.stats.corruption_cases), label: 'Legal / FPPC Cases' },
-      { num: String(counts.entities), label: 'Entities' },
-      { num: String(meta.stats.timeline_events), label: 'Timeline Milestones (2001–2026)' },
-      { num: String(forensicCount), label: 'Forensic Discoveries' },
-      { num: String(meta.stats.unique_sources), label: 'Verified Primary Sources' },
-    ];
-    statStrip.innerHTML = items
-      .map((s) => `<div class="hero-stat-item"><span class="hero-stat-num">${escapeHtml(s.num)}</span><span class="hero-stat-label">${escapeHtml(s.label)}</span></div>`)
-      .join('');
-  }
+  renderOverview(overviewLite, id => actions.openCasesWithTaxonomy(id, { includeSubsets: true }));
+  ensureDatasetLoaded()
+    .then(data => renderBudgetTrend(data.budget_context.historical_budget_2000_2026.series))
+    .catch(() => {
+      document.getElementById('budget-trend').textContent = 'Budget history unavailable. Reload to try again.';
+    });
 
   document.getElementById('methodology-note').textContent = meta.methodology_note;
   document.getElementById('non-additive-warning').textContent = meta.non_additive_warning;
@@ -513,7 +488,7 @@ function initCasesExplorer(renderComparisonChart) {
   const searchInput = document.getElementById('cases-search-input');
   const excludeSubsetsCb = document.getElementById('cases-exclude-subsets');
   const resetBtn = document.getElementById('cases-reset-btn');
-  const scaleButtons = [...document.querySelectorAll('#cases-filter-bar [data-scale]')];
+  const scaleButtons = [...document.querySelectorAll('#cases [data-scale]')];
   const countEl = document.getElementById('cases-count-summary');
   const chartStage = document.getElementById('comparison-chart');
   const cardsGrid = document.getElementById('case-cards-grid');
@@ -521,7 +496,7 @@ function initCasesExplorer(renderComparisonChart) {
 
   let scaleMode = 'log';
   let activeLens = 'all';
-  let chartLimit = 25;
+  let chartLimit = 10;
   const CASES_PAGE_SIZE = 24;
   let visibleCardLimit = CASES_PAGE_SIZE;
 
@@ -534,14 +509,14 @@ function initCasesExplorer(renderComparisonChart) {
     lensBar.setAttribute('role', 'group');
     lensBar.setAttribute('aria-label', 'Quick investigative lenses');
     const lenses = [
-      { id: 'all', label: `All Cases (${dataset.cases.length})` },
-      { id: 'confirmed_fraud', label: `Proven Criminal Fraud (${dataset.cases.filter((c) => c.taxonomy_id === 'confirmed_fraud').length})` },
-      { id: 'billion_plus', label: `$1B+ Megaprojects & Losses (${dataset.cases.filter((c) => (c.amount_high_usd || 0) >= 1e9).length})` },
-      { id: 'recent_2025_2026', label: 'Recent 2025–2026 Audits' },
-      { id: 'with_recovery', label: `With Verified Recoveries (${dataset.cases.filter((c) => (c.recovered_usd || 0) > 0).length})` },
+      { id: 'all', label: 'All cases' },
+      { id: 'confirmed_fraud', label: 'Confirmed fraud' },
+      { id: 'billion_plus', label: '$1 billion or more' },
+      { id: 'recent_2025_2026', label: '2025–2026' },
+      { id: 'with_recovery', label: 'With recoveries' },
     ];
     lensBar.innerHTML =
-      `<span class="lens-bar-label mono">Quick Lenses:</span>` +
+      `<span class="lens-bar-label mono">Quick filters</span>` +
       lenses
         .map(
           (l) =>
@@ -551,7 +526,7 @@ function initCasesExplorer(renderComparisonChart) {
     filterBar.parentNode.insertBefore(lensBar, filterBar);
   }
 
-  // Inject Top 25 | Top 50 | All chart depth toggle above the comparison chart
+  // Inject Top 10 | Top 25 | Top 50 | All chart depth toggle above the comparison chart
   let chartCapBar = document.getElementById('comparison-chart-cap-bar');
   if (!chartCapBar && chartStage?.parentNode) {
     chartCapBar = document.createElement('div');
@@ -560,17 +535,18 @@ function initCasesExplorer(renderComparisonChart) {
     chartCapBar.innerHTML = `
       <span class="chart-cap-note mono" id="comparison-chart-cap-note"></span>
       <div class="segmented-control" role="group" aria-label="Comparison chart visible rows">
-        <button type="button" class="seg-btn is-active" data-chart-limit="25" aria-pressed="true">Top 25</button>
+        <button type="button" class="seg-btn is-active" data-chart-limit="10" aria-pressed="true">Top 10</button>
+        <button type="button" class="seg-btn" data-chart-limit="25" aria-pressed="false">Top 25</button>
         <button type="button" class="seg-btn" data-chart-limit="50" aria-pressed="false">Top 50</button>
         <button type="button" class="seg-btn" data-chart-limit="all" aria-pressed="false">All</button>
       </div>
     `;
-    chartStage.parentNode.insertBefore(chartCapBar, chartStage);
+    chartStage.parentNode.querySelector('.comparison-head').append(chartCapBar);
   }
 
   if (eraSel) {
     const eraOrder = ['2018–2026', '2010–2017', '2000–2009'];
-    eraSel.innerHTML = `<option value="all">All Eras (2000–2026)</option>` +
+    eraSel.innerHTML = `<option value="all">All periods</option>` +
       eraOrder.map((era) => {
         const cnt = dataset.cases.filter((c) => c.era === era).length;
         return `<option value="${escapeHtml(era)}">${escapeHtml(era)} (${cnt})</option>`;
@@ -599,6 +575,12 @@ function initCasesExplorer(renderComparisonChart) {
     return true;
   }
 
+  let matchingIds = [];
+  document.getElementById('transfer-cases').addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    viewApis.cases.showResults(matchingIds);
+  });
+
   function updateCasesView() {
     const era = eraSel?.value || 'all';
     const domain = domainSel.value;
@@ -622,7 +604,8 @@ function initCasesExplorer(renderComparisonChart) {
       })
       .sort((a, b) => (b.amount_high_usd || 0) - (a.amount_high_usd || 0));
 
-    countEl.textContent = `Displaying ${filtered.length} of ${dataset.cases.length} audited cases (${scaleMode === 'log' ? 'Logarithmic' : 'Linear'} scale)${era !== 'all' ? ` · Era ${era}` : ''}${excludeSubsets ? ' · EDD inmate subset excluded' : ''}`;
+    matchingIds = filtered.map(c => c.id);
+    countEl.textContent = `Displaying ${filtered.length} of ${dataset.cases.length} cases${excludeSubsets ? ' · Subsets hidden' : ''}`;
 
     const chartSlice =
       chartLimit === 'all' || filtered.length <= chartLimit
@@ -745,6 +728,7 @@ function initCasesExplorer(renderComparisonChart) {
     updateCasesView();
   });
 
+  window.matchMedia('(max-width: 760px)').addEventListener('change', updateCasesView);
   eraSel?.addEventListener('change', onFilterChange);
   domainSel.addEventListener('change', onFilterChange);
   taxSel.addEventListener('change', onFilterChange);
@@ -797,12 +781,13 @@ function initCasesExplorer(renderComparisonChart) {
 
   updateCasesView();
 
-  return function applyTaxonomyFilter(taxId) {
+  return function applyTaxonomyFilter(taxId, { includeSubsets = false } = {}) {
     activeLens = 'all';
     syncLensButtons();
     if (eraSel) eraSel.value = 'all';
     domainSel.value = 'all';
     taxSel.value = taxId;
+    excludeSubsetsCb.checked = !includeSubsets;
     searchInput.value = '';
     visibleCardLimit = CASES_PAGE_SIZE;
     updateCasesView();
@@ -1268,7 +1253,7 @@ async function mountView(viewId) {
       () => {}
     );
     viewApis.cases = { applyTaxonomyFilter };
-    runInitializer('master ledger', () =>
+    viewApis.cases.showResults = runInitializer('master ledger', () =>
       renderMasterLedger(document.getElementById('master-ledger'), dataset.cases, taxonomyMap, {
         onSelectCase: openCaseSafe,
       })
@@ -1417,9 +1402,9 @@ let globalSearchApi = null;
 runInitializer('hero section', () =>
   renderHeroSection({
     navigateTo: (viewId, opts) => router?.navigate(viewId, opts),
-    openCasesWithTaxonomy: async (taxId) => {
+    openCasesWithTaxonomy: async (taxId, options) => {
       await router?.navigate('cases', { sectionId: 'cases' });
-      viewApis.cases?.applyTaxonomyFilter?.(taxId);
+      viewApis.cases?.applyTaxonomyFilter?.(taxId, options);
     },
     openPoliticsTab: async (tabIndex) => {
       await router?.navigate('politics', { sectionId: 'politics' });

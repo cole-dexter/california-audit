@@ -30,11 +30,12 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
   const initialSorted = [...cases].sort((a, b) => (b.amount_high_usd || 0) - (a.amount_high_usd || 0));
 
   container.innerHTML = `
+    <div id="ledger-selection" hidden></div>
     <div class="filter-bar">
       <div class="filter-field">
-        <label for="ledger-era-filter">Historical Era</label>
+        <label for="ledger-era-filter">Period</label>
         <select id="ledger-era-filter">
-          <option value="all">All Eras (2000–2026)</option>
+          <option value="all">All periods</option>
           ${eraOrder.map((era) => {
             const cnt = cases.filter((c) => c.era === era).length;
             return `<option value="${escapeHtml(era)}">${escapeHtml(era)} (${cnt})</option>`;
@@ -49,7 +50,7 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
         </select>
       </div>
       <div class="filter-field">
-        <label for="ledger-taxonomy-filter">Evidentiary Category</label>
+        <label for="ledger-taxonomy-filter">Evidence category</label>
         <select id="ledger-taxonomy-filter">
           <option value="all">All Categories</option>
           ${taxOptions.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.label)}</option>`).join('')}
@@ -63,19 +64,21 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
         <input type="checkbox" id="ledger-exclude-subsets">
         <label for="ledger-exclude-subsets">Exclude subsets</label>
       </div>
+      <button type="button" class="btn-secondary" id="ledger-reset">Reset</button>
       <button type="button" id="ledger-csv-btn" class="btn-primary">Download CSV</button>
     </div>
 
     <div class="ledger-toolbar">
       <p id="ledger-visible-count" class="mono-meta"></p>
-      <p class="mono-meta">Click any column header to sort · Figures are non-additive across categories</p>
+      <p class="mono-meta ledger-sort-hint">Select a column heading to sort</p>
+      <label class="ledger-sort-menu">Sort by <select id="ledger-sort"></select></label>
     </div>
 
     <div id="ledger-live-status" class="sr-only" role="status"></div>
 
     <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ledger-caption">
       <table id="master-ledger-table" class="ledger-table">
-        <caption id="ledger-caption">Master Ledger of ${cases.length} Audited California Public Spending Cases (2000–2026)</caption>
+        <caption class="sr-only" id="ledger-caption">Master Ledger of ${cases.length} Audited California Public Spending Cases (2000–2026)</caption>
         <thead>
           <tr>
             <th scope="col" data-type="text">
@@ -143,7 +146,7 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
                 <th scope="row" data-value="${escapeHtml(c.short_title)}">
                   <span class="ledger-case-title">${escapeHtml(c.short_title)}</span>
                   ${c.era ? `<span class="badge badge-era mono ledger-era-pill">${escapeHtml(c.era)}</span>` : ''}
-                  ${c.is_subset ? '<span class="ledger-subset-note">Subset of EDD Pandemic UI</span>' : ''}
+                  ${c.is_subset ? '<span class="ledger-subset-note">Included in another case</span>' : ''}
                   ${c.private_insurer_excluded ? '<span class="ledger-subset-note">Excludes $1.6B private-insurer EKRA</span>' : ''}
                 </th>
                 <td data-value="${escapeHtml(tax?.label || c.severity_label)}">
@@ -187,11 +190,25 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
     }
   }
 
-  function sortBy(button) {
+  const sortMenu = container.querySelector('#ledger-sort');
+  const sortButtons = [...table.tHead.querySelectorAll('button')];
+  sortButtons.forEach((button, index) => {
+    const label = button.textContent.trim();
+    sortMenu.add(new Option(label + ' ↑', index + '-ascending'));
+    sortMenu.add(new Option(label + ' ↓', index + '-descending'));
+  });
+  sortMenu.value = '4-descending';
+  sortMenu.addEventListener('change', () => {
+    const [index, direction] = sortMenu.value.split('-');
+    sortBy(sortButtons[index], direction);
+  });
+
+  function sortBy(button, requestedDirection) {
     const th = button.closest('th');
     if (!th) return;
     const current = th.getAttribute('aria-sort');
-    const direction = current === 'ascending' ? 'descending' : 'ascending';
+    const direction = requestedDirection || (current === 'ascending' ? 'descending' : 'ascending');
+    sortMenu.value = th.cellIndex + '-' + direction;
 
     for (const header of table.tHead.rows[0].cells) {
       header.removeAttribute('aria-sort');
@@ -235,6 +252,19 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
     }
   }
 
+  let selection = null;
+  function showResults(ids) {
+    selection = ids ? new Set(ids) : null;
+    const note = container.querySelector('#ledger-selection');
+    note.hidden = !selection;
+    note.textContent = selection ? `Limited to ${selection.size} results from Case explorer. Reset to see all cases.` : '';
+    eraSel.value = domainSel.value = taxSel.value = 'all';
+    searchInput.value = '';
+    excludeSubsetsCb.checked = false;
+    applyFilters();
+  }
+  container.querySelector('#ledger-reset').addEventListener('click', () => showResults());
+
   function applyFilters() {
     const era = eraSel?.value || 'all';
     const domain = domainSel.value;
@@ -244,7 +274,7 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
 
     let visible = 0;
     for (const row of tbody.rows) {
-      let show = true;
+      let show = !selection || selection.has(row.dataset.caseId);
       if (era !== 'all' && row.dataset.era !== era) show = false;
       if (domain !== 'all' && row.dataset.domain !== domain) show = false;
       if (tax !== 'all' && row.dataset.taxonomy !== tax) show = false;
@@ -254,6 +284,8 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
       if (show) visible += 1;
     }
 
+    table.parentElement.scrollTop = 0;
+    csvBtn.disabled = !visible;
     countEl.textContent = `Showing ${visible} of ${cases.length} audited cases${era !== 'all' ? ` · Era ${era}` : ''}`;
   }
 
@@ -331,4 +363,5 @@ export function renderMasterLedger(container, cases, taxonomyMap, { onSelectCase
   });
 
   applyFilters();
+  return showResults;
 }
