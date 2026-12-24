@@ -26,7 +26,7 @@ ROUTES = [
     ("/cases", "0.95", "weekly", "Cases & Ledger — 249 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
     ("/regions", "0.9", "weekly", "Regions & Timeline — 8-Region Interactive California Audit Map & 231-Milestone Chronology (1999–2026)"),
     ("/politics", "0.9", "weekly", "Politicians & Power — 119 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 257 Entities"),
-    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,349 Verified Primary Source URLs"),
+    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,351 Verified Primary Source URLs"),
 ]
 
 
@@ -208,7 +208,7 @@ def write_llms_full_txt(ds: dict) -> None:
         lines.append(
             f"- **{sc['speaker_or_org']}** (`{sc['id']}` | {sc['category']} | {sc['verdict_tier']} | {sc['claim_date']}) — "
             f"**Claim:** \"{sc['verbatim_claim']}\" ({sc['claim_source_url']}) | "
-            f"**Primary-Record Contradiction ({sc['dollar_impact_or_gap']}):** {sc['contradiction_summary']} ({sc['contradiction_source_url']})"
+            f"**{'Primary-Record Context' if sc['verdict_tier'] == 'contextual_comparison' else 'Primary-Record Contradiction'} ({sc['dollar_impact_or_gap']}):** {sc['contradiction_summary']} ({sc['contradiction_source_url']})"
         )
 
     lines.append("")

@@ -41,7 +41,7 @@
 | `oversight_and_reforms.oversight_bodies` | 7 | State & federal oversight institutions |
 | `oversight_and_reforms.reforms_tracker` | 11 | Enacted, in-progress & proposed accountability reforms |
 | `statement_checks` | 39 | Wave 14 verbatim public claims vs. primary audit/court/IRS-990/SEC/FPPC records (NGOs, agencies, 4D/4R/2NP officials, ballots/bonds/contractors) |
-| `all_sources` | 1349 | Recursively harvested, deduplicated source URLs (`https://`) |
+| `all_sources` | 1351 | Recursively harvested, deduplicated source URLs (`https://`) |
 
 ---
 
@@ -63,7 +63,7 @@ interface AuditDataset {
   oversight_and_reforms: OversightAndReforms;
   forensic_lab: ForensicLab;            // 12 forensic modules (84 module findings, 69 featured)
   statement_checks: StatementCheck[];   // 39 verbatim claim vs. primary-record cross-checks
-  all_sources: SourceRecord[];          // 1349 unique source URLs
+  all_sources: SourceRecord[];          // 1351 unique source URLs
 }
 ```
 
@@ -642,8 +642,8 @@ Merges twelve reproducible Python forensic analyses (`scripts/forensic_990_audit
 - `wave11_unreported_breakthroughs`: `{ metadata, headline_discoveries[10], methodology_and_ethics_disclaimer }`
 - `wave12_proven_fraud`: `{ metadata, headline_discoveries[6], methodology_and_ethics_disclaimer }`
 - `wave13_complete_coverage`: `{ metadata, headline_discoveries[4], methodology_and_ethics_disclaimer }`
-- `wave14_statement_crosschecks`: `{ metadata, headline_discoveries[4], statement_checks_summary, ngo_statement_vs_990_analytics, agency_compliance_credibility_gap, official_accountability_asymmetry, ballot_bond_contractor_divergence, methodology_and_ethics_disclaimer }`
-- Top-level `statement_checks[]` (39 records): `{ id, category ('ngo'|'government_agency'|'public_official'|'ballot_bond_contractor'), speaker_or_org, role_or_affiliation, party_or_sector, claim_date, verbatim_claim, claim_context, claim_source_url, claim_source_title, contradiction_summary, primary_record_evidence, contradiction_source_url, contradiction_source_title, verdict_tier ('court_or_enforcement_verified'|'audit_contradicted'|'primary_data_discrepancy'), dollar_impact_or_gap, previously_unreported, linked_case_id, linked_corruption_id }`
+- `wave14_statement_crosschecks`: `{ metadata, headline_discoveries[4], statement_checks_summary, ngo_statement_vs_990_analytics, agency_compliance_credibility_gap, official_statement_comparisons, ballot_bond_contractor_divergence, methodology_and_ethics_disclaimer }`
+- Top-level `statement_checks[]` (39 records): `{ id, category ('ngo'|'government_agency'|'public_official'|'ballot_bond_contractor'), speaker_or_org, role_or_affiliation, party_or_sector, claim_date, verbatim_claim, claim_context, claim_source_url, claim_source_title, contradiction_summary, primary_record_evidence, contradiction_source_url, contradiction_source_title, verdict_tier ('court_or_enforcement_verified'|'audit_contradicted'|'primary_data_discrepancy'|'contextual_comparison'), dollar_impact_or_gap, previously_unreported, linked_case_id, linked_corruption_id }`
 
 ### Sample `forensic_lab.featured_discoveries[]` Item
 
@@ -1119,8 +1119,8 @@ Entity types: `Ambulance Service Provider` (1), `Co-Located Medicare Practitione
 
 ---
 
-## 14. `all_sources` (1349 Deduplicated Primary Sources)
+## 14. `all_sources` (1351 Deduplicated Primary Sources)
 
 Fields: `{ id, title, publisher, date, report_id, url, category }`
-Category distribution: `Budget & Oversight` (19), `Forensic Lab` (171), `Fraud & Improper Payments` (504), `Politics & Corruption` (149), `Regional & County Audits` (53), `Waste & Cost Overruns` (453).
+Category distribution: `Budget & Oversight` (19), `Forensic Lab` (173), `Fraud & Improper Payments` (504), `Politics & Corruption` (149), `Regional & County Audits` (53), `Waste & Cost Overruns` (453).
 Recursively harvested from all Phase 1–7 dossiers (including inline URLs); every URL is validated (`https://` or `http://`) with clean RFC 3986 encoding (zero unencoded apostrophes or spaces, zero `file://`).
