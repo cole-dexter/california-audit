@@ -2,7 +2,7 @@
 
 [![Live Explorer](https://img.shields.io/badge/Live%20Site-california.co--dex.io-1a365d?style=flat-square)](https://california.co-dex.io/)
 [![Coverage](https://img.shields.io/badge/Coverage-2000%E2%80%932026%20(26%20Years)-0f6b74?style=flat-square)](#dataset-coverage-srcdataaudit-datasetjson)
-[![Source URLs](https://img.shields.io/badge/Source%20URLs-1%2C114-1f6f4a?style=flat-square)](./METHODOLOGY.md)
+[![Source URLs](https://img.shields.io/badge/Source%20URLs-1%2C177-1f6f4a?style=flat-square)](./METHODOLOGY.md)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-475467?style=flat-square)](./LICENSE)
 
 **Live Interactive Explorer:** [https://california.co-dex.io](https://california.co-dex.io/)
@@ -24,8 +24,9 @@ This project strictly separates **six non-additive evidentiary categories** and 
 
 ## Dataset Coverage (`src/data/audit-dataset.json`)
 
-- **177** deduplicated audit cases across 6 domains and three historical eras (**`2000–2009`: 9**, **`2010–2017`: 45**, **`2018–2026`: 123**) with Historical Era filters across `#cases`, `#ledger`, and `#politics`, plus subset, regional pass-through, and private-insurer exclusion guards to prevent double-counting
-- **Original Forensic Discoveries Lab (`#discoveries`)** (`forensicCharts.js`, `forensicLab.js`) — **70** original, reproducible Python forensic discoveries (**55** featured cross-module discoveries) across **9** independent public-record scripts and **6** interactive tabs:
+- **207** deduplicated audit cases across 6 domains and three historical eras (**`2000–2009`: 9**, **`2010–2017`: 47**, **`2018–2026`: 151**) with Historical Era filters across `#cases`, `#ledger`, and `#politics`, plus subset, regional pass-through, and private-insurer exclusion guards to prevent double-counting
+- **Original Forensic Discoveries Lab (`#discoveries`)** (`forensicCharts.js`, `forensicLab.js`) — **76** original, reproducible Python forensic discoveries (**61** featured cross-module discoveries) across **10** independent public-record scripts and **6** interactive tabs:
+  - **Wave 12 Proven Criminal Convictions, CSA Whistleblower Attrition & FPPC Inverse Deterrence** *(10th reproducible Python module, `forensic_wave12_proven_fraud.py`)* — **6** quantitative forensic discoveries built from primary DOJ/OIG, California State Auditor, CA OAG/County DA, and California FPPC primary records: 27-defendant CA DOJ/OIG under-reported federal criminal convictions cohort (`684` mos / `57.0` yrs prison, `$47.00M` direct tax-dollar loss, `$24.99M` court-ordered restitution/fines/forfeiture, `$232.10M` tainted volume across all 4 federal districts), 9-year CSA Whistleblower Funnel (`I2018-1`–`I2026-1`: `13,193` allegations worked → `71.8%` died at intake, `2.50%` independently investigated, `-94.4%` agency-referral collapse from `89` to `5`), CSA Report `I2024-1` Disciplinary Enforcement Vacuum (`100%` of unlawful-appointment voiding/clawback orders still unfinished at 22 mos, Caltrans exit escape `"Will not implement"`, 22-mo DGS dismissal lag, memo-only CISO sanction), 8-case CA OAG & County DA conviction detection-lag analysis (`4.53`-yr mean / `54.4` mos, `75.0%` ran `≥3` yrs undetected, `3/5` public employees stripped of pensions under Gov. Code § 7522.72), 16-case FPPC Inverse Deterrence Curve (`4.40%` median fine on `≥$100K` mega-scale violations vs. `68.74%` on `<$100K` small-scale = `15.6×` gap driven by Gov. Code § 83116(c)'s flat `$5,000`/count cap), and FPPC Taxpayer Double Jeopardy (`6` local agencies diverted `$1.624M` in public funds into illegal ballot campaigns and paid `$211K` in FPPC civil fines out of public budgets with `$0` personal liability)
   - **Wave 11 Unreported Forensic Breakthroughs** *(9th reproducible Python module, `forensic_wave11_unreported.py`)* — **10** previously unreported discoveries built from live Dec 2026 federal & state APIs (CMS CY 2022–2024 Part B/DMEPOS, HHS-OIG LEIE Dec 2026, NPPES v2.1, CTCAC 2020–2026 4% LIHTC awards, SWRCB SAFER `SAFER_RA.csv` Dec 23, 2026, OpenFEMA PA v2 & HMGP v3, USASpending API v2): CA `Q4xxx` skin-substitute `6.66×` surge (`$150.1M` CY22 → `$999.55M` CY24 across `400` NPIs, `0` OIG exclusions, led by `$313.08M` across `10` unreported outliers), SoCal 6-lab independent PCR (`87798`) & drug-test (`G0483`) stacking surge (`$40.73M` CY24, `+200%` YoY, `0` OIG exclusions), CA exclusive 2-supplier DMEPOS 3-code respiratory trifecta (`$17.49M`, `1,180×` Pinnacle DME jump), 2-code CGM (`$12.74M`) & Lemon Grove `A0428` ambulance outlier (`10.4` trips/bene), CTCAC 4% LIHTC `29` awarded projects exceeding `$1.0M/unit` (`$3.05B` TDC, `89.7%` outside LA County) & Pacific West Communities `8.51%` statewide LIHTC concentration (`$3.548B`), SWRCB SAFER Dec 23, 2026 bifurcation (`422` failing water systems / `440,799` residents; `316` / `74.9%` at `$0` capital vs. `$469.02M` to still-failing systems; Oct 8, 2026 indefinite TA freeze & `$1.075B` FY 2027–29 cliff), `$8.80B` FEMA PA closeout backlog (`42.6%` unclosed; `78.4%` aged 2017–21 non-COVID open; CalRecycle `100%` unclosed `$2.037B`), `$3.59B` dual HMGP (`67.9%` unobligated) & HUD CDBG-DR (`36.7%` outlaid) bottleneck, `$613.39M` Category Z management cost concentration (Cal OES `56.4%`; recent storms `>16%`), and ECC Constructors `98.71%` single-vendor concentration on 2025 LA Wildfires (`$1.547B` / `$1.848B` 10-yr family total, `$0.00` DATA Act outlays)
   - **Wave 10 Breakthrough Unreported Discoveries** *(8th reproducible Python module, `forensic_wave10_breakthroughs.py`)* — **13** previously unreported discoveries built from live Dec 2026 federal & state APIs (CMS, HHS-OIG LEIE Dec 10, 2026, NPPES, CA SCO ByTheNumbers Dec 9–22, 2026, LA Controller & DataSF payroll, DGS SCPRS, CDIAC DebtWatch, USASpending, ProPublica 990 & IRS Auto-Revocation DB): Nov–Dec 2026 HHS-OIG CA hospice exclusion surge (`132` = `91.7%` of U.S.; `121` in Nov–Dec; `$1.481B` vanished across `911` hospices + `240` HHAs; `98.6%` still Active in NPPES; `43` active cap-proxy outliers led by Gentle Care Hospice), Non-LA border-county mega-clusters (Montclair `4959/5050 Palo Verde St` `$28.86M` / `17` agencies; Simi Valley `$12.58M` / `17` agencies; `42` active HHAs at `14545 Friar St`), `$9.12M` OIG-excluded Temecula DMEPOS biller (`NPI 1063294221`, `1.0003` claims/bene), 483-city FY 2024–25 retirement inversion (`$66.20B`, `35` cities `>100%` rev, `97.1%` / `34` off CSA High-Risk, `13` double-inversion deficits led by Bell Gardens `159.7%` & Hayward `129.4%`, `4` prematurely exited CSA cities still `>100%` led by San Gabriel `160.6%`), 9-for-9 chronic actuarial underfunders (`$7.03B` across UCRP `$5.543B`, JRS I `$1.459B` at `1,526%` of payroll & Golden Gate Transit `$29.52M`), rural county & transit OPEB inversion (`$74.56B`; `4` rural counties & `6` major transit districts `>100%` rev), live 2025–26 non-fire/non-sheriff OT multipliers (LADWP `$242.2M` up to `3.55×`, LAWA `2.04×`, SF Juvenile Probation `2.06×`, SF 911 Dispatch `1.68×`), `39.00×` SCPRS `$250K` statutory-cap cliff & `16× $249,999` CCHCS same-day split (`$4.00M`), K–12 school bond small-tranche COI fee extraction (`161` GO bonds `≥5%` COI / `$29.26M`; Isom Advisors `319` deals / `99.7%` negotiated / `11` of top `12`), post-AB 182 CABs (`$10.99B` / `213` issues) & ACTA `$48.10M` COI outliers (up to `7.27%`), Marsell Wellness Center (`$101.99M` cumulative / `$33.56M` FY25 HHS ORR awards on `$1`-asset sole 990-EZ), Pacific Clinics Head Start (`$14.49M` grants obligated after IRS auto-revocation), and rural wildfire micro-conduits (`$36.69M` USFS; Siskiyou FSC `6` yrs `$0` payroll & `-$225K` insolvency) + CMSF `+385.4%` officer pay jump on `$71.10M` NOAA grant
   - **Wave 9 Original Cross-Database Discoveries** *(7th reproducible Python module, `forensic_wave9_original.py`)* — **12** original cross-database discoveries built from live public APIs (`bythenumbers.sco.ca.gov`, ProPublica Nonprofit Explorer API v2, USASpending.gov API v2, DGS Open Data NCB XLSX Nov 30, 2026, HHS-OIG, DOJ/CA-AG, CSA, LAO, and 6 County Civil Grand Juries): 7-Portfolio Appropriation-to-Delivery Lag Index (`$24.71B` authorized; `0.0%` operational on Prop 1 WSIP & BEAD, `0.3%` open on Prop 1 BHCIP, `90.4%` unredeemed in HVIP queue), Medi-Cal/CalAIM & HHS-OIG MFCU Blind Spot (`0.9%` ECM/CS take-up on `$3.35B` incentives + `49.0%` / `$113.27M` unreported MFCU overpayments in `OAS-25-06-061`), 2026 CA Mega-FCA Wave (`$1.081B` across Global Wound Care `$525M` & Kaiser `$556M` = `15.9%` of FY25 US record), 7-Year SCO Special-District Delinquency Ledger (`6,414` delinquent filings, `+118.52%` non-filer surge, `36` chronic non-filers, `$114.68B` FY25 statewide revenues), 544-District Independent Water G&A Overhead Penalty (`2.14×` tiny-vs-large multiple, `59` districts `≥50%` G&A), 6-County 2024–2026 Grand Jury Synthesis, 114-Nonprofit Balance-Sheet Fragility Index (`$15.09B` rev, `16` orgs `≥80%` leverage, `3` technically insolvent), USASpending-to-990 Obligation Overhang (`$575.7M` across 4 conduits, `1.54%` EPA Solar for All outlay rate), Officer-Comp Divergence Under Distress (Borrego `+209.2%`, BHS `+153.1%`, Fresno EOC `+241.5%`, SDWP `2.91×` median), DGS NCB Staircase Ratcheting & `$1.73B` Double-Count Trap (`484` rows → `413` distinct contracts, `+$1.24B` post-award no-bid amendments), Post-FCA Vendor Contracting Continuity (`$408.49M` FCA settlements → `$1.20B` / `2.94×` subsequent CA awards), and DVBE Concentration (`1.8%` of firms capture `89.0%` of prime dollars) & Levine Act § 84308 Dual Oversight Paradox
@@ -39,18 +40,18 @@ This project strictly separates **six non-additive evidentiary categories** and 
 - **8** California regions mapped across an interactive regional choropleth and county/municipal breakdown (`californiaMap.js`, `regionalExplorer.js`)
 - **4** flow-conserved 3-column interactive Sankey diagrams (`overview`, `fraud`, `waste`, `politics`)
 - **40**-node / **68**-edge interactive Relationship Network linking agencies, vendors, political committees, and audited programs (`networkGraph.js`)
-- **157**-milestone Chronological Timeline spanning `2001–2026` with track and sort filters (`timelineExplorer.js`)
+- **189**-milestone Chronological Timeline spanning `2001–2026` with track and sort filters (`timelineExplorer.js`)
 - **Global Instant Audit Search** (`⌘K`) querying indexed records across Forensic Lab discoveries/CABs/healthcare waves/playbooks/local watchlist/990 orgs/IT projects/payroll outliers/Form 803 donors, cases, entities, regions, timeline milestones, corruption cases, PACs/IEs, vendors, and primary sources (`globalSearch.js`)
 - **Upgraded 5-tab Politics Explorer** (`politicsExplorer.js`):
-  - **61** court-verified bipartisan & nonpartisan political corruption, bribery, civil fraud, and FPPC enforcement cases across party lines, eras (**`2000–2009`: 5**, **`2010–2017`: 17**, **`2018–2026`: 39**), and jurisdictions
+  - **85** court-verified bipartisan & nonpartisan political corruption, bribery, civil fraud, and FPPC enforcement cases across party lines, eras (**`2000–2009`: 5**, **`2010–2017`: 19**, **`2018–2026`: 61**), and jurisdictions
   - **16** California lobbying spender records (including the `$1.025B` 2023–24 session benchmark) and **11** major ballot measures (`2020–2026`)
   - **2026 California Governor's Race & Top 12 PACs/IEs** (certified Nov 3, 2026 results, ad-spend surge, candidate/IE committees, party comparison, and searchable Top 12 PACs/IEs clearly badged as legal political activity)
   - **12 State Vendors vs. Political Footprint Matrix** comparing public contracts, audited overruns/settlements, and disclosed legal political footprints
   - **6** public-budget-to-politics recipient ecosystems & FPPC Form 803 behested payment analysis
-- **176** cross-audit entity profiles (agencies, contractors, interest groups, utilities, political committees, defendants)
+- **205** cross-audit entity profiles (agencies, contractors, interest groups, utilities, political committees, defendants)
 - **8** active California State Auditor High-Risk designations, **7** oversight bodies, **5** structural root causes, and **11** accountability reforms
-- **1,114** unique verified primary source URLs (California State Auditor, LAO, DOJ, HHS-OIG, SEC, CDIAC DebtWatch, SCO ByTheNumbers, IRS Form 990 / ProPublica / Auto-Revocation DB, USASpending.gov, OpenFEMA, CTCAC, SWRCB SAFER, DGS SCPRS & NCB Open Data, FAC Single Audits, Transparent California, LA Controller & DataSF Payroll, HUD, CMS & NPPES, FPPC, CAL-ACCESS, CPUC, CARB, CalGEM, USDOT OIG, county/city auditors & civil grand juries, CalMatters, LAist, etc.)
-- **Phase 6–11 UI/UX Readability & Cross-Sector Coverage** — Top scroll-linked reading progress bar, WCAG AA+ light/dark contrast tokens, progressive disclosure for long case/entity/timeline grids, wider `920px` dossier modal with crisp sticky close controls, floating Back-to-Top button (FAB), Wave 8–10 cross-database breakthroughs, and Wave 11 unreported breakthroughs across CMS Q4xxx/Labs/DMEPOS, CTCAC LIHTC, SWRCB SAFER, OpenFEMA PA/HMGP, and USASpending disaster contracts
+- **1,177** unique verified primary source URLs (California State Auditor, LAO, DOJ, HUD-OIG, HHS-OIG, CA OAG, County DAs, SEC, CDIAC DebtWatch, SCO ByTheNumbers, IRS Form 990 / ProPublica / Auto-Revocation DB, USASpending.gov, OpenFEMA, CTCAC, SWRCB SAFER, DGS SCPRS & NCB Open Data, FAC Single Audits, Transparent California, LA Controller & DataSF Payroll, HUD, CMS & NPPES, FPPC, CAL-ACCESS, CPUC, CARB, CalGEM, USDOT OIG, county/city auditors & civil grand juries, CalMatters, LAist, etc.)
+- **Phase 6–12 UI/UX Readability & Cross-Sector Coverage** — Top scroll-linked reading progress bar, WCAG AA+ light/dark contrast tokens, progressive disclosure for long case/entity/timeline grids, wider `920px` dossier modal with crisp sticky close controls, floating Back-to-Top button (FAB), Wave 8–11 cross-database breakthroughs, and Wave 12 proven criminal convictions, CSA whistleblower attrition & FPPC enforcement deterrence
 - **7-View Dynamic SPA Architecture (`src/router.js`)** — Clean History API routes on `california.co-dex.io` (`/`, `/forensics`, `/money`, `/cases`, `/regions`, `/politics`, `/oversight`) with Cloudflare Workers SPA fallback (`wrangler.jsonc`), lazy Vite `import()` code-splitting across 11 view chunks, same-document View Transitions with `prefers-reduced-motion` fallback, automatic legacy hash redirects (`/#discoveries` → `/forensics`, `/#ledger` → `/cases`, etc.), and `?case=` / `?corruption=` / `?entity=` / `?tab=` deep links
 
 ## Project Structure
@@ -97,7 +98,11 @@ california-audit/
 │   ├── wave10_nonprofit_shells.json
 │   ├── wave11_cms_dme_labs.json
 │   ├── wave11_water_housing_tax.json
-│   └── wave11_disaster_federal.json
+│   ├── wave11_disaster_federal.json
+│   ├── wave12_doj_oig_convictions.json
+│   ├── wave12_csa_whistleblower.json
+│   ├── wave12_oag_da_convictions.json
+│   └── wave12_fppc_enforcement.json
 ├── data/budget_context.json             # FY 2019–20 to FY 2026–27 budget series
 ├── scripts/
 │   ├── build_dataset.py                 # Reproducible data synthesis & validator
@@ -110,7 +115,8 @@ california-audit/
 │   ├── forensic_wave8_discoveries.py    # Reproducible Wave 8 cross-sector forensic discoveries script (8 metrics)
 │   ├── forensic_wave9_original.py       # Reproducible Wave 9 cross-database forensic discoveries script (12 metrics)
 │   ├── forensic_wave10_breakthroughs.py # Reproducible Wave 10 breakthrough unreported discoveries script (13 metrics)
-│   └── forensic_wave11_unreported.py    # Reproducible Wave 11 unreported forensic breakthroughs script (10 metrics)
+│   ├── forensic_wave11_unreported.py    # Reproducible Wave 11 unreported forensic breakthroughs script (10 metrics)
+│   └── forensic_wave12_proven_fraud.py  # Reproducible Wave 12 proven convictions, CSA funnel & FPPC deterrence script (6 metrics)
 └── src/
     ├── router.js                        # History API 7-view SPA router, View Transitions, legacy hash & deep-link support
     ├── main.js                          # App controller, lazy code-split view mounting, cross-view jumps, theme
@@ -120,6 +126,7 @@ california-audit/
     │   ├── forensic_wave9_output.json   # Wave 9 deterministic cross-database forensic computation output
     │   ├── forensic_wave10_output.json  # Wave 10 deterministic breakthrough discoveries output
     │   ├── forensic_wave11_output.json  # Wave 11 deterministic unreported breakthroughs output
+    │   ├── forensic_wave12_output.json  # Wave 12 deterministic proven-fraud & enforcement deterrence output
     │   └── SCHEMA.md                    # Dataset contract reference (incl. Section 11 forensic_lab)
     ├── styles/
     │   ├── tokens.css                   # Archival light-dark() design tokens
@@ -136,13 +143,13 @@ california-audit/
     └── components/
         ├── caseDialog.js                # Native <dialog> case, entity, network & 990 dossiers
         ├── forensicLab.js               # 6-tab Original Forensic Discoveries Lab (#discoveries) + CSV export
-        ├── masterLedger.js              # Accessible 177-case sortable table w/ Era filters + CSV export
+        ├── masterLedger.js              # Accessible 207-case sortable table w/ Era filters + CSV export
         ├── regionalExplorer.js          # 8-region interactive explorer & map controller
-        ├── politicsExplorer.js          # 5-tab ARIA explorer w/ Era filters (61 corruption/lobbying/2026 & PACs/vendors/nexus)
-        ├── timelineExplorer.js          # 157-milestone chronological timeline (2001–2026)
+        ├── politicsExplorer.js          # 5-tab ARIA explorer w/ Era filters (85 corruption/lobbying/2026 & PACs/vendors/nexus)
+        ├── timelineExplorer.js          # 189-milestone chronological timeline (2001–2026)
         ├── globalSearch.js              # ⌘K instant audit search across all dataset & forensic records
-        ├── entityDirectory.js           # 176 cross-linked entity profiles
-        └── oversightTracker.js          # High-Risk list, reforms & 1,114-source archive
+        ├── entityDirectory.js           # 205 cross-linked entity profiles
+        └── oversightTracker.js          # High-Risk list, reforms & 1,177-source archive
 ```
 
 ## Local Development
@@ -154,7 +161,7 @@ npm run build     # Build production bundle into dist/
 npm run preview   # Preview production build
 ```
 
-To reproduce all 9 forensic analyses and regenerate `src/data/audit-dataset.json` and `public/` SEO assets from the underlying research dossiers:
+To reproduce all 10 forensic analyses and regenerate `src/data/audit-dataset.json` and `public/` SEO assets from the underlying research dossiers:
 
 ```bash
 python3 scripts/forensic_990_audit.py
@@ -166,6 +173,7 @@ python3 scripts/forensic_wave8_discoveries.py
 python3 scripts/forensic_wave9_original.py
 python3 scripts/forensic_wave10_breakthroughs.py
 python3 scripts/forensic_wave11_unreported.py
+python3 scripts/forensic_wave12_proven_fraud.py
 python3 scripts/build_dataset.py
 python3 scripts/generate_seo_assets.py
 ```

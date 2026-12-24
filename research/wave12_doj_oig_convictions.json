@@ -1,0 +1,916 @@
+{
+  "new_cases": [
+    {
+      "id": "ca-sdca-niwc-navy-sba8a-bribery-ring-2026",
+      "title": "NIWC Pacific (San Diego) Navy Contracting & SBA 8(a) Bribery Ring: James Soriano (72 Mos.), Philip Flores (48 Mos.), Russell Thurston (18 Mos.) & Cambridge International ($2.25M Fine)",
+      "short_title": "NIWC Pacific Navy & SBA 8(a) Bribery Ring",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Federal Bribery & Tax Fraud",
+      "agency": "Naval Information Warfare Center (NIWC) Pacific (San Diego) / U.S. Small Business Administration 8(a) Program",
+      "amount_low_usd": 4150352,
+      "amount_high_usd": 132000000,
+      "amount_display": "$4.15M fines/forfeitures ($132M+ tainted Navy task orders)",
+      "amount_basis": "Court-ordered criminal fines, forfeitures, and IRS restitution ($2,250,000 fine + $1,672,102.23 profit forfeiture by Cambridge International Systems, Inc. + $209,527.51 forfeiture and $18,722.40 IRS restitution by James Soriano = $4,150,352.14) across >$132M in obligated Cambridge Navy task orders ($32M+ and $100M+) and hundreds of millions in steered defense/SBA 8(a) contracts.",
+      "original_estimate_usd": 132000000,
+      "recovered_usd": 4150352,
+      "timeframe": "2014–2019 (Convictions & Sentences 2024–2026)",
+      "era": "2018–2026",
+      "region": "San Diego County",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from all existing California state/local procurement and defense cases in audit-dataset.json.",
+      "source_dossier": "wave12_doj_oig_convictions",
+      "summary": "Between June 2014 and October 2019, Naval Information Warfare Center (NIWC) Pacific contracting officer's representative James Soriano in San Diego accepted hundreds of thousands of dollars in bribes—including lavish meals, 2018 World Series and 2019 Super Bowl tickets, private-club golf, jobs for his wife, and a no-show job for family friend Liberty Gutierrez who kicked back $2,000/month in cash—from executives at Virginia defense contractors Cambridge International Systems, Inc. (EVP Russell Thurston) and Intellipeak Solutions, Inc. (President/CEO Philip Flores). In exchange, Soriano let contractors secretly ghostwrite competitive procurement documents (stripping metadata properties), steered hundreds of millions in defense and SBA 8(a) contracts, and approved >70 projects across two Cambridge task orders obligating >$132M ($32M+ and $100M+). Following a multi-OIG probe (DCIS, NCIS, SBA-OIG, IRS-CI, HHS-OIG) in U.S. District Court (S.D. Cal.), Cambridge pleaded guilty (24-cr-00759-TWR) and was sentenced Sept. 24, 2024 to a $2.25M fine and $1,672,102.23 forfeiture; Thurston (24-cr-0341-TWR-2) received 18 months prison plus 12 months home confinement on Nov. 14, 2025; Flores (23-cr-2282-TWR) received 48 months prison on Jan. 16, 2026; and Soriano (23-cr-2282-TWR-1 & 24-cr-341-TWR-1) was sentenced Sept. 9, 2026 by Judge Todd W. Robinson to 72 months prison, $209,527.51 forfeiture, and $18,722.40 IRS restitution.",
+      "where_money_went": "Over $132M in Navy task-order obligations flowed to Cambridge International Systems ($1,672,102.23 paid prior to disruption) alongside multi-million SBA 8(a) awards to Intellipeak Solutions; Soriano received unreported $2,000/month cash kickbacks via Liberty Gutierrez's Cambridge salary, family employment, luxury dinners, and major sporting-event tickets, while Thurston collected $150K–$250K in scheme-linked executive bonuses.",
+      "oversight_findings": [
+        "Contracting officer's representative (COR) James Soriano allowed competing defense contractors to draft internal NIWC Pacific procurement specifications and scrubbed document metadata with contractor executives to evade acquisition review.",
+        "SBA-OIG documented systematic exploitation of the SBA 8(a) small-business contracting program to steer non-competitive and rigged Navy awards.",
+        "Five federal investigative bodies (DoD-OIG DCIS, NCIS, SBA-OIG, IRS-CI, and HHS-OIG) dismantled the multi-contractor San Diego bribery hub across dockets 23-cr-2192-TWR, 23-cr-2282-TWR, 24-cr-0341-TWR, and 24-cr-00759-TWR."
+      ],
+      "agency_response": "Cambridge International Systems was placed on 2 years corporate probation under close monitoring; SBA leadership announced stepped-up audits of 8(a) participants; DOJ secured 138 months combined federal prison across Soriano (72m), Flores (48m), and Thurston (18m).",
+      "reforms_status": "Federal criminal convictions and corporate probation finalized (2024–2026); SBA-OIG and DoD-OIG continue 8(a) and COR procurement integrity audits.",
+      "sources": [
+        {
+          "title": "Former Navy Civilian Employee Sentenced to 72 Months for Bribery and Tax Fraud Schemes (James Soriano)",
+          "publisher": "U.S. Attorney's Office, Southern District of California (DOJ)",
+          "date": "2026-09-09",
+          "report_id": "CAS26-0909-Soriano / 23-cr-2282-TWR-1 & 24-cr-341-TWR-1",
+          "url": "https://www.justice.gov/usao-sdca/pr/former-navy-civilian-employee-sentenced-72-months-bribery-and-tax-fraud-schemes"
+        },
+        {
+          "title": "Defense Contractor President Sentenced to 48 Months in Bribery Scheme (Philip Flores / Intellipeak Solutions)",
+          "publisher": "U.S. Attorney's Office, Southern District of California (DOJ)",
+          "date": "2026-01-16",
+          "report_id": "23-cr-2282-TWR",
+          "url": "https://www.justice.gov/usao-sdca/pr/defense-contractor-president-sentenced-48-months-bribery-scheme"
+        },
+        {
+          "title": "Defense Contractor Executive Sentenced in Bribery Scheme (Russell Thurston / Cambridge International Systems)",
+          "publisher": "U.S. Attorney's Office, Southern District of California (DOJ)",
+          "date": "2025-11-14",
+          "report_id": "CAS25-1114-Thurston / 24-cr-0341-TWR-2",
+          "url": "https://www.justice.gov/usao-sdca/pr/defense-contractor-executive-sentenced-bribery-scheme"
+        },
+        {
+          "title": "Virginia-Based Defense Contractor To Pay $2.25 Million Fine for Bribery Conspiracy (Cambridge International Systems, Inc.)",
+          "publisher": "U.S. Attorney's Office, Southern District of California (DOJ)",
+          "date": "2024-09-24",
+          "report_id": "CAS24-0924-Cambridge / 24-cr-00759-TWR",
+          "url": "https://www.justice.gov/usao-sdca/pr/virginia-based-defense-contractor-pay-225-million-fine-bribery-conspiracy"
+        }
+      ]
+    },
+    {
+      "id": "ca-cdca-navy-bid-rigging-wright-aragon-2026",
+      "title": "U.S. Navy $9.13M Bid-Rigging, False-Billing & Insider Kickback Conviction: Cory Taylor Wright (36 Mos.) & Navy Insider Aragon (12 Mos.)",
+      "short_title": "Navy $9.13M Bid-Rigging & Kickback Conviction",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Federal Bribery & Procurement Fraud",
+      "agency": "U.S. Department of the Navy (Central District of California / Port Hueneme)",
+      "amount_low_usd": 9128515,
+      "amount_high_usd": 9226475,
+      "amount_display": "$9.13M Navy loss ($9.23M restitution orders)",
+      "amount_basis": "Federal court restitution orders entered by U.S. District Judge Stanley Blumenfeld Jr. (C.D. Cal.): $9,128,515 against contractor Cory Taylor Wright (exact Navy loss from July 2019–early 2023 rigged prime contract and false invoices) plus $97,960 restitution against bribed Navy insider co-conspirator Aragon.",
+      "original_estimate_usd": 9128515,
+      "recovered_usd": 0,
+      "timeframe": "2019–2023 (Sentenced Aug.–Sept. 2026)",
+      "era": "2018–2026",
+      "region": "Southern California",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from San Diego NIWC Pacific (Soriano) bribery ring and all existing cases in audit-dataset.json.",
+      "source_dossier": "wave12_doj_oig_convictions",
+      "summary": "Navy veteran Cory Taylor Wright (49) conspired with a retired Navy insider co-conspirator (Aragon) to rig a competitive U.S. Navy prime contract awarded in July 2019 to Wright's firm (CCP), concealing Aragon's secret financial interest and direct role in authoring the winning bid proposal while paying Aragon kickbacks and other benefits. From July 2019 until the Navy terminated three task orders in late 2022 and early 2023, Wright repeatedly submitted false documents and fraudulent invoices, defrauding the Navy of $9,128,515. Investigated by DoD-OIG DCIS and NCIS and prosecuted by USAO-CDCA's National Security Division, Aragon pleaded guilty April 21, 2026 to bribery of a public official and was sentenced Aug. 25, 2026 by Judge Stanley Blumenfeld Jr. to 12 months and 1 day in federal prison plus $97,960 restitution; on Sept. 22, 2026, Judge Blumenfeld sentenced Wright to 36 months in federal prison and $9,128,515 in restitution.",
+      "where_money_went": "Approximately $9,128,515 in Navy prime-contract task-order payments flowed to Wright's company (CCP) on falsified invoices and concealed insider bid rigging, with $97,960+ in kickbacks and undisclosed financial benefits routed to Navy insider Aragon.",
+      "oversight_findings": [
+        "Navy procurement vetting failed to detect an active/retired Navy insider secretly co-authoring a prime contractor's bid proposal and holding an undisclosed financial stake in the winning vendor.",
+        "Three fraudulent Navy task orders remained active for more than three years (July 2019–early 2023) before termination and DCIS/NCIS criminal investigation."
+      ],
+      "agency_response": "The Navy terminated three CCP task orders in late 2022–early 2023; USAO-CDCA secured 48 months combined federal prison and $9.23M in restitution orders across both defendants in Aug.–Sept. 2026.",
+      "reforms_status": "Criminal convictions and restitution orders entered (Aug.–Sept. 2026).",
+      "sources": [
+        {
+          "title": "Veteran Sentenced to 3 Years in Federal Prison for Defrauding Navy Out of More Than $9 Million Via Bid Rigging and False Billing",
+          "publisher": "U.S. Attorney's Office, Central District of California (DOJ)",
+          "date": "2026-09-22",
+          "report_id": "USAO-CDCA-2026-0922-Wright",
+          "url": "https://www.justice.gov/usao-cdca/pr/veteran-sentenced-3-years-federal-prison-defrauding-navy-out-more-9-million-bid"
+        }
+      ]
+    },
+    {
+      "id": "ca-edca-va-four-corners-health-luke-fraud-2026",
+      "title": "Four Corners Health LLC (Fresno) $7.0M VA Community Care Phantom-Billing (Deceased Veterans) & $2.5M Tax Evasion Guilty Plea (Cashmir Chinedu Luke)",
+      "short_title": "Four Corners Health $7M VA & $2.5M Tax Fraud",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Federal Healthcare & Tax Fraud Guilty Plea",
+      "agency": "U.S. Department of Veterans Affairs (Veterans Community Care Program) & IRS",
+      "amount_low_usd": 7000000,
+      "amount_high_usd": 9500000,
+      "amount_display": "$9.50M ($7.0M VA phantom billing + $2.5M tax evasion)",
+      "amount_basis": "Federal guilty plea in U.S. District Court (E.D. Cal., Fresno) to a 7-count superseding information admitting ~$7,000,000 in false claims paid by the VA through its third-party administrator (~10,000 fraudulent claims) plus ~$2,500,000 in willfully evaded federal income taxes (tax years 2020–2024).",
+      "original_estimate_usd": 9500000,
+      "recovered_usd": 0,
+      "timeframe": "2019–2024 (Guilty Plea Dec. 14, 2026)",
+      "era": "2018–2026",
+      "region": "Central Valley & Bay Area (Fresno, Tulare, Merced, Mariposa, Madera, San Francisco & Contra Costa Counties)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from CalVet Veterans Homes IT/leasing audits (case 95) and Medicare/Medi-Cal hospice cases in audit-dataset.json.",
+      "source_dossier": "wave12_doj_oig_convictions",
+      "summary": "On December 14, 2026, Cashmir Chinedu Luke (67, of Antioch), former CEO of Fresno-based home health agency Four Corners Health LLC, pleaded guilty in U.S. District Court (E.D. Cal.) to a seven-count superseding information charging two counts of health care fraud and five counts of federal tax evasion. Between December 2019 and July 2024, Luke caused Four Corners Health to submit roughly 10,000 fraudulent claims under the VA Veterans Community Care Program across seven California counties (Fresno, Tulare, Merced, Mariposa, Madera, San Francisco, and Contra Costa), collecting ~$7 million for duplicate claims, unworked caretaker hours, absent-day claims, and services purportedly rendered to elderly veterans weeks after their deaths. Luke also admitted willfully evading ~$2.5 million in federal income taxes for tax years 2020–2024. The five-year scheme went undetected by the VA's third-party benefits administrator until families of deceased veterans independently called the VA-OIG Hotline after receiving Explanation of Benefits statements showing post-mortem billing. Detained since Dec. 2025, Luke faces sentencing before Judge Jennifer L. Thurston on March 15, 2027.",
+      "where_money_went": "Approximately $7.0M in VA Community Care reimbursements paid through VA's third-party administrator flowed to Four Corners Health LLC for unrendered and post-mortem home care, while Luke concealed ~$2.5M in federal income tax liabilities across 2020–2024.",
+      "oversight_findings": [
+        "The VA's third-party benefits administrator paid roughly 10,000 fraudulent claims over nearly five years—including billings weeks after beneficiaries' dates of death—without automated vital-status or electronic-visit-verification cross-checks halting payment.",
+        "Detection relied entirely on deceased veterans' family members inspecting Explanation of Benefits mailings and contacting the VA-OIG Hotline, triggering a joint VA-OIG and IRS-CI criminal investigation."
+      ],
+      "agency_response": "VA-OIG and IRS-CI secured Luke's detention in Dec. 2025 and a 7-count felony guilty plea on Dec. 14, 2026; sentencing is scheduled for March 15, 2027 before Judge Jennifer L. Thurston.",
+      "reforms_status": "Felony guilty plea entered Dec. 14, 2026; sentencing and restitution order set for March 15, 2027.",
+      "sources": [
+        {
+          "title": "Former Home Health Care CEO Pleads Guilty to Defrauding VA of $7 Million and Evading $2.5 Million in Federal Taxes (Cashmir Chinedu Luke / Four Corners Health LLC)",
+          "publisher": "U.S. Attorney's Office, Eastern District of California (DOJ)",
+          "date": "2026-12-14",
+          "report_id": "USAO-EDCA-2026-1214-Luke",
+          "url": "https://www.justice.gov/usao-edca/pr/former-home-health-care-ceo-pleads-guilty-defrauding-va-7-million-and-evading-25"
+        }
+      ]
+    },
+    {
+      "id": "ca-cdca-usps-letter-carrier-treasury-edd-theft-2025",
+      "title": "USPS Fairfax Letter Carrier $10M+ Stolen U.S. Treasury Checks & California EDD Debit Card Ring: Rashad Deon Stolden (66 Mos.) & Charlie Green",
+      "short_title": "USPS Letter Carrier $10M+ Treasury & EDD Theft",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Federal Public Corruption & Bank Fraud",
+      "agency": "U.S. Postal Service (Bicentennial Post Office, Los Angeles) / U.S. Treasury / California EDD",
+      "amount_low_usd": 1627291,
+      "amount_high_usd": 10000000,
+      "amount_display": "$10.0M+ stolen checks ($1.63M restitution)",
+      "amount_basis": "Over $10,000,000 in stolen U.S. Treasury and commercial checks (including a single $7.3M Treasury check) plus California EDD unemployment/disability debit cards stolen from the mail (2020–Aug. 2024); $1,627,291 in court-ordered restitution imposed on Rashad Deon Stolden on Sept. 8, 2025.",
+      "original_estimate_usd": 10000000,
+      "recovered_usd": 0,
+      "timeframe": "2020–2024 (Sentenced Sept. 8, 2025)",
+      "era": "2018–2026",
+      "region": "Los Angeles County & Orange County (Fairfax District LA / Huntington Beach)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from EDD pandemic UI/SDI cases in audit-dataset.json; documents insider USPS postal-route interception of both federal Treasury checks and California EDD debit cards.",
+      "source_dossier": "wave12_doj_oig_convictions",
+      "summary": "From 2020 through August 2024, U.S. Postal Service letter carriers Rashad Deon Stolden (34, of Huntington Beach) and Charlie Green (37, of East Los Angeles), working out of the Bicentennial Post Office in Los Angeles's Fairfax district, systematically stole more than $10 million in high-value U.S. Treasury checks and California Employment Development Department (EDD) unemployment and disability debit cards directly from the mail. Stolden and Green sold stolen checks—including a single $7.3 million U.S. Treasury check stolen in June 2022 and negotiated at a Tennessee bank for over $1 million in withdrawals—to co-conspirators using counterfeit IDs, and purchased victims' personally identifiable information on the black market to activate stolen EDD debit cards while debating $13,000 versus $20,000 Bora Bora hotel villas. Investigated by USPS-OIG, USPIS, TIGTA, CBP, and CGIS, Stolden pleaded guilty April 14, 2025 to conspiracy to commit bank fraud and was sentenced Sept. 8, 2025 by Judge R. Gary Klausner (C.D. Cal.) to 66 months in federal prison and $1,627,291 in restitution; Green was also convicted.",
+      "where_money_went": "Over $10M face value in stolen Treasury and other checks (including >$1M cashed from a single $7.3M Treasury check) and activated California EDD disability/unemployment debit cards were fenced through co-conspirators and spent on luxury international travel and personal enrichment.",
+      "oversight_findings": [
+        "Four-year insider mail-interception ring operated out of a single Los Angeles post office (Bicentennial Station) without automated USPS mail-stream controls flagging repeated disappearance of high-value Treasury checks and EDD benefit debit cards.",
+        "Cross-agency investigation by USPS-OIG, USPIS, TIGTA, CBP, and CGIS exposed how mailed EDD benefit cards remain acutely vulnerable to last-mile insider theft paired with purchased PII."
+      ],
+      "agency_response": "USPS-OIG and USAO-CDCA prosecuted Stolden (66 months prison, $1,627,291 restitution), Green, and multiple co-conspirators across federal dockets.",
+      "reforms_status": "Convictions and federal prison sentence entered (Sept. 2025).",
+      "sources": [
+        {
+          "title": "Former U.S. Postal Service Letter Carrier Sentenced to 5½ Years in Federal Prison for Stealing More Than $10 Million Worth of Checks from the Mail (Rashad Deon Stolden)",
+          "publisher": "U.S. Attorney's Office, Central District of California (DOJ)",
+          "date": "2025-09-08",
+          "report_id": "PR 25-237",
+          "url": "https://www.justice.gov/usao-cdca/pr/former-us-postal-service-letter-carrier-sentenced-5-12-years-federal-prison-stealing"
+        }
+      ]
+    },
+    {
+      "id": "ca-ndca-oakland-snap-trafficking-hassan-jury-2022",
+      "title": "Oakland International Blvd. Convenience Store $1M+ USDA SNAP Trafficking Jury Conviction: Ali Mugalli Hassan (37 Mos.) & Mugalli Ahmed Hassan",
+      "short_title": "Oakland $1M+ SNAP Trafficking Jury Conviction",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Criminal SNAP Benefit Trafficking (Jury Verdict)",
+      "agency": "U.S. Department of Agriculture (SNAP / CalFresh Retail Authorization)",
+      "amount_low_usd": 1000000,
+      "amount_high_usd": 1015000,
+      "amount_display": ">$1.0M SNAP loss (37 mos. prison, $15K fine)",
+      "amount_basis": "Federal sentencing loss finding by Chief U.S. District Judge Phyllis J. Hamilton (N.D. Cal., Dec. 16, 2022) exceeding $1,000,000 in USDA SNAP trafficking losses, plus $15,000 criminal fine and 37-month federal prison sentence for Ali Mugalli Hassan following June 29, 2022 jury conviction.",
+      "original_estimate_usd": 1000000,
+      "recovered_usd": 15000,
+      "timeframe": "2014–2017 (Jury Conviction & Sentencing 2022–2023)",
+      "era": "2018–2026",
+      "region": "Alameda County (Oakland / Alameda)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from Fresno El Ranchito Bakery (Rivera) and other SNAP cases in case 100 (ca-wic-snap-retailer-nutrition-fraud).",
+      "source_dossier": "wave12_doj_oig_convictions",
+      "summary": "Following a week-long federal jury trial in Oakland (N.D. Cal.), convenience store owner Ali Mugalli Hassan (32, of Alameda) and his father/cashier Mugalli Ahmed Hassan (50, of Alameda) were convicted on June 29, 2022 of conspiracy to commit benefits fraud and defraud the United States (18 U.S.C. § 371), SNAP benefits fraud exceeding $5,000 (7 U.S.C. § 2024(b)), wire fraud conspiracy (18 U.S.C. § 1349), and wire fraud (18 U.S.C. § 1343); Mugalli Hassan also pleaded guilty June 14, 2022 to nine additional wire fraud counts. Between 2014 and 2017, the defendants used their USDA-authorized convenience store on International Boulevard in Oakland to swipe customers' EBT cards for cash at ~50 cents on the dollar (keeping half as illicit profit) and retained customers' EBT cards to purchase wholesale inventory at other stores for resale. On December 16, 2022, Chief U.S. District Judge Phyllis J. Hamilton found the conspiracy loss exceeded $1 million and sentenced Ali Mugalli Hassan to 37 months in federal prison, three years of supervised release, and a $15,000 fine. USDA-OIG led the investigation with Oakland PD, USMS, and ATF.",
+      "where_money_went": "Over $1,000,000 in federal USDA SNAP / CalFresh tax dollars were converted into ~50% discounted cash payouts and store inventory restocking via retained customer EBT cards at an Oakland International Boulevard convenience store.",
+      "oversight_findings": [
+        "USDA Food and Nutrition Service retail EBT monitoring failed to halt a three-year cash-for-EBT trafficking and card-retention operation exceeding $1 million at a single small Oakland convenience store.",
+        "USDA-OIG, Oakland PD, USMS, and ATF built a multi-count trial prosecution establishing both 50%-discount cash-back trafficking and secondary EBT-card inventory arbitrage."
+      ],
+      "agency_response": "USAO-NDCA and USDA-OIG secured felony jury convictions against both father and son and a 37-month federal prison term for Ali Mugalli Hassan.",
+      "reforms_status": "Federal jury conviction and sentencing finalized (Dec. 2022–2023).",
+      "sources": [
+        {
+          "title": "East Bay Convenience Store Owner Sentenced To More Than Three Years In Prison For Role In Food Stamp Fraud Conspiracies (Ali Mugalli Hassan & Mugalli Ahmed Hassan)",
+          "publisher": "U.S. Attorney's Office, Northern District of California (DOJ)",
+          "date": "2022-12-16",
+          "report_id": "USAO-NDCA-2022-1216-Hassan",
+          "url": "https://www.justice.gov/usao-ndca/pr/east-bay-convenience-store-owner-sentenced-more-three-years-prison-role-food-stamp"
+        }
+      ]
+    },
+    {
+      "id": "ca-ndca-bay-area-fha-hud-55m-mortgage-ring-2024",
+      "title": "Bay Area $55M FHA/HUD-Insured Mortgage Fraud Ring: Tjoman Buditaslim (24 Mos.), Jose Martinez (14 Mos.) & Jose Tellez (12 Mos.) — $3.09M Restitution",
+      "short_title": "Bay Area $55M FHA/HUD Mortgage Fraud Ring",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Criminal FHA/HUD Mortgage Fraud",
+      "agency": "U.S. Department of Housing and Urban Development (HUD / FHA) & FHFA",
+      "amount_low_usd": 3092187,
+      "amount_high_usd": 55000000,
+      "amount_display": "$3.09M restitution ($55M fraudulent loans; $486K FHA loss)",
+      "amount_basis": "Court-ordered restitution imposed Nov. 26, 2024 by Senior U.S. District Judge Charles R. Breyer (N.D. Cal.) totaling $3,092,187.48 ($1,393,018.46 Buditaslim + $840,847.35 Martinez + $858,321.67 Tellez), including $486,484.38 in admitted direct HUD/FHA insurance losses across ~102 fraudulent home loans totaling >$55,000,000.",
+      "original_estimate_usd": 55000000,
+      "recovered_usd": 0,
+      "timeframe": "2018–2022 (Sentenced Nov. 26, 2024)",
+      "era": "2018–2026",
+      "region": "San Francisco, San Mateo & Santa Clara Counties (Bay Area)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Distinct from HACLA/SFHA public housing authority audits (case 84) and LIHTC/CTCAC cases in audit-dataset.json.",
+      "source_dossier": "wave12_doj_oig_convictions",
+      "summary": "From 2018 through 2022, revoked San Francisco real estate broker Tjoman Buditaslim (52), Daly City real estate agent Jose De Jesus Martinez (59), San Jose mortgage loan officer Jose Alfonso Tellez (27), and San Francisco co-conspirator Travis Holasek (52) conspired to originate ~102 fraudulent Bay Area residential mortgages worth more than $55 million—many backed by HUD's Federal Housing Administration (FHA). Unbeknownst to unqualified homebuyers, Buditaslim fabricated judicial divorce decrees, alimony and child-support checks for nonexistent children, and fake bank statements to inflate applicant incomes; Martinez steered 49 clients (~$27.7M in loans, earning ~$590K in commissions), and Tellez knowingly processed 30 bogus FHA/mortgage files (>$17M, earning >$134K in commissions). Direct FHA insurance losses reached $486,484.38 to stave off foreclosures. Following a joint HUD-OIG, FHFA-OIG, USPIS, and California DOJ investigation, all four pleaded guilty to wire fraud conspiracy; on Nov. 26, 2024, Senior Judge Charles R. Breyer (N.D. Cal.) sentenced Buditaslim to 24 months ($1,393,018.46 restitution), Martinez to 14 months ($840,847.35 restitution), and Tellez to 12 months ($858,321.67 restitution).",
+      "where_money_went": "Over $55M in fraudulently underwritten residential mortgages (including $486,484.38 in direct HUD/FHA taxpayer insurance payouts) generated ~$590K in broker commissions for Martinez, >$134K in loan-officer commissions for Tellez, and escrow/client fees for Buditaslim.",
+      "oversight_findings": [
+        "Buditaslim continued originating dozens of FHA-insured loans for three years after his California real estate broker license was revoked in 2019 by operating through licensed agent Martinez and inside loan officer Tellez.",
+        "HUD-OIG and FHFA-OIG identified systemic document-verification gaps allowing forged judicial divorce decrees and fictitious child-support checks to clear FHA underwriting across 102 loans."
+      ],
+      "agency_response": "HUD-OIG, FHFA-OIG, USPIS, CA DOJ, and USAO-NDCA obtained guilty pleas from all four defendants and 50 months combined federal prison plus $3,092,187.48 in restitution across the three defendants sentenced Nov. 26, 2024.",
+      "reforms_status": "Federal criminal convictions and restitution orders entered (Nov. 2024).",
+      "sources": [
+        {
+          "title": "Three Bay Area Real Estate Professionals Sentenced To Federal Prison For Their Roles In $55 Million Mortgage Fraud Conspiracy (Buditaslim, Martinez, Tellez)",
+          "publisher": "HUD Office of Inspector General / USAO Northern District of California",
+          "date": "2024-11-26",
+          "report_id": "HUD-OIG-2024-1126-Buditaslim",
+          "url": "https://www.hudoig.gov/newsroom/press-release/three-bay-area-real-estate-professionals-sentenced-federal-prison-their"
+        }
+      ]
+    },
+    {
+      "id": "ca-cdca-ndca-sba-ppp-rrf-eidl-convictions-2024-2025",
+      "title": "Under-Reported California SBA Pandemic Relief Convictions (2024–2025): David Tai Leung ($3.36M RRF/PPP), Casie Hynes ($2.38M PPP/EIDL + $1.26M IRS Credits) & Cassie Will-Darnall ($2.83M Zero-Payroll PPP)",
+      "short_title": "CA SBA PPP/RRF/EIDL Convictions (Leung, Hynes, Will-Darnall)",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Criminal SBA & IRS Pandemic Relief Fraud",
+      "agency": "U.S. Small Business Administration (PPP, EIDL & RRF) & IRS",
+      "amount_low_usd": 5735869,
+      "amount_high_usd": 12863578,
+      "amount_display": "$8.45M direct fraud ($5.74M restitution; 108 mos. prison)",
+      "amount_basis": "Combined confirmed fraudulent disbursements across three separate 2024–2025 federal sentences ($3,359,701.28 Leung + $2,255,244 Hynes + $2,833,554 Will-Darnall = $8,448,499.28 direct SBA fraud; $5,735,869.28 restitution already entered for Leung & Hynes before Will-Darnall's Dec. 2025 restitution hearing; $12,863,578 total received/attempted including Leung's $5.6M loans and Hynes's $3.17M intended loans + $1.26M bogus IRS credits).",
+      "original_estimate_usd": 12863578,
+      "recovered_usd": 0,
+      "timeframe": "2020–2022 (Sentenced June 2024 – Sept. 2025)",
+      "era": "2018–2026",
+      "region": "Northern & Southern California (San Jose, Sacramento, Santa Clara & Los Angeles)",
+      "is_subset": false,
+      "subset_of": null,
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Strictly excludes Dory Lindsay Ford, Raouf Bouzidi, Culver City restaurateur, SoftBank Robotics, IGEL, and Vincent Thayer already covered in case 14 (ca-sba-covid-loan-fraud-2025-2026).",
+      "source_dossier": "wave12_doj_oig_convictions",
+      "summary": "Three under-reported federal criminal convictions in Northern and Central California (2024–2025) expose how SBA pandemic programs (PPP, EIDL, and the Restaurant Revitalization Fund) and IRS Employee Retention Credits were looted for $8.45M in direct fraudulent proceeds ($12.86M total received/attempted) with zero overlap with existing dataset cases: (1) David Tai Leung (58, Sacramento; San Jose restaurant co-owner) pleaded guilty to 3 counts of wire fraud and was sentenced June 13, 2024 by Senior Judge Charles R. Breyer (N.D. Cal.) to 30 months prison and $3,359,701.28 restitution after diverting $3.5M of a $5M SBA RRF grant into a personal brokerage account and Sacramento mortgage while spending $617,155 in PPP loans at a Lexus dealership and casino (FBI & SBA-OIG); (2) Casie Hynes (39, Mid-City Los Angeles) pleaded guilty to wire fraud and false claims and was sentenced Feb. 27, 2025 by Judge Hernán D. Vera (C.D. Cal.) to 60 months prison and $2,376,168 restitution for filing 80+ bogus PPP/EIDL applications across ~20 sham entities (incl. Nasty Womxn Project LLC & She Suite Collective; $3,174,323 intended / $2,255,244 received) plus $1,255,703 in fraudulent IRS ERC/sick-leave refund claims (IRS-CI); and (3) Cassie Will-Darnall (53, Santa Clara) pleaded guilty to bank and wire fraud and was sentenced Sept. 24, 2025 by Judge P. Casey Pitts (N.D. Cal.) to 18 months prison for obtaining $2,833,554 in PPP loans ($968,989 for Alternative Health Services Inc. + $1,864,565 for Rosswood Properties LLC) for companies with zero employees and zero payroll (FBI & SBA-OIG).",
+      "where_money_went": "Leung wired $3.5M in RRF funds into personal securities trading and residential mortgage refinancing and spent PPP money at a Lexus dealership and Northern California casino; Hynes routed $2.26M in PPP/EIDL proceeds through ~20 sham entities for personal expenses; Will-Darnall captured $2.83M in PPP disbursements on completely fabricated 10- and 35-employee payrolls.",
+      "oversight_findings": [
+        "SBA-approved lenders funded $2.83M in PPP loans to Will-Darnall's two zero-payroll entities and $5.0M in RRF grants to Leung without real-time IRS Form 941 payroll or post-disbursement use-of-funds verification.",
+        "Hynes exploited weak identity and entity-deduplication controls to submit 80+ PPP/EIDL applications across ~20 sham companies using unauthorized third-party identities, then recycled the same shell entities to file $1.26M in bogus IRS ERC claims."
+      ],
+      "agency_response": "SBA-OIG, FBI, IRS-CI, USAO-NDCA, and USAO-CDCA secured 108 months (9.0 years) of combined federal prison sentences and $5,735,869.28 in ordered restitution (plus Will-Darnall's pending restitution/forfeiture order).",
+      "reforms_status": "Federal felony convictions and prison sentences entered (June 2024 – Sept. 2025).",
+      "sources": [
+        {
+          "title": "San Jose Restaurant Owner Sentenced To Two-And-A-Half Years In Prison In Multi-Million-Dollar Covid-19 Fraud Scheme (David Tai Leung)",
+          "publisher": "U.S. Attorney's Office, Northern District of California (DOJ)",
+          "date": "2024-06-13",
+          "report_id": "USAO-NDCA-2024-0613-Leung",
+          "url": "https://www.justice.gov/usao-ndca/pr/san-jose-restaurant-owner-sentenced-two-and-half-years-prison-multi-million-dollar"
+        },
+        {
+          "title": "LA Woman Sentenced to 5 Years in Prison for $2.3 Million COVID Loan Scheme and Falsely Seeking Nearly $1.3 Million in Pandemic Tax Credits (Casie Hynes)",
+          "publisher": "U.S. Attorney's Office, Central District of California (DOJ)",
+          "date": "2025-02-28",
+          "report_id": "PR 25-050",
+          "url": "https://www.justice.gov/usao-cdca/pr/la-woman-sentenced-5-years-prison-23-million-covid-loan-scheme-and-falsely-seeking"
+        },
+        {
+          "title": "Santa Clara Woman Sentenced To 18 Months In Prison For Fraudulently Obtaining More Than $2.8 Million In Pandemic Relief Funds (Cassie Will-Darnall)",
+          "publisher": "U.S. Attorney's Office, Northern District of California (DOJ)",
+          "date": "2025-09-24",
+          "report_id": "USAO-NDCA-2025-0924-WillDarnall",
+          "url": "https://www.justice.gov/usao-ndca/pr/santa-clara-woman-sentenced-18-months-prison-fraudulently-obtaining-more-28-million"
+        }
+      ]
+    },
+    {
+      "id": "ca-cdca-edca-edd-ui-fraud-convictions-2025-2026",
+      "title": "California EDD Unemployment Insurance Fraud Convictions (2025–2026): Taylor Family 6-Defendant Jury Ring ($1.11M Phantom Employers) & Roosevelt Gulley (54 Mos., $1.5M Attempted)",
+      "short_title": "EDD UI Fraud Convictions (Taylor Ring & Gulley)",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "severity_label": "Confirmed Criminal EDD Unemployment Fraud (Jury Verdict & Plea)",
+      "agency": "California Employment Development Department (EDD) & U.S. Department of Labor",
+      "amount_low_usd": 1142759,
+      "amount_high_usd": 2606282,
+      "amount_display": "$1.68M+ stolen ($1.14M restitution; 237 mos. prison)",
+      "amount_basis": "Combined verified EDD payouts ($1,106,282 Taylor ring + $575,425 Gulley restitution = $1,681,707 actual losses; $2,606,282+ attempted) and $1,142,759 in federal court restitution orders ($567,334 Taylor siblings + $575,425 Gulley) across 7 convicted defendants sentenced to 237 months (19.75 years) combined federal prison.",
+      "original_estimate_usd": 2606282,
+      "recovered_usd": 0,
+      "timeframe": "2013–2020 (Sentenced 2022–2026)",
+      "era": "2018–2026",
+      "region": "Southern California & Sacramento County (Los Angeles, Kern, Orange, San Bernardino, Riverside & Sacramento Counties)",
+      "is_subset": true,
+      "subset_of": "edd-pandemic-ui-fraud",
+      "private_insurer_excluded": false,
+      "private_insurer_excluded_note": null,
+      "overlap_note": "Gulley's COVID-19 PUA claims ($575,425 restitution / $1.5M+ attempted) are a prosecuted subset of California's pandemic EDD fraud (case 1); the Taylor family's 2013–2016 phantom-employer scheme ($1,106,282) proves pre-pandemic structural EDD employer-registration vulnerabilities.",
+      "source_dossier": "wave12_doj_oig_convictions",
+      "summary": "Two under-reported federal prosecutions in Central and Eastern California (2025–2026) document both pre-pandemic phantom-employer EDD looting and pandemic PUA identity-theft rings across 7 convicted defendants receiving 237 months (19.75 years) combined federal prison: (1) Following a six-day July 2024 federal jury trial in Los Angeles (C.D. Cal.), four siblings—Laron Taylor (38, California City; 54 mos.), Latrice Taylor (42, Buena Park; 27 mos.), Raschell Taylor (35, San Bernardino; 24 mos.), and Evelyn Taylor (41, South LA; 18 mos.)—were sentenced April 24, 2025 by Judge John A. Kronstadt to 123 months combined prison and $567,334 restitution for registering nonexistent dry-cleaning businesses with EDD (2013–2016) to steal $1,106,282 via EDD debit cards withdrawn at Los Angeles-area ATMs; earlier co-conspirators Catrina Gipson (54 mos., Feb. 2023) and Vernisha Jolivet (6 mos., May 2022) bring the ring total to 183 months (DOL-OIG, EDD Investigation Division, USPIS, USMS); and (2) On June 22, 2026 (announced June 23, 2026), Sacramento resident Roosevelt Gulley (42) was sentenced by Judge Dale A. Drozd (E.D. Cal.) to 54 months prison and $575,425 restitution after pleading guilty to wire fraud and aggravated identity theft for filing >$1.5M in fraudulent COVID-19 EDD claims (collecting >$500K via ATM withdrawals) using stolen PII (DOL-OIG, DHS-OIG, EDD Investigation Division, USSS).",
+      "where_money_went": "Stolen California EDD unemployment benefits ($1,106,282 pre-pandemic phantom-employer claims by the Taylor ring + $575,425 in pandemic PUA claims by Gulley) were liquidated as cash through repeated ATM withdrawals using EDD-issued debit cards.",
+      "oversight_findings": [
+        "The Taylor ring's 2013–2016 phantom dry-cleaning employer scheme ($1.11M) proves California EDD lacked basic employer-existence verification years before the 2020 pandemic surge.",
+        "DOL-OIG, DHS-OIG, and EDD Investigation Division confirmed that automated PUA self-employment certifications enabled single actors like Gulley to submit >$1.5M in identity-theft claims within a three-month window (July–Sept. 2020)."
+      ],
+      "agency_response": "EDD Director Nancy Farias noted in the June 2026 DOJ release that EDD has recovered >$6B and supported thousands of prosecutions; federal courts imposed 237 months combined imprisonment and $1,142,759 restitution across these 7 defendants.",
+      "reforms_status": "Federal jury convictions, guilty plea, and prison sentences finalized (April 2025 & June 2026).",
+      "sources": [
+        {
+          "title": "4 Southern California Siblings Sentenced to Federal Prison Terms for Their Roles in $1.1 Million Unemployment Benefits Fraud Scheme (Taylor Family Ring)",
+          "publisher": "U.S. Attorney's Office, Central District of California (DOJ)",
+          "date": "2025-04-24",
+          "report_id": "PR 25-112",
+          "url": "https://www.justice.gov/usao-cdca/pr/4-southern-california-siblings-sentenced-federal-prison-terms-their-roles-11-million"
+        },
+        {
+          "title": "Sacramento Man Sentenced to 4.5 Years in Prison for Covid-Related Unemployment Insurance Fraud Scheme (Roosevelt Gulley)",
+          "publisher": "U.S. Attorney's Office, Eastern District of California (DOJ)",
+          "date": "2026-06-23",
+          "report_id": "USAO-EDCA-2026-0623-Gulley",
+          "url": "https://www.justice.gov/usao-edca/pr/sacramento-man-sentenced-45-years-prison-covid-related-unemployment-insurance-fraud"
+        }
+      ]
+    }
+  ],
+  "new_corruption_cases": [
+    {
+      "id": "CA-CORR-W12-01",
+      "name": "James Soriano, Philip Flores, Russell Thurston & Cambridge International Systems, Inc. (NIWC Pacific San Diego Navy & SBA 8(a) Bribery Ring)",
+      "role": "Former Contracting Officer's Representative, NIWC Pacific San Diego (Soriano); CEO, Intellipeak Solutions (Flores); Former EVP, Cambridge International Systems (Thurston)",
+      "party": "Nonpartisan (Federal Civilian Procurement Official & Defense Contractors)",
+      "jurisdiction": "San Diego County / Federal (U.S. District Court, Southern District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted & Sentenced (Soriano pleaded guilty June 2024 in 23-cr-2282-TWR-1 & 24-cr-341-TWR-1, sentenced Sept. 9, 2026 to 72 mos. prison, $209,527.51 forfeiture & $18,722.40 IRS restitution; Flores sentenced Jan. 16, 2026 to 48 mos. prison; Thurston sentenced Nov. 14, 2025 to 18 mos. prison + 12 mos. home confinement; Cambridge International Systems sentenced Sept. 24, 2024 in 24-cr-00759-TWR to $2.25M fine & $1,672,102.23 forfeiture)",
+      "amount_usd": 4150352,
+      "amount_display": "$4.15M fines/forfeitures ($132M+ tainted Navy task orders)",
+      "date": "2026-09-09",
+      "era": "2018–2026",
+      "summary": "NIWC Pacific San Diego contracting official James Soriano accepted hundreds of thousands of dollars in bribes—including $2,000/month cash kickbacks routed through a no-show job for family friend Liberty Gutierrez, employment for his wife, lavish dinners, and World Series/Super Bowl tickets—from Cambridge International Systems (EVP Russell Thurston) and Intellipeak Solutions (CEO Philip Flores) in exchange for letting contractors ghostwrite procurement documents and steering >$132M in Cambridge Navy task orders and SBA 8(a) contracts.",
+      "money_flow": "Defense contractors (Cambridge International Systems & Intellipeak Solutions) → cash kickbacks via no-show salary ($2,000/mo), family jobs, meals & sporting tickets → NIWC Pacific COR James Soriano → >$132M in obligated Navy task orders & steered SBA 8(a) awards.",
+      "sources": [
+        {
+          "title": "Former Navy Civilian Employee Sentenced to 72 Months for Bribery and Tax Fraud Schemes",
+          "publisher": "USAO Southern District of California (DOJ)",
+          "date": "2026-09-09",
+          "url": "https://www.justice.gov/usao-sdca/pr/former-navy-civilian-employee-sentenced-72-months-bribery-and-tax-fraud-schemes"
+        },
+        {
+          "title": "Defense Contractor President Sentenced to 48 Months in Bribery Scheme",
+          "publisher": "USAO Southern District of California (DOJ)",
+          "date": "2026-01-16",
+          "url": "https://www.justice.gov/usao-sdca/pr/defense-contractor-president-sentenced-48-months-bribery-scheme"
+        },
+        {
+          "title": "Defense Contractor Executive Sentenced in Bribery Scheme",
+          "publisher": "USAO Southern District of California (DOJ)",
+          "date": "2025-11-14",
+          "url": "https://www.justice.gov/usao-sdca/pr/defense-contractor-executive-sentenced-bribery-scheme"
+        },
+        {
+          "title": "Virginia-Based Defense Contractor To Pay $2.25 Million Fine for Bribery Conspiracy",
+          "publisher": "USAO Southern District of California (DOJ)",
+          "date": "2024-09-24",
+          "url": "https://www.justice.gov/usao-sdca/pr/virginia-based-defense-contractor-pay-225-million-fine-bribery-conspiracy"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-W12-02",
+      "name": "Cory Taylor Wright & Navy Insider Aragon (U.S. Navy $9.13M Bid-Rigging & Public-Official Bribery Scheme)",
+      "role": "Navy Contractor Principal, CCP (Wright) & Navy Insider / Public Official (Aragon)",
+      "party": "Nonpartisan (Federal Defense Contractor & Navy Public Official)",
+      "jurisdiction": "Southern California / Federal (U.S. District Court, Central District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted & Sentenced (Wright sentenced Sept. 22, 2026 by Judge Stanley Blumenfeld Jr. to 36 mos. prison & $9,128,515 restitution; Aragon pleaded guilty April 21, 2026 to bribery of a public official and sentenced Aug. 25, 2026 to 12 mos. and 1 day prison & $97,960 restitution)",
+      "amount_usd": 9128515,
+      "amount_display": "$9.13M Navy loss ($9.23M combined restitution)",
+      "date": "2026-09-22",
+      "era": "2018–2026",
+      "summary": "Navy veteran Cory Taylor Wright concealed Navy insider Aragon's financial interest and direct authorship of CCP's winning 2019 Navy prime-contract bid, paying kickbacks to Aragon while submitting false invoices through early 2023 that defrauded the U.S. Navy out of $9,128,515.",
+      "money_flow": "U.S. Navy task orders ($9,128,515) → CCP / Cory Taylor Wright (false billing & bid rigging) → $97,960+ kickbacks & hidden financial interest to Navy insider Aragon.",
+      "sources": [
+        {
+          "title": "Veteran Sentenced to 3 Years in Federal Prison for Defrauding Navy Out of More Than $9 Million Via Bid Rigging and False Billing",
+          "publisher": "USAO Central District of California (DOJ)",
+          "date": "2026-09-22",
+          "url": "https://www.justice.gov/usao-cdca/pr/veteran-sentenced-3-years-federal-prison-defrauding-navy-out-more-9-million-bid"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-W12-03",
+      "name": "Cashmir Chinedu Luke (Four Corners Health LLC — $7.0M VA Phantom Billing & $2.5M Tax Evasion)",
+      "role": "Former CEO, Four Corners Health LLC (Fresno)",
+      "party": "Nonpartisan (Private Federal Healthcare Contractor)",
+      "jurisdiction": "Fresno, Tulare, Merced, Mariposa, Madera, San Francisco & Contra Costa Counties / Federal (U.S. District Court, Eastern District of California)",
+      "status_bucket": "Guilty Plea",
+      "legal_status": "Guilty Plea (Pleaded guilty Dec. 14, 2026 to 7-count superseding information: 2 counts health care fraud + 5 counts federal tax evasion; detained since Dec. 2025; sentencing set March 15, 2027 before Judge Jennifer L. Thurston)",
+      "amount_usd": 9500000,
+      "amount_display": "$9.50M ($7.0M VA fraud + $2.5M tax evasion)",
+      "date": "2026-12-14",
+      "era": "2018–2026",
+      "summary": "Former Fresno home health CEO Cashmir Chinedu Luke admitted submitting ~10,000 fraudulent VA Community Care claims (2019–2024)—including billing for care weeks after veterans had died—to steal ~$7M from the VA while evading ~$2.5M in federal income taxes.",
+      "money_flow": "U.S. Department of Veterans Affairs (third-party benefits administrator) → ~$7.0M to Four Corners Health LLC for unrendered & post-mortem care + ~$2.5M unpaid federal income taxes (2020–2024).",
+      "sources": [
+        {
+          "title": "Former Home Health Care CEO Pleads Guilty to Defrauding VA of $7 Million and Evading $2.5 Million in Federal Taxes",
+          "publisher": "USAO Eastern District of California (DOJ)",
+          "date": "2026-12-14",
+          "url": "https://www.justice.gov/usao-edca/pr/former-home-health-care-ceo-pleads-guilty-defrauding-va-7-million-and-evading-25"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-W12-04",
+      "name": "Rashad Deon Stolden & Charlie Green (USPS Fairfax Letter Carrier $10M+ Stolen Treasury Checks & EDD Cards)",
+      "role": "Former U.S. Postal Service Letter Carriers, Bicentennial Post Office (Los Angeles)",
+      "party": "Nonpartisan (Federal Postal Employees)",
+      "jurisdiction": "Los Angeles & Orange Counties / Federal (U.S. District Court, Central District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted & Sentenced (Stolden pleaded guilty April 14, 2025 to bank fraud conspiracy; sentenced Sept. 8, 2025 by Judge R. Gary Klausner to 66 mos. federal prison & $1,627,291 restitution; co-defendant Charlie Green also convicted)",
+      "amount_usd": 10000000,
+      "amount_display": "$10.0M+ stolen checks ($1.63M restitution)",
+      "date": "2025-09-08",
+      "era": "2018–2026",
+      "summary": "USPS Fairfax letter carriers Rashad Deon Stolden and Charlie Green stole >$10M in U.S. Treasury checks (including a single $7.3M Treasury check) and California EDD unemployment/disability debit cards from the mail (2020–2024), selling checks to co-conspirators and buying victims' PII to activate stolen EDD cards.",
+      "money_flow": "U.S. Mail (Bicentennial Post Office, LA) → >$10M stolen Treasury checks & CA EDD debit cards → fenced via co-conspirators with counterfeit IDs & purchased PII → luxury travel & cash.",
+      "sources": [
+        {
+          "title": "Former U.S. Postal Service Letter Carrier Sentenced to 5½ Years in Federal Prison for Stealing More Than $10 Million Worth of Checks from the Mail",
+          "publisher": "USAO Central District of California (DOJ)",
+          "date": "2025-09-08",
+          "url": "https://www.justice.gov/usao-cdca/pr/former-us-postal-service-letter-carrier-sentenced-5-12-years-federal-prison-stealing"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-W12-05",
+      "name": "Ali Mugalli Hassan & Mugalli Ahmed Hassan (Oakland International Blvd. $1M+ SNAP Trafficking Ring)",
+      "role": "Owner & Cashier, USDA-Authorized Convenience Store (Oakland)",
+      "party": "Nonpartisan (USDA-Authorized Retail Vendor)",
+      "jurisdiction": "Alameda County (Oakland / Alameda) / Federal (U.S. District Court, Northern District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted & Sentenced (Jury verdict June 29, 2022 on SNAP fraud, wire fraud & conspiracy; Mugalli Hassan also pleaded guilty June 14, 2022 to 9 wire fraud counts; Ali Mugalli Hassan sentenced Dec. 16, 2022 by Chief Judge Phyllis J. Hamilton to 37 mos. federal prison & $15,000 fine on >$1M loss)",
+      "amount_usd": 1000000,
+      "amount_display": ">$1.0M SNAP loss (37 mos. prison)",
+      "date": "2022-12-16",
+      "era": "2018–2026",
+      "summary": "Father-and-son Oakland convenience store operators Ali Mugalli Hassan and Mugalli Ahmed Hassan were convicted by a federal jury of trafficking >$1M in USDA SNAP/CalFresh benefits by exchanging EBT swipes for ~50% discounted cash and retaining customer EBT cards to buy store inventory.",
+      "money_flow": "USDA SNAP / CalFresh EBT redemptions (>$1.0M) → Oakland International Blvd. convenience store → ~50% cash kickbacks to cardholders & ~50% illicit store profits / inventory restocking.",
+      "sources": [
+        {
+          "title": "East Bay Convenience Store Owner Sentenced To More Than Three Years In Prison For Role In Food Stamp Fraud Conspiracies",
+          "publisher": "USAO Northern District of California (DOJ)",
+          "date": "2022-12-16",
+          "url": "https://www.justice.gov/usao-ndca/pr/east-bay-convenience-store-owner-sentenced-more-three-years-prison-role-food-stamp"
+        }
+      ]
+    },
+    {
+      "id": "CA-CORR-W12-06",
+      "name": "Tjoman Buditaslim, Jose De Jesus Martinez, Jose Alfonso Tellez & Travis Holasek (Bay Area $55M FHA/HUD Mortgage Fraud Ring)",
+      "role": "Revoked Real Estate Broker (Buditaslim), Licensed Agent (Martinez) & Mortgage Loan Officer (Tellez)",
+      "party": "Nonpartisan (Private Real Estate & Mortgage Professionals)",
+      "jurisdiction": "San Francisco, San Mateo & Santa Clara Counties / Federal (U.S. District Court, Northern District of California)",
+      "status_bucket": "Convicted / Sentenced",
+      "legal_status": "Convicted & Sentenced (All 4 pleaded guilty to wire fraud conspiracy; sentenced Nov. 26, 2024 by Senior Judge Charles R. Breyer: Buditaslim 24 mos. & $1,393,018.46 restitution, Martinez 14 mos. & $840,847.35 restitution, Tellez 12 mos. & $858,321.67 restitution; Holasek awaiting Dec. 2024 sentencing)",
+      "amount_usd": 3092187,
+      "amount_display": "$3.09M restitution ($55M loans; $486K FHA loss)",
+      "date": "2024-11-26",
+      "era": "2018–2026",
+      "summary": "Four Bay Area real estate and mortgage professionals originated ~102 fraudulent home loans worth >$55M (2018–2022) using forged divorce decrees and fictitious child-support checks, causing $486,484.38 in direct HUD/FHA insurance losses and $3,092,187.48 in ordered restitution.",
+      "money_flow": "FHA-insured & private mortgage lenders (>$55M across 102 loans; $486,484.38 direct FHA loss) → ~$590K commissions to Martinez, >$134K commissions to Tellez, and escrow fees to revoked broker Buditaslim.",
+      "sources": [
+        {
+          "title": "Three Bay Area Real Estate Professionals Sentenced To Federal Prison For Their Roles In $55 Million Mortgage Fraud Conspiracy",
+          "publisher": "HUD Office of Inspector General / USAO Northern District of California",
+          "date": "2024-11-26",
+          "url": "https://www.hudoig.gov/newsroom/press-release/three-bay-area-real-estate-professionals-sentenced-federal-prison-their"
+        }
+      ]
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "ent-niwc-pacific-soriano-ring",
+      "name": "James Soriano, Cambridge International Systems Inc. & Intellipeak Solutions Inc.",
+      "type": "Corruption / Fraud Defendant",
+      "role": "Former NIWC Pacific San Diego contracting official and Virginia defense contractors convicted in multi-million Navy & SBA 8(a) bribery ring",
+      "exposure_spend_note": ">$132M in obligated Cambridge Navy task orders; $4,150,352.14 in criminal fines/forfeitures/IRS restitution; 138 months combined federal prison (Soriano 72m, Flores 48m, Thurston 18m).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-sdca-niwc-navy-sba8a-bribery-ring-2026"
+      ],
+      "corruption_ids": [
+        "CA-CORR-W12-01"
+      ]
+    },
+    {
+      "id": "ent-wright-aragon-navy-ccp",
+      "name": "Cory Taylor Wright (CCP) & Navy Insider Aragon",
+      "type": "Corruption / Fraud Defendant",
+      "role": "Navy prime contractor principal and bribed Navy insider convicted in $9.13M bid-rigging and false-billing scheme (C.D. Cal.)",
+      "exposure_spend_note": "$9,128,515 Navy contract loss ($9,226,475 gross restitution orders); 48 months combined federal prison (Wright 36m, Aragon 12m+1d).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-cdca-navy-bid-rigging-wright-aragon-2026"
+      ],
+      "corruption_ids": [
+        "CA-CORR-W12-02"
+      ]
+    },
+    {
+      "id": "ent-four-corners-health-luke",
+      "name": "Four Corners Health LLC & Cashmir Chinedu Luke",
+      "type": "Healthcare Provider",
+      "role": "Fresno-based VA Community Care home health agency and former CEO who pleaded guilty Dec. 14, 2026 to $7M VA phantom billing (incl. deceased veterans) and $2.5M tax evasion",
+      "exposure_spend_note": "~$7,000,000 VA false claims (~10,000 claims across 7 CA counties) + ~$2,500,000 evaded federal income taxes (2020–2024).",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-edca-va-four-corners-health-luke-fraud-2026"
+      ],
+      "corruption_ids": [
+        "CA-CORR-W12-03"
+      ]
+    },
+    {
+      "id": "ent-usps-stolden-green",
+      "name": "Rashad Deon Stolden & Charlie Green (USPS Bicentennial Station)",
+      "type": "Corruption / Fraud Defendant",
+      "role": "Former USPS letter carriers in Los Angeles Fairfax district convicted of stealing >$10M in Treasury checks and California EDD debit cards from the mail",
+      "exposure_spend_note": ">$10,000,000 stolen checks (incl. $7.3M Treasury check) & EDD cards; Stolden sentenced to 66 months prison and $1,627,291 restitution.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-cdca-usps-letter-carrier-treasury-edd-theft-2025"
+      ],
+      "corruption_ids": [
+        "CA-CORR-W12-04"
+      ]
+    },
+    {
+      "id": "ent-hassan-oakland-snap",
+      "name": "Ali Mugalli Hassan & Mugalli Ahmed Hassan (Oakland SNAP Store)",
+      "type": "Corruption / Fraud Defendant",
+      "role": "Father-and-son operators of International Blvd. Oakland convenience store convicted by federal jury of >$1M USDA SNAP benefit trafficking",
+      "exposure_spend_note": ">$1,000,000 court-found SNAP loss; Ali Mugalli Hassan sentenced to 37 months federal prison and $15,000 fine.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-ndca-oakland-snap-trafficking-hassan-jury-2022"
+      ],
+      "corruption_ids": [
+        "CA-CORR-W12-05"
+      ]
+    },
+    {
+      "id": "ent-buditaslim-fha-mortgage-ring",
+      "name": "Tjoman Buditaslim, Jose De Jesus Martinez, Jose Alfonso Tellez & Travis Holasek",
+      "type": "Corruption / Fraud Defendant",
+      "role": "Bay Area real estate broker, agent, and mortgage loan officer ring convicted in $55M FHA/HUD-insured mortgage fraud conspiracy",
+      "exposure_spend_note": ">$55M across ~102 fraudulent loans; $486,484.38 direct HUD/FHA loss; $3,092,187.48 total restitution; 50 months combined prison.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-ndca-bay-area-fha-hud-55m-mortgage-ring-2024"
+      ],
+      "corruption_ids": [
+        "CA-CORR-W12-06"
+      ]
+    },
+    {
+      "id": "ent-ca-sba-convicts-leung-hynes-willdarnall",
+      "name": "David Tai Leung, Casie Hynes & Cassie Will-Darnall (CA SBA Relief Fraud Convicts)",
+      "type": "Corruption / Fraud Defendant",
+      "role": "Three California defendants sentenced in 2024–2025 federal prosecutions for multi-million SBA RRF, PPP, EIDL, and IRS ERC fraud",
+      "exposure_spend_note": "$8,448,499.28 direct SBA fraud ($5,735,869.28 restitution ordered for Leung & Hynes); 108 months combined federal prison.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-cdca-ndca-sba-ppp-rrf-eidl-convictions-2024-2025"
+      ],
+      "corruption_ids": []
+    },
+    {
+      "id": "ent-ca-edd-convicts-taylor-gulley",
+      "name": "Taylor Family Ring (6 Defendants) & Roosevelt Gulley (CA EDD Fraud Convicts)",
+      "type": "Corruption / Fraud Defendant",
+      "role": "Seven California defendants convicted in C.D. Cal. and E.D. Cal. for phantom-employer and stolen-ID EDD unemployment fraud",
+      "exposure_spend_note": "$1,681,707+ actual EDD payouts ($2.61M+ attempted); $1,142,759 restitution; 237 months combined federal prison across 7 defendants.",
+      "political_activity_note": null,
+      "case_ids": [
+        "ca-cdca-edca-edd-ui-fraud-convictions-2025-2026"
+      ],
+      "corruption_ids": []
+    }
+  ],
+  "new_timeline_events": [
+    {
+      "id": "tl-2022-12-16-hassan-oakland-snap-sentencing",
+      "date": "2022-12-16",
+      "year": 2022,
+      "track": "fraud",
+      "title": "Oakland Convenience Store Owner Ali Mugalli Hassan Sentenced to 37 Months for >$1M SNAP Trafficking",
+      "amount_display": ">$1.0M SNAP loss",
+      "summary": "Chief Judge Phyllis J. Hamilton (N.D. Cal.) sentences Ali Mugalli Hassan to 37 months federal prison and a $15,000 fine following a June 2022 jury conviction with his father Mugalli Ahmed Hassan for >$1M in USDA SNAP EBT cash trafficking.",
+      "linked_case_ids": [
+        "ca-ndca-oakland-snap-trafficking-hassan-jury-2022"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-W12-05"
+      ],
+      "source_url": "https://www.justice.gov/usao-ndca/pr/east-bay-convenience-store-owner-sentenced-more-three-years-prison-role-food-stamp",
+      "source_label": "USAO-NDCA Press Release (Dec. 16, 2022)"
+    },
+    {
+      "id": "tl-2024-06-13-leung-sba-rrf-ppp-sentencing",
+      "date": "2024-06-13",
+      "year": 2024,
+      "track": "fraud",
+      "title": "San Jose Restaurateur David Tai Leung Sentenced to 30 Months & $3.36M Restitution for SBA RRF/PPP Fraud",
+      "amount_display": "$3.36M restitution",
+      "summary": "Senior Judge Charles R. Breyer (N.D. Cal.) sentences David Tai Leung to 30 months prison and $3,359,701.28 restitution for diverting $3.5M of a $5M SBA Restaurant Revitalization Fund grant into securities and a Sacramento mortgage plus misusing $617K in PPP loans.",
+      "linked_case_ids": [
+        "ca-cdca-ndca-sba-ppp-rrf-eidl-convictions-2024-2025"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.justice.gov/usao-ndca/pr/san-jose-restaurant-owner-sentenced-two-and-half-years-prison-multi-million-dollar",
+      "source_label": "USAO-NDCA Press Release (June 13, 2024)"
+    },
+    {
+      "id": "tl-2024-09-24-cambridge-niwc-bribery-fine",
+      "date": "2024-09-24",
+      "year": 2024,
+      "track": "fraud",
+      "title": "Defense Contractor Cambridge International Systems Fined $2.25M & Ordered to Forfeit $1.67M in San Diego Navy Bribery Ring",
+      "amount_display": "$3.92M fine/forfeiture ($132M+ task orders)",
+      "summary": "U.S. District Court (S.D. Cal.) sentences Cambridge International Systems, Inc. (24-cr-00759-TWR) to a $2.25M criminal fine, $1,672,102.23 forfeiture, and 2 years probation for bribing NIWC Pacific official James Soriano to win >$132M in Navy task orders.",
+      "linked_case_ids": [
+        "ca-sdca-niwc-navy-sba8a-bribery-ring-2026"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-W12-01"
+      ],
+      "source_url": "https://www.justice.gov/usao-sdca/pr/virginia-based-defense-contractor-pay-225-million-fine-bribery-conspiracy",
+      "source_label": "USAO-SDCA Press Release (Sept. 24, 2024)"
+    },
+    {
+      "id": "tl-2024-11-26-buditaslim-fha-mortgage-sentencing",
+      "date": "2024-11-26",
+      "year": 2024,
+      "track": "fraud",
+      "title": "Three Bay Area Real Estate Professionals Sentenced to 50 Combined Months & $3.09M Restitution in $55M FHA/HUD Mortgage Ring",
+      "amount_display": "$3.09M restitution ($55M loans)",
+      "summary": "Senior Judge Charles R. Breyer (N.D. Cal.) sentences Tjoman Buditaslim (24m), Jose De Jesus Martinez (14m), and Jose Alfonso Tellez (12m) with $3,092,187.48 total restitution for 102 fraudulent Bay Area mortgages causing $486,484.38 in direct FHA losses.",
+      "linked_case_ids": [
+        "ca-ndca-bay-area-fha-hud-55m-mortgage-ring-2024"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-W12-06"
+      ],
+      "source_url": "https://www.hudoig.gov/newsroom/press-release/three-bay-area-real-estate-professionals-sentenced-federal-prison-their",
+      "source_label": "HUD-OIG / USAO-NDCA Press Release (Nov. 26, 2024)"
+    },
+    {
+      "id": "tl-2025-02-28-hynes-la-sba-irs-sentencing",
+      "date": "2025-02-28",
+      "year": 2025,
+      "track": "fraud",
+      "title": "Los Angeles Defendant Casie Hynes Sentenced to 60 Months & $2.38M Restitution for 80+ Sham PPP/EIDL & IRS Credit Claims",
+      "amount_display": "$2.38M restitution ($3.17M+ intended)",
+      "summary": "Judge Hernán D. Vera (C.D. Cal.) sentences Casie Hynes to 5 years federal prison and $2,376,168 restitution for filing 80+ bogus PPP/EIDL applications across ~20 sham companies ($2.26M received) plus $1.26M in fraudulent IRS ERC/leave claims.",
+      "linked_case_ids": [
+        "ca-cdca-ndca-sba-ppp-rrf-eidl-convictions-2024-2025"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.justice.gov/usao-cdca/pr/la-woman-sentenced-5-years-prison-23-million-covid-loan-scheme-and-falsely-seeking",
+      "source_label": "USAO-CDCA Press Release (Feb. 28, 2025)"
+    },
+    {
+      "id": "tl-2025-04-24-taylor-siblings-edd-sentencing",
+      "date": "2025-04-24",
+      "year": 2025,
+      "track": "fraud",
+      "title": "Four Southern California Siblings Sentenced to 123 Combined Months for $1.11M Phantom-Employer EDD Fraud Ring",
+      "amount_display": "$1.11M EDD theft ($567K restitution)",
+      "summary": "Following a July 2024 federal jury conviction, Judge John A. Kronstadt (C.D. Cal.) sentences Laron, Latrice, Raschell, and Evelyn Taylor to 123 combined months prison (183 months incl. prior co-conspirators) and $567,334 restitution for fake dry-cleaning EDD claims.",
+      "linked_case_ids": [
+        "ca-cdca-edca-edd-ui-fraud-convictions-2025-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.justice.gov/usao-cdca/pr/4-southern-california-siblings-sentenced-federal-prison-terms-their-roles-11-million",
+      "source_label": "USAO-CDCA Press Release (April 24, 2025)"
+    },
+    {
+      "id": "tl-2025-09-08-stolden-usps-treasury-edd-sentencing",
+      "date": "2025-09-08",
+      "year": 2025,
+      "track": "fraud",
+      "title": "Former LA USPS Letter Carrier Rashad Deon Stolden Sentenced to 66 Months for Stealing >$10M in Treasury Checks & EDD Cards",
+      "amount_display": ">$10.0M stolen ($1.63M restitution)",
+      "summary": "Judge R. Gary Klausner (C.D. Cal.) sentences former Bicentennial Post Office carrier Rashad Deon Stolden to 5.5 years federal prison and $1,627,291 restitution for stealing >$10M in Treasury checks (incl. a $7.3M check) and California EDD debit cards from the mail.",
+      "linked_case_ids": [
+        "ca-cdca-usps-letter-carrier-treasury-edd-theft-2025"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-W12-04"
+      ],
+      "source_url": "https://www.justice.gov/usao-cdca/pr/former-us-postal-service-letter-carrier-sentenced-5-12-years-federal-prison-stealing",
+      "source_label": "USAO-CDCA Press Release (Sept. 8, 2025)"
+    },
+    {
+      "id": "tl-2026-06-23-gulley-sacramento-edd-sentencing",
+      "date": "2026-06-23",
+      "year": 2026,
+      "track": "fraud",
+      "title": "Sacramento Defendant Roosevelt Gulley Sentenced to 54 Months & $575K Restitution for COVID-19 EDD Fraud",
+      "amount_display": "$575K restitution ($1.5M+ attempted)",
+      "summary": "Judge Dale A. Drozd (E.D. Cal.) sentences Roosevelt Gulley to 4.5 years federal prison and $575,425 restitution for wire fraud and aggravated identity theft targeting California EDD pandemic unemployment benefits.",
+      "linked_case_ids": [
+        "ca-cdca-edca-edd-ui-fraud-convictions-2025-2026"
+      ],
+      "linked_corruption_ids": [],
+      "source_url": "https://www.justice.gov/usao-edca/pr/sacramento-man-sentenced-45-years-prison-covid-related-unemployment-insurance-fraud",
+      "source_label": "USAO-EDCA Press Release (June 23, 2026)"
+    },
+    {
+      "id": "tl-2026-09-09-soriano-niwc-navy-sentencing",
+      "date": "2026-09-09",
+      "year": 2026,
+      "track": "fraud",
+      "title": "Former NIWC Pacific San Diego Official James Soriano Sentenced to 72 Months in Navy & SBA 8(a) Bribery Ring",
+      "amount_display": "$4.15M ring fines/forfeitures ($132M+ contracts)",
+      "summary": "Judge Todd W. Robinson (S.D. Cal.) sentences former Navy contracting officer's representative James Soriano to 72 months prison, $209,527.51 forfeiture, and $18,722.40 IRS restitution, capping 138 combined prison months across Soriano, Philip Flores (48m), and Russell Thurston (18m).",
+      "linked_case_ids": [
+        "ca-sdca-niwc-navy-sba8a-bribery-ring-2026"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-W12-01"
+      ],
+      "source_url": "https://www.justice.gov/usao-sdca/pr/former-navy-civilian-employee-sentenced-72-months-bribery-and-tax-fraud-schemes",
+      "source_label": "USAO-SDCA Press Release (Sept. 9, 2026)"
+    },
+    {
+      "id": "tl-2026-09-22-wright-aragon-navy-bid-rigging",
+      "date": "2026-09-22",
+      "year": 2026,
+      "track": "fraud",
+      "title": "Contractor Cory Taylor Wright Sentenced to 36 Months & $9.13M Restitution in Navy Bid-Rigging & Kickback Scheme",
+      "amount_display": "$9.13M Navy loss",
+      "summary": "Judge Stanley Blumenfeld Jr. (C.D. Cal.) sentences Cory Taylor Wright to 3 years federal prison and $9,128,515 restitution—one month after sentencing bribed Navy insider Aragon to 12 months and 1 day and $97,960 restitution.",
+      "linked_case_ids": [
+        "ca-cdca-navy-bid-rigging-wright-aragon-2026"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-W12-02"
+      ],
+      "source_url": "https://www.justice.gov/usao-cdca/pr/veteran-sentenced-3-years-federal-prison-defrauding-navy-out-more-9-million-bid",
+      "source_label": "USAO-CDCA Press Release (Sept. 22, 2026)"
+    },
+    {
+      "id": "tl-2026-12-14-luke-four-corners-va-guilty-plea",
+      "date": "2026-12-14",
+      "year": 2026,
+      "track": "fraud",
+      "title": "Former Fresno Home Health CEO Cashmir Chinedu Luke Pleads Guilty to $7.0M VA Deceased-Veteran Billing & $2.5M Tax Evasion",
+      "amount_display": "$9.50M ($7.0M VA + $2.5M IRS)",
+      "summary": "Cashmir Chinedu Luke (Four Corners Health LLC) pleads guilty in E.D. Cal. (Fresno) to 7 felony counts admitting ~10,000 bogus VA Community Care claims across 7 California counties—including care billed weeks after veterans' deaths—and $2.5M in unpaid federal taxes.",
+      "linked_case_ids": [
+        "ca-edca-va-four-corners-health-luke-fraud-2026"
+      ],
+      "linked_corruption_ids": [
+        "CA-CORR-W12-03"
+      ],
+      "source_url": "https://www.justice.gov/usao-edca/pr/former-home-health-care-ceo-pleads-guilty-defrauding-va-7-million-and-evading-25",
+      "source_label": "USAO-EDCA Press Release (Dec. 14, 2026)"
+    }
+  ],
+  "new_forensic_discoveries": [
+    {
+      "id": "fd-wave12-doj-oig-underreported-ca-convictions",
+      "module": "hidden_blindspots",
+      "kicker": "4-District Federal DOJ & OIG Conviction Ledger • 2022–2026",
+      "stat_display": "27 Convicted • 684 Mos. Prison (57.0 Yrs) • $24.99M Ordered • $47.00M Proven Loss • $232.10M Tainted Volume",
+      "title": "California's Uncovered Federal Tax-Theft Docket: 8 Under-Reported DOJ/OIG Convictions Across All 4 Districts Expose $47.00M in Proven Public Losses & $232.10M in Tainted Federal Contracts, Mortgages & Relief Funds",
+      "summary": "A systematic audit of primary DOJ press releases across all four California federal judicial districts (USAO-CDCA, USAO-NDCA, USAO-EDCA, USAO-SDCA) and 10 federal OIG/investigative units (DoD-OIG DCIS, NCIS, SBA-OIG, VA-OIG, USPS-OIG, USDA-OIG, HUD-OIG, FHFA-OIG, DOL-OIG, DHS-OIG, IRS-CI) identifies 8 completely under-reported 2022–2026 criminal conviction cases absent from mainstream California coverage and our prior 177-case audit dataset. Across these 8 cases, 27 defendants (26 individuals + 1 corporate defense contractor, Cambridge International Systems, Inc.) have been convicted by federal guilty plea or jury verdict, with 20 incarcerated individuals already sentenced to 684 combined federal prison months (57.00 years; mean 34.2 months per defendant, range 6–72 months) and $24,989,933.90 in court-ordered restitution, criminal fines, and forfeitures entered prior to pending restitution hearings (including Cashmir Luke's $9.5M VA/IRS plea and Cassie Will-Darnall's $2.83M zero-payroll PPP conviction). Direct proven tax-dollar fraud and tax-evasion losses total $47,001,260.90 across six under-monitored program vectors: (1) Military/Navy & SBA 8(a) procurement bribery ($13.28M direct loss/penalties; $141.13M tainted Navy contracts across Soriano/Cambridge/Intellipeak & Wright/Aragon), (2) USPS insider mail theft of Treasury checks & California EDD debit cards ($10.0M+ stolen; $1.63M restitution), (3) VA Community Care post-mortem home-health phantom billing & tax evasion ($9.50M, caught only by grieving families calling VA-OIG), (4) SBA PPP/RRF/EIDL zero-payroll & luxury diversion ($8.45M direct fraud; 108 months prison), (5) HUD/FHA-insured mortgage fabrication ($3.09M restitution; $55.0M fraudulent loans; $486K direct FHA loss), and (6) California EDD unemployment & USDA SNAP/CalFresh retail trafficking ($2.68M+ direct theft; 274 months prison across 8 sentenced defendants).",
+      "ethics_tag": "Confirmed Federal Criminal Convictions (Guilty Pleas & Jury Verdicts, 2022–2026)",
+      "source_url": "https://www.justice.gov/usao-sdca/pr/former-navy-civilian-employee-sentenced-72-months-bribery-and-tax-fraud-schemes",
+      "source_label": "DOJ USAO-CDCA, USAO-NDCA, USAO-EDCA, USAO-SDCA & HUD-OIG Primary Releases (2022–2026)"
+    }
+  ],
+  "reproducible_data": {
+    "methodology": "Direct extraction and cross-verification of primary U.S. Department of Justice (USAO-CDCA, USAO-NDCA, USAO-EDCA, USAO-SDCA) and HUD-OIG press releases (2022–2026), deduplicated against all 177 existing cases and 61 corruption cases in src/data/audit-dataset.json. Every included individual/entity has a verified federal criminal conviction (guilty plea or jury verdict) with exact court, judge, sentencing/plea date, prison term, and restitution/forfeiture/fine figure.",
+    "as_of_date": "2026-12-24",
+    "aggregate_metrics": {
+      "cases_added": 8,
+      "corruption_cases_added": 6,
+      "total_convicted_defendants": 27,
+      "sentenced_defendants_including_corporate": 21,
+      "incarcerated_individuals": 20,
+      "total_prison_months": 684,
+      "total_prison_years": 57.0,
+      "mean_prison_months_per_incarcerated_defendant": 34.2,
+      "total_ordered_restitution_fines_forfeiture_usd": 24989933.9,
+      "total_direct_proven_fraud_and_tax_loss_usd": 47001260.9,
+      "total_tainted_contract_loan_and_theft_volume_usd": 232098375.0
+    },
+    "vector_breakdown": [
+      {
+        "vector": "Military / Navy & SBA 8(a) Procurement Bribery & Bid Rigging",
+        "districts": ["USAO-SDCA", "USAO-CDCA"],
+        "oigs": ["DoD-OIG/DCIS", "NCIS", "SBA-OIG", "IRS-CI", "HHS-OIG"],
+        "convicted_defendants": 8,
+        "prison_months": 186,
+        "ordered_penalties_restitution_usd": 13376827.14,
+        "direct_proven_loss_usd": 13278867.14,
+        "tainted_volume_usd": 141128515.0
+      },
+      {
+        "vector": "USPS Insider Theft of U.S. Treasury Checks & CA EDD Debit Cards",
+        "districts": ["USAO-CDCA"],
+        "oigs": ["USPS-OIG", "USPIS", "TIGTA"],
+        "convicted_defendants": 2,
+        "prison_months": 66,
+        "ordered_penalties_restitution_usd": 1627291.0,
+        "direct_proven_loss_usd": 10000000.0,
+        "tainted_volume_usd": 10000000.0
+      },
+      {
+        "vector": "VA Community Care Post-Mortem Phantom Billing & Tax Evasion",
+        "districts": ["USAO-EDCA"],
+        "oigs": ["VA-OIG", "IRS-CI"],
+        "convicted_defendants": 1,
+        "prison_months": 0,
+        "ordered_penalties_restitution_usd": 0.0,
+        "direct_proven_loss_usd": 9500000.0,
+        "tainted_volume_usd": 9500000.0
+      },
+      {
+        "vector": "SBA Pandemic Relief (PPP, RRF, EIDL) & IRS ERC Fraud",
+        "districts": ["USAO-NDCA", "USAO-CDCA"],
+        "oigs": ["SBA-OIG", "IRS-CI", "FBI"],
+        "convicted_defendants": 3,
+        "prison_months": 108,
+        "ordered_penalties_restitution_usd": 5735869.28,
+        "direct_proven_loss_usd": 8448499.28,
+        "tainted_volume_usd": 12863578.0
+      },
+      {
+        "vector": "HUD / FHA-Insured Residential Mortgage Fabrication",
+        "districts": ["USAO-NDCA"],
+        "oigs": ["HUD-OIG", "FHFA-OIG", "USPIS"],
+        "convicted_defendants": 4,
+        "prison_months": 50,
+        "ordered_penalties_restitution_usd": 3092187.48,
+        "direct_proven_loss_usd": 3092187.48,
+        "tainted_volume_usd": 55000000.0
+      },
+      {
+        "vector": "California EDD Unemployment Insurance & USDA SNAP Trafficking",
+        "districts": ["USAO-CDCA", "USAO-EDCA", "USAO-NDCA"],
+        "oigs": ["DOL-OIG", "DHS-OIG", "USDA-OIG", "USPIS"],
+        "convicted_defendants": 9,
+        "prison_months": 274,
+        "ordered_penalties_restitution_usd": 1157759.0,
+        "direct_proven_loss_usd": 2681707.0,
+        "tainted_volume_usd": 3606282.0
+      }
+    ]
+  }
+}

@@ -7,10 +7,10 @@
   "license": "CC-BY-4.0 (data) / MIT (code)",
   "non_additive_warning": "DO NOT sum dollar figures across categories, eras, regions, or cases into a single headline total. Specifically: (1) EDD prison-inmate claims ($400M–$810M) are a subset of EDD pandemic UI fraud ($20.0B–$32.6B); (2) Private-insurer fraud schemes (e.g., $1.6B EKRA portion of the Oct 2026 LA healthcare takedown; private/employer-insured workers' comp lien rings) are explicitly separated from California public-program totals; (3) High-Speed Rail ($126.1B–$231.3B), Delta Conveyance ($20.1B), and pre-AB 182 school CAB repayment schedules ($1.405B) are multi-decade capital/debt figures rather than single-year stolen funds; (4) Regional & local audits (LAHSA, SF HSH, CalOptima, Sacramento/San Diego homelessness) include state/federal pass-through grants counted in statewide portfolios; (5) Improper payment rates (CMS PERM, CalFresh PER) and unverified outcomes are not equivalent to proven criminal theft; and (6) Historical 2000–2017 cases are reported in nominal dollars of their respective eras alongside 2018–2026 audits.",
   "stats": {
-    "total_cases": 177,
+    "total_cases": 207,
     "regions": 8,
-    "timeline_events": 157,
-    "corruption_cases": 61,
+    "timeline_events": 189,
+    "corruption_cases": 85,
     "fiscal_years_tracked": 27,
     "failure_playbooks": 6,
     "local_high_risk_entities": 12,
@@ -22,7 +22,7 @@
     "network_edges": 68,
     "high_risk_areas": 8,
     "reforms": 11,
-    "forensic_discoveries": 70,
+    "forensic_discoveries": 76,
     "cab_districts_analyzed": 8,
     "healthcare_fraud_waves": 5,
     "nonprofit_990_orgs": 16,
@@ -30,7 +30,7 @@
     "overtime_outliers": 14,
     "behested_overlaps": 14,
     "multi_domain_actors": 16,
-    "unique_sources": 1114
+    "unique_sources": 1177
   },
   "headline_metrics": [
     {
@@ -145,7 +145,7 @@
     },
     {
       "url": "https://california.co-dex.io/forensics",
-      "description": "Original Forensic Discoveries Lab — 70 Discoveries Across 9 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8 Cross-Sector, Wave 9 Live Cross-Database, Wave 10 Breakthroughs & Wave 11 Unreported Breakthroughs)"
+      "description": "Original Forensic Discoveries Lab — 76 Discoveries Across 10 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–11 Cross-Database Breakthroughs & Wave 12 Proven Convictions, CSA Whistleblower Funnel & FPPC Inverse Deterrence)"
     },
     {
       "url": "https://california.co-dex.io/money",
@@ -153,19 +153,19 @@
     },
     {
       "url": "https://california.co-dex.io/cases",
-      "description": "Cases & Ledger — 177 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
+      "description": "Cases & Ledger — 207 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
     },
     {
       "url": "https://california.co-dex.io/regions",
-      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 157-Milestone Chronology (2001–2026)"
+      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 189-Milestone Chronology (2001–2026)"
     },
     {
       "url": "https://california.co-dex.io/politics",
-      "description": "Politicians & Power — 61 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 176 Entities"
+      "description": "Politicians & Power — 85 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 205 Entities"
     },
     {
       "url": "https://california.co-dex.io/oversight",
-      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,114 Verified Primary Source URLs"
+      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,177 Verified Primary Source URLs"
     }
   ],
   "cases_index": [
@@ -2469,6 +2469,396 @@
       "amount_high_usd": 2074947350,
       "is_subset": false,
       "url": "https://california.co-dex.io/cases?case=ca-usace-wildfire-debris-contractor-concentration-ecc-2017-2026"
+    },
+    {
+      "id": "ca-sdca-niwc-navy-sba8a-bribery-ring-2026",
+      "title": "NIWC Pacific (San Diego) Navy Contracting & SBA 8(a) Bribery Ring: James Soriano (72 Mos.), Philip Flores (48 Mos.), Russell Thurston (18 Mos.) & Cambridge International ($2.25M Fine)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "Naval Information Warfare Center (NIWC) Pacific (San Diego) / U.S. Small Business Administration 8(a) Program",
+      "amount_display": "$4.15M fines/forfeitures ($132M+ tainted Navy task orders)",
+      "amount_low_usd": 4150352,
+      "amount_high_usd": 132000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-sdca-niwc-navy-sba8a-bribery-ring-2026"
+    },
+    {
+      "id": "ca-cdca-navy-bid-rigging-wright-aragon-2026",
+      "title": "U.S. Navy $9.13M Bid-Rigging, False-Billing & Insider Kickback Conviction: Cory Taylor Wright (36 Mos.) & Navy Insider Aragon (12 Mos.)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "U.S. Department of the Navy (Central District of California / Port Hueneme)",
+      "amount_display": "$9.13M Navy loss ($9.23M restitution orders)",
+      "amount_low_usd": 9128515,
+      "amount_high_usd": 9226475,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-cdca-navy-bid-rigging-wright-aragon-2026"
+    },
+    {
+      "id": "ca-edca-va-four-corners-health-luke-fraud-2026",
+      "title": "Four Corners Health LLC (Fresno) $7.0M VA Community Care Phantom-Billing (Deceased Veterans) & $2.5M Tax Evasion Guilty Plea (Cashmir Chinedu Luke)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "U.S. Department of Veterans Affairs (Veterans Community Care Program) & IRS",
+      "amount_display": "$9.50M ($7.0M VA phantom billing + $2.5M tax evasion)",
+      "amount_low_usd": 7000000,
+      "amount_high_usd": 9500000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-edca-va-four-corners-health-luke-fraud-2026"
+    },
+    {
+      "id": "ca-cdca-usps-letter-carrier-treasury-edd-theft-2025",
+      "title": "USPS Fairfax Letter Carrier $10M+ Stolen U.S. Treasury Checks & California EDD Debit Card Ring: Rashad Deon Stolden (66 Mos.) & Charlie Green",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "U.S. Postal Service (Bicentennial Post Office, Los Angeles) / U.S. Treasury / California EDD",
+      "amount_display": "$10.0M+ stolen checks ($1.63M restitution)",
+      "amount_low_usd": 1627291,
+      "amount_high_usd": 10000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-cdca-usps-letter-carrier-treasury-edd-theft-2025"
+    },
+    {
+      "id": "ca-ndca-oakland-snap-trafficking-hassan-jury-2022",
+      "title": "Oakland International Blvd. Convenience Store $1M+ USDA SNAP Trafficking Jury Conviction: Ali Mugalli Hassan (37 Mos.) & Mugalli Ahmed Hassan",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "U.S. Department of Agriculture (SNAP / CalFresh Retail Authorization)",
+      "amount_display": ">$1.0M SNAP loss (37 mos. prison, $15K fine)",
+      "amount_low_usd": 1000000,
+      "amount_high_usd": 1015000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-ndca-oakland-snap-trafficking-hassan-jury-2022"
+    },
+    {
+      "id": "ca-ndca-bay-area-fha-hud-55m-mortgage-ring-2024",
+      "title": "Bay Area $55M FHA/HUD-Insured Mortgage Fraud Ring: Tjoman Buditaslim (24 Mos.), Jose Martinez (14 Mos.) & Jose Tellez (12 Mos.) — $3.09M Restitution",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "U.S. Department of Housing and Urban Development (HUD / FHA) & FHFA",
+      "amount_display": "$3.09M restitution ($55M fraudulent loans; $486K FHA loss)",
+      "amount_low_usd": 3092187,
+      "amount_high_usd": 55000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-ndca-bay-area-fha-hud-55m-mortgage-ring-2024"
+    },
+    {
+      "id": "ca-cdca-ndca-sba-ppp-rrf-eidl-convictions-2024-2025",
+      "title": "Under-Reported California SBA Pandemic Relief Convictions (2024–2025): David Tai Leung ($3.36M RRF/PPP), Casie Hynes ($2.38M PPP/EIDL + $1.26M IRS Credits) & Cassie Will-Darnall ($2.83M Zero-Payroll PPP)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "U.S. Small Business Administration (PPP, EIDL & RRF) & IRS",
+      "amount_display": "$8.45M direct fraud ($5.74M restitution; 108 mos. prison)",
+      "amount_low_usd": 5735869,
+      "amount_high_usd": 12863578,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-cdca-ndca-sba-ppp-rrf-eidl-convictions-2024-2025"
+    },
+    {
+      "id": "ca-cdca-edca-edd-ui-fraud-convictions-2025-2026",
+      "title": "California EDD Unemployment Insurance Fraud Convictions (2025–2026): Taylor Family 6-Defendant Jury Ring ($1.11M Phantom Employers) & Roosevelt Gulley (54 Mos., $1.5M Attempted)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Employment Development Department (EDD) & U.S. Department of Labor",
+      "amount_display": "$1.68M+ stolen ($1.14M restitution; 237 mos. prison)",
+      "amount_low_usd": 1142759,
+      "amount_high_usd": 2606282,
+      "is_subset": true,
+      "url": "https://california.co-dex.io/cases?case=ca-cdca-edca-edd-ui-fraud-convictions-2025-2026"
+    },
+    {
+      "id": "cdph-office-of-aids-shell-company-invoice-kickback-ring",
+      "title": "CDPH Office of AIDS $2M+ Shell-Company Fictitious Invoice & Kickback Ring (U.S. v. Flores, Iwamoto & Gaide)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Department of Public Health (CDPH) — Office of AIDS",
+      "amount_display": "$2.0M+ (court-established fraud loss; >$2.0M restitution ordered for Flores, $481,200 for Iwamoto, $472,717 for Gaide)",
+      "amount_low_usd": 2000000,
+      "amount_high_usd": 2000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=cdph-office-of-aids-shell-company-invoice-kickback-ring"
+    },
+    {
+      "id": "edd-insider-bribery-and-repeat-offender-ui-fraud-convictions",
+      "title": "EDD Insider Bribery & Repeat-Offender UI Fraud Convictions: Regina Brice ($858K Inmate Collusion, 2025) & Gabriela Llerenas ($4.30M, 197 Debit Cards, 2022)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Employment Development Department (EDD)",
+      "amount_display": "$5.16M combined insider losses ($858,339 Brice inmate-bribery claims + $4,298,093 Llerenas repeat-offender claims; $621,124 cash forfeited)",
+      "amount_low_usd": 5156432,
+      "amount_high_usd": 5156432,
+      "is_subset": true,
+      "url": "https://california.co-dex.io/cases?case=edd-insider-bribery-and-repeat-offender-ui-fraud-convictions"
+    },
+    {
+      "id": "cdcr-correctional-officer-and-lieutenant-contraband-bribery-convictions",
+      "title": "CDCR Correctional Lieutenant & Officer Federal Contraband Bribery Convictions: Salinas Valley Lt. Matthew Madsen ($95K+, 2026) & Vacaville CMF Officer Stephen Crittenden ($45K+, 2024)",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Department of Corrections and Rehabilitation (CDCR)",
+      "amount_display": "$140K+ in proven federal bribes (>$95K / ~$100K Madsen at Salinas Valley + >$45K Crittenden at Vacaville CMF)",
+      "amount_low_usd": 140000,
+      "amount_high_usd": 145000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=cdcr-correctional-officer-and-lieutenant-contraband-bribery-convictions"
+    },
+    {
+      "id": "edd-ui-branch-unused-mobile-devices-csa-i2025-1",
+      "title": "EDD Unemployment Insurance Branch $4.62M Waste on 6,285 Unused Mobile Devices (CSA Whistleblower Report I2025-1, Case I2025-1099)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "improper_payments",
+      "agency": "California Employment Development Department (EDD) — Unemployment Insurance Branch",
+      "amount_display": "$4,623,352 verified floor (1 of 22 EDD Verizon accounts; 6,285 unused devices over 54 months)",
+      "amount_low_usd": 4623352,
+      "amount_high_usd": 4623352,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=edd-ui-branch-unused-mobile-devices-csa-i2025-1"
+    },
+    {
+      "id": "caltrans-forfeited-salary-advances-csa-i2021-1",
+      "title": "Caltrans HR $1.5M Forfeited Salary-Advance Overpayments & $5.05M Uncollected Balance (CSA Whistleblower Report I2021-1, Case I2019-2039)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "California Department of Transportation (Caltrans) — Division of Human Resources",
+      "amount_display": "$1.13M – $1.49M legally forfeited (95% CI, up to $1.5M; $5,054,468 total uncollected balance; CSA intervention prevented $2.9M forfeiture)",
+      "amount_low_usd": 1125135,
+      "amount_high_usd": 1493271,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=caltrans-forfeited-salary-advances-csa-i2021-1"
+    },
+    {
+      "id": "csa-i2024-1-dhcs-check-loss-and-state-hiring-fraud-ring",
+      "title": "CSA Report I2024-1 Substantiated Control & Hiring-Fraud Cluster: DHCS $874.7K Lost Refund Check, 20-Year Paid State Exam-Cheating Ring & CDTFA $92K Unsupported Travel",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "DHCS, Caltrans, CDPH, CAL FIRE, CalHR & CDTFA",
+      "amount_display": "$1,075,247 documented exposure ($874,707 DHCS lost LA County check recovered Nov 2024 + $108,540 Client B bad-faith CDPH pay + $92,000+ CDTFA unsupported travel)",
+      "amount_low_usd": 1075247,
+      "amount_high_usd": 1075247,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=csa-i2024-1-dhcs-check-loss-and-state-hiring-fraud-ring"
+    },
+    {
+      "id": "csa-i2025-1-i2026-1-payroll-leave-calcard-and-procurement-violations",
+      "title": "CSA Reports I2025-1 & I2026-1 (2025–Oct 2026): $1.06M+ Substantiated Procurement, Leave-Overpayment, Altered CAL-Card & SCO Self-Oversight Violations",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "improper_payments",
+      "agency": "Caltrans, DHCS, CARB, CAL FIRE, State Controller's Office (SCO), State Parks & CSAC",
+      "amount_display": "$1,056,446 substantiated ($885,000 across 9 cases in I2026-1 + $171,446 CARB post-depletion pay in I2025-1; excludes EDD $4.62M & CalVet $400.5K tracked separately)",
+      "amount_low_usd": 1056446,
+      "amount_high_usd": 1056446,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=csa-i2025-1-i2026-1-payroll-leave-calcard-and-procurement-violations"
+    },
+    {
+      "id": "ca-sf-dhr-workers-comp-ellicott-ghost-vendor-2019-2026",
+      "title": "San Francisco DHR Workers' Compensation Ghost-Vendor Embezzlement & Community Challenge Grant Kickbacks (Stanley Ellicott — $627,119 Stolen, 3 Years State Prison)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "City and County of San Francisco Department of Human Resources (Workers' Compensation Division) & Office of the City Administrator",
+      "amount_display": "$627,118.86 stolen ($627,118.86 frozen & returned)",
+      "amount_low_usd": 627119,
+      "amount_high_usd": 627119,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-sf-dhr-workers-comp-ellicott-ghost-vendor-2019-2026"
+    },
+    {
+      "id": "ca-oag-dmfea-inland-empire-hospice-canales-2013-2025",
+      "title": "Inland Empire Four-Hospice Medicare & Medi-Cal Kickback Fraud Ring (Ralph & Rochell Canales — $1.46M Restitution, $4.2M+ Alleged, 7 Yrs 4 Mos State Prison)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Department of Health Care Services (Medi-Cal) / CMS (Medicare) / CA DOJ DMFEA",
+      "amount_display": "$1,455,233 court-ordered restitution ($4.2M+ alleged at arrest)",
+      "amount_low_usd": 1455233,
+      "amount_high_usd": 4200000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-oag-dmfea-inland-empire-hospice-canales-2013-2025"
+    },
+    {
+      "id": "ca-slo-county-it-supervisor-hibble-pcard-pc424-2017-2026",
+      "title": "San Luis Obispo County IT Supervisor Credit-Card Misappropriation & Invoice Falsification (Norman Hibble — >$500K Estimated Theft, $377K Restitution, 6 Years State Prison & Pension Forfeiture)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "County of San Luis Obispo Information Technology Department",
+      "amount_display": ">$500,000 estimated theft ($377,040 court-ordered restitution + pension forfeiture)",
+      "amount_low_usd": 377040,
+      "amount_high_usd": 500000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-slo-county-it-supervisor-hibble-pcard-pc424-2017-2026"
+    },
+    {
+      "id": "ca-oag-calpers-najera-villanueva-retiree-theft-2017-2023",
+      "title": "CalPERS Senior Analyst Insider Theft of $689,465 From Elderly & Disabled State Retirees (Gloria Najera-Villanueva — 6 Years State Prison & Full Restitution)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Public Employees' Retirement System (CalPERS)",
+      "amount_display": "$689,465.36 stolen (full restitution ordered)",
+      "amount_low_usd": 689465,
+      "amount_high_usd": 689465,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-oag-calpers-najera-villanueva-retiree-theft-2017-2023"
+    },
+    {
+      "id": "ca-monterey-da-cckf-lolita-garcia-sarc-schools-2013-2020",
+      "title": "Central Coast Kids & Families Nonprofit Executive Embezzlement & Public-Agency Overbilling of San Andreas Regional Center & 5 School Districts (Lolita Garcia — $675,646 Stolen, 4 Years State Prison)",
+      "era": "2010–2017",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "San Andreas Regional Center (DDS-funded), Monterey County Office of Education & 5 Monterey County School Districts",
+      "amount_display": "$675,646 embezzled ($192,823 direct SARC & school-district overbilling)",
+      "amount_low_usd": 192823,
+      "amount_high_usd": 675646,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-monterey-da-cckf-lolita-garcia-sarc-schools-2013-2020"
+    },
+    {
+      "id": "ca-sd-da-chula-vista-andrea-cardenas-ppp-edd-2020-2024",
+      "title": "Former Chula Vista City Councilmember Felony Grand Theft of COVID-19 PPP & California EDD Funds (Andrea Cardenas — $205,135 Restitution)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "City of Chula Vista / California Employment Development Department (EDD) / U.S. Small Business Administration (SBA)",
+      "amount_display": "$205,135 stolen ($176,227 SBA PPP + $28,908 CA EDD; full restitution ordered)",
+      "amount_low_usd": 205135,
+      "amount_high_usd": 205135,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-sd-da-chula-vista-andrea-cardenas-ppp-edd-2020-2024"
+    },
+    {
+      "id": "ca-oag-caltrans-ada-bribery-alex-morales-2010-2021",
+      "title": "Caltrans ADA Coordinator Five-Year Contract Bribery Conviction & CalPERS Pension Forfeiture (Alex Morales III — Cash Bribes $1.9K–$12K & Ford Expedition)",
+      "era": "2010–2017",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "California Department of Transportation (Caltrans)",
+      "amount_display": "Cash bribes ($1,875–$12,000 each) + new Ford Expedition; $500/mo restitution & 4.4-yr CalPERS pension forfeiture",
+      "amount_low_usd": 12000,
+      "amount_high_usd": 100000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-oag-caltrans-ada-bribery-alex-morales-2010-2021"
+    },
+    {
+      "id": "ca-contracosta-confire-battalion-chief-manzo-payroll-2014-2024",
+      "title": "Contra Costa County Fire Protection District Battalion Chief Five-Year Timekeeping & PTO Embezzlement (Louis Manzo Jr. — >$46,000 Stolen & Pension Forfeiture)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "confirmed_fraud",
+      "agency": "Contra Costa County Fire Protection District (ConFire)",
+      "amount_display": ">$46,000 in fraudulent salary payments (full restitution + Gov. Code § 7522.72 pension forfeiture)",
+      "amount_low_usd": 46000,
+      "amount_high_usd": 46000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-contracosta-confire-battalion-chief-manzo-payroll-2014-2024"
+    },
+    {
+      "id": "ca-fppc-ben-meng-calpers-blackstone-conflict-2024",
+      "title": "Former CalPERS CIO Yu 'Ben' Meng Admitted Conflict of Interest on $2.25B Blackstone Private-Equity Commitments vs. $10,000 Statutory-Max FPPC Fine (FPPC No. 20/629, Nov. 2024)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "legal_political",
+      "agency": "California Public Employees' Retirement System (CalPERS) / Fair Political Practices Commission (FPPC)",
+      "amount_display": "$10,000 FPPC Civil Fine (Statutory Max) on $2.25B Conflicted CalPERS Blackstone Commitments",
+      "amount_low_usd": 10000,
+      "amount_high_usd": 2250000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-fppc-ben-meng-calpers-blackstone-conflict-2024"
+    },
+    {
+      "id": "ca-fppc-prov39-john-kruger-recall-laundering-2026",
+      "title": "Prov 3:9, LLC & John Kruger Admitted $500,000 Shell-LLC Campaign Money Laundering Into 2021 Recall Committee vs. $15,000 Statutory-Max FPPC Fine (FPPC No. 21/040, Jan. 2026)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "California Fair Political Practices Commission (FPPC)",
+      "amount_display": "$15,000 FPPC Civil Fine (Statutory Max, 3.0%) on $500,000 Laundered Contribution",
+      "amount_low_usd": 15000,
+      "amount_high_usd": 500000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-fppc-prov39-john-kruger-recall-laundering-2026"
+    },
+    {
+      "id": "ca-fppc-ogulnick-santa-ana-developer-laundering-2025",
+      "title": "Orange County Developer Ryan Ogulnick, Development LLCs & Campaign Counsel Beverly Grossman Palmer: $320,000 Laundered Santa Ana Election PAC & $87,000 FPPC Fine (FPPC No. 18/1194, Feb. 2025)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "California Fair Political Practices Commission (FPPC)",
+      "amount_display": "$87,000 FPPC Civil Fine on $320,000 Laundered Contributions ($388,342 PAC Ad Spend)",
+      "amount_low_usd": 87000,
+      "amount_high_usd": 388342,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-fppc-ogulnick-santa-ana-developer-laundering-2025"
+    },
+    {
+      "id": "ca-fppc-lacfd-public-funds-campaign-wave-2025-2026",
+      "title": "Los Angeles County Fire Department ($85K Fine on $1.47M Measure FD Campaign) & 2025–2026 California Local-Agency Illegal Public-Funds Campaign Wave ($1.62M Spend Across 6 Stipulations)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "LA County Fire Department, Cathedral City, Nevada County, Fresno County Transportation Authority, San Benito County & City of Hanford (FPPC Enforcement)",
+      "amount_display": "$211,000 in FPPC Civil Fines on $1.62M Illegal Taxpayer-Funded Ballot Campaigns (6 Agencies)",
+      "amount_low_usd": 211000,
+      "amount_high_usd": 1623807,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-fppc-lacfd-public-funds-campaign-wave-2025-2026"
+    },
+    {
+      "id": "ca-fppc-sonoma-cloverdale-bagby-and-calfire-anderson-1090-2024-2026",
+      "title": "Gov. Code § 1090 Public-Contract Self-Dealing Stipulations: Sonoma Clean Power/Cloverdale Official Melanie Bagby ($144.9K Contracts, $9K Fine) & CAL FIRE Battalion Chief Anthony Anderson ($36.2K POs, $10K Fine)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "Sonoma Clean Power / City of Cloverdale & CAL FIRE Santa Clara Unit (FPPC Enforcement)",
+      "amount_display": "$19,000 Combined FPPC Fines on $181,101 in Admitted § 1090 Conflicted Public Contracts",
+      "amount_low_usd": 19000,
+      "amount_high_usd": 181101,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-fppc-sonoma-cloverdale-bagby-and-calfire-anderson-1090-2024-2026"
+    },
+    {
+      "id": "ca-fppc-education-officials-self-dealing-littrell-jaramillo-2024-2026",
+      "title": "County Office of Education Self-Dealing Stipulations: San Mateo Deputy Supt. Jeneé Littrell (ESSER III Plan / Camp LEAD, $8K Fine) & Imperial COE Analyst Armando Jaramillo ($39.9K Pixabytes Contracts, $15K Fine)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "San Mateo County Office of Education (SMCOE) & Imperial County Office of Education (ICOE) (FPPC Enforcement)",
+      "amount_display": "$23,000 Combined FPPC Fines on $57,053 Self-Directed Education Allocations/Contracts ($1.32M ESSER Plan)",
+      "amount_low_usd": 23000,
+      "amount_high_usd": 57053,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-fppc-education-officials-self-dealing-littrell-jaramillo-2024-2026"
+    },
+    {
+      "id": "ca-fppc-revolving-door-and-straw-donor-jimenez-north-star-treisman-2024-2026",
+      "title": "Revolving-Door & Straw-Donor Stipulations: LA County DPSS Director Antonia Jimenez ($650K Accenture Pitch, $3K Fine), North Star Alliances ($6.3K Cash-Reimbursed Straw Ring, $22.5K Fine) & Douglas Treisman ($30K Loan Laundering, $4.5K Fine)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "LA County Department of Public Social Services & California Fair Political Practices Commission (FPPC)",
+      "amount_display": "$30,000 Combined FPPC Fines on $686,300 Conflicted Pitch Proposal & Laundered Contributions",
+      "amount_low_usd": 30000,
+      "amount_high_usd": 686300,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=ca-fppc-revolving-door-and-straw-donor-jimenez-north-star-treisman-2024-2026"
     }
   ],
   "corruption_cases_index": [
@@ -3020,6 +3410,222 @@
       "status_bucket": "Convicted / Sentenced",
       "amount_display": "$25M total 23-yr federal water theft estimate ($1.5M–$3.5M plea stipulation; ~$8.47M district settlements; $900K+ unreported private water-sale income)",
       "url": "https://california.co-dex.io/politics?corruption=CA-CORR-SD-01"
+    },
+    {
+      "id": "CA-CORR-W12-DOJ-01",
+      "name": "James Soriano, Philip Flores, Russell Thurston & Cambridge International Systems, Inc. (NIWC Pacific San Diego Navy & SBA 8(a) Bribery Ring)",
+      "party": "Nonpartisan / Federal Civilian Procurement Official & Defense Contractors",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$4.15M fines/forfeitures ($132M+ tainted Navy task orders)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-DOJ-01"
+    },
+    {
+      "id": "CA-CORR-W12-DOJ-02",
+      "name": "Cory Taylor Wright & Navy Insider Aragon (U.S. Navy $9.13M Bid-Rigging & Public-Official Bribery Scheme)",
+      "party": "Nonpartisan / Federal Defense Contractor & Navy Public Official",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$9.13M Navy loss ($9.23M combined restitution)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-DOJ-02"
+    },
+    {
+      "id": "CA-CORR-W12-DOJ-03",
+      "name": "Cashmir Chinedu Luke (Four Corners Health LLC — $7.0M VA Phantom Billing & $2.5M Tax Evasion)",
+      "party": "Nonpartisan / Private Federal Healthcare Contractor",
+      "era": "2018–2026",
+      "status_bucket": "Guilty Plea",
+      "amount_display": "$9.50M ($7.0M VA fraud + $2.5M tax evasion)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-DOJ-03"
+    },
+    {
+      "id": "CA-CORR-W12-DOJ-04",
+      "name": "Rashad Deon Stolden & Charlie Green (USPS Fairfax Letter Carrier $10M+ Stolen Treasury Checks & EDD Cards)",
+      "party": "Nonpartisan / Federal Postal Employees",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$10.0M+ stolen checks ($1.63M restitution)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-DOJ-04"
+    },
+    {
+      "id": "CA-CORR-W12-DOJ-05",
+      "name": "Ali Mugalli Hassan & Mugalli Ahmed Hassan (Oakland International Blvd. $1M+ SNAP Trafficking Ring)",
+      "party": "Nonpartisan / USDA-Authorized Retail Vendor",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": ">$1.0M SNAP loss (37 mos. prison)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-DOJ-05"
+    },
+    {
+      "id": "CA-CORR-W12-DOJ-06",
+      "name": "Tjoman Buditaslim, Jose De Jesus Martinez, Jose Alfonso Tellez & Travis Holasek (Bay Area $55M FHA/HUD Mortgage Fraud Ring)",
+      "party": "Nonpartisan / Private Real Estate & Mortgage Professionals",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$3.09M restitution ($55M loans; $486K FHA loss)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-DOJ-06"
+    },
+    {
+      "id": "CA-CORR-W12-CSA-01",
+      "name": "Schenelle M. Flores, Christine M. Iwamoto & Yvonne Gaide (CDPH Office of AIDS $2M+ Fraud Ring)",
+      "party": "Nonpartisan / Civil Service State Employees",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$2.0M+ diverted Office of AIDS funds ($450K Iwamoto shell-company invoices; >$70K personal kickbacks to Gaide)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-CSA-01"
+    },
+    {
+      "id": "CA-CORR-W12-CSA-02",
+      "name": "Regina Brice & Gabriela Llerenas (EDD Insider Bribery & Repeat-Offender UI Fraud Convictions)",
+      "party": "Nonpartisan / Civil Service State Employees",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$5.16M combined ($858,339 Brice inmate-bribery UI claims + $4,298,093 Llerenas repeat-offender UI claims)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-CSA-02"
+    },
+    {
+      "id": "CA-CORR-W12-CSA-03",
+      "name": "Matthew L. Madsen & Stephen Joseph Crittenden (CDCR Prison Contraband Bribery Convictions)",
+      "party": "Nonpartisan / Sworn State Correctional Personnel",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$140K+ in inmate bribes (>$95K / ~$100K Madsen + >$45K Crittenden)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-CSA-03"
+    },
+    {
+      "id": "CA-CORR-W12-OAG-01",
+      "name": "Stanley Ellicott (SF DHR Workers' Compensation Division)",
+      "party": "Nonpartisan / Appointed Civil Servant",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$627,118.86 stolen from SF Workers' Comp Fund (100% frozen & returned)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-OAG-01"
+    },
+    {
+      "id": "CA-CORR-W12-OAG-02",
+      "name": "Ralph Canales & Rochell Canales (Inland Empire Hospice Ring)",
+      "party": "Private Healthcare Operators",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$1,455,233 court-ordered restitution ($4.2M+ alleged Medicare/Medi-Cal billing)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-OAG-02"
+    },
+    {
+      "id": "CA-CORR-W12-OAG-03",
+      "name": "Norman Hibble (San Luis Obispo County IT Department)",
+      "party": "Nonpartisan / Appointed Civil Servant",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": ">$500,000 estimated theft ($377,040 restitution ordered + pension forfeiture)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-OAG-03"
+    },
+    {
+      "id": "CA-CORR-W12-OAG-04",
+      "name": "Gloria Najera-Villanueva (CalPERS)",
+      "party": "Nonpartisan / State Civil Servant",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$689,465.36 stolen from 10 elderly/disabled CalPERS retirees (full restitution ordered)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-OAG-04"
+    },
+    {
+      "id": "CA-CORR-W12-OAG-05",
+      "name": "Lolita Garcia (Central Coast Kids & Families)",
+      "party": "Nonprofit Executive",
+      "era": "2010–2017",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$675,646 embezzled ($192,823 phantom-hours overbilling of SARC & 5 school districts/MCOE)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-OAG-05"
+    },
+    {
+      "id": "CA-CORR-W12-OAG-06",
+      "name": "Andrea Cardenas (Former Chula Vista City Councilmember)",
+      "party": "Democratic",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "$205,135 stolen ($176,227 SBA PPP + $28,908 CA EDD; full restitution ordered)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-OAG-06"
+    },
+    {
+      "id": "CA-CORR-W12-OAG-07",
+      "name": "Alex Morales III (Caltrans ADA Coordinator)",
+      "party": "Nonpartisan / State Civil Servant",
+      "era": "2010–2017",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": "Cash bribes ($1,875–$12,000 each) + Ford Expedition; $500/mo restitution & 4.4-yr CalPERS forfeiture",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-OAG-07"
+    },
+    {
+      "id": "CA-CORR-W12-OAG-08",
+      "name": "Louis Manzo Jr. (Contra Costa County Fire Protection District)",
+      "party": "Nonpartisan / Special District Official",
+      "era": "2018–2026",
+      "status_bucket": "Convicted / Sentenced",
+      "amount_display": ">$46,000 fraudulent salary payments (full restitution + Gov. Code § 7522.72 pension forfeiture)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-CORR-W12-OAG-08"
+    },
+    {
+      "id": "CA-FPPC-02",
+      "name": "Yu 'Ben' Meng (Former Chief Investment Officer, CalPERS — FPPC No. 20/629)",
+      "party": "Nonpartisan / Appointed State Pension Executive",
+      "era": "2018–2026",
+      "status_bucket": "FPPC Civil Fine",
+      "amount_display": "$10,000 FPPC Civil Fine (0.00044%) on $2.25B Conflicted CalPERS Blackstone Commitments",
+      "url": "https://california.co-dex.io/politics?corruption=CA-FPPC-02"
+    },
+    {
+      "id": "CA-FPPC-03",
+      "name": "John Kruger & Prov 3:9, LLC (2021 Recall Campaign Money Laundering — FPPC No. 21/040)",
+      "party": "Private Donor / Shell LLC",
+      "era": "2018–2026",
+      "status_bucket": "FPPC Civil Fine",
+      "amount_display": "$15,000 FPPC Civil Fine (3.00% Statutory Max) on $500,000 Laundered Recall Contribution",
+      "url": "https://california.co-dex.io/politics?corruption=CA-FPPC-03"
+    },
+    {
+      "id": "CA-FPPC-04",
+      "name": "Ryan Ogulnick, AC 2525 Main LLC, RHW Holdings LLC & Beverly Grossman Palmer (Santa Ana PAC Laundering — FPPC No. 18/1194)",
+      "party": "Private Developers / Campaign Attorney",
+      "era": "2018–2026",
+      "status_bucket": "FPPC Civil Fine",
+      "amount_display": "$87,000 FPPC Civil Fine ($15K on 3 Laundering Counts = 4.69%; $50K on Ad Disclosure) on $320,000 Laundered",
+      "url": "https://california.co-dex.io/politics?corruption=CA-FPPC-04"
+    },
+    {
+      "id": "CA-FPPC-05",
+      "name": "Los Angeles County Fire Department (LACFD — Illegal $1.47M Measure FD Public-Funds Campaign, FPPC No. 21/292)",
+      "party": "Public Agency (Los Angeles County)",
+      "era": "2018–2026",
+      "status_bucket": "FPPC Civil Fine",
+      "amount_display": "$85,000 FPPC Civil Fine (5.79%) on $1,467,527 Illegal Taxpayer-Funded Measure FD Campaign",
+      "url": "https://california.co-dex.io/politics?corruption=CA-FPPC-05"
+    },
+    {
+      "id": "CA-FPPC-06",
+      "name": "Melanie Bagby (Former Cloverdale Councilmember / Sonoma Clean Power Board) & Anthony W. Anderson (Former CAL FIRE Battalion Chief — § 1090 Stipulations)",
+      "party": "Local Elected Official / State Agency Manager",
+      "era": "2018–2026",
+      "status_bucket": "FPPC Civil Fine",
+      "amount_display": "$19,000 Combined FPPC Fines ($9K Bagby + $10K Anderson) on $181,101 in § 1090 Conflicted Contracts",
+      "url": "https://california.co-dex.io/politics?corruption=CA-FPPC-06"
+    },
+    {
+      "id": "CA-FPPC-07",
+      "name": "Jeneé Littrell (Former SMCOE Deputy Supt.) & Armando Jaramillo (Former ICOE Analyst — County Office of Education Self-Dealing)",
+      "party": "Nonpartisan / Public Education Officials",
+      "era": "2018–2026",
+      "status_bucket": "FPPC Civil Fine",
+      "amount_display": "$23,000 Combined FPPC Fines ($8K Littrell + $15K Jaramillo) on $57,053 Self-Directed Vendor Funds",
+      "url": "https://california.co-dex.io/politics?corruption=CA-FPPC-07"
+    },
+    {
+      "id": "CA-FPPC-08",
+      "name": "Antonia Jimenez (Former LA County DPSS Director — Accenture Pitch § 87407) & North Star Alliances / Ernesto Morales (§ 84301 Straw-Donor Ring)",
+      "party": "Appointed County Executive / Private Political Consultants",
+      "era": "2018–2026",
+      "status_bucket": "FPPC Civil Fine",
+      "amount_display": "$25,500 Combined FPPC Fines ($3K Jimenez on $650K Accenture Pitch = 0.46%; $22.5K North Star on $6.3K Straw Ring = 357.1%)",
+      "url": "https://california.co-dex.io/politics?corruption=CA-FPPC-08"
     }
   ]
 }
