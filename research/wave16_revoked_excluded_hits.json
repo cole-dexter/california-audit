@@ -1,0 +1,476 @@
+{
+  "meta": {
+    "wave": "wave16",
+    "hunter": "revoked-excluded-16",
+    "mission": "Programmatic cross-match of live federal/state sanction & revocation registries (IRS Auto-Revocation List, CA OAG Registry of Charities 'May Not Operate or Solicit' List, HHS OIG LEIE) against active California public-funds recipients (2022-2026 USASpending.gov & county/state contracts)",
+    "generated_at": "2026-12-25T00:15:00Z",
+    "sources_downloaded_and_crossmatched": [
+      {
+        "name": "IRS Auto-Revocation of Tax-Exempt Status List",
+        "url": "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+        "snapshot_date": "2026-12-08",
+        "ca_records_scanned": 140460,
+        "ca_2019_2026_unreinstated": 40765
+      },
+      {
+        "name": "IRS Exempt Organizations Business Master File (EO BMF) - California",
+        "url": "https://www.irs.gov/pub/irs-soi/eo_ca.csv",
+        "purpose": "Verified current active tax-exempt status and exact prospective ruling/reinstatement dates"
+      },
+      {
+        "name": "California Attorney General Registry of Charities and Fundraisers - May Not Operate or Solicit List",
+        "url": "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+        "authority": "Cal. Code Regs., tit. 11, § 312",
+        "records_scanned": 49637,
+        "breakdown": {
+          "Revoked": 32533,
+          "Delinquent": 12738,
+          "Suspended": 3459
+        }
+      },
+      {
+        "name": "HHS OIG List of Excluded Individuals/Entities (LEIE)",
+        "url": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+        "ca_active_exclusions_scanned": {
+          "individuals": 9437,
+          "businesses": 417,
+          "unique_npis_excluded_before_2024": 862
+        },
+        "crossmatch_summary": "Cross-matched all 862 CA LEIE NPIs (excluded < 2024-01-01, unreinstated) via exact NPI against CMS Data API for 2023-2024 Medicare Part B Physician, 2024 Part D Prescribers, and 2024 DMEPOS Suppliers & Referring Providers (0 post-exclusion billing hits); cross-matched all 417 CA active LEIE businesses against USASpending 2022-2026 grants & contracts (0 hits)."
+      },
+      {
+        "name": "USASpending.gov API v2",
+        "url": "https://api.usaspending.gov/api/v2/search/spending_by_category/recipient/",
+        "scope": "Top 1,400 California nonprofit federal grant recipients (>= $500K obligated, 2022-2026), verified at individual FAIN and transaction action_date level via /api/v2/search/spending_by_award/ and /api/v2/transactions/"
+      }
+    ],
+    "deduplication_check": "Verified 0 overlap with all 63 existing EINs and 282 cases in src/data/audit-dataset.json.",
+    "defamation_and_legal_discipline_note": "All findings below strictly distinguish statutory IRS auto-revocation (IRC § 6033(j), triggered by three consecutive years of non-filing Form 990/990-EZ/990-N) and California Attorney General Registry of Charities delinquency/suspension (Cal. Code Regs., tit. 11, § 312) from criminal fraud. No allegation of criminal conduct is made."
+  },
+  "hits": [
+    {
+      "id": "w16-revoked-01",
+      "entity_name": "Del Norte Fire Safe Council",
+      "location": "Crescent City, CA (Del Norte County)",
+      "identifiers": {
+        "ein": "94-3413884",
+        "uei": "G1Z3MUPYHJF8",
+        "ca_oag_reg_number": "CT0247756",
+        "ca_sos_entity_number": "3795464",
+        "usaspending_address": "255 W WASHINGTON BLVD, CRESCENT CITY, CA",
+        "irs_revocation_address": "PO BOX 1135, CRESCENT CITY, CA 95531-1135"
+      },
+      "sanction_status": {
+        "irs_auto_revocation": {
+          "status": "REVOKED — NOT REINSTATED",
+          "exemption_type": "501(c)(3) (Code 03)",
+          "revocation_date": "2025-05-15",
+          "posting_date": "2025-08-12",
+          "reinstatement_date": null,
+          "present_in_current_irs_eo_bmf": false,
+          "last_990_on_propublica": "TY2021 Form 990-EZ ($58,900 revenue, $35,000 total assets)"
+        },
+        "ca_oag_registry": {
+          "status": "Delinquent (May Not Operate or Solicit for Charitable Purposes)",
+          "registration_number": "CT0247756",
+          "current_issuance_date": "2017-03-02",
+          "years_delinquent_at_award": 7.2
+        }
+      },
+      "public_funds_verified": {
+        "total_obligated_2022_2026": 3085090.0,
+        "total_outlaid": 1105347.31,
+        "awards": [
+          {
+            "fain": "23DG11052012192",
+            "agency": "Department of Agriculture / Forest Service",
+            "description": "WILDFIRE RESILIENCY PROGRAM FOR UNDERSERVED COMMUNITIES",
+            "obligated_amount": 3085090.0,
+            "total_outlays": 1105347.31,
+            "action_date": "2024-05-03",
+            "period_of_performance": "2024-05-03 to 2029-01-01"
+          }
+        ]
+      },
+      "summary": "Dual federal-state compliance failure: Del Norte Fire Safe Council (EIN 94-3413884) was already listed as Delinquent on the California Attorney General's 'May Not Operate or Solicit' list (CT0247756, issuance date 2017-03-02) for over seven years when USDA Forest Service obligated a $3,085,090.00 wildfire resiliency grant (FAIN 23DG11052012192) on May 3, 2024 — more than 52x the $58.9K annual revenue reported on its last Form 990-EZ (TY2021). One year into the active five-year grant (with $1,105,347.31 outlaid), the IRS auto-revoked its 501(c)(3) tax-exempt status effective May 15, 2025 (posted August 12, 2025); as of December 2026 it remains unreinstated and absent from the IRS EO BMF.",
+      "novelty_verification": {
+        "in_audit_dataset": false,
+        "google_searches_run": [
+          "\"Del Norte Fire Safe Council\" revoked OR delinquent OR \"94-3413884\" OR \"tax-exempt\"",
+          "\"Del Norte Fire Safe Council\" \"CAL FIRE\" OR \"3,085,090\" OR \"Forest Service\" grant"
+        ],
+        "prior_media_reporting_found": false
+      },
+      "provenance_urls": [
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+        "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+        "https://projects.propublica.org/nonprofits/organizations/943413884",
+        "https://www.usaspending.gov/search"
+      ]
+    },
+    {
+      "id": "w16-revoked-02",
+      "entity_name": "California Agricultural Export Council, Inc.",
+      "location": "Madera, CA (Madera County)",
+      "identifiers": {
+        "ein": "33-0670066",
+        "uei": "F9BBVRRDGJN1",
+        "usaspending_address": "405 N I ST STE B, MADERA, CA",
+        "irs_revocation_address": "1925 HOWARD RD STE E, MADERA, CA 93637-5164"
+      },
+      "sanction_status": {
+        "irs_auto_revocation": {
+          "status": "REVOKED — NOT REINSTATED",
+          "exemption_type": "501(c)(6) (Code 06)",
+          "revocation_date": "2024-11-15",
+          "posting_date": "2025-03-10",
+          "reinstatement_date": null,
+          "present_in_current_irs_eo_bmf": false
+        }
+      },
+      "public_funds_verified": {
+        "total_obligated_2022_2026": 2050000.0,
+        "post_revocation_new_obligations": 1050000.0,
+        "total_outlaid": 579012.45,
+        "awards": [
+          {
+            "fain": "RAPP-2024-CAEC",
+            "agency": "Department of Agriculture / Foreign Agricultural Service",
+            "description": "Market development activities to foster expanded exports and market diversification",
+            "obligated_amount": 1000000.0,
+            "total_outlays": 496992.47,
+            "action_date": "2024-05-29",
+            "period_of_performance": "2024-06-01 to 2029-09-30",
+            "awarded_after_revocation": false
+          },
+          {
+            "fain": "RAPP-2025-CAEC",
+            "agency": "Department of Agriculture / Foreign Agricultural Service",
+            "description": "Market development activities to foster expanded exports and market diversification",
+            "obligated_amount": 500000.0,
+            "total_outlays": 82019.98,
+            "action_date": "2024-12-30",
+            "period_of_performance": "2024-12-30 to 2030-09-30",
+            "awarded_after_revocation": true,
+            "days_after_revocation": 45
+          },
+          {
+            "fain": "AFTPP-2026-CAEC",
+            "agency": "Department of Agriculture / Foreign Agricultural Service",
+            "description": "America First Trade Promotion Program — commercial export market development",
+            "obligated_amount": 550000.0,
+            "total_outlays": 0.0,
+            "action_date": "2026-04-22",
+            "period_of_performance": "2026-04-22 to 2028-09-30",
+            "awarded_after_revocation": true,
+            "months_after_revocation": 17,
+            "months_after_public_irs_posting": 13
+          }
+        ]
+      },
+      "summary": "USDA Foreign Agricultural Service obligated $1,050,000 in two brand-new federal trade-promotion grants to California Agricultural Export Council, Inc. (EIN 33-0670066, Madera, CA) AFTER its 501(c)(6) federal tax-exempt status was auto-revoked effective November 15, 2024 (publicly posted March 10, 2025; still unreinstated and absent from the IRS EO BMF as of December 2026): $500,000 on December 30, 2024 (RAPP-2025-CAEC) and $550,000 on April 22, 2026 (AFTPP-2026-CAEC, 13 months after IRS public posting). USDA FAS publicly touted the April 2026 award as funding '55 nonprofit groups and cooperatives' and selected the revoked entity for its November 2026 Agribusiness Trade Mission to Vietnam.",
+      "novelty_verification": {
+        "in_audit_dataset": false,
+        "google_searches_run": [
+          "\"California Agricultural Export Council\" revoked OR \"33-0670066\" OR \"tax-exempt\" OR USDA"
+        ],
+        "prior_media_reporting_found": false
+      },
+      "provenance_urls": [
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+        "https://projects.propublica.org/nonprofits/organizations/330670066",
+        "https://www.fas.usda.gov/newsroom/usda-announces-delegation-agribusiness-trade-mission-vietnam",
+        "https://www.aginfo.net/report/65312/California-Ag-Today/Export-Boost-for-California-Agriculture"
+      ]
+    },
+    {
+      "id": "w16-revoked-03",
+      "entity_name": "Inter-Tribal Council of California, Inc.",
+      "location": "Roseville / Sacramento, CA (Placer / Sacramento County)",
+      "identifiers": {
+        "ein": "94-1678296",
+        "uei": "KL9LJKZDGM46",
+        "usaspending_address": "1624 SANTA CLARA DR STE 145, ROSEVILLE, CA",
+        "irs_eo_bmf_address": "1624 SANTA CLARA DR STE 145, ROSEVILLE, CA",
+        "irs_revocation_address": "3425 ARDEN WAY, SACRAMENTO, CA 95825-2018"
+      },
+      "sanction_status": {
+        "irs_auto_revocation": {
+          "status": "REVOKED FOR 29 MONTHS (NON-RETROACTIVE PROSPECTIVE REINSTATEMENT JAN 2025)",
+          "exemption_type": "501(c)(3) (Code 03)",
+          "revocation_date": "2022-08-15",
+          "posting_date": "2022-11-15",
+          "reinstatement_date_in_revocation_list": null,
+          "prospective_reinstatement_ruling_date": "2025-01 (EO BMF RULING=202501)",
+          "unexempt_gap_months": 29
+        },
+        "fac_single_audit_corroboration": "Federal Audit Clearinghouse Single Audits for FY2021 ($1.6M spent), FY2022 ($2.7M spent), FY2023 ($5.6M spent), and FY2024 ($6.0M spent) reported 6-7 findings every year, material weaknesses in financial controls all four years, and questioned costs in FY2023 and FY2024."
+      },
+      "public_funds_verified": {
+        "total_obligated_during_29mo_revoked_window_top5_awards": 5667575.0,
+        "usaspending_net_2022_2026_total": 5608240.0,
+        "awards_obligated_during_revocation_window": [
+          {
+            "fain": "22QACAFVPS",
+            "agency": "HHS / Administration for Children and Families",
+            "description": "FVPS-2022",
+            "obligated_amount": 1609608.0,
+            "total_outlays": 1609608.0,
+            "obligation_dates_during_revocation": ["2022-09-29 ($1,609,608.00)"]
+          },
+          {
+            "fain": "23QACACCDD",
+            "agency": "HHS / Administration for Children and Families",
+            "description": "CCDD-2023",
+            "obligated_amount": 937409.0,
+            "total_outlays": 937409.0,
+            "obligation_dates_during_revocation": ["2022-10-28 ($385,453.00)", "2023-02-10 ($408,406.00)", "2023-07-20 ($143,550.00)"]
+          },
+          {
+            "fain": "23QACAFVPS",
+            "agency": "HHS / Administration for Children and Families",
+            "description": "FVPS-2023",
+            "obligated_amount": 1277283.0,
+            "total_outlays": 1277283.0,
+            "obligation_dates_during_revocation": ["2023-09-19 ($663,309.00)", "2023-09-20 ($613,974.00)"]
+          },
+          {
+            "fain": "24QACACCDD",
+            "agency": "HHS / Administration for Children and Families",
+            "description": "CCDD-2024",
+            "obligated_amount": 995122.0,
+            "total_outlays": 995122.0,
+            "obligation_dates_during_revocation": ["2023-10-13 ($798,799.00)", "2024-04-16 ($49,354.00)", "2024-07-05 ($146,969.00)"]
+          },
+          {
+            "fain": "25QACACCDD",
+            "agency": "HHS / Administration for Children and Families",
+            "description": "CCDD-2025 - Child Care and Development Block Grant Discretionary",
+            "obligated_amount_during_revocation": 848153.0,
+            "total_award_amount": 995122.0,
+            "total_outlays": 682000.0,
+            "obligation_dates_during_revocation": ["2024-10-17 ($848,153.00)"]
+          }
+        ]
+      },
+      "summary": "Inter-Tribal Council of California, Inc. (EIN 94-1678296, UEI KL9LJKZDGM46, exact address match 1624 Santa Clara Dr Ste 145, Roseville, CA) lost its 501(c)(3) tax-exempt status via IRS auto-revocation effective August 15, 2022 (publicly posted November 15, 2022) and did not receive prospective reinstatement until January 2025 (EO BMF Ruling=202501, non-retroactive — a 29-month unexempt gap). Throughout that 29-month revoked period — while four consecutive Single Audits (FY2021-FY2024) documented 6-7 findings annually, material weaknesses in financial controls, and questioned costs — HHS Administration for Children and Families obligated $5,667,575.00 across five prime awards (22QACAFVPS, 23QACACCDD, 23QACAFVPS, 24QACACCDD, 25QACACCDD).",
+      "novelty_verification": {
+        "in_audit_dataset": false,
+        "google_searches_run": [
+          "\"Inter-Tribal Council of California\" revoked OR \"94-1678296\" OR \"tax-exempt\"",
+          "\"Inter-Tribal Council of California\" \"material weakness\" OR \"questioned costs\" OR \"audit\""
+        ],
+        "prior_media_reporting_found": false
+      },
+      "provenance_urls": [
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+        "https://www.irs.gov/pub/irs-soi/eo_ca.csv",
+        "https://projects.propublica.org/nonprofits/organizations/941678296",
+        "https://philanthropy.org/990/report/941678296/inter-tribal-council-of-california-inc"
+      ]
+    },
+    {
+      "id": "w16-revoked-04",
+      "entity_name": "OCT Water Quality Academy",
+      "location": "Sacramento / North Highlands, CA (Sacramento County)",
+      "identifiers": {
+        "ein": "20-8547253",
+        "uei": "DTW2Y1KU46F3",
+        "ca_oag_reg_number": "CT0231364",
+        "ca_sos_entity_number": "2970729",
+        "usaspending_address": "8801 FOLSOM BLVD STE 220, SACRAMENTO, CA",
+        "irs_eo_bmf_address": "8801 FOLSOM BLVD STE 220, SACRAMENTO, CA"
+      },
+      "sanction_status": {
+        "ca_oag_registry": {
+          "status": "Delinquent (May Not Operate or Solicit for Charitable Purposes)",
+          "registration_number": "CT0231364",
+          "current_issuance_date": "2016-02-26",
+          "years_delinquent": 10.8
+        },
+        "irs_eo_bmf": {
+          "status": "Active 501(c)(3) (Ruling=200903, TaxPeriod=202602, Revenue=$704,127)"
+        }
+      },
+      "public_funds_verified": {
+        "total_obligated_2022_2026": 1690764.29,
+        "award_count_2022_2026": 13,
+        "recent_awards_2024_2026": [
+          {
+            "fain": "CLSS00000119728",
+            "agency": "USDA / Rural Utilities Service",
+            "obligated_amount": 259000.0,
+            "action_date": "2026-08-28",
+            "period_of_performance": "2026-08-28 to 2028-08-28"
+          },
+          {
+            "fain": "CLSS00000119729",
+            "agency": "USDA / Rural Utilities Service",
+            "obligated_amount": 193000.0,
+            "action_date": "2026-08-28",
+            "period_of_performance": "2026-08-28 to 2028-08-28"
+          },
+          {
+            "fain": "CLSS00000117508",
+            "agency": "USDA / Rural Utilities Service",
+            "obligated_amount": 218000.0,
+            "total_outlays": 97882.0,
+            "action_date": "2025-09-26",
+            "period_of_performance": "2025-09-26 to 2027-09-26"
+          },
+          {
+            "fain": "CLSS00000116784",
+            "agency": "USDA / Rural Utilities Service",
+            "obligated_amount": 182000.0,
+            "total_outlays": 68250.0,
+            "action_date": "2025-08-26",
+            "period_of_performance": "2025-08-26 to 2027-08-26"
+          },
+          {
+            "fain": "CPAP000001492033",
+            "agency": "USDA / Rural Utilities Service",
+            "obligated_amount": 188884.0,
+            "total_outlays": 188884.0,
+            "action_date": "2024-08-30"
+          },
+          {
+            "fain": "CPAP000001492032",
+            "agency": "USDA / Rural Utilities Service",
+            "obligated_amount": 166000.0,
+            "total_outlays": 166000.0,
+            "action_date": "2024-08-30"
+          }
+        ]
+      },
+      "summary": "OCT Water Quality Academy (EIN 20-8547253, UEI DTW2Y1KU46F3, exact address match 8801 Folsom Blvd Ste 220, Sacramento, CA) has been listed as Delinquent on the California Attorney General's 'May Not Operate or Solicit for Charitable Purposes' list (CT0231364, SOS 2970729) with a Current Issuance Date of February 26, 2016 — over 10 years out of state charitable compliance. Despite that standing prohibition under Cal. Code Regs., tit. 11, § 312, USDA Rural Utilities Service continuously awarded it $1,690,764.29 across 13 Technical Assistance & Training grants between 2022 and August 2026, including four new awards totaling $852,000 in FY2025-FY2026 running through August 2028.",
+      "novelty_verification": {
+        "in_audit_dataset": false,
+        "google_searches_run": [
+          "\"OCT Water Quality Academy\" delinquent OR \"20-8547253\" OR USDA"
+        ],
+        "prior_media_reporting_found": false
+      },
+      "provenance_urls": [
+        "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+        "https://www.highergov.com/grant/CLSS00000119728/",
+        "https://www.rd.usda.gov/sites/default/files/FY22-TAT-Narratives-Website.pdf"
+      ]
+    },
+    {
+      "id": "w16-revoked-05",
+      "entity_name": "Mission Merced Incorporated",
+      "location": "Merced, CA (Merced County)",
+      "identifiers": {
+        "ein": "47-1217541",
+        "ca_oag_reg_number": "CT0285158",
+        "ca_sos_entity_number": "3761475",
+        "former_irs_name": "SPARROWS NEST RESCUE MISSION INC",
+        "street_address": "644 W. 20th Street / PO Box 3319, Merced, CA"
+      },
+      "sanction_status": {
+        "ca_oag_registry": {
+          "status": "Suspended (May Not Operate or Solicit for Charitable Purposes)",
+          "registration_number": "CT0285158",
+          "current_issuance_date": "2023-04-19",
+          "years_suspended": 3.7
+        },
+        "prior_irs_auto_revocation": {
+          "revocation_date": "2018-05-15",
+          "posting_date": "2018-08-13",
+          "reinstatement_date_in_revocation_list": null,
+          "prospective_reinstatement_ruling_date": "2020-06 (EO BMF RULING=202006)"
+        },
+        "irs_eo_bmf_fy2025": {
+          "tax_period": "202506",
+          "reported_annual_revenue": 11994193
+        }
+      },
+      "public_funds_verified": {
+        "fy2025_reported_revenue": 11994193.0,
+        "verified_post_suspension_county_contracts": [
+          {
+            "contract_id": "CON345060",
+            "agency": "County of Merced Board of Supervisors",
+            "amount": 1510900.0,
+            "board_date": "2025-07-08",
+            "url": "https://web2.co.merced.ca.us/boardagenda/2025/20250708Board/345035/345037/345146/345060/CON345060.pdf"
+          },
+          {
+            "contract_id": "CONTRACT346904",
+            "agency": "County of Merced Board of Supervisors",
+            "board_date": "2025-10-07",
+            "url": "https://web2.co.merced.ca.us/boardagenda/2025/20251007Board/346960/346967/347132/346904/CONTRACT346904.pdf"
+          }
+        ]
+      },
+      "summary": "Mission Merced Incorporated (EIN 47-1217541, formerly Sparrows Nest Rescue Mission Inc) — Merced County's primary homeless Navigation Center and Hope Respite Care operator with $11,994,193 in FY2025 Form 990 revenue — carries an elevated 'Suspended' status on the California Attorney General's 'May Not Operate or Solicit for Charitable Purposes' list (CT0285158, SOS 3761475, issuance date April 19, 2023) following an earlier 2018 IRS auto-revocation (reinstated June 2020). More than two years after its CA AG suspension, the Merced County Board of Supervisors continued executing major public service agreements with the organization, including a $1,510,900.00 special services contract on July 8, 2025 (CON345060) and a follow-on agreement on October 7, 2025 (CONTRACT346904).",
+      "novelty_verification": {
+        "in_audit_dataset": false,
+        "google_searches_run": [
+          "\"Mission Merced\" suspended OR delinquent OR \"47-1217541\" OR \"Sparrow's Nest\"",
+          "\"Mission Merced\" \"Merced County\" OR \"HHAP\" OR \"Navigation Center\" contract OR grant million"
+        ],
+        "prior_media_reporting_found": false
+      },
+      "provenance_urls": [
+        "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+        "https://projects.propublica.org/nonprofits/organizations/471217541",
+        "https://web2.co.merced.ca.us/boardagenda/2025/20250708Board/345035/345037/345146/345060/CON345060.pdf"
+      ]
+    },
+    {
+      "id": "w16-revoked-06",
+      "entity_name": "Sutter Mutual Water Company",
+      "location": "Robbins, CA (Sutter County)",
+      "identifiers": {
+        "ein": "94-1145434",
+        "uei": "MCRLCFYLXYC6",
+        "usaspending_address": "15094 CRAYNMORE RD, ROBBINS, CA",
+        "irs_revocation_address": "PO BOX 128, ROBBINS, CA 95676-0128"
+      },
+      "sanction_status": {
+        "irs_auto_revocation": {
+          "status": "REVOKED FOR 10 MONTHS (NON-RETROACTIVE PROSPECTIVE REINSTATEMENT DEC 2022)",
+          "exemption_type": "501(c)(12) (Code 12)",
+          "revocation_date": "2022-02-15",
+          "posting_date": "2022-05-11",
+          "reinstatement_date_in_revocation_list": null,
+          "prospective_reinstatement_ruling_date": "2022-12 (EO BMF RULING=202212)",
+          "unexempt_gap_months": 10
+        }
+      },
+      "public_funds_verified": {
+        "obligated_during_revocation_window": 1000000.0,
+        "usaspending_2022_2026_total": 4000000.0,
+        "awards_obligated_during_revocation": [
+          {
+            "fain": "R22AP00666",
+            "agency": "Department of the Interior / Bureau of Reclamation",
+            "description": "Distribution system upgrades near Sacramento",
+            "obligated_amount": 1000000.0,
+            "total_outlays": 1000000.0,
+            "action_date": "2022-09-22",
+            "period_of_performance": "2022-09-22 to 2025-09-30",
+            "months_after_revocation": 7.2,
+            "months_after_public_irs_posting": 4.4
+          }
+        ]
+      },
+      "summary": "Sutter Mutual Water Company (EIN 94-1145434, UEI MCRLCFYLXYC6, Robbins, CA; $28.0M annual revenue) had its 501(c)(12) federal tax-exempt status auto-revoked effective February 15, 2022 (publicly posted by the IRS on May 11, 2022) and was not prospectively reinstated until December 2022 (EO BMF Ruling=202212). On September 22, 2022 — more than four months after the IRS publicly posted its revocation and three months before reinstatement — the U.S. Bureau of Reclamation obligated a $1,000,000.00 grant (FAIN R22AP00666, 100% outlaid; part of $4,000,000 in 2022-2026 USASpending awards).",
+      "novelty_verification": {
+        "in_audit_dataset": false,
+        "google_searches_run": [
+          "\"Sutter Mutual Water\" revoked OR \"94-1145434\" OR \"tax-exempt\""
+        ],
+        "prior_media_reporting_found": false
+      },
+      "provenance_urls": [
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+        "https://www.irs.gov/pub/irs-soi/eo_ca.csv",
+        "https://projects.propublica.org/nonprofits/organizations/941145434",
+        "https://philanthropy.org/990/report/941145434/sutter-mutual-water-company"
+      ]
+    }
+  ]
+}

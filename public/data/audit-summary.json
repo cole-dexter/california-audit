@@ -7,9 +7,9 @@
   "license": "CC-BY-4.0 (data) / MIT (code)",
   "non_additive_warning": "DO NOT sum dollar figures across categories, eras, regions, or cases into a single headline total. Specifically: (1) EDD prison-inmate claims ($400M–$810M) are a subset of EDD pandemic UI fraud ($20.0B–$32.6B); (2) Private-insurer fraud schemes (e.g., $1.6B EKRA portion of the Oct 2026 LA healthcare takedown; private/employer-insured workers' comp lien rings) are explicitly separated from California public-program totals; (3) High-Speed Rail ($126.1B–$231.3B), Delta Conveyance ($20.1B), and pre-AB 182 school CAB repayment schedules ($1.405B) are multi-decade capital/debt figures rather than single-year stolen funds; (4) Regional & local audits (LAHSA, SF HSH, CalOptima, Sacramento/San Diego homelessness) include state/federal pass-through grants counted in statewide portfolios; (5) Improper payment rates (CMS PERM, CalFresh PER) and unverified outcomes are not equivalent to proven criminal theft; and (6) Historical 2000–2017 cases are reported in nominal dollars of their respective eras alongside 2018–2026 audits.",
   "stats": {
-    "total_cases": 282,
+    "total_cases": 294,
     "regions": 8,
-    "timeline_events": 261,
+    "timeline_events": 269,
     "corruption_cases": 135,
     "statement_checks": 78,
     "fiscal_years_tracked": 27,
@@ -23,7 +23,7 @@
     "network_edges": 68,
     "high_risk_areas": 8,
     "reforms": 11,
-    "forensic_discoveries": 90,
+    "forensic_discoveries": 94,
     "cab_districts_analyzed": 8,
     "healthcare_fraud_waves": 5,
     "nonprofit_990_orgs": 16,
@@ -31,7 +31,7 @@
     "overtime_outliers": 14,
     "behested_overlaps": 14,
     "multi_domain_actors": 16,
-    "unique_sources": 1507
+    "unique_sources": 1528
   },
   "headline_metrics": [
     {
@@ -146,7 +146,7 @@
     },
     {
       "url": "https://california.co-dex.io/forensics",
-      "description": "Original Forensic Discoveries Lab — 90 Discoveries & 78 Statement Cross-Checks Across 13 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks & Wave 15 Six-Track Audit)"
+      "description": "Original Forensic Discoveries Lab — 94 Discoveries & 78 Statement Cross-Checks Across 14 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks, Wave 15 Six-Track Audit & Wave 16 Original Breakthroughs)"
     },
     {
       "url": "https://california.co-dex.io/money",
@@ -154,19 +154,19 @@
     },
     {
       "url": "https://california.co-dex.io/cases",
-      "description": "Cases & Ledger — 282 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
+      "description": "Cases & Ledger — 294 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
     },
     {
       "url": "https://california.co-dex.io/regions",
-      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 261-Milestone Chronology (1999–2026)"
+      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 269-Milestone Chronology (1999–2026)"
     },
     {
       "url": "https://california.co-dex.io/politics",
-      "description": "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 299 Entities"
+      "description": "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 313 Entities"
     },
     {
       "url": "https://california.co-dex.io/oversight",
-      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,507 Verified Primary Source URLs"
+      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,528 Verified Primary Source URLs"
     }
   ],
   "cases_index": [
@@ -3835,6 +3835,162 @@
       "amount_high_usd": 4271000,
       "is_subset": false,
       "url": "https://california.co-dex.io/cases?case=ca-public-employee-disability-retirement-fraud-and-forfeiture-litigation-2013-2025"
+    },
+    {
+      "id": "w16-hope-the-mission-self-dealing-going-concern-2023-2024",
+      "title": "Hope the Mission: $1.32M Employee-Owned Catering Conflict, ~$16.5M Undocumented SLFRF Motel Procurement & Going Concern Warnings (FY 2023–2024)",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "improper_payments",
+      "agency": "Hope the Mission (North Hills, CA; EIN 27-2053273) / CA HCD Homekey & SLFRF Pass-Through",
+      "amount_display": "$1.32M questioned / ~$16.5M undocumented SLFRF",
+      "amount_low_usd": 1318527,
+      "amount_high_usd": 16500000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w16-hope-the-mission-self-dealing-going-concern-2023-2024"
+    },
+    {
+      "id": "w16-hebrew-home-sfcjl-phishing-wire-diversion-2025",
+      "title": "Hebrew Home for Aged Disabled (SF Campus for Jewish Living): Unreported $3.71M Phishing Wire-Transfer Heist Disclosed Only in IRS Form 990 Schedule O (2025–2026)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "agency": "Hebrew Home for Aged Disabled dba San Francisco Campus for Jewish Living (EIN 94-0545320)",
+      "amount_display": "$3.71M gross ($2.05M net loss)",
+      "amount_low_usd": 2050157,
+      "amount_high_usd": 3709987,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w16-hebrew-home-sfcjl-phishing-wire-diversion-2025"
+    },
+    {
+      "id": "w16-ipakanni-charter-school-asset-diversion-fcmat-2021-2025",
+      "title": "Ipakanni Early College Charter School (Oroville): $374.7K Multi-Year Asset Diversion (32.2% of Budget) & Unreported June 2025 FCMAT Extraordinary Fraud Audit",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "Ipakanni Early College Charter School (Oroville, CA; EIN 27-1644152) / California FCMAT",
+      "amount_display": "$374.7K est. diversion (32.2% of budget)",
+      "amount_low_usd": 117710,
+      "amount_high_usd": 374747,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w16-ipakanni-charter-school-asset-diversion-fcmat-2021-2025"
+    },
+    {
+      "id": "w16-lennox-school-district-3yr-adverse-questioned-costs-2023-2025",
+      "title": "Lennox School District: Three Consecutive Years of Disclaimer / Partial Adverse GAAP Opinions & $3.50M in Cumulative ESSER & IDEA Questioned Costs (FY 2023–2025)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "Lennox School District (Lennox, CA; EIN 95-6001848) / CA Dept. of Education Pass-Through",
+      "amount_display": "$3.50M (3-yr cumulative questioned costs)",
+      "amount_low_usd": 1157097,
+      "amount_high_usd": 3504332,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w16-lennox-school-district-3yr-adverse-questioned-costs-2023-2025"
+    },
+    {
+      "id": "w16-empowered-4-life-cacfp-3yr-disclaimer-2023-2025",
+      "title": "Empowered 4 Life Foundation (Inglewood): Three Consecutive Years of Total Disclaimer of Opinion on GAAP & USDA Child Food Program (CACFP) + Going Concern ($6.42M Federal Funds, FY 2023–2025)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Empowered 4 Life Foundation (Inglewood, CA; EIN 80-0691282) / USDA CACFP via CDE",
+      "amount_display": "$6.42M (3-yr federal funds under Disclaimer)",
+      "amount_low_usd": 2153140,
+      "amount_high_usd": 6419558,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w16-empowered-4-life-cacfp-3yr-disclaimer-2023-2025"
+    },
+    {
+      "id": "w16-del-norte-fire-safe-council-dual-sanction-usda-2024-2026",
+      "title": "Del Norte Fire Safe Council: 7+ Years Delinquent on CA AG 'May Not Operate' List at $3.09M USDA Forest Service Grant Award, Then IRS 501(c)(3) Auto-Revoked (2024–2026)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Del Norte Fire Safe Council (Crescent City, CA; EIN 94-3413884) / USDA Forest Service",
+      "amount_display": "$3.09M obligated ($1.11M outlaid)",
+      "amount_low_usd": 1105347.31,
+      "amount_high_usd": 3085090,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w16-del-norte-fire-safe-council-dual-sanction-usda-2024-2026"
+    },
+    {
+      "id": "w16-kings-county-cdbg-home-questioned-costs-2025",
+      "title": "County of Kings: Dual Qualified Opinions on HUD CDBG & HOME Programs With $755,980 in FY2025 Questioned Costs on Unverified Housing Loans (2025–2026)",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "improper_payments",
+      "agency": "County of Kings (Hanford, CA; EIN 94-6000814) / CA HCD Pass-Through HUD CDBG & HOME",
+      "amount_display": "$756.0K questioned costs ($82.1M SEFA)",
+      "amount_low_usd": 350896,
+      "amount_high_usd": 755980,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w16-kings-county-cdbg-home-questioned-costs-2025"
+    },
+    {
+      "id": "w16-calexico-truckee-donner-mello-roos-defaults-2022-2026",
+      "title": "Silent Mello-Roos Meltdown & CDIAC Debt Anomalies: Calexico CFD 10 Straight Defaults ($4.83M), Truckee Donner Reserve Depletion, Fairfield 16.77% Fees, $835.4M Unspent 2022 GO Bonds & $43.63B Past-Due ADTRs (2022–2026)",
+      "era": "2018–2026",
+      "domain": "Infrastructure & Transit",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Calexico CFD No. 2005-1 / Truckee Donner PUD CFD No. 04-1 / Fairfield CFD No. 2016-1 / CCCFA & Local Bond Issuers",
+      "amount_display": "$4.83M defaults (+$1.6M reserve deficit; separate $835.4M unspent GO / $43.63B Past-Due ADTRs)",
+      "amount_low_usd": 4833235,
+      "amount_high_usd": 5830000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w16-calexico-truckee-donner-mello-roos-defaults-2022-2026"
+    },
+    {
+      "id": "w16-lapl-golden-star-sub100k-open-order-clustering-2020-2026",
+      "title": "Los Angeles Public Library: 22.5-to-1 Cliff at $100,000 & 11 Consecutive Same-Day $99,951.50 GSD Open-Order POs ($1.10M) to Golden Star Technology Inc. (FY 2019–2027)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "City of Los Angeles — Los Angeles Public Library (Dept. 44) & Dept. of General Services (GSD)",
+      "amount_display": "$1.10M same-day cluster ($3.27M–$4.85M sub-$100K POs)",
+      "amount_low_usd": 1099466.5,
+      "amount_high_usd": 4850000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w16-lapl-golden-star-sub100k-open-order-clustering-2020-2026"
+    },
+    {
+      "id": "w16-mens-health-foundation-insider-reconciliation-loans-2025",
+      "title": "Men's Health Foundation (Los Angeles): $14.39M Schedule L Part IV ($13.06M Retroactive Receivable Reconciliation) + $4.25M Remaining Part II Insider Loans & FQHC Rent Cohort (TY 2025)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Men's Health Foundation (EIN 47-0989142) / Companion TY25 IRS XML FQHC Cohort (CCHC, CFHE, Elevate Hope)",
+      "amount_display": "$14.39M Schedule L Part IV + $4.25M Part II loans",
+      "amount_low_usd": 4253771,
+      "amount_high_usd": 14393013,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w16-mens-health-foundation-insider-reconciliation-loans-2025"
+    },
+    {
+      "id": "w16-eviction-defense-collaborative-hub-cities-fac-2024-2026",
+      "title": "Eviction Defense Collaborative (San Francisco) & Hub Cities Consortium JPA: Late FY2024 Single Audit Disclaimers, Going Concern Warnings & Local Pass-Through Oversight Gaps (2024–2026)",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Eviction Defense Collaborative, Inc. (EIN 94-3342323) & Hub Cities Consortium JPA (EIN 95-4173716)",
+      "amount_display": "$3.59M disclaimed CDBG ($4.22M SEFA) + $29.1K WIOA",
+      "amount_low_usd": 3589571,
+      "amount_high_usd": 4219272,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w16-eviction-defense-collaborative-hub-cities-fac-2024-2026"
+    },
+    {
+      "id": "w16-revoked-delinquent-grantees-cluster-2022-2026",
+      "title": "Federal & County Grants Flowing to IRS-Revoked & CA AG Delinquent/Suspended Nonprofits: Inter-Tribal Council ($5.67M), CAEC ($1.05M), OCT Water ($1.69M) & Mission Merced ($1.51M) (2022–2026)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Inter-Tribal Council of California / CA Agricultural Export Council / OCT Water Quality Academy / Mission Merced Inc.",
+      "amount_display": "$1.05M–$5.67M per grantee (non-additive)",
+      "amount_low_usd": 1050000,
+      "amount_high_usd": 5667575,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w16-revoked-delinquent-grantees-cluster-2022-2026"
     }
   ],
   "corruption_cases_index": [

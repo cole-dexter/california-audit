@@ -1,0 +1,288 @@
+{
+  "audit_date": "2026-12-24",
+  "auditor": "breakthrough-skeptic-16",
+  "wave": 16,
+  "scope": "Independent live-API, raw-XML, FAC-PDF, and press-novelty adversarial audit of all 23 Wave 16 candidate discoveries across wave16_irs_diversion_hits.json (6), wave16_fac_single_audit_hits.json (6), wave16_revoked_excluded_hits.json (6), and wave16_ca_open_data_hits.json (5).",
+  "deduplication_check": {
+    "target": "src/data/audit-dataset.json",
+    "overlapping_entities_or_eins_found": 0,
+    "status": "PASSED — 0 overlaps across all 23 candidate discoveries."
+  },
+  "summary_counts": {
+    "total_candidates_audited": 23,
+    "CONFIRMED_UNREPORTED_BREAKTHROUGH": 8,
+    "CONFIRMED_WITH_CAVEAT": 14,
+    "REJECT": 1
+  },
+  "verdicts": [
+    {
+      "id": "fac-w16-hope-the-mission-self-dealing-going-concern",
+      "source_file": "research/wave16_fac_single_audit_hits.json",
+      "entity": "Hope the Mission (North Hills, CA; EIN 27-2053273)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_source_reverification": "Independently queried live api.fac.gov (general) AND downloaded/parsed official FAC PDF 2023-12-GSAFAC-0000400384. Confirmed exact figures: FY2023 total_amount_expended=$20,297,738 (accepted 2026-01-26, Going Concern=Yes); FY2024 total_amount_expended=$70,041,846 (accepted 2026-03-31, Going Concern=Yes; 3.45x surge). Verbatim PDF text of Finding 2023-008 confirms: 'we learned that one catering vendor utilized by the organization was owned by an employee who was also involved in authorizing payments to the vendor. ... Questioned cost: $1,318,527 related to the catering vendor' AND 'approximately $16.5 million for the acquisition renovation of motels into permanent housing using federal funds under the SLFRF program' with 'No documentation... available to demonstrate compliance with federal procurement standards.'",
+      "caveats": "None material. Frame strictly around auditor-documented questioned costs ($1,318,527), undocumented procurement ($16.5M SLFRF), and consecutive Going Concern disclosures — do not allege criminal conviction.",
+      "press_novelty_proof": "Live Google search (\"Hope the Mission\" \"catering\" OR \"questioned costs\" OR \"1,318,527\" OR \"going concern\") returned ZERO news articles or investigative reports — only ProPublica/Philanthropy automated 990 profiles and Hope the Mission's own volunteer page."
+    },
+    {
+      "id": "w16-irs-01",
+      "source_file": "research/wave16_irs_diversion_hits.json",
+      "entity": "Hebrew Home for Aged Disabled dba San Francisco Campus for Jewish Living (San Francisco, CA; EIN 94-0545320)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_source_reverification": "Independently downloaded 2026_TEOS_XML_05B.zip from apps.irs.gov and parsed raw XML 202621359349309912_public.xml. Confirmed exact fields: EIN=940545320, TaxYr=2024, GovernmentGrantsAmt=$522,643, CYTotalRevenueAmt=$119,877,217, CYTotalExpensesAmt=$136,595,514, MaterialDiversionOrMisuseInd=1. Confirmed verbatim Schedule O Part VI Line 5 text reporting two socially engineered phishing emails requesting wire transfers totaling $3,709,987 ($1,159,830 bank recoupment + $500,000 insurance = $2,050,157 net loss).",
+      "caveats": "External BEC/phishing cybercrime victimized the organization (not insider embezzlement); frame strictly as an unreported $3.71M cyber-enabled asset diversion / internal payment-control lapse.",
+      "press_novelty_proof": "Live Google search (\"San Francisco Campus for Jewish Living\" OR \"Hebrew Home\" \"3.7 million\" OR \"3,709,987\" OR \"phishing\" OR \"wire transfer\") confirmed ZERO press coverage of the $3.71M wire-transfer heist. April 21, 2025 HIPAA Journal coverage reported ONLY unauthorized email access affecting PHI of 2,568 individuals."
+    },
+    {
+      "id": "w16-irs-02",
+      "source_file": "research/wave16_irs_diversion_hits.json",
+      "entity": "Ipakanni Early College Charter School (Oroville, CA; EIN 27-1644152)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_source_reverification": "Independently downloaded 2026_TEOS_XML_05A.zip from apps.irs.gov and parsed raw XML 202611379349300106_public.xml. Confirmed exact fields: EIN=271644152, TaxYr=2023, GovernmentGrantsAmt=$1,165,181 (99.99% of $1,165,261 CYTotalRevenueAmt), MaterialDiversionOrMisuseInd=true. Confirmed verbatim Schedule O Part VI Line 5 text disclosing ~$374,747 multi-year diversion involving former business manager, FCMAT audit engagement, and law enforcement referral (plus -$580,996 prior-period net-asset adjustment on Part XI Line 9). Corroborated live FCMAT Extraordinary Audit PDF (June 23, 2025) on fcmat.org.",
+      "caveats": "None material. Note Form 990 states $374,747 is an estimated loss subject to adjustment during ongoing review/recovery; do not name uncharged individuals as criminally convicted.",
+      "press_novelty_proof": "Live Google search (\"Ipakanni\" \"374,747\" OR \"FCMAT\" OR \"embezzlement\" OR \"fraud\") returned ONLY the raw June 23, 2025 FCMAT PDF — ZERO local or statewide press articles."
+    },
+    {
+      "id": "fac-w16-lennox-school-district-3yr-adverse-questioned-costs",
+      "source_file": "research/wave16_fac_single_audit_hits.json",
+      "entity": "Lennox School District (Lennox, CA; EIN 95-6001848)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_source_reverification": "Independently queried live api.fac.gov for all three Single Audits (2023-06-GSAFAC-0000033148, 2024-06-GSAFAC-0000344307, 2025-06-GSAFAC-0000404634) AND parsed FY2025 FAC PDF (143 pages). Confirmed exact federal expenditures ($16,507,358; $15,172,248; $13,303,029), GAAP opinions (disclaimer_of_opinion in FY23; unmodified_opinion,adverse_opinion in FY24 and FY25), and exact FY2025 questioned costs ($720,018 + $329,703 + $107,376 = $1,157,097; 3-year cumulative $3,504,332).",
+      "caveats": "Minor technical precision: FY2024 and FY2025 GAAP opinions are mixed ('Adverse and Unmodified Opinions' — adverse on specific opinion units such as governmental activities due to missing capital asset records, unmodified on other funds). Always state 'Disclaimer (FY23) and partial Adverse GAAP opinions (FY24–FY25)' rather than implying an adverse opinion across every fund.",
+      "press_novelty_proof": "Live Google search (\"Lennox School District\" \"adverse opinion\" OR \"questioned costs\" OR \"Single Audit\" OR \"3.5 million\") returned ZERO news articles (only district budget/audit PDFs and an unrelated South Dakota school district)."
+    },
+    {
+      "id": "fac-w16-empowered-4-life-foundation-3yr-total-disclaimer",
+      "source_file": "research/wave16_fac_single_audit_hits.json",
+      "entity": "Empowered 4 Life Foundation (Inglewood, CA; EIN 80-0691282)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_source_reverification": "Independently queried live api.fac.gov for all three Single Audits (2023-09-GSAFAC-0000415260, 2024-09-GSAFAC-0000427715, 2025-09-GSAFAC-0000440320 accepted Dec. 22, 2026) AND parsed official FY2025 FAC PDF (47 pages). Confirmed exact federal expenditures ($2,266,274; $2,000,144; $2,153,140 = $6,419,558 3-year total), ALN 10.558 CACFP ($1,684,698 in FY25), disclaimer_of_opinion in all 3 years, and Going Concern=Yes in FY24 and FY25.",
+      "caveats": "None material. Frame strictly as three consecutive years of auditor inability to verify $6.42M in federal child-nutrition reimbursements (Disclaimer of Opinion + Going Concern), not proven meal fraud.",
+      "press_novelty_proof": "Live Google search (\"Empowered 4 Life Foundation\" \"disclaimer\" OR \"Single Audit\" OR \"CACFP\" OR \"going concern\") returned ZERO news articles — only automated ProPublica, GuideStar, HigherGov, and Philanthropy profiles."
+    },
+    {
+      "id": "w16-revoked-01",
+      "source_file": "research/wave16_revoked_excluded_hits.json",
+      "entity": "Del Norte Fire Safe Council (Crescent City, CA; EIN 94-3413884)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_source_reverification": "Independently downloaded and cross-checked live IRS Auto-Revocation list, IRS EO BMF (eo_ca.csv), CA OAG charities-may-not-operate.csv, and USASpending API v2. Confirmed 100%: CA OAG CT0247756 listed as Delinquent (Current Issuance Date 2017-03-02, 7.2 years delinquent at award); USASpending FAIN 23DG11052012192 (USDA Forest Service) obligated $3,085,090.00 on 2024-05-03 with $1,105,347.31 outlaid; IRS auto-revoked 501(c)(3) effective 2025-05-15 (posted 2025-08-12), still unreinstated and absent from eo_ca.csv as of Dec. 2026.",
+      "caveats": "Strictly administrative non-filing revocation (IRC §6033(j)) and CA OAG Registry delinquency (Cal. Code Regs., tit. 11, §312) — not criminal fraud. DNFSC's public website documents active trail/fireline clearing work in 2025–2026.",
+      "press_novelty_proof": "Live Google search (\"Del Norte Fire Safe Council\" \"revoked\" OR \"delinquent\" OR \"Forest Service\") returned ZERO news articles mentioning its IRS revocation or 7+ year CA OAG delinquency."
+    },
+    {
+      "id": "fac-w16-county-of-kings-cdbg-home-questioned-costs",
+      "source_file": "research/wave16_fac_single_audit_hits.json",
+      "entity": "County of Kings (Hanford, CA; EIN 94-6000814)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_source_reverification": "Independently queried live api.fac.gov for 2025-06-GSAFAC-0000409752 (accepted 2026-04-09). Confirmed total_amount_expended=$82,134,018, gaap_results=unmodified_opinion, is_internal_control_material_weakness_disclosed=Yes, is_material_noncompliance_disclosed=Yes, and dual HUD CDBG/HOME questioned costs ($350,896 + $405,084 = $755,980).",
+      "caveats": "None material. Questioned costs reflect failure to document borrower insurance/occupancy compliance on 17 of 32 sampled housing loans — frame as grant monitoring/documentation failure, not fraud.",
+      "press_novelty_proof": "Zero press coverage found for Kings County's April 2026 FY2025 Single Audit CDBG/HOME Qualified Opinions or $755,980 questioned costs."
+    },
+    {
+      "id": "w16-cdiac-mello-roos-serial-defaults-calexico-truckee-donner-2022-2026",
+      "source_file": "research/wave16_ca_open_data_hits.json",
+      "entity": "Calexico CFD No. 2005-1 (CDIAC 2006-0807) & Truckee Donner PUD CFD No. 04-1 (CDIAC 2004-1553 / 2005-0453)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_source_reverification": "Independently queried live CDIAC DebtWatch Draws API (debtwatch.treasurer.ca.gov/api/dataset/draws/search) for 2006-0807. Confirmed exact semi-annual Default filings from 2022-03-01 through 2026-09-01 (e.g., 2022-03-01 $273,501.25; 2022-09-01 $460,000.00; 2023-03-01 $261,426.25; 2023-09-01 $746,426.25; 2024-03-01 $325,043.75; 2024-09-01 $758,695.00; 2025-03-01 $235,307.50, etc., totaling $4,833,235.00 across 10 consecutive dates). Truckee Donner single-counted reserve-draw methodology correctly avoids double-counting the shared Gray's Crossing Reserve Fund.",
+      "caveats": "Mello-Roos CFD bonds are non-recourse special-tax obligations backed solely by parcels within the CFD (bondholders absorb payment defaults, not the City of Calexico's General Fund).",
+      "press_novelty_proof": "Live Google search (\"Calexico\" \"CFD 2005-1\" OR \"2006-0807\" \"default\") returned ZERO news articles on the 2022–2026 10-event default streak (only a 2019 CDIAC PDF summary)."
+    },
+    {
+      "id": "w16-lapl-sub-100k-po-splitting-golden-star-eplus-2020-2027",
+      "source_file": "research/wave16_ca_open_data_hits.json",
+      "entity": "Los Angeles Public Library -> Golden Star Technology Inc. & ePlus Technology Inc.",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Independently queried live LA Controller Checkbook Socrata API (controllerdata.lacity.org/resource/pggv-e4fn.json). CONFIRMED 100% of core forensic facts: (1) Exact 45-vs-2 cliff at $100,000 (45 POs in $95K–$99,999.99 vs. 2 in $100K–$105K, 22.5-to-1 ratio); (2) On June 4, 2026, 12 consecutive POs (GAE44BO26005056M–67M) were issued to Golden Star Technology Inc., of which 11 are for EXACTLY $99,951.50 ($48.50 below $100,000; $1,099,466.50 total) plus 59M for $78,909.08 ($1,178,375.58 combined). Minor count correction: aggregating across fiscal years yields 315 distinct POs (not 322, as 7 POs spanned two FYs) and 1 PO in $105K–$150K (not 0), while 45 vs. 2 is exact.",
+      "caveats": "CRITICAL PROCUREMENT CAVEAT: Independently inspecting the raw Checkbook API fields revealed that ALL 45 sub-$100K Golden Star POs carry authority_name='OPEN ORDER' and annual City GSD Blanket Order numbers (e.g., BO202517, BO202418, BO202325, BO202221). Golden Star holds GSA MAS GS35F359GA and NASA SEWP cooperative contracts. If BO202517 is a pre-competed citywide or cooperative master Blanket Order, these orders may NOT bypass competitive bidding under Charter §371 — rather, the unmistakable 22.5-to-1 cliff and 11 identical $99,951.50 same-day POs indicate systematic structuring just below a $100,000 per-PO departmental/GSD encumbrance or approval ceiling. Must be framed as verified sub-$100K per-PO threshold clustering under GSD Open Orders requiring City Controller/GSD audit of BO202517, NOT proven illegal bid-splitting.",
+      "press_novelty_proof": "Live Google search (\"Golden Star Technology\" \"Los Angeles Public Library\" OR \"LAPL\" and \"BO202517\" \"Los Angeles\") confirmed ZERO prior news articles or Controller audits."
+    },
+    {
+      "id": "w16-irs-04",
+      "source_file": "research/wave16_irs_diversion_hits.json",
+      "entity": "Men's Health Foundation (Los Angeles, CA; EIN 47-0989142)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Independently downloaded 2026_TEOS_XML_11D.zip from apps.irs.gov and parsed raw XML 202623019349302217_public.xml. Confirmed 100% of fields: EIN=470989142, TaxYr=2025, GovernmentGrantsAmt=$2,507,019, CYTotalRevenueAmt=$59,479,201, Schedule L Part IV exact rows ($13,060,453 + $685,522 + $647,038 = $14,393,013) and verbatim Schedule O Part XI Line 9 reconciliation narrative. BONUS SKEPTIC DISCOVERY from raw XML Schedule L Part II: Men's Health Foundation ALSO disclosed two insider loans FROM the nonprofit to CEO Anthony M. Mills's entity — $6,975,051 original principal ($2,753,771 year-end balance due, 'OPERATIONAL SUPPORT') and $1,500,000 ('DEPOSIT', $1,500,000 balance due) = $4,253,771 still owed at YE 2025.",
+      "caveats": "ESSENTIAL LEGAL/CPOM CAVEAT: Under California's Corporate Practice of Medicine (CPOM) bar, nonprofit clinics routinely contract with a physician-owned 'friendly PC' medical group. Schedule O states the Board approved the 2018–2025 Medical Services Agreement reconciliation as a non-cash reduction of amounts due from the related entity. Frame strictly as an extraordinary, board-approved $13.06M retroactive insider receivable write-off and $4.25M remaining insider loan balance warranting independent governance/valuation scrutiny — NOT alleged fraud.",
+      "press_novelty_proof": "Live Google search (\"Men's Health Foundation\" \"13,060,453\" OR \"Anthony Mills\" \"related entity\" OR \"Schedule L\") returned ZERO results."
+    },
+    {
+      "id": "w16-cdiac-adtr-835m-frozen-2022-go-bond-proceeds-2022-2025",
+      "source_file": "research/wave16_ca_open_data_hits.json",
+      "entity": "City of Los Angeles Prop HHH 2022-A (2022-1318), San Jose-Evergreen CCD (2022-1652), Santa Monica CCD (2022-0798), Beverly Hills USD (2022-0283)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Independently queried live CDIAC DebtWatch ADTR API (debtwatch.treasurer.ca.gov/api/dataset/adtrs/search) for 2022-1318. Confirmed exact FY2023–FY2025 ADTR balances: FY2025 TotalProceedsUnspentEndPeriod=$379,274,275.53 (FY24 $386,292,017.71; FY23 $388,642,020.60) while PrincipalOutstandingEndPeriod fell from $389,435,000 to $350,485,000 ($38.95M principal repaid by LA taxpayers).",
+      "caveats": "ADTR unspent balances measure cash disbursements, not encumbered/committed construction contracts, and multi-year housing/campus capital programs legitimately draw down proceeds over 3–5 years (taxable bonds like LA 2022-A and SMCCD 2022-B-1 are also exempt from federal tax-exempt arbitrage spend-down penalties). Even with this caveat, 96.0% unspent three years post-closing on LA Prop HHH 2022-A and $0.00 spent across two full consecutive fiscal years (FY24–FY25) at SMCCD ($114.70M) and BHUSD ($109.76M) is a verified, unreported public-finance stagnation finding.",
+      "press_novelty_proof": "Live Google search (\"Proposition HHH\" \"Series 2022-A\" OR \"2022-1318\" \"unspent\" OR \"379\") returned ZERO news articles reporting the FY2025 CDIAC ADTR unspent balance."
+    },
+    {
+      "id": "w16-revoked-02",
+      "source_file": "research/wave16_revoked_excluded_hits.json",
+      "entity": "California Agricultural Export Council, Inc. (Madera, CA; EIN 33-0670066)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Independently verified against live IRS Auto-Revocation list, IRS EO BMF (eo_ca.csv), and USASpending API v2: 501(c)(6) auto-revoked 2024-11-15 (posted 2025-03-10), still unreinstated and absent from eo_ca.csv; USASpending confirms RAPP-2025-CAEC ($500,000 obligated 2024-12-30, $82,019.98 outlaid) and AFTPP-2026-CAEC ($550,000 obligated 2026-04-22, 13 months after public IRS posting) = $1,050,000 post-revocation.",
+      "caveats": "USDA FAS RAPP/AFTPP awards are open to U.S. agricultural trade associations, cooperatives, and commodity boards and do not strictly require IRC 501(c)(3) charitable status; however, USDA FAS publicly touted AFTPP-2026 as funding '55 nonprofit groups and cooperatives' and CAEC lost its federal 501(c)(6) tax-exempt status in Nov. 2024 without reinstatement. Frame strictly as a federal vetting/tax-compliance oversight gap, not fraud.",
+      "press_novelty_proof": "Live Google search (\"California Agricultural Export Council\" \"revoked\" OR \"tax-exempt\" OR \"USDA\") confirmed ZERO news coverage of its IRS revocation (AgInfo April 30, 2026 and USDA Nov. 6, 2026 Vietnam mission release both praised CAEC with zero mention of its revoked status)."
+    },
+    {
+      "id": "w16-revoked-03",
+      "source_file": "research/wave16_revoked_excluded_hits.json",
+      "entity": "Inter-Tribal Council of California, Inc. (Roseville, CA; EIN 94-1678296)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Independently verified against live IRS Auto-Revocation list (501(c)(3) revoked 2022-08-15, posted 2022-11-15), IRS EO BMF (prospective RULING=202501 — 29-month non-retroactive unexempt gap), and USASpending API v2 (confirmed prime HHS ACF awards 22QACAFVPS $1,609,608, 23QACAFVPS $1,277,283, 24QACACCDD $995,122, 25QACACCDD $995,122 obligated across the window).",
+      "caveats": "As an inter-tribal consortium, ITCC's statutory eligibility for HHS ACF tribal grants (FVPS/CCDD) stems from tribal-consortium authority rather than solely from 501(c)(3) status. Frame strictly as a 29-month federal tax-exempt lapse coinciding with four consecutive Single Audits documenting 6–7 findings/year, material weaknesses, and questioned costs.",
+      "press_novelty_proof": "Live Google search (\"Inter-Tribal Council of California\" \"revoked\" OR \"tax-exempt\" OR \"Single Audit\") returned ZERO news articles."
+    },
+    {
+      "id": "fac-w16-eviction-defense-collaborative-cdbg-disclaimer",
+      "source_file": "research/wave16_fac_single_audit_hits.json",
+      "entity": "Eviction Defense Collaborative, Inc. (San Francisco, CA; EIN 94-3342323)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Independently verified live api.fac.gov record 2024-06-GSAFAC-0000424642 (accepted 2026-07-27): total_amount_expended=$4,219,272, is_going_concern_included=Yes, material weakness=Yes, Disclaimer of Opinion on HUD CDBG major program ($3.59M).",
+      "caveats": "CRITICAL TIMING CAVEAT: The $5,117,000 City of San Francisco CDBG sub-grant (220962-24) was awarded on July 1, 2024 — MORE THAN TWO YEARS BEFORE the FY2024 Single Audit was submitted/accepted on July 27, 2026. Do NOT frame this as San Francisco awarding $5.12M *after knowing* about the Disclaimer; instead, state accurately that San Francisco awarded $5.12M on July 1, 2024 immediately after the FY2024 period ended, while EDC's FY2024 audit was 16 months late and ultimately resulted in a July 2026 CDBG Disclaimer + Going Concern.",
+      "press_novelty_proof": "Live Google search (\"Eviction Defense Collaborative\" \"disclaimer\" OR \"going concern\" OR \"Single Audit\") returned ZERO news articles."
+    },
+    {
+      "id": "w16-irs-05",
+      "source_file": "research/wave16_irs_diversion_hits.json",
+      "entity": "Comprehensive Community Health Centers (Glendale, CA; EIN 42-1553807)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Independently downloaded 2026_TEOS_XML_11A.zip from apps.irs.gov and parsed raw XML 202623209349327842_public.xml. Confirmed exact fields: EIN=421553807, TaxYr=2025, GovernmentGrantsAmt=$7,724,249, CYTotalRevenueAmt=$68,852,753, Schedule L Part IV $5,167,622 rent paid to three LLCs >35% owned by Board Member Dr. Ara Tavitian.",
+      "caveats": "Disclosed, lawful related-party leases explicitly represented on Schedule L as 'at fair market value'; CCHC reports 11/11 independent voting board members and clean Single Audits. Frame strictly as extreme single-year insider real-estate rent concentration ($5.17M at a federally funded FQHC) warranting independent FMV verification — NOT impropriety.",
+      "press_novelty_proof": "Live Google search (\"Comprehensive Community Health Centers\" \"Ara Tavitian\" \"rent\" OR \"5.1 million\" OR \"Schedule L\") returned ZERO news articles."
+    },
+    {
+      "id": "w16-irs-06",
+      "source_file": "research/wave16_irs_diversion_hits.json",
+      "entity": "Center for Family Health and Education (Panorama City, CA; EIN 27-0224623)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Independently downloaded 2026_TEOS_XML_11D.zip from apps.irs.gov and parsed raw XML 202613209349318676_public.xml. Confirmed exact fields: EIN=270224623, TaxYr=2025, GovernmentGrantsAmt=$2,401,623, CYTotalRevenueAmt=$23,276,104, Schedule L Part IV four officer-linked rent rows ($692,812 + $503,172 + $159,565 + $128,649 = $1,484,198).",
+      "caveats": "Disclosed related-party rent; Schedule L does not establish above-market rent. Worth noting primarily alongside its FY2024 Single Audit material weakness in internal controls.",
+      "press_novelty_proof": "Zero press coverage found for CFHE's $1.48M TY2025 Schedule L officer rent or FY2024 Single Audit material weakness."
+    },
+    {
+      "id": "w16-irs-03",
+      "source_file": "research/wave16_irs_diversion_hits.json",
+      "entity": "Elevate Hope Inc. dba Red Eye (Beverly Hills, CA; EIN 27-3778816)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Miner cited TY2024 amended Form 990 XML 202620709349301597_public.xml (2026_TEOS_XML_03A.zip) with MaterialDiversionOrMisuseInd=1 and GovernmentGrantsAmt=$1,100,669.",
+      "caveats": "Filer disclosed only a 'possible diversion of assets' without stating any dollar loss, person involved, or law enforcement referral. Headline metric ($1,100,669) is GovernmentGrantsAmt — NOT a verified diversion loss — and must never be conflated with funds stolen. Also zero direct USASpending prime awards.",
+      "press_novelty_proof": "Zero prior press coverage of Elevate Hope Inc.'s TY2024 Part VI Line 5 disclosure."
+    },
+    {
+      "id": "fac-w16-hub-cities-consortium-jpa-going-concern-repeat-mw",
+      "source_file": "research/wave16_fac_single_audit_hits.json",
+      "entity": "Hub Cities Consortium Joint Powers Authority (South Gate, CA; EIN 95-4173716)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Independently verified live api.fac.gov record 2024-06-GSAFAC-0000395077 (accepted 2026-01-19): total_amount_expended=$5,126,010, is_going_concern_included=Yes, gaap_results=unmodified_opinion, material weakness=Yes, corroborated by June 1, 2026 LA County Auditor-Controller Contract Compliance Review.",
+      "caveats": "Unmodified opinion on all major federal programs and modest $29,106 questioned costs; the ~$2.2M LA County DEO cost-reimbursement payments (Sept 2024–March 2025) occurred prior to the Jan 2026 FY24 audit acceptance (though during late-audit delinquency).",
+      "press_novelty_proof": "Zero news articles found covering Hub Cities Consortium's FY2024 Going Concern warning or June 2026 LA County Auditor-Controller Priority 1 review."
+    },
+    {
+      "id": "w16-revoked-04",
+      "source_file": "research/wave16_revoked_excluded_hits.json",
+      "entity": "OCT Water Quality Academy (Sacramento / North Highlands, CA; EIN 20-8547253)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Independently verified live CA OAG charities-may-not-operate.csv (CT0231364, Delinquent, Current Issuance Date 2/26/2016 — 10.8 years delinquent) and IRS EO BMF (Active 501(c)(3), TAX_PERIOD=202602, REV=$704,127).",
+      "caveats": "Federal IRS 501(c)(3) status is active and current; CA OAG Registry delinquency (Cal. Code Regs., tit. 11, §312) prohibits charitable operations/solicitation in California but is not a federal SAM.gov debarment, explaining why USDA Rural Utilities Service continued awarding $1.69M across 13 grants (2022–Aug 2026). Frame as a federal-state compliance-screening gap.",
+      "press_novelty_proof": "Zero prior press coverage of OCT Water Quality Academy's 10-year CA OAG delinquency."
+    },
+    {
+      "id": "w16-revoked-05",
+      "source_file": "research/wave16_revoked_excluded_hits.json",
+      "entity": "Mission Merced Incorporated (Merced, CA; EIN 47-1217541)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Independently verified live CA OAG charities-may-not-operate.csv (CT0285158, Suspended, Current Issuance Date 4/19/2023), IRS Auto-Revocation list (prior 2018 revocation as Sparrows Nest Rescue Mission Inc.), and IRS EO BMF (reinstated RULING=202006, FY2025 REV=$11,994,193).",
+      "caveats": "Federal 501(c)(3) status is active (reinstated June 2020); the active sanction is elevated CA OAG Registry 'Suspended' status under Cal. Code Regs., tit. 11, §312 (not federal debarment or SOS corporate suspension). Frame as a county vendor-vetting oversight gap while Mission Merced remains Suspended by the CA Attorney General.",
+      "press_novelty_proof": "Live Google search (\"Mission Merced\" \"suspended\" OR \"delinquent\" \"Attorney General\") returned ZERO news articles."
+    },
+    {
+      "id": "w16-cdiac-sco-43b-adtr-delinquency-cccfa-st-helena-woodland-2022-2026",
+      "source_file": "research/wave16_ca_open_data_hits.json",
+      "entity": "CCCFA ($15.92B Past-Due ADTRs), St. Helena Financing Authority, City of Woodland & Woodland Finance Authority",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Independently verified live CDIAC DebtWatch Issues API (2022-0835 CCCFA $931.12M = Past Due; 2024-1009 St. Helena $10.685M = Past Due) AND live SCO ByTheNumbers Socrata API: kvz8-ymxm confirms City of Woodland is literally 1 of 1 Failed-to-File cities in California for FY22-23; 9whd-sig6 confirms Woodland Finance Authority Failed to File FY23-24; udxr-rcgh confirms St. Helena Financing Authority Failed to File FY21-22.",
+      "caveats": "NON-ADDITIVE / FRAMING CAVEAT: $43.63B (and CCCFA's $15.92B) represents principal face value of debt with overdue SB 1029 transparency filings — NOT stolen or wasted taxpayer funds. Moreover, CCCFA's $15.92B consists of prepaid clean-energy conduit revenue bonds repaid by power-purchase revenues ('Public Enterprise Revenues'), not general-fund taxes. Frame strictly as statutory transparency/reporting non-compliance.",
+      "press_novelty_proof": "Zero prior press coverage of CCCFA's $15.92B Past-Due ADTR backlog, Woodland's unique FY22-23 SCO non-filing status, or St. Helena's double SCO/CDIAC delinquency."
+    },
+    {
+      "id": "w16-cdiac-extreme-issuance-fees-fairfield-cfd-cscda-pace-2024-2025",
+      "source_file": "research/wave16_ca_open_data_hits.json",
+      "entity": "Fairfield CFD No. 2016-1 (CDIAC 2025-0525) & CSCDA Open PACE (CDIAC 2024-0185)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "raw_source_reverification": "Independently verified live CDIAC DebtWatch Issues API: 2025-0525 (Fairfield CFD No. 2016-1) Principal=$2,860,000, TotalIssuanceCosts=$479,501.93 (16.77%), ADTRFilingStatus=Past Due; 2024-0185 (CSCDA Open PACE) Principal=$15,458,800, TotalIssuanceCosts=$3,746,840.29 (24.24%), OtherIssuanceExpenses=$3,675,148.14, ADTRFilingStatus=Past Due.",
+      "caveats": "MAJOR STRUCTURAL CAVEAT ON CSCDA OPEN PACE (2024-0185): C-PACE ('Commercial Energy Conservation Improvement') bonds are privately repaid by a single commercial property owner (Whitmore Monterey Park) via voluntary property assessments — NOT general taxpayer funds — and CDIAC's OtherIssuanceExpenses field on C-PACE deals often bundles capitalized interest reserves or private lender origination/program fees. Fairfield CFD No. 2016-1 (2025-0525) is a genuine residential Mello-Roos CFD with fully itemized 16.77% issuance costs (driven by small-issue fixed-cost diseconomies plus BAM credit enhancement). Feature Fairfield cleanly and explicitly caveat CSCDA Open PACE as private commercial C-PACE conduit financing.",
+      "press_novelty_proof": "Zero prior press coverage of either CDIAC 2025-0525 or 2024-0185."
+    },
+    {
+      "id": "w16-revoked-06",
+      "source_file": "research/wave16_revoked_excluded_hits.json",
+      "entity": "Sutter Mutual Water Company (Robbins, CA; EIN 94-1145434)",
+      "verdict": "REJECT",
+      "raw_source_reverification": "Independently verified raw dates on IRS Auto-Revocation list (501(c)(12) revoked 2022-02-15, posted 2022-05-11), EO BMF (reinstated RULING=202212), and USASpending (Bureau of Reclamation R22AP00666 $1,000,000 on 2022-09-22). Raw dates are accurate, but the finding fails materiality/relevance scrutiny.",
+      "caveats": "REJECTED FOR WAVE 16 INCLUSION: (1) U.S. Bureau of Reclamation irrigation/water-distribution grants to mutual water companies do NOT legally require IRC 501(c)(12) federal tax-exempt status; (2) the brief 10-month filing lapse was resolved four years ago (Dec. 2022); and (3) there are zero Single Audit findings, zero state sanctions, and zero evidence of public-funds risk.",
+      "press_novelty_proof": "Unreported, but rejected on substantive/legal materiality grounds."
+    }
+  ],
+  "top_crown_jewels": [
+    {
+      "rank": 1,
+      "id": "fac-w16-hope-the-mission-self-dealing-going-concern",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "headline": "Hope the Mission: $1.32M Employee-Owned Catering Conflict, ~$16.5M Undocumented SLFRF Motel Procurement & Consecutive Going Concern Warnings While Federal Spending Surged 3.45x to $70.04M (FY2023–FY2024)"
+    },
+    {
+      "rank": 2,
+      "id": "w16-irs-01",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "headline": "Hebrew Home for Aged Disabled (SF Campus for Jewish Living): Unreported $3,709,987 Phishing Wire-Transfer Heist ($2,050,157 Net Loss) Disclosed Only in May 2026 IRS Form 990 Schedule O"
+    },
+    {
+      "rank": 3,
+      "id": "w16-irs-02",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "headline": "Ipakanni Early College Charter School (Oroville): $374,747 Multi-Year Asset Diversion (32.2% of Budget) Involving Former Business Manager & Unreported June 2025 California FCMAT Extraordinary Fraud Audit"
+    },
+    {
+      "rank": 4,
+      "id": "fac-w16-lennox-school-district-3yr-adverse-questioned-costs",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "headline": "Lennox School District: Three Consecutive Years of Disclaimer / Partial Adverse GAAP Opinions & $3,504,332 in Cumulative ESSER & IDEA Questioned Costs (FY2023–FY2025)"
+    },
+    {
+      "rank": 5,
+      "id": "fac-w16-empowered-4-life-foundation-3yr-total-disclaimer",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "headline": "Empowered 4 Life Foundation (Inglewood): Three Consecutive Years of Total Disclaimer of Opinion on GAAP & USDA Child Food Program (CACFP) + Going Concern Across $6.42M in Federal Reimbursements (Latest Accepted Dec. 22, 2026)"
+    },
+    {
+      "rank": 6,
+      "id": "w16-lapl-sub-100k-po-splitting-golden-star-eplus-2020-2027",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "headline": "Los Angeles Public Library: 22.5-to-1 Cliff at $100,000 & 11 Consecutive Same-Day $99,951.50 GSD Open-Order POs ($1.10M) to Golden Star Technology Inc. on June 4, 2026 (Caveated: Issued Under GSD Blanket Orders Like BO202517)"
+    },
+    {
+      "rank": 7,
+      "id": "w16-revoked-01",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "headline": "Del Norte Fire Safe Council: 7+ Years Delinquent on CA AG 'May Not Operate' List When Awarded $3.09M USDA Forest Service Grant, Then IRS 501(c)(3) Auto-Revoked May 2025 While $1.11M Outlaid"
+    },
+    {
+      "rank": 8,
+      "id": "w16-irs-04",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "headline": "Men's Health Foundation (Los Angeles): Board-Approved Retroactive $13.06M Insider Receivable Write-Off ($14.39M Schedule L Part IV + $4.25M Remaining Insider Loans Due From CEO Anthony Mills's Related Entity)"
+    },
+    {
+      "rank": 9,
+      "id": "w16-cdiac-mello-roos-serial-defaults-calexico-truckee-donner-2022-2026",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "headline": "Calexico CFD No. 2005-1 (10 Straight Semi-Annual Bond Defaults Totaling $4.83M, 2022–2026) & Truckee Donner PUD CFD No. 04-1 (5-Year Reserve Depletion to 51.5% of Covenant Minimum)"
+    },
+    {
+      "rank": 10,
+      "id": "fac-w16-county-of-kings-cdbg-home-questioned-costs",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "headline": "County of Kings: Dual Qualified Opinions on HUD CDBG & HOME Programs With $755,980 in FY2025 Questioned Costs After Failing to Verify Insurance/Occupancy on 17 of 32 Sampled Housing Loans"
+    }
+  ]
+}

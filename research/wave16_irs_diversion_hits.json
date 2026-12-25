@@ -1,0 +1,472 @@
+{
+  "metadata": {
+    "hunter": "irs-diversion-miner-16",
+    "wave": 16,
+    "date": "2026-12-25",
+    "track": "Wave 16 Hunter 1 — IRS Form 990 XML Bulk Miner (Unreported Sworn Asset Diversions & Insider Self-Dealing)",
+    "corpus_scanned": "All 15 live 2026 IRS TEOS Form 990 XML ZIP batches (2026_TEOS_XML_01A.zip through 2026_TEOS_XML_11D.zip; >500,000 Form 990 XML returns) filtered for California-domiciled 501(c)(3)s with GovernmentGrantsAmt and zero EIN overlap against src/data/audit-dataset.json and Wave 15.",
+    "summary": "Programmatic bulk mining of all 15 live 2026 IRS TEOS Form 990 XML batches surfaced 6 provable, previously unreported California taxpayer-funded nonprofit findings (all verified zero_prior_press_coverage: true via live Google searches): 3 sworn Part VI Line 5 MaterialDiversionOrMisuseInd=true/1 disclosures (Hebrew Home for Aged Disabled's unreported $3,709,987 phishing wire-transfer heist / $2,050,157 net loss; Ipakanni Early College Charter School's $374,747 multi-year embezzlement corroborated by an unreported June 2025 California FCMAT extraordinary fraud audit; and Elevate Hope Inc.'s undisclosed-amount program asset diversion alongside mother-and-son officer governance) plus 3 extreme TY 2025 Schedule L Part IV insider-transaction disclosures ($14,393,013 at Men's Health Foundation including a retroactive $13,060,453 receivable write-off benefiting CEO Anthony M. Mills's related entity; $5,167,622 in single-year board-member LLC rent at Comprehensive Community Health Centers; and $1,484,198 in single-year 4-entity officer rent at Center for Family Health and Education alongside a FY2024 Single Audit material weakness).",
+    "non_additive_policy": "Strictly non-additive: never sums unlike measures (total revenue, government grants, diversion losses, and Schedule L insider transactions are reported strictly separately as single-filing primary-record figures). Neutral, defamation-safe language quoting each organization's own sworn IRS Form 990 / Schedule O / Schedule L text verbatim."
+  },
+  "discoveries": [
+    {
+      "id": "w16-irs-01",
+      "category": "primary_material_diversion",
+      "ein": "94-0545320",
+      "org_name": "HEBREW HOME FOR AGED DISABLED",
+      "dba": "San Francisco Campus for Jewish Living",
+      "city": "SAN FRANCISCO",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "verified_fraud",
+      "tax_yr": "2024",
+      "tax_period_begin": "2024-07-01",
+      "tax_period_end": "2025-06-30",
+      "return_ts": "2026-05-15T13:17:54-05:00",
+      "irs_provenance": {
+        "object_id": "202621359349309912",
+        "xml_filename": "202621359349309912_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05B.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/940545320"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 522643,
+        "CYTotalRevenueAmt": 119877217,
+        "CYTotalExpensesAmt": 136595514,
+        "NetAssetsOrFundBalancesEOYAmt": 103432068,
+        "MaterialDiversionOrMisuseInd": "1"
+      },
+      "headline_metric_usd": 3709987,
+      "headline_metric_basis": "Gross financial loss ($3,709,987) from two socially engineered phishing wire transfers sworn under Form 990 Part VI Line 5 / Schedule O (net unrecovered loss $2,050,157 after $1,159,830 bank recoupment and $500,000 insurance proceeds, booked on Part IX Line 24d). Strictly homogeneous diversion figure; does not add GovernmentGrantsAmt or CYTotalRevenueAmt.",
+      "net_loss_usd": 2050157,
+      "recovered_usd": 1659830,
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 5",
+          "text": "DURING THE YEAR ENDED JUNE 30, 2025, THE ORGANIZATION EXPERIENCED A CYBERSECURITY BREACH IN THE FORM OF TWO SEPARATE SOCIALLY ENGINEERED E-MAILS (PHISHING ATTEMPTS) REQUESTING WIRE TRANSFERS FOR ILLEGITIMATE VENDOR PAYMENTS THAT RESULTED IN FINANCIAL LOSS TOTALING $3,709,987. THE BREACH WAS PROMPTLY REPORTED TO THE SAN FRANCISCO POLICE DEPARTMENT, U.S. DEPARTMENT OF HEALTH AND HUMAN SERVICES OFFICE FOR CIVIL RIGHTS, AS WELL AS APPROPRIATE INSURANCE AGENCIES. RECOVERY EFFORTS LED TO THE SUCCESSFUL RECOUPMENT OF $1,159,830 THROUGH THE BANK AND $500,000 IN INSURANCE PROCEEDS. THE NET FINANCIAL IMPACT OF THE INCIDENT WAS $2,050,157, WHICH HAS BEEN REFLECTED ON FORM 990, PART IX, LINE 24D. AS A RESULT OF THE BREACH, CHANGES WERE MADE TO THE INTERNAL INVOICE APPROVAL PROCESS, AS WELL AS A REVAMPING OF THE SIGNATURE AUTHORITY POLICY FOR THE ORGANIZATION. ADDITIONALLY, THE ELECTRONIC PAYMENTS APPROVAL PROCESS WAS ALSO IMPROVED, WHICH NOW MANDATES A TWO-PARTY APPROVAL WITHIN THE BANKING SYSTEM FOR TRANSFERS GREATER THAN A MATERIAL THRESHOLD OF $10,000."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "awards": [
+          {
+            "award_id": "RC1AG036377",
+            "recipient_name": "HEBREW HOME FOR AGED DISABLED",
+            "award_amount_usd": 831981,
+            "awarding_agency": "Department of Health and Human Services"
+          },
+          {
+            "award_id": "R01AG015982",
+            "recipient_name": "HEBREW HOME FOR AGED DISABLED",
+            "award_amount_usd": 605927,
+            "awarding_agency": "Department of Health and Human Services"
+          },
+          {
+            "award_id": "R56AG015982",
+            "recipient_name": "HEBREW HOME FOR AGED DISABLED",
+            "award_amount_usd": 225000,
+            "awarding_agency": "Department of Health and Human Services"
+          }
+        ],
+        "public_funding_note": "Major San Francisco Medi-Cal/Medicare skilled nursing & senior living provider ($119.88M FY25 revenue, $522,643 direct TY24 GovernmentGrantsAmt, plus historical HHS grants on USASpending)."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "search_queries": [
+          "\"Hebrew Home for Aged Disabled\" OR \"San Francisco Campus for Jewish Living\" \"3,709,987\" OR \"2,050,157\" OR phishing OR \"wire transfer\" OR diversion",
+          "\"San Francisco Campus for Jewish Living\" \"3.7 million\" OR \"2 million\" OR \"wire\" OR \"phishing\" OR \"stolen\" OR \"fraud\""
+        ],
+        "proof_summary": "Live Google searches confirm ZERO news outlets or public statements ever reported the $3,709,987 wire-transfer diversion ($2,050,157 net loss). April 2025 HIPAA Journal coverage and the organization's April 2025 CA OAG / Mass.gov data breach notices disclosed ONLY unauthorized email access exposing PHI of 2,568 individuals — omitting the $3.71M fraudulent wire transfers entirely until the May 15, 2026 IRS Form 990 Schedule O filing."
+      }
+    },
+    {
+      "id": "w16-irs-02",
+      "category": "primary_material_diversion",
+      "ein": "27-1644152",
+      "org_name": "IPAKANNI EARLY COLLEGE",
+      "dba": "Ipakanni Early College Charter School",
+      "city": "OROVILLE",
+      "state": "CA",
+      "domain": "Education & Workforce",
+      "taxonomy_id": "verified_fraud",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-07-01",
+      "tax_period_end": "2024-06-30",
+      "return_ts": "2026-05-17T15:48:49-04:00",
+      "irs_provenance": {
+        "object_id": "202611379349300106",
+        "xml_filename": "202611379349300106_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/271644152",
+        "fcmat_audit_url": "https://www.fcmat.org/PublicationsReports/IpakanniECCS-final-report.pdf"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1165181,
+        "CYTotalRevenueAmt": 1165261,
+        "CYTotalExpensesAmt": 1284527,
+        "NetAssetsOrFundBalancesEOYAmt": 420344,
+        "MaterialDiversionOrMisuseInd": "true"
+      },
+      "headline_metric_usd": 374747,
+      "headline_metric_basis": "Estimated multi-year asset diversion ($374,747, equal to 32.2% of the charter school's entire $1,165,261 annual budget) sworn under Form 990 Part VI Line 5 / Schedule O involving its former business manager. Strictly homogeneous diversion figure; excludes GovernmentGrantsAmt ($1,165,181, or 99.99% of revenue).",
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PAGE 6, PART VI, LINE 5",
+          "text": "DURING THE TAX YEAR, THE ORGANIZATION BECAME AWARE OF A SIGNIFICANT DIVERSION OF ASSETS INVOLVING ITS FORMER BUSINESS MANAGER. BASED ON INFORMATION CURRENTLY AVAILABLE, THE ACTIVITY OCCURRED OVER MULTIPLE PRIOR YEARS AND WAS IDENTIFIED DURING THE CURRENT YEAR THROUGH ADDITIONAL FINANCIAL REVIEW PROCEDURES. THE ESTIMATED LOSS ASSOCIATED WITH THE DIVERSION IS APPROXIMATELY 374,747. UPON DISCOVERY, THE ORGANIZATION INITIATED AN INVESTIGATION AND ENGAGED THE CALIFORNIA FISCAL CRISIS AND MANAGEMENT ASSISTANCE TEAM (FCMAT) TO CONDUCT AN INDEPENDENT FRAUD AUDIT. THE MATTER WAS ALSO REFERRED TO LAW ENFORCEMENT AUTHORITIES. THE INDIVIDUAL INVOLVED IS NO LONGER EMPLOYED BY THE ORGANIZATION.IN RESPONSE TO THE MATTER, THE ORGANIZATION IMPLEMENTED ADDITIONAL INTERNAL CONTROL AND OVERSIGHT PROCEDURES, INCLUDING ENHANCED SEGREGATION OF DUTIES, INCREASED FINANCIAL OVERSIGHT, AND THE ENGAGEMENT OF AN INDEPENDENT THIRD-PARTY SERVICE PROVIDER TO ASSIST WITH BACK-OFFICE FINANCIAL FUNCTIONS.AMOUNTS REPORTED ARE BASED ON INFORMATION AVAILABLE AS OF THE FILING DATE AND MAY BE SUBJECT TO ADJUSTMENT AS INVESTIGATIVE PROCEDURES, FINANCIAL REVIEW PROCEDURES, AND RECOVERY EFFORTS CONTINUE."
+        }
+      ],
+      "fcmat_corroboration": {
+        "report_title": "Extraordinary Audit — Ipakanni Early College Charter School (AB 139, Education Code § 1241.5(c))",
+        "report_dates": "April 14, 2025 (addendum June 23, 2025)",
+        "url": "https://www.fcmat.org/PublicationsReports/IpakanniECCS-final-report.pdf",
+        "key_findings": "Auditing July 1, 2021–October 31, 2023 disbursements ($2,137,252 across 1,513 checks), FCMAT identified 284 missing checks not recorded in QuickBooks and 26 duplicate checks totaling $117,710; noted two board members (Ramona Williams and Benjamin Clark) failed to respond to three FCMAT interview requests; and concluded 'there is sufficient evidence to demonstrate that fraud, misappropriation of funds and/or assets, or other illegal fiscal practices may have occurred,' recommending notification to the State Controller, State Superintendent of Public Instruction, and Butte County District Attorney."
+      },
+      "usaspending_verification": {
+        "verified": true,
+        "awards": [
+          {
+            "award_id": "S358A148113",
+            "recipient_name": "IPAKANNI EARLY COLLEGE CHARTER SCHOOL",
+            "award_amount_usd": 20000,
+            "awarding_agency": "Department of Education"
+          },
+          {
+            "award_id": "S358A158113",
+            "recipient_name": "IPAKANNI EARLY COLLEGE CHARTER SCHOOL",
+            "award_amount_usd": 19873,
+            "awarding_agency": "Department of Education"
+          },
+          {
+            "award_id": "S358A128113",
+            "recipient_name": "IPAKANNI EARLY COLLEGE CHARTER SCHOOL",
+            "award_amount_usd": 19784,
+            "awarding_agency": "Department of Education"
+          }
+        ],
+        "public_funding_note": "99.99% taxpayer-funded California public charter school ($1,165,181 of $1,165,261 FY24 revenue from California LCFF/public education grants plus U.S. Dept. of Education rural grants)."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "search_queries": [
+          "\"Ipakanni Early College\" \"374,747\" OR embezzlement OR diversion OR FCMAT OR \"business manager\" OR fraud",
+          "\"Ipakanni Early College\" \"Oroville\" OR \"Butte\" news OR \"Mercury-Register\" OR \"Action News\" OR \"Enterprise-Record\" OR embezzlement OR arrest"
+        ],
+        "proof_summary": "Live Google searches returned ONLY the raw FCMAT PDF and ProPublica/Philanthropy 990 profiles — ZERO local or statewide news articles (Oroville Mercury-Register, Chico Enterprise-Record, Action News Now, EdSource, etc.) have ever reported the $374,747 diversion or the June 2025 FCMAT fraud audit."
+      }
+    },
+    {
+      "id": "w16-irs-03",
+      "category": "primary_material_diversion",
+      "ein": "27-3778816",
+      "org_name": "ELEVATE HOPE INC",
+      "dba": "Red Eye",
+      "city": "BEVERLY HILLS",
+      "state": "CA",
+      "domain": "Social Services & Youth Programs",
+      "taxonomy_id": "unverified_spending",
+      "tax_yr": "2024",
+      "tax_period_begin": "2024-01-01",
+      "tax_period_end": "2024-12-31",
+      "return_ts": "2026-03-11T16:55:51-05:00",
+      "irs_provenance": {
+        "object_id": "202620709349301597",
+        "xml_filename": "202620709349301597_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_03A.zip",
+        "prior_filing_object_id": "202600299349300900",
+        "prior_filing_zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_02A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/273778816"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1100669,
+        "CYTotalRevenueAmt": 9818688,
+        "CYTotalExpensesAmt": 7606621,
+        "NetAssetsOrFundBalancesEOYAmt": 3210754,
+        "MaterialDiversionOrMisuseInd": "1"
+      },
+      "headline_metric_usd": 1100669,
+      "headline_metric_basis": "TY 2024 GovernmentGrantsAmt ($1,100,669) at a California 501(c)(3) that swore MaterialDiversionOrMisuseInd=1 in its amended TY 2024 Form 990 (filed March 11, 2026) while omitting the dollar amount diverted, the person(s) involved, and whether law enforcement was notified, alongside disclosed mother-and-son Executive Director/Secretary governance (Part VI Line 2). Strictly single-year GovernmentGrantsAmt; diversion dollar loss is undisclosed by filer.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 5",
+          "text": "DURING THE YEAR, THE ORGANIZATION NOTED A POSSIBLE DIVERSION OF ASSETS RELATED TO ACTIVITY IN ONE OF THE PROGRAMS. MANAGEMENT REVIEWED THE MATTER, IMPLEMENTED APPROPRIATE CORRECTIVE ACTIONS, AND RECORDED THE FINANCIAL IMPACT IN THE ORGANIZATION'S FINANCIAL STATEMENTS."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 2",
+          "text": "EXECUTIVE DIRECTOR AND SECRETARY ARE MOTHER AND SON."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 8B",
+          "text": "THERE ARE NO COMMITTEES WITH THE AUTHORITY TO ACT ON BEHALF OF THE GOVERNING BODY."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": false,
+        "awards": [],
+        "public_funding_note": "No direct prime federal awards on USASpending; $1,100,669 TY 2024 GovernmentGrantsAmt represents state/local/pass-through government grants reported directly on Form 990 Part VIII Line 1e."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "search_queries": [
+          "\"Elevate Hope\" \"Beverly Hills\" diversion OR embezzlement OR fraud OR \"mother and son\" OR \"990\"",
+          "\"Elevate Hope\" \"Justin Mayo\" OR \"Red Eye\" diversion OR fraud OR embezzlement OR audit OR investigation"
+        ],
+        "proof_summary": "Live Google searches confirm ZERO news coverage or public reporting of Elevate Hope Inc.'s sworn TY 2024 Part VI Line 5 asset-diversion disclosure or its non-disclosure of the dollar amount lost."
+      }
+    },
+    {
+      "id": "w16-irs-04",
+      "category": "secondary_schedule_l_insider",
+      "ein": "47-0989142",
+      "org_name": "MEN'S HEALTH FOUNDATION",
+      "city": "LOS ANGELES",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "tax_yr": "2025",
+      "tax_period_begin": "2025-01-01",
+      "tax_period_end": "2025-12-31",
+      "return_ts": "2026-10-28T18:33:38-05:00",
+      "irs_provenance": {
+        "object_id": "202623019349302217",
+        "xml_filename": "202623019349302217_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11D.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/470989142"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 2507019,
+        "CYTotalRevenueAmt": 59479201,
+        "CYTotalExpensesAmt": 55440434,
+        "NetAssetsOrFundBalancesEOYAmt": 28851705,
+        "MaterialDiversionOrMisuseInd": "0",
+        "ScheduleL_PartIV_Total": 14393013
+      },
+      "headline_metric_usd": 14393013,
+      "headline_metric_basis": "Single-year TY 2025 IRS Form 990 Schedule L Part IV disclosed insider transactions with CEO Anthony M. Mills's related entity ($14,393,013 total: $13,060,453 retroactive 2018-2025 Medical Services Agreement reconciliation reducing amounts due FROM the related entity, $685,522 shared facility, and $647,038 contracted labor & EHR access/maintenance). Strictly homogeneous Schedule L Part IV total; excludes GovernmentGrantsAmt ($2,507,019) and CEO compensation.",
+      "schedule_l_part_iv": [
+        {
+          "person": "ANTHONY M MILLS",
+          "relationship": "CEO",
+          "amount_usd": 13060453,
+          "description": "MEDICAL SERVICES AGREEMENT RECONCILIATION"
+        },
+        {
+          "person": "ANTHONY M MILLS",
+          "relationship": "CEO",
+          "amount_usd": 685522,
+          "description": "SHARED FACILITY WITH RELATED ENTITY"
+        },
+        {
+          "person": "ANTHONY M MILLS",
+          "relationship": "CEO",
+          "amount_usd": 647038,
+          "description": "CONTRACTED LABOR & EHR ACCESS AND MAINTENANCE"
+        }
+      ],
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART XI, LINE 9",
+          "text": "DURING 2025, THE ORGANIZATION EXECUTED A MEDICAL SERVICES AGREEMENT WITH THE RELATED ENTITY TO CLARIFY THE SCOPE OF SERVICES PROVIDED BY THE RELATED ENTITY. UNDER THE AGREEMENT, THE ORGANIZATION IS DEFINED AS THE PRIMARY PROVIDER OF SUPPORTIVE HEALTH SERVICES TO THE PATIENTS. THE SUITE OF SERVICES INCLUDE THE PREVENTION AND TREATMENT OF SEXUALLY TRANSMITTED DISEASES, MAINTAINING AND IMPROVING ACCESS TO THE SPECIALTY HEALTH CARE, AND MEDICAL CASE MANAGEMENT. THE ORGANIZATION CONTRACTS THE RELATED ENTITY TO PROVIDE MEDICAL, BEHAVIORAL HEALTH, AND LABORATORY SERVICES TO ITS PATIENTS. THE ORGANIZATION PERFORMED A RECONCILIATION OF REVENUES AND EXPENSES BASED UPON THE CLARIFIED SCOPE OF SERVICES UNDER THE MEDICAL SERVICES AGREEMENT. THE RECONCILIATION INCLUDES THE RELATED ENTITY'S COSTS AND COLLECTIONS FROM 2018 THROUGH 2025 FOR SERVING THE ORGANIZATION'S PATIENTS. THE CALCULATION YIELDED A NET COST OF $13,060,453 INCURRED BY THE RELATED ENTITY. THE BOARD OF DIRECTORS APPROVED THE RECONCILIATION AND AUTHORIZED THE RETROACTIVE RECOGNITION OF THOSE COSTS DURING 2025. THE RECONCILIATION IS RECOGNIZED AS A NON-OPERATING EXPENSE AND A REDUCTION OF THE AMOUNT DUE FROM THE RELATED ENTITY DURING THE YEAR ENDED DECEMBER 31, 2025. NO CASH WAS PAID TO THE RELATED ENTITY IN SETTLING THIS RECONCILIATION OF THE MEDICAL SERVICES AGREEMENT."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": false,
+        "awards": [],
+        "public_funding_note": "Receives $2,507,019 in TY 2025 GovernmentGrantsAmt (pass-through federal/state/LA County HIV & STD health grants; Federal Audit Clearinghouse confirms Single Audits for $1.2M federal funds expended in FY2025, $1.4M in FY2024, and $1.2M in FY2023)."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "search_queries": [
+          "\"Men's Health Foundation\" \"Anthony Mills\" \"13,060,453\" OR \"Schedule L\" OR \"990\" OR \"reconciliation\"",
+          "\"Men's Health Foundation\" \"Los Angeles\" fraud OR audit OR investigation OR \"Anthony Mills\" \"related entity\" OR \"receivable\""
+        ],
+        "proof_summary": "Live Google searches confirm ZERO press coverage of the retroactive $13,060,453 receivable write-off benefiting CEO Anthony M. Mills's related entity or the $14,393,013 total TY 2025 Schedule L Part IV insider transactions (filed Oct. 28, 2026)."
+      }
+    },
+    {
+      "id": "w16-irs-05",
+      "category": "secondary_schedule_l_insider",
+      "ein": "42-1553807",
+      "org_name": "COMPREHENSIVE COMMUNITY HEALTH CENTERS",
+      "city": "GLENDALE",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "tax_yr": "2025",
+      "tax_period_begin": "2025-01-01",
+      "tax_period_end": "2025-12-31",
+      "return_ts": "2026-11-16T17:08:56-06:00",
+      "irs_provenance": {
+        "object_id": "202623209349327842",
+        "xml_filename": "202623209349327842_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/421553807"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 7724249,
+        "CYTotalRevenueAmt": 68852753,
+        "CYTotalExpensesAmt": 56590905,
+        "NetAssetsOrFundBalancesEOYAmt": 58707462,
+        "MaterialDiversionOrMisuseInd": "0",
+        "ScheduleL_PartIV_Total": 5167622
+      },
+      "headline_metric_usd": 5167622,
+      "headline_metric_basis": "Single-year TY 2025 IRS Form 990 Schedule L Part IV medical-office rent ($5,167,622) paid to three LLCs >35% owned by Board Member (and former CEO) Ara Tavitian, MD. Strictly homogeneous Schedule L Part IV total; excludes GovernmentGrantsAmt ($7,724,249) and USASpending HHS grants.",
+      "schedule_l_part_iv": [
+        {
+          "person": "ARA TAVITIAN MD",
+          "relationship": "BOARD MEMBER",
+          "amount_usd": 5167622,
+          "description": "RENTAL - DR. TAVITIAN IS >35% OWNER OF RE VENTURES LLC, CCMP-DE, LLC & PARKWAY LLC WHICH LEASES MEDICAL OFFICE BUILDING SPACE FOR THE CONVENIENCE OF THE CENTER AT FAIR MARKET VALUE."
+        }
+      ],
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION C, LINE 19",
+          "text": "GOVERNING DOCUMENTS, THE CONFLICT-OF-INTEREST POLICY, AND FINANCIAL STATEMENTS ARE AVAILABLE TO THE PUBLIC UPON REQUEST. HOWEVER, CURRENT TAX LAW DOES NOT REQUIRE THESE DOCUMENTS BE PROVIDED TO THE PUBLIC."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "awards": [
+          {
+            "award_id": "H80CS10607",
+            "recipient_name": "COMPREHENSIVE COMMUNITY HEALTH CENTERS INC",
+            "award_amount_usd": 16917530,
+            "awarding_agency": "Department of Health and Human Services"
+          },
+          {
+            "award_id": "H8F40827",
+            "recipient_name": "COMPREHENSIVE COMMUNITY HEALTH CENTERS INC",
+            "award_amount_usd": 7281250,
+            "awarding_agency": "Department of Health and Human Services"
+          },
+          {
+            "award_id": "C81CS13347",
+            "recipient_name": "COMPREHENSIVE COMMUNITY HEALTH CENTERS INC",
+            "award_amount_usd": 1319950,
+            "awarding_agency": "Department of Health and Human Services"
+          }
+        ],
+        "public_funding_note": "Federally Qualified Health Center (FQHC) receiving $7,724,249 in TY 2025 GovernmentGrantsAmt and $25.52M+ in verified HHS HRSA Health Center Cluster & ARPA grants on USASpending."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "search_queries": [
+          "\"Comprehensive Community Health Centers\" \"Ara Tavitian\" OR \"RE Ventures\" OR \"Parkway LLC\" OR \"Schedule L\" OR \"rent\"",
+          "\"Comprehensive Community Health Centers\" \"Glendale\" fraud OR audit OR investigation OR \"Schedule L\" OR \"Tavitian\""
+        ],
+        "proof_summary": "Live Google searches confirm ZERO news coverage or public reporting of CCHC's $5,167,622 single-year TY 2025 Schedule L insider real-estate lease payments to Board Member Dr. Ara Tavitian's three LLCs (filed Nov. 16, 2026)."
+      }
+    },
+    {
+      "id": "w16-irs-06",
+      "category": "secondary_schedule_l_insider",
+      "ein": "27-0224623",
+      "org_name": "CENTER FOR FAMILY HEALTH AND EDUCATION",
+      "city": "PANORAMA CITY",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "tax_yr": "2025",
+      "tax_period_begin": "2025-01-01",
+      "tax_period_end": "2025-12-31",
+      "return_ts": "2026-11-16T12:11:48-08:00",
+      "irs_provenance": {
+        "object_id": "202613209349318676",
+        "xml_filename": "202613209349318676_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11D.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/270224623"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 2401623,
+        "CYTotalRevenueAmt": 23276104,
+        "CYTotalExpensesAmt": 18880142,
+        "NetAssetsOrFundBalancesEOYAmt": 23865417,
+        "MaterialDiversionOrMisuseInd": "false",
+        "ScheduleL_PartIV_Total": 1484198
+      },
+      "headline_metric_usd": 1484198,
+      "headline_metric_basis": "Single-year TY 2025 IRS Form 990 Schedule L Part IV rent ($1,484,198) paid across four officer-linked real-estate entities at an FQHC whose FY2024 Federal Single Audit reported 3 findings including a material weakness in money controls. Strictly homogeneous Schedule L Part IV total; excludes GovernmentGrantsAmt ($2,401,623) and USASpending HHS grant H80CS28984.",
+      "schedule_l_part_iv": [
+        {
+          "person": "PAN CITY PLAZA LLC PCP",
+          "relationship": "OFFICER",
+          "amount_usd": 692812,
+          "description": "RENT"
+        },
+        {
+          "person": "304 PCH HOLDINGS",
+          "relationship": "OFFICER",
+          "amount_usd": 503172,
+          "description": "RENT"
+        },
+        {
+          "person": "ORCHARD MEDICAL CENTER",
+          "relationship": "OFFICER",
+          "amount_usd": 159565,
+          "description": "RENT"
+        },
+        {
+          "person": "K AND K LIMITED HOLDINGS",
+          "relationship": "OFFICER",
+          "amount_usd": 128649,
+          "description": "RENT"
+        }
+      ],
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Section B, Line 12c",
+          "text": "THE ORGANIZATION'S CONFLICT OF INTEREST STATEMENTS ARE UPDATED AND REVIEWD ANNUALLY AND ALL CONFLICTS ARE DISCLOSED TO THE BOARD MEMBERS."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "awards": [
+          {
+            "award_id": "H80CS28984",
+            "recipient_name": "CENTER FOR FAMILY HEALTH & EDUCATION INC.",
+            "award_amount_usd": 4706697,
+            "awarding_agency": "Department of Health and Human Services"
+          }
+        ],
+        "public_funding_note": "San Fernando Valley FQHC receiving $2,401,623 in TY 2025 GovernmentGrantsAmt and $4,706,697 under HHS HRSA grant H80CS28984; Federal Audit Clearinghouse confirms FY2024 Single Audit ($2.2M expended) had 3 audit findings including a material weakness in money controls."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "search_queries": [
+          "\"Center for Family Health and Education\" \"Panorama City\" \"Pan City Plaza\" OR \"304 PCH\" OR \"Schedule L\" OR fraud OR audit"
+        ],
+        "proof_summary": "Live Google searches confirm ZERO news coverage or public reporting of CFHE's $1,484,198 single-year TY 2025 Schedule L rent payments to four officer-linked entities or its FY2024 Single Audit material weakness."
+      }
+    }
+  ],
+  "excluded_prior_press_candidates": [
+    {
+      "ein": "91-2167028",
+      "org_name": "FIRST TO SERVE INC",
+      "object_id": "202633059349301513",
+      "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11A.zip",
+      "gov_grants_usd": 37417456,
+      "material_diversion_ind": "true",
+      "exclusion_reason": "Prior 2024 LAist Inside Safe fraud-probe reporting and April 2026 Long Beach shelter contract termination coverage (Patch/Reddit). Note: its brand-new Oct. 31, 2026 TY 2025 Form 990 newly swears MaterialDiversionOrMisuseInd=true (former employee rental/financial assistance transactions reported to governmental authorities) plus $124,576 Schedule L rental-property deal with CEO Rev. Richard Reed — excluded from zero_prior_press_coverage list out of strict novelty discipline."
+    },
+    {
+      "ein": "95-3779310",
+      "org_name": "VERMONT-SLAUSON LDC INC",
+      "object_id": "202601359349312725",
+      "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+      "gov_grants_usd": 3239991,
+      "material_diversion_ind": "1",
+      "exclusion_reason": "Nov. 17, 2025 LA Business Journal article reported parent VSEDC's termination of finance director Federico Castillo over embezzlement (though LABJ did not have the May 15, 2026 Form 990 breakdown of $130,248 BEC + $25,000 unauthorized pre-signed blank checks = $155,248)."
+    },
+    {
+      "ein": "95-4704879",
+      "org_name": "A STEP TO FREEDOM",
+      "object_id": "202613099349301871",
+      "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11D.zip",
+      "gov_grants_usd": 8683210,
+      "schedule_l_total_usd": 1320585,
+      "exclusion_reason": "Already reported by the Los Angeles Times on July 22, 2026 ($1.7M over 3 years to CEO Kenya Croom's companies including ASF Solutions)."
+    }
+  ]
+}

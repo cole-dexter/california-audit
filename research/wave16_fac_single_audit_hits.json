@@ -1,0 +1,748 @@
+{
+  "metadata": {
+    "wave": 16,
+    "hunter": "fac-single-audit-16",
+    "track": "Federal Audit Clearinghouse (FAC) + USASpending.gov Live Programmatic Miner",
+    "generated_date": "2026-12-25",
+    "scope": "FY 2023–2026 California Single Audits programmatically mined via live api.fac.gov and cross-matched against api.usaspending.gov and live press novelty searches. Strictly non-duplicative of src/data/audit-dataset.json.",
+    "strict_non_additive_discipline": "All dollar metrics are strictly separated and typed: (1) federal_expenditures_expended_usd (SEFA total federal awards expended per audit year), (2) questioned_costs_usd (exact Single Audit questioned costs cited in auditor findings), and (3) subsequent_usaspending_obligations_usd (prime/sub-award obligations on USASpending.gov or county compliance reviews). These categories are NEVER summed together.",
+    "rejected_due_to_prior_press": [
+      {
+        "auditee_name": "Rialto Unified School District",
+        "report_id": "2025-06-GSAFAC-0000410706",
+        "questioned_costs_usd": 3043824,
+        "rejection_reason": "Widely reported in local press (Inland Empire Community News, Nov. 23, 2025; San Bernardino County Sentinel, Nov. 28, 2025 & July 17, 2026) regarding $3.04M Child Nutrition forensic investigation."
+      }
+    ],
+    "counts": {
+      "verified_unreported_discoveries": 6,
+      "fac_single_audit_reports_cited": 11,
+      "entity_types_covered": [
+        "non-profit",
+        "local (school district)",
+        "local (county government)",
+        "local (joint powers authority)"
+      ]
+    }
+  },
+  "discoveries": [
+    {
+      "id": "fac-w16-hope-the-mission-self-dealing-going-concern",
+      "rank": 1,
+      "auditee_name": "Hope the Mission",
+      "auditee_city": "North Hills",
+      "auditee_state": "CA",
+      "entity_type": "non-profit",
+      "uei": "KMJXBUR7LZD1",
+      "ein": "272053273",
+      "headline": "Hope the Mission: $1.32M Employee-Owned Catering Conflict, ~$16.5M Undocumented SLFRF Motel Procurement & Consecutive Going Concern Warnings While Federal Spending Surged 3.45x to $70.04M (FY2023–FY2024)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "CRITICAL — Employee Self-Dealing Questioned Costs + Consecutive Going Concern + Repeat Material Weaknesses + 3.45x Federal Funding Surge",
+      "auditor_firm": "Armanino",
+      "fac_reports": [
+        {
+          "report_id": "2023-12-GSAFAC-0000400384",
+          "audit_year": 2023,
+          "fy_end_date": "2023-12-31",
+          "submitted_date": "2026-01-26",
+          "fac_accepted_date": "2026-01-26",
+          "federal_expenditures_expended_usd": 20297738,
+          "gaap_results": "unmodified_opinion",
+          "major_program_opinion_types": ["Q"],
+          "is_going_concern_included": true,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2023-12-GSAFAC-0000400384",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2023-12-GSAFAC-0000400384",
+          "affected_major_programs": [
+            {
+              "aln": "21.027",
+              "program_name": "Coronavirus State and Local Fiscal Recovery Funds (SLFRF)",
+              "opinion": "Q",
+              "expended_usd_across_awards": 17910350
+            },
+            {
+              "aln": "14.231",
+              "program_name": "Emergency Solutions Grant Program (ESG)",
+              "opinion": "Q",
+              "expended_usd_across_awards": 1066069
+            }
+          ],
+          "key_findings": [
+            {
+              "reference_number": "2023-008",
+              "is_material_weakness": true,
+              "is_questioned_costs": true,
+              "is_modified_opinion": true,
+              "questioned_costs_usd": 1318527,
+              "undocumented_procurement_exposure_usd": 16500000,
+              "summary": "Auditors discovered that a catering vendor used by Hope the Mission was owned by an employee who was also involved in authorizing payments to that vendor, resulting in $1,318,527 in questioned costs. Separately, Hope the Mission incurred approximately $16.5 million in SLFRF federal expenditures for the acquisition and renovation of motels into permanent housing (Homekey) with zero documentation of contractor solicitation, selection method, competitive bidding, or price basis under 2 CFR §200.318-326."
+            },
+            {
+              "reference_number": "2023-009",
+              "is_material_weakness": true,
+              "is_questioned_costs": false,
+              "is_modified_opinion": false,
+              "omitted_sefa_capital_funds_usd": 16500000,
+              "summary": "Omitted approximately $16.5 million in federal capital project funds from its Schedule of Expenditures of Federal Awards (SEFA), violating 2 CFR §200.510(b)."
+            },
+            {
+              "reference_number": "2023-006",
+              "is_material_weakness": true,
+              "is_questioned_costs": false,
+              "summary": "Employees charging 100% of time to federal grants lacked required certifications or timecards; salaried employees had no method for indicating time worked; questioned costs listed as undetermined."
+            },
+            {
+              "reference_number": "2023-007",
+              "is_material_weakness": true,
+              "is_questioned_costs": false,
+              "summary": "Most non-payroll federal grant payments lacked evidence of invoice review and approval prior to payment."
+            }
+          ]
+        },
+        {
+          "report_id": "2024-12-GSAFAC-0000409290",
+          "audit_year": 2024,
+          "fy_end_date": "2024-12-31",
+          "submitted_date": "2026-03-31",
+          "fac_accepted_date": "2026-03-31",
+          "federal_expenditures_expended_usd": 70041846,
+          "gaap_results": "unmodified_opinion",
+          "major_program_opinion_types": ["Q", "U"],
+          "is_going_concern_included": true,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-12-GSAFAC-0000409290",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000409290",
+          "affected_major_programs": [
+            {
+              "aln": "21.027",
+              "program_name": "Coronavirus State and Local Fiscal Recovery Funds (SLFRF)",
+              "opinion": "Q",
+              "expended_usd_note": "Multiple SLFRF sub-awards including $15,528,180, $12,000,000, $3,555,932, $2,633,866, $2,397,051, $2,134,236, and $1,196,217."
+            },
+            {
+              "aln": "14.239",
+              "program_name": "HOME Investment Partnerships Program",
+              "opinion": "U",
+              "expended_usd": 11880000
+            }
+          ],
+          "key_findings": [
+            {
+              "reference_number": "2024-003",
+              "is_material_weakness": true,
+              "is_repeat_finding": true,
+              "is_modified_opinion": true,
+              "summary": "Repeat Material Weakness and Modified Opinion (Qualified) on procurement standards (2 CFR §200.318-326) across 11 SLFRF awards."
+            },
+            {
+              "reference_number": "2024-004",
+              "is_material_weakness": true,
+              "is_repeat_finding": true,
+              "is_modified_opinion": false,
+              "summary": "Repeat Material Weakness on Schedule of Expenditures of Federal Awards (SEFA) preparation (2 CFR §200.510(b))."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2023_federal_expenditures_expended_usd": 20297738,
+        "fy2024_federal_expenditures_expended_usd": 70041846,
+        "exact_questioned_costs_usd": 1318527,
+        "undocumented_slfrf_motel_procurement_usd": 16500000,
+        "usaspending_direct_prime_grant_obligations_usd": 1221242.99
+      },
+      "usaspending_verification": {
+        "queried_uei": "KMJXBUR7LZD1",
+        "prime_grants_count": 1,
+        "prime_grants_total_usd": 1221242.99,
+        "sample_award": "H79FG000895 (HHS, $1,221,242.99, 2022-09-30 to 2024-09-29, HOTV Mental Health and Substance Abuse Program)",
+        "passthrough_funding_note": "Majority of Hope the Mission's $70.04M FY2024 federal funding flows as state/local pass-through sub-awards (CA HCD Homekey / SLFRF / HOME), confirmed by its 3.45x SEFA jump from $20.30M (FY23) to $70.04M (FY24) and its July 2026 RFP seeking a 'Mega-Contract Blueprint ($100M+)' and OMB 2 CFR Part 200 compliance overhaul."
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "searches_executed": [
+          "\"Hope the Mission\" \"Single Audit\" OR \"questioned costs\" OR \"1,318,527\" OR \"going concern\" OR \"material weakness\"",
+          "\"Hope the Mission\" audit OR \"catering\" OR \"going concern\" OR \"SLFRF\""
+        ],
+        "search_findings": "Zero news or investigative articles report Hope the Mission's $1,318,527 employee-owned catering vendor questioned costs, $16.5M undocumented SLFRF motel procurement, $16.5M SEFA omission, or consecutive Going Concern warnings. Only automated ProPublica Nonprofit Explorer / Philanthropy.org database profiles and Hope the Mission's own July 15, 2026 Finance & Accounting RFP appear."
+      }
+    },
+    {
+      "id": "fac-w16-lennox-school-district-3yr-adverse-questioned-costs",
+      "rank": 2,
+      "auditee_name": "Lennox School District",
+      "auditee_city": "Lennox",
+      "auditee_state": "CA",
+      "entity_type": "local",
+      "uei": "WGAWPLQNHAT7",
+      "ein": "956001848",
+      "headline": "Lennox School District: Three Consecutive Years of Disclaimer/Adverse GAAP Opinions & $3,504,332 in Cumulative Federal Questioned Costs Across ESSER & IDEA While Receiving $3.34M in 2025–2026 Federal Sub-Grants",
+      "taxonomy_id": "improper_payments",
+      "severity": "CRITICAL — 3 Consecutive Years Disclaimer/Adverse GAAP + Qualified Major Federal Programs + $3.50M Cumulative Questioned Costs",
+      "auditor_firm": "Eide Bailly LLP",
+      "fac_reports": [
+        {
+          "report_id": "2023-06-GSAFAC-0000033148",
+          "audit_year": 2023,
+          "fy_end_date": "2023-06-30",
+          "submitted_date": "2024-03-26",
+          "fac_accepted_date": "2024-03-26",
+          "federal_expenditures_expended_usd": 16507358,
+          "gaap_results": "disclaimer_of_opinion",
+          "major_program_opinion_types": ["Q", "U"],
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2023-06-GSAFAC-0000033148",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2023-06-GSAFAC-0000033148",
+          "key_findings": [
+            {
+              "reference_number": "2023-004",
+              "aln": "84.425D",
+              "program_name": "COVID-19: Elementary and Secondary School Emergency Relief II (ESSER II)",
+              "is_material_weakness": true,
+              "is_questioned_costs": true,
+              "is_modified_opinion": true,
+              "questioned_costs_usd": 1513982,
+              "summary": "District failed to maintain any capital asset inventory (2 CFR §200.313) and expended $1,513,982 of ESSER II funds on capital expenditures without required written preapproval from CDE (2 CFR §200.439)."
+            },
+            {
+              "reference_number": "2023-005",
+              "aln": "84.425D, 84.425U",
+              "is_material_weakness": true,
+              "is_repeat_finding": true,
+              "is_modified_opinion": true,
+              "summary": "Unable to provide financial records or supporting documents agreeing to FTE positions reported on the ESSER annual report."
+            }
+          ]
+        },
+        {
+          "report_id": "2024-06-GSAFAC-0000344307",
+          "audit_year": 2024,
+          "fy_end_date": "2024-06-30",
+          "submitted_date": "2025-01-06",
+          "fac_accepted_date": "2025-01-06",
+          "federal_expenditures_expended_usd": 15172248,
+          "gaap_results": "unmodified_opinion,adverse_opinion",
+          "major_program_opinion_types": ["Q"],
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000344307",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000344307",
+          "key_findings": [
+            {
+              "reference_number": "2024-004",
+              "aln": "84.425D, 84.425U, 84.425W",
+              "program_name": "Education Stabilization Fund (ESSER III)",
+              "is_material_weakness": true,
+              "is_repeat_finding": true,
+              "is_questioned_costs": true,
+              "is_modified_opinion": true,
+              "questioned_costs_usd": 833253,
+              "summary": "Repeat of 2023-004: District still maintained no capital asset inventory and spent $833,253 of ESSER III / Learning Loss funds on capital expenditures without required CDE preapproval."
+            },
+            {
+              "reference_number": "2024-005",
+              "aln": "84.425D, 84.425U, 84.425W",
+              "is_material_weakness": true,
+              "is_repeat_finding": true,
+              "is_modified_opinion": true,
+              "summary": "Repeat of 2023-005: Unable to provide financial records agreeing to expenditures or FTE counts reported to CDE for 2 of 2 annual ESSER reports tested."
+            }
+          ]
+        },
+        {
+          "report_id": "2025-06-GSAFAC-0000404634",
+          "audit_year": 2025,
+          "fy_end_date": "2025-06-30",
+          "submitted_date": "2026-02-24",
+          "fac_accepted_date": "2026-02-24",
+          "federal_expenditures_expended_usd": 13303029,
+          "gaap_results": "unmodified_opinion,adverse_opinion",
+          "major_program_opinion_types": ["Q", "U"],
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000404634",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000404634",
+          "key_findings": [
+            {
+              "reference_number": "2025-005",
+              "aln": "84.027, 84.027A, 84.173",
+              "program_name": "Special Education Cluster (IDEA)",
+              "is_material_weakness": true,
+              "is_questioned_costs": true,
+              "is_modified_opinion": true,
+              "questioned_costs_usd": 107376,
+              "summary": "Missing time accounting for 3 employees ($20,687) plus an $86,688 unallowable journal entry charged to IDEA Special Education that did not relate to services for IDEA students."
+            },
+            {
+              "reference_number": "2025-006",
+              "aln": "84.027, 84.027A, 84.173",
+              "program_name": "Special Education Cluster (IDEA)",
+              "is_material_weakness": true,
+              "is_questioned_costs": true,
+              "is_modified_opinion": true,
+              "questioned_costs_usd": 329703,
+              "summary": "No procedures to verify SAM.gov suspension/debarment exclusions (2 CFR §180.300) and contracts omitted mandatory federal provisions (Clean Air Act, Suspension/Debarment, Byrd Anti-Lobbying)."
+            },
+            {
+              "reference_number": "2025-007",
+              "aln": "84.425U",
+              "program_name": "Education Stabilization Fund (ESSER III)",
+              "is_material_weakness": true,
+              "is_repeat_finding": true,
+              "is_questioned_costs": true,
+              "is_modified_opinion": true,
+              "questioned_costs_usd": 720018,
+              "summary": "Third consecutive year repeat of 2024-004 / 2023-004: District still does not maintain an equipment listing under 2 CFR §200.313, triggering $720,018 in FY2025 questioned costs."
+            },
+            {
+              "reference_number": "2025-008",
+              "aln": "84.425U, 84.425W",
+              "is_material_weakness": true,
+              "is_repeat_finding": true,
+              "is_modified_opinion": true,
+              "summary": "Third consecutive year repeat reporting failure: improperly reported encumbered expenditures instead of actual expenditures on 2 of 3 quarterly CDE reports and lacked supporting records for annual report."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2023_federal_expenditures_expended_usd": 16507358,
+        "fy2024_federal_expenditures_expended_usd": 15172248,
+        "fy2025_federal_expenditures_expended_usd": 13303029,
+        "three_year_cumulative_questioned_costs_usd": 3504332,
+        "questioned_costs_breakdown": {
+          "fy2023_finding_2023_004": 1513982,
+          "fy2024_finding_2024_004": 833253,
+          "fy2025_finding_2025_005": 107376,
+          "fy2025_finding_2025_006": 329703,
+          "fy2025_finding_2025_007": 720018
+        },
+        "usaspending_subsequent_2025_2026_subawards_usd": 3342798.39
+      },
+      "usaspending_verification": {
+        "queried_uei": "WGAWPLQNHAT7",
+        "subawards_2023_2026_sample_25_usd": 7579811.95,
+        "subawards_2025_2026_count": 17,
+        "subawards_2025_2026_total_usd": 3342798.39,
+        "recent_2026_subawards_post_adverse_audit": [
+          "2026-08-25: $191,744.00 (US ED via CA Dept. of Education, prime ASST_NON_S365A260005_091)",
+          "2026-09-22: $15,674.00 (US ED via CA Dept. of Education, prime ASST_NON_S365A260005_091)",
+          "2026-10-31: $51,768.27 (USDA via CA Dept. of Education, prime ASST_NON_267CACA3N1099_012)",
+          "2026-11-30: $11,195.52 (USDA via CA Dept. of Education, prime ASST_NON_267CACA1L1603_012)"
+        ]
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "searches_executed": [
+          "\"Lennox School District\" \"Single Audit\" OR \"adverse opinion\" OR \"questioned costs\" OR \"1,513,982\" OR \"833,253\"",
+          "\"Lennox School District\" audit OR \"ESSER\" OR \"adverse opinion\" OR \"equipment\""
+        ],
+        "search_findings": "Zero press articles cover Lennox School District's three consecutive Disclaimer/Adverse GAAP opinions or $3.50M in cumulative federal questioned costs. Search results return only the district's own financial portal, budget PDFs, and an unrelated Lennox School District in South Dakota."
+      }
+    },
+    {
+      "id": "fac-w16-county-of-kings-cdbg-home-questioned-costs",
+      "rank": 3,
+      "auditee_name": "County of Kings",
+      "auditee_city": "Hanford",
+      "auditee_state": "CA",
+      "entity_type": "local",
+      "uei": "MHSYMZNJMZB1",
+      "ein": "946000814",
+      "headline": "County of Kings: Qualified Opinions on Both HUD CDBG & HOME Programs With $755,980 in FY2025 Questioned Costs After Failing to Verify Insurance/Occupancy on 17 of 32 Sampled Housing Loans",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — Dual Major Program Qualified Opinions + Material Noncompliance + $755,980 Questioned Costs + $12.17M Ongoing Federal Prime & Sub-Awards",
+      "auditor_firm": "Price Paige & Company",
+      "fac_reports": [
+        {
+          "report_id": "2025-06-GSAFAC-0000409752",
+          "audit_year": 2025,
+          "fy_end_date": "2025-06-30",
+          "submitted_date": "2026-04-09",
+          "fac_accepted_date": "2026-04-09",
+          "federal_expenditures_expended_usd": 82134018,
+          "gaap_results": "unmodified_opinion",
+          "major_program_opinion_types": ["Q", "U"],
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": true,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000409752",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000409752",
+          "affected_major_programs": [
+            {
+              "aln": "14.228",
+              "program_name": "Community Development Block Grants / State's Program (CDBG)",
+              "opinion": "Q",
+              "expended_usd_across_awards": 7785406
+            },
+            {
+              "aln": "14.239",
+              "program_name": "HOME Investment Partnerships Program",
+              "opinion": "Q",
+              "expended_usd_across_awards": 6824683
+            }
+          ],
+          "key_findings": [
+            {
+              "reference_number": "2025-003",
+              "aln": "14.228",
+              "program_name": "Community Development Block Grant (CDBG) passed through CA HCD",
+              "is_material_weakness": true,
+              "is_questioned_costs": true,
+              "is_modified_opinion": true,
+              "questioned_costs_usd": 350896,
+              "summary": "In continuing loan compliance testing, Kings County could not produce proof of insurance or borrower occupancy for 11 of 16 sampled CDBG loans (68.8% failure rate), triggering $350,896 in questioned costs and Qualified Opinion."
+            },
+            {
+              "reference_number": "2025-004",
+              "aln": "14.239",
+              "program_name": "HOME Investment Partnerships Program passed through CA HCD",
+              "is_material_weakness": true,
+              "is_questioned_costs": true,
+              "is_modified_opinion": true,
+              "questioned_costs_usd": 405084,
+              "summary": "In continuing loan compliance testing, Kings County could not produce proof of insurance or borrower occupancy for 6 of 16 sampled HOME loans (37.5% failure rate), triggering $405,084 in questioned costs and Qualified Opinion."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2025_federal_expenditures_expended_usd": 82134018,
+        "exact_questioned_costs_usd": 755980,
+        "questioned_costs_breakdown": {
+          "fy2025_finding_2025_003_cdbg": 350896,
+          "fy2025_finding_2025_004_home": 405084
+        },
+        "usaspending_prime_grants_2023_2026_usd": 2546414,
+        "usaspending_subawards_2025_2026_usd": 9626990
+      },
+      "usaspending_verification": {
+        "queried_uei": "MHSYMZNJMZB1",
+        "prime_grants_count": 5,
+        "prime_grants_total_usd": 2546414,
+        "notable_prime_awards": [
+          "15JCOPS25GG00764UHPX (DOJ COPS Hiring, $250,000, 2025-10-01 to 2030-09-30)",
+          "15PBJA24GG04001GUNP (DOJ PSN, $368,809, 2024-10-01 to 2027-09-30)",
+          "15PBJA22GG04501COAP (DOJ COAP, $1,298,119, 2022-10-01 to 2027-06-30)"
+        ],
+        "subawards_2025_2026_count": 22,
+        "subawards_2025_2026_total_usd": 9626990,
+        "recent_2026_subawards": [
+          "2026-02-28: $576,504.00 (USDA via CA Dept. of Health Services)",
+          "2026-05-31: $508,418.00 (USDA via CA Dept. of Health Services)",
+          "2025-10-22: $228,329.00 (DOJ via Cal OES, VW25029401)"
+        ]
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "searches_executed": [
+          "\"County of Kings\" OR \"Kings County\" \"Single Audit\" \"350,896\" OR \"405,084\" OR \"questioned costs\" CDBG HOME",
+          "\"County of Kings\" OR \"Kings County\" audit \"CDBG\" OR \"HOME\" \"2025\" OR \"2026\""
+        ],
+        "search_findings": "Zero news or media coverage of Kings County's April 2026 FY2025 Single Audit findings, dual Qualified Opinions on HUD CDBG/HOME, or $755,980 in questioned costs."
+      }
+    },
+    {
+      "id": "fac-w16-empowered-4-life-foundation-3yr-total-disclaimer",
+      "rank": 4,
+      "auditee_name": "Empowered 4 Life Foundation",
+      "auditee_city": "Inglewood",
+      "auditee_state": "CA",
+      "entity_type": "non-profit",
+      "uei": "YV21LFKDD1Y7",
+      "ein": "800691282",
+      "headline": "Empowered 4 Life Foundation: Three Consecutive Years of Complete Disclaimer of Opinion on Both Financial Statements & USDA Child Food Program (CACFP) + Going Concern While Expending $6.42M in Federal Funds (FY2023–FY2025)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "CRITICAL — 3 Consecutive Years Total Disclaimer of Opinion on GAAP AND Major Federal Program (ALN 10.558) + Going Concern + Multi-Year Delinquent Audits",
+      "auditor_firm": "Vasquez & Company LLP",
+      "fac_reports": [
+        {
+          "report_id": "2023-09-GSAFAC-0000415260",
+          "audit_year": 2023,
+          "fy_end_date": "2023-09-30",
+          "submitted_date": "2026-04-10",
+          "fac_accepted_date": "2026-04-10",
+          "federal_expenditures_expended_usd": 2266274,
+          "cacfp_aln_10_558_expended_usd": 1822838,
+          "gaap_results": "disclaimer_of_opinion",
+          "major_program_opinion_types": ["D"],
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2023-09-GSAFAC-0000415260",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2023-09-GSAFAC-0000415260",
+          "key_findings": [
+            {
+              "reference_number": "2023-001",
+              "aln": "10.558",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "summary": "Disclaimer of Opinion on both financial statements and USDA CACFP major program; FY2022 audit submitted ~3 years late (March 27, 2026) and FY2023 submitted April 10, 2026 due to lack of dedicated accounting team and severe delays in providing supporting documentation."
+            }
+          ]
+        },
+        {
+          "report_id": "2024-09-GSAFAC-0000427715",
+          "audit_year": 2024,
+          "fy_end_date": "2024-09-30",
+          "submitted_date": "2026-08-31",
+          "fac_accepted_date": "2026-08-31",
+          "federal_expenditures_expended_usd": 2000144,
+          "cacfp_aln_10_558_expended_usd": 1605608,
+          "gaap_results": "disclaimer_of_opinion",
+          "major_program_opinion_types": ["D"],
+          "is_going_concern_included": true,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-09-GSAFAC-0000427715",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-09-GSAFAC-0000427715",
+          "key_findings": [
+            {
+              "reference_number": "2024-001",
+              "aln": "10.558",
+              "is_material_weakness": true,
+              "is_repeat_finding": true,
+              "is_modified_opinion": true,
+              "summary": "Second consecutive Disclaimer of Opinion on GAAP and USDA CACFP (ALN 10.558, FAIN 19-NP-CS passed through CDE) plus Going Concern warning; FY2024 audit submitted 14 months past deadline."
+            }
+          ]
+        },
+        {
+          "report_id": "2025-09-GSAFAC-0000440320",
+          "audit_year": 2025,
+          "fy_end_date": "2025-09-30",
+          "submitted_date": "2026-12-22",
+          "fac_accepted_date": "2026-12-22",
+          "federal_expenditures_expended_usd": 2153140,
+          "cacfp_aln_10_558_expended_usd": 1684698,
+          "gaap_results": "disclaimer_of_opinion",
+          "major_program_opinion_types": ["D"],
+          "is_going_concern_included": true,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-09-GSAFAC-0000440320",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-09-GSAFAC-0000440320",
+          "key_findings": [
+            {
+              "reference_number": "2025-001",
+              "aln": "10.558",
+              "is_material_weakness": true,
+              "is_repeat_finding": true,
+              "is_modified_opinion": true,
+              "summary": "Third consecutive Disclaimer of Opinion on GAAP and USDA CACFP (ALN 10.558) plus Going Concern warning (accepted Dec. 22, 2026). Foundation still has no dedicated accounting team while continuing to receive $2.15M/yr in federal child nutrition reimbursements."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2023_federal_expenditures_expended_usd": 2266274,
+        "fy2024_federal_expenditures_expended_usd": 2000144,
+        "fy2025_federal_expenditures_expended_usd": 2153140,
+        "three_year_total_federal_expenditures_under_disclaimer_usd": 6419558,
+        "three_year_cacfp_aln_10_558_expended_usd": 5113144,
+        "exact_questioned_costs_usd": null,
+        "questioned_costs_note": "Auditors issued a Disclaimer of Opinion (unable to obtain sufficient audit evidence to express any opinion) for all three years."
+      },
+      "usaspending_verification": {
+        "queried_uei": "YV21LFKDD1Y7",
+        "usaspending_2023_2026_rows": 0,
+        "continued_funding_proof": "USDA CACFP funds (ALN 10.558, FAIN 19-NP-CS) are state-administered pass-through reimbursements via the California Department of Education (CDE). Continued funding across FY2023 ($2.27M), FY2024 ($2.00M), and FY2025 ($2.15M) despite multi-year delinquent audits and consecutive Disclaimers of Opinion is directly proven by the three FAC SEFAs (latest accepted Dec. 22, 2026); HigherGov separately tracks 98 historical CACFP/SFSP sub-grant records totaling $8.1M+."
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "searches_executed": [
+          "\"Empowered 4 Life Foundation\" \"Single Audit\" OR \"disclaimer of opinion\" OR \"going concern\" OR \"CACFP\""
+        ],
+        "search_findings": "Zero press articles. Only automated ProPublica, HigherGov, Philanthropy.org, and GuideStar database profiles exist; FY2025 Single Audit was just accepted on Dec. 22, 2026."
+      }
+    },
+    {
+      "id": "fac-w16-eviction-defense-collaborative-cdbg-disclaimer",
+      "rank": 5,
+      "auditee_name": "Eviction Defense Collaborative, Inc., a California Nonprofit Public Benefit Corporation",
+      "auditee_city": "San Francisco",
+      "auditee_state": "CA",
+      "entity_type": "non-profit",
+      "uei": "MQ8WHRYNH481",
+      "ein": "943342323",
+      "headline": "Eviction Defense Collaborative (San Francisco): Disclaimer of Opinion on $3.59M HUD CDBG Major Program + Going Concern Warning After Controller Departure — Followed Immediately by a $5.12M City CDBG Sub-Grant",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — Major Federal Program Disclaimer of Opinion (ALN 14.218) + Going Concern + Material Weaknesses + $5.12M Subsequent CDBG Sub-Grant",
+      "auditor_firm": "O'Connor & Co",
+      "fac_reports": [
+        {
+          "report_id": "2024-06-GSAFAC-0000424642",
+          "audit_year": 2024,
+          "fy_end_date": "2024-06-30",
+          "submitted_date": "2026-07-27",
+          "fac_accepted_date": "2026-07-27",
+          "federal_expenditures_expended_usd": 4219272,
+          "gaap_results": "unmodified_opinion",
+          "major_program_opinion_types": ["D"],
+          "is_going_concern_included": true,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000424642",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000424642",
+          "affected_major_programs": [
+            {
+              "aln": "14.218",
+              "program_name": "Community Development Block Grants / Entitlement Grants (CDBG)",
+              "opinion": "D",
+              "expended_usd_across_awards": 3589571
+            }
+          ],
+          "key_findings": [
+            {
+              "reference_number": "2024-001",
+              "is_material_weakness": true,
+              "is_questioned_costs": false,
+              "summary": "During transition from QuickBooks to Blackbaud NXT, accrued liabilities (compensated absences, payroll/payroll taxes, 401k, subcontractor accrued expenses) were not updated, analyzed, or reconciled at year-end."
+            },
+            {
+              "reference_number": "2024-002",
+              "aln": "14.218",
+              "is_material_weakness": true,
+              "is_questioned_costs": true,
+              "summary": "Following departure of Controller and accounting staff (replaced by outsourced firm Scrubbed.net), EDC lacked internal controls for allocating, recording, and reporting federal costs under OMB Uniform Guidance and failed to provide sufficient supporting documentation to audit HUD CDBG (ALN 14.218), resulting in a Disclaimer of Opinion on Compliance for Each Major Program."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 4219272,
+        "fy2024_cdbg_disclaimed_expended_usd": 3589571,
+        "exact_questioned_costs_usd": null,
+        "questioned_costs_note": "FAC flags is_questioned_costs=Y on Finding 2024-002; auditors issued a Disclaimer of Opinion due to insufficient supporting documentation.",
+        "usaspending_subsequent_cdbg_subgrant_usd": 5117000,
+        "usaspending_2023_2024_cdbg_subgrants_total_usd": 6505999
+      },
+      "usaspending_verification": {
+        "queried_uei": "MQ8WHRYNH481",
+        "subawards_2023_2026_count": 2,
+        "subawards_2023_2026_total_usd": 6505999,
+        "awards": [
+          "Sub-Award 220962-24: $5,117,000.00 awarded 2024-07-01 by City and County of San Francisco under HUD prime ASST_NON_B-24-MC-06-0016_086 ('TENANT RIGHT TO COUNSEL LEAD PARTNER') — issued immediately after the FY2024 period on which auditors disclaimed an opinion on CDBG.",
+          "Sub-Award 203981-23: $1,388,999.00 awarded 2023-07-01 by City and County of San Francisco under HUD prime ASST_NON_B-23-MC-06-0016_086."
+        ]
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "searches_executed": [
+          "\"Eviction Defense Collaborative\" \"Single Audit\" OR \"disclaimer of opinion\" OR \"going concern\" OR \"material weakness\"",
+          "\"Eviction Defense Collaborative\" audit OR \"CDBG\" OR \"Controller\" OR \"Scrubbed\""
+        ],
+        "search_findings": "Zero press articles cover Eviction Defense Collaborative's July 2026 FY2024 Single Audit Disclaimer of Opinion on HUD CDBG, Going Concern warning, or accounting collapse."
+      }
+    },
+    {
+      "id": "fac-w16-hub-cities-consortium-jpa-going-concern-repeat-mw",
+      "rank": 6,
+      "auditee_name": "Hub Cities Consortium Joint Powers Authority",
+      "auditee_city": "South Gate",
+      "auditee_state": "CA",
+      "entity_type": "local",
+      "uei": "XK2QZW44B3U9",
+      "ein": "954173716",
+      "headline": "Hub Cities Consortium JPA (Southeast LA): Going Concern Warning, Repeat SEFA Material Weakness & Unverified WIOA Accrued Expenses ($29,106) While Collecting ~$2.2M in LA County Pass-Through Funds",
+      "taxonomy_id": "unverified_spending",
+      "severity": "MEDIUM-HIGH — JPA Going Concern + Repeat Material Weakness + Questioned Costs + Corroborated LA County Auditor-Controller Priority 1 Review (June 2026)",
+      "auditor_firm": "Vasquez & Company LLP",
+      "fac_reports": [
+        {
+          "report_id": "2024-06-GSAFAC-0000395077",
+          "audit_year": 2024,
+          "fy_end_date": "2024-06-30",
+          "submitted_date": "2026-01-19",
+          "fac_accepted_date": "2026-01-19",
+          "federal_expenditures_expended_usd": 5126010,
+          "gaap_results": "unmodified_opinion",
+          "major_program_opinion_types": ["U"],
+          "is_going_concern_included": true,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": true,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000395077",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000395077",
+          "affected_major_programs": [
+            {
+              "aln": "17.258",
+              "program_name": "WIOA Adult Program",
+              "opinion": "U",
+              "expended_usd": 1355035
+            },
+            {
+              "aln": "17.259",
+              "program_name": "WIOA Youth Activities",
+              "opinion": "U",
+              "expended_usd": 1249361
+            },
+            {
+              "aln": "17.278",
+              "program_name": "WIOA Dislocated Worker Formula Grants",
+              "opinion": "U",
+              "expended_usd": 596646
+            },
+            {
+              "aln": "21.027",
+              "program_name": "Coronavirus State and Local Fiscal Recovery Funds",
+              "opinion": "U",
+              "expended_usd": 1602979
+            }
+          ],
+          "key_findings": [
+            {
+              "reference_number": "2024-001",
+              "is_material_weakness": true,
+              "is_repeat_finding": true,
+              "summary": "Repeat Material Weakness in preparation of the Schedule of Expenditures of Federal Awards (SEFA) across WIOA and SLFRF programs; required significant auditor revisions for both FY2023 and FY2024."
+            },
+            {
+              "reference_number": "2024-002",
+              "aln": "17.258, 17.278",
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 29106,
+              "summary": "Year-end accrued expenses of $29,106 charged to WIOA Adult and Dislocated Worker grants (LA County Contract 2223-AJCC-GC) lacked invoice support and included partially paid accruals for dropped participants, requiring auditor adjusting reversal."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 5126010,
+        "exact_questioned_costs_usd": 29106,
+        "subsequent_la_county_deo_cost_reimbursement_payments_usd": 2200000
+      },
+      "usaspending_verification": {
+        "queried_uei": "XK2QZW44B3U9",
+        "usaspending_2023_2026_rows": 0,
+        "county_oversight_corroboration": "LA County Department of Auditor-Controller Contract Compliance Review (issued June 1, 2026, https://file.lacounty.gov/SDSInter/auditor/cmr/1210146_2026-06-01HubCitiesConsortium-ADEOProgramsProvider-ContractComplianceReview.pdf) confirms LA County Department of Economic Opportunity (DEO) paid Hub Cities Consortium approximately $2.2 million on a cost-reimbursement basis from September 2024 through March 2025 despite consecutive FY2023 and FY2024 Single Audit material weaknesses, late audit filings, inequitable shared/indirect cost allocation, and Going Concern warning — issuing a Priority 1 corrective recommendation."
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "searches_executed": [
+          "\"Hub Cities Consortium\" \"Single Audit\" OR \"going concern\" OR \"questioned costs\" OR \"material weakness\""
+        ],
+        "search_findings": "Zero news articles cover Hub Cities Consortium JPA's FY2024 Going Concern warning, repeat SEFA material weaknesses, $29,106 unsupported WIOA accruals, or the June 1, 2026 LA County Auditor-Controller Priority 1 compliance review."
+      }
+    }
+  ]
+}

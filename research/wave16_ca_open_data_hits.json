@@ -1,0 +1,546 @@
+{
+  "metadata": {
+    "wave": 16,
+    "hunter": "Wave 16 Hunter 4 — California Local Debt, SCO Delinquency & Procurement/Contract-Splitting Raw-Data Miner (debt-sco-anomaly-16)",
+    "module": "wave16_ca_open_data_hits",
+    "generated_utc": "2026-12-25T00:15:00Z",
+    "data_sources_mined": [
+      {
+        "portal": "City of Los Angeles Controller Checkbook L.A. (Socrata Open Data API)",
+        "dataset_id": "pggv-e4fn",
+        "api_url": "https://controllerdata.lacity.org/resource/pggv-e4fn.json",
+        "portal_url": "https://controllerdata.lacity.org/d/pggv-e4fn",
+        "data_freshness": "Updated 2026-12-10 (through FY 2027 / Dec 2026)"
+      },
+      {
+        "portal": "California State Treasurer — CDIAC DebtWatch API (Issuance, ADTR, Default-Draws)",
+        "api_urls": [
+          "https://debtwatch.treasurer.ca.gov/api/dataset/issues/search",
+          "https://debtwatch.treasurer.ca.gov/api/dataset/adtrs/search",
+          "https://debtwatch.treasurer.ca.gov/api/dataset/draws/search"
+        ],
+        "portal_url": "https://debtwatch.treasurer.ca.gov/",
+        "records_scanned": "7,763 Sold 2022-2026 bond/debt issues; 54,889 ADTR filings; 713 Default-Draw records"
+      },
+      {
+        "portal": "California State Controller's Office (SCO) — ByTheNumbers Financial Transactions Reports (FTR) Delinquency Datasets",
+        "dataset_ids": {
+          "cities_fy22_23": "kvz8-ymxm",
+          "cities_fy23_24": "h2qh-ehim",
+          "cities_fy24_25": "yubp-ucad",
+          "special_districts_fy21_22": "udxr-rcgh",
+          "special_districts_fy22_23": "en47-vkkk",
+          "special_districts_fy23_24": "9whd-sig6",
+          "special_districts_fy24_25": "p5m8-v9vf"
+        },
+        "api_base_url": "https://bythenumbers.sco.ca.gov/resource/{dataset_id}.json",
+        "data_freshness": "Updated Oct-Dec 2026 (through FY 2024-25)"
+      }
+    ],
+    "deduplication_verified_against": "src/data/audit-dataset.json (282 existing cases checked; zero entity/finding overlap)",
+    "methodology_and_defamation_safety": "All 5 discoveries are derived strictly from live official California state and municipal .gov open-data APIs. Every figure is mathematically reproducible from the exact record IDs and API queries listed below. Findings are framed neutrally as verifiable statutory threshold-clustering, reporting non-compliance, reserve depletion, fee concentration, or unspent proceeds anomalies; no criminal intent or wrongdoing is alleged absent an enforcement or judicial finding."
+  },
+  "discoveries": [
+    {
+      "id": "w16-lapl-sub-100k-po-splitting-golden-star-eplus-2020-2027",
+      "rank": 1,
+      "category": "Procurement Threshold-Hugging / Sequential Same-Day Purchase Order Splitting",
+      "title": "Los Angeles Public Library Systematic Sub-$100,000 Same-Day Sequential PO Splitting with Golden Star Technology Inc. & ePlus Technology Inc. ($4.5M+ in Threshold-Hugging IT Hardware Clusters, FY 2020–2027)",
+      "agency": "City of Los Angeles — Los Angeles Public Library (Department 44, LIBRARY) / Department of General Services (GAE)",
+      "vendors_involved": [
+        "GOLDEN STAR TECHNOLOGY INC",
+        "EPLUS TECHNOLOGY INC"
+      ],
+      "region": "Los Angeles County",
+      "timeframe": "FY 2019–FY 2027 (active through October 2026)",
+      "headline_metric": "45 POs to Golden Star Technology Inc. in $95,000–$99,999.99 vs. 2 in $100,000–$105,000 (22.5-to-1 cliff at $100,000), including 11 consecutive same-day POs on June 4, 2026 each for exactly $99,951.50 ($48.50 below $100,000; $1,099,466.50 total)",
+      "amount_low_usd": 3267175.06,
+      "amount_high_usd": 4850000.00,
+      "amount_basis": "Non-additive forensic bounds: $3,267,175.06 represents 33 Golden Star Technology POs in the $95,000–$99,999.99 band during FY 2024–FY 2027 alone; across FY 2019–FY 2027, 45 Golden Star POs in $95K–$99,999.99 plus 12 ePlus Technology POs in $95K–$99,999.99 (including an 8-PO two-day Palo Alto firewall cluster totaling $771,055.05) exceed $4.85M in sub-$100,000 threshold-clustered IT orders.",
+      "statutory_threshold_context": "Under Los Angeles City Charter Section 371(a) and Los Angeles Administrative Code (LAAC) Section 10.15(a) (and LAAC Section 10.8.4 non-construction contract compliance triggers), $100,000 is the major formal competitive-bidding, City Council/Board contract-approval, and affirmative compliance threshold for City of Los Angeles non-construction purchases and contracts. Purchase orders issued with the 'GAE44BO...' prefix reflect General Services / Automated Purchasing Blanket/Purchase Orders for Library (Department 44).",
+      "statistical_proof": {
+        "golden_star_all_pos_distribution_fy2019_2027": {
+          "total_distinct_pos": 322,
+          "under_50k": 212,
+          "50k_to_90k": 54,
+          "90k_to_95k": 6,
+          "95k_to_99999_99": 45,
+          "100k_to_105k": 2,
+          "105k_to_150k": 0,
+          "over_150k": 3,
+          "cliff_ratio_95k_100k_vs_100k_105k": "22.5 to 1"
+        },
+        "library_all_vendors_fy2022_2027": {
+          "pos_95k_to_99999_99": 78,
+          "pos_100k_to_105k": 12,
+          "cliff_ratio": "6.5 to 1",
+          "top_vendors_95k_to_99999_99": {
+            "GOLDEN STAR TECHNOLOGY INC": 39,
+            "EPLUS TECHNOLOGY INC": 12,
+            "V T P INC": 6,
+            "INSIGHT PUBLIC SECTOR INC": 5,
+            "INFOUSA MARKETING INC": 4
+          },
+          "top_vendors_100k_to_105k": {
+            "V T P INC": 6,
+            "GOLDEN STAR TECHNOLOGY INC": 2,
+            "EPLUS TECHNOLOGY INC": 0,
+            "INSIGHT PUBLIC SECTOR INC": 0
+          }
+        }
+      },
+      "smoking_gun_same_day_clusters": [
+        {
+          "vendor": "GOLDEN STAR TECHNOLOGY INC",
+          "po_date": "2026-06-04",
+          "fiscal_year": "2027",
+          "po_count": 11,
+          "each_po_amount_usd": 99951.50,
+          "dollars_below_100k_threshold": 48.50,
+          "cluster_total_usd": 1099466.50,
+          "description": "TO ENCUMBER FUNDS FOR IT SUPPLIES",
+          "po_numbers": [
+            "GAE44BO26005056M",
+            "GAE44BO26005057M",
+            "GAE44BO26005058M",
+            "GAE44BO26005060M",
+            "GAE44BO26005061M",
+            "GAE44BO26005062M",
+            "GAE44BO26005063M",
+            "GAE44BO26005064M",
+            "GAE44BO26005065M",
+            "GAE44BO26005066M",
+            "GAE44BO26005067M"
+          ]
+        },
+        {
+          "vendor": "GOLDEN STAR TECHNOLOGY INC",
+          "po_date": "2024-08-21",
+          "fiscal_year": "2025",
+          "po_count": 2,
+          "each_po_amount_usd": 99996.52,
+          "dollars_below_100k_threshold": 3.48,
+          "cluster_total_usd": 199993.04,
+          "description": "TO ENCUMBER FUNDS FOR DIGITAL INCLUSION PROJECT",
+          "po_numbers": [
+            "GAE44BO25T07010M",
+            "GAE44BO25T07011M"
+          ]
+        },
+        {
+          "vendor": "GOLDEN STAR TECHNOLOGY INC",
+          "po_date": "2024-08-28",
+          "fiscal_year": "2025",
+          "po_count": 5,
+          "each_po_amount_usd": 98745.25,
+          "dollars_below_100k_threshold": 1254.75,
+          "cluster_total_usd": 493726.25,
+          "description": "TO ENCUMBER FUNDS FOR STAFF COMPUTER REPLACEMENT",
+          "po_numbers": [
+            "GAE44BO25008023M",
+            "GAE44BO25008024M",
+            "GAE44BO25008025M",
+            "GAE44BO25008026M",
+            "GAE44BO25008027M"
+          ]
+        },
+        {
+          "vendor": "GOLDEN STAR TECHNOLOGY INC",
+          "po_date": "2023-09-14",
+          "fiscal_year": "2024",
+          "po_count": 5,
+          "each_po_amount_usd": 97770.70,
+          "dollars_below_100k_threshold": 2229.30,
+          "cluster_total_usd": 488853.50,
+          "description": "TO ENCUMBER FOR 50 (QNTY) LENOVO THINKCENTER WORKSTATION.",
+          "po_numbers": [
+            "GAE44BO24009005M",
+            "GAE44BO24009006M",
+            "GAE44BO24009007M",
+            "GAE44BO24009008M",
+            "GAE44BO24009009M"
+          ]
+        },
+        {
+          "vendor": "GOLDEN STAR TECHNOLOGY INC",
+          "po_date": "2022-12-28 to 2023-01-10",
+          "fiscal_year": "2023",
+          "po_count": 5,
+          "each_po_amount_usd": 99949.75,
+          "dollars_below_100k_threshold": 50.25,
+          "cluster_total_usd": 499748.75,
+          "description": "LENOVO THINKCENTER M90A",
+          "po_numbers": [
+            "GAE44BO23009035M",
+            "GAE44BO23009036M",
+            "GAE44BO23009037M",
+            "GAE44BO23009038M",
+            "GAE44BO23009039M"
+          ]
+        },
+        {
+          "vendor": "GOLDEN STAR TECHNOLOGY INC",
+          "po_date": "2024-05-01",
+          "fiscal_year": "2024–2025",
+          "po_count": 2,
+          "each_po_amount_usd": 98745.25,
+          "dollars_below_100k_threshold": 1254.75,
+          "cluster_total_usd": 197490.50,
+          "description": "TO ENCUMBER FOR 50 QTY LENOVO DESKTOP.",
+          "po_numbers": [
+            "GAE44BO24004009M",
+            "GAE44BO24004010M"
+          ]
+        },
+        {
+          "vendor": "GOLDEN STAR TECHNOLOGY INC",
+          "po_date": "2024-12-05",
+          "fiscal_year": "2025",
+          "po_count": 2,
+          "each_po_amount_usd": 98745.25,
+          "dollars_below_100k_threshold": 1254.75,
+          "cluster_total_usd": 197490.50,
+          "description": "TO ENCUMBER FUNDS FOR LENOVO COMPUTERS FOR STAFF",
+          "po_numbers": [
+            "GAE44BO25011033M",
+            "GAE44BO25011034M"
+          ]
+        },
+        {
+          "vendor": "EPLUS TECHNOLOGY INC",
+          "po_date": "2022-05-03 to 2022-05-04",
+          "fiscal_year": "2023",
+          "po_count": 8,
+          "po_amounts_range_usd": "94,004.17 to 99,949.71",
+          "cluster_total_usd": 771055.05,
+          "description": "Palo Alto PA-5450 firewall hardware, PA-5400 data processor/network cards, threat prevention & URL filtering subscriptions",
+          "po_numbers": [
+            "GAE44BO22004054M ($97,938.64)",
+            "GAE44BO22004055M ($94,190.59)",
+            "GAE44BO22004057M ($98,007.09)",
+            "GAE44BO22004059M ($96,537.94)",
+            "GAE44BO22004060M ($94,004.17)",
+            "GAE44BO22004061M ($96,215.94)",
+            "GAE44BO22004062M ($99,949.71)",
+            "GAE44BO22004063M ($94,211.02)"
+          ]
+        }
+      ],
+      "reproducible_query": {
+        "endpoint": "https://controllerdata.lacity.org/resource/pggv-e4fn.json",
+        "soql_params": "$select=fiscal_year,po_num,min(po_date) as po_dt,sum(dollar_amount) as po_total,min(description) as desc1&$where=department_name='LIBRARY' AND vendor_name='GOLDEN STAR TECHNOLOGY INC' AND po_num IS NOT NULL&$group=fiscal_year,po_num&$having=sum(dollar_amount)>=90000&$order=po_dt ASC",
+        "portal_url": "https://controllerdata.lacity.org/d/pggv-e4fn"
+      },
+      "novelty_proof": {
+        "audit_dataset_overlap": "ZERO — 'golden star' does not appear anywhere in src/data/audit-dataset.json.",
+        "web_search_query": "\"Golden Star Technology\" \"Los Angeles\" \"Library\" purchase order OR split OR audit",
+        "web_search_result": "ZERO prior media articles, Controller audits, or investigative reports on Los Angeles Public Library sub-$100,000 PO splitting with Golden Star Technology Inc. or ePlus Technology Inc."
+      }
+    },
+    {
+      "id": "w16-cdiac-adtr-835m-frozen-2022-go-bond-proceeds-2022-2025",
+      "rank": 2,
+      "category": "Unspent Taxpayer-Backed General Obligation Bond Proceeds (ADTR Multi-Year Stagnation)",
+      "title": "$835.4 Million in 2022 Voter-Approved General Obligation Bond Proceeds Sitting 92%–99.5% Unspent Three Years After Issuance Across Four Major California Issuers (CDIAC ADTR 2022–2025)",
+      "agency": "City of Los Angeles (Prop HHH) / San Jose-Evergreen Community College District / Santa Monica Community College District / Beverly Hills Unified School District",
+      "region": "Statewide (Los Angeles & Santa Clara Counties)",
+      "timeframe": "2022–2025 (verified across 3–4 consecutive SB 1029 ADTR filings per issue)",
+      "headline_metric": "$835,407,238.52 remaining unspent as of FY 2025 ADTR filings across 4 voter-approved 2022 GO bond issues ($852.44M original par; $874.30M total reportable proceeds), including two districts that reported $0.00 spent in both FY 2024 and FY 2025",
+      "amount_low_usd": 835407238.52,
+      "amount_high_usd": 835407238.52,
+      "amount_basis": "Exact additive sum of TotalProceedsUnspentEndPeriod from official FY 2025 CDIAC Annual Debt Transparency Reports (ADTRs) for four distinct, non-overlapping 2022 General Obligation bond issues ($379,274,275.53 + $231,675,731.92 + $114,697,231.07 + $109,760,000.00 = $835,407,238.52).",
+      "statutory_context": "Under California Government Code Section 8855(k) (SB 1029), every California public debt issuer must file an Annual Debt Transparency Report (ADTR) with CDIAC disclosing original proceeds, annual spending, cumulative prior spending, and unspent proceeds until all proceeds are expended. Meanwhile, property taxpayers begin paying ad valorem property tax debt service (principal and interest) immediately upon bond closing.",
+      "exact_records": [
+        {
+          "cdiac_number": "2022-1318",
+          "issuer": "City of Los Angeles",
+          "issue_name": "General Obligation Bonds, Series 2022-A (Taxable) (Social Bonds) — Proposition HHH Projects",
+          "sale_date": "2022-09-15",
+          "closing_date": "2022-09-28",
+          "principal_amount_usd": 389435000.00,
+          "tic_interest_rate_pct": 4.687,
+          "total_reportable_proceeds_usd": 395033340.00,
+          "adtr_history": [
+            {"reporting_year": 2023, "spent_during_period_usd": 6391320.00, "spent_prior_usd": 0.00, "unspent_end_usd": 388642021.00, "principal_outstanding_end_usd": 389435000.00},
+            {"reporting_year": 2024, "spent_during_period_usd": 2350003.00, "spent_prior_usd": 6391320.00, "unspent_end_usd": 386292018.00, "principal_outstanding_end_usd": 369960000.00},
+            {"reporting_year": 2025, "spent_during_period_usd": 7017742.00, "spent_prior_usd": 8741323.00, "unspent_end_usd": 379274275.53, "principal_outstanding_end_usd": 350485000.00}
+          ],
+          "unspent_pct_of_reportable": 96.01,
+          "forensic_note": "Taxpayers have already paid down $38,950,000 in principal (from $389.44M to $350.49M) plus 4.687% taxable interest while 96.0% ($379.27M) of Series 2022-A Prop HHH proceeds remained unspent in FY 2025."
+        },
+        {
+          "cdiac_number": "2022-1652",
+          "issuer": "San Jose-Evergreen Community College District",
+          "issue_name": "Election of 2016 General Obligation Bonds, Series C & C-1",
+          "sale_date": "2023-02-28",
+          "closing_date": "2023-03-15",
+          "principal_amount_usd": 238000000.00,
+          "tic_interest_rate_pct": 3.895,
+          "total_reportable_proceeds_usd": 252824247.00,
+          "adtr_history": [
+            {"reporting_year": 2023, "spent_during_period_usd": 1353000.00, "spent_prior_usd": 0.00, "unspent_end_usd": 251471247.00, "principal_outstanding_end_usd": 238000000.00},
+            {"reporting_year": 2024, "spent_during_period_usd": 5070203.00, "spent_prior_usd": 1353000.00, "unspent_end_usd": 246401044.00, "principal_outstanding_end_usd": 238000000.00},
+            {"reporting_year": 2025, "spent_during_period_usd": 14725312.00, "spent_prior_usd": 6423203.00, "unspent_end_usd": 231675731.92, "principal_outstanding_end_usd": 223485000.00}
+          ],
+          "unspent_pct_of_reportable": 91.64,
+          "forensic_note": "Only 8.4% of $252.82M in reportable proceeds spent across 3 ADTR cycles while $14,515,000 in principal has already been repaid by Santa Clara County property taxpayers."
+        },
+        {
+          "cdiac_number": "2022-0798",
+          "issuer": "Santa Monica Community College District",
+          "issue_name": "2016 Election 2022 General Obligation Bonds, Series B-1 (Taxable)",
+          "sale_date": "2022-04-26",
+          "closing_date": "2022-05-11",
+          "principal_amount_usd": 115000000.00,
+          "tic_interest_rate_pct": 4.571,
+          "total_reportable_proceeds_usd": 116149281.00,
+          "adtr_history": [
+            {"reporting_year": 2022, "spent_during_period_usd": 676519.00, "spent_prior_usd": 0.00, "unspent_end_usd": 115472762.00, "principal_outstanding_end_usd": 115000000.00},
+            {"reporting_year": 2023, "spent_during_period_usd": 775531.00, "spent_prior_usd": 676519.00, "unspent_end_usd": 114697231.07, "principal_outstanding_end_usd": 115000000.00},
+            {"reporting_year": 2024, "spent_during_period_usd": 0.00, "spent_prior_usd": 1452050.00, "unspent_end_usd": 114697231.07, "principal_outstanding_end_usd": 115000000.00},
+            {"reporting_year": 2025, "spent_during_period_usd": 0.00, "spent_prior_usd": 1452050.00, "unspent_end_usd": 114697231.07, "principal_outstanding_end_usd": 113510000.00}
+          ],
+          "unspent_pct_of_reportable": 98.75,
+          "forensic_note": "$0.00 spent in FY 2024 and $0.00 spent in FY 2025; 98.75% ($114.70M) of taxable 4.571% bond proceeds remained completely unspent more than 3 years after closing."
+        },
+        {
+          "cdiac_number": "2022-0283",
+          "issuer": "Beverly Hills Unified School District",
+          "issue_name": "2018 Election 2022 General Obligation Bonds, Series B-1",
+          "sale_date": "2022-03-23",
+          "closing_date": "2022-04-13",
+          "principal_amount_usd": 110000000.00,
+          "tic_interest_rate_pct": 3.688,
+          "total_reportable_proceeds_usd": 110296490.00,
+          "adtr_history": [
+            {"reporting_year": 2022, "spent_during_period_usd": 459955.00, "spent_prior_usd": 0.00, "unspent_end_usd": 109836535.00, "principal_outstanding_end_usd": 110000000.00},
+            {"reporting_year": 2023, "spent_during_period_usd": 76535.00, "spent_prior_usd": 459955.00, "unspent_end_usd": 109760000.00, "principal_outstanding_end_usd": 110000000.00},
+            {"reporting_year": 2024, "spent_during_period_usd": 0.00, "spent_prior_usd": 536490.00, "unspent_end_usd": 109760000.00, "principal_outstanding_end_usd": 108060000.00},
+            {"reporting_year": 2025, "spent_during_period_usd": 0.00, "spent_prior_usd": 536490.00, "unspent_end_usd": 109760000.00, "principal_outstanding_end_usd": 105810000.00}
+          ],
+          "unspent_pct_of_reportable": 99.51,
+          "forensic_note": "$0.00 spent in FY 2024 and $0.00 spent in FY 2025; cumulative spending of $536,490 barely exceeds initial issuance costs ($459,954.90), leaving $109.76M (99.51%) unspent while taxpayers already repaid $4,190,000 in principal."
+        }
+      ],
+      "reproducible_query": {
+        "endpoint": "https://debtwatch.treasurer.ca.gov/api/dataset/adtrs/search",
+        "method": "PUT",
+        "payload_example": "{\"filters\":{},\"pagination\":{\"pageNumber\":1,\"pageSize\":10},\"searchTerm\":\"2022-0283\",\"sorting\":{\"columnId\":\"ADTRReportingYearEnd\",\"ascending\":false}}",
+        "portal_url": "https://debtwatch.treasurer.ca.gov/"
+      },
+      "novelty_proof": {
+        "audit_dataset_overlap": "ZERO — San Jose-Evergreen CCD, Santa Monica CCD, and Beverly Hills USD are absent from src/data/audit-dataset.json; LA Prop HHH Series 2022-A ADTR unspent balance ($379.27M in FY 2025) is also absent.",
+        "web_search_query": "(\"Santa Monica Community College\" \"114\" OR \"Beverly Hills Unified\" \"109\" OR \"San Jose-Evergreen\" \"231\") \"unspent\" bond proceeds 2024 OR 2025 OR 2026",
+        "web_search_result": "ZERO prior media coverage or investigative reports on these FY 2025 CDIAC ADTR unspent bond balances."
+      }
+    },
+    {
+      "id": "w16-cdiac-sco-43b-adtr-delinquency-cccfa-st-helena-woodland-2022-2026",
+      "rank": 3,
+      "category": "Statewide SB 1029 ADTR Non-Compliance & SCO Non-Filing Cross-Match",
+      "title": "$43.63 Billion in 2022–2024 California Public Debt Marked 'Past Due' on Mandatory SB 1029 Transparency Filings — Led by $15.92B at CCCFA — Plus Double SCO/CDIAC Non-Filing Blindspots at St. Helena Financing Authority & Woodland",
+      "agency": "California Community Choice Financing Authority (CCCFA) / St. Helena Financing Authority (Napa County) / City of Woodland & Woodland Finance Authority (Yolo County) / Statewide Local Issuers (1,009 Past-Due Issues)",
+      "region": "Statewide (including Napa & Yolo Counties)",
+      "timeframe": "2022–2026",
+      "headline_metric": "1,009 Sold 2022–2024 California public bond issues totaling $43,631,740,193.20 flagged ADTRFilingStatus='Past Due' (led by CCCFA at $15,921,985,000 across 17 issues), plus exact SCO Failed-to-File × DebtWatch cross-matches at St. Helena Financing Authority ($10.685M) and Woodland/Woodland Finance Authority ($27.65M)",
+      "amount_low_usd": 15921985000.00,
+      "amount_high_usd": 43631740193.20,
+      "amount_basis": "Non-additive transparency-gap exposure (principal face value of public debt lacking mandatory statutory reporting, NOT alleged stolen funds): $43,631,740,193.20 across all 1,009 Sold 2022–2024 issues with ADTRFilingStatus='Past Due', of which $15,921,985,000.00 (36.5%) is concentrated in 17 CCCFA Clean Energy Project Revenue Bond issues.",
+      "statutory_context": "California Government Code Section 8855(k) (SB 1029) requires annual ADTR reporting to CDIAC by January 31 each year for all debt issued on or after January 21, 2017. Separately, Government Code Section 53891 requires every California city and special district to file an annual Financial Transactions Report (FTR) with the State Controller's Office (SCO) within 7 months of fiscal year-end.",
+      "sub_findings": {
+        "cccfa_past_due_adtr_cluster": {
+          "issuer": "California Community Choice Financing Authority (CCCFA)",
+          "past_due_issue_count_2022_2024": 17,
+          "total_principal_usd": 15921985000.00,
+          "cdiac_numbers_and_amounts": [
+            {"cdiac": "2022-0835", "sale_date": "2022-06-28", "principal_usd": 931120000},
+            {"cdiac": "2022-1839", "sale_date": "2022-12-13", "principal_usd": 443485000},
+            {"cdiac": "2022-1921", "sale_date": "2023-01-18", "principal_usd": 841550000},
+            {"cdiac": "2022-1930", "sale_date": "2022-12-06", "principal_usd": 16155000},
+            {"cdiac": "2023-0304", "sale_date": "2023-02-15", "principal_usd": 998780000},
+            {"cdiac": "2023-0742", "sale_date": "2023-06-07", "principal_usd": 958290000},
+            {"cdiac": "2023-0783", "sale_date": "2023-10-17", "principal_usd": 647750000},
+            {"cdiac": "2023-0834", "sale_date": "2023-08-09", "principal_usd": 997895000},
+            {"cdiac": "2023-1255", "sale_date": "2024-01-17", "principal_usd": 1101625000},
+            {"cdiac": "2023-1301", "sale_date": "2023-11-30", "principal_usd": 1038285000},
+            {"cdiac": "2024-1092", "sale_date": "2024-08-16", "principal_usd": 1524180000},
+            {"cdiac": "2024-1233", "sale_date": "2024-10-02", "principal_usd": 959825000},
+            {"cdiac": "2024-1412", "sale_date": "2024-10-28", "principal_usd": 1152995000},
+            {"cdiac": "2024-1413", "sale_date": "2024-10-25", "principal_usd": 1243210000},
+            {"cdiac": "2024-1454", "sale_date": "2024-11-05", "principal_usd": 1000500000},
+            {"cdiac": "2024-1510", "sale_date": "2024-11-19", "principal_usd": 775590000},
+            {"cdiac": "2024-1560", "sale_date": "2024-12-09", "principal_usd": 1290750000}
+          ]
+        },
+        "sco_failed_to_file_x_debtwatch_exact_matches": [
+          {
+            "entity": "St. Helena Financing Authority (Napa County)",
+            "sco_delinquency": "Failed to File FY 2021-22 Special Districts FTR (SCO dataset udxr-rcgh)",
+            "cdiac_number": "2024-1009",
+            "sale_date": "2024-07-18",
+            "issue_name": "2024 Water Revenue Bonds",
+            "principal_usd": 10685000.00,
+            "total_issuance_costs_usd": 426006.09,
+            "issuance_cost_pct": 3.99,
+            "cdiac_adtr_status": "Past Due",
+            "significance": "Double state-level reporting failure: failed to file mandatory SCO FTR, subsequently sold $10.685M in Water Revenue Bonds, and is now also Past Due on its mandatory CDIAC SB 1029 ADTR."
+          },
+          {
+            "entity": "City of Woodland & Woodland Finance Authority (Yolo County)",
+            "sco_delinquency": "City of Woodland was the ONLY city in California (1 of 482) listed as 'Failed to File' on FY 2022-23 City FTRs (SCO dataset kvz8-ymxm); Woodland Finance Authority ALSO 'Failed to File' its FY 2023-24 Special Districts FTR (SCO dataset 9whd-sig6)",
+            "cdiac_numbers": [
+              {"cdiac": "2022-0861", "issuer": "Woodland Finance Authority (Marks-Roos Authority)", "sale_date": "2022-05-24", "principal_usd": 23134477.00, "note": "Paired with local obligor 2022-1126 (non-additive — single $23.13M wastewater financing)"},
+              {"cdiac": "2022-1634", "issuer": "City of Woodland", "sale_date": "2022-10-20", "principal_usd": 4517923.17, "issue_name": "2022 Lease Financing (Fire Equipment)"}
+            ],
+            "combined_non_additive_debt_issued_usd": 27652400.17,
+            "significance": "Both the City of Woodland and its debt-issuing JPA (Woodland Finance Authority) failed to file mandatory SCO Financial Transactions Reports in consecutive fiscal years immediately after issuing $27.65M in wastewater and fire-equipment debt."
+          }
+        ]
+      },
+      "reproducible_query": {
+        "debtwatch_endpoint": "https://debtwatch.treasurer.ca.gov/api/dataset/issues/search",
+        "sco_endpoints": [
+          "https://bythenumbers.sco.ca.gov/resource/kvz8-ymxm.json?$where=status='Failed%20to%20File'",
+          "https://bythenumbers.sco.ca.gov/resource/9whd-sig6.json?$where=status='Failed%20to%20File'",
+          "https://bythenumbers.sco.ca.gov/resource/udxr-rcgh.json?$where=status='Failed%20to%20File'"
+        ]
+      },
+      "novelty_proof": {
+        "audit_dataset_overlap": "ZERO — CCCFA and St. Helena Financing Authority are completely absent from src/data/audit-dataset.json; Woodland only appeared in a statewide 483-city pension ratio table, never for its unique SCO Failed-to-File status or Woodland Finance Authority debt.",
+        "web_search_queries": [
+          "\"California Community Choice Financing Authority\" \"Past Due\" OR \"ADTR\" OR \"Annual Debt Transparency Report\"",
+          "\"St. Helena Financing Authority\" \"Failed to File\" OR \"Past Due\" OR \"2024-1009\"",
+          "\"Woodland\" \"Failed to File\" \"State Controller\" OR \"Financial Transactions Report\" 2023 OR 2024 OR 2025"
+        ],
+        "web_search_result": "ZERO prior media articles or investigative reports on CCCFA's $15.92B Past-Due ADTR backlog, St. Helena Financing Authority's double SCO/CDIAC non-compliance, or Woodland's distinction as California's sole FY 2022-23 non-filing city."
+      }
+    },
+    {
+      "id": "w16-cdiac-mello-roos-serial-defaults-calexico-truckee-donner-2022-2026",
+      "rank": 4,
+      "category": "Chronic Mello-Roos Bond Defaults & Multi-Year Reserve Fund Depletion",
+      "title": "Silent Mello-Roos Meltdown: 10 Consecutive Semi-Annual Bond Defaults at Calexico CFD No. 2005-1 ($4.83M Defaulted, 2022–2026) & 5 Consecutive Reserve Draws at Truckee Donner PUD CFD No. 04-1 (Reserve Depleted to 51.5% of Covenant Minimum)",
+      "agency": "City of Calexico CFD No. 2005-1 (Imperial County) / Truckee Donner Public Utility District CFD No. 04-1 (Gray's Crossing, Nevada County)",
+      "region": "Imperial County & Nevada County",
+      "timeframe": "March 2022 – September 2026",
+      "headline_metric": "Calexico CFD No. 2005-1 defaulted on 10 straight semi-annual debt-service dates ($4,833,235.00 in defaulted payments, 2022–2026); Truckee Donner PUD CFD No. 04-1 drew on its Gray's Crossing Reserve Fund 5 consecutive years (2022–2026), depleting reserves to $1.7M vs. $3.3M covenant minimum (a $1.6M shortfall)",
+      "amount_low_usd": 4833235.00,
+      "amount_high_usd": 5830000.00,
+      "amount_basis": "Non-additive strict accounting: $4,833,235.00 is the exact sum of 10 semi-annual 'Default' filings for Calexico CFD No. 2005-1 (CDIAC 2006-0807) from 2022-03-01 through 2026-09-01. Truckee Donner PUD CFD No. 04-1's 5 annual shared-reserve draws (2022–2026, single-counted across CDIAC 2004-1553 & 2005-0453 to avoid double-counting the shared Gray's Crossing Reserve Fund) total ~$996,705.54–$1,017,552.06, leaving a $1.6M reserve covenant deficit ($1.7M actual vs. $3.3M required per Oct 2026 TDPUD Staff Report).",
+      "statutory_context": "Under California Government Code Section 53359.5(c) (Mello-Roos Community Facilities Act), issuers must notify CDIAC within 10 days of any payment default or draw on a bond reserve fund. CDIAC's RY 2023–24 Mello-Roos Summary confirmed Calexico CFD No. 2005-1 ($10.4M cumulative delinquent special taxes) and Truckee Donner PUD CFD No. 04-1 ranked 4th and 5th statewide in delinquent Mello-Roos special taxes.",
+      "exact_records": {
+        "calexico_cfd_2005_1": {
+          "cdiac_number": "2006-0807",
+          "original_principal_usd": 14710000.00,
+          "county": "Imperial",
+          "default_events_2022_2026": [
+            {"date": "2022-03-01", "type": "Default", "amount_usd": 273501.25},
+            {"date": "2022-09-01", "type": "Default", "amount_usd": 460000.00},
+            {"date": "2023-03-01", "type": "Default", "amount_usd": 261426.25},
+            {"date": "2023-09-01", "type": "Default", "amount_usd": 746426.25},
+            {"date": "2024-03-01", "type": "Default", "amount_usd": 325043.75},
+            {"date": "2024-09-01", "type": "Default", "amount_usd": 758695.00},
+            {"date": "2025-03-01", "type": "Default", "amount_usd": 235307.50},
+            {"date": "2025-09-01", "type": "Default", "amount_usd": 770307.50},
+            {"date": "2026-03-01", "type": "Default", "amount_usd": 221263.75},
+            {"date": "2026-09-01", "type": "Default", "amount_usd": 781263.75}
+          ],
+          "total_default_events_usd": 4833235.00
+        },
+        "truckee_donner_pud_cfd_04_1": {
+          "cdiac_numbers": ["2004-1553 ($15,375,000 par)", "2005-0453 ($19,155,000 par)"],
+          "combined_original_principal_usd": 34530000.00,
+          "county": "Nevada",
+          "shared_reserve_draws_2022_2026_single_counted": [
+            {"date": "2022-09-01", "amount_usd": 167959.68, "note": "Reported identically on both 2004-1553 & 2005-0453"},
+            {"date": "2023-09-01", "amount_usd_2004_1553": 243925.93, "amount_usd_2005_0453": 264772.45},
+            {"date": "2024-09-01", "amount_usd": 243925.93, "note": "Reported identically on both series"},
+            {"date": "2025-09-01", "amount_usd": 171894.00, "note": "Confirmed as single $171,894 Gray's Crossing Reserve draw in Oct 2026 TDPUD Staff Report"},
+            {"date": "2026-09-01", "amount_usd": 169000.00, "note": "Confirmed as single $169,000 Gray's Crossing Reserve draw in Oct 2026 TDPUD Staff Report; post-draw reserve = $1.7M vs. $3.3M covenant minimum"}
+          ],
+          "corroborating_primary_source": "Truckee Donner PUD Board Staff Report, Resolution 2026-15 (October 2026), confirming August 2026 $169,000 reserve draw and $1.7M post-draw balance vs. $3.3M covenant minimum."
+        }
+      },
+      "reproducible_query": {
+        "endpoint": "https://debtwatch.treasurer.ca.gov/api/dataset/draws/search",
+        "method": "PUT",
+        "payload": "{\"filters\":{},\"pagination\":{\"pageNumber\":1,\"pageSize\":1000},\"searchTerm\":\"\",\"sorting\":{\"columnId\":\"DateofEvent\",\"ascending\":false}}",
+        "portal_url": "https://debtwatch.treasurer.ca.gov/reports/mlr-reserve-balance"
+      },
+      "novelty_proof": {
+        "audit_dataset_overlap": "ZERO — Truckee Donner PUD is completely absent from src/data/audit-dataset.json; Calexico's only existing entry is a 2019–2021 cannabis-permit bribery conviction (ca-calexico-romero-suarez-soto-cannabis-bribery-2019-2021), completely unrelated to CFD 2005-1 bond defaults.",
+        "web_search_queries": [
+          "\"Calexico\" \"CFD\" \"2005-1\" OR \"2006-0807\" default 2023 OR 2024 OR 2025 OR 2026",
+          "\"Truckee Donner Public Utility District\" \"CFD\" \"reserve\" OR \"draw\" 2022 OR 2023 OR 2024 OR 2025 OR 2026"
+        ],
+        "web_search_result": "ZERO prior press articles on either Calexico CFD 2005-1's 10-event 2022–2026 default streak or Truckee Donner PUD CFD 04-1's 5-year reserve depletion (only raw CDIAC tables and internal Oct 2026 TDPUD board packet)."
+      }
+    },
+    {
+      "id": "w16-cdiac-extreme-issuance-fees-fairfield-cfd-cscda-pace-2024-2025",
+      "rank": 5,
+      "category": "Extreme Municipal Bond Issuance-Cost Ratios & Opaque Fee Extraction",
+      "title": "16.77% to 24.24% of Public Bond Principal Consumed by Issuance Costs: Fairfield CFD No. 2016-1 ($479.5K Fees on $2.86M Tax-Exempt Bond) & CSCDA Open PACE ($3.75M Fees on $15.46M Bond) — Both Now Past Due on ADTRs",
+      "agency": "City of Fairfield CFD No. 2016-1 (Solano County) / California Statewide Communities Development Authority (CSCDA Open PACE)",
+      "region": "Solano County & Multi-County (Contra Costa, Sacramento, Sonoma / Los Angeles project)",
+      "timeframe": "2024–2025",
+      "headline_metric": "Fairfield CFD No. 2016-1 (CDIAC 2025-0525) paid $479,501.93 (16.77% of $2.86M par) in fully itemized issuance costs (>10x typical 1%–1.5% municipal bond issuance costs); CSCDA Open PACE (CDIAC 2024-0185) reported $3,746,840.29 (24.24% of $15.46M par) in issuance costs, with $3.68M booked as opaque 'Other Issuance Expenses'",
+      "amount_low_usd": 479501.93,
+      "amount_high_usd": 4226342.22,
+      "amount_basis": "Exact reported TotalIssuanceCosts in CDIAC DebtWatch: $479,501.93 for Fairfield CFD No. 2016-1 (CDIAC 2025-0525) and $3,746,840.29 for CSCDA Open PACE (CDIAC 2024-0185); combined = $4,226,342.22. Both are non-pooled, single-issue transactions (SplitIssueCDIACNumber = null; MarksRoosObligor = false), verified free of pooled-cost reporting artifacts.",
+      "exact_records": [
+        {
+          "cdiac_number": "2025-0525",
+          "issuer": "Fairfield CFD No 2016-1 (Solano County)",
+          "issue_name": "Improvement Area B of the City of Fairfield CFD 2016-1 (Villages at Fairfield) Special Tax Bonds, Series 2025A",
+          "sale_date": "2025-04-08",
+          "closing_date": "2025-04-30",
+          "principal_amount_usd": 2860000.00,
+          "net_original_issue_discount_usd": -77149.95,
+          "tic_interest_rate_pct": 5.138,
+          "total_issuance_costs_usd": 479501.93,
+          "issuance_cost_pct_of_principal": 16.77,
+          "adtr_filing_status": "Past Due",
+          "itemized_fee_breakdown": {
+            "credit_enhancement_fee_bam_usd": 101303.93,
+            "underwriter_takedown_stifel_usd": 90948.00,
+            "bond_counsel_jones_hall_usd": 71000.00,
+            "disclosure_counsel_jones_hall_usd": 45000.00,
+            "municipal_advisor_pfm_usd": 50000.00,
+            "trustee_bny_mellon_usd": 8500.00,
+            "other_issuance_expenses_usd": 112750.00
+          }
+        },
+        {
+          "cdiac_number": "2024-0185",
+          "issuer": "California Statewide Communities Development Authority (CSCDA)",
+          "issue_name": "Open PACE Limited Obligation Improvement Bonds, Series 2024-NR3 & 2024-NR4 (Whitmore Monterey Park)",
+          "sale_date": "2024-05-23",
+          "closing_date": "2024-05-23",
+          "principal_amount_usd": 15458800.00,
+          "nic_interest_rate_pct": 8.58,
+          "private_placement": true,
+          "purchaser_or_lender": "Silver Hill Funding LLC",
+          "total_issuance_costs_usd": 3746840.29,
+          "issuance_cost_pct_of_principal": 24.24,
+          "adtr_filing_status": "Past Due",
+          "itemized_fee_breakdown": {
+            "bond_counsel_jones_hall_usd": 67192.15,
+            "trustee_wilmington_trust_usd": 4500.00,
+            "other_issuance_expenses_usd": 3675148.14
+          }
+        }
+      ],
+      "reproducible_query": {
+        "endpoint": "https://debtwatch.treasurer.ca.gov/api/dataset/issues/search",
+        "method": "PUT",
+        "payload_example": "{\"filters\":{},\"pagination\":{\"pageNumber\":1,\"pageSize\":5},\"searchTerm\":\"2025-0525\",\"sorting\":{\"columnId\":\"CDIACNumber\",\"ascending\":false}}"
+      },
+      "novelty_proof": {
+        "audit_dataset_overlap": "ZERO — Fairfield CFD No. 2016-1 is completely absent from src/data/audit-dataset.json; CSCDA Open PACE CDIAC 2024-0185 ($3.75M / 24.24% fees) is completely absent.",
+        "web_search_query": "\"Villages at Fairfield\" \"CFD 2016-1\" \"479,501\" OR \"issuance costs\" OR \"16.7\"",
+        "web_search_result": "ZERO prior media articles or investigative reports on either CDIAC 2025-0525 (16.77% fees) or CDIAC 2024-0185 (24.24% fees)."
+      }
+    }
+  ]
+}
