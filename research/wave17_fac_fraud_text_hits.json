@@ -1,0 +1,738 @@
+{
+  "metadata": {
+    "wave": 17,
+    "hunter": "fac-fraud-text-17",
+    "track": "FAC Single Audit findings_text Fraud, Collusion, Conflict-of-Interest & High-Dollar Questioned Costs Full-Text Miner",
+    "generated_date": "2026-12-25",
+    "data_sources": {
+      "fac_bulk_tables": [
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/findings.csv",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/findings_text.csv"
+      ],
+      "usaspending_api": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+      "press_novelty_verification": "Live Google Web Search executed 2026-12-25 across exact-dollar, finding-reference, and broad entity+audit queries."
+    },
+    "scope": "Exhaustive programmatic full-text scan of all FY 2023–2026 California Single Audits (auditee_state='CA') in GSA FAC bulk dissemination tables (2,803 finding metadata records; 488 is_questioned_costs=True findings; 63 non-boilerplate fraud/collusion/COI/unauthorized-disbursement full-text matches; 29 Adverse/Disclaimer GAAP reports). Strictly non-overlapping with src/data/audit-dataset.json and research/wave16_fac_single_audit_hits.json.",
+    "strict_non_additive_discipline": "All dollar metrics are strictly separated and typed: (1) federal_expenditures_expended_usd (SEFA total federal awards expended per audit year), (2) questioned_costs_usd (exact Single Audit questioned costs cited verbatim in auditor findings, separated by finding and never double-counted where two findings cite the same underlying grant or multi-year loan portfolio), and (3) usaspending_obligations_usd (prime/sub-award obligations on USASpending.gov with exact award dates compared against fac_accepted_date). Unlike measures are NEVER summed.",
+    "defamation_safety_standard": "Every finding is quoted verbatim from official GSA FAC findings_text records. No criminal conviction or unproven criminal guilt is alleged where none exists; auditor control/compliance findings and management's own Corrective Action Plan disclosures are attributed strictly to the audit record.",
+    "counts": {
+      "verified_unreported_discoveries": 6,
+      "fac_single_audit_reports_cited": 12,
+      "entity_types_covered": [
+        "non-profit (HUD affordable housing)",
+        "non-profit (homeless services / HUD CoC)",
+        "non-profit (social services / USDA TEFAP)",
+        "non-profit (hospital foundation / health system)",
+        "higher-education (community college district)",
+        "local (county government)"
+      ]
+    }
+  },
+  "discoveries": [
+    {
+      "id": "fac-w17-su-casa-community-housing-personal-expenses-collusion",
+      "rank": 1,
+      "auditee_name": "SU CASA COMMUNITY HOUSING",
+      "auditee_city": "Encinitas",
+      "auditee_state": "CA",
+      "entity_type": "non-profit",
+      "uei": "TR1XJ7HMNBM5",
+      "ein": "330623580",
+      "headline": "Su Casa Community Housing (Encinitas): FY2025 HUD Single Audit Documents Personal Expenses Charged to Project & Management Admission of 'Collusion Among Individuals Responsible for Reviewing and Approving Expenditures'",
+      "taxonomy_id": "unverified_spending",
+      "severity": "CRITICAL — Explicit Auditor Finding of Personal Expenses Charged to HUD Project + Management Admission of Internal Approval Collusion & Leadership/Board Turnover",
+      "auditor_firm": "Leaf & Cole, LLP",
+      "fac_reports": [
+        {
+          "report_id": "2025-12-GSAFAC-0000424937",
+          "audit_year": 2025,
+          "fy_end_date": "2025-12-31",
+          "fac_accepted_date": "2026-08-03",
+          "federal_expenditures_expended_usd": 2082397,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-12-GSAFAC-0000424937",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-12-GSAFAC-0000424937",
+          "key_findings": [
+            {
+              "reference_number": "2025-002",
+              "title": "Personal Expenses Charged To The Project",
+              "is_material_weakness": true,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": null,
+              "questioned_costs_note": "Exact dollar amount of personal expenses is not quantified in the FAC findings_text record.",
+              "verbatim_excerpt": "Finding 2025-002 – Personal Expenses Charged To The Project Condition: During audit testing procedures, we identified personal expenses charged and expensed to the Project. Criteria: The HUD Regulatory Agreement requires that Project funds be used solely for reasonable and necessary expenses directly related to the operation and maintenance of the Project and explicitly prohibits the use of Project funds for personal or non-Project-related purposes. ... [Management Response:] ...from a breakdown in adherence to existing approval, oversight and monitoring controls, including collusion among individuals responsible for reviewing and approving expenditures. The Project’s established policies and procedures were not properly followed. With the turnover in key personnel and Board leadership, management expects improved compliance with existing controls and oversight responsibilities."
+            },
+            {
+              "reference_number": "2025-001",
+              "title": "Improper approval of invoices",
+              "is_material_weakness": true,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": null,
+              "verbatim_excerpt": "Finding 2025-001 – Improper approval of invoices Condition: During the audit, we noted several invoices that were not approved timely and recorded in the period that the services were performed. This resulted in the service being provided in a prior year and the expense recorded in the current year. ... View of Responsible Officials and Planned Corrective Action: The previous management company has been replaced with a new management company."
+            }
+          ]
+        }
+      ],
+      "prior_clean_baseline_note": "Prior FY2023 (2023-12-GSAFAC-0000368381, $2,127,833 expended) and FY2024 (2024-12-GSAFAC-0000368394, $2,112,712 expended) Single Audits both reported zero findings and low-risk auditee status; the control collapse and internal collusion surfaced abruptly in FY2025.",
+      "financial_metrics_non_additive": {
+        "fy2025_federal_expenditures_expended_usd": 2082397,
+        "exact_questioned_costs_usd": null,
+        "usaspending_prime_or_sub_grants_usd": 0
+      },
+      "usaspending_verification": {
+        "queried_uei": "TR1XJ7HMNBM5",
+        "prime_grants_count": 0,
+        "sub_grants_count": 0,
+        "timing_and_source_note": "HUD insured multifamily housing capital advances/mortgages and project-based rental assistance under HUD Regulatory Agreements do not appear as standard USASpending.gov grant rows; federal exposure ($2,082,397 in FY2025) is directly verified from GSA FAC general.csv."
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "not_in_wave16": true,
+        "searches_executed": [
+          "\"Su Casa Community Housing\" \"personal expenses\" OR \"collusion\" OR \"Single Audit\" OR \"2025-002\"",
+          "\"Su Casa Community Housing\" Encinitas audit OR fraud OR collusion OR HUD"
+        ],
+        "search_findings": "Zero news articles or investigative reports mention Su Casa Community Housing's FY2025 personal-expenses finding, internal approval collusion disclosure, or leadership/management-company turnover. Only an automated Philanthropy.org Form 990 profile appears."
+      }
+    },
+    {
+      "id": "fac-w17-next-move-homeless-services-compliance-employee-coi",
+      "rank": 2,
+      "auditee_name": "NEXT MOVE HOMELESS SERVICES",
+      "auditee_city": "Sacramento",
+      "auditee_state": "CA",
+      "entity_type": "non-profit",
+      "uei": "M2B2PU48QLP5",
+      "ein": "942172933",
+      "headline": "Next Move Homeless Services (Sacramento): Dec. 2026 Single Audit Uncovers Related-Party Vendor Conflict Involving Program Compliance Employee, Missing Leases & 15/16 Undocumented Rent-Reasonableness Files on $2.72M HUD Continuum of Care Funds",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — Explicit Auditor-Documented Conflict of Interest Involving Compliance-Oversight Employee + Repeat Procurement/Lease/Rent-Reasonableness Material Weaknesses",
+      "auditor_firm": "EIDE BAILLY LLP",
+      "fac_reports": [
+        {
+          "report_id": "2025-12-GSAFAC-0000435066",
+          "audit_year": 2025,
+          "fy_end_date": "2025-12-31",
+          "fac_accepted_date": "2026-12-01",
+          "federal_expenditures_expended_usd": 3510455,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-12-GSAFAC-0000435066",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-12-GSAFAC-0000435066",
+          "key_findings": [
+            {
+              "reference_number": "2025-002",
+              "aln": "14.267",
+              "program_name": "Continuum of Care (pass-through: Sacramento Steps Forward)",
+              "is_significant_deficiency": true,
+              "is_repeat_finding": true,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": 0,
+              "verbatim_excerpt": "Condition Found: As a result of our procedures performed, we noted for 6 out of 16 contracts selected, the Organization did not retain documentation to support the procedures performed to ensure compliance with suspension and debarment requirements. However, none of the contracts in our sample were made to a suspended or debarred party. In addition, as a result of our procedures performed to verify the existence of vendors, we noted for 1 out of 16 contracts tested, one vendor was deemed to have a related party relationship (conflict of interest) with an employee of the Organization that oversees program compliance. Management became aware of the matter and administratively mitigated the matter. Cause: ... In addition, the Organization’s established conflict of interest policies was not adhered to by program management."
+            },
+            {
+              "reference_number": "2025-001",
+              "aln": "14.267",
+              "program_name": "Continuum of Care (pass-through: Sacramento Steps Forward)",
+              "is_material_weakness": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 24980,
+              "verbatim_excerpt": "Condition Found: As a result of our procedures performed, we tested 60 nonpayroll and 37 payroll transactions. We noted for 14 out of 60 nonpayroll transactions tested, the Organization did not maintain documentation to support the allowable costs charged to the program. We noted the exceptions were isolated to rental expenses charged to the program, whereby the Organization did not maintain one master lease agreement or current sublease rental agreements... Questioned Costs: $11,160 in questioned costs were identified for Federal Financial Assistance Listing Number 14.267 and grant number CA0955L9T032411. $13,820 in questioned costs were identified for Federal Financial Assistance Listing Number 14.267 and grant number CA1303L9T032410."
+            },
+            {
+              "reference_number": "2025-003",
+              "aln": "14.267",
+              "program_name": "Continuum of Care (pass-through: Sacramento Steps Forward)",
+              "is_material_weakness": true,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": 0,
+              "verbatim_excerpt": "Condition Found: As a result of our procedures performed, we noted for 15 out of 16 rental participants tested, the Organization did not document the reasonableness of contract rents being paid for individual housing units in relation to rents being charged for comparable units."
+            }
+          ]
+        }
+      ],
+      "multi_year_context_note": "Prior FY2023 (2023-12-GSAFAC-0000355100, accepted 2025-02-21, $6,033,466 expended) and FY2024 (2024-12-GSAFAC-0000378771, accepted 2025-10-03, $4,167,069 expended) Single Audits by Eide Bailly LLP also disclosed Material Weaknesses in internal control over financial reporting and procurement policy deficiencies (Finding 2024-002).",
+      "financial_metrics_non_additive": {
+        "fy2025_federal_expenditures_expended_usd": 3510455,
+        "fy2025_coc_major_program_expenditures_usd": 2718214,
+        "fy2025_exact_questioned_costs_usd": 24980,
+        "usaspending_subawards_2022_2025_total_usd": 17818732.67
+      },
+      "usaspending_verification": {
+        "queried_uei": "M2B2PU48QLP5",
+        "prime_grants_count": 0,
+        "sub_grants_count": 16,
+        "sub_grants_total_usd": 17818732.67,
+        "top_subawards": [
+          {
+            "sub_award_id": "SSF-NM-SUS-24-01",
+            "prime_award_id": "CA1303L9T032410",
+            "date": "2025-07-28",
+            "amount_usd": 3840266.0,
+            "agency": "Department of Housing and Urban Development"
+          },
+          {
+            "sub_award_id": "SSF-NEXT MOVE SUS-23-09",
+            "prime_award_id": "CA1303L9T032309",
+            "date": "2024-08-01",
+            "amount_usd": 3504933.0,
+            "agency": "Department of Housing and Urban Development"
+          },
+          {
+            "sub_award_id": "SSF-NM-HAL-24-01",
+            "prime_award_id": "CA0955L9T032411",
+            "date": "2025-03-01",
+            "amount_usd": 518825.0,
+            "agency": "Department of Housing and Urban Development"
+          }
+        ],
+        "timing_and_source_note": "Exact timing distinction: SSF-NM-SUS-24-01 ($3,840,266, dated 2025-07-28) and SSF-NM-HAL-24-01 ($518,825, dated 2025-03-01) were awarded AFTER Next Move's FY2023 Single Audit (accepted 2025-02-21 with Material Weaknesses) and BEFORE its FY2025 Single Audit (accepted 2026-12-01) that disclosed the compliance-employee conflict of interest."
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "not_in_wave16": true,
+        "searches_executed": [
+          "\"Next Move Homeless Services\" \"conflict of interest\" OR \"related party\" OR \"Single Audit\" OR \"2025-002\"",
+          "\"Next Move Homeless Services\" Sacramento audit OR conflict OR HUD"
+        ],
+        "search_findings": "Zero news articles or investigative reports mention Next Move Homeless Services' Dec. 1, 2026 Single Audit, the related-party vendor conflict with its program-compliance employee, or its $24,980 missing-lease questioned costs. Only automated ProPublica Nonprofit Explorer and Philanthropy.org profiles appear."
+      }
+    },
+    {
+      "id": "fac-w17-salvation-army-golden-state-3yr-tefap-questioned-costs",
+      "rank": 3,
+      "auditee_name": "The Salvation Army, Western Territory, Golden State Division",
+      "auditee_city": "San Francisco",
+      "auditee_state": "CA",
+      "entity_type": "non-profit",
+      "uei": "LF19U9DKFQM6",
+      "ein": "941156347",
+      "headline": "The Salvation Army Golden State Division (San Francisco): Three Consecutive Single Audits Filed in Q2 2026 Reveal $4,113,343 in Repeat USDA TEFAP Food-Eligibility Questioned Costs & Modified Opinions (FY2023–FY2025)",
+      "taxonomy_id": "improper_payments",
+      "severity": "CRITICAL — 3 Consecutive Years of Modified Opinions + Material Weaknesses + $4.11M Cumulative USDA TEFAP Eligibility Questioned Costs (Up to 19 Months Late)",
+      "auditor_firm": "Deloitte & Touche LLP",
+      "fac_reports": [
+        {
+          "report_id": "2023-09-GSAFAC-0000413981",
+          "audit_year": 2023,
+          "fy_end_date": "2023-09-30",
+          "fac_accepted_date": "2026-04-28",
+          "federal_expenditures_expended_usd": 7289142,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2023-09-GSAFAC-0000413981",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2023-09-GSAFAC-0000413981",
+          "key_findings": [
+            {
+              "reference_number": "2023-006",
+              "aln": "10.568, 10.569",
+              "program_name": "Food Distribution Cluster (TEFAP)",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 956107,
+              "verbatim_excerpt": "Condition and Context—We made a total of 6 selections for the agreements signed with the sub-recipients (“Sub ERAs”), of which 2 Sub ERAs did not have signed agreements. ... Questioned Costs—$956,107."
+            }
+          ]
+        },
+        {
+          "report_id": "2024-09-GSAFAC-0000414628",
+          "audit_year": 2024,
+          "fy_end_date": "2024-09-30",
+          "fac_accepted_date": "2026-05-05",
+          "federal_expenditures_expended_usd": 10005619,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-09-GSAFAC-0000414628",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-09-GSAFAC-0000414628",
+          "key_findings": [
+            {
+              "reference_number": "2024-003",
+              "aln": "10.568, 10.569",
+              "program_name": "Food Distribution Cluster (TEFAP)",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_repeat_finding": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 1862618,
+              "verbatim_excerpt": "Condition and Context—To test the eligibility of individual recipients, we made a total of 60 selections of individuals who received food commodities from distribution sites that maintained self-declaration forms. Of the 60 selections, there was no evidence that 9 of the individuals signed the self-declaration form. Additionally, the Division managed distribution sites that collectively distributed $1,862,618 of food commodities and did not require or maintain self-declaration forms for those recipients... Questioned Costs—$1,862,618."
+            },
+            {
+              "reference_number": "2024-005",
+              "program_name": "Period of Performance (payroll incurred prior to grant start date)",
+              "is_significant_deficiency": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 43861,
+              "verbatim_excerpt": "Condition and Context—During testing of the Period of Performance (POP) requirement, 5 selected payroll expenditures totaling $7,983 of a total of 40 selections were incurred prior to the grant's start date as stated in the grant agreement... Questioned Cost—$43,861."
+            }
+          ]
+        },
+        {
+          "report_id": "2025-09-GSAFAC-0000421384",
+          "audit_year": 2025,
+          "fy_end_date": "2025-09-30",
+          "fac_accepted_date": "2026-06-25",
+          "federal_expenditures_expended_usd": 5801845,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-09-GSAFAC-0000421384",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-09-GSAFAC-0000421384",
+          "key_findings": [
+            {
+              "reference_number": "2025-002",
+              "aln": "10.568, 10.569",
+              "program_name": "Food Distribution Cluster (TEFAP)",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_repeat_finding": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 1294618,
+              "verbatim_excerpt": "Finding 2025-002—Eligibility—MATERIAL WEAKNESS IN INTERNAL CONTROLS OVER COMPLIANCE AND MATERIAL NON-COMPLIANCE ... Individual recipients must sign the Certificate of eligibility form (EFA-7), which is a self-declaration that they meet all the eligibility requirements to participate in the program. ... Of the 60 selections, there was no evidence that 10 of the individuals signed the self-declaration form. The value of the food commodities provided to the 10 individuals could not be determined due to the lack of applicable documentation. ... Questioned Costs—$1,294,618"
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2023_federal_expenditures_expended_usd": 7289142,
+        "fy2024_federal_expenditures_expended_usd": 10005619,
+        "fy2025_federal_expenditures_expended_usd": 5801845,
+        "cumulative_3yr_tefap_eligibility_questioned_costs_usd": 4113343,
+        "fy2024_separate_pop_questioned_costs_usd": 43861,
+        "cumulative_3yr_all_questioned_costs_usd": 4157204
+      },
+      "usaspending_verification": {
+        "queried_uei": "LF19U9DKFQM6",
+        "shared_uei_caveat": "CRITICAL ATTRIBUTION CAVEAT: UEI LF19U9DKFQM6 (EIN 94-1156347) is shared across multiple Salvation Army USA Western Territory divisions (Golden State, Del Oro, Southern California, Alaska, Hawaiian & Pacific Islands). USASpending.gov shows 38 prime grants ($67,750,670.82) and 50+ sub-awards ($12,835,484.82) across the shared Western Territory UEI (including VA SSVF prime grant 2020-CA-017-26 for $7,567,374 from 2025-10-01 to 2026-09-30 and HUD Community Project sub-award B-23-CP-CA-0231 for $1,000,000 dated 2025-09-10). Because LF19U9DKFQM6 is territory-wide, Golden State Division's exact federal volume ($7.29M FY23, $10.01M FY24, $5.80M FY25) is strictly sourced from its division-specific FAC Single Audits rather than attributing territory-wide USASpending totals solely to Golden State.",
+        "timing_note": "All three Golden State Single Audits (FY2023, FY2024, FY2025) were filed and accepted in a 60-day burst between April 28 and June 25, 2026 (FY2023 was ~19 months overdue under the 9-month Uniform Guidance deadline). In Oct.–Dec. 2026, Golden State DHQ posted compliance/audit-support accounting roles in San Francisco."
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "not_in_wave16": true,
+        "searches_executed": [
+          "\"Salvation Army\" \"Golden State Division\" \"questioned costs\" OR \"1,862,618\" OR \"1,294,618\" OR \"Single Audit\"",
+          "\"Salvation Army\" \"Golden State Division\" TEFAP OR \"food commodities\" OR audit"
+        ],
+        "search_findings": "Zero news articles or investigative reports mention The Salvation Army Golden State Division's $4.11M in repeat USDA TEFAP questioned costs or its Q2 2026 three-year audit dump. Only Salvation Army job postings (Oct–Dec 2026) and an IRS church-exempt ProPublica stub appear."
+      }
+    },
+    {
+      "id": "fac-w17-prime-healthcare-foundation-3m-procurement-questioned-costs",
+      "rank": 4,
+      "auditee_name": "PRIME HEALTHCARE FOUNDATION, INC.",
+      "auditee_city": "Ontario",
+      "auditee_state": "CA",
+      "entity_type": "non-profit",
+      "uei": "D6P8H8489788",
+      "ein": "208065139",
+      "headline": "Prime Healthcare Foundation (Ontario): $3,052,922 in Non-Overlapping Federal Questioned Costs Across FY2024–FY2025 Single Audits After Operating Without 2 CFR Procurement & Conflict-of-Interest Policies Across SLFRF, Ed & HHS Grants",
+      "taxonomy_id": "procurement_anomaly",
+      "severity": "CRITICAL — Repeat Modified Opinions + Material Weaknesses Across FY2024 & FY2025 + $3.05M Strictly Non-Overlapping Questioned Costs (Entire Procurement Populations Questioned)",
+      "auditor_firm": "Ernst & Young LLP",
+      "fac_reports": [
+        {
+          "report_id": "2024-12-GSAFAC-0000375359",
+          "audit_year": 2024,
+          "fy_end_date": "2024-12-31",
+          "fac_accepted_date": "2025-08-28",
+          "federal_expenditures_expended_usd": 8078988,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-12-GSAFAC-0000375359",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000375359",
+          "key_findings": [
+            {
+              "reference_number": "2024-001",
+              "aln": "21.027",
+              "program_name": "COVID-19 – Coronavirus State and Local Fiscal Recovery Funds (pass-through: State of Georgia)",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 917218,
+              "verbatim_excerpt": "During our testing over procurement, we observed management did not have documented procurement procedures that conformed to the procurement standards identified in 2 CFR section 200.318 to 200.327 and written standards of conduct covering conflicts of interest... Questioned costs: $917,218 – Assistance Listing Number 21.027 – Federal award identification number – Not Applicable. Questioned costs were computed as the entire population of procurement transactions subject to small purchase, formal procurement, and suspension and debarment compliance requirements."
+            },
+            {
+              "reference_number": "2024-002",
+              "aln": "84.116Z",
+              "program_name": "Fund for the Improvement of Postsecondary Education (FIPSE, FAIN P116Z230323)",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 981704,
+              "verbatim_excerpt": "Questioned costs: $981,704 – Assistance Listing Number 84.116Z – Federal award identification number – P116Z230323. Questioned costs were computed as the expenditures incurred between July and December 2024 which were after the advance method payment was completed in June 2024."
+            },
+            {
+              "reference_number": "2024-003",
+              "aln": "84.116Z",
+              "program_name": "Fund for the Improvement of Postsecondary Education (FIPSE, FAIN P116Z230323)",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 153169,
+              "overlap_note": "Same FAIN (P116Z230323) as Finding 2024-002; reported separately and EXCLUDED from the $3,052,922 strictly non-overlapping total to prevent double-counting.",
+              "verbatim_excerpt": "Questioned costs: $153,169 – Assistance Listing Number 84.116Z – Federal award identification number – P116Z230323. Questioned costs were computed as the entire population of procurement transactions subject to small purchase and suspension and debarment compliance requirements."
+            }
+          ]
+        },
+        {
+          "report_id": "2025-12-GSAFAC-0000426972",
+          "audit_year": 2025,
+          "fy_end_date": "2025-12-31",
+          "fac_accepted_date": "2026-08-28",
+          "federal_expenditures_expended_usd": 3328922,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-12-GSAFAC-0000426972",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-12-GSAFAC-0000426972",
+          "key_findings": [
+            {
+              "reference_number": "2025-001",
+              "aln": "93.493",
+              "program_name": "HHS Congressional Directives (FAIN CE147096, Sept. 1, 2022–Aug. 31, 2025)",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 1154000,
+              "verbatim_excerpt": "Questioned costs: $1,154,000 – Assistance Listing Number 93.493 – Congressional Directives – Federal award identification number – CE147096. Questioned costs were computed as the entire population of procurement transactions subject to small purchase, formal procurement, suspension and debarment, and special tests and provisions compliance requirements. ... [Management Response:] The Company implemented the procurement policy it created on September 30, 2025, in response to prior audit findings 2024-001 and 2024-003, which occurred after the end of the federal award year for this program..."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 8078988,
+        "fy2025_federal_expenditures_expended_usd": 3328922,
+        "strictly_non_overlapping_questioned_costs_usd": 3052922,
+        "non_overlapping_breakdown": "$917,218 (FY24 2024-001 ALN 21.027) + $981,704 (FY24 2024-002 ALN 84.116Z) + $1,154,000 (FY25 2025-001 ALN 93.493) = $3,052,922. Separate FY24 2024-003 ($153,169 on ALN 84.116Z P116Z230323) excluded from sum to prevent any overlap with 2024-002."
+      },
+      "usaspending_verification": {
+        "queried_uei": "D6P8H8489788",
+        "queried_fains_and_name": ["P116Z230323", "CE147096", "PRIME HEALTHCARE FOUNDATION"],
+        "prime_grants_verified": [
+          {
+            "award_id": "P116Z230323",
+            "recipient_name": "PRIME HEALTHCARE FOUNDATION - SOUTHERN REGIONAL, LLC",
+            "start_date": "2023-06-01",
+            "end_date": "2026-05-31",
+            "award_amount_usd": 1830000.0,
+            "agency": "Department of Education"
+          },
+          {
+            "award_id": "G3242661",
+            "recipient_name": "PRIME HEALTHCARE FOUNDATION - SOUTHERN REGIONAL, LLC",
+            "start_date": "2021-07-31",
+            "end_date": "2023-07-31",
+            "award_amount_usd": 928032.48,
+            "agency": "Department of Health and Human Services"
+          }
+        ],
+        "timing_and_structure_note": "Prime Healthcare Foundation, Inc. is headquartered in Ontario, CA (EIN 20-8065139; ~$1.4B FY2025 total revenue per Form 990) and operates 14 nonprofit hospitals as disregarded LLCs across CA, GA, RI, and PA. Its federal awards (such as P116Z230323, $1.83M, active through 2026-05-31) are consolidated on the California parent's Single Audit; note that the FY2024 SLFRF pass-through (2024-001) and FIPSE award (P116Z230323) funded its Georgia hospital subsidiary while consolidated under Ontario, CA headquarters."
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "not_in_wave16": true,
+        "searches_executed": [
+          "\"Prime Healthcare Foundation\" \"questioned costs\" OR \"1,154,000\" OR \"981,704\" OR \"917,218\" OR \"Single Audit\"",
+          "\"Prime Healthcare Foundation\" audit procurement OR SLFRF OR \"Congressional Directives\""
+        ],
+        "search_findings": "Zero news articles or trade reports cover Prime Healthcare Foundation's $3.05M in FY2024–FY2025 Single Audit questioned costs across SLFRF, FIPSE, and HHS Congressional Directives. Only automated Philanthropy.org Form 990 summaries appear."
+      }
+    },
+    {
+      "id": "fac-w17-sdccd-218m-time-and-effort-questioned-costs",
+      "rank": 5,
+      "auditee_name": "SAN DIEGO COMMUNITY COLLEGE DISTRICT",
+      "auditee_city": "San Diego",
+      "auditee_state": "CA",
+      "entity_type": "higher-education",
+      "uei": "FWU8SBRH58K6",
+      "ein": "952644299",
+      "headline": "San Diego Community College District: $2,181,317 in Known Federal Payroll Questioned Costs After 100% of Sampled CTE Employees (14/14) & 83% of Title III/V Employees (25/30) Lacked Any Time-and-Effort Records (FY2024)",
+      "taxonomy_id": "improper_payments",
+      "severity": "HIGH — Modified Opinion + Material Weakness + $2.18M Exact Known Questioned Costs (100% Failure Rate in Sampled CTE Federal Payroll)",
+      "auditor_firm": "EIDE BAILLY LLP",
+      "fac_reports": [
+        {
+          "report_id": "2024-06-GSAFAC-0000347821",
+          "audit_year": 2024,
+          "fy_end_date": "2024-06-30",
+          "fac_accepted_date": "2025-01-17",
+          "federal_expenditures_expended_usd": 66490759,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000347821",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000347821",
+          "key_findings": [
+            {
+              "reference_number": "2024-002",
+              "aln": "84.048, 84.031",
+              "program_name": "Career Technical Education – Basic Grants to States (Perkins) & Higher Education Institutional Aid (Title III/V)",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 2181317,
+              "questioned_costs_breakdown": {
+                "career_technical_education_84_048_usd": 749547,
+                "higher_education_institutional_aid_84_031_usd": 1431770
+              },
+              "verbatim_excerpt": "Condition: Material Weakness in Internal Control over Compliance – Time-and-effort reporting, or another similar internal control activity to retroactively verify employee time spent on the program was not reviewed and approved or not performed for the year ending June 30, 2024. During testing over Activities Allowed or Unallowed and Allowable Cost requirements, the following deficiencies were noted: For the Career and Technical Education program, 14 out of 14 employees selected for testing do not have time-and-effort record reflecting the distribution of the employee’s salary and wages for the federal program. For the Title III and V programs, we noted the following – 25 out of 30 employees selected for testing did not have time-and-effort record reflecting the distribution of the employee’s salary and wages for the federal program. 5 out of 30 employees selected for testing had time-and-effort records, however, there were no evidence of review and approval. 2 of the 5 employees also had incomplete time-and-effort reports (i.e. only for half of the fiscal year, or a few months). Questioned Costs: Career Technical Education – Basic Grants to States known questioned costs: $749,547. Higher Education Institutional Aid programs known questioned costs: $1,431,770."
+            }
+          ]
+        },
+        {
+          "report_id": "2025-06-GSAFAC-0000398972",
+          "audit_year": 2025,
+          "fy_end_date": "2025-06-30",
+          "fac_accepted_date": "2026-02-20",
+          "federal_expenditures_expended_usd": 77098591,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000398972",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000398972",
+          "follow_up_status_note": "Subsequent FY2025 Single Audit (accepted 2026-02-20) reported no repeat of Finding 2024-002 (only two Title IV Significant Deficiencies: 2025-001 Return of Title IV Funds and repeat 2025-002 Enrollment Reporting), while federal expenditures rose to $77.10M."
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 66490759,
+        "fy2025_federal_expenditures_expended_usd": 77098591,
+        "fy2024_exact_known_questioned_costs_usd": 2181317,
+        "usaspending_prime_grants_2022_2026_usd": 7976557.37,
+        "usaspending_sub_grants_2022_2026_usd": 314773.50
+      },
+      "usaspending_verification": {
+        "queried_uei": "FWU8SBRH58K6",
+        "prime_grants_count": 7,
+        "prime_grants_total_usd": 7976557.37,
+        "sub_grants_count": 3,
+        "sub_grants_total_usd": 314773.50,
+        "notable_post_audit_award": {
+          "award_id": "60NANB26D164",
+          "agency": "Department of Commerce",
+          "amount_usd": 1031000.0,
+          "start_date": "2026-10-01",
+          "end_date": "2029-09-30",
+          "timing_note": "Awarded after both the FY2024 Single Audit (accepted 2025-01-17) and the improved FY2025 Single Audit (accepted 2026-02-20); earlier HUD ($1,466,279, B-24-CP-CA-0224, 2024-08-13) and DOL ($1,000,000, 24A60CP000375, 2024-06-01) prime grants preceded the Jan. 2025 FY2024 audit acceptance."
+        }
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "not_in_wave16": true,
+        "searches_executed": [
+          "\"San Diego Community College District\" \"2,181,317\" OR \"1,431,770\" OR \"749,547\" OR \"questioned costs\" \"Single Audit\"",
+          "\"San Diego Community College District\" audit \"time-and-effort\" OR \"Career Technical Education\" OR \"2.18 million\" OR \"1.4 million\""
+        ],
+        "search_findings": "Zero news articles report SDCCD's $2,181,317 in FY2024 known questioned costs or 100% missing time-and-effort records across sampled CTE staff — even though voters approved SDCCD's $3.5B Measure HH bond in Nov. 2024 two months prior to FAC acceptance. Only SDCCD's own annual reports and an older FY2021 accreditation upload appear."
+      }
+    },
+    {
+      "id": "fac-w17-county-of-trinity-3yr-adverse-cdbg-home-questioned-costs",
+      "rank": 6,
+      "auditee_name": "County of Trinity",
+      "auditee_city": "Weaverville",
+      "auditee_state": "CA",
+      "entity_type": "local",
+      "uei": "WY2EGJM6FNK6",
+      "ein": "946000544",
+      "headline": "County of Trinity: Partial Adverse GAAP Opinion, Adverse HUD Program Opinions & $1,766,142 in Non-Overlapping FY2024 Known Questioned Costs Across Three Straight Years of Unmonitored CDBG/HOME Loans (FY2023–FY2025)",
+      "taxonomy_id": "improper_payments",
+      "severity": "CRITICAL — Partial Adverse GAAP Opinion (FY24) + Adverse/Qualified HUD CDBG & HOME Opinions + 3 Consecutive Years of Repeat Material Weaknesses & Known Questioned Costs",
+      "auditor_firm": "CliftonLarsonAllen LLP",
+      "fac_reports": [
+        {
+          "report_id": "2023-06-GSAFAC-0000352556",
+          "audit_year": 2023,
+          "fy_end_date": "2023-06-30",
+          "fac_accepted_date": "2025-01-30",
+          "federal_expenditures_expended_usd": 19046544,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2023-06-GSAFAC-0000352556",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2023-06-GSAFAC-0000352556",
+          "key_findings": [
+            {
+              "reference_number": "2023-004",
+              "aln": "14.228",
+              "program_name": "Community Development Block Grant (CDBG)",
+              "is_material_weakness": true,
+              "is_repeat_finding": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 667118,
+              "verbatim_excerpt": "Condition: During our test of the outstanding loans for continuing compliance, we noted the County did not have adequate documentation to support monitoring of program loans to ensure compliance with loan provisions for eight of the loans. Questioned costs: Known questioned costs of $667,118, the value of the eight loans. Context: CDBG loans must be monitored annually to ensure recipients are still living in the residence covered by the loan. CLA haphazardly selected twelve loans which is the entire population to test continuing compliance and found that eight of those loans did not have adequate documentation to show continued monitoring occurred."
+            },
+            {
+              "reference_number": "2023-005",
+              "aln": "14.239",
+              "program_name": "HOME Investment Partnerships Program",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_repeat_finding": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 99570,
+              "verbatim_excerpt": "Condition: During our test of the outstanding loans for continuing compliance, we noted the County did not have adequate documentation to support monitoring of program loans to ensure compliance with loan provisions for one loan. Questioned costs: Known questioned costs of $99,570, the value of the loan."
+            }
+          ]
+        },
+        {
+          "report_id": "2024-06-GSAFAC-0000380502",
+          "audit_year": 2024,
+          "fy_end_date": "2024-06-30",
+          "fac_accepted_date": "2025-09-17",
+          "federal_expenditures_expended_usd": 20222728,
+          "gaap_results": "unmodified_opinion,qualified_opinion,adverse_opinion",
+          "gaap_caveat": "Partial Adverse/Qualified GAAP opinion (adverse on discretely presented component unit Waterworks District No. 1; unmodified on other primary opinion units) alongside Adverse/Qualified opinions on major HUD federal programs.",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": true,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000380502",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000380502",
+          "key_findings": [
+            {
+              "reference_number": "2024-006",
+              "aln": "14.239",
+              "program_name": "HOME Investment Partnerships Program",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_repeat_finding": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 1145575,
+              "verbatim_excerpt": "Condition: During our test of the outstanding loans for continuing compliance, we noted the County did not have adequate documentation to support monitoring of program loans to ensure compliance with loan provisions for six loans. Questioned costs: Known questioned costs of $1,145,575, the value of the six loans. Context: ... CLA haphazardly selected six loans of a population of nineteen HOME Program loans to test continuing compliance and found that six of those loans did not have adequate documentation to show continued monitoring occurred."
+            },
+            {
+              "reference_number": "2024-004 & 2024-005",
+              "aln": "14.228",
+              "program_name": "Community Development Block Grant (CDBG)",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_repeat_finding": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 565610,
+              "deduplication_note": "Both 2024-004 (unmonitored loans) and 2024-005 (unsubmitted citizen participation certifications) cite the exact same $565,610 value of six CDBG loans; counted ONCE ($565,610) to avoid double-counting.",
+              "verbatim_excerpt": "2024-004 Condition: During our test of the outstanding loans for continuing compliance, we noted the County did not have adequate documentation to support monitoring of program loans to ensure compliance with loan provisions for six of the loans. Questioned costs: Known questioned costs of $565,610, the value of the six loans."
+            },
+            {
+              "reference_number": "2024-009",
+              "is_material_weakness": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 33314,
+              "verbatim_excerpt": "Condition: The County lacked sufficient documentation to demonstrate that all payroll costs charged to the grant were incurred within the grant’s period of performance. Questioned costs: Known questioned costs of $33,314."
+            },
+            {
+              "reference_number": "2024-013",
+              "is_material_weakness": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 21643,
+              "verbatim_excerpt": "Condition: The County charged payroll costs using an internal allocation method that included salaries, benefits, and supplies, rather than actual expenditures. This method was not supported by an approved cost allocation plan. ... Questioned costs: Known questioned costs of $21,643."
+            }
+          ]
+        },
+        {
+          "report_id": "2025-06-GSAFAC-0000409782",
+          "audit_year": 2025,
+          "fy_end_date": "2025-06-30",
+          "fac_accepted_date": "2026-03-23",
+          "federal_expenditures_expended_usd": 18857276,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": true,
+          "is_low_risk_auditee": false,
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000409782",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000409782",
+          "key_findings": [
+            {
+              "reference_number": "2025-005",
+              "aln": "14.239",
+              "program_name": "HOME Investment Partnerships Program",
+              "is_significant_deficiency": true,
+              "is_repeat_finding": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 171748,
+              "verbatim_excerpt": "Questioned costs: Known questioned costs of $171,748, the value of two loans."
+            },
+            {
+              "reference_number": "2025-004",
+              "aln": "14.228",
+              "program_name": "Community Development Block Grant (CDBG)",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_repeat_finding": true,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": 0,
+              "verbatim_excerpt": "Condition: During our test of the reporting requirements, we determined that the County did not submit the required reports under Reporting of the Compliance Supplement."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2023_federal_expenditures_expended_usd": 19046544,
+        "fy2024_federal_expenditures_expended_usd": 20222728,
+        "fy2025_federal_expenditures_expended_usd": 18857276,
+        "fy2023_known_questioned_costs_usd": 766688,
+        "fy2024_non_overlapping_known_questioned_costs_usd": 1766142,
+        "fy2025_known_questioned_costs_usd": 171748,
+        "non_additive_portfolio_note": "Because CDBG and HOME housing loan balances carry across fiscal years, annual questioned-cost figures ($766,688 FY23; $1,766,142 FY24; $171,748 FY25) are NEVER summed across years."
+      },
+      "usaspending_verification": {
+        "queried_uei": "WY2EGJM6FNK6",
+        "prime_grants_count": 4,
+        "prime_grants_total_usd": 414960.86,
+        "sub_grants_count": 10,
+        "sub_grants_total_usd": 1139721.00,
+        "notable_post_fy24_audit_subaward": {
+          "sub_award_id": "VW25025501",
+          "prime_award_id": "15POVC25GG00285ASSI",
+          "agency": "Department of Justice",
+          "amount_usd": 150206.0,
+          "date": "2025-12-04",
+          "timing_note": "Sub-awarded Dec. 4, 2025 — AFTER Trinity County's FY2024 Single Audit (accepted Sept. 17, 2025) disclosed its partial Adverse GAAP opinion and $1,766,142 in non-overlapping known questioned costs."
+        }
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "not_in_wave16": true,
+        "searches_executed": [
+          "\"County of Trinity\" OR \"Trinity County\" \"1,145,575\" OR \"565,610\" OR \"adverse opinion\" \"Single Audit\"",
+          "\"Trinity County\" audit CDBG OR HOME \"questioned costs\" OR \"adverse opinion\""
+        ],
+        "search_findings": "Zero news articles or press reports cover County of Trinity's FY2023–FY2025 Adverse/Qualified HUD CDBG & HOME opinions, partial Adverse GAAP opinion, or $1,766,142 in FY2024 known questioned costs. Only the County's own raw archived audit PDFs on trinitycounty.org appear."
+      }
+    }
+  ]
+}

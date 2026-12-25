@@ -1,0 +1,647 @@
+{
+  "metadata": {
+    "wave": 17,
+    "hunter": "Wave 17 Hunter 3 — San Francisco OpenBook & Municipal Open Checkbooks × CA OAG / IRS Revocation & Threshold-Splitting Miner (sf-openbook-miner-17)",
+    "module": "wave17_muni_checkbook_sanctions",
+    "generated_utc": "2026-12-25T01:02:00Z",
+    "data_sources_mined": [
+      {
+        "portal": "City and County of San Francisco — DataSF Vendor Payments (Vouchers) / SF OpenBook",
+        "dataset_id": "n9pm-xkyq",
+        "api_url": "https://data.sfgov.org/resource/n9pm-xkyq.json",
+        "portal_url": "https://data.sfgov.org/City-Management-and-Ethics/Vendor-Payments-Vouchers-/n9pm-xkyq",
+        "data_freshness": "Updated 2026-12-21 (through FY 2027 / Nov 2026)"
+      },
+      {
+        "portal": "City and County of San Francisco — DataSF Supplier Contracts",
+        "dataset_id": "cqi5-hm2d",
+        "api_url": "https://data.sfgov.org/resource/cqi5-hm2d.json",
+        "portal_url": "https://data.sfgov.org/City-Management-and-Ethics/Supplier-Contracts/cqi5-hm2d",
+        "data_freshness": "Updated 2026-12-21"
+      },
+      {
+        "portal": "City and County of San Francisco — DataSF Citywide Nonprofit Spending",
+        "dataset_id": "qkex-vh98",
+        "api_url": "https://data.sfgov.org/resource/qkex-vh98.json",
+        "portal_url": "https://data.sfgov.org/dataset/Citywide-Nonprofit-Spending/qkex-vh98",
+        "data_freshness": "Updated 2026-10-29 (FY 2022–FY 2026)"
+      },
+      {
+        "portal": "City of Los Angeles Controller — Checkbook L.A. & Vendor List",
+        "dataset_ids": {
+          "checkbook_payments": "pggv-e4fn",
+          "vendor_list": "5662-zu2k"
+        },
+        "api_urls": [
+          "https://controllerdata.lacity.org/resource/pggv-e4fn.json",
+          "https://controllerdata.lacity.org/resource/5662-zu2k.json"
+        ],
+        "portal_url": "https://controllerdata.lacity.org/d/pggv-e4fn",
+        "data_freshness": "Updated 2026-12-10 (through FY 2027 / Dec 2026)"
+      },
+      {
+        "portal": "California Attorney General Registry of Charities and Fundraisers — May Not Operate or Solicit List",
+        "url": "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+        "authority": "Cal. Code Regs., tit. 11, § 312",
+        "records_scanned": 49556
+      },
+      {
+        "portal": "IRS Auto-Revocation of Tax-Exempt Status List & IRS EO BMF (California)",
+        "urls": [
+          "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+          "https://www.irs.gov/pub/irs-soi/eo_ca.csv"
+        ],
+        "snapshot_date": "2026-12-08",
+        "ca_revocations_scanned": 138193,
+        "ca_eo_bmf_records_scanned": 205183
+      }
+    ],
+    "deduplication_verified_against": "src/data/audit-dataset.json (all 294 existing cases) and all research/wave16_*.json files — ZERO entity or finding overlap.",
+    "non_additive_and_defamation_safety": "All 6 discoveries are strictly non-additive and derived directly from live official .gov APIs and statutory registries. Statutory administrative delinquency (CA OAG Cal. Code Regs. tit. 11, § 312), IRS IRC § 6033(j) auto-revocation, and procurement threshold-hugging patterns are strictly distinguished from criminal fraud; no allegation of criminal conduct is made."
+  },
+  "discoveries": [
+    {
+      "id": "w17-sf-propq-unbid-sub10k-po-splitting-rec-adm-puc-2022-2027",
+      "rank": 1,
+      "category": "Procurement Threshold-Hugging / Direct Unbid PO Splitting (Prop Q)",
+      "title": "San Francisco Departments Issued 637 Unbid 'PROP Q AUTHORITY NOT BID' Purchase Orders in $9,000–$9,999.99 ($6.26M) to Six Repeat Vendors — Including 146-to-0 and 74-to-0 Cliffs at $10,000 and Same-Day Multi-PO Clusters (FY 2022–FY 2027)",
+      "agency": "City and County of San Francisco — Recreation & Park Department (REC), City Administrator / GSA (ADM), and Public Utilities Commission (PUC)",
+      "region": "San Francisco County",
+      "timeframe": "FY 2022–FY 2027 (active through November 2026)",
+      "statutory_threshold_context": "Under San Francisco Administrative Code Chapter 21 (§ 21.03(a)) and Proposition Q, City departments hold delegated direct purchasing authority WITHOUT Office of Contract Administration (OCA) competitive bidding only for purchases under $10,000 (inclusive of tax and shipping). Splitting a purchase into multiple Prop Q orders to stay below $10,000 is prohibited. All 637 POs counted below are explicitly tagged purchasing_authority_title = 'PROP Q AUTHORITY NOT BID' in DataSF n9pm-xkyq (excluding competitively bid contracts and open-order encumbrances).",
+      "headline_metric": "Citywide sub-$10K cliff of 2.54-to-1 across all SF POs (7,576 in $9.5K–$9,999.99 vs 2,987 in $10K–$10.5K); six top 'PROP Q AUTHORITY NOT BID' vendor relationships account for 637 unbid $9,000–$9,999.99 POs totaling $6,258,862.84 (FY 2022–FY 2027), including 146 vs 0 at Romeo Packing Co. (37 same-day clusters) and 74 vs 0 at Classic Amusement (19 same-day clusters, up to 5 same-day $9,900 POs = $49,500).",
+      "amount_low_usd": 3063163.05,
+      "amount_high_usd": 6258862.84,
+      "amount_basis": "Non-additive forensic bounds: $3,063,163.05 covers the 310 'PROP Q AUTHORITY NOT BID' $9,000–$9,999.99 POs issued by SF Recreation & Park Department alone to its top three repeat Prop Q vendors (Romeo Packing Co., Habitat Potential, Classic Amusement); $6,258,862.84 covers all 637 'PROP Q AUTHORITY NOT BID' $9,000–$9,999.99 POs across all six verified SF department-vendor relationships (FY 2022–FY 2027).",
+      "verified_vendor_breakdowns": [
+        {
+          "department": "REC Recreation & Park Commsn",
+          "vendor": "ROMEO PACKING CO",
+          "total_pos_fy22_27": 265,
+          "total_paid_fy22_27_usd": 1798089.95,
+          "propq_notbid_9k_to_9999_count": 149,
+          "propq_notbid_9k_to_9999_usd": 1483531.05,
+          "pos_9500_to_9999_99": 146,
+          "pos_10000_to_10500": 0,
+          "pos_10000_plus": 0,
+          "same_day_multi_po_dates": 37,
+          "fy_activity": "FY2022: 55 POs ($397,741); FY2023: 38 POs ($277,758); FY2024: 54 POs ($347,450); FY2025: 49 POs ($301,094); FY2026: 47 POs ($341,703); FY2027: 22 POs ($132,343)",
+          "sample_same_day_clusters": [
+            {
+              "date": "2021-08-11",
+              "po_count": 4,
+              "cluster_total_usd": 39803.46,
+              "pos": [
+                "000052163302 ($9,991.33)",
+                "000052315402 ($9,906.60)",
+                "000052343102 ($9,998.93)",
+                "000052495402 ($9,906.60)"
+              ]
+            },
+            {
+              "date": "2022-02-01",
+              "po_count": 2,
+              "cluster_total_usd": 19992.32,
+              "pos": [
+                "000058796501 ($9,998.82)",
+                "000058825101 ($9,993.50)"
+              ]
+            }
+          ]
+        },
+        {
+          "department": "REC Recreation & Park Commsn",
+          "vendor": "Habitat Potential",
+          "total_pos_fy22_27": 134,
+          "total_paid_fy22_27_usd": 1055890.25,
+          "propq_notbid_9k_to_9999_count": 82,
+          "propq_notbid_9k_to_9999_usd": 806859.50,
+          "pos_9500_to_9999_99": 71,
+          "pos_10000_to_10500": 0,
+          "same_day_multi_po_dates": 12,
+          "fy_activity": "FY2022: 6 POs ($51,015); FY2023: 15 POs ($102,524); FY2024: 26 POs ($216,767); FY2025: 37 POs ($313,493); FY2026: 38 POs ($284,972); FY2027: 12 POs ($72,896)",
+          "sample_same_day_clusters": [
+            {
+              "date": "2023-07-18",
+              "po_count": 3,
+              "cluster_total_usd": 28890.00,
+              "pos": [
+                "000070176202 ($9,990.00)",
+                "000072468102 ($9,000.00)",
+                "000072493602 ($9,900.00)"
+              ]
+            },
+            {
+              "date": "2023-12-11",
+              "po_count": 2,
+              "cluster_total_usd": 19960.00,
+              "pos": [
+                "000074967901 ($9,985.00)",
+                "000077388801 ($9,975.00)"
+              ]
+            }
+          ]
+        },
+        {
+          "department": "REC Recreation & Park Commsn",
+          "vendor": "CLASSIC AMUSEMENT",
+          "total_pos_fy22_27": 119,
+          "total_paid_fy22_27_usd": 960222.82,
+          "propq_notbid_9k_to_9999_count": 79,
+          "propq_notbid_9k_to_9999_usd": 772772.50,
+          "pos_9500_to_9999_99": 74,
+          "pos_10000_to_10500": 0,
+          "pos_10000_plus": 0,
+          "same_day_multi_po_dates": 19,
+          "fy_activity": "FY2022: 17 POs ($127,869); FY2023: 26 POs ($222,460); FY2024: 20 POs ($178,749); FY2025: 27 POs ($213,450); FY2026: 15 POs ($116,646); FY2027: 14 POs ($101,049)",
+          "sample_same_day_clusters": [
+            {
+              "date": "2022-11-04",
+              "po_count": 5,
+              "cluster_total_usd": 49500.00,
+              "pos": [
+                "000066750501 ($9,900.00)",
+                "000066750901 ($9,900.00)",
+                "000066794701 ($9,900.00)",
+                "000066832401 ($9,900.00)",
+                "+ 1 additional $9,900.00 PO same date"
+              ]
+            },
+            {
+              "date": "2022-05-27",
+              "po_count": 4,
+              "cluster_total_usd": 38000.00,
+              "pos": [
+                "000060663201 ($9,500.00)",
+                "000060734801 ($9,500.00)",
+                "000060808301 ($9,500.00)",
+                "000060845701 ($9,500.00)"
+              ]
+            }
+          ]
+        },
+        {
+          "department": "ADM GSA - City Administrator",
+          "vendor": "ROLLING STOCK INC",
+          "total_pos_fy22_27": 308,
+          "total_paid_fy22_27_usd": 3931266.35,
+          "propq_notbid_9k_to_9999_count": 193,
+          "propq_notbid_9k_to_9999_usd": 1905156.43,
+          "pos_9500_to_9999_99": 174,
+          "pos_10000_to_10500": 2,
+          "cliff_ratio": "87.0 to 1",
+          "same_day_multi_po_dates": 43,
+          "sample_same_day_clusters": [
+            {
+              "date": "2022-07-25",
+              "po_count": 2,
+              "cluster_total_usd": 19999.10,
+              "pos": [
+                "000064025001 ($9,999.28)",
+                "000064052801 ($9,999.82)"
+              ]
+            },
+            {
+              "date": "2022-08-31",
+              "po_count": 3,
+              "cluster_total_usd": 29777.31,
+              "pos": [
+                "000064038101 ($9,777.65)",
+                "000064079701 ($9,999.83)",
+                "000064079901 ($9,999.83)"
+              ]
+            }
+          ]
+        },
+        {
+          "department": "ADM GSA - City Administrator",
+          "vendor": "A D BRAKES",
+          "total_pos_fy22_27": 196,
+          "total_paid_fy22_27_usd": 2454081.57,
+          "propq_notbid_9k_to_9999_count": 79,
+          "propq_notbid_9k_to_9999_usd": 769836.28,
+          "pos_9500_to_9999_99": 67,
+          "pos_10000_to_10500": 2,
+          "cliff_ratio": "33.5 to 1",
+          "same_day_multi_po_dates": 18,
+          "sample_same_day_clusters": [
+            {
+              "date": "2022-10-11",
+              "po_count": 9,
+              "cluster_total_usd": 88119.49,
+              "pos": [
+                "000064545401 ($9,863.24)",
+                "000064553001 ($9,744.41)",
+                "000064554101 ($9,791.98)",
+                "000064554701 ($9,660.73)",
+                "+ 5 additional $9K-$9,999.99 POs same date"
+              ]
+            }
+          ]
+        },
+        {
+          "department": "PUC Public Utilities Commsn",
+          "vendor": "ABA Protection Inc",
+          "total_pos_fy22_27": 62,
+          "total_paid_fy22_27_usd": 689700.99,
+          "propq_notbid_9k_to_9999_count": 55,
+          "propq_notbid_9k_to_9999_usd": 520707.08,
+          "pos_9500_to_9999_99": 24,
+          "pos_10000_to_10500": 0,
+          "same_day_multi_po_dates": 5,
+          "sample_same_day_clusters": [
+            {
+              "date": "2023-01-25",
+              "po_count": 2,
+              "cluster_total_usd": 18524.80,
+              "pos": [
+                "000068960601 ($9,262.40)",
+                "000068960701 ($9,262.40)"
+              ]
+            },
+            {
+              "date": "2023-09-21",
+              "po_count": 2,
+              "cluster_total_usd": 19448.80,
+              "pos": [
+                "000075717601 ($9,724.40)",
+                "000076046701 ($9,724.40)"
+              ]
+            }
+          ]
+        }
+      ],
+      "reproducible_query": {
+        "endpoint": "https://data.sfgov.org/resource/n9pm-xkyq.json",
+        "soql_params": "$select=department,vendor,purchase_order,min(purchasing_authority_title) as auth,min(data_as_of) as dt,sum(vouchers_paid) as po_total&$where=fiscal_year>='2022' AND purchase_order IS NOT NULL AND upper(purchasing_authority_title)='PROP Q AUTHORITY NOT BID'&$group=department,vendor,purchase_order&$having=sum(vouchers_paid)>=9000 AND sum(vouchers_paid)<10000",
+        "portal_url": "https://data.sfgov.org/City-Management-and-Ethics/Vendor-Payments-Vouchers-/n9pm-xkyq"
+      },
+      "novelty_verification": {
+        "in_audit_dataset": false,
+        "google_searches_run": [
+          "\"Romeo Packing\" \"San Francisco\" \"Prop Q\" OR \"purchase order\" OR \"split\" OR \"audit\"",
+          "\"Habitat Potential\" \"San Francisco\" \"Prop Q\" OR \"Recreation\" OR \"audit\" OR \"split\"",
+          "\"Rolling Stock\" \"San Francisco\" \"Prop Q\" OR \"purchase order\" OR \"split\" OR \"audit\""
+        ],
+        "prior_media_reporting_found": false
+      }
+    },
+    {
+      "id": "w17-sf-charter-9118b-sub10m-contract-cliff-dph-hom-2022-2026",
+      "rank": 2,
+      "category": "Procurement Threshold-Hugging / Legislative Oversight Bypass (Charter § 9.118(b))",
+      "title": "San Francisco 11.0-to-1 Contract Cliff Below the $10,000,000 Charter § 9.118(b) Board of Supervisors Approval Threshold: 224 Sub-$10M Agreements vs. 21 Above, Including Sequential $9,999,999 Stacked Contracts at DPH & HSH (2022–2026)",
+      "agency": "City and County of San Francisco — Department of Public Health (DPH), Department of Homelessness and Supportive Housing (HOM), City Administrator (ADM), and Public Library (LIB)",
+      "region": "San Francisco County",
+      "timeframe": "2022–2026 (contracts with term_start_date >= 2022-01-01, active through Dec 2026)",
+      "statutory_threshold_context": "Under San Francisco City Charter Section 9.118(b), any City contract having anticipated expenditures of $10,000,000 or more (or a term exceeding 10 years) requires formal approval by the San Francisco Board of Supervisors. Contracts capped at $9,999,999 or less bypass mandatory Board of Supervisors approval.",
+      "headline_metric": "11.0-to-1 cliff in $250K band right at $10M (99 Prime Contractor agreements in $9.75M–$9.999M vs. 9 in $10.00M–$10.249M; 71 contracts in $9.90M–$9.999M alone) and 10.67-to-1 cliff in $1M band (224 in $9.0M–$9.999M vs. 21 in $10.0M–$11.0M), including DPH splitting one solicitation (RFGA 7089) into 3 consecutive sub-$10M contracts ($29.70M) for Richmond Area Multi-Services and stacking 3 literal $9,999,999 contracts ($29,999,997) for Felton Institute.",
+      "amount_low_usd": 149307962.00,
+      "amount_high_usd": 149307962.00,
+      "amount_basis": "Sum of agreed_amt across the four documented repeat-stacking vendor portfolios in $9.5M–$9.999M (Richmond Area Multi-Services 5x = $49,692,720; Five Keys Schools and Programs 5x = $49,625,246; Felton Institute 3x = $29,999,997; OverDrive Inc. 2x = $19,989,999 — total $149,307,962; exact non-additive component totals listed below).",
+      "statistical_proof": {
+        "cqi5_hm2d_prime_contractor_histogram_start_2022_plus": {
+          "8500000_to_8749999": 30,
+          "8750000_to_8999999": 34,
+          "9000000_to_9249999": 56,
+          "9250000_to_9499999": 23,
+          "9500000_to_9749999": 46,
+          "9750000_to_9999999": 99,
+          "10000000_to_10249999": 9,
+          "10250000_to_10499999": 4,
+          "10500000_to_10749999": 2,
+          "10750000_to_10999999": 5,
+          "11000000_to_11249999": 7,
+          "11250000_to_11499999": 6,
+          "cliff_ratio_9750k_vs_10000k": "11.00 to 1 (99 vs 9)",
+          "cliff_ratio_9000k_10000k_vs_10000k_11000k": "10.67 to 1 (224 vs 21)",
+          "contracts_in_9900k_to_9999999": 71
+        },
+        "top_departments_9500k_to_9999999": [
+          {"department": "DPH Public Health", "contracts": 38, "agreed_amt_sum_usd": 376389727.00},
+          {"department": "HOM Homelessness Services", "contracts": 34, "agreed_amt_sum_usd": 336515450.65},
+          {"department": "ADM GSA - City Administrator", "contracts": 25, "agreed_amt_sum_usd": 242453998.00},
+          {"department": "PUC Public Utilities Commsn", "contracts": 12, "agreed_amt_sum_usd": 115843732.20}
+        ]
+      },
+      "smoking_gun_stacked_contracts": [
+        {
+          "contractor": "FELTON INSTITUTE",
+          "department": "DPH Public Health",
+          "contract_count": 3,
+          "combined_agreed_usd": 29999997.00,
+          "combined_paid_usd": 16728326.25,
+          "contracts": [
+            {"contract_no": "1000028955", "agreed_amt": 9999999.00, "pmt_amt": 4869436.47, "term": "2024-01-01 to 2028-12-31", "title": "Citywide Crisis Lines RFP 7310"},
+            {"contract_no": "1000032781", "agreed_amt": 9999999.00, "pmt_amt": 4083886.12, "term": "2024-07-01 to 2028-06-30", "title": "DPH - RFP 8667"},
+            {"contract_no": "1000032882", "agreed_amt": 9999999.00, "pmt_amt": 7775003.66, "term": "2024-07-01 to 2027-06-30", "title": "DPH - TAY - RFP 8816"}
+          ]
+        },
+        {
+          "contractor": "RICHMOND AREA MULTI-SERVICES INC",
+          "department": "DPH Public Health",
+          "contract_count": 5,
+          "combined_agreed_usd": 49692720.00,
+          "combined_paid_usd": 16737628.90,
+          "note": "Three consecutive contract numbers (1000029526, 1000029527, 1000029528) were issued under a single solicitation (RFGA 7089) totaling $29,703,415.00, each kept below $10,000,000.",
+          "contracts": [
+            {"contract_no": "1000029528", "agreed_amt": 9976421.00, "pmt_amt": 5813500.38, "term": "2023-08-01 to 2030-06-30", "title": "DPH - RFGA 7089 - BEST Peers"},
+            {"contract_no": "1000029526", "agreed_amt": 9726995.00, "pmt_amt": 5341706.40, "term": "2024-01-01 to 2026-12-31", "title": "DPH - RFGA 7089 - SCRT"},
+            {"contract_no": "1000029527", "agreed_amt": 9999999.00, "pmt_amt": 2219568.53, "term": "2024-01-01 to 2028-06-30", "title": "DPH - RFGA 7089 - SORT & POET"},
+            {"contract_no": "1000032782", "agreed_amt": 9999849.00, "pmt_amt": 603203.09, "term": "2024-07-01 to 2029-06-30", "title": "DPH RFP 8667 Mobile Clinicians"},
+            {"contract_no": "1000034967", "agreed_amt": 9989456.00, "pmt_amt": 2759650.50, "term": "2025-07-01 to 2029-06-30", "title": "DPH PAES RFP9787"}
+          ]
+        },
+        {
+          "contractor": "FIVE KEYS SCHOOLS AND PROGRAMS",
+          "department": "HOM Homelessness Services",
+          "contract_count": 5,
+          "combined_agreed_usd": 49625246.00,
+          "combined_paid_usd": 24061356.25,
+          "contracts": [
+            {"contract_no": "1000024706", "agreed_amt": 9817530.00, "pmt_amt": 9531283.58, "term": "2022-03-01 to 2024-08-31", "title": "Five Keys - Site 35 NCS"},
+            {"contract_no": "1000033207", "agreed_amt": 9971591.00, "pmt_amt": 6631478.01, "term": "2024-06-30 to 2028-06-30", "title": "Five Keys - Central Waterfront"},
+            {"contract_no": "1000035536", "agreed_amt": 9988873.00, "pmt_amt": 1976577.49, "term": "2025-07-01 to 2029-06-30", "title": "Five Keys - TAY RRH"},
+            {"contract_no": "1000037932", "agreed_amt": 9847270.00, "pmt_amt": 4527937.48, "term": "2026-04-01 to 2027-03-31", "title": "Five Keys - 711 Post"},
+            {"contract_no": "1000037954", "agreed_amt": 9999982.00, "pmt_amt": 1394079.69, "term": "2026-07-01 to 2028-06-30", "title": "Five Keys - Bayshore Nav"}
+          ]
+        },
+        {
+          "contractor": "OVERDRIVE INC",
+          "department": "LIB Public Library",
+          "contract_count": 2,
+          "combined_agreed_usd": 19989999.00,
+          "combined_paid_usd": 14849762.59,
+          "contracts": [
+            {"contract_no": "1000026717", "agreed_amt": 9990000.00, "pmt_amt": 9933916.87, "term": "2022-12-01 to 2025-11-30", "title": "license for online content"},
+            {"contract_no": "1000036145", "agreed_amt": 9999999.00, "pmt_amt": 4915845.72, "term": "2025-07-01 to 2028-08-31", "title": "License for Online Content"}
+          ]
+        }
+      ],
+      "reproducible_query": {
+        "endpoint": "https://data.sfgov.org/resource/cqi5-hm2d.json",
+        "soql_params": "$select=contract_no,contract_title,department,prime_contractor,agreed_amt,pmt_amt,term_start_date,term_end_date&$where=term_start_date>='2022-01-01T00:00:00' AND project_team_constituent='Prime Contractor' AND agreed_amt>=8500000 AND agreed_amt<=11500000",
+        "portal_url": "https://data.sfgov.org/City-Management-and-Ethics/Supplier-Contracts/cqi5-hm2d"
+      },
+      "novelty_verification": {
+        "in_audit_dataset": false,
+        "google_searches_run": [
+          "\"9,999,999\" \"San Francisco\" \"Charter\" \"9.118\" OR \"Felton Institute\" OR \"Board of Supervisors\""
+        ],
+        "prior_media_reporting_found": false
+      }
+    },
+    {
+      "id": "w17-la-the-apple-orchard-delinquent-oag-564m-graffiti-2022-2026",
+      "rank": 3,
+      "category": "Municipal Payments to CA OAG 'May Not Operate or Solicit' Delinquent Nonprofit",
+      "title": "City of Los Angeles Paid $5.64M (FY 2022–FY 2026; $7.22M FY 2020–FY 2026) to The Apple Orchard (dba Pacific Graffiti Solutions) While Listed 'Delinquent — May Not Operate or Solicit' by the CA Attorney General Since 2008",
+      "entity_name": "The Apple Orchard (dba Pacific Graffiti Solutions)",
+      "agency": "City of Los Angeles — Board of Public Works",
+      "region": "Los Angeles County",
+      "timeframe": "FY 2022–FY 2026 (extended history FY 2020–FY 2026)",
+      "identifiers": {
+        "ein": "42-1583301",
+        "ca_oag_reg_number": "CT0144488",
+        "ca_sos_entity_number": "2469290",
+        "la_vendor_id": "100019994",
+        "la_vendor_list_zips": ["90034", "90232"],
+        "ca_oag_address": "LOS ANGELES, CA 90034",
+        "propublica_990_address": "3747 ROBERTSON BLVD, CULVER CITY, CA 90232-2304"
+      },
+      "sanction_status": {
+        "ca_oag_registry": {
+          "status": "Delinquent (May Not Operate or Solicit for Charitable Purposes)",
+          "registration_number": "CT0144488",
+          "current_issuance_date": "2008-07-18",
+          "years_on_list_at_2025_payment": 17.0,
+          "authority": "Cal. Code Regs., tit. 11, § 312"
+        },
+        "irs_status": {
+          "status": "Active 501(c)(3) per ProPublica/Form 990 filings (ruling 2003-10-01); absent from current eo_ca.csv snapshot",
+          "recent_990_revenue": "TY2023 $1,490,134; TY2022 $1,661,739; TY2021 $910,821"
+        }
+      },
+      "public_funds_verified": {
+        "fy2022_fy2026_total_usd": 5639572.32,
+        "fy2020_fy2026_total_usd": 7223581.25,
+        "by_fiscal_year": [
+          {"fiscal_year": "2020", "txns": 27, "paid_usd": 972329.31},
+          {"fiscal_year": "2021", "txns": 15, "paid_usd": 611679.62},
+          {"fiscal_year": "2022", "txns": 32, "paid_usd": 1507743.64},
+          {"fiscal_year": "2023", "txns": 17, "paid_usd": 1158502.69},
+          {"fiscal_year": "2024", "txns": 28, "paid_usd": 1718152.65},
+          {"fiscal_year": "2025", "txns": 5, "paid_usd": 1005173.34},
+          {"fiscal_year": "2026", "txns": 1, "paid_usd": 250000.00}
+        ],
+        "sample_verified_transactions": [
+          {"date": "2025-07-01", "fy": "2026", "amount_usd": 250000.00, "po_num": "SC74CO25136626M", "transaction_id": "EFT26260000000030"},
+          {"date": "2025-03-19", "fy": "2025", "amount_usd": 221902.66, "po_num": "SC74CO25136626M", "transaction_id": "EFT26250000015073"},
+          {"date": "2024-11-18", "fy": "2025", "amount_usd": 221902.67, "po_num": "SC74CO25136626M", "transaction_id": "EFT26250000007879", "description": "C136626-PGS, ENCUMBER FOR GRAFFITI REMOVAL"},
+          {"date": "2024-10-01", "fy": "2025", "amount_usd": 221902.67, "po_num": "SC74CO25136626M", "transaction_id": "EFT26250000005307", "description": "C136626-PGS, ENCUMBER FOR GRAFFITI REMOVAL"}
+        ]
+      },
+      "summary": "Checkbook L.A. (pggv-e4fn) and LA Vendor List (5662-zu2k) show the Los Angeles Board of Public Works disbursed $5,639,572.32 in FY 2022–FY 2026 ($7,223,581.25 across FY 2020–FY 2026) under graffiti-removal contract C-136626 to The Apple Orchard (dba Pacific Graffiti Solutions, EIN 42-1583301, Vendor ID 100019994, ZIPs 90034/90232) — matching both its CA OAG ZIP (90034) and ProPublica Form 990 address (3747 Robertson Blvd, Culver City 90232) — while the charity has been listed Delinquent on the California Attorney General's 'May Not Operate or Solicit' Registry (CT0144488, issuance date 2008-07-18).",
+      "reproducible_query": {
+        "endpoint": "https://controllerdata.lacity.org/resource/pggv-e4fn.json",
+        "soql_params": "$select=fiscal_year,department_name,sum(dollar_amount) as paid,count(*) as n&$where=vendor_name='THE APPLE ORCHARD' AND fiscal_year>=2020&$group=fiscal_year,department_name&$order=fiscal_year ASC"
+      },
+      "novelty_verification": {
+        "in_audit_dataset": false,
+        "google_searches_run": [
+          "\"The Apple Orchard\" \"Los Angeles\" \"graffiti\" OR \"delinquent\" OR \"CT0144488\" OR \"42-1583301\""
+        ],
+        "prior_media_reporting_found": false
+      }
+    },
+    {
+      "id": "w17-la-mothers-in-action-dual-irs-revoked-oag-delinquent-2023-2026",
+      "rank": 4,
+      "category": "Dual Federal IRS Auto-Revocation & CA OAG Delinquency During Municipal Payments",
+      "title": "City of Los Angeles Disbursed $624,500 Across 44 Transactions to Mothers-in-Action, Inc. DURING Its 34-Month IRS 501(c)(3) Auto-Revocation Window (May 2023–Feb 2026) While Also Delinquent on the CA OAG Registry Since 2005",
+      "entity_name": "Mothers-in-Action, Inc. (Checkbook L.A.: MOTHERS IN ACTION)",
+      "agency": "City of Los Angeles — City Council (CD9/CD10), Non-Departmental, and Department of Transportation (LADOT)",
+      "region": "Los Angeles County",
+      "timeframe": "FY 2022–FY 2027 (specifically 2023-05-15 through 2026-02-28 revocation window)",
+      "identifiers": {
+        "ein": "95-4688627",
+        "ca_oag_reg_number": "116835",
+        "ca_sos_entity_number": "2087510",
+        "la_vendor_id": "100005516",
+        "la_vendor_list_zips": ["90043", "90011"],
+        "irs_eo_bmf_and_revocation_address": "4401 CRENSHAW BLVD STE 205, LOS ANGELES, CA 90043-1200",
+        "ca_oag_address": "LOS ANGELES, CA 90011"
+      },
+      "sanction_status": {
+        "irs_auto_revocation": {
+          "status": "REVOKED TWICE — 34-MONTH UNEXEMPT GAP (2023-05-15 to 2026-03)",
+          "exemption_type": "501(c)(3) (Code 03)",
+          "prior_revocation_date": "2012-05-15 (retroactively reinstated)",
+          "second_revocation_date": "2023-05-15",
+          "second_posting_date": "2026-02-03",
+          "reinstatement_date_in_revocation_list": null,
+          "prospective_reinstatement_ruling_date": "2026-03 (EO BMF RULING=202603)",
+          "unexempt_gap_months": 34
+        },
+        "ca_oag_registry": {
+          "status": "Delinquent (May Not Operate or Solicit for Charitable Purposes)",
+          "registration_number": "116835",
+          "current_issuance_date": "2005-12-31",
+          "authority": "Cal. Code Regs., tit. 11, § 312"
+        }
+      },
+      "public_funds_verified": {
+        "paid_during_34mo_irs_revocation_window_usd": 624500.00,
+        "revocation_window_txn_count": 44,
+        "fy2022_fy2027_total_usd": 746499.00,
+        "fy2020_fy2027_total_usd": 1258999.00,
+        "sample_verified_revocation_window_transactions": [
+          {"date": "2023-05-26", "fy": "2023", "dept": "NON-DEPARTMENTAL - LEASING", "amount_usd": 21000.00, "po_num": "SC63CO23142252L", "transaction_id": "AD26230000069313", "description": "3320 W 50TH ST DESTINATION CRENSHAW PARKING"},
+          {"date": "2023-10-05", "fy": "2024", "dept": "NON_DEPARTMENTAL", "amount_usd": 25000.00, "po_num": "SC56CO24143727M", "transaction_id": "AD26240000026697", "description": "CD9"},
+          {"date": "2024-10-15..2024-10-17", "fy": "2025", "dept": "COUNCIL", "amount_usd": 290000.00, "note": "3 City Council transactions during revocation window"},
+          {"date": "2024-11-04..2025-06-24", "fy": "2025", "dept": "NON_DEPARTMENTAL", "amount_usd": 116500.00, "description": "SC FOR C-201763 MOTHERS IN ACTION"},
+          {"date": "2026-02-25", "fy": "2026", "dept": "TRANSPORTATION", "amount_usd": 3500.00, "po_num": "SC94CO24142252L", "transaction_id": "AD26260000042271"}
+        ]
+      },
+      "summary": "Dual federal-state compliance failure: Mothers-in-Action, Inc. (EIN 95-4688627, LA Vendor ID 100005516, ZIPs 90043/90011) suffered its second IRS 501(c)(3) auto-revocation effective May 15, 2023 and did not obtain prospective reinstatement until March 2026 (EO BMF RULING=202603), while remaining Delinquent on the CA OAG 'May Not Operate or Solicit' Registry (116835, issuance date 2005-12-31). Checkbook L.A. confirms the City of Los Angeles paid $624,500.00 across 44 transactions during that 34-month unexempt window (including $290,000 in City Council disbursements in Oct 2024, $116,500 under contract C-201763, and recurring $3,500/month LADOT Destination Crenshaw parking lot lease payments).",
+      "reproducible_query": {
+        "endpoint": "https://controllerdata.lacity.org/resource/pggv-e4fn.json",
+        "soql_params": "$select=fiscal_year,transaction_date,department_name,dollar_amount,transaction_id,po_num,description&$where=vendor_name='MOTHERS IN ACTION' AND transaction_date>='2023-05-15T00:00:00' AND transaction_date<'2026-03-01T00:00:00'&$order=transaction_date ASC"
+      },
+      "novelty_verification": {
+        "in_audit_dataset": false,
+        "google_searches_run": [
+          "\"Mothers in Action\" \"Los Angeles\" \"revoked\" OR \"delinquent\" OR \"95-4688627\" OR \"tax-exempt\""
+        ],
+        "prior_media_reporting_found": false
+      }
+    },
+    {
+      "id": "w17-la-grand-hope-park-delinquent-oag-trust-fund-165m-2022-2027",
+      "rank": 5,
+      "category": "Municipal Statutory Trust Fund Payments to CA OAG Delinquent Nonprofit",
+      "title": "Los Angeles City Clerk Remitted $1.65M (FY 2022–FY 2027; $2.30M FY 2020–FY 2027) From a Dedicated Municipal Trust Fund to Grand Hope Park, Inc. While Listed 'Delinquent — May Not Operate or Solicit' by CA OAG Since 2006",
+      "entity_name": "Grand Hope Park, Inc.",
+      "agency": "City of Los Angeles — Office of the City Clerk (South Park Open Space Maintenance Trust Fund, LAAC § 5.577)",
+      "region": "Los Angeles County",
+      "timeframe": "FY 2022–FY 2027 (active through November 2, 2026)",
+      "identifiers": {
+        "ein": "95-4484415",
+        "ca_oag_reg_number": "092143",
+        "ca_sos_entity_number": "1875536",
+        "la_vendor_id": "VC0000029082",
+        "la_vendor_list_zip": "90015",
+        "irs_eo_bmf_address": "919 S GRAND AVENUE 102P, LOS ANGELES, CA 90015-1421",
+        "ca_oag_address": "LOS ANGELES, CA 90015"
+      },
+      "sanction_status": {
+        "ca_oag_registry": {
+          "status": "Delinquent (May Not Operate or Solicit for Charitable Purposes)",
+          "registration_number": "092143",
+          "current_issuance_date": "2006-06-30",
+          "years_on_list_at_2026_payment": 20.3,
+          "authority": "Cal. Code Regs., tit. 11, § 312"
+        },
+        "irs_status": {
+          "status": "Active 501(c)(3) (ruling 1998-06; FY2025 Form 990 revenue $533,212, total assets $3,158,104)"
+        }
+      },
+      "public_funds_verified": {
+        "fy2022_fy2027_total_usd": 1652346.30,
+        "fy2020_fy2027_total_usd": 2304305.70,
+        "by_fiscal_year": [
+          {"fiscal_year": "2020", "txns": 5, "paid_usd": 352604.70},
+          {"fiscal_year": "2021", "txns": 3, "paid_usd": 299354.70},
+          {"fiscal_year": "2022", "txns": 2, "paid_usd": 331234.70},
+          {"fiscal_year": "2024", "txns": 3, "paid_usd": 428257.20},
+          {"fiscal_year": "2025", "txns": 3, "paid_usd": 448927.20},
+          {"fiscal_year": "2026", "txns": 2, "paid_usd": 393927.20},
+          {"fiscal_year": "2027", "txns": 1, "paid_usd": 50000.00}
+        ],
+        "sample_verified_transactions": [
+          {"date": "2026-11-02", "fy": "2027", "amount_usd": 50000.00, "po_num": "GAENV14CF24CF160036M", "transaction_id": "EFT26270000008917"},
+          {"date": "2026-04-16", "fy": "2026", "amount_usd": 194760.00, "po_num": "GAENV14CF24CF160036M", "transaction_id": "EFT26260000019002"},
+          {"date": "2026-03-09", "fy": "2026", "amount_usd": 199167.20, "po_num": "GAENV14CF24CF160036M", "transaction_id": "EFT26260000016125"},
+          {"date": "2025-01-16", "fy": "2025", "amount_usd": 328927.20, "po_num": "GAENV14CF24CF160036M", "transaction_id": "EFT26250000011290"}
+        ]
+      },
+      "summary": "Despite a Los Angeles City Council-created statutory trust fund (LAAC § 5.577, Council File 16-0036) and City representation on the nonprofit's governing board, Checkbook L.A. shows the LA City Clerk remitted $1,652,346.30 in FY 2022–FY 2027 ($2,304,305.70 FY 2020–FY 2027, most recently $50,000.00 on November 2, 2026 via EFT26270000008917) to Grand Hope Park, Inc. (EIN 95-4484415, Vendor ID VC0000029082, ZIP 90015) while it has been listed Delinquent on the California Attorney General's 'May Not Operate or Solicit' Registry (092143, issuance date 2006-06-30 — over 20 years).",
+      "reproducible_query": {
+        "endpoint": "https://controllerdata.lacity.org/resource/pggv-e4fn.json",
+        "soql_params": "$select=fiscal_year,transaction_date,dollar_amount,transaction_id,po_num&$where=vendor_name='GRAND HOPE PARK, INC.' AND fiscal_year>=2022&$order=transaction_date DESC"
+      },
+      "novelty_verification": {
+        "in_audit_dataset": false,
+        "google_searches_run": [
+          "\"Grand Hope Park\" \"delinquent\" OR \"95-4484415\" OR \"092143\" OR \"City Clerk\""
+        ],
+        "prior_media_reporting_found": false
+      }
+    },
+    {
+      "id": "w17-sf-globalsf-dual-oag-delinquent-irs-revoked-oewd-120m-2020-2023",
+      "rank": 6,
+      "category": "Dual CA OAG Delinquency & IRS Auto-Revocation of SF City-Funded Nonprofit",
+      "title": "San Francisco Office of Economic & Workforce Development Paid $1.20M ($431.9K in FY 2022–FY 2023) to GlobalSF While Listed 'Delinquent' by CA OAG Since 2018 — Now Unreinstated After IRS Auto-Revocation (Nov 2025)",
+      "entity_name": "GlobalSF",
+      "agency": "City and County of San Francisco — Office of Economic and Workforce Development (ECN)",
+      "region": "San Francisco County",
+      "timeframe": "FY 2020–FY 2023 payments; IRS revocation effective Nov 15, 2025 (unreinstated Dec 2026)",
+      "identifiers": {
+        "ein": "82-2776545",
+        "ca_oag_reg_number": "CT0261527",
+        "ca_sos_entity_number": "4062296",
+        "sf_contract_number": "1000012117",
+        "ca_oag_address": "SAN FRANCISCO, CA 94105",
+        "irs_revocation_and_990_address": "1488 EL CAMINO REAL UNIT 325, SOUTH SAN FRANCISCO, CA 94080-7546"
+      },
+      "sanction_status": {
+        "ca_oag_registry": {
+          "status": "Delinquent (May Not Operate or Solicit for Charitable Purposes)",
+          "registration_number": "CT0261527",
+          "current_issuance_date": "2018-12-14",
+          "authority": "Cal. Code Regs., tit. 11, § 312"
+        },
+        "irs_auto_revocation": {
+          "status": "REVOKED — NOT REINSTATED (ABSENT FROM IRS EO BMF)",
+          "exemption_type": "501(c)(3) (Code 03)",
+          "revocation_date": "2025-11-15",
+          "posting_date": "2026-03-10",
+          "reinstatement_date": null,
+          "present_in_current_irs_eo_bmf": false,
+          "last_990_on_propublica": "TY2022 ($895,213 revenue, $898,216 expenses, $137,078 assets); FY2021 Form 990 Part VI reported NO written conflict-of-interest policy (Line 12a=No) and NO process for setting top official's pay (Line 15a=No)"
+        }
+      },
+      "public_funds_verified": {
+        "fy2022_fy2023_vouchers_paid_usd": 431901.03,
+        "fy2020_fy2023_vouchers_paid_usd": 1200698.39,
+        "contract_1000012117_total_paid_usd": 1457428.66,
+        "contract_1000012117_agreed_usd": 1550000.00,
+        "by_fiscal_year_n9pm_xkyq": [
+          {"fiscal_year": "2020", "rows": 14, "paid_usd": 458366.79},
+          {"fiscal_year": "2021", "rows": 8, "paid_usd": 310430.57},
+          {"fiscal_year": "2022", "rows": 9, "paid_usd": 346901.03},
+          {"fiscal_year": "2023", "rows": 1, "paid_usd": 85000.00}
+        ],
+        "sample_verified_vouchers": [
+          {"date": "2022-07-21", "fy": "2023", "po": "000056871702", "voucher": "0215778601", "amount_usd": 85000.00},
+          {"date": "2022-05-13", "fy": "2022", "po": "000056871701", "voucher": "0208849801", "amount_usd": 60000.00},
+          {"date": "2022-02-17", "fy": "2022", "po": "000056871701", "voucher": "0198460801", "amount_usd": 75000.00},
+          {"date": "2021-11-24", "fy": "2022", "po": "000056871701", "voucher": "0189013001", "amount_usd": 95000.00}
+        ]
+      },
+      "summary": "SF OpenBook (n9pm-xkyq & cqi5-hm2d) shows San Francisco's Office of Economic and Workforce Development paid $1,200,698.39 in FY 2020–FY 2023 ($431,901.03 in FY 2022–FY 2023; $1,457,428.66 total under contract 1000012117) to GlobalSF (EIN 82-2776545, CA OAG CT0261527) entirely AFTER its December 14, 2018 CA Attorney General 'May Not Operate or Solicit' delinquency date. GlobalSF also disclosed on Form 990 Part VI that it lacked both a written conflict-of-interest policy and a process for setting top-official pay, stopped filing Form 990 after TY2022, and had its 501(c)(3) status auto-revoked by the IRS effective November 15, 2025 (posted March 10, 2026; remains unreinstated).",
+      "reproducible_query": {
+        "endpoint": "https://data.sfgov.org/resource/n9pm-xkyq.json",
+        "soql_params": "$select=fiscal_year,data_as_of,department,purchase_order,voucher,vouchers_paid&$where=upper(vendor)='GLOBALSF' AND fiscal_year>='2020'&$order=data_as_of DESC"
+      },
+      "novelty_verification": {
+        "in_audit_dataset": false,
+        "google_searches_run": [
+          "\"GlobalSF\" \"delinquent\" OR \"revoked\" OR \"82-2776545\" OR \"tax-exempt\" OR \"San Francisco\" audit"
+        ],
+        "prior_media_reporting_found": false
+      }
+    }
+  ]
+}

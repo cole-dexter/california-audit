@@ -7,9 +7,9 @@
   "license": "CC-BY-4.0 (data) / MIT (code)",
   "non_additive_warning": "DO NOT sum dollar figures across categories, eras, regions, or cases into a single headline total. Specifically: (1) EDD prison-inmate claims ($400M–$810M) are a subset of EDD pandemic UI fraud ($20.0B–$32.6B); (2) Private-insurer fraud schemes (e.g., $1.6B EKRA portion of the Oct 2026 LA healthcare takedown; private/employer-insured workers' comp lien rings) are explicitly separated from California public-program totals; (3) High-Speed Rail ($126.1B–$231.3B), Delta Conveyance ($20.1B), and pre-AB 182 school CAB repayment schedules ($1.405B) are multi-decade capital/debt figures rather than single-year stolen funds; (4) Regional & local audits (LAHSA, SF HSH, CalOptima, Sacramento/San Diego homelessness) include state/federal pass-through grants counted in statewide portfolios; (5) Improper payment rates (CMS PERM, CalFresh PER) and unverified outcomes are not equivalent to proven criminal theft; and (6) Historical 2000–2017 cases are reported in nominal dollars of their respective eras alongside 2018–2026 audits.",
   "stats": {
-    "total_cases": 294,
+    "total_cases": 306,
     "regions": 8,
-    "timeline_events": 269,
+    "timeline_events": 277,
     "corruption_cases": 135,
     "statement_checks": 78,
     "fiscal_years_tracked": 27,
@@ -23,7 +23,7 @@
     "network_edges": 68,
     "high_risk_areas": 8,
     "reforms": 11,
-    "forensic_discoveries": 94,
+    "forensic_discoveries": 98,
     "cab_districts_analyzed": 8,
     "healthcare_fraud_waves": 5,
     "nonprofit_990_orgs": 16,
@@ -31,7 +31,7 @@
     "overtime_outliers": 14,
     "behested_overlaps": 14,
     "multi_domain_actors": 16,
-    "unique_sources": 1528
+    "unique_sources": 1548
   },
   "headline_metrics": [
     {
@@ -146,7 +146,7 @@
     },
     {
       "url": "https://california.co-dex.io/forensics",
-      "description": "Original Forensic Discoveries Lab — 94 Discoveries & 78 Statement Cross-Checks Across 14 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks, Wave 15 Six-Track Audit & Wave 16 Original Breakthroughs)"
+      "description": "Original Forensic Discoveries Lab — 98 Discoveries & 78 Statement Cross-Checks Across 15 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks, Wave 15 Six-Track Audit, Wave 16 Original Breakthroughs & Wave 17 Deep Breakthroughs)"
     },
     {
       "url": "https://california.co-dex.io/money",
@@ -154,19 +154,19 @@
     },
     {
       "url": "https://california.co-dex.io/cases",
-      "description": "Cases & Ledger — 294 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
+      "description": "Cases & Ledger — 306 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
     },
     {
       "url": "https://california.co-dex.io/regions",
-      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 269-Milestone Chronology (1999–2026)"
+      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 277-Milestone Chronology (1999–2026)"
     },
     {
       "url": "https://california.co-dex.io/politics",
-      "description": "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 313 Entities"
+      "description": "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 327 Entities"
     },
     {
       "url": "https://california.co-dex.io/oversight",
-      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,528 Verified Primary Source URLs"
+      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,548 Verified Primary Source URLs"
     }
   ],
   "cases_index": [
@@ -3991,6 +3991,162 @@
       "amount_high_usd": 5667575,
       "is_subset": false,
       "url": "https://california.co-dex.io/cases?case=w16-revoked-delinquent-grantees-cluster-2022-2026"
+    },
+    {
+      "id": "w17-sbcc-foundation-unapproved-noncharitable-trust-grant-2022-2025",
+      "title": "The Foundation for Santa Barbara City College: Sworn $850,000 Unapproved, Unreturned Grant to a Noncharitable Trust Reported to the CA Attorney General (2022–2025)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "The Foundation for Santa Barbara City College (EIN 95-3234551)",
+      "amount_display": "$850,000 unreturned grant",
+      "amount_low_usd": 850000,
+      "amount_high_usd": 850000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w17-sbcc-foundation-unapproved-noncharitable-trust-grant-2022-2025"
+    },
+    {
+      "id": "w17-scuhs-unicare-kaiser-irs-2025-xml-diversions-and-insider-deals-2024-2025",
+      "title": "2025 IRS Form 990 XML Deep Scan: SCUHS $2.19M Defaulted President-Linked Loan, Unicare $3.75M C-Suite Transactions, Kaiser $1.50M Thefts, WCLP $563K BEC ($11 Net) & Salinas $7.10M Board-Linked Construction",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "SCUHS (EIN 95-0948050), Unicare CHC (EIN 95-4746420), Kaiser Foundation Hospitals (EIN 94-1105628), WCLP (EIN 95-2897721) & Salinas Regional Sports Authority (EIN 80-0291222)",
+      "amount_display": "$1.46M net thefts · $2.19M loan · $3.75M / $7.10M Sched L",
+      "amount_low_usd": 1455000,
+      "amount_high_usd": 7098588,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w17-scuhs-unicare-kaiser-irs-2025-xml-diversions-and-insider-deals-2024-2025"
+    },
+    {
+      "id": "w17-su-casa-community-housing-personal-expenses-collusion-2025",
+      "title": "Su Casa Community Housing (Encinitas): FY2025 HUD Single Audit Documents Personal Expenses Charged to Project & Management Admission of Internal Approval 'Collusion'",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Su Casa Community Housing (Encinitas, CA; EIN 33-0623580) / HUD Multifamily Housing",
+      "amount_display": "$2.08M FY25 SEFA (personal expenses unquantified)",
+      "amount_low_usd": 2082397,
+      "amount_high_usd": 2082397,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w17-su-casa-community-housing-personal-expenses-collusion-2025"
+    },
+    {
+      "id": "w17-next-move-homeless-services-compliance-coi-2025",
+      "title": "Next Move Homeless Services (Sacramento): Dec. 2026 Single Audit Uncovers Related-Party Vendor Conflict Involving Compliance Employee & $24,980 Missing-Lease Questioned Costs",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Next Move Homeless Services (Sacramento, CA; EIN 94-2172933) / HUD Continuum of Care (Sacramento Steps Forward)",
+      "amount_display": "$24,980 questioned / $2.72M HUD CoC",
+      "amount_low_usd": 24980,
+      "amount_high_usd": 2718214,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w17-next-move-homeless-services-compliance-coi-2025"
+    },
+    {
+      "id": "w17-salvation-army-golden-state-tefap-questioned-costs-2023-2025",
+      "title": "The Salvation Army Golden State Division (San Francisco): $4.11M in Repeat USDA TEFAP Eligibility Questioned Costs & Modified Opinions Across Three Audits Dumped in Q2 2026",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "The Salvation Army, Western Territory, Golden State Division (San Francisco, CA; UEI LF19U9DKFQM6) / USDA TEFAP",
+      "amount_display": "$4.11M TEFAP QC ($4.16M all QC, FY23–25)",
+      "amount_low_usd": 4113343,
+      "amount_high_usd": 4157204,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w17-salvation-army-golden-state-tefap-questioned-costs-2023-2025"
+    },
+    {
+      "id": "w17-prime-healthcare-foundation-procurement-questioned-costs-2024-2025",
+      "title": "Prime Healthcare Foundation (Ontario): $3.05M in Non-Overlapping FY2024–FY2025 Federal Questioned Costs After Operating Without 2 CFR Procurement & COI Policies",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "agency": "Prime Healthcare Foundation, Inc. (Ontario, CA; EIN 20-8065139) / SLFRF, Dept. of Education & HHS",
+      "amount_display": "$3.05M non-overlapping QC",
+      "amount_low_usd": 3052922,
+      "amount_high_usd": 3052922,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w17-prime-healthcare-foundation-procurement-questioned-costs-2024-2025"
+    },
+    {
+      "id": "w17-sdccd-time-and-effort-questioned-costs-2024",
+      "title": "San Diego Community College District: $2.18M in FY2024 Federal Payroll Questioned Costs (14/14 CTE & 25/30 Title III/V Staff Lacked Time-and-Effort Records; Remediated in FY2025)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "San Diego Community College District (San Diego, CA; EIN 95-2644299) / Dept. of Education CTE & Title III/V",
+      "amount_display": "$2.18M FY24 known QC (remediated FY25)",
+      "amount_low_usd": 2181317,
+      "amount_high_usd": 2181317,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w17-sdccd-time-and-effort-questioned-costs-2024"
+    },
+    {
+      "id": "w17-trinity-county-adverse-cdbg-home-questioned-costs-2023-2025",
+      "title": "County of Trinity: Partial Adverse GAAP Opinion (Waterworks District No. 1), Adverse HUD Opinions & $1.77M in Non-Overlapping FY2024 CDBG/HOME Questioned Costs (FY2023–FY2025)",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "improper_payments",
+      "agency": "County of Trinity (Weaverville, CA; EIN 94-6000544) / HUD CDBG & HOME",
+      "amount_display": "$1.77M FY24 non-overlapping QC",
+      "amount_low_usd": 1766142,
+      "amount_high_usd": 1766142,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w17-trinity-county-adverse-cdbg-home-questioned-costs-2023-2025"
+    },
+    {
+      "id": "w17-sf-propq-unbid-sub10k-po-splitting-2022-2027",
+      "title": "San Francisco OpenBook Unbid 'PROP Q AUTHORITY NOT BID' Sub-$10K PO Splitting: 637 POs ($6.26M) Across 6 Repeat Vendors Including 146-to-0 & 87-to-1 Cliffs (FY2022–FY2027)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "City and County of San Francisco — Recreation & Park (REC), City Administrator/GSA (ADM) & PUC",
+      "amount_display": "$6.26M (637 unbid $9K–$9,999.99 POs)",
+      "amount_low_usd": 3063163,
+      "amount_high_usd": 6258863,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w17-sf-propq-unbid-sub10k-po-splitting-2022-2027"
+    },
+    {
+      "id": "w17-sf-charter-9118b-sub10m-contract-cliff-2022-2026",
+      "title": "San Francisco 11.00-to-1 Sub-$10M Charter § 9.118(b) Contract Cliff: 99 Prime Contracts in $9.75M–$9.999M vs. 9 Above & Sequential $9,999,999 Stacked Contracts at DPH/HSH (2022–2026)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "City and County of San Francisco — DPH, HOM, ADM & LIB",
+      "amount_display": "$149.31M (4 stacked portfolios) · 11.0× cliff",
+      "amount_low_usd": 149307962,
+      "amount_high_usd": 149307962,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w17-sf-charter-9118b-sub10m-contract-cliff-2022-2026"
+    },
+    {
+      "id": "w17-la-sf-checkbook-sanctioned-payees-2020-2027",
+      "title": "Checkbook L.A. & SF OpenBook Sanctioned Nonprofit Payees: Apple Orchard ($7.22M), Mothers-in-Action ($624.5K During IRS Revocation), Grand Hope Park ($2.30M) & GlobalSF ($1.20M)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "City of Los Angeles (Board of Public Works, Council, LADOT, City Clerk) & City/County of San Francisco (OEWD)",
+      "amount_display": "$7.22M Apple Orchard · $624.5K MIA · $2.30M Grand Hope · $1.20M GlobalSF",
+      "amount_low_usd": 624500,
+      "amount_high_usd": 7223581,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w17-la-sf-checkbook-sanctioned-payees-2020-2027"
+    },
+    {
+      "id": "w17-ca-cms-q4xxx-surge-and-suppression-blindspot-2024",
+      "title": "California CY 2024 CMS Medicare Q4xxx Skin-Substitute Surge ($999.55M Visible, +203% YoY) & <11-Beneficiary Suppression Blindspot Across 10 Unreported Clinicians ($149.94M)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Centers for Medicare & Medicaid Services (CMS) — California Medicare Part B Providers",
+      "amount_display": "$999.55M CA Q4xxx (+203%) / $149.94M across 10 NPIs",
+      "amount_low_usd": 149944657,
+      "amount_high_usd": 999553061,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w17-ca-cms-q4xxx-surge-and-suppression-blindspot-2024"
     }
   ],
   "corruption_cases_index": [

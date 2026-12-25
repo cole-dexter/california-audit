@@ -1,0 +1,574 @@
+{
+  "metadata": {
+    "hunter": "irs-2025-xml-miner-17",
+    "wave": 17,
+    "date": "2026-12-25",
+    "track": "Wave 17 Hunter 4 \u2014 2025 IRS TEOS Form 990 XML Bulk Miner (Untouched 2025 ZIP Batches for Sworn Asset Diversions & Insider Loans/Self-Dealing)",
+    "corpus_scanned": "All 16 live 2025 IRS TEOS Form 990 XML ZIP batches (2025_TEOS_XML_01A.zip through 2025_TEOS_XML_12A.zip, including Deflate64 batches 05A, 05B, and 11B; 748,906 total XML returns scanned; 4,255 California-domiciled 501(c)(3) Form 990s with GovernmentGrantsAmt >= 00,000) with zero EIN overlap against src/data/audit-dataset.json, Wave 15, and Wave 16.",
+    "summary": "Programmatic bulk mining of all 16 live 2025 IRS TEOS Form 990 XML ZIP batches surfaced 6 provable, 100% raw-XML-verified, previously unreported California taxpayer-funded nonprofit findings (all verified zero_prior_press_coverage: true via live Google searches): 3 sworn Part VI Line 5 MaterialDiversionOrMisuseInd=true/1 disclosures (The Foundation for Santa Barbara City College's unapproved, unreturned 50,000 grant to a noncharitable trust reported to the CA Attorney General; Kaiser Foundation Hospitals' ,500,000 across two law-enforcement-referred asset thefts with ,455,000 net unrecovered; and Western Center on Law & Poverty's 63,362 wire-transfer impersonation diversion subsequently recouped to 1 net loss) plus 3 extreme Schedule L Part II/IV insider-finance disclosures (Southern California University of Health Sciences' defaulted ,186,302 loan to a corporation 49% owned by President John Scaringe; Unicare Community Health Center's ,749,640 single-year payments to 5 C-suite-owned landlord, billing, and call-center companies; and Salinas Regional Sports Authority's ,098,588 single-year construction fee to board-member-controlled Don Chapin Co.).",
+    "non_additive_policy": "Strictly non-additive: never sums unlike measures across filings or categories (GovernmentGrantsAmt, CYTotalRevenueAmt, diversion losses, defaulted loan principal, and Schedule L Part IV business transactions are reported strictly separately as single-filing primary-record figures). Neutral, defamation-safe language quoting each organization's own sworn IRS Form 990 / Schedule O / Schedule L text verbatim and distinguishing lawful disclosed Schedule L transactions from sworn Part VI Line 5 asset diversions."
+  },
+  "discoveries": [
+    {
+      "id": "w17-irs-01",
+      "category": "primary_material_diversion",
+      "ein": "95-3234551",
+      "org_name": "THE FOUNDATION FOR SANTA BARBARA CITY COLLEGE",
+      "dba": "SBCC FOUNDATION",
+      "city": "SANTA BARBARA",
+      "state": "CA",
+      "domain": "Education & Higher Ed Foundations",
+      "taxonomy_id": "verified_fraud",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-07-01",
+      "tax_period_end": "2024-06-30",
+      "return_ts": "2025-05-10T14:29:53-05:00",
+      "irs_provenance": {
+        "object_id": "202521309349300542",
+        "xml_filename": "202521309349300542_public.xml",
+        "zip_filename": "2025_TEOS_XML_05A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_05A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/953234551"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1204373,
+        "CYTotalRevenueAmt": 9252804,
+        "CYTotalExpensesAmt": 8804651,
+        "NetAssetsOrFundBalancesEOYAmt": 91148006,
+        "MaterialDiversionOrMisuseInd": "1"
+      },
+      "headline_metric_usd": 850000,
+      "headline_metric_basis": "Unapproved, unreturned 50,000 grant to a noncharitable trust sworn under Form 990 Part VI Line 5 / Schedule O and reported to the California Attorney General. Strictly single-filing diversion figure; does not add GovernmentGrantsAmt or CYTotalRevenueAmt.",
+      "net_loss_usd": 850000,
+      "recovered_usd": 0,
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 5",
+          "text": "IN AUGUST, 2022, AN $850,000 GRANT WAS MADE TO A NONCHARITABLE TRUST (THE \"TRUST\"). NEITHER THE GRANT NOR THE CREATION OF THE TRUST WAS APPROVED BY THE FOUNDATION BOARD. AFTER BECOMING AWARE OF THE GRANT, THE FOUNDATION BOARD THOROUGHLY INVESTIGATED THE PERTINENT CIRCUMSTANCES WITH RESPECT TO THE GRANT AND RETAINED EXPERT COUNSEL. THE GRANT DOES NOT APPEAR TO HAVE BEEN FOR A CHARITABLE PURPOSE OR CONSISTENT WITH THE USE RESTRICTIONS ON THE FUNDS USED TO MAKE THE GRANT. THE GRANT WAS A RE-GRANT OF FUNDS FROM OTHER CHARITIES, NOT FROM THE GENERAL FUNDS OF THE FOUNDATION. THE FOUNDATION INDIVIDUALS INVOLVED WITH THE CREATION OF THE TRUST ARE NO LONGER AFFILIATED WITH THE FOUNDATION. THE FOUNDATION HAS MADE A LEGAL DEMAND ON THE TRUSTEES OF THE TRUST TO UNWIND THE TRANSACTION AND RETURN THE GRANT FUNDS, AND THE TRUSTEES HAVE NOT DONE SO. THE FOUNDATION HAS TAKEN CORRECTIVE ACTIONS, INCLUDING ADVISING THE CALIFORNIA ATTORNEY GENERAL OF THE TRANSACTION AND COOPERATING WITH ITS REVIEW OF THE TRANSACTION, REINSTATING IN-PERSON DUAL CHECK SIGNING ABOVE CERTAIN LIMITS, REGULARLY REPORTING TO THE BOARD OF ALL DISBURSEMENTS FROM ANY FOUNDATION ACCOUNTS, CREATING A FISCAL AGENT POLICY, AND RE-EDUCATING THE BOARD AND STAFF WITH RESPECT TO FIDUCIARY OBLIGATIONS, LIMITATIONS ON AUTHORITY, CONFLICTS OF INTEREST, AND WHISTLEBLOWER POLICY. THE FOUNDATION CONTINUES TO RETAIN ITS OUTSIDE AUDITOR."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_2018_2026": 4,
+        "total_award_amount_sampled_usd": 1084846.0,
+        "awarding_agencies": [
+          "Department of Agriculture",
+          "Environmental Protection Agency",
+          "National Science Foundation"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 66924375,
+            "Award ID": "2400982",
+            "Recipient Name": "THE FOUNDATION FOR SANTA BARBARA CITY COLLEGE",
+            "Award Amount": 649927.0,
+            "Awarding Agency": "National Science Foundation",
+            "Start Date": "2024-08-01",
+            "End Date": "2027-07-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 655,
+            "agency_slug": "national-science-foundation",
+            "generated_internal_id": "ASST_NON_2400982_049"
+          },
+          {
+            "internal_id": 65987530,
+            "Award ID": "2100405",
+            "Recipient Name": "THE FOUNDATION FOR SANTA BARBARA CITY COLLEGE",
+            "Award Amount": 299974.0,
+            "Awarding Agency": "National Science Foundation",
+            "Start Date": "2021-07-01",
+            "End Date": "2024-06-30",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 655,
+            "agency_slug": "national-science-foundation",
+            "generated_internal_id": "ASST_NON_2100405_049"
+          },
+          {
+            "internal_id": 90435421,
+            "Award ID": "98T11201",
+            "Recipient Name": "THE FOUNDATION FOR SANTA BARBARA CITY COLLEGE",
+            "Award Amount": 99945.0,
+            "Awarding Agency": "Environmental Protection Agency",
+            "Start Date": "2020-08-01",
+            "End Date": "2023-10-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 700,
+            "agency_slug": "environmental-protection-agency",
+            "generated_internal_id": "ASST_NON_98T11201_068"
+          }
+        ],
+        "note": "USASpending.gov confirms 4 direct federal prime awards totaling ,084,846 (USDA, EPA, NSF), corroborating federal taxpayer funding alongside ,204,373 in sworn Form 990 GovernmentGrantsAmt."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Foundation for Santa Barbara City College\" \"850,000\" OR \"noncharitable trust\" OR \"diversion\" OR \"Attorney General\"",
+          "\"Santa Barbara City College Foundation\" \"850,000\" OR \"noncharitable trust\" OR \"Noozhawk\" OR \"Independent\" diversion"
+        ],
+        "finding": "Zero local (Santa Barbara Independent, Noozhawk) or national press articles found covering the unauthorized 50,000 grant to a noncharitable trust or the California Attorney General notification; only automated ProPublica/Charity Navigator Form 990 profiles index the checkbox."
+      },
+      "defamation_safety_note": "Quotes the Foundation's own sworn Form 990 Part VI Line 5 / Schedule O text verbatim. Notes that the Foundation states the re-grant used funds from other charities (not general funds), that involved individuals are no longer affiliated, and that the Board retained counsel, demanded return of funds, and notified the California Attorney General."
+    },
+    {
+      "id": "w17-irs-02",
+      "category": "primary_material_diversion",
+      "ein": "94-1105628",
+      "org_name": "KAISER FOUNDATION HOSPITALS",
+      "dba": "Kaiser Permanente",
+      "city": "OAKLAND",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "verified_fraud",
+      "tax_yr": "2024",
+      "tax_period_begin": "2024-01-01",
+      "tax_period_end": "2024-12-31",
+      "return_ts": "2025-11-17T11:36:33-06:00",
+      "irs_provenance": {
+        "object_id": "202523219349309952",
+        "xml_filename": "202523219349309952_public.xml",
+        "zip_filename": "2025_TEOS_XML_11C.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11C.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/941105628"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 298284438,
+        "CYTotalRevenueAmt": 38196336924,
+        "CYTotalExpensesAmt": 33780993362,
+        "NetAssetsOrFundBalancesEOYAmt": 52130153539,
+        "MaterialDiversionOrMisuseInd": "true"
+      },
+      "headline_metric_usd": 1500000,
+      "headline_metric_basis": "Combined gross asset thefts (00,000 + ,000,000 = ,500,000; ~5,000 reimbursed, ,455,000 net unrecovered) sworn under TY 2024 Form 990 Part VI Line 5 / Schedule O and referred to law enforcement. Strictly homogeneous single-filing diversion total; does not add GovernmentGrantsAmt or CYTotalRevenueAmt.",
+      "net_loss_usd": 1455000,
+      "recovered_usd": 45000,
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, LINE 5",
+          "text": "DIVERSION OF ASSETS THEFT OF ORGANIZATION'S ASSETS IN THE AMOUNT OF $500,000 OCURRED. THE CASE HAS BEEN REFERRED TO LAW ENFORCEMENT. PROCEDURES HAVE BEEN IMPLEMENTED TO MITIGATE RISK OF POTENTIAL OCCURRENCES. THEFT OF ORGANIZATION'S ASSETS IN THE AMOUNT OF $1,000,000 OCCURRED AND APPROXIMATELY $45,000 WAS REMIBURSED. THE CASE HAS BEEN REFERRED TO LAW ENFORCEMENT. PROCEDURES HAVE BEEN IMPLEMENTED TO MITIGATE RISK OF POTENTIAL OCCURRENCES."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_2018_2026": 100,
+        "total_award_amount_sampled_usd": 672460931.82,
+        "awarding_agencies": [
+          "Department of Health and Human Services"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 103662142,
+            "Award ID": "U01AG006781",
+            "Recipient Name": "KAISER FOUNDATION HOSPITALS",
+            "Award Amount": 30723157.45,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "1986-09-30",
+            "End Date": "2021-04-30",
+            "Award Type": "COOPERATIVE AGREEMENT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_U01AG006781_075"
+          },
+          {
+            "internal_id": 103680394,
+            "Award ID": "U24CA171524",
+            "Recipient Name": "KAISER FOUNDATION HOSPITALS",
+            "Award Amount": 15967007.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2012-09-25",
+            "End Date": "2019-02-28",
+            "Award Type": "COOPERATIVE AGREEMENT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_U24CA171524_075"
+          },
+          {
+            "internal_id": 103668859,
+            "Award ID": "U01HG007292",
+            "Recipient Name": "KAISER FOUNDATION HOSPITALS",
+            "Award Amount": 15825727.3,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2013-06-14",
+            "End Date": "2023-05-31",
+            "Award Type": "COOPERATIVE AGREEMENT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_U01HG007292_075"
+          }
+        ],
+        "note": "USASpending.gov confirms 100+ direct federal HHS awards totaling 72,460,931.82 in the top-100 sample, corroborating massive taxpayer funding alongside 98,284,438 in TY 2024 sworn Form 990 GovernmentGrantsAmt."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Kaiser Foundation Hospitals\" \"500,000\" \"1,000,000\" \"diversion\" OR \"theft of organization\"",
+          "\"Kaiser Foundation Hospitals\" \"theft of organization\" OR \"500,000\" \"1,000,000\" \"Form 990\""
+        ],
+        "finding": "Zero local or national media coverage found reporting the TY 2024 Form 990 Part VI Line 5 disclosure of two asset thefts totaling ,500,000 (00,000 and ,000,000 with ~5,000 reimbursed) at Kaiser Foundation Hospitals."
+      },
+      "defamation_safety_note": "Quotes Kaiser Foundation Hospitals' own sworn TY 2024 Form 990 Part VI Line 5 / Schedule O text verbatim (preserving exact IRS filing spelling). Notes that KFH states both incidents were referred to law enforcement and risk-mitigation procedures were implemented."
+    },
+    {
+      "id": "w17-irs-03",
+      "category": "primary_material_diversion",
+      "ein": "95-2897721",
+      "org_name": "Western Center on Law & Poverty Inc",
+      "dba": "Western Center on Law & Poverty",
+      "city": "Los Angeles",
+      "state": "CA",
+      "domain": "Legal Aid & Public Interest Nonprofits",
+      "taxonomy_id": "verified_fraud",
+      "tax_yr": "2024",
+      "tax_period_begin": "2024-01-01",
+      "tax_period_end": "2024-12-31",
+      "return_ts": "2025-11-17T12:07:15-06:00",
+      "irs_provenance": {
+        "object_id": "202523219349310302",
+        "xml_filename": "202523219349310302_public.xml",
+        "zip_filename": "2025_TEOS_XML_11C.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11C.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/952897721"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 2083517,
+        "CYTotalRevenueAmt": 6375786,
+        "CYTotalExpensesAmt": 6862908,
+        "NetAssetsOrFundBalancesEOYAmt": 4570676,
+        "MaterialDiversionOrMisuseInd": "1"
+      },
+      "headline_metric_usd": 563362,
+      "headline_metric_basis": "Gross wire-transfer diversion (63,362) from fraudulent impersonation / falsified payment instructions sworn under TY 2024 Form 990 Part VI Line 5 / Schedule O (63,351 subsequently recouped in April and June 2025, reducing net loss to 1). Strictly single-filing diversion figure.",
+      "net_loss_usd": 11,
+      "recovered_usd": 563351,
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Section A, line 5",
+          "text": "The Center experienced a financial loss of $563,362 when fraudulent actors impersonated legitimate recipients of funds and provided falsified payment instructions, leading to the inadvertent wire transfer of funds to unauthorized accounts. Upon discovery of the incident, the Center initiated recovery efforts, reported the matter to law enforcement authorities, conducted a forensic assessment of its email systems, and strengthened its internal controls. In April 2025, the Center successfully recouped $230,317 of the original loss. In June 2025, the Center successfully recouped $333,034. As a result, the net financial loss has been reduced to $11. While this event has had a financial impact, the Center remains committed to safeguarding its assets and ensuring the integrity of its operations. The Center continues to enhance its internal controls and employee training to mitigate future risks."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": false,
+        "award_count_2018_2026": 0,
+        "total_award_amount_sampled_usd": 0,
+        "awarding_agencies": [],
+        "top_awards": [],
+        "note": "Zero direct federal prime awards in USASpending.gov (2018-2026); the ,083,517 sworn Form 990 GovernmentGrantsAmt reflects California state/local government grants (e.g., Legal Services Trust Fund / state pass-throughs)."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Western Center on Law\" \"563,362\" OR \"wire transfer\" OR \"fraudulent\" OR \"impersonated\" OR \"diversion\""
+        ],
+        "finding": "Zero prior press coverage found of the 63,362 wire-transfer impersonation diversion at Western Center on Law & Poverty; only its ProPublica Form 990 profile reflects the IRS filing."
+      },
+      "defamation_safety_note": "Quotes Western Center on Law & Poverty's own sworn TY 2024 Form 990 Part VI Line 5 / Schedule O text verbatim. Explicitly highlights that external fraudulent actors impersonated legitimate recipients, the Center promptly reported the incident to law enforcement, and recouped 63,351 (99.998%) reducing net loss to 1."
+    },
+    {
+      "id": "w17-irs-04",
+      "category": "secondary_schedule_l_insider_loan_default",
+      "ein": "95-0948050",
+      "org_name": "SOUTHERN CALIFORNIA UNIVERSITY OF HEALTH SCIENCES",
+      "dba": "SCU Health",
+      "city": "WHITTIER",
+      "state": "CA",
+      "domain": "Higher Education & Healthcare Training",
+      "taxonomy_id": "governance_and_self_dealing_risk",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-09-01",
+      "tax_period_end": "2024-08-31",
+      "return_ts": "2025-07-15T14:00:07-05:00",
+      "irs_provenance": {
+        "object_id": "202501969349302070",
+        "xml_filename": "202501969349302070_public.xml",
+        "zip_filename": "2025_TEOS_XML_07A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_07A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/950948050"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 751011,
+        "CYTotalRevenueAmt": 55445253,
+        "CYTotalExpensesAmt": 52557329,
+        "NetAssetsOrFundBalancesEOYAmt": 45480659,
+        "MaterialDiversionOrMisuseInd": "0",
+        "ScheduleL_PartII_Loans": [
+          {
+            "person": "INTEGRATIVE PRACTITIONERS CORPORATION",
+            "relationship": "IPC IS 49% OWNED BY PRESIDENT JOHN SCARINGE",
+            "purpose": "ORGANIZATIONAL START-UP COSTS AND CASH FLOW SUPPORT FOR OPERATIONS",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 2186302,
+            "balance_due": 0,
+            "default": "1",
+            "board_approved": "1",
+            "written_agreement": "1"
+          }
+        ]
+      },
+      "headline_metric_usd": 2186302,
+      "headline_metric_basis": "Original principal (,186,302) of a single Schedule L Part II loan from the university to Integrative Practitioners Corporation (49% owned by University President John Scaringe) marked DefaultInd=1 with BalanceDueAmt=/bin/bash in TY 2023 Form 990. Strictly single-filing Schedule L loan principal; does not add GovernmentGrantsAmt or CYTotalRevenueAmt.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 12C",
+          "text": "THE UNIVERSITY HAS DEVELOPED A PROCESS FOR REGULARLY MONITORING AND ANNUALLY DISCLOSING CONFLICTS OF INTERESTS. BOARD MEMBERS SIGN AFFIRMATIONS ANNUALLY. A BOARD MEMBER MAY MAKE A PRESENTATION AT THE BOARD OF COMMITTEE MEETING, BUT AFTER SUCH PRESENTATION, HE OR SHE SHALL LEAVE THE MEETING DURING THE DISCUSSION OF, AND VOTING ON, THE TRANSACTION OR ARRANGEMENT THAT RESULTS IN THE CONFLICT OF INTEREST. THE REMAINING BOARD MEMBERS DETERMINE IF A CONFLICT EXISTS AND THE PROCEEDINGS ARE DOCUMENTED IN THE MINUTES OF THE BOARD MEETING."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_2018_2026": 5,
+        "total_award_amount_sampled_usd": 4302719.0,
+        "awarding_agencies": [
+          "Department of Education",
+          "Department of Health and Human Services",
+          "Department of Justice"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 101825896,
+            "Award ID": "P425F202469",
+            "Recipient Name": "SOUTHERN CALIFORNIA UNIVERSITY OF HEALTH SCIENCES",
+            "Award Amount": 1619001.0,
+            "Awarding Agency": "Department of Education",
+            "Start Date": "2020-05-07",
+            "End Date": "2022-08-10",
+            "Award Type": "FORMULA GRANT (A)",
+            "awarding_agency_id": 1068,
+            "agency_slug": "department-of-education",
+            "generated_internal_id": "ASST_NON_P425F202469_091"
+          },
+          {
+            "internal_id": 101819921,
+            "Award ID": "P425E201415",
+            "Recipient Name": "SOUTHERN CALIFORNIA UNIVERSITY OF HEALTH SCIENCES",
+            "Award Amount": 1187846.0,
+            "Awarding Agency": "Department of Education",
+            "Start Date": "2020-04-24",
+            "End Date": "2022-01-18",
+            "Award Type": "FORMULA GRANT (A)",
+            "awarding_agency_id": 1068,
+            "agency_slug": "department-of-education",
+            "generated_internal_id": "ASST_NON_P425E201415_091"
+          },
+          {
+            "internal_id": 102113164,
+            "Award ID": "R15AT010035",
+            "Recipient Name": "SOUTHERN CALIFORNIA UNIVERSITY OF HEALTH SCIENCES",
+            "Award Amount": 897425.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2018-08-01",
+            "End Date": "2025-04-30",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_R15AT010035_075"
+          }
+        ],
+        "note": "USASpending.gov confirms 5 direct federal prime awards totaling ,302,719 (Dept. of Education, HHS, DOJ), corroborating taxpayer funding alongside 51,011 in TY 2023 Form 990 GovernmentGrantsAmt."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Southern California University of Health Sciences\" \"Integrative Practitioners\" OR \"John Scaringe\" loan default OR \"2,186,302\""
+        ],
+        "finding": "Zero prior media coverage found reporting the ,186,302 defaulted Schedule L Part II insider loan from SCUHS to Integrative Practitioners Corporation (49% owned by President John Scaringe)."
+      },
+      "defamation_safety_note": "Lawfully disclosed Schedule L Part II insider loan; no allegation of illegality or criminal misconduct. Explicitly notes that the Form 990 discloses BoardOrCommitteeApprovalInd=1 and WrittenAgreementInd=1, and quotes the exact IRS Schedule L XML fields verbatim."
+    },
+    {
+      "id": "w17-irs-05",
+      "category": "secondary_schedule_l_insider_business",
+      "ein": "95-4746420",
+      "org_name": "UNICARE COMMUNITY HEALTH CENTER INC",
+      "dba": "Unicare Community Health Center",
+      "city": "ONTARIO",
+      "state": "CA",
+      "domain": "Healthcare & Community Clinics (FQHC)",
+      "taxonomy_id": "governance_and_self_dealing_risk",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-07-01",
+      "tax_period_end": "2024-06-30",
+      "return_ts": "2025-05-14T15:37:33-05:00",
+      "irs_provenance": {
+        "object_id": "202501349349310260",
+        "xml_filename": "202501349349310260_public.xml",
+        "zip_filename": "2025_TEOS_XML_05A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_05A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/954746420"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 2074678,
+        "CYTotalRevenueAmt": 41570505,
+        "CYTotalExpensesAmt": 46059645,
+        "NetAssetsOrFundBalancesEOYAmt": -1980995,
+        "MaterialDiversionOrMisuseInd": "0",
+        "ScheduleL_PartIV_TotalTransactionAmt": 3749640,
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "person": "GAREGIN POGOSIAN EDUARD GYADUKYAN & AVETIK MACHKALYAN",
+            "relationship": "CFO, COO & CEO OF THE ORGANIZATION",
+            "amount": 747560,
+            "description": "THE ORGANIZATION HAS ENTERED INTO A LEASE AGREEMENT WITH 123 WEST EAST STREET, LLC FOR ONE CLINIC LOCATION.",
+            "revenue_sharing": "0"
+          },
+          {
+            "person": "AVETIK MACHKALYAN & EDUARD GYADUKYAN",
+            "relationship": "CEO AND COO OF THE ORGANIZATION",
+            "amount": 275200,
+            "description": "THE ORGANIZATION HAS ENTERED INTO A LEASE AGREEMENT WITH SILVER LAKE AEG CO. FOR ONE CLINIC LOCATION.",
+            "revenue_sharing": "0"
+          },
+          {
+            "person": "AVETIK MACHKALYAN & EDUARD GYADUKYAN",
+            "relationship": "CEO AND COO OF THE ORGANIZATION",
+            "amount": 288540,
+            "description": "THE ORGANIZATION HAS ENTERED INTO A LEASE AGREEMENT WITH SILVER LAKE CO. FOR VARIOUS CLINIC LOCATIONS.",
+            "revenue_sharing": "0"
+          },
+          {
+            "person": "AVETIK MACHKALYAN EDUARD GYADUKYAN GAREGIN POGOSIAN & KELLY VO",
+            "relationship": "CEO, COO, CFO AND VP OF THE ORGANIZATION",
+            "amount": 576426,
+            "description": "THE ORGANIZATION HAS ENTERED INTO A BILLING SERVICES AGREEMENT WITH AEG BILLING",
+            "revenue_sharing": "0"
+          },
+          {
+            "person": "SEE DETAIL",
+            "relationship": "CEO, COO, CFO, CIO, VP",
+            "amount": 1861914,
+            "description": "NAME OF INTERESTED PERSONS: AVETIK MACHKALYAN, EDUARD GYADUKYAN, GAREGIN POGOSIAN, ABE POLADYAN & KELLY VODESCRIPTION OF TRANSACTION:THE ORGANIZATION HAS ENTERED INTO AN AGREEMENT WITH CALL NOOR INC FOR CALL CENTER SERVICES.",
+            "revenue_sharing": "0"
+          }
+        ]
+      },
+      "headline_metric_usd": 3749640,
+      "headline_metric_basis": "Sum of 5 single-year TY 2023 Schedule L Part IV business transactions (,749,640: ,861,914 Call Noor Inc. call center + 47,560 123 West East Street LLC lease + 76,426 AEG Billing + 88,540 Silver Lake Co. lease + 75,200 Silver Lake AEG Co. lease) with entities owned by CEO Avetik Machkalyan, COO Eduard Gyadukyan, CFO Garegin Pogosian, CIO Abe Poladyan, and VP Kelly Vo. Strictly homogeneous Schedule L Part IV total.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 12C",
+          "text": "THE CONFLICT OF INTEREST POLICY APPLIES TO ALL CLINIC PERSONNEL, INCLUDING ADMINISTRATORS, MANAGEMENT STAFF, PROVIDERS, CONTRACTORS, AND STAFF. INDIVIDUALS MUST AVOID CIRCUMSTANCES GIVING RISE TO POTENTIAL BIAS DUE TO CONFLICTING PERSONAL OR INSTITUTIONAL INTERESTS AND INVESTMENTS NOT CONSISTENT WITH THE INDIVIDUAL'S PERFORMANCE OF UNICARE BUSINESS. WHERE A REAL OR PERCEIVED CONFLICT OF INTEREST MAY EXIST, INDIVIDUALS SHOULD FULLY DISCLOSE THE CONFLICT OF INTEREST TO THE OFFICER/EXECUTIVE/MANAGER TO WHOM THE INDIVIDUAL REPORTS. IF A CONFLICT OF INTEREST IS DETERMINED TO EXIST, UNICARE MAY TAKE CORRECTIVE ACTION NECESSARY ACCORDING TO THE CIRCUMSTANCES. THOUGH THE RESPONSIBILITY TO AVOID ACTING OUT OF CONFLICT OF INTEREST APPLIES TO ALL INDIVIDUALS, MEMBERS OF THE BOARD, OFFICERS, GOVERNANCE COMMITTEES, AND KEY MANAGEMENT EMPLOYEES HAVE A HEIGHTENED DUTY TO DISCLOSE SUCH CONFLICTS AND TO AVOID PARTICIPATION IN CERTAIN SPECIFIC BOARD TRANSACTIONS. AT ANY TIME THAT AN ACTUAL OR POTENTIAL CONFLICT OF INTEREST HAS BEEN IDENTIFIED, UNICARE OFFICERS SHALL PERFORM A REVIEW OF THE CIRCUMSTANCES TO DETERMINE WHETHER OR NOT AN ACTUAL OR POTENTIAL CONFLICT OF INTEREST EXISTS. IF IT IS DETERMINED THAT AN ACTUAL OR POTENTIAL CONFLICT OF INTEREST EXISTS THAT HAS NOT ALREADY BEEN DOCUMENTED, THE CIRCUMSTANCES OF THE CONFLICT OF INTEREST SHALL BE SET FORTH IN AN ADDENDUM TO THE CONFLICTS OF INTEREST DISCLOSURE STATEMENT AND THE CONFLICT OF INTEREST MUST BE FULL DISCLOSED TO THE BOARD. ALL OFFICERS AND MEMBERS OF THE BOARD OF DIRECTORS MUST AGREE TO AND SIGN THE CONFLICT OF INTEREST DISCLOSURE STATEMENT."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_2018_2026": 9,
+        "total_award_amount_sampled_usd": 13224717.0,
+        "awarding_agencies": [
+          "Department of Health and Human Services"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 99635239,
+            "Award ID": "H8F41341",
+            "Recipient Name": "UNICARE COMMUNITY HEALTH CENTER, INC",
+            "Award Amount": 6239750.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2021-04-01",
+            "End Date": "2023-03-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8F41341_075"
+          },
+          {
+            "internal_id": 99628251,
+            "Award ID": "H80CS28995",
+            "Recipient Name": "UNICARE COMMUNITY HEALTH CENTER, INC",
+            "Award Amount": 3379662.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2015-08-01",
+            "End Date": "2020-05-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H80CS28995_075"
+          },
+          {
+            "internal_id": 99631947,
+            "Award ID": "H8D35828",
+            "Recipient Name": "UNICARE COMMUNITY HEALTH CENTER, INC",
+            "Award Amount": 1135445.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2020-04-01",
+            "End Date": "2021-01-30",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8D35828_075"
+          }
+        ],
+        "note": "USASpending.gov confirms 9 direct federal HHS grants totaling 3,224,717, corroborating ongoing federal FQHC funding alongside ,074,678 in TY 2023 Form 990 GovernmentGrantsAmt."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Unicare Community Health Center\" \"Avetik Machkalyan\" OR \"AEG Billing\" OR \"123 West East Street\" OR \"Silver Lake AEG\""
+        ],
+        "finding": "Zero prior press coverage found reporting Unicare Community Health Center's ,749,640 in single-year Schedule L Part IV payments across five C-suite-owned landlord, billing, and call-center entities."
+      },
+      "defamation_safety_note": "Lawfully disclosed Schedule L Part IV related-party transactions; no allegation of illegality, embezzlement, or excess benefit. Notes that Unicare discloses a written conflict-of-interest policy in Schedule O (Part VI Line 12c) and reports SharingOfRevenuesInd=0 on all five lines."
+    },
+    {
+      "id": "w17-irs-06",
+      "category": "secondary_schedule_l_insider_business",
+      "ein": "80-0291222",
+      "org_name": "SALINAS REGIONAL SPORTS AUTHORITY",
+      "dba": "Salinas Regional Soccer Complex",
+      "city": "SALINAS",
+      "state": "CA",
+      "domain": "Local Parks, Sports & Public Infrastructure Grants",
+      "taxonomy_id": "governance_and_self_dealing_risk",
+      "tax_yr": "2024",
+      "tax_period_begin": "2024-01-01",
+      "tax_period_end": "2024-12-31",
+      "return_ts": "2025-11-15T22:16:18-06:00",
+      "irs_provenance": {
+        "object_id": "202543209349300814",
+        "xml_filename": "202543209349300814_public.xml",
+        "zip_filename": "2025_TEOS_XML_11B.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11B.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/800291222"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 2719583,
+        "CYTotalRevenueAmt": 4899009,
+        "CYTotalExpensesAmt": 1835168,
+        "NetAssetsOrFundBalancesEOYAmt": 14655093,
+        "MaterialDiversionOrMisuseInd": "0",
+        "ScheduleL_PartIV_TotalTransactionAmt": 7098588,
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "person": "DON CHAPIN CO",
+            "relationship": "CONTROLLED ENTITY OF BOARD MEMBER",
+            "amount": 7098588,
+            "description": "FEE FOR SERVICE FOR CONSTRUCTION",
+            "revenue_sharing": "0"
+          }
+        ]
+      },
+      "headline_metric_usd": 7098588,
+      "headline_metric_basis": "Single-year TY 2024 Schedule L Part IV construction fee (,098,588) paid to Don Chapin Co. (disclosed as \"CONTROLLED ENTITY OF BOARD MEMBER\"), equal to 261.0% of the organization's ,719,583 TY 2024 GovernmentGrantsAmt and 144.9% of its ,899,009 CYTotalRevenueAmt (capitalized construction). Strictly single-filing Schedule L Part IV figure.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 12C",
+          "text": "ANY DIRECTOR, PRINCIPAL OFFICER, OR MEMBER OF A COMMITTEE WITH GOVERNING BOARD DELEGATED POWERS, WHO HAS A DIRECT OR INDIRECT FINANCIAL INTEREST, IS AN INTERESTED PERSON. IN CONNECTION WITH ANY ACTUAL OR POSSIBLE CONFLICT OF INTEREST. AN INTERESTED PERSON MUST DISCLOSE THE EXISTENCE OF THE FINANCIAL INTEREST AND BE GIVEN THE OPPORTUNITY TO DISCLOSE ALL MATERIAL FACTS TO THE DIRECTORS AND MEMBERS OF COMMITTEES WITH GOVERNING BOARD DELEGATED POWERS CONSIDERING THE PROPOSED TRANSACTION OR ARRANGEMENT. AFTER DISCLOSURE OF THE FINANCIAL INTEREST AND ALL MATERIAL FACTS, AND AFTER ANY DISCUSSION WITH THE INTERESTED PERSON, HE/SHE SHALL LEAVE THE GOVERNING BOARD OR COMMITTEE MEETING WHITE THE DETERMINATION OF A CONFLICT OF INTEREST IS DISCUSSED AND VOTED UPON. THE REMAINING BOARD OR COMMITTEE MEMBERS SHALL DECIDE IF A CONFLICT OF INTEREST EXISTS. PROCEDURES FOR ADDRESSING THE CONFLICT OF INTEREST: A. AN INTERESTED PERSON MAY MAKE A PRESENTATION AT THE GOVERNING BOARD OR COMMITTEE MEETING. BUT AFTER THE PRESENTATION, HE/SHE SHALL LEAVE THE MEETING DURING THE DISCUSSION OF, AND THE VOTE ON, THE TRANSACTION OR ARRANGEMENT INVOLVING THE POSSIBLE CONFLICT OF INTEREST. B. THE CHAIRPERSON OF THE GOVERNING BOARD OR COMMITTEE SHALL, IF APPROPRIATE, APPOINT A DISINTERESTED PERSON OR COMMITTEE TO INVESTIGATE ALTERNATIVES TO THE PROPOSED TRANSACTION OR ARRANGEMENT. C. AFTER EXERCISING DUE DILIGENCE, THE GOVERNING BOARD OR COMMITTEE SHALL DETERMINE WHETHER THE ORGANIZATION CAN OBTAIN WITH REASONABLE EFFORTS A MORE ADVANTAGEOUS TRANSACTION OR ARRANGEMENT FROM A PERSON OR ENTITY THAT WOULD NOT GIVE RISE TO A CONFLICT OF INTEREST. D. IF A MORE ADVANTAGEOUS TRANSACTION OR ARRANGEMENT IS NOT REASONABLY POSSIBLE UNDER CIRCUMSTANCES NOT PRODUCING A CONFLICT OF INTEREST, THE GOVERNING BOARD OR COMMITTEE SHALL DETERMINE BY A MAJORITY VOTE OF THE DISINTERESTED DIRECTORS WHETHER THE TRANSACTION OR ARRANGEMENT IS IN THE ORGANIZATION'S BEST INTEREST, FOR ITS OWN BENEFIT, AND WHETHER IT IS FAIR AND REASONABLE. IN CONFORMITY WITH THE ABOVE DETERMINATION, IT SHALL MAKE ITS DECISION AS TO WHETHER TO ENTER INTO THE TRANSACTION OR ARRANGEMENT."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": false,
+        "award_count_2018_2026": 0,
+        "total_award_amount_sampled_usd": 0,
+        "awarding_agencies": [],
+        "top_awards": [],
+        "note": "Zero direct federal prime awards in USASpending.gov; the ,719,583 sworn Form 990 GovernmentGrantsAmt reflects California state/local capital recreation grants for the Salinas Regional Soccer Complex."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Salinas Regional Sports Authority\" \"Don Chapin\" \"7,098,588\" OR \"conflict\" OR \"Schedule L\"",
+          "\"Salinas Regional Sports Authority\" \"Don Chapin\" construction OR \"conflict of interest\""
+        ],
+        "finding": "Zero prior press coverage found examining the ,098,588 TY 2024 Schedule L Part IV construction payment from Salinas Regional Sports Authority to board-member-controlled Don Chapin Co."
+      },
+      "defamation_safety_note": "Lawfully disclosed Schedule L Part IV business transaction; no allegation of illegality or bid-rigging. Notes that the organization discloses a written conflict-of-interest policy in Schedule O (Part VI Line 12c) requiring interested directors to disclose financial interests, and reports SharingOfRevenuesInd=0."
+    }
+  ]
+}

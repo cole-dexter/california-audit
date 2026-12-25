@@ -1,0 +1,1249 @@
+{
+  "metadata": {
+    "wave": "wave17",
+    "hunter": "cms-medicare-outlier-17",
+    "title": "California Medicare Part B CY 2024 Live-API Statistical Billing Outliers (Zero-Overlap Expansion: Q4xxx Skin Substitutes, Physical Therapist Graft Billing & <11-Beneficiary Suppression Blindspot)",
+    "query_date_utc": "2026-12-25",
+    "non_overlap_verification": {
+      "checked_against": [
+        "src/data/audit-dataset.json",
+        "research/wave10_healthcare_billing.json",
+        "research/wave11_cms_dme_labs.json",
+        "research/wave16_revoked_excluded_hits.json"
+      ],
+      "existing_npis_excluded_count": 163,
+      "overlapping_npis_in_this_file": 0,
+      "global_wound_care_888_880_3451_cluster_excluded": true
+    },
+    "defamation_and_evidentiary_guardrail": "STRICT STATISTICAL-ANOMALY FRAMING: None of the 10 individual California clinicians profiled in this dataset have been criminally charged, indicted, convicted, named in a False Claims Act settlement, or excluded on the HHS OIG LEIE as of December 25, 2026. High Medicare fee-for-service utilization and per-beneficiary payments are verifiable public-record statistical outliers in official CMS data and are NOT proof of criminal fraud or unlawful billing; they warrant clinical-documentation and medical-necessity audit review.",
+    "live_cms_and_federal_endpoints": {
+      "cms_physician_provider_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data",
+      "cms_physician_provider_service_cy2023": "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data",
+      "cms_physician_provider_service_cy2022": "https://data.cms.gov/data-api/v1/dataset/e650987d-01b7-4f09-b75e-b0b075afbf98/data",
+      "cms_physician_provider_cy2024": "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data",
+      "cms_physician_provider_cy2023": "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data",
+      "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1",
+      "hhs_oig_leie_csv": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv"
+    }
+  },
+  "california_q4xxx_statewide_aggregate_growth": {
+    "cy2022": {
+      "rows": 425,
+      "unique_npis": 312,
+      "visible_medicare_payment": 150114531.05
+    },
+    "cy2023": {
+      "rows": 488,
+      "unique_npis": 336,
+      "visible_medicare_payment": 330069870.99,
+      "yoy_growth_pct": 119.88
+    },
+    "cy2024": {
+      "rows": 596,
+      "unique_npis": 400,
+      "visible_medicare_payment": 999553060.71,
+      "yoy_growth_pct": 202.83
+    },
+    "two_year_growth_multiple_2022_to_2024": 6.66,
+    "note_on_understatement": "The $999.55M statewide CY 2024 sum captures ONLY public service-level rows with >= 11 beneficiaries per NPI-HCPCS pair. Because CMS suppresses rows with < 11 beneficiaries, actual California Q4xxx Medicare spending in CY 2024 exceeds $1.0B (as illustrated by Case 5 below, where two residential mid-level clinicians alone collected $16.81M in CY 2024 with $0.00 visible in the Q4xxx service file).",
+    "top_10_ca_q4xxx_codes_cy2024": [
+      {
+        "hcpcs_cd": "Q4205",
+        "desc": "Membrane graft or membrane wrap, per square centimeter",
+        "ca_cy24_pay": 235967306.04,
+        "ca_cy24_srvcs": 227833.0,
+        "ca_cy24_npis": 44
+      },
+      {
+        "hcpcs_cd": "Q4164",
+        "desc": "Helicoll, per square centimeter",
+        "ca_cy24_pay": 183805569.32,
+        "ca_cy24_srvcs": 149210.0,
+        "ca_cy24_npis": 26
+      },
+      {
+        "hcpcs_cd": "Q4271",
+        "desc": "Complete ft, per square centimeter",
+        "ca_cy24_pay": 171139593.03,
+        "ca_cy24_srvcs": 128909.0,
+        "ca_cy24_npis": 44
+      },
+      {
+        "hcpcs_cd": "Q4191",
+        "desc": "Restorigin, per square centimeter",
+        "ca_cy24_pay": 146139198.65,
+        "ca_cy24_srvcs": 124337.0,
+        "ca_cy24_npis": 51
+      },
+      {
+        "hcpcs_cd": "Q4238",
+        "desc": "Derm-maxx, per square centimeter",
+        "ca_cy24_pay": 49162192.52,
+        "ca_cy24_srvcs": 54671.0,
+        "ca_cy24_npis": 26
+      },
+      {
+        "hcpcs_cd": "Q4239",
+        "desc": "Amnio-maxx or amnio-maxx lite, per square centimeter",
+        "ca_cy24_pay": 35965784.74,
+        "ca_cy24_srvcs": 18894.0,
+        "ca_cy24_npis": 18
+      },
+      {
+        "hcpcs_cd": "Q4250",
+        "desc": "Amnioamp-mp, per square centimeter",
+        "ca_cy24_pay": 30070947.18,
+        "ca_cy24_srvcs": 17220.0,
+        "ca_cy24_npis": 10
+      },
+      {
+        "hcpcs_cd": "Q4290",
+        "desc": "Membrane wrap-hydro, per square centimeter",
+        "ca_cy24_pay": 29786239.46,
+        "ca_cy24_srvcs": 19377.0,
+        "ca_cy24_npis": 6
+      },
+      {
+        "hcpcs_cd": "Q4299",
+        "desc": "Amnicore pro+, per square centimeter",
+        "ca_cy24_pay": 22974077.25,
+        "ca_cy24_srvcs": 12221.0,
+        "ca_cy24_npis": 2
+      },
+      {
+        "hcpcs_cd": "Q4236",
+        "desc": "Carepatch, per square centimeter",
+        "ca_cy24_pay": 22096489.46,
+        "ca_cy24_srvcs": 35110.0,
+        "ca_cy24_npis": 7
+      }
+    ]
+  },
+  "california_specialty_peer_benchmarks_cy2024": {
+    "Podiatry": {
+      "ca_provider_count": 1510,
+      "mean_annual_payment": 265564.15,
+      "median_annual_payment": 95593.83,
+      "p99_annual_payment": 2790908.95,
+      "max_annual_payment": 27011321.1,
+      "mean_per_bene": 1535.63,
+      "median_per_bene": 286.97
+    },
+    "Physical Therapist in Private Practice": {
+      "ca_provider_count": 6864,
+      "mean_annual_payment": 63060.67,
+      "median_annual_payment": 42183.73,
+      "p99_annual_payment": 294991.69,
+      "max_annual_payment": 8423169.08,
+      "mean_per_bene": 887.9,
+      "median_per_bene": 596.56
+    },
+    "Dermatology": {
+      "ca_provider_count": 1546,
+      "mean_annual_payment": 340502.78,
+      "median_annual_payment": 152582.46,
+      "p99_annual_payment": 2562466.81,
+      "max_annual_payment": 27262566.29,
+      "mean_per_bene": 555.79,
+      "median_per_bene": 328.0
+    },
+    "General Surgery": {
+      "ca_provider_count": 1763,
+      "mean_annual_payment": 167259.41,
+      "median_annual_payment": 43101.47,
+      "p99_annual_payment": 1541766.84,
+      "max_annual_payment": 77336540.62,
+      "mean_per_bene": 1258.92,
+      "median_per_bene": 363.12
+    },
+    "Internal Medicine": {
+      "ca_provider_count": 10499,
+      "mean_annual_payment": 111282.19,
+      "median_annual_payment": 40779.87,
+      "p99_annual_payment": 836185.84,
+      "max_annual_payment": 123043006.28,
+      "mean_per_bene": 392.16,
+      "median_per_bene": 246.31
+    },
+    "Physician Assistant": {
+      "ca_provider_count": 7073,
+      "mean_annual_payment": 88582.78,
+      "median_annual_payment": 13935.61,
+      "p99_annual_payment": 1195114.56,
+      "max_annual_payment": 42629836.78,
+      "mean_per_bene": 589.68,
+      "median_per_bene": 114.84
+    },
+    "Nurse Practitioner": {
+      "ca_provider_count": 8685,
+      "mean_annual_payment": 92773.39,
+      "median_annual_payment": 13562.81,
+      "p99_annual_payment": 1730042.3,
+      "max_annual_payment": 35591995.19,
+      "mean_per_bene": 974.34,
+      "median_per_bene": 133.06
+    }
+  },
+  "discoveries": [
+    {
+      "id": "w17-ca-fresno-podiatry-cazzell-1.13m-per-bene-2024",
+      "title": "Fresno Podiatry Suite ($18.26M CY 2024): Dr. Shawn Cazzell, DPM Ranks #2 in California at $1.13M Per Medicare Beneficiary ($15.86M Across 14 Patients After $0 in CY 2023)",
+      "category": "medicare_statistical_billing_outlier",
+      "county": "Fresno",
+      "city": "Fresno",
+      "combined_cy2024_medicare_payment": 18258954.43,
+      "statistical_anomaly_summary": "Dr. Shawn Cazzell, DPM (NPI 1629392568, Valley Diabetic Foot Center, 1247 E Alluvial Ave Ste 101, Fresno) jumped from $0.00 in CY 2023 CMS Medicare Part B data to $15,860,351.64 in CY 2024 across just 14 total Medicare beneficiaries \u2014 an average of $1,132,882.26 per beneficiary, the #2 highest per-beneficiary Part B payout of any clinician in California in CY 2024 (165.9x the California Podiatry median annual payment of $95,593.83 and 3,947.7x the $286.97 median per beneficiary across 1,510 California podiatrists). Visible service-level rows show $7,860,537.25 for Q4164 (Helicoll, 6,421 sq cm across 11 beneficiaries = 583.7 sq cm/patient at $1,224.19/sq cm) and $2,486,960.13 for Q4239 (Amnio-Maxx, 1,329 sq cm across 12 beneficiaries at $1,871.30/sq cm), with an additional $5.50M in CMS-suppressed (<11 beneficiary) codes. Co-located partner Dr. Emmy Oji, DPM (NPI 1114281557, same suite and phone 559-431-6226) billed an additional $2,398,602.79 ($1,519,979.34 visible Q4xxx), bringing the suite total to $18,258,954.43.",
+      "novelty_and_press_check": {
+        "prior_press_coverage": "ZERO",
+        "web_search_queries": [
+          "\"Shawn Cazzell\" Medicare OR fraud OR \"skin substitute\" OR Fresno",
+          "\"Emmy Oji\" Fresno Medicare OR fraud OR \"skin substitute\"",
+          "\"1629392568\" fraud OR indicted OR settlement"
+        ],
+        "web_search_findings": "Live web searches return only clinical trial publications (PubMed/ResearchGate), MediFind, and practice website (valleydiabeticfootcenter.com); zero news articles, zero DOJ actions, zero FCA settlements, and zero OIG LEIE exclusions."
+      },
+      "providers": [
+        {
+          "npi": "1629392568",
+          "provider_name": "SHAWN CAZZELL",
+          "credentials": "DPM",
+          "provider_type": "Podiatry",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2010-03-22",
+          "nppes_last_updated": "2014-06-10",
+          "ca_state_license": "E4881",
+          "nppes_taxonomy_desc": "Podiatrist",
+          "practice_location_and_phone": "1247 E ALLUVIAL AVE SUITE 101, FRESNO, CA 93720 | tel=559-431-6226",
+          "hhs_oig_leie_excluded": false,
+          "cy2024_total_medicare_payment": 15860351.64,
+          "cy2024_total_beneficiaries": 14,
+          "cy2024_payment_per_beneficiary": 1132882.26,
+          "cy2024_total_services": 11643.0,
+          "cy2024_bene_avg_risk_score": 2.6256,
+          "cy2024_visible_q4xxx_payment": 10347497.38,
+          "cy2024_visible_all_hcpcs_payment": 10362794.9,
+          "cy2024_cms_suppressed_under_11_bene_payment": 5497556.74,
+          "cy2024_cms_suppressed_share_pct": 34.66,
+          "cy2023_total_medicare_payment": 0.0,
+          "cy2023_total_beneficiaries": 0,
+          "cy2023_visible_q4xxx_payment": 0,
+          "cy2022_visible_q4xxx_payment": 0,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Podiatry",
+            "ca_peer_count": 1510,
+            "ca_peer_median_annual_payment": 95593.83,
+            "ca_peer_mean_annual_payment": 265564.15,
+            "ca_peer_median_per_beneficiary": 286.97,
+            "multiple_of_ca_peer_median_annual": 165.9,
+            "multiple_of_ca_peer_median_per_bene": 3947.7
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "Q4164",
+              "hcpcs_desc": "Helicoll, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 11,
+              "tot_srvcs": 6421.0,
+              "avg_mdcr_pymt_amt": 1224.1920651,
+              "computed_total_pymt": 7860537.25
+            },
+            {
+              "hcpcs_cd": "Q4239",
+              "hcpcs_desc": "Amnio-maxx or amnio-maxx lite, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 12,
+              "tot_srvcs": 1329.0,
+              "avg_mdcr_pymt_amt": 1871.3018284,
+              "computed_total_pymt": 2486960.13
+            },
+            {
+              "hcpcs_cd": "15275",
+              "hcpcs_desc": "Application of skin substitute graft to wound of face, scalp, eyelids, mouth, neck, ears, around eyes, genitals, hands, feet, fingers, or toes, 25.0 sq cm or less of wound 100.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 11,
+              "tot_srvcs": 118.0,
+              "avg_mdcr_pymt_amt": 129.64,
+              "computed_total_pymt": 15297.52
+            }
+          ]
+        },
+        {
+          "npi": "1114281557",
+          "provider_name": "EMMY OJI",
+          "credentials": "DPM",
+          "provider_type": "Podiatry",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2012-06-29",
+          "nppes_last_updated": "2016-08-05",
+          "ca_state_license": "E5223",
+          "nppes_taxonomy_desc": "Podiatrist",
+          "practice_location_and_phone": "1247 E ALLUVIAL AVE SUITE 101, FRESNO, CA 93720 | tel=559-431-6226",
+          "hhs_oig_leie_excluded": false,
+          "cy2024_total_medicare_payment": 2398602.79,
+          "cy2024_total_beneficiaries": 484,
+          "cy2024_payment_per_beneficiary": 4955.79,
+          "cy2024_total_services": 6356.0,
+          "cy2024_bene_avg_risk_score": 2.1393,
+          "cy2024_visible_q4xxx_payment": 1519979.34,
+          "cy2024_visible_all_hcpcs_payment": 1660760.58,
+          "cy2024_cms_suppressed_under_11_bene_payment": 737842.21,
+          "cy2024_cms_suppressed_share_pct": 30.76,
+          "cy2023_total_medicare_payment": 821343.17,
+          "cy2023_total_beneficiaries": 465,
+          "cy2023_visible_q4xxx_payment": 271894.27,
+          "cy2022_visible_q4xxx_payment": 280009.13,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Podiatry",
+            "ca_peer_count": 1510,
+            "ca_peer_median_annual_payment": 95593.83,
+            "ca_peer_mean_annual_payment": 265564.15,
+            "ca_peer_median_per_beneficiary": 286.97,
+            "multiple_of_ca_peer_median_annual": 25.1,
+            "multiple_of_ca_peer_median_per_bene": 17.3
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "Q4164",
+              "hcpcs_desc": "Helicoll, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 17,
+              "tot_srvcs": 1144.0,
+              "avg_mdcr_pymt_amt": 1252.4836451,
+              "computed_total_pymt": 1432841.29
+            },
+            {
+              "hcpcs_cd": "Q4196",
+              "hcpcs_desc": "Puraply am, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 15,
+              "tot_srvcs": 1060.0,
+              "avg_mdcr_pymt_amt": 81.388179245,
+              "computed_total_pymt": 86271.47
+            },
+            {
+              "hcpcs_cd": "99213",
+              "hcpcs_desc": "Established patient office or other outpatient visit with low level od decision making, if using time, 20 minutes or more",
+              "place_of_srvc": "O",
+              "tot_benes": 194,
+              "tot_srvcs": 333.0,
+              "avg_mdcr_pymt_amt": 71.360810811,
+              "computed_total_pymt": 23763.15
+            },
+            {
+              "hcpcs_cd": "15275",
+              "hcpcs_desc": "Application of skin substitute graft to wound of face, scalp, eyelids, mouth, neck, ears, around eyes, genitals, hands, feet, fingers, or toes, 25.0 sq cm or less of wound 100.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 20,
+              "tot_srvcs": 145.0,
+              "avg_mdcr_pymt_amt": 125.70537931,
+              "computed_total_pymt": 18227.28
+            },
+            {
+              "hcpcs_cd": "11042",
+              "hcpcs_desc": "Removal of skin and tissue, 20.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 55,
+              "tot_srvcs": 179.0,
+              "avg_mdcr_pymt_amt": 98.554134078,
+              "computed_total_pymt": 17641.19
+            },
+            {
+              "hcpcs_cd": "99214",
+              "hcpcs_desc": "Established patient office or other outpatient visit with moderate level of decision making, if using time, 30 minutes or more",
+              "place_of_srvc": "O",
+              "tot_benes": 72,
+              "tot_srvcs": 98.0,
+              "avg_mdcr_pymt_amt": 97.724795918,
+              "computed_total_pymt": 9577.03
+            },
+            {
+              "hcpcs_cd": "11043",
+              "hcpcs_desc": "Removal of muscle and/or tissue, 20.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 22,
+              "tot_srvcs": 50.0,
+              "avg_mdcr_pymt_amt": 185.2374,
+              "computed_total_pymt": 9261.87
+            },
+            {
+              "hcpcs_cd": "11721",
+              "hcpcs_desc": "Removal of fingernails or toenails, 6 or more nails",
+              "place_of_srvc": "O",
+              "tot_benes": 122,
+              "tot_srvcs": 218.0,
+              "avg_mdcr_pymt_amt": 34.03293578,
+              "computed_total_pymt": 7419.18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w17-ca-beaumont-pt-patrick-black-22.9m-amniotic-grafts-2023-2024",
+      "title": "Beaumont Physical Therapist in Private Practice Billed $22.90M to Medicare Over CY 2023\u20132024 ($8.42M / 53 Patients = $158.9K/Bene in CY 2024) Primarily in Amniotic Skin Substitutes",
+      "category": "medicare_statistical_billing_outlier",
+      "county": "Riverside",
+      "city": "Beaumont",
+      "combined_cy2024_medicare_payment": 8423169.08,
+      "combined_cy2023_2024_medicare_payment": 22902755.64,
+      "statistical_anomaly_summary": "Patrick Black, DPT (NPI 1326439159, Pass Physical Therapy, 1676 E 6th St, Beaumont, CA PT License 42237) is classified in CMS as a Physical Therapist in Private Practice \u2014 a specialty whose 6,864 California Medicare peers have a median annual Medicare payment of $42,183.73 ($596.56/beneficiary). Across CY 2023\u20132024, Black collected $22,902,755.64 from Medicare Part B: $14,479,586.56 across 103 beneficiaries in CY 2023 (343.3x the CA PT median) and $8,423,169.08 across 53 beneficiaries in CY 2024 ($158,927.72/beneficiary \u2014 199.7x the CA PT median annual payment and 266.4x the median per beneficiary). Live CY 2024 service-level data shows his billing is overwhelmingly driven by amniotic skin substitutes \u2014 Q4191 (Restorigin, $4,721,162.21 across 33 beneficiaries, 3,918 sq cm @ $1,204.99) and Q4238 (Derm-Maxx, $1,209,359.30 across 16 beneficiaries, 1,024 sq cm @ $1,181.01) \u2014 plus $2.46M in suppressed <11-beneficiary codes, alongside 15271 graft-application codes ($28,860.69 across 46 beneficiaries).",
+      "novelty_and_press_check": {
+        "prior_press_coverage": "ZERO",
+        "web_search_queries": [
+          "\"Patrick Black\" Beaumont \"physical therapist\" OR Medicare OR wound",
+          "\"1326439159\" fraud OR indicted OR settlement"
+        ],
+        "web_search_findings": "Live web searches return only routine provider directory listings (Pass Physical Therapy, Health Data Atlas, Welli, DocSpot); zero press coverage, zero DOJ/OIG actions, and zero OIG LEIE exclusions."
+      },
+      "providers": [
+        {
+          "npi": "1326439159",
+          "provider_name": "PATRICK BLACK",
+          "credentials": "DPT",
+          "provider_type": "Physical Therapist in Private Practice",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2015-02-16",
+          "nppes_last_updated": "2015-02-16",
+          "ca_state_license": "42237",
+          "nppes_taxonomy_desc": "Physical Therapist",
+          "practice_location_and_phone": "1676 E 6TH ST , BEAUMONT, CA 92223 | tel=951-769-0300",
+          "hhs_oig_leie_excluded": false,
+          "cy2024_total_medicare_payment": 8423169.08,
+          "cy2024_total_beneficiaries": 53,
+          "cy2024_payment_per_beneficiary": 158927.72,
+          "cy2024_total_services": 8649.0,
+          "cy2024_bene_avg_risk_score": 4.7062,
+          "cy2024_visible_q4xxx_payment": 5930521.51,
+          "cy2024_visible_all_hcpcs_payment": 5969817.63,
+          "cy2024_cms_suppressed_under_11_bene_payment": 2453351.45,
+          "cy2024_cms_suppressed_share_pct": 29.13,
+          "cy2023_total_medicare_payment": 14479586.56,
+          "cy2023_total_beneficiaries": 103,
+          "cy2023_visible_q4xxx_payment": 13894459.03,
+          "cy2022_visible_q4xxx_payment": 0,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Physical Therapist in Private Practice",
+            "ca_peer_count": 6864,
+            "ca_peer_median_annual_payment": 42183.73,
+            "ca_peer_mean_annual_payment": 63060.67,
+            "ca_peer_median_per_beneficiary": 596.56,
+            "multiple_of_ca_peer_median_annual": 199.7,
+            "multiple_of_ca_peer_median_per_bene": 266.4
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "Q4191",
+              "hcpcs_desc": "Restorigin, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 33,
+              "tot_srvcs": 3918.0,
+              "avg_mdcr_pymt_amt": 1204.9929071,
+              "computed_total_pymt": 4721162.21
+            },
+            {
+              "hcpcs_cd": "Q4238",
+              "hcpcs_desc": "Derm-maxx, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 16,
+              "tot_srvcs": 1024.0,
+              "avg_mdcr_pymt_amt": 1181.0149414,
+              "computed_total_pymt": 1209359.3
+            },
+            {
+              "hcpcs_cd": "15271",
+              "hcpcs_desc": "Application of skin substitute graft to wound of trunk, arms, or legs, 25.0 sq cm or less of wound 100.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 46,
+              "tot_srvcs": 242.0,
+              "avg_mdcr_pymt_amt": 119.25904959,
+              "computed_total_pymt": 28860.69
+            },
+            {
+              "hcpcs_cd": "15275",
+              "hcpcs_desc": "Application of skin substitute graft to wound of face, scalp, eyelids, mouth, neck, ears, around eyes, genitals, hands, feet, fingers, or toes, 25.0 sq cm or less of wound 100.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 18,
+              "tot_srvcs": 62.0,
+              "avg_mdcr_pymt_amt": 130.56983871,
+              "computed_total_pymt": 8095.33
+            },
+            {
+              "hcpcs_cd": "15272",
+              "hcpcs_desc": "Application of skin substitute graft to wound of trunk, arms, or legs, each additional 25.0 sq cm of wound 100.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 23,
+              "tot_srvcs": 116.0,
+              "avg_mdcr_pymt_amt": 20.173275862,
+              "computed_total_pymt": 2340.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w17-ca-corona-del-mar-dermatology-duo-43.7m-q4xxx-2024",
+      "title": "Corona Del Mar Two-Dermatologist Suite (LEE MD Inc. / Newport Dermatology Institute) Collected $43.68M From Medicare Part B in CY 2024 ($62.75M Over CY 2023\u20132024) on Identical Amniotic Graft Codes",
+      "category": "medicare_statistical_billing_outlier",
+      "county": "Orange",
+      "city": "Corona Del Mar",
+      "combined_cy2024_medicare_payment": 43675319.26,
+      "combined_cy2023_2024_medicare_payment": 62751593.99,
+      "statistical_anomaly_summary": "Operating out of a single Corona Del Mar office suite (2121 E Coast Hwy Ste 110, tel 949-629-4263; publicly listed as LEE MD Inc. / Newport Dermatology Institute, a ~11-employee clinic open 8am\u20132pm weekdays), husband-and-wife dermatologists Dr. Catherine Lee, M.D. (NPI 1992821797) and Dr. Mark Tran, M.D. (NPI 1205098696) collected a combined $43,675,319.26 from Medicare Part B in CY 2024 \u2014 up +128.9% YoY from $19,076,274.73 in CY 2023 ($62,751,593.99 over two years). Dr. Lee collected $27,262,566.29 across 581 beneficiaries ($46,923.52/bene \u2014 178.7x the $152,582.46 CA Dermatology median across 1,546 peers), with $22,457,998.22 in visible Q4xxx codes; Dr. Tran collected $16,412,752.97 across 535 beneficiaries ($30,678.04/bene \u2014 107.6x CA Dermatology median), with $13,085,705.75 in visible Q4xxx codes. Both physicians billed the exact same top three skin-substitute products in CY 2024: Q4191 (Restorigin, $13.06M combined), Q4280 (Xcell Amnio Matrix, $7.05M combined), and Q4290 (Membrane Wrap-Hydro, $5.86M combined \u2014 19.7% of California's entire statewide Q4290 volume).",
+      "novelty_and_press_check": {
+        "prior_press_coverage": "ZERO",
+        "web_search_queries": [
+          "\"Catherine Lee\" \"Mark Tran\" \"Corona Del Mar\" OR \"2121 E Coast Hwy\" Medicare",
+          "\"Catherine Lee\" \"Corona Del Mar\" OR \"2121 E Coast Hwy\" Medicare OR fraud OR wound",
+          "\"Mark Tran\" \"Corona Del Mar\" OR \"2121 E Coast Hwy\" Medicare OR fraud OR wound",
+          "\"1992821797\" OR \"1205098696\" fraud OR indicted OR settlement"
+        ],
+        "web_search_findings": "Live web searches return only WebMD, MediFind, Vitals, MD.com, and a Baton small-business valuation profile; zero press coverage, zero DOJ/OIG actions, and zero OIG LEIE exclusions."
+      },
+      "providers": [
+        {
+          "npi": "1992821797",
+          "provider_name": "CATHERINE LEE",
+          "credentials": "M.D.",
+          "provider_type": "Dermatology",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2007-03-22",
+          "nppes_last_updated": "2015-07-08",
+          "ca_state_license": "A125706",
+          "nppes_taxonomy_desc": "Dermatology",
+          "practice_location_and_phone": "2121 E COAST HWY STE 110 , CORONA DEL MAR, CA 92625 | tel=949-629-4263",
+          "hhs_oig_leie_excluded": false,
+          "cy2024_total_medicare_payment": 27262566.29,
+          "cy2024_total_beneficiaries": 581,
+          "cy2024_payment_per_beneficiary": 46923.52,
+          "cy2024_total_services": 58878.0,
+          "cy2024_bene_avg_risk_score": 1.2364,
+          "cy2024_visible_q4xxx_payment": 22457998.22,
+          "cy2024_visible_all_hcpcs_payment": 27237209.6,
+          "cy2024_cms_suppressed_under_11_bene_payment": 25356.69,
+          "cy2024_cms_suppressed_share_pct": 0.09,
+          "cy2023_total_medicare_payment": 12611127.64,
+          "cy2023_total_beneficiaries": 587,
+          "cy2023_visible_q4xxx_payment": 8181352.9,
+          "cy2022_visible_q4xxx_payment": 0,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Dermatology",
+            "ca_peer_count": 1546,
+            "ca_peer_median_annual_payment": 152582.46,
+            "ca_peer_mean_annual_payment": 340502.78,
+            "ca_peer_median_per_beneficiary": 328.0,
+            "multiple_of_ca_peer_median_annual": 178.7,
+            "multiple_of_ca_peer_median_per_bene": 143.1
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "Q4191",
+              "hcpcs_desc": "Restorigin, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 135,
+              "tot_srvcs": 6373.0,
+              "avg_mdcr_pymt_amt": 1168.8126314,
+              "computed_total_pymt": 7448842.9
+            },
+            {
+              "hcpcs_cd": "Q4280",
+              "hcpcs_desc": "Xcell amnio matrix, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 88,
+              "tot_srvcs": 3544.0,
+              "avg_mdcr_pymt_amt": 1393.4051467,
+              "computed_total_pymt": 4938227.84
+            },
+            {
+              "hcpcs_cd": "Q4290",
+              "hcpcs_desc": "Membrane wrap-hydro, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 68,
+              "tot_srvcs": 2332.0,
+              "avg_mdcr_pymt_amt": 1535.9716252,
+              "computed_total_pymt": 3581885.83
+            },
+            {
+              "hcpcs_cd": "Q4239",
+              "hcpcs_desc": "Amnio-maxx or amnio-maxx lite, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 59,
+              "tot_srvcs": 1644.0,
+              "avg_mdcr_pymt_amt": 1932.3202068,
+              "computed_total_pymt": 3176734.42
+            },
+            {
+              "hcpcs_cd": "Q4234",
+              "hcpcs_desc": "Xcellerate, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 110,
+              "tot_srvcs": 4832.0,
+              "avg_mdcr_pymt_amt": 492.9945923,
+              "computed_total_pymt": 2382149.87
+            },
+            {
+              "hcpcs_cd": "88341",
+              "hcpcs_desc": "Special stained specimen slides to examine tissue, each additional procedure",
+              "place_of_srvc": "O",
+              "tot_benes": 297,
+              "tot_srvcs": 7960.0,
+              "avg_mdcr_pymt_amt": 88.315747487,
+              "computed_total_pymt": 702993.35
+            },
+            {
+              "hcpcs_cd": "Q4271",
+              "hcpcs_desc": "Complete ft, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 35,
+              "tot_srvcs": 506.0,
+              "avg_mdcr_pymt_amt": 1249.6110079,
+              "computed_total_pymt": 632303.17
+            },
+            {
+              "hcpcs_cd": "88344",
+              "hcpcs_desc": "Special stained specimen slides to examine tissue, each multiplex procedure",
+              "place_of_srvc": "O",
+              "tot_benes": 296,
+              "tot_srvcs": 3686.0,
+              "avg_mdcr_pymt_amt": 170.94592512,
+              "computed_total_pymt": 630106.68
+            }
+          ]
+        },
+        {
+          "npi": "1205098696",
+          "provider_name": "MARK TRAN",
+          "credentials": "M.D.",
+          "provider_type": "Dermatology",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2008-06-27",
+          "nppes_last_updated": "2015-07-06",
+          "ca_state_license": "A121821",
+          "nppes_taxonomy_desc": "Dermatology",
+          "practice_location_and_phone": "2121 E COAST HWY STE 110 , CORONA DEL MAR, CA 92625 | tel=949-629-4263",
+          "hhs_oig_leie_excluded": false,
+          "cy2024_total_medicare_payment": 16412752.97,
+          "cy2024_total_beneficiaries": 535,
+          "cy2024_payment_per_beneficiary": 30678.04,
+          "cy2024_total_services": 41455.0,
+          "cy2024_bene_avg_risk_score": 1.3878,
+          "cy2024_visible_q4xxx_payment": 13085705.75,
+          "cy2024_visible_all_hcpcs_payment": 16165913.43,
+          "cy2024_cms_suppressed_under_11_bene_payment": 246839.54,
+          "cy2024_cms_suppressed_share_pct": 1.5,
+          "cy2023_total_medicare_payment": 6465147.09,
+          "cy2023_total_beneficiaries": 533,
+          "cy2023_visible_q4xxx_payment": 2169014.3,
+          "cy2022_visible_q4xxx_payment": 0,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Dermatology",
+            "ca_peer_count": 1546,
+            "ca_peer_median_annual_payment": 152582.46,
+            "ca_peer_mean_annual_payment": 340502.78,
+            "ca_peer_median_per_beneficiary": 328.0,
+            "multiple_of_ca_peer_median_annual": 107.6,
+            "multiple_of_ca_peer_median_per_bene": 93.5
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "Q4191",
+              "hcpcs_desc": "Restorigin, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 107,
+              "tot_srvcs": 4740.0,
+              "avg_mdcr_pymt_amt": 1183.3359494,
+              "computed_total_pymt": 5609012.4
+            },
+            {
+              "hcpcs_cd": "Q4290",
+              "hcpcs_desc": "Membrane wrap-hydro, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 44,
+              "tot_srvcs": 1480.0,
+              "avg_mdcr_pymt_amt": 1536.8518919,
+              "computed_total_pymt": 2274540.8
+            },
+            {
+              "hcpcs_cd": "Q4280",
+              "hcpcs_desc": "Xcell amnio matrix, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 58,
+              "tot_srvcs": 1544.0,
+              "avg_mdcr_pymt_amt": 1366.7272927,
+              "computed_total_pymt": 2110226.94
+            },
+            {
+              "hcpcs_cd": "Q4239",
+              "hcpcs_desc": "Amnio-maxx or amnio-maxx lite, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 49,
+              "tot_srvcs": 1000.0,
+              "avg_mdcr_pymt_amt": 1932.31769,
+              "computed_total_pymt": 1932317.69
+            },
+            {
+              "hcpcs_cd": "Q4234",
+              "hcpcs_desc": "Xcellerate, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 76,
+              "tot_srvcs": 2352.0,
+              "avg_mdcr_pymt_amt": 493.03057823,
+              "computed_total_pymt": 1159607.92
+            },
+            {
+              "hcpcs_cd": "88312",
+              "hcpcs_desc": "Special stained specimen slides to identify organisms including interpretation and report",
+              "place_of_srvc": "O",
+              "tot_benes": 379,
+              "tot_srvcs": 4394.0,
+              "avg_mdcr_pymt_amt": 110.30181611,
+              "computed_total_pymt": 484666.18
+            },
+            {
+              "hcpcs_cd": "88305",
+              "hcpcs_desc": "Pathology examination of tissue using a microscope, intermediate complexity",
+              "place_of_srvc": "O",
+              "tot_benes": 414,
+              "tot_srvcs": 6932.0,
+              "avg_mdcr_pymt_amt": 68.288881997,
+              "computed_total_pymt": 473378.53
+            },
+            {
+              "hcpcs_cd": "88344",
+              "hcpcs_desc": "Special stained specimen slides to examine tissue, each multiplex procedure",
+              "place_of_srvc": "O",
+              "tot_benes": 359,
+              "tot_srvcs": 2707.0,
+              "avg_mdcr_pymt_amt": 170.68895456,
+              "computed_total_pymt": 462055.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w17-ca-corona-two-physician-40m-q4xxx-hub-2024",
+      "title": "Corona Two-Physician Skin-Substitute Surge ($40.03M CY 2024): General Surgeon Dr. Michael Sedrak ($0 to $17.85M / 84 Patients = $212.5K/Bene) & Internist Dr. Qais Ayouby ($22.18M at Residential Address)",
+      "category": "medicare_statistical_billing_outlier",
+      "county": "Riverside",
+      "city": "Corona",
+      "combined_cy2024_medicare_payment": 40032293.09,
+      "statistical_anomaly_summary": "Two independent Corona physicians accounted for $40,032,293.09 in CY 2024 Medicare Part B payments ($34,921,129.61 visible Q4xxx skin substitutes). First, General Surgeon Dr. Michael Sedrak, M.D. (NPI 1750464111, 1902 Fullerton Ave Ste 101, Corona; Medical Director of Life Back Medical and former Expert Reviewer for the Medical Board of California, 2010\u20132015) jumped from $0.00 in CY 2023 Medicare Part B data to $17,849,288.54 in CY 2024 across just 84 beneficiaries ($212,491.53/beneficiary \u2014 414.1x the $43,101.47 CA General Surgery median and 585.2x median/bene across 1,763 peers). Nearly 99.4% ($17,734,603.33) came from three ultra-high-reimbursement Q4xxx codes: Q4299 (Amnicore Pro+, $10,418,991.51 across 35 benes @ $1,831.43/sq cm \u2014 45.4% of California's entire statewide Q4299 spending across only 2 NPIs), Q4191 (Restorigin, $3,942,397.99), and Q4303 (Complete AA, $3,373,213.83 across 17 benes @ $2,571.05/sq cm). Second, Corona internist Dr. Qais Ayouby, M.D. (NPI 1154884351, NPPES primary address 3583 Hawthorne Dr, Corona) surged 4.81x YoY from $4,610,421.94 in CY 2023 to $22,183,004.55 in CY 2024 (544.0x the $40,779.87 CA Internal Medicine median across 10,499 peers), led by Q4205 ($9.30M), Q4164 ($4.62M), and Q4239 ($2.59M).",
+      "novelty_and_press_check": {
+        "prior_press_coverage": "ZERO",
+        "web_search_queries": [
+          "\"Michael Sedrak\" Corona Medicare OR wound OR fraud",
+          "\"Qais Ayouby\" Corona Medicare OR wound OR fraud",
+          "\"1750464111\" OR \"1154884351\" fraud OR indicted OR settlement"
+        ],
+        "web_search_findings": "Live web searches return only NPPES profiles, MediFind, and Life Back Medical bio for Dr. Sedrak; zero news reports, zero DOJ/OIG actions, and zero OIG LEIE exclusions for either physician."
+      },
+      "providers": [
+        {
+          "npi": "1750464111",
+          "provider_name": "MICHAEL SEDRAK",
+          "credentials": "MD",
+          "provider_type": "General Surgery",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2006-10-21",
+          "nppes_last_updated": "2024-05-07",
+          "ca_state_license": "a82582",
+          "nppes_taxonomy_desc": "Surgery",
+          "practice_location_and_phone": "1902 FULLERTON AVE STE 101 , CORONA, CA 92881 | tel=951-479-8994",
+          "hhs_oig_leie_excluded": false,
+          "cy2024_total_medicare_payment": 17849288.54,
+          "cy2024_total_beneficiaries": 84,
+          "cy2024_payment_per_beneficiary": 212491.53,
+          "cy2024_total_services": 11627.0,
+          "cy2024_bene_avg_risk_score": 3.222,
+          "cy2024_visible_q4xxx_payment": 17734603.33,
+          "cy2024_visible_all_hcpcs_payment": 17828501.92,
+          "cy2024_cms_suppressed_under_11_bene_payment": 20786.62,
+          "cy2024_cms_suppressed_share_pct": 0.12,
+          "cy2023_total_medicare_payment": 0.0,
+          "cy2023_total_beneficiaries": 0,
+          "cy2023_visible_q4xxx_payment": 0,
+          "cy2022_visible_q4xxx_payment": 0,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "General Surgery",
+            "ca_peer_count": 1763,
+            "ca_peer_median_annual_payment": 43101.47,
+            "ca_peer_mean_annual_payment": 167259.41,
+            "ca_peer_median_per_beneficiary": 363.12,
+            "multiple_of_ca_peer_median_annual": 414.1,
+            "multiple_of_ca_peer_median_per_bene": 585.2
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "Q4299",
+              "hcpcs_desc": "Amnicore pro+, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 35,
+              "tot_srvcs": 5689.0,
+              "avg_mdcr_pymt_amt": 1831.4275813,
+              "computed_total_pymt": 10418991.51
+            },
+            {
+              "hcpcs_cd": "Q4191",
+              "hcpcs_desc": "Restorigin, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 20,
+              "tot_srvcs": 3532.0,
+              "avg_mdcr_pymt_amt": 1116.1942214,
+              "computed_total_pymt": 3942397.99
+            },
+            {
+              "hcpcs_cd": "Q4303",
+              "hcpcs_desc": "Complete aa, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 17,
+              "tot_srvcs": 1312.0,
+              "avg_mdcr_pymt_amt": 2571.0471265,
+              "computed_total_pymt": 3373213.83
+            },
+            {
+              "hcpcs_cd": "15271",
+              "hcpcs_desc": "Application of skin substitute graft to wound of trunk, arms, or legs, 25.0 sq cm or less of wound 100.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 66,
+              "tot_srvcs": 360.0,
+              "avg_mdcr_pymt_amt": 121.42158333,
+              "computed_total_pymt": 43711.77
+            },
+            {
+              "hcpcs_cd": "97607",
+              "hcpcs_desc": "Therapy procedure using a special bandage, vacuum pump and disposable medical equipment, surface area 50.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 11,
+              "tot_srvcs": 71.0,
+              "avg_mdcr_pymt_amt": 302.36802817,
+              "computed_total_pymt": 21468.13
+            },
+            {
+              "hcpcs_cd": "15275",
+              "hcpcs_desc": "Application of skin substitute graft to wound of face, scalp, eyelids, mouth, neck, ears, around eyes, genitals, hands, feet, fingers, or toes, 25.0 sq cm or less of wound 100.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 21,
+              "tot_srvcs": 60.0,
+              "avg_mdcr_pymt_amt": 129.02866667,
+              "computed_total_pymt": 7741.72
+            },
+            {
+              "hcpcs_cd": "99348",
+              "hcpcs_desc": "Residence visit for established patient with low level of medical decision making, per day, if using time, at least 30 minutes",
+              "place_of_srvc": "O",
+              "tot_benes": 30,
+              "tot_srvcs": 59.0,
+              "avg_mdcr_pymt_amt": 60.558135593,
+              "computed_total_pymt": 3572.93
+            },
+            {
+              "hcpcs_cd": "11042",
+              "hcpcs_desc": "Removal of skin and tissue, 20.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 27,
+              "tot_srvcs": 63.0,
+              "avg_mdcr_pymt_amt": 56.13047619,
+              "computed_total_pymt": 3536.22
+            }
+          ]
+        },
+        {
+          "npi": "1154884351",
+          "provider_name": "QAIS AYOUBY",
+          "credentials": "MD",
+          "provider_type": "Internal Medicine",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2019-04-13",
+          "nppes_last_updated": "2025-11-18",
+          "ca_state_license": "A177222",
+          "nppes_taxonomy_desc": "Internal Medicine",
+          "practice_location_and_phone": "3583 HAWTHORNE DR , CORONA, CA 92881 | tel=951-543-9344",
+          "hhs_oig_leie_excluded": false,
+          "cy2024_total_medicare_payment": 22183004.55,
+          "cy2024_total_beneficiaries": 1693,
+          "cy2024_payment_per_beneficiary": 13102.78,
+          "cy2024_total_services": 30673.0,
+          "cy2024_bene_avg_risk_score": 2.5114,
+          "cy2024_visible_q4xxx_payment": 17186526.28,
+          "cy2024_visible_all_hcpcs_payment": 18706842.26,
+          "cy2024_cms_suppressed_under_11_bene_payment": 3476162.29,
+          "cy2024_cms_suppressed_share_pct": 15.67,
+          "cy2023_total_medicare_payment": 4610421.94,
+          "cy2023_total_beneficiaries": 935,
+          "cy2023_visible_q4xxx_payment": 3363823.95,
+          "cy2022_visible_q4xxx_payment": 0,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Internal Medicine",
+            "ca_peer_count": 10499,
+            "ca_peer_median_annual_payment": 40779.87,
+            "ca_peer_mean_annual_payment": 111282.19,
+            "ca_peer_median_per_beneficiary": 246.31,
+            "multiple_of_ca_peer_median_annual": 544.0,
+            "multiple_of_ca_peer_median_per_bene": 53.2
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "Q4205",
+              "hcpcs_desc": "Membrane graft or membrane wrap, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 59,
+              "tot_srvcs": 8712.0,
+              "avg_mdcr_pymt_amt": 1067.59684,
+              "computed_total_pymt": 9300903.67
+            },
+            {
+              "hcpcs_cd": "Q4164",
+              "hcpcs_desc": "Helicoll, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 34,
+              "tot_srvcs": 3741.0,
+              "avg_mdcr_pymt_amt": 1234.0868511,
+              "computed_total_pymt": 4616718.91
+            },
+            {
+              "hcpcs_cd": "Q4239",
+              "hcpcs_desc": "Amnio-maxx or amnio-maxx lite, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 28,
+              "tot_srvcs": 1368.0,
+              "avg_mdcr_pymt_amt": 1894.5749854,
+              "computed_total_pymt": 2591778.58
+            },
+            {
+              "hcpcs_cd": "Q4204",
+              "hcpcs_desc": "Xwrap, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 19,
+              "tot_srvcs": 384.0,
+              "avg_mdcr_pymt_amt": 1763.3466667,
+              "computed_total_pymt": 677125.12
+            },
+            {
+              "hcpcs_cd": "97610",
+              "hcpcs_desc": "Therapy procedure using ultrasound",
+              "place_of_srvc": "O",
+              "tot_benes": 47,
+              "tot_srvcs": 839.0,
+              "avg_mdcr_pymt_amt": 365.09,
+              "computed_total_pymt": 306310.51
+            },
+            {
+              "hcpcs_cd": "99350",
+              "hcpcs_desc": "Residence visit for established patient with high level of medical decision making, per day, if using time, at least 60 minutes",
+              "place_of_srvc": "O",
+              "tot_benes": 603,
+              "tot_srvcs": 1763.0,
+              "avg_mdcr_pymt_amt": 149.04057289,
+              "computed_total_pymt": 262758.53
+            },
+            {
+              "hcpcs_cd": "G0181",
+              "hcpcs_desc": "Physician or allowed practitioner supervision of a patient receiving medicare-covered services provided by a participating home health agency (patient not present) requiring complex and multidisciplinary care modalities involving regular physician or allow",
+              "place_of_srvc": "O",
+              "tot_benes": 551,
+              "tot_srvcs": 1889.0,
+              "avg_mdcr_pymt_amt": 84.299454738,
+              "computed_total_pymt": 159241.67
+            },
+            {
+              "hcpcs_cd": "99345",
+              "hcpcs_desc": "Residence visit for new patient with high level of medical decision making, per day, if using time, at least 75 minutes",
+              "place_of_srvc": "O",
+              "tot_benes": 691,
+              "tot_srvcs": 691.0,
+              "avg_mdcr_pymt_amt": 162.60408104,
+              "computed_total_pymt": 112359.42
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w17-ca-cms-suppression-blindspot-residential-pa-np-16.8m-2024",
+      "title": "The CMS \"<11 Beneficiary\" Suppression Blindspot: Residential Shafter PA ($8.16M / 21 Patients = $388.6K/Bene) & Elk Grove NP ($8.65M / 48 Patients, $14.14M Over 2 Yrs) Collect $16.81M in CY 2024 With $0.00 Visible in CMS Q4xxx Service Tables",
+      "category": "medicare_statistical_billing_outlier",
+      "county": "Kern / Sacramento",
+      "city": "Shafter / Elk Grove",
+      "combined_cy2024_medicare_payment": 16813936.65,
+      "combined_cy2023_2024_medicare_payment": 23229787.39,
+      "statistical_anomaly_summary": "Cross-referencing CMS's CY 2024 Provider-level file against the Provider-and-Service file exposes a major structural transparency blindspot in public Medicare data: clinicians who spread high-cost wound-graft billing across multiple product codes with fewer than 11 beneficiaries per code disappear completely from public Q4xxx service-level audits. Two previously unreported residential mid-level clinicians exemplify this anomaly: (1) Nathan Allen, P.A. (NPI 1366746547, 9002 Sevenleaf Way, Shafter, Kern County) jumped 8.73x YoY from $934,292.35 (36 benes) in CY 2023 to $8,160,188.17 across ONLY 21 beneficiaries in CY 2024 \u2014 $388,580.39 per beneficiary (585.6x the $13,935.61 CA Physician Assistant median and 3,383.7x the $114.84 median/bene across 7,073 peers), yet 99.89% ($8,151,125.66) is suppressed from the service-level file, leaving only 11042 skin debridement ($5,272.67) and 99348 residence visits ($3,789.84) visible. (2) Milka Mbugua, NP (NPI 1437705662, 9952 Red Ginger Way, Elk Grove, Sacramento County, listing a Washington-state 253 area-code phone) collected $8,653,748.48 across 48 beneficiaries in CY 2024 ($180,286.43/bene \u2014 638.0x the $13,562.81 CA Nurse Practitioner median and 1,354.9x median/bene across 8,685 peers) on top of $5,481,558.39 across 26 beneficiaries in CY 2023 ($14,135,306.87 over two years), yet 99.70% ($8,627,758.45) is suppressed from the CY 2024 service-level file, leaving only 15271 skin-substitute graft application ($17,106.25), 11042 debridement ($4,991.99), and 99348 home visits ($3,891.79) visible.",
+      "novelty_and_press_check": {
+        "prior_press_coverage": "ZERO",
+        "web_search_queries": [
+          "\"Nathan Allen\" Shafter \"physician assistant\" OR Medicare OR wound",
+          "\"Milka Mbugua\" \"Elk Grove\" Medicare OR wound OR fraud",
+          "\"1366746547\" OR \"1437705662\" fraud OR indicted OR settlement"
+        ],
+        "web_search_findings": "Live web searches return zero results for Milka Mbugua (Elk Grove) and only Doximity/TRICARE directory stubs for Nathan Allen; zero press coverage, zero DOJ/OIG actions, and zero OIG LEIE exclusions."
+      },
+      "providers": [
+        {
+          "npi": "1366746547",
+          "provider_name": "NATHAN ALLEN",
+          "credentials": "P.A.",
+          "provider_type": "Physician Assistant",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2011-01-03",
+          "nppes_last_updated": "2023-01-30",
+          "ca_state_license": "PA23073",
+          "nppes_taxonomy_desc": "Physician Assistant",
+          "practice_location_and_phone": "9002 SEVENLEAF WAY , SHAFTER, CA 93263 | tel=661-747-7015",
+          "hhs_oig_leie_excluded": false,
+          "cy2024_total_medicare_payment": 8160188.17,
+          "cy2024_total_beneficiaries": 21,
+          "cy2024_payment_per_beneficiary": 388580.39,
+          "cy2024_total_services": 7495.0,
+          "cy2024_bene_avg_risk_score": 3.3019,
+          "cy2024_visible_q4xxx_payment": 0,
+          "cy2024_visible_all_hcpcs_payment": 9062.51,
+          "cy2024_cms_suppressed_under_11_bene_payment": 8151125.66,
+          "cy2024_cms_suppressed_share_pct": 99.89,
+          "cy2023_total_medicare_payment": 934292.35,
+          "cy2023_total_beneficiaries": 36,
+          "cy2023_visible_q4xxx_payment": 0,
+          "cy2022_visible_q4xxx_payment": 0,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Physician Assistant",
+            "ca_peer_count": 7073,
+            "ca_peer_median_annual_payment": 13935.61,
+            "ca_peer_mean_annual_payment": 88582.78,
+            "ca_peer_median_per_beneficiary": 114.84,
+            "multiple_of_ca_peer_median_annual": 585.6,
+            "multiple_of_ca_peer_median_per_bene": 3383.7
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "11042",
+              "hcpcs_desc": "Removal of skin and tissue, 20.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 12,
+              "tot_srvcs": 59.0,
+              "avg_mdcr_pymt_amt": 89.367288136,
+              "computed_total_pymt": 5272.67
+            },
+            {
+              "hcpcs_cd": "99348",
+              "hcpcs_desc": "Residence visit for established patient with low level of medical decision making, per day, if using time, at least 30 minutes",
+              "place_of_srvc": "O",
+              "tot_benes": 16,
+              "tot_srvcs": 81.0,
+              "avg_mdcr_pymt_amt": 46.788148148,
+              "computed_total_pymt": 3789.84
+            }
+          ]
+        },
+        {
+          "npi": "1437705662",
+          "provider_name": "MILKA MBUGUA",
+          "credentials": null,
+          "provider_type": "Nurse Practitioner",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2019-08-13",
+          "nppes_last_updated": "2022-01-03",
+          "ca_state_license": "95108091",
+          "nppes_taxonomy_desc": "Nurse Practitioner, Primary Care",
+          "practice_location_and_phone": "9952 RED GINGER WAY , ELK GROVE, CA 95757 | tel=253-359-0583",
+          "hhs_oig_leie_excluded": false,
+          "cy2024_total_medicare_payment": 8653748.48,
+          "cy2024_total_beneficiaries": 48,
+          "cy2024_payment_per_beneficiary": 180286.43,
+          "cy2024_total_services": 7815.0,
+          "cy2024_bene_avg_risk_score": 4.0156,
+          "cy2024_visible_q4xxx_payment": 0,
+          "cy2024_visible_all_hcpcs_payment": 29039.39,
+          "cy2024_cms_suppressed_under_11_bene_payment": 8624709.09,
+          "cy2024_cms_suppressed_share_pct": 99.66,
+          "cy2023_total_medicare_payment": 5481558.39,
+          "cy2023_total_beneficiaries": 26,
+          "cy2023_visible_q4xxx_payment": 0,
+          "cy2022_visible_q4xxx_payment": 0,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Nurse Practitioner",
+            "ca_peer_count": 8685,
+            "ca_peer_median_annual_payment": 13562.81,
+            "ca_peer_mean_annual_payment": 92773.39,
+            "ca_peer_median_per_beneficiary": 133.06,
+            "multiple_of_ca_peer_median_annual": 638.0,
+            "multiple_of_ca_peer_median_per_bene": 1354.9
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "15271",
+              "hcpcs_desc": "Application of skin substitute graft to wound of trunk, arms, or legs, 25.0 sq cm or less of wound 100.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 16,
+              "tot_srvcs": 158.0,
+              "avg_mdcr_pymt_amt": 108.26740506,
+              "computed_total_pymt": 17106.25
+            },
+            {
+              "hcpcs_cd": "11042",
+              "hcpcs_desc": "Removal of skin and tissue, 20.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 24,
+              "tot_srvcs": 57.0,
+              "avg_mdcr_pymt_amt": 87.57877193,
+              "computed_total_pymt": 4991.99
+            },
+            {
+              "hcpcs_cd": "99348",
+              "hcpcs_desc": "Residence visit for established patient with low level of medical decision making, per day, if using time, at least 30 minutes",
+              "place_of_srvc": "O",
+              "tot_benes": 22,
+              "tot_srvcs": 80.0,
+              "avg_mdcr_pymt_amt": 48.647375,
+              "computed_total_pymt": 3891.79
+            },
+            {
+              "hcpcs_cd": "99342",
+              "hcpcs_desc": "Residence visit for new patient with low level of medical decision making, per day, if using time, at least 30 minutes",
+              "place_of_srvc": "O",
+              "tot_benes": 31,
+              "tot_srvcs": 31.0,
+              "avg_mdcr_pymt_amt": 50.658709677,
+              "computed_total_pymt": 1570.42
+            },
+            {
+              "hcpcs_cd": "11045",
+              "hcpcs_desc": "Removal of skin and tissue, each additional 20.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 12,
+              "tot_srvcs": 52.0,
+              "avg_mdcr_pymt_amt": 28.441153846,
+              "computed_total_pymt": 1478.94
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w17-ca-barstow-internist-ravindra-gautam-40.1m-q4xxx-2023-2024",
+      "title": "Rural Barstow Solo Internist Dr. Ravindra Gautam, M.D. Collected $40.09M From Medicare Part B Across CY 2023\u20132024 ($22.74M in CY 2024, 557.7x CA Internal Medicine Median) Driven by Two Skin-Substitute Codes",
+      "category": "medicare_statistical_billing_outlier",
+      "county": "San Bernardino",
+      "city": "Barstow",
+      "combined_cy2024_medicare_payment": 22740984.71,
+      "combined_cy2023_2024_medicare_payment": 40093532.44,
+      "statistical_anomaly_summary": "Practicing in the Mojave Desert city of Barstow (pop. ~25,400; 930 W Main St, Ravindra Gautam MD Inc., and also listed on CMS's Medicare Revalidation List as reassigning benefits at the Veterans Home of California Barstow), Internal Medicine physician Dr. Ravindra Gautam, M.D. (NPI 1891791703) collected $22,740,984.71 from Medicare Part B in CY 2024 across 610 beneficiaries ($37,280.30/beneficiary \u2014 557.7x the $40,779.87 CA Internal Medicine median annual payment and 151.4x the $246.31 median/bene across 10,499 California internists), following $17,352,547.73 in CY 2023 ($40,093,532.44 over two years). In CY 2024, $17,003,795.31 (74.8%) came from just two visible Q4xxx codes applied to small patient cohorts: Q4271 (Complete FT, $13,527,352.45 across 47 beneficiaries = 10,282 sq cm @ $1,315.63/sq cm, avg $287,816/patient) and Q4236 (Carepatch, $3,476,442.86 across 37 beneficiaries = 5,408 sq cm @ $642.83/sq cm \u2014 15.7% of California's entire statewide Q4236 spending), plus $540,341.85 in ultrasound wound therapy (97610) and $4.84M in suppressed <11-bene codes.",
+      "novelty_and_press_check": {
+        "prior_press_coverage": "ZERO",
+        "web_search_queries": [
+          "\"Ravindra Gautam\" Barstow Medicare OR wound OR fraud",
+          "\"1891791703\" fraud OR indicted OR settlement"
+        ],
+        "web_search_findings": "Live web searches return only MediFind, Medicare Care Compare, Heritage Victor Valley Medical Group, and CMS Revalidation List entries; zero press coverage, zero DOJ/OIG actions, and zero OIG LEIE exclusions."
+      },
+      "providers": [
+        {
+          "npi": "1891791703",
+          "provider_name": "RAVINDRA GAUTAM",
+          "credentials": "M.D.",
+          "provider_type": "Internal Medicine",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2005-06-24",
+          "nppes_last_updated": "2024-05-09",
+          "ca_state_license": "A56418",
+          "nppes_taxonomy_desc": "Internal Medicine",
+          "practice_location_and_phone": "930 W MAIN ST , BARSTOW, CA 92311 | tel=760-256-1004",
+          "hhs_oig_leie_excluded": false,
+          "cy2024_total_medicare_payment": 22740984.71,
+          "cy2024_total_beneficiaries": 610,
+          "cy2024_payment_per_beneficiary": 37280.3,
+          "cy2024_total_services": 28228.0,
+          "cy2024_bene_avg_risk_score": 2.2993,
+          "cy2024_visible_q4xxx_payment": 17003795.31,
+          "cy2024_visible_all_hcpcs_payment": 18184677.3,
+          "cy2024_cms_suppressed_under_11_bene_payment": 4556307.41,
+          "cy2024_cms_suppressed_share_pct": 20.04,
+          "cy2023_total_medicare_payment": 17352547.73,
+          "cy2023_total_beneficiaries": 609,
+          "cy2023_visible_q4xxx_payment": 12024405.75,
+          "cy2022_visible_q4xxx_payment": 2956504.0,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Internal Medicine",
+            "ca_peer_count": 10499,
+            "ca_peer_median_annual_payment": 40779.87,
+            "ca_peer_mean_annual_payment": 111282.19,
+            "ca_peer_median_per_beneficiary": 246.31,
+            "multiple_of_ca_peer_median_annual": 557.7,
+            "multiple_of_ca_peer_median_per_bene": 151.4
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "Q4271",
+              "hcpcs_desc": "Complete ft, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 47,
+              "tot_srvcs": 10282.0,
+              "avg_mdcr_pymt_amt": 1315.6343562,
+              "computed_total_pymt": 13527352.45
+            },
+            {
+              "hcpcs_cd": "Q4236",
+              "hcpcs_desc": "Carepatch, per square centimeter",
+              "place_of_srvc": "O",
+              "tot_benes": 37,
+              "tot_srvcs": 5408.0,
+              "avg_mdcr_pymt_amt": 642.83336908,
+              "computed_total_pymt": 3476442.86
+            },
+            {
+              "hcpcs_cd": "97610",
+              "hcpcs_desc": "Therapy procedure using ultrasound",
+              "place_of_srvc": "O",
+              "tot_benes": 77,
+              "tot_srvcs": 1457.0,
+              "avg_mdcr_pymt_amt": 370.85919698,
+              "computed_total_pymt": 540341.85
+            },
+            {
+              "hcpcs_cd": "99349",
+              "hcpcs_desc": "Residence visit for established patient with moderate level of medical decision making, per day, if using time, at least 40 minutes",
+              "place_of_srvc": "O",
+              "tot_benes": 88,
+              "tot_srvcs": 846.0,
+              "avg_mdcr_pymt_amt": 98.93251773,
+              "computed_total_pymt": 83696.91
+            },
+            {
+              "hcpcs_cd": "15271",
+              "hcpcs_desc": "Application of skin substitute graft to wound of trunk, arms, or legs, 25.0 sq cm or less of wound 100.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 62,
+              "tot_srvcs": 480.0,
+              "avg_mdcr_pymt_amt": 119.45585417,
+              "computed_total_pymt": 57338.81
+            },
+            {
+              "hcpcs_cd": "11043",
+              "hcpcs_desc": "Removal of muscle and/or tissue, 20.0 sq cm or less",
+              "place_of_srvc": "O",
+              "tot_benes": 83,
+              "tot_srvcs": 301.0,
+              "avg_mdcr_pymt_amt": 183.24780731,
+              "computed_total_pymt": 55157.59
+            },
+            {
+              "hcpcs_cd": "99213",
+              "hcpcs_desc": "Established patient office or other outpatient visit with low level od decision making, if using time, 20 minutes or more",
+              "place_of_srvc": "O",
+              "tot_benes": 195,
+              "tot_srvcs": 565.0,
+              "avg_mdcr_pymt_amt": 69.970955752,
+              "computed_total_pymt": 39533.59
+            },
+            {
+              "hcpcs_cd": "99348",
+              "hcpcs_desc": "Residence visit for established patient with low level of medical decision making, per day, if using time, at least 30 minutes",
+              "place_of_srvc": "O",
+              "tot_benes": 73,
+              "tot_srvcs": 643.0,
+              "avg_mdcr_pymt_amt": 60.269517885,
+              "computed_total_pymt": 38753.3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

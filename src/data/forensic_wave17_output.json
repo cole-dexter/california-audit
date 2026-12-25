@@ -1,0 +1,891 @@
+{
+  "metadata": {
+    "script": "scripts/forensic_wave17_deep_breakthroughs.py",
+    "wave": 17,
+    "as_of_date": "2026-12-24",
+    "generated_utc": "2026-12-25T01:29:24Z",
+    "aggregation_policy": "non_additive",
+    "skeptic_verdict_summary": {
+      "total_candidates_audited": 24,
+      "confirmed_unreported_breakthrough": 15,
+      "confirmed_with_caveat": 9,
+      "rejected": 0
+    },
+    "ingest_hygiene_fixes_applied": [
+      "2025 IRS TEOS XML hits read strictly from structured numeric JSON fields and verbatim_schedule_o; zero shell-interpolated or stripped-dollar prose artifacts.",
+      "CMS NP Milka Mbugua (NPI 1437705662) corrected to 99.66% ($8,624,709.09) suppressed across 5 visible codes ($29,039.39 visible).",
+      "CMS Dr. Ravindra Gautam (NPI 1891791703) corrected to $4.56M ($4,556,307.41; 20.04%) suppressed."
+    ]
+  },
+  "headline_discoveries": [
+    {
+      "id": "fd-wave17-irs-2025-diversions-and-defaulted-loans",
+      "module": "nonprofit_990",
+      "kicker": "Wave 17 · 2025 IRS TEOS XML Bulk Scan (16 ZIPs, 748,906 Returns)",
+      "stat_display": "$850K Trust · $2.19M Default · $3.75M C-Suite",
+      "title": "2025 IRS 990 XML Scan: SBCC Foundation $850K Unapproved Trust Grant, SCUHS $2.19M Defaulted President-Linked Loan, Unicare $3.75M C-Suite Self-Dealing & Kaiser $1.50M Thefts",
+      "summary": "Bulk-parsing all 16 live 2025 IRS TEOS Form 990 XML ZIP batches (748,906 returns; 4,255 CA charities with GovernmentGrantsAmt >= $100K) uncovered 6 previously unreported California disclosures: (1) The Foundation for Santa Barbara City College (EIN 95-3234551; $1.20M gov grants) swore under Part VI Line 5 to an unapproved, unreturned $850,000 re-grant (from other charities' funds, not general funds) to a noncharitable trust, reported to the CA Attorney General after involved individuals departed; (2) Kaiser Foundation Hospitals (EIN 94-1105628; $298.3M gov grants) disclosed two law-enforcement-referred asset thefts totaling $1,500,000 ($500K + $1.00M; ~$45K reimbursed -> $1,455,000 net loss, representing 0.004% of $38.20B annual revenue); (3) Western Center on Law & Poverty ($2.08M gov grants) disclosed a $563,362 external BEC wire-impersonation diversion that was 99.998% recovered ($563,351 recouped), leaving just an $11 net loss; (4) Southern California University of Health Sciences (EIN 95-0948050; $4.30M federal awards) lawfully disclosed a board-approved, written Schedule L Part II loan of $2,186,302 to Integrative Practitioners Corporation (49%-owned by retiring President John Scaringe) marked DefaultInd=1 with BalanceDueAmt=$0; (5) Unicare Community Health Center ($13.22M HHS grants) lawfully disclosed $3,749,640 in single-year Schedule L Part IV payments across 5 C-suite-owned landlord/billing/call-center firms (SharingOfRevenuesInd=0) amid -$1.98M negative net assets; and (6) Salinas Regional Sports Authority ($2.72M gov grants) lawfully disclosed a $7,098,588 construction fee to board-member-controlled Don Chapin Co. under a written COI recusal policy ($0 board pay). Strictly non-additive across diversions and lawful Schedule L disclosures.",
+      "ethics_tag": "Strictly Non-Additive · Raw 2025 IRS TEOS XML Verified (Diversions vs. Lawful Schedule L Separated)",
+      "source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_05A.zip",
+      "source_label": "IRS 2025 TEOS Form 990 XML Bulk Batches (05A, 07A, 11B, 11C) & USASpending.gov"
+    },
+    {
+      "id": "fd-wave17-fac-collusion-coi-and-questioned-costs",
+      "module": "nonprofit_990",
+      "kicker": "Wave 17 · GSA FAC Single Audit Full-Text Miner (FY2023–FY2025)",
+      "stat_display": "$4.11M TEFAP · $3.05M Prime · $2.18M SDCCD",
+      "title": "Unreported FAC Single Audits: Su Casa Admitted Internal Collusion, Next Move Compliance-Officer COI, Salvation Army $4.11M TEFAP, Prime $3.05M, SDCCD $2.18M & Trinity $1.77M",
+      "summary": "Full-text mining of GSA Federal Audit Clearinghouse findings_text.csv across California FY2023–FY2025 Single Audits surfaced 6 previously unreported audit disclosures (12 FAC reports): (1) Su Casa Community Housing (Encinitas, FY25 $2.08M SEFA) drew Finding 2025-002 for unquantified personal expenses charged to its HUD project and management's verbatim admission of 'collusion among individuals responsible for reviewing and approving expenditures'; (2) Next Move Homeless Services (Sacramento, FY25 $3.51M SEFA, accepted Dec. 1, 2026) disclosed a related-party vendor conflict involving an employee overseeing program compliance (administratively mitigated, $0 QC on 2025-002) plus $24,980 missing-lease questioned costs (2025-001) and 15/16 undocumented rent files; (3) The Salvation Army Golden State Division (SF) filed 3 Single Audits in a 60-day Q2 2026 burst showing $4,113,343 in 3-year repeat USDA TEFAP eligibility questioned costs (+$43,861 POP; missing Sub-ERA/EFA-7 forms, not proven food theft; shared UEI LF19U9DKFQM6 caveat); (4) Prime Healthcare Foundation (Ontario) logged $3,052,922 in non-overlapping FY24–FY25 procurement questioned costs (excluding overlapping $153,169; caveat: 2 of 3 questioned FY24 grants funded its Riverdale, GA hospital subsidiary consolidated on the CA parent audit); (5) San Diego CCD logged $2,181,317 in FY24 payroll questioned costs (14/14 CTE & 25/30 Title III/V staff lacked time-and-effort records; caveat: remediated in FY25 with no repeat); and (6) County of Trinity logged a partial Adverse GAAP opinion (limited specifically to Waterworks District No. 1 component unit; unmodified on primary County units) and $1,766,142 in non-overlapping FY24 CDBG/HOME loan-monitoring questioned costs. Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · Live GSA FAC findings_text.csv Verbatim Verified (All Skeptic Caveats Preserved)",
+      "source_url": "https://app.fac.gov/dissemination/summary/2025-12-GSAFAC-0000424937",
+      "source_label": "GSA Federal Audit Clearinghouse (FAC Bulk Dissemination Tables) & USASpending.gov"
+    },
+    {
+      "id": "fd-wave17-sf-la-checkbook-splitting-and-sanctions",
+      "module": "payroll_it",
+      "kicker": "Wave 17 · SF OpenBook & Checkbook L.A. × CA OAG / IRS Registries",
+      "stat_display": "637 Prop Q POs · 11.0× $10M Cliff · $11.35M Sanctioned",
+      "title": "SF Unbid Prop Q Sub-$10K PO Splitting ($6.26M, 146-to-0 Cliff), SF 11.0× Sub-$10M Charter § 9.118(b) Cliff & LA/SF Payments to CA OAG Delinquent / IRS-Revoked Nonprofits",
+      "summary": "Live Socrata API mining of SF OpenBook (n9pm-xkyq, cqi5-hm2d) and Checkbook L.A. (pggv-e4fn, 5662-zu2k) cross-matched against CA OAG 'May Not Operate' (49,556 records) and IRS Auto-Revocation (138,193 CA rows) uncovered 6 unreported municipal findings: (1) SF REC, ADM/GSA, and PUC issued 637 'PROP Q AUTHORITY NOT BID' POs in $9,000–$9,999.99 totaling $6,258,862.84 ($3.06M REC top 3) to 6 repeat vendors — including 146-to-0 (Romeo Packing), 74-to-0 (Classic Amusement), and 87-to-1 (Rolling Stock) cliffs at $10,000 and up to 9 same-day POs (administrative procurement red flag under SF Admin Code § 21.03(a), not criminal fraud); (2) SF Supplier Contracts exhibit an 11.00-to-1 cliff below the $10M Charter § 9.118(b) Board of Supervisors cap (99 contracts in $9.75M–$9.999M vs. 9 in $10.00M–$10.249M; $149.31M across 4 repeat-stacking vendors including RAMS's 3 consecutive IDs under single solicitation RFGA 7089 — caveated for multi-year cap scope, SF Health Commission oversight, and distinct-RFP scoping such as Felton's RFPs 7310/8667/8816); and (3) four sanctioned nonprofit payees verified via EIN/Vendor-ID/ZIP triangulation: LA paid The Apple Orchard $5.64M FY22–26 ($7.22M FY20–26; CA OAG Delinquent since 2008), Mothers-in-Action $624,500 across 44 txns DURING its 34-month IRS 501(c)(3) auto-revocation window (May 2023–Feb 2026; CA OAG Delinquent since 2005), and Grand Hope Park $1.65M FY22–27 ($2.30M FY20–27; CA OAG Delinquent since 2006), while SF OEWD paid GlobalSF $1.20M in FY20–July 2022 during its 2018 CA OAG delinquency — explicitly more than 3 years BEFORE its Nov. 15, 2025 IRS revocation. Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · Live DataSF, Checkbook L.A., CA OAG & IRS Registries (Non-Criminal Framing)",
+      "source_url": "https://data.sfgov.org/City-Management-and-Ethics/Vendor-Payments-Vouchers-/n9pm-xkyq",
+      "source_label": "DataSF OpenBook (n9pm-xkyq, cqi5-hm2d), Checkbook L.A. (pggv-e4fn), CA OAG & IRS"
+    },
+    {
+      "id": "fd-wave17-cms-q4xxx-surge-and-suppression-blindspot",
+      "module": "hidden_blindspots",
+      "kicker": "Wave 17 · Live CMS Medicare Part B APIs × NPPES × OIG LEIE (Zero Overlap)",
+      "stat_display": "$999.55M CA Q4xxx (+203%) · $1.13M/Bene · 99.89% Hidden",
+      "title": "California CY 2024 CMS Medicare Q4xxx Skin-Substitute Surge ($999.55M Visible, 6.66× Since CY22) & <11-Beneficiary Suppression Blindspot Across 10 Unreported NPIs ($149.94M)",
+      "summary": "Live CY 2022–2024 data.cms.gov Provider & Service API analysis (zero overlap with 163 existing NPIs; 0 criminal charges, 0 FCA settlements, 0 HHS OIG LEIE exclusions — strictly verifiable CMS statistical billing anomalies) found California's visible Q4xxx skin-substitute spending surged 6.66× from $150.11M (CY22) to $330.07M (CY23) to $999.55M (CY24, +202.83% YoY across 400 NPIs) — and exceeds $1.0B once CMS's <11-beneficiary suppression is included. Ten unreported clinicians collected $149.94M in CY24: (1) Fresno podiatrist Dr. Shawn Cazzell ($15.86M across 14 patients = $1.13M/bene, #2 in CA, 3,947.7× CA Podiatry median/bene, after $0 in CY23; published wound-care researcher) & partner Dr. Emmy Oji ($2.40M); (2) Beaumont PT Patrick Black ($22.90M CY23–24; $8.42M CY24 = 199.7× CA PT median); (3) Corona Del Mar dermatologists Dr. Catherine Lee & Dr. Mark Tran ($43.68M CY24 / $62.75M CY23–24); (4) two independent Corona physicians (distinct addresses, no corporate/clinical affiliation implied): Dr. Michael Sedrak ($17.85M / 84 patients, 99.4% Q4xxx) & Dr. Qais Ayouby ($22.18M); (5) Barstow/Helendale group internist Dr. Ravindra Gautam ($40.09M CY23–24; $22.74M CY24 with $4.56M [$4,556,307.41 / 20.04%] suppressed); and (6) the CMS <11-beneficiary suppression blindspot exemplified by Shafter PA Nathan Allen ($8.16M / 21 patients, 99.89% [$8,151,125.66] suppressed) & Elk Grove NP Milka Mbugua ($8.65M / 48 patients, 99.66% [$8,624,709.09] suppressed across 5 visible codes totaling $29,039.39). High utilization is NOT proof of unlawful billing; warrants clinical-documentation review.",
+      "ethics_tag": "Statistical Billing Anomaly Only · 0 Criminal Charges · 0 OIG LEIE Exclusions (CMS Live APIs)",
+      "source_url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider-and-service",
+      "source_label": "CMS Medicare Physician & Other Practitioners APIs (CY2022–2024), NPPES v2.1 & HHS OIG LEIE"
+    }
+  ],
+  "irs_2025_xml_diversions_and_loans": {
+    "aggregation_policy": "non_additive",
+    "aggregation_note": "Strictly non-additive: Form 990 Part VI Line 5 asset diversions, Schedule L Part II defaulted insider loan principal, Schedule L Part IV related-party business transactions, and GovernmentGrantsAmt are distinct legal/accounting measures and are never summed.",
+    "xml_batches_scanned": 16,
+    "total_xml_returns_scanned": 748906,
+    "ca_gov_grant_filings_scanned": 4255,
+    "organizations_profiled": 6,
+    "records": [
+      {
+        "id": "w17-irs-01",
+        "org_name": "THE FOUNDATION FOR SANTA BARBARA CITY COLLEGE",
+        "dba": "SBCC FOUNDATION",
+        "ein": "95-3234551",
+        "city": "SANTA BARBARA",
+        "tax_yr": "2023",
+        "object_id": "202521309349300542",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_05A.zip",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "skeptic_caveat": [
+          "Preserve the Foundation's sworn disclosure that the re-grant used funds from other charities (not general funds), involved individuals are no longer affiliated, and the Board demanded return and notified the CA AG."
+        ],
+        "exact_xml_fields": {
+          "GovernmentGrantsAmt": 1204373,
+          "CYTotalRevenueAmt": 9252804,
+          "CYTotalExpensesAmt": 8804651,
+          "NetAssetsOrFundBalancesEOYAmt": 91148006,
+          "MaterialDiversionOrMisuseInd": "1"
+        },
+        "headline_metric_usd": 850000,
+        "headline_metric_basis": "Unapproved, unreturned $850,000 grant to a noncharitable trust sworn under TY2023 Form 990 Part VI Line 5 / Schedule O and reported to the California Attorney General (re-grant of funds from other charities, not general funds; involved individuals no longer affiliated; separate from $1,204,373 GovernmentGrantsAmt and $1,084,846 in USASpending federal prime awards).",
+        "net_loss_usd": 850000,
+        "recovered_usd": 0,
+        "usaspending_sampled_usd": 1084846.0
+      },
+      {
+        "id": "w17-irs-02",
+        "org_name": "KAISER FOUNDATION HOSPITALS",
+        "dba": "Kaiser Permanente",
+        "ein": "94-1105628",
+        "city": "OAKLAND",
+        "tax_yr": "2024",
+        "object_id": "202523219349309952",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11C.zip",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "skeptic_caveat": [
+          "Scale context: $1.50M represents 0.004% of Kaiser Foundation Hospitals' $38.20B annual revenue, though it is a verified sworn Part VI Line 5 asset-theft disclosure referred to law enforcement."
+        ],
+        "exact_xml_fields": {
+          "GovernmentGrantsAmt": 298284438,
+          "CYTotalRevenueAmt": 38196336924,
+          "CYTotalExpensesAmt": 33780993362,
+          "NetAssetsOrFundBalancesEOYAmt": 52130153539,
+          "MaterialDiversionOrMisuseInd": "true"
+        },
+        "headline_metric_usd": 1500000,
+        "headline_metric_basis": "Combined gross asset thefts ($500,000 + $1,000,000 = $1,500,000; ~$45,000 reimbursed -> $1,455,000 net unrecovered) sworn under TY2024 Form 990 Part VI Line 5 / Schedule O and referred to law enforcement (0.004% of $38.20B total revenue; separate from $298,284,438 GovernmentGrantsAmt).",
+        "net_loss_usd": 1455000,
+        "recovered_usd": 45000,
+        "usaspending_sampled_usd": 672460931.82
+      },
+      {
+        "id": "w17-irs-03",
+        "org_name": "Western Center on Law & Poverty Inc",
+        "dba": "Western Center on Law & Poverty",
+        "ein": "95-2897721",
+        "city": "Los Angeles",
+        "tax_yr": "2024",
+        "object_id": "202523219349310302",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11C.zip",
+        "skeptic_verdict": "CONFIRMED_WITH_CAVEAT",
+        "skeptic_caveat": [
+          "CRITICAL SEVERITY/FRAMING CAVEAT: 99.998% ($563,351) was recovered leaving a net loss of just $11, and the perpetrator was an external business-email-compromise/impersonation actor rather than insider embezzlement. Any headline MUST prominently state the $11 net loss and external impersonation context."
+        ],
+        "exact_xml_fields": {
+          "GovernmentGrantsAmt": 2083517,
+          "CYTotalRevenueAmt": 6375786,
+          "CYTotalExpensesAmt": 6862908,
+          "NetAssetsOrFundBalancesEOYAmt": 4570676,
+          "MaterialDiversionOrMisuseInd": "1"
+        },
+        "headline_metric_usd": 563362,
+        "headline_metric_basis": "Gross $563,362 wire-transfer diversion from external business-email-compromise / fraudulent impersonation sworn under TY2024 Form 990 Part VI Line 5 / Schedule O; 99.998% ($563,351) was subsequently recovered ($230,317 in April 2025 + $333,034 in June 2025), leaving a net loss of just $11.",
+        "net_loss_usd": 11,
+        "recovered_usd": 563351,
+        "usaspending_sampled_usd": 0
+      },
+      {
+        "id": "w17-irs-04",
+        "org_name": "SOUTHERN CALIFORNIA UNIVERSITY OF HEALTH SCIENCES",
+        "dba": "SCU Health",
+        "ein": "95-0948050",
+        "city": "WHITTIER",
+        "tax_yr": "2023",
+        "object_id": "202501969349302070",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_07A.zip",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "skeptic_caveat": [
+          "Lawful governance disclosure, NOT a sworn Part VI Line 5 diversion or allegation of illegality: Form 990 explicitly reports BoardOrCommitteeApprovalInd=1 and WrittenAgreementInd=1. Note that BalanceDueAmt=0 alongside DefaultInd=1 indicates the defaulted loan was written off, forgiven, or otherwise resolved to zero balance (exact resolution mechanism not stated in Schedule L).",
+          "Timely context from live Google search: SCU announced on Dec. 10, 2026 that President John Scaringe will retire, with Tamara Rozhon named successor."
+        ],
+        "exact_xml_fields": {
+          "GovernmentGrantsAmt": 751011,
+          "CYTotalRevenueAmt": 55445253,
+          "CYTotalExpensesAmt": 52557329,
+          "NetAssetsOrFundBalancesEOYAmt": 45480659,
+          "MaterialDiversionOrMisuseInd": "0",
+          "ScheduleL_PartII_Loans": [
+            {
+              "person": "INTEGRATIVE PRACTITIONERS CORPORATION",
+              "relationship": "IPC IS 49% OWNED BY PRESIDENT JOHN SCARINGE",
+              "purpose": "ORGANIZATIONAL START-UP COSTS AND CASH FLOW SUPPORT FOR OPERATIONS",
+              "loan_to_org": "",
+              "loan_from_org": "X",
+              "original_principal": 2186302,
+              "balance_due": 0,
+              "default": "1",
+              "board_approved": "1",
+              "written_agreement": "1"
+            }
+          ]
+        },
+        "headline_metric_usd": 2186302,
+        "headline_metric_basis": "Lawful TY2023 Schedule L Part II disclosure of a $2,186,302 original-principal loan from the university to Integrative Practitioners Corporation (49% owned by retiring President John Scaringe), marked DefaultInd=1 and BalanceDueAmt=$0 alongside BoardOrCommitteeApprovalInd=1 and WrittenAgreementInd=1.",
+        "net_loss_usd": null,
+        "recovered_usd": null,
+        "usaspending_sampled_usd": 4302719.0
+      },
+      {
+        "id": "w17-irs-05",
+        "org_name": "UNICARE COMMUNITY HEALTH CENTER INC",
+        "dba": "Unicare Community Health Center",
+        "ein": "95-4746420",
+        "city": "ONTARIO",
+        "tax_yr": "2023",
+        "object_id": "202501349349310260",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_05A.zip",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "skeptic_caveat": [
+          "Lawful Schedule L Part IV disclosure, NOT an allegation of illegality, embezzlement, or excess benefit: All 5 lines report SharingOfRevenuesInd=0 and the organization discloses a written COI policy in Schedule O. The newsworthy governance risk is the scale ($3.75M in a single year across 5 C-suite-owned clinic-landlord, billing, and call-center entities) while the FQHC ended FY2024 with -$1.98M negative net assets."
+        ],
+        "exact_xml_fields": {
+          "GovernmentGrantsAmt": 2074678,
+          "CYTotalRevenueAmt": 41570505,
+          "CYTotalExpensesAmt": 46059645,
+          "NetAssetsOrFundBalancesEOYAmt": -1980995,
+          "MaterialDiversionOrMisuseInd": "0",
+          "ScheduleL_PartIV_TotalTransactionAmt": 3749640,
+          "ScheduleL_PartIV_Transactions": [
+            {
+              "person": "GAREGIN POGOSIAN EDUARD GYADUKYAN & AVETIK MACHKALYAN",
+              "relationship": "CFO, COO & CEO OF THE ORGANIZATION",
+              "amount": 747560,
+              "description": "THE ORGANIZATION HAS ENTERED INTO A LEASE AGREEMENT WITH 123 WEST EAST STREET, LLC FOR ONE CLINIC LOCATION.",
+              "revenue_sharing": "0"
+            },
+            {
+              "person": "AVETIK MACHKALYAN & EDUARD GYADUKYAN",
+              "relationship": "CEO AND COO OF THE ORGANIZATION",
+              "amount": 275200,
+              "description": "THE ORGANIZATION HAS ENTERED INTO A LEASE AGREEMENT WITH SILVER LAKE AEG CO. FOR ONE CLINIC LOCATION.",
+              "revenue_sharing": "0"
+            },
+            {
+              "person": "AVETIK MACHKALYAN & EDUARD GYADUKYAN",
+              "relationship": "CEO AND COO OF THE ORGANIZATION",
+              "amount": 288540,
+              "description": "THE ORGANIZATION HAS ENTERED INTO A LEASE AGREEMENT WITH SILVER LAKE CO. FOR VARIOUS CLINIC LOCATIONS.",
+              "revenue_sharing": "0"
+            },
+            {
+              "person": "AVETIK MACHKALYAN EDUARD GYADUKYAN GAREGIN POGOSIAN & KELLY VO",
+              "relationship": "CEO, COO, CFO AND VP OF THE ORGANIZATION",
+              "amount": 576426,
+              "description": "THE ORGANIZATION HAS ENTERED INTO A BILLING SERVICES AGREEMENT WITH AEG BILLING",
+              "revenue_sharing": "0"
+            },
+            {
+              "person": "SEE DETAIL",
+              "relationship": "CEO, COO, CFO, CIO, VP",
+              "amount": 1861914,
+              "description": "NAME OF INTERESTED PERSONS: AVETIK MACHKALYAN, EDUARD GYADUKYAN, GAREGIN POGOSIAN, ABE POLADYAN & KELLY VODESCRIPTION OF TRANSACTION:THE ORGANIZATION HAS ENTERED INTO AN AGREEMENT WITH CALL NOOR INC FOR CALL CENTER SERVICES.",
+              "revenue_sharing": "0"
+            }
+          ]
+        },
+        "headline_metric_usd": 3749640,
+        "headline_metric_basis": "Lawful TY2023 Schedule L Part IV disclosure of $3,749,640 in single-year payments across 5 C-suite-owned clinic-landlord, billing, and call-center entities ($1,861,914 Call Noor Inc. + $747,560 123 West East Street LLC + $576,426 AEG Billing + $288,540 Silver Lake Co. + $275,200 Silver Lake AEG Co.; SharingOfRevenuesInd=0 on all 5 lines) while the FQHC ended FY2024 with -$1,980,995 negative net assets.",
+        "net_loss_usd": null,
+        "recovered_usd": null,
+        "usaspending_sampled_usd": 13224717.0
+      },
+      {
+        "id": "w17-irs-06",
+        "org_name": "SALINAS REGIONAL SPORTS AUTHORITY",
+        "dba": "Salinas Regional Soccer Complex",
+        "ein": "80-0291222",
+        "city": "SALINAS",
+        "tax_yr": "2024",
+        "object_id": "202543209349300814",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11B.zip",
+        "skeptic_verdict": "CONFIRMED_WITH_CAVEAT",
+        "skeptic_caveat": [
+          "Lawful Schedule L Part IV governance disclosure, NOT proof of bid-rigging or excess benefit: Don Chapin Co. is a major local Salinas civil contractor, Director Don Chapin receives $0 board compensation, and Schedule O discloses a formal director-recusal and due-diligence COI policy."
+        ],
+        "exact_xml_fields": {
+          "GovernmentGrantsAmt": 2719583,
+          "CYTotalRevenueAmt": 4899009,
+          "CYTotalExpensesAmt": 1835168,
+          "NetAssetsOrFundBalancesEOYAmt": 14655093,
+          "MaterialDiversionOrMisuseInd": "0",
+          "ScheduleL_PartIV_TotalTransactionAmt": 7098588,
+          "ScheduleL_PartIV_Transactions": [
+            {
+              "person": "DON CHAPIN CO",
+              "relationship": "CONTROLLED ENTITY OF BOARD MEMBER",
+              "amount": 7098588,
+              "description": "FEE FOR SERVICE FOR CONSTRUCTION",
+              "revenue_sharing": "0"
+            }
+          ]
+        },
+        "headline_metric_usd": 7098588,
+        "headline_metric_basis": "Lawful TY2024 Schedule L Part IV disclosure of a $7,098,588 construction fee paid to Don Chapin Co. (controlled entity of unpaid board member Don Chapin; SharingOfRevenuesInd=0; formal director-recusal and due-diligence COI policy disclosed in Schedule O), equal to 261.0% of $2,719,583 GovernmentGrantsAmt.",
+        "net_loss_usd": null,
+        "recovered_usd": null,
+        "usaspending_sampled_usd": 0
+      }
+    ]
+  },
+  "fac_collusion_coi_and_questioned_costs": {
+    "aggregation_policy": "non_additive",
+    "aggregation_note": "Strictly non-additive: SEFA federal expenditures, Single Audit questioned costs (strictly deduplicated where findings share FAINs or multi-year housing loan portfolios), and USASpending obligations are never summed across measure types or overlapping fiscal years.",
+    "auditees_count": 6,
+    "fac_reports_count": 12,
+    "records": [
+      {
+        "id": "fac-w17-su-casa-community-housing-personal-expenses-collusion",
+        "auditee_name": "SU CASA COMMUNITY HOUSING",
+        "city": "Encinitas",
+        "ein": "330623580",
+        "uei": "TR1XJ7HMNBM5",
+        "auditor_firm": "Leaf & Cole, LLP",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "skeptic_caveat": [
+          "Exact dollar amount of personal expenses charged to the HUD project is not quantified in FAC findings_text; $2,082,397 is total FY2025 SEFA federal expenditures and must NOT be described as the amount diverted."
+        ],
+        "report_ids": [
+          "2025-12-GSAFAC-0000424937"
+        ],
+        "financial_metrics_non_additive": {
+          "fy2025_federal_expenditures_expended_usd": 2082397,
+          "exact_questioned_costs_usd": null,
+          "usaspending_prime_or_sub_grants_usd": 0
+        }
+      },
+      {
+        "id": "fac-w17-next-move-homeless-services-compliance-employee-coi",
+        "auditee_name": "NEXT MOVE HOMELESS SERVICES",
+        "city": "Sacramento",
+        "ein": "942172933",
+        "uei": "M2B2PU48QLP5",
+        "auditor_firm": "EIDE BAILLY LLP",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "skeptic_caveat": [
+          "Auditors noted management 'became aware of the matter and administratively mitigated the matter' and assigned $0 questioned costs to Finding 2025-002 itself ($24,980 questioned costs stem from missing master/sublease documentation in Finding 2025-001).",
+          "A July 22, 2026 SETA Governing Board draft agenda packet briefly referenced a separate/related lease conflict finding in board minutes, but zero press outlets have reported Next Move's Dec. 1, 2026 Single Audit."
+        ],
+        "report_ids": [
+          "2025-12-GSAFAC-0000435066"
+        ],
+        "financial_metrics_non_additive": {
+          "fy2025_federal_expenditures_expended_usd": 3510455,
+          "fy2025_coc_major_program_expenditures_usd": 2718214,
+          "fy2025_exact_questioned_costs_usd": 24980,
+          "usaspending_subawards_2022_2025_total_usd": 17818732.67
+        }
+      },
+      {
+        "id": "fac-w17-salvation-army-golden-state-3yr-tefap-questioned-costs",
+        "auditee_name": "The Salvation Army, Western Territory, Golden State Division",
+        "city": "San Francisco",
+        "ein": "941156347",
+        "uei": "LF19U9DKFQM6",
+        "auditor_firm": "Deloitte & Touche LLP",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "skeptic_caveat": [
+          "UEI LF19U9DKFQM6 (EIN 94-1156347) is shared across multiple Salvation Army Western Territory divisions; Golden State Division's federal exposure ($7.29M FY23, $10.01M FY24, $5.80M FY25) must remain strictly sourced to its division-specific FAC reports, never territory-wide USASpending totals.",
+          "Questioned costs reflect missing sub-ERA signed agreements and missing recipient EFA-7 self-declaration eligibility forms, not proven theft or diversion of USDA food."
+        ],
+        "report_ids": [
+          "2023-09-GSAFAC-0000413981",
+          "2024-09-GSAFAC-0000414628",
+          "2025-09-GSAFAC-0000421384"
+        ],
+        "financial_metrics_non_additive": {
+          "fy2023_federal_expenditures_expended_usd": 7289142,
+          "fy2024_federal_expenditures_expended_usd": 10005619,
+          "fy2025_federal_expenditures_expended_usd": 5801845,
+          "cumulative_3yr_tefap_eligibility_questioned_costs_usd": 4113343,
+          "fy2024_separate_pop_questioned_costs_usd": 43861,
+          "cumulative_3yr_all_questioned_costs_usd": 4157204
+        }
+      },
+      {
+        "id": "fac-w17-prime-healthcare-foundation-3m-procurement-questioned-costs",
+        "auditee_name": "PRIME HEALTHCARE FOUNDATION, INC.",
+        "city": "Ontario",
+        "ein": "208065139",
+        "uei": "D6P8H8489788",
+        "auditor_firm": "Ernst & Young LLP",
+        "skeptic_verdict": "CONFIRMED_WITH_CAVEAT",
+        "skeptic_caveat": [
+          "Geographic attribution caveat: While Prime Healthcare Foundation is headquartered in Ontario, CA and consolidates all 14 nonprofit hospitals onto its California Single Audit, two of the three questioned grants (FY24 2024-001 Georgia SLFRF $917,218 and FY24 2024-002 FIPSE P116Z230323 $981,704) funded its Riverdale, Georgia hospital subsidiary (Southern Regional, LLC).",
+          "Questioned costs represent entire procurement populations questioned due to missing written 2 CFR 200.318–327 procurement/COI policies (adopted Sept. 30, 2025) and advance-payment timing, not proven kickbacks or unperformed work."
+        ],
+        "report_ids": [
+          "2024-12-GSAFAC-0000375359",
+          "2025-12-GSAFAC-0000426972"
+        ],
+        "financial_metrics_non_additive": {
+          "fy2024_federal_expenditures_expended_usd": 8078988,
+          "fy2025_federal_expenditures_expended_usd": 3328922,
+          "strictly_non_overlapping_questioned_costs_usd": 3052922,
+          "non_overlapping_breakdown": "$917,218 (FY24 2024-001 ALN 21.027) + $981,704 (FY24 2024-002 ALN 84.116Z) + $1,154,000 (FY25 2025-001 ALN 93.493) = $3,052,922. Separate FY24 2024-003 ($153,169 on ALN 84.116Z P116Z230323) excluded from sum to prevent any overlap with 2024-002."
+        }
+      },
+      {
+        "id": "fac-w17-sdccd-218m-time-and-effort-questioned-costs",
+        "auditee_name": "SAN DIEGO COMMUNITY COLLEGE DISTRICT",
+        "city": "San Diego",
+        "ein": "952644299",
+        "uei": "FWU8SBRH58K6",
+        "auditor_firm": "EIDE BAILLY LLP",
+        "skeptic_verdict": "CONFIRMED_WITH_CAVEAT",
+        "skeptic_caveat": [
+          "Subsequent FY2025 Single Audit (2025-06-GSAFAC-0000398972, accepted Feb. 20, 2026) showed NO repeat of Finding 2024-002, indicating the district remediated the time-and-effort control weakness in FY2025.",
+          "Questioned costs reflect missing 2 CFR 200.430 time-and-effort documentation rather than proof that employees did not perform grant-funded work."
+        ],
+        "report_ids": [
+          "2024-06-GSAFAC-0000347821",
+          "2025-06-GSAFAC-0000398972"
+        ],
+        "financial_metrics_non_additive": {
+          "fy2024_federal_expenditures_expended_usd": 66490759,
+          "fy2025_federal_expenditures_expended_usd": 77098591,
+          "fy2024_exact_known_questioned_costs_usd": 2181317,
+          "usaspending_prime_grants_2022_2026_usd": 7976557.37,
+          "usaspending_sub_grants_2022_2026_usd": 314773.5
+        }
+      },
+      {
+        "id": "fac-w17-county-of-trinity-3yr-adverse-cdbg-home-questioned-costs",
+        "auditee_name": "County of Trinity",
+        "city": "Weaverville",
+        "ein": "946000544",
+        "uei": "WY2EGJM6FNK6",
+        "auditor_firm": "CliftonLarsonAllen LLP",
+        "skeptic_verdict": "CONFIRMED_WITH_CAVEAT",
+        "skeptic_caveat": [
+          "The FY2024 Adverse GAAP opinion applied specifically to a discretely presented component unit (Waterworks District No. 1), while primary County opinion units received unmodified opinions; this nuance must be preserved.",
+          "CDBG and HOME questioned costs represent outstanding multi-year housing loan balances lacking annual occupancy-monitoring documentation (not stolen cash) and are properly NOT summed across FY2023–FY2025."
+        ],
+        "report_ids": [
+          "2023-06-GSAFAC-0000352556",
+          "2024-06-GSAFAC-0000380502",
+          "2025-06-GSAFAC-0000409782"
+        ],
+        "financial_metrics_non_additive": {
+          "fy2023_federal_expenditures_expended_usd": 19046544,
+          "fy2024_federal_expenditures_expended_usd": 20222728,
+          "fy2025_federal_expenditures_expended_usd": 18857276,
+          "fy2023_known_questioned_costs_usd": 766688,
+          "fy2024_non_overlapping_known_questioned_costs_usd": 1766142,
+          "fy2025_known_questioned_costs_usd": 171748,
+          "non_additive_portfolio_note": "Because CDBG and HOME housing loan balances carry across fiscal years, annual questioned-cost figures ($766,688 FY23; $1,766,142 FY24; $171,748 FY25) are NEVER summed across years."
+        }
+      }
+    ]
+  },
+  "sf_la_checkbook_splitting_and_sanctions": {
+    "aggregation_policy": "non_additive",
+    "aggregation_note": "Strictly non-additive: SF Prop Q unbid PO totals ($6.26M), SF Charter § 9.118(b) stacked multi-year contract ceilings ($149.31M), and municipal payments to CA OAG delinquent or IRS-revoked nonprofits are distinct procurement/registry measures and are never summed.",
+    "discoveries_count": 6,
+    "sf_propq_splitting": {
+      "id": "w17-sf-propq-unbid-sub10k-po-splitting-rec-adm-puc-2022-2027",
+      "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "skeptic_caveat": [
+        "Administrative procurement red flag, not proof of criminal fraud: While SF Admin Code § 21.03(a) prohibits splitting orders to stay under the $10,000 Prop Q unbid threshold, public voucher data does not include line-item invoices to rule out whether some same-day POs covered distinct park facilities or fleet vehicles. Nevertheless, 146-to-0, 74-to-0, and 87-to-1 cliffs at $10,000 across 37–43 same-day multi-PO dates are overwhelming statistical proof of systematic threshold-hugging."
+      ],
+      "six_vendor_propq_po_count": 637,
+      "six_vendor_propq_total_usd": 6258862.84,
+      "rec_top3_propq_total_usd": 3063163.05,
+      "vendors": [
+        {
+          "department": "REC Recreation & Park Commsn",
+          "vendor": "ROMEO PACKING CO",
+          "propq_9k_9999_count": 149,
+          "propq_9k_9999_usd": 1483531.05,
+          "pos_9500_to_9999_99": 146,
+          "pos_10000_to_10500": 0,
+          "same_day_multi_po_dates": 37
+        },
+        {
+          "department": "REC Recreation & Park Commsn",
+          "vendor": "Habitat Potential",
+          "propq_9k_9999_count": 82,
+          "propq_9k_9999_usd": 806859.5,
+          "pos_9500_to_9999_99": 71,
+          "pos_10000_to_10500": 0,
+          "same_day_multi_po_dates": 12
+        },
+        {
+          "department": "REC Recreation & Park Commsn",
+          "vendor": "CLASSIC AMUSEMENT",
+          "propq_9k_9999_count": 79,
+          "propq_9k_9999_usd": 772772.5,
+          "pos_9500_to_9999_99": 74,
+          "pos_10000_to_10500": 0,
+          "same_day_multi_po_dates": 19
+        },
+        {
+          "department": "ADM GSA - City Administrator",
+          "vendor": "ROLLING STOCK INC",
+          "propq_9k_9999_count": 193,
+          "propq_9k_9999_usd": 1905156.43,
+          "pos_9500_to_9999_99": 174,
+          "pos_10000_to_10500": 2,
+          "same_day_multi_po_dates": 43
+        },
+        {
+          "department": "ADM GSA - City Administrator",
+          "vendor": "A D BRAKES",
+          "propq_9k_9999_count": 79,
+          "propq_9k_9999_usd": 769836.28,
+          "pos_9500_to_9999_99": 67,
+          "pos_10000_to_10500": 2,
+          "same_day_multi_po_dates": 18
+        },
+        {
+          "department": "PUC Public Utilities Commsn",
+          "vendor": "ABA Protection Inc",
+          "propq_9k_9999_count": 55,
+          "propq_9k_9999_usd": 520707.08,
+          "pos_9500_to_9999_99": 24,
+          "pos_10000_to_10500": 0,
+          "same_day_multi_po_dates": 5
+        }
+      ]
+    },
+    "sf_charter_9118b_cliff": {
+      "id": "w17-sf-charter-9118b-sub10m-contract-cliff-dph-hom-2022-2026",
+      "skeptic_verdict": "CONFIRMED_WITH_CAVEAT",
+      "skeptic_caveat": [
+        "Statutory scope caveat (verified via SF City Attorney Opinion on Charter § 9.118(b)): The $10M Board of Supervisors threshold applies to cumulative multi-year anticipated contract expenditures (or terms >10 years) and exempts construction contracts.",
+        "Oversight nuance (verified via Oct. 1, 2024 SF Health Commission Monthly Report): Staying under $10M bypasses Board of Supervisors legislative approval, NOT all oversight — DPH contracts still undergo SF Health Commission review.",
+        "Program-scoping caveat: Some stacked sub-$10M contracts reflect distinct programs and separate RFPs (e.g., Felton Institute's 3 contracts stem from 3 different RFPs: 7310, 8667, and 8816), whereas RAMS's 3 consecutive sub-$10M contracts under a single solicitation (RFGA 7089) and the 11.0-to-1 citywide cliff at $10M remain strong empirical evidence of threshold-hugging."
+      ],
+      "cliff_9750k_to_9999k": 99,
+      "cliff_10000k_to_10249k": 9,
+      "cliff_ratio": "11.00 to 1",
+      "contracts_9900k_to_9999k": 71,
+      "stacked_four_vendor_agreed_usd": 149307962.0,
+      "statutory_and_oversight_caveat": "Charter § 9.118(b) applies to cumulative multi-year anticipated contract expenditures >= $10M (or terms > 10 years, exempting construction). Staying below $10M bypasses Board of Supervisors legislative approval, though DPH contracts still undergo SF Health Commission review; some stacked contracts stem from distinct RFPs (e.g., Felton Institute RFPs 7310, 8667, 8816), whereas RAMS's 3 consecutive sub-$10M IDs under single solicitation RFGA 7089 ($29.70M) and the 11.00-to-1 citywide cliff reflect threshold-hugging."
+    },
+    "sanctioned_municipal_payees": [
+      {
+        "id": "w17-la-the-apple-orchard-delinquent-oag-564m-graffiti-2022-2026",
+        "entity_name": "The Apple Orchard (dba Pacific Graffiti Solutions)",
+        "ein": "42-1583301",
+        "ca_oag_reg": "CT0144488",
+        "city": "Los Angeles",
+        "fy2022_fy2026_usd": 5639572.32,
+        "fy2020_fy2026_usd": 7223581.25,
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "skeptic_caveat": [
+          "Statutory administrative compliance failure (Cal. Code Regs. tit. 11, § 312), not criminal fraud or evidence that graffiti-removal services were unperformed; Cause IQ confirms the nonprofit continued filing federal IRS Form 990s through TY2024."
+        ]
+      },
+      {
+        "id": "w17-la-mothers-in-action-dual-irs-revoked-oag-delinquent-2023-2026",
+        "entity_name": "Mothers-in-Action, Inc. (Checkbook L.A.: MOTHERS IN ACTION)",
+        "ein": "95-4688627",
+        "ca_oag_reg": "116835",
+        "city": "Los Angeles",
+        "paid_during_irs_revocation_window_usd": 624500.0,
+        "revocation_window_txns": 44,
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "skeptic_caveat": [
+          "Dual federal-state administrative compliance failure (IRC § 6033(j) auto-revocation + CA OAG § 312 delinquency), not proof of criminal misconduct; organization obtained prospective IRS reinstatement in March 2026 (EO BMF RULING=202603)."
+        ]
+      },
+      {
+        "id": "w17-la-grand-hope-park-delinquent-oag-trust-fund-165m-2022-2027",
+        "entity_name": "Grand Hope Park, Inc.",
+        "ein": "95-4484415",
+        "ca_oag_reg": "092143",
+        "city": "Los Angeles",
+        "fy2022_fy2027_usd": 1652346.3,
+        "fy2020_fy2027_usd": 2304305.7,
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "skeptic_caveat": [
+          "Statutory CA OAG registration delinquency (20+ years) despite City Clerk trust-fund disbursements under LAAC § 5.577; entity remains an active IRS 501(c)(3) filing Form 990s (FY2025 $533K revenue, $3.16M assets) and operating a public downtown park. No allegation of fraud."
+        ]
+      },
+      {
+        "id": "w17-sf-globalsf-dual-oag-delinquent-irs-revoked-oewd-120m-2020-2023",
+        "entity_name": "GlobalSF",
+        "ein": "82-2776545",
+        "ca_oag_reg": "CT0261527",
+        "city": "San Francisco",
+        "fy2020_fy2023_vouchers_usd": 1200698.39,
+        "fy2022_fy2023_vouchers_usd": 431901.03,
+        "temporal_caveat": "All $1,200,698.39 in SF OEWD payments occurred during GlobalSF's CA OAG delinquency (FY2020–July 2022), more than 3 years BEFORE its Nov. 15, 2025 IRS 501(c)(3) auto-revocation.",
+        "skeptic_verdict": "CONFIRMED_WITH_CAVEAT",
+        "skeptic_caveat": [
+          "CRITICAL TEMPORAL CAVEAT: All $1.20M in SF OEWD payments occurred during GlobalSF's CA OAG delinquency (FY2020–July 2022), MORE THAN 3 YEARS BEFORE its November 15, 2025 IRS 501(c)(3) auto-revocation. Copy must never imply San Francisco paid GlobalSF while IRS-revoked."
+        ]
+      }
+    ]
+  },
+  "cms_q4xxx_surge_and_suppression_blindspot": {
+    "aggregation_policy": "non_additive",
+    "aggregation_note": "Strictly non-additive statistical anomaly benchmarks: statewide visible Q4xxx totals ($999.55M CY2024) exclude <11-beneficiary suppressed rows and are never summed with individual provider two-year totals or non-Medicare datasets. Zero criminal charges and zero OIG LEIE exclusions.",
+    "defamation_guardrail": "STRICT STATISTICAL-ANOMALY FRAMING: None of the 10 individual California clinicians profiled in this dataset have been criminally charged, indicted, convicted, named in a False Claims Act settlement, or excluded on the HHS OIG LEIE as of December 25, 2026. High Medicare fee-for-service utilization and per-beneficiary payments are verifiable public-record statistical outliers in official CMS data and are NOT proof of criminal fraud or unlawful billing; they warrant clinical-documentation and medical-necessity audit review.",
+    "statewide_q4xxx_growth": {
+      "cy2022": {
+        "rows": 425,
+        "unique_npis": 312,
+        "visible_medicare_payment": 150114531.05
+      },
+      "cy2023": {
+        "rows": 488,
+        "unique_npis": 336,
+        "visible_medicare_payment": 330069870.99,
+        "yoy_growth_pct": 119.88
+      },
+      "cy2024": {
+        "rows": 596,
+        "unique_npis": 400,
+        "visible_medicare_payment": 999553060.71,
+        "yoy_growth_pct": 202.83
+      },
+      "two_year_growth_multiple_2022_to_2024": 6.66,
+      "note_on_understatement": "The $999.55M statewide CY 2024 sum captures ONLY public service-level rows with >= 11 beneficiaries per NPI-HCPCS pair. Because CMS suppresses rows with < 11 beneficiaries, actual California Q4xxx Medicare spending in CY 2024 exceeds $1.0B (as illustrated by Case 5 below, where two residential mid-level clinicians alone collected $16.81M in CY 2024 with $0.00 visible in the Q4xxx service file).",
+      "top_10_ca_q4xxx_codes_cy2024": [
+        {
+          "hcpcs_cd": "Q4205",
+          "desc": "Membrane graft or membrane wrap, per square centimeter",
+          "ca_cy24_pay": 235967306.04,
+          "ca_cy24_srvcs": 227833.0,
+          "ca_cy24_npis": 44
+        },
+        {
+          "hcpcs_cd": "Q4164",
+          "desc": "Helicoll, per square centimeter",
+          "ca_cy24_pay": 183805569.32,
+          "ca_cy24_srvcs": 149210.0,
+          "ca_cy24_npis": 26
+        },
+        {
+          "hcpcs_cd": "Q4271",
+          "desc": "Complete ft, per square centimeter",
+          "ca_cy24_pay": 171139593.03,
+          "ca_cy24_srvcs": 128909.0,
+          "ca_cy24_npis": 44
+        },
+        {
+          "hcpcs_cd": "Q4191",
+          "desc": "Restorigin, per square centimeter",
+          "ca_cy24_pay": 146139198.65,
+          "ca_cy24_srvcs": 124337.0,
+          "ca_cy24_npis": 51
+        },
+        {
+          "hcpcs_cd": "Q4238",
+          "desc": "Derm-maxx, per square centimeter",
+          "ca_cy24_pay": 49162192.52,
+          "ca_cy24_srvcs": 54671.0,
+          "ca_cy24_npis": 26
+        },
+        {
+          "hcpcs_cd": "Q4239",
+          "desc": "Amnio-maxx or amnio-maxx lite, per square centimeter",
+          "ca_cy24_pay": 35965784.74,
+          "ca_cy24_srvcs": 18894.0,
+          "ca_cy24_npis": 18
+        },
+        {
+          "hcpcs_cd": "Q4250",
+          "desc": "Amnioamp-mp, per square centimeter",
+          "ca_cy24_pay": 30070947.18,
+          "ca_cy24_srvcs": 17220.0,
+          "ca_cy24_npis": 10
+        },
+        {
+          "hcpcs_cd": "Q4290",
+          "desc": "Membrane wrap-hydro, per square centimeter",
+          "ca_cy24_pay": 29786239.46,
+          "ca_cy24_srvcs": 19377.0,
+          "ca_cy24_npis": 6
+        },
+        {
+          "hcpcs_cd": "Q4299",
+          "desc": "Amnicore pro+, per square centimeter",
+          "ca_cy24_pay": 22974077.25,
+          "ca_cy24_srvcs": 12221.0,
+          "ca_cy24_npis": 2
+        },
+        {
+          "hcpcs_cd": "Q4236",
+          "desc": "Carepatch, per square centimeter",
+          "ca_cy24_pay": 22096489.46,
+          "ca_cy24_srvcs": 35110.0,
+          "ca_cy24_npis": 7
+        }
+      ]
+    },
+    "unreported_npis_count": 10,
+    "combined_10_npi_cy2024_medicare_payment_usd": 149944657.22,
+    "oig_leie_excluded_count": 0,
+    "criminal_charges_count": 0,
+    "providers": [
+      {
+        "discovery_id": "w17-ca-fresno-podiatry-cazzell-1.13m-per-bene-2024",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "npi": "1629392568",
+        "provider_name": "SHAWN CAZZELL",
+        "credentials": "DPM",
+        "provider_type": "Podiatry",
+        "city": "Fresno",
+        "county": "Fresno",
+        "hhs_oig_leie_excluded": false,
+        "cy2024_total_medicare_payment": 15860351.64,
+        "cy2024_total_beneficiaries": 14,
+        "cy2024_payment_per_beneficiary": 1132882.26,
+        "cy2024_visible_q4xxx_payment": 10347497.38,
+        "cy2024_visible_all_hcpcs_payment": 10362794.9,
+        "cy2024_cms_suppressed_under_11_bene_payment": 5497556.74,
+        "cy2024_cms_suppressed_share_pct": 34.66,
+        "cy2024_visible_hcpcs_code_count": 3,
+        "cy2023_total_medicare_payment": 0.0
+      },
+      {
+        "discovery_id": "w17-ca-fresno-podiatry-cazzell-1.13m-per-bene-2024",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "npi": "1114281557",
+        "provider_name": "EMMY OJI",
+        "credentials": "DPM",
+        "provider_type": "Podiatry",
+        "city": "Fresno",
+        "county": "Fresno",
+        "hhs_oig_leie_excluded": false,
+        "cy2024_total_medicare_payment": 2398602.79,
+        "cy2024_total_beneficiaries": 484,
+        "cy2024_payment_per_beneficiary": 4955.79,
+        "cy2024_visible_q4xxx_payment": 1519979.34,
+        "cy2024_visible_all_hcpcs_payment": 1660760.58,
+        "cy2024_cms_suppressed_under_11_bene_payment": 737842.21,
+        "cy2024_cms_suppressed_share_pct": 30.76,
+        "cy2024_visible_hcpcs_code_count": 8,
+        "cy2023_total_medicare_payment": 821343.17
+      },
+      {
+        "discovery_id": "w17-ca-beaumont-pt-patrick-black-22.9m-amniotic-grafts-2023-2024",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "npi": "1326439159",
+        "provider_name": "PATRICK BLACK",
+        "credentials": "DPT",
+        "provider_type": "Physical Therapist in Private Practice",
+        "city": "Beaumont",
+        "county": "Riverside",
+        "hhs_oig_leie_excluded": false,
+        "cy2024_total_medicare_payment": 8423169.08,
+        "cy2024_total_beneficiaries": 53,
+        "cy2024_payment_per_beneficiary": 158927.72,
+        "cy2024_visible_q4xxx_payment": 5930521.51,
+        "cy2024_visible_all_hcpcs_payment": 5969817.63,
+        "cy2024_cms_suppressed_under_11_bene_payment": 2453351.45,
+        "cy2024_cms_suppressed_share_pct": 29.13,
+        "cy2024_visible_hcpcs_code_count": 5,
+        "cy2023_total_medicare_payment": 14479586.56
+      },
+      {
+        "discovery_id": "w17-ca-corona-del-mar-dermatology-duo-43.7m-q4xxx-2024",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "npi": "1992821797",
+        "provider_name": "CATHERINE LEE",
+        "credentials": "M.D.",
+        "provider_type": "Dermatology",
+        "city": "Corona Del Mar",
+        "county": "Orange",
+        "hhs_oig_leie_excluded": false,
+        "cy2024_total_medicare_payment": 27262566.29,
+        "cy2024_total_beneficiaries": 581,
+        "cy2024_payment_per_beneficiary": 46923.52,
+        "cy2024_visible_q4xxx_payment": 22457998.22,
+        "cy2024_visible_all_hcpcs_payment": 27237209.6,
+        "cy2024_cms_suppressed_under_11_bene_payment": 25356.69,
+        "cy2024_cms_suppressed_share_pct": 0.09,
+        "cy2024_visible_hcpcs_code_count": 8,
+        "cy2023_total_medicare_payment": 12611127.64
+      },
+      {
+        "discovery_id": "w17-ca-corona-del-mar-dermatology-duo-43.7m-q4xxx-2024",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "npi": "1205098696",
+        "provider_name": "MARK TRAN",
+        "credentials": "M.D.",
+        "provider_type": "Dermatology",
+        "city": "Corona Del Mar",
+        "county": "Orange",
+        "hhs_oig_leie_excluded": false,
+        "cy2024_total_medicare_payment": 16412752.97,
+        "cy2024_total_beneficiaries": 535,
+        "cy2024_payment_per_beneficiary": 30678.04,
+        "cy2024_visible_q4xxx_payment": 13085705.75,
+        "cy2024_visible_all_hcpcs_payment": 16165913.43,
+        "cy2024_cms_suppressed_under_11_bene_payment": 246839.54,
+        "cy2024_cms_suppressed_share_pct": 1.5,
+        "cy2024_visible_hcpcs_code_count": 8,
+        "cy2023_total_medicare_payment": 6465147.09
+      },
+      {
+        "discovery_id": "w17-ca-corona-two-physician-40m-q4xxx-hub-2024",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "npi": "1750464111",
+        "provider_name": "MICHAEL SEDRAK",
+        "credentials": "MD",
+        "provider_type": "General Surgery",
+        "city": "Corona",
+        "county": "Riverside",
+        "hhs_oig_leie_excluded": false,
+        "cy2024_total_medicare_payment": 17849288.54,
+        "cy2024_total_beneficiaries": 84,
+        "cy2024_payment_per_beneficiary": 212491.53,
+        "cy2024_visible_q4xxx_payment": 17734603.33,
+        "cy2024_visible_all_hcpcs_payment": 17828501.92,
+        "cy2024_cms_suppressed_under_11_bene_payment": 20786.62,
+        "cy2024_cms_suppressed_share_pct": 0.12,
+        "cy2024_visible_hcpcs_code_count": 8,
+        "cy2023_total_medicare_payment": 0.0
+      },
+      {
+        "discovery_id": "w17-ca-corona-two-physician-40m-q4xxx-hub-2024",
+        "skeptic_verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "npi": "1154884351",
+        "provider_name": "QAIS AYOUBY",
+        "credentials": "MD",
+        "provider_type": "Internal Medicine",
+        "city": "Corona",
+        "county": "Riverside",
+        "hhs_oig_leie_excluded": false,
+        "cy2024_total_medicare_payment": 22183004.55,
+        "cy2024_total_beneficiaries": 1693,
+        "cy2024_payment_per_beneficiary": 13102.78,
+        "cy2024_visible_q4xxx_payment": 17186526.28,
+        "cy2024_visible_all_hcpcs_payment": 18706842.26,
+        "cy2024_cms_suppressed_under_11_bene_payment": 3476162.29,
+        "cy2024_cms_suppressed_share_pct": 15.67,
+        "cy2024_visible_hcpcs_code_count": 8,
+        "cy2023_total_medicare_payment": 4610421.94
+      },
+      {
+        "discovery_id": "w17-ca-cms-suppression-blindspot-residential-pa-np-16.8m-2024",
+        "skeptic_verdict": "CONFIRMED_WITH_CAVEAT",
+        "npi": "1366746547",
+        "provider_name": "NATHAN ALLEN",
+        "credentials": "P.A.",
+        "provider_type": "Physician Assistant",
+        "city": "Shafter / Elk Grove",
+        "county": "Kern / Sacramento",
+        "hhs_oig_leie_excluded": false,
+        "cy2024_total_medicare_payment": 8160188.17,
+        "cy2024_total_beneficiaries": 21,
+        "cy2024_payment_per_beneficiary": 388580.39,
+        "cy2024_visible_q4xxx_payment": 0,
+        "cy2024_visible_all_hcpcs_payment": 9062.51,
+        "cy2024_cms_suppressed_under_11_bene_payment": 8151125.66,
+        "cy2024_cms_suppressed_share_pct": 99.89,
+        "cy2024_visible_hcpcs_code_count": 2,
+        "cy2023_total_medicare_payment": 934292.35
+      },
+      {
+        "discovery_id": "w17-ca-cms-suppression-blindspot-residential-pa-np-16.8m-2024",
+        "skeptic_verdict": "CONFIRMED_WITH_CAVEAT",
+        "npi": "1437705662",
+        "provider_name": "MILKA MBUGUA",
+        "credentials": null,
+        "provider_type": "Nurse Practitioner",
+        "city": "Shafter / Elk Grove",
+        "county": "Kern / Sacramento",
+        "hhs_oig_leie_excluded": false,
+        "cy2024_total_medicare_payment": 8653748.48,
+        "cy2024_total_beneficiaries": 48,
+        "cy2024_payment_per_beneficiary": 180286.43,
+        "cy2024_visible_q4xxx_payment": 0,
+        "cy2024_visible_all_hcpcs_payment": 29039.39,
+        "cy2024_cms_suppressed_under_11_bene_payment": 8624709.09,
+        "cy2024_cms_suppressed_share_pct": 99.66,
+        "cy2024_visible_hcpcs_code_count": 5,
+        "cy2023_total_medicare_payment": 5481558.39
+      },
+      {
+        "discovery_id": "w17-ca-barstow-internist-ravindra-gautam-40.1m-q4xxx-2023-2024",
+        "skeptic_verdict": "CONFIRMED_WITH_CAVEAT",
+        "npi": "1891791703",
+        "provider_name": "RAVINDRA GAUTAM",
+        "credentials": "M.D.",
+        "provider_type": "Internal Medicine",
+        "city": "Barstow",
+        "county": "San Bernardino",
+        "hhs_oig_leie_excluded": false,
+        "cy2024_total_medicare_payment": 22740984.71,
+        "cy2024_total_beneficiaries": 610,
+        "cy2024_payment_per_beneficiary": 37280.3,
+        "cy2024_visible_q4xxx_payment": 17003795.31,
+        "cy2024_visible_all_hcpcs_payment": 18184677.3,
+        "cy2024_cms_suppressed_under_11_bene_payment": 4556307.41,
+        "cy2024_cms_suppressed_share_pct": 20.04,
+        "cy2024_visible_hcpcs_code_count": 8,
+        "cy2023_total_medicare_payment": 17352547.73
+      }
+    ]
+  },
+  "methodology_and_ethics_disclaimer": "All 24 Wave 17 discoveries were independently re-verified against raw 2025 IRS TEOS XMLs, live GSA FAC findings_text.csv, live DataSF / Checkbook L.A. Socrata APIs, CA OAG Registry, IRS Auto-Revocation, and live data.cms.gov CY2022–CY2024 APIs + HHS OIG LEIE by breakthrough-skeptic-17. Strict non-additive discipline applies across all tracks and measure types. All 12 integrated Wave 17 cases are classified strictly as improper_payments or unverified_spending (0 confirmed_fraud). All 10 CMS Medicare clinicians have 0 criminal charges and 0 OIG LEIE exclusions and are framed strictly as statistical billing anomalies."
+}
