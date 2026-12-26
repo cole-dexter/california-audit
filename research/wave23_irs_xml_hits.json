@@ -1,0 +1,995 @@
+{
+  "metadata": {
+    "hunter": "irs-xml-miner-23",
+    "wave": 23,
+    "date": "2026-12-26",
+    "track": "Wave 23 Miner 2 \u2014 Untapped 2024, 2025 & 2026 IRS Form 990 TEOS Bulk XML Archives (Part-X-Verified Unwritten/Insolvent Insider Loans & Extreme Related-Party Self-Dealing)",
+    "corpus_scanned": "Fourteen completely untapped IRS TEOS Form 990 XML bulk archives (2024_TEOS_XML_04A.zip, 2024_TEOS_XML_06A.zip, 2024_TEOS_XML_07A.zip, 2024_TEOS_XML_09A.zip, 2024_TEOS_XML_10A.zip, 2025_TEOS_XML_09A.zip, 2025_TEOS_XML_11D.zip, 2026_TEOS_XML_04A.zip, 2026_TEOS_XML_06A.zip, 2026_TEOS_XML_07A.zip, 2026_TEOS_XML_08A.zip, 2026_TEOS_XML_09A.zip, 2026_TEOS_XML_10A.zip, 2026_TEOS_XML_11B.zip): 627,657 total XML returns and 6,633 California government-funded 501(c)(3)/501(c)(4) Form 990 filings scanned with 0 EIN/name overlap against src/data/audit-dataset.json (366 cases, 417 entities) and all prior research/wave*.json files.",
+    "wave22_skeptic_rule_enforcement": "MANDATORY Part X Balance-Sheet Direction Verification enforced programmatically across all 627,657 returns: every Schedule L Part II loan FROM an organization to an insider was accepted ONLY when raw XML Form 990 Part X Line 5 (ReceivablesFromOfficersEtcGrp) confirmed a non-zero asset receivable matching the Schedule L balance due (and cross-checked against Part X Line 22 LoansFromOfficersDirectorsGrp to eliminate all checkbox-inversion false positives).",
+    "batches_scanned": [
+      {
+        "zip_name": "2024_TEOS_XML_04A.zip",
+        "total_xml": 59487,
+        "ca_gov_990": 719
+      },
+      {
+        "zip_name": "2024_TEOS_XML_06A.zip",
+        "total_xml": 29408,
+        "ca_gov_990": 297
+      },
+      {
+        "zip_name": "2024_TEOS_XML_07A.zip",
+        "total_xml": 50144,
+        "ca_gov_990": 556
+      },
+      {
+        "zip_name": "2024_TEOS_XML_09A.zip",
+        "total_xml": 44108,
+        "ca_gov_990": 428
+      },
+      {
+        "zip_name": "2024_TEOS_XML_10A.zip",
+        "total_xml": 43392,
+        "ca_gov_990": 493
+      },
+      {
+        "zip_name": "2025_TEOS_XML_09A.zip",
+        "total_xml": 45643,
+        "ca_gov_990": 395
+      },
+      {
+        "zip_name": "2025_TEOS_XML_11D.zip",
+        "total_xml": 53800,
+        "ca_gov_990": 576
+      },
+      {
+        "zip_name": "2026_TEOS_XML_04A.zip",
+        "total_xml": 47627,
+        "ca_gov_990": 617
+      },
+      {
+        "zip_name": "2026_TEOS_XML_06A.zip",
+        "total_xml": 38244,
+        "ca_gov_990": 358
+      },
+      {
+        "zip_name": "2026_TEOS_XML_07A.zip",
+        "total_xml": 32240,
+        "ca_gov_990": 336
+      },
+      {
+        "zip_name": "2026_TEOS_XML_08A.zip",
+        "total_xml": 50349,
+        "ca_gov_990": 503
+      },
+      {
+        "zip_name": "2026_TEOS_XML_09A.zip",
+        "total_xml": 36118,
+        "ca_gov_990": 300
+      },
+      {
+        "zip_name": "2026_TEOS_XML_10A.zip",
+        "total_xml": 43662,
+        "ca_gov_990": 419
+      },
+      {
+        "zip_name": "2026_TEOS_XML_11B.zip",
+        "total_xml": 53435,
+        "ca_gov_990": 636
+      }
+    ],
+    "rejected_candidates": [
+      "Belvedere Nursery School (94-1258914, Belvedere, 2025_TEOS_XML_11D.zip): excluded because Part VI Line 5 (MaterialDiversionOrMisuseInd) was checked true with no Schedule O Line 5 narrative.",
+      "The Kingdom Center (27-2142998, Oxnard, 2026_TEOS_XML_11B.zip): excluded because Part VI Line 5 was checked true with no Schedule O Line 5 narrative.",
+      "National Indian Justice Center (68-0004000, Santa Rosa, 2025_TEOS_XML_11D.zip): excluded because Part VI Line 5 Schedule O narrative explicitly states assets were transferred out solely as part of an orderly corporate dissolution, not fraud or misuse.",
+      "The Myalgic Encephalomyelitis Action Network (47-4011296, Santa Monica, 2026_TEOS_XML_08A.zip): excluded as de minimis ($15,870 external fraudulent credit card use largely refunded by bank).",
+      "Major hospitals and universities with standard written, board-approved housing/relocation or split-dollar insurance loans (Stanford University, Stanford Health Care, Lucile Packard Children's Hospital, Scripps Health, PIH Health Whittier, Adventist Health System West, Fresno Community Hospital, North East Medical Services, Pepperdine University, Loyola Marymount University, Art Center College of Design, YMCA of San Diego County): excluded as routine large-institution executive benefit/housing programs rather than governance anomalies."
+    ],
+    "summary": "Programmatic bulk mining of 627,657 XML returns across 14 completely untapped 2024-2026 IRS TEOS archives (6,633 CA government-funded 501(c)(3)/501(c)(4) Form 990s) surfaced 6 provable, 100% raw-XML-verified, Part-X-reconciled, previously unreported California nonprofit governance/financial anomalies (all verified zero_prior_press_coverage=true and 0 EIN/name overlap with audit-dataset.json and all prior research waves): (1) Community Health Centers of America ($1,130,000 TY25 / $1,213,875 TY24 related-party clinic leases & legal fees + $185,470 Part-X-verified insider receivable + $6.02M insider debt at an HRSA FQHC lacking whistleblower & document-retention policies); (2) Mountain Valley Child and Family Services Inc. ($1,033,406 across 12 Schedule L Part IV transactions\u2014$594,442 payroll to 8 CEO/CFO relatives + $438,964 CFO-partnership facility rent\u2014under a 4-person board at a 72.4%-gov-funded youth provider); (3) DebtWave Credit Counseling Inc. ($547,425\u201418.95% of revenue\u2014paid to Board Chairman's firm Triple Three Inc. for IT consulting during a -$562,526 deficit and 89.8% net-asset collapse); (4) San Diego Made (Part-X-verified UNWRITTEN loan FROM charity to officer-owned San Diego Made LLC growing from $204,624 to $260,833 = 72.3% of net assets without audited financials); (5) Golden State Recuperative Care Inc. (Part-X-verified $249,784 loan receivable FROM a 99.999%-gov-funded, chronically insolvent -$589,954 net-asset charity TO CEO/Chair Ephrem Tilahun under a 3-person board misreporting paid officers as independent); and (6) Crestmont Loft (Part-X-verified UNWRITTEN $51,645 loan FROM a 91.7%-gov-funded care home TO Officer Christie O'Neal sitting unchanged for 3+ years alongside $82,000 in TY24 rent/auto payments, no audit, no whistleblower policy, and no board review of Form 990).",
+    "non_additive_policy": "Strictly non-additive: never sums unlike measures across filings or categories. Each headline_metric_usd represents a single-filing primary-record figure directly verified from raw IRS Form 990 XML."
+  },
+  "discoveries": [
+    {
+      "id": "w23-irs-01",
+      "category": "related_party_self_dealing",
+      "ein": "82-1948361",
+      "org_name": "Community Health Centers of America",
+      "city": "Salida",
+      "state": "CA",
+      "domain": "Healthcare & Clinics (FQHC)",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2025",
+      "tax_period_begin": "2025-01-01",
+      "tax_period_end": "2025-12-31",
+      "return_ts": "2026-11-15T10:27:22-06:00",
+      "irs_provenance": {
+        "object_id": "202643199349301254",
+        "xml_filename": "202643199349301254_public.xml",
+        "zip_filename": "2026_TEOS_XML_11B.zip",
+        "zip_member": "202643199349301254_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11B.zip",
+        "prior_year_amended_xml": {
+          "tax_yr": "2024",
+          "object_id": "202643219349303034",
+          "xml_filename": "202643219349303034_public.xml",
+          "zip_filename": "2026_TEOS_XML_11B.zip"
+        },
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/821948361"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 347771,
+        "CYTotalRevenueAmt": 52029269,
+        "CYTotalExpensesAmt": 41567703,
+        "OperatingSurplusOrDeficitAmt": 10461566,
+        "NetAssetsOrFundBalancesEOYAmt": 24741023,
+        "TotalAssetsEOYAmt": 63428128,
+        "TotalLiabilitiesEOYAmt": 38687105,
+        "VotingMembersGoverningBodyCnt": 9,
+        "VotingMembersIndependentCnt": 9,
+        "FamilyOrBusinessRlnInd": "1",
+        "ConflictOfInterestPolicyInd": "1",
+        "WhistleblowerPolicyInd": "0",
+        "DocumentRetentionPolicyInd": "0",
+        "FSAuditedInd": "1",
+        "PartX_BalanceSheet_Verification": {
+          "Line5_ReceivablesFromOfficersEtc_BOY": 0,
+          "Line5_ReceivablesFromOfficersEtc_EOY": 185470,
+          "Line7_OtherNotesLoansReceivable_EOY": 0,
+          "Line22_LoansFromOfficersDirectors_BOY": 5141842,
+          "Line22_LoansFromOfficersDirectors_EOY": 6018876,
+          "direction_verification": "CONFIRMED_TWO_WAY: Part X Line 5 ($185,470 EOY asset receivable) matches Schedule L Part II LoanFromOrganizationInd ('X') for RAN Health Services ($185,470), while Part X Line 22 ($6,018,876 EOY liability) matches Schedule L Part II LoanToOrganizationInd ('X') for RAN Health Services ($6,018,876)."
+        },
+        "ScheduleL_PartIV_Transactions_TY2025": [
+          {
+            "interested_party": "RAN HEALTH SERVICES",
+            "relationship": "OWNED BY THE SPOUSE AND MEMBER OF CHCA'S MANAGEMENT TEAM",
+            "amount_usd": 771000,
+            "description": "MULTIPLE LEASE AGREEMENTS FOR CLINIC OFFICE LOCATIONS."
+          },
+          {
+            "interested_party": "DR ANITHA CHANNABASAVAIAH",
+            "relationship": "PROPERTIES ARE OWNED BY THE SPOUSE OF A MEMBER OF CHCA'S MANAGEMENT TEAM.",
+            "amount_usd": 227000,
+            "description": "LEASE AGREEMENTS FOR CLINIC OPERATIONS."
+          },
+          {
+            "interested_party": "CHANNAVEERAPPA & PHIPPS",
+            "relationship": "OWNED BY MEMBER OF CHCA'S MANAGEMENT TEAM.",
+            "amount_usd": 132000,
+            "description": "LEGAL SERVICES."
+          }
+        ],
+        "ScheduleL_PartIV_Total_TY2025": 1130000,
+        "ScheduleL_PartIV_Total_TY2024_Amended": 1213875,
+        "ScheduleL_PartII_Loans_TY2025": [
+          {
+            "interested_party": "RAN HEALTH SERVICES",
+            "relationship": "OWNED BY THE SPOUSE AND MEMBER OF CHCA'S MANAGEMENT TEAM",
+            "direction": "LoanFromOrganization (Part X Line 5 verified: $185,470 EOY)",
+            "purpose": "ACCOUNTS RECEIVABLE",
+            "original_principal_usd": 185470,
+            "balance_due_usd": 185470,
+            "written_agreement": true,
+            "board_approved": true,
+            "in_default": false
+          },
+          {
+            "interested_party": "RAN HEALTH SERVICES",
+            "relationship": "OWNED BY THE SPOUSE AND MEMBER OF CHCA'S MANAGEMENT TEAM",
+            "direction": "LoanToOrganization (Part X Line 22 verified: $6,018,876 EOY)",
+            "purpose": "OPERATIONAL LOAN",
+            "original_principal_usd": 6296029,
+            "balance_due_usd": 6018876,
+            "written_agreement": true,
+            "board_approved": true,
+            "in_default": false
+          }
+        ]
+      },
+      "headline_metric_usd": 1130000,
+      "headline_metric_basis": "Sworn TY 2025 Form 990 Schedule L Part IV total of $1,130,000 paid to three management-team and spouse-owned entities (RAN Health Services $771,000 clinic leases; Dr. Anitha Channabasavaiah $227,000 clinic leases; Channaveerappa & Phipps $132,000 legal services) following $1,213,875 in amended TY 2024 related-party payments (which also included $151,000 HQ rent to Bhoomi Investments Inc. and $179,875 employment to Vinay Channaveerappa), alongside a Part-X-verified $185,470 receivable from RAN Health Services (Line 5) and $6,018,876 operational loan from RAN Health Services (Line 22), at a rapidly scaling $52.03M Central Valley HRSA FQHC lacking both a whistleblower policy and a document retention policy.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 2",
+          "text": "OFFICERS NARESH CHANNAVEERAPPA AND VINAY CHANNAVEERAPPA HAVE A FAMILY RELATIONSHIP."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 12C",
+          "text": "THE POLICY APPLIES TO DIRECTORS, TRUSTEES, OFFICERS, AND COMMITTEE MEMBERS WITH DELEGATED BOARD AUTHORITY. POTENTIAL CONFLICTS ARE DISCLOSED TO AND REVIEWED BY A BOARD-APPOINTED CONFLICT OF INTEREST SUBCOMMITTEE, WHICH DETERMINES WHETHER A CONFLICT EXISTS AND WHETHER ANY WAIVER IS APPROPRIATE. INDIVIDUALS WITH A CONFLICT MUST DISCLOSE ALL MATERIAL FACTS, ABSTAIN FROM VOTING, AND MAY NOT PARTICIPATE IN DELIBERATIONS OR DECISIONS REGARDING THE MATTER, OTHER THAN PROVIDING RELEVANT INFORMATION. CONFLICTED TRANSACTIONS MAY PROCEED ONLY IF THE SUBCOMMITTEE DETERMINES THEY ARE FAIR, REASONABLE, AND IN THE BEST INTERESTS OF THE ORGANIZATION."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 15",
+          "text": "THE BOARD OF DIRECTORS' REVIEWS AND APPROVES PAY. THE BUDGET IS PREPARED ANNUALLY FOR HRSA, AND IT INCLUDES SALARIES AND BONUS STRUCTURE. BEFORE THE BUDGET IS SUBMITTED TO HRSA, THE BOARD OF DIRECTORS AND FINANCE COMMITTEE REVIEWS THE BUDGET WHICH INCLUDES THE SALARIES INDIVIDUALLY OF ALL THE EXECUTIVES."
+        }
+      ],
+      "oag_and_irs_status": {
+        "irs_auto_revocation": "Not revoked (active 501(c)(3), ruling date 2017-09-01, deductibility code 1, NTEE E21)",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "tax_prd": 202412,
+            "total_revenue": 41948084,
+            "total_expenses": 29491301,
+            "net_assets_eoy": 17695151,
+            "total_assets_eoy": 43629594
+          },
+          {
+            "tax_yr": 2023,
+            "tax_prd": 202312,
+            "total_revenue": 21979976,
+            "total_expenses": 15641728,
+            "net_assets_eoy": 5256470,
+            "total_assets_eoy": 25677404
+          },
+          {
+            "tax_yr": 2022,
+            "tax_prd": 202212,
+            "total_revenue": 6184363,
+            "total_expenses": 4696327,
+            "net_assets_eoy": 50388,
+            "total_assets_eoy": 3333152
+          },
+          {
+            "tax_yr": 2021,
+            "tax_prd": 202112,
+            "total_revenue": 2841901,
+            "total_expenses": 4337859,
+            "net_assets_eoy": -1712785,
+            "total_assets_eoy": 1382171
+          },
+          {
+            "tax_yr": 2020,
+            "tax_prd": 202012,
+            "total_revenue": 774574,
+            "total_expenses": 1156629,
+            "net_assets_eoy": 499266,
+            "total_assets_eoy": 712120
+          }
+        ]
+      },
+      "usaspending_verification": {
+        "direct_federal_grants_confirmed": true,
+        "total_shown_usd": 800990.0,
+        "awarding_agency": "Department of Health and Human Services (HRSA)",
+        "sample_award_ids": [
+          "L2C42323 ($565,500)",
+          "H8G48854 ($98,928)",
+          "H8L50666 ($11,562)"
+        ]
+      },
+      "novelty_verification": {
+        "audit_dataset_overlap": false,
+        "prior_wave_research_overlap": false,
+        "zero_prior_press_coverage": true,
+        "search_queries_checked": [
+          "\"Community Health Centers of America\" \"RAN Health Services\" OR \"Channabasavaiah\" OR \"Bhoomi Investments\" OR audit OR fraud OR investigation"
+        ]
+      },
+      "defamation_safety_note": "Strictly factual reporting of sworn Form 990 Schedule L, Part VI, Part X, and Schedule O disclosures. Disclose transparently that CHCA operates with strong surpluses ($10.46M in TY 2025; $24.74M net assets), reports a 9/9 independent board, audited financial statements, and a written conflict-of-interest policy reviewed by a board COI subcommittee, and that the $6.02M RAN Health Services loan is capital lent TO the clinic. Make no allegation of above-market rent or unlawful self-dealing; frame strictly as extensive multi-entity related-party lease, legal, and financing concentration ($1.13M TY25 / $1.21M TY24; $6.02M insider debt; $185K insider receivable) at a federally funded FQHC lacking whistleblower and document-retention policies."
+    },
+    {
+      "id": "w23-irs-02",
+      "category": "related_party_self_dealing",
+      "ein": "94-2742653",
+      "org_name": "Mountain Valley Child and Family Services Inc.",
+      "city": "Nevada City",
+      "state": "CA",
+      "domain": "Child Welfare & Behavioral Health",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2022",
+      "tax_period_begin": "2022-07-01",
+      "tax_period_end": "2023-06-30",
+      "return_ts": "2024-04-03T11:02:21-07:00",
+      "irs_provenance": {
+        "object_id": "202420949349301027",
+        "xml_filename": "202420949349301027_public.xml",
+        "zip_filename": "2024_TEOS_XML_04A.zip",
+        "zip_member": "2024_TEOS_XML_04A/202420949349301027_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2024/2024_TEOS_XML_04A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/942742653"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 8944131,
+        "GovernmentGrantsPctOfRevenue": 72.42,
+        "CYTotalRevenueAmt": 12351191,
+        "CYTotalExpensesAmt": 11093629,
+        "OperatingSurplusOrDeficitAmt": 1257562,
+        "NetAssetsOrFundBalancesEOYAmt": 3844285,
+        "TotalAssetsEOYAmt": 5020818,
+        "TotalLiabilitiesEOYAmt": 1176533,
+        "VotingMembersGoverningBodyCnt": 4,
+        "VotingMembersIndependentCnt": 4,
+        "FamilyOrBusinessRlnInd": "true",
+        "ConflictOfInterestPolicyInd": "true",
+        "WhistleblowerPolicyInd": "true",
+        "DocumentRetentionPolicyInd": "true",
+        "FSAuditedInd": "true",
+        "FederalGrantAuditRequiredInd": "true",
+        "FederalGrantAuditPerformedInd": "true",
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "interested_party": "EZRA PROPERTIES",
+            "relationship": "PTNSHIP OF CFO (RICHARD MILHOUS)",
+            "amount_usd": 382021,
+            "description": "RENTAL OF FACILITIES"
+          },
+          {
+            "interested_party": "ALAN PETRIE",
+            "relationship": "BROTHER OF CEO (DAN PETRIE)",
+            "amount_usd": 126376,
+            "description": "COMP PAID TO FAMILY MEMB"
+          },
+          {
+            "interested_party": "BRIAN MILHOUS",
+            "relationship": "CHILD OF CFO",
+            "amount_usd": 115256,
+            "description": "COMP PAID TO FAMILY MEMB"
+          },
+          {
+            "interested_party": "JANET MILHOUS",
+            "relationship": "MOTHER IL OF CEO",
+            "amount_usd": 96607,
+            "description": "COMP PAID TO FAMILY MEMB"
+          },
+          {
+            "interested_party": "TERSEA MILHOUS PETRIE",
+            "relationship": "SPOUSE OF CEO",
+            "amount_usd": 74838,
+            "description": "COMP PAID TO FAMILY MEMB"
+          },
+          {
+            "interested_party": "TAWNY COVERT",
+            "relationship": "GRANDCHLD OF CFO",
+            "amount_usd": 60740,
+            "description": "COMP PAID TO FAMILY MEMB"
+          },
+          {
+            "interested_party": "AUSTIN PETRIE",
+            "relationship": "SON OF CEO",
+            "amount_usd": 53364,
+            "description": "COMP PAID TO FAMILY MEMB"
+          },
+          {
+            "interested_party": "FRANK MILHOUS",
+            "relationship": "BROTHER OF CFO",
+            "amount_usd": 38350,
+            "description": "COMP PAID TO FAMILY MEMB"
+          },
+          {
+            "interested_party": "ASHLEY PETRIE",
+            "relationship": "CHILD OF CEO",
+            "amount_usd": 28911,
+            "description": "COMP PAID TO FAMILY MEMB"
+          },
+          {
+            "interested_party": "RICHARD MILHOUS",
+            "relationship": "CFO",
+            "amount_usd": 25031,
+            "description": "RENTAL OF FACILITIES"
+          },
+          {
+            "interested_party": "EZRA PROPERTIES",
+            "relationship": "PTNSHIP OF CFO",
+            "amount_usd": 19096,
+            "description": "PURCHASES OF SUPPLIES"
+          },
+          {
+            "interested_party": "MILHOUS PROPERTIES",
+            "relationship": "PTNSHIP OF CFO",
+            "amount_usd": 12816,
+            "description": "RENTAL OF FACILITIES"
+          }
+        ],
+        "ScheduleL_PartIV_Total": 1033406,
+        "FamilyPayrollSubtotal": 594442,
+        "InsiderFacilityRentAndSuppliesSubtotal": 438964
+      },
+      "headline_metric_usd": 1033406,
+      "headline_metric_basis": "Sworn TY 2022 (FYE 2023-06-30) Form 990 Schedule L Part IV total of $1,033,406 across 12 related-party transactions ($594,442 in payroll to 8 relatives of CEO Dan Petrie and CFO Richard Milhous\u2014who are son-in-law and father-in-law\u2014plus $438,964 in facility rentals and supplies to CFO Richard Milhous and his partnerships Ezra Properties and Milhous Properties) at a 72.4%-government-funded ($8,944,131 GovGrants) Nevada City youth residential provider overseen by a 4-member voting board, which subsequently recorded operating deficits in FY2024 (-$154,674) and FY2025 (-$550,000 est. per ProPublica summary).",
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Section B, Line 11b",
+          "text": "No review was or will be conducted."
+        },
+        {
+          "ref": "Form 990, Part VI, Section C, Line 19",
+          "text": "No documents available to the public."
+        },
+        {
+          "ref": "FORM 990",
+          "text": "FORM 990 1 PART VI, SECTION A 1 LINE 2:THE CHIEF FINANCIAL OFFICER IS THE FATHER-IN-LAW OF THE CHIEF EXECUTIVEOFFICER.FORM 990, PART VI/ SECTION B, LINE 11B:THE FORM 990 IS PREPARED BY AN OUTSIDE CERTIFIED PUBLIC ACCOUNTANT. THEMEMBERS OF THE BOARD REVIEW FORM 990 PRIOR TO FILING.FORM 990, PART VI/ SECTION B, LINE 12C:THE ORGANIZATION HAS BOARD MEMBERS ANNUALLY REVIEW POLICY AND SIGNACKNOWLEDGEMENT THAT THEY ARE IN COMPLIANCE WITH POLICYFORM 990, PART VI, SECTION B, LINE 15A:THE BOARD OF DIRECTORS APPROVES THE CEO'S COMPENSATION AFTER REVIEWINGINFORMATION FROM SIMILAR ORGANIZATIONS.FORM 990, PART VI, SECTION C, LINE 19:GOVERNING DOCUMENTS AND FINANCIAL STATEMENTS ARE AVAILABLE AT THEORGANIZATION'S MAIN OFFICE UPON REQUEST.FORM 990, PART XI, LINE 2C;THE ORGANIZATION'S PROCEDURE FOR THE BOARD ASSUMING RESPONSIBILITY FOROVERSIGHT OF THE AUDIT OF ITS FINANCIAL STATEMENTS AND SELECTION OF ANINDEPENDENT ACCOUNTANT HAS NOT CHANGED FROM THE PRIOR YEAR."
+        }
+      ],
+      "oag_and_irs_status": {
+        "irs_auto_revocation": "Not revoked (active 501(c)(3), ruling date 1982-09-01, deductibility code 1, NTEE P700)",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "tax_prd": 202406,
+            "total_revenue": 11242378,
+            "total_expenses": 11397052,
+            "net_assets_eoy": 3689611,
+            "total_assets_eoy": 4529211
+          },
+          {
+            "tax_yr": 2023,
+            "tax_prd": 202306,
+            "total_revenue": 12351191,
+            "total_expenses": 11093629,
+            "net_assets_eoy": 3844285,
+            "total_assets_eoy": 5020818
+          },
+          {
+            "tax_yr": 2022,
+            "tax_prd": 202206,
+            "total_revenue": 8666506,
+            "total_expenses": 9739250,
+            "net_assets_eoy": 2586723,
+            "total_assets_eoy": 3782336
+          },
+          {
+            "tax_yr": 2021,
+            "tax_prd": 202106,
+            "total_revenue": 11735727,
+            "total_expenses": 11835317,
+            "net_assets_eoy": 3659467,
+            "total_assets_eoy": 4936971
+          },
+          {
+            "tax_yr": 2020,
+            "tax_prd": 202006,
+            "total_revenue": 12369984,
+            "total_expenses": 13083659,
+            "net_assets_eoy": 3759057,
+            "total_assets_eoy": 6579964
+          }
+        ]
+      },
+      "usaspending_verification": {
+        "direct_federal_grants_confirmed": false,
+        "note": "Funded primarily via California county/state pass-through child-welfare and special-education residential contracts (e.g., Placer County mental health group home agreements) totaling $8,944,131 in GovernmentGrantsAmt on Form 990."
+      },
+      "novelty_verification": {
+        "audit_dataset_overlap": false,
+        "prior_wave_research_overlap": false,
+        "zero_prior_press_coverage": true,
+        "search_queries_checked": [
+          "\"Mountain Valley Child and Family Services\" \"Milhous\" OR \"Petrie\" OR fraud OR audit OR nepotism OR investigation"
+        ]
+      },
+      "defamation_safety_note": "Strictly factual reporting of sworn Form 990 Schedule L Part IV and Schedule O disclosures. Disclose transparently that the organization (formerly Milhous Children's Services, founded by the Milhous family) reports a 4/4 independent voting board, COI/whistleblower/document-retention policies, audited financial statements, and a completed Single Audit, and that the Schedule O contains conflicting boilerplate ('No review was or will be conducted') alongside an appended CPA review note. Make no allegation of unlawful nepotism or above-market rent; document strictly as concentrated multi-generational family payroll ($594K across 8 relatives) and CFO-partnership facility rent ($439K) under a 4-person board."
+    },
+    {
+      "id": "w23-irs-03",
+      "category": "related_party_self_dealing",
+      "ein": "91-2156504",
+      "org_name": "DebtWave Credit Counseling Inc. (dba San Diego Financial Literacy Center)",
+      "city": "Escondido",
+      "state": "CA",
+      "domain": "Consumer Credit & Financial Counseling",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-01-01",
+      "tax_period_end": "2023-12-31",
+      "return_ts": "2024-04-18T16:47:41-07:00",
+      "irs_provenance": {
+        "object_id": "202411099349300216",
+        "xml_filename": "202411099349300216_public.xml",
+        "zip_filename": "2024_TEOS_XML_04A.zip",
+        "zip_member": "2024_TEOS_XML_04A/202411099349300216_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2024/2024_TEOS_XML_04A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/912156504"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 476681,
+        "CYTotalRevenueAmt": 2888871,
+        "CYTotalExpensesAmt": 3451397,
+        "OperatingSurplusOrDeficitAmt": -562526,
+        "NetAssetsOrFundBalancesBOYAmt": 678128,
+        "NetAssetsOrFundBalancesEOYAmt": 115602,
+        "TotalAssetsEOYAmt": 524184,
+        "TotalLiabilitiesEOYAmt": 408582,
+        "VotingMembersGoverningBodyCnt": 7,
+        "VotingMembersIndependentCnt": 7,
+        "FamilyOrBusinessRlnInd": "true",
+        "ConflictOfInterestPolicyInd": "true",
+        "WhistleblowerPolicyInd": "true",
+        "DocumentRetentionPolicyInd": "true",
+        "FSAuditedInd": "true",
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "interested_party": "TRIPLE THREE INC",
+            "relationship": "CHAIRMAN (ANTONY MURIGU)",
+            "amount_usd": 547425,
+            "pct_of_revenue": 18.95,
+            "multiple_of_eoy_net_assets": 4.74,
+            "description": "IT CONSULTING FEES"
+          }
+        ]
+      },
+      "headline_metric_usd": 547425,
+      "headline_metric_basis": "Sworn TY 2023 Form 990 Schedule L Part IV payment of $547,425 (18.95% of total revenue; 4.74x ending net assets of $115,602) to Board Chairman Antony Murigu's firm Triple Three Inc. for 'IT Consulting Fees' during a -$562,526 operating deficit year ($476,681 GovernmentGrantsAmt), capping a multi-year 89.8% net-asset collapse from $1,079,690 (TY 2021) to $109,823 (TY 2024), alongside a disclosed business tie in which Board VP Michael Butsko manages a retirement account for Executive Director Michael Marsden ($201,096 compensation).",
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Section A, Line 2",
+          "text": "MICHAEL BUTSKO MANAGES A RETIREMENT ACCOUNT FOR MICHAEL MARSDEN."
+        },
+        {
+          "ref": "Form 990, Part VI, Section B, Line 12c",
+          "text": "THE ORGANIZATION'S MANAGERS DISCUSS ALL CONFLICTS OF INTEREST AT ITS SEMI-ANNUAL MANAGEMENT REVIEW MEETINGS. THE BOARD OF DIRECTORS MONITORS THE CONFLICT OF INTEREST POLICY BY DISCUSSING POSSIBLE CONFLICTS AT ITS SEMI-ANNUAL BOARD MEETINGS. THE BOARD ENFORCES THE POLICY BY HAVING MEMBERS ABSTAIN FROM ANY VOTE WHERE THERE IS A CONFLICT OR POSSIBLE CONFLICT OF INTEREST."
+        }
+      ],
+      "oag_and_irs_status": {
+        "irs_auto_revocation": "Not revoked (active 501(c)(3), ruling date 2001-12-01, deductibility code 1, NTEE P51)",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "tax_prd": 202412,
+            "total_revenue": 2604961,
+            "total_expenses": 2610740,
+            "net_assets_eoy": 109823,
+            "total_assets_eoy": 421176
+          },
+          {
+            "tax_yr": 2023,
+            "tax_prd": 202312,
+            "total_revenue": 2888871,
+            "total_expenses": 3451397,
+            "net_assets_eoy": 115602,
+            "total_assets_eoy": 524184
+          },
+          {
+            "tax_yr": 2022,
+            "tax_prd": 202212,
+            "total_revenue": 3200189,
+            "total_expenses": 3601751,
+            "net_assets_eoy": 678128,
+            "total_assets_eoy": 1006587
+          },
+          {
+            "tax_yr": 2021,
+            "tax_prd": 202112,
+            "total_revenue": 5189974,
+            "total_expenses": 4411039,
+            "net_assets_eoy": 1079690,
+            "total_assets_eoy": 1629187
+          },
+          {
+            "tax_yr": 2020,
+            "tax_prd": 202012,
+            "total_revenue": 5070364,
+            "total_expenses": 5536835,
+            "net_assets_eoy": 300755,
+            "total_assets_eoy": 1416404
+          }
+        ]
+      },
+      "usaspending_verification": {
+        "direct_federal_grants_confirmed": false,
+        "note": "No direct federal grant awards on USAspending.gov; $476,681 reported on Form 990 Line 1e GovernmentGrantsAmt (consistent with state/local grants or ERC/pandemic government assistance)."
+      },
+      "novelty_verification": {
+        "audit_dataset_overlap": false,
+        "prior_wave_research_overlap": false,
+        "zero_prior_press_coverage": true,
+        "search_queries_checked": [
+          "\"DebtWave Credit Counseling\" \"Triple Three\" OR audit OR fraud OR investigation OR lawsuit"
+        ]
+      },
+      "defamation_safety_note": "Strictly factual reporting of sworn Form 990 Schedule L Part IV, Part VI, and ProPublica multi-year filings. Disclose transparently that DebtWave reports audited financial statements, a 7/7 independent board, and written COI/whistleblower/document-retention policies, and that ProPublica's TY 2025 summary indicates operational stabilization ($3.18M revenue vs. $2.65M expenses). Make no allegation of overbilling or unlawful self-dealing; frame strictly as extreme single-vendor related-party IT fee concentration (18.95% of revenue) paid to the Board Chairman's firm during severe multi-year deficits."
+    },
+    {
+      "id": "w23-irs-04",
+      "category": "insider_loan_anomaly",
+      "ein": "92-2808547",
+      "org_name": "San Diego Made",
+      "city": "San Diego",
+      "state": "CA",
+      "domain": "Arts, Culture & Community Workspaces",
+      "taxonomy_id": "insider_loan_anomaly",
+      "tax_yr": "2025",
+      "tax_period_begin": "2025-01-01",
+      "tax_period_end": "2025-12-31",
+      "return_ts": "2026-09-21T18:02:59-05:00",
+      "irs_provenance": {
+        "object_id": "202622649349301232",
+        "xml_filename": "202622649349301232_public.xml",
+        "zip_filename": "2026_TEOS_XML_09A.zip",
+        "zip_member": "202622649349301232_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_09A.zip",
+        "prior_year_amended_xml": {
+          "tax_yr": "2024",
+          "object_id": "202612159349300166",
+          "xml_filename": "202612159349300166_public.xml",
+          "zip_filename": "2026_TEOS_XML_08A.zip"
+        },
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/922808547"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt_TY2025": 11105,
+        "GovernmentGrantsAmt_TY2024_Amended": 103761,
+        "GovernmentGrantsAmt_TwoYearTotal": 114866,
+        "CYTotalRevenueAmt": 668836,
+        "CYTotalExpensesAmt": 448412,
+        "OperatingSurplusOrDeficitAmt": 220424,
+        "NetAssetsOrFundBalancesBOYAmt": 140529,
+        "NetAssetsOrFundBalancesEOYAmt": 360953,
+        "TotalAssetsEOYAmt": 669294,
+        "TotalLiabilitiesEOYAmt": 308341,
+        "VotingMembersGoverningBodyCnt": 9,
+        "VotingMembersIndependentCnt": 6,
+        "FamilyOrBusinessRlnInd": "0",
+        "ConflictOfInterestPolicyInd": "1",
+        "WhistleblowerPolicyInd": "1",
+        "DocumentRetentionPolicyInd": "0",
+        "FSAuditedInd": "0",
+        "PartX_BalanceSheet_Verification": {
+          "TY2024_Line5_ReceivablesFromOfficersEtc_BOY": 0,
+          "TY2024_Line5_ReceivablesFromOfficersEtc_EOY": 204624,
+          "TY2025_Line5_ReceivablesFromOfficersEtc_BOY": 204624,
+          "TY2025_Line5_ReceivablesFromOfficersEtc_EOY": 260833,
+          "TY2025_Line22_LoansFromOfficersDirectors_EOY": 0,
+          "direction_verification": "CONFIRMED_LOAN_FROM_ORG: Part X Line 5 (ReceivablesFromOfficersEtcGrp) equals $204,624 BOY and $260,833 EOY in TY 2025 (matching TY 2024 Amended EOY $204,624 and Schedule L Part II BalanceDueAmt $260,833 to the exact dollar), while Part X Line 22 = $0."
+        },
+        "ScheduleL_PartII_Loans": [
+          {
+            "interested_party": "SAN DIEGO MADE LLC",
+            "relationship": "OFFICERS OWN",
+            "direction": "LoanFromOrganizationInd = X (Part X Line 5 verified)",
+            "purpose": "START-UP COSTS",
+            "original_principal_usd": 204624,
+            "balance_due_ty2024_usd": 204624,
+            "balance_due_ty2025_usd": 260833,
+            "written_agreement": false,
+            "board_approved": true,
+            "in_default": false,
+            "pct_of_ty2025_net_assets": 72.26,
+            "pct_of_ty2024_net_assets": 145.61
+          }
+        ]
+      },
+      "headline_metric_usd": 260833,
+      "headline_metric_basis": "Part-X-verified ($204,624 BOY -> $260,833 EOY on Form 990 Part X Line 5; Line 22 = $0) UNWRITTEN (WrittenAgreementInd=0) loan receivable FROM the 501(c)(3) charity TO officer-owned for-profit affiliate San Diego Made LLC that expanded by +$56,209 during TY 2025 to $260,833 (72.3% of TY 2025 net assets; 39.0% of total assets; up from 145.6% of TY 2024 net assets) while receiving $114,866 in combined TY 2024-2025 government grants, with no audited financial statements, no document retention policy, and no public access to governing documents.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "TY 2024 AMENDED - FORM 990, PAGE 1",
+          "text": "THE ORGANIZATION IS AMENDING ITS RETURN TO FULLY ACCOUNT FOR TRANSACTIONS WITH THE RELATED LLC THAT HELD ITS ASSETS IN TRUST WHILE THE ORGANIZATION COMPLETED ITS FORMATION AND TAX-EXEMPT REGISTRATION PROCESSES. THE BALANCE SHEET WAS UPDATED TO REFLECT VARIOUS LOANS THAT WERE ASSUMED BY THE ORGANIZATION AND THE RESULTING RECEIVABLE FROM THE LLC. THE STATEMENT OF REVENUE AND SCHEDULE B WERE UPDATED TO REMOVE THE CONTRIBUTION FROM THE LLC THAT IS NOW PARTIALLY OFFSET BY THE RECEIVABLE."
+        },
+        {
+          "ref": "TY 2025 - FORM 990, PART VI, SECTION C, LINE 19",
+          "text": "THE ORGANIZATION DOES NOT MAKE ITS GOVERNING DOCUMENTS PUBLICLY AVAILABLE."
+        }
+      ],
+      "oag_and_irs_status": {
+        "irs_auto_revocation": "Not revoked (active 501(c)(3), ruling date 2024-05-01, deductibility code 1, NTEE A20)",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "tax_prd": 202412,
+            "total_revenue": 598569,
+            "total_expenses": 381291,
+            "net_assets_eoy": 217278,
+            "total_assets_eoy": 233723
+          }
+        ],
+        "note": "TY 2024 Amended (2026_TEOS_XML_08A.zip) and TY 2025 (2026_TEOS_XML_09A.zip) are newer than ProPublica's original TY 2024 index."
+      },
+      "usaspending_verification": {
+        "direct_federal_grants_confirmed": false,
+        "note": "No direct federal grant awards on USAspending.gov; $103,761 (TY 2024) and $11,105 (TY 2025) reported on Form 990 Line 1e GovernmentGrantsAmt (consistent with municipal/county/state arts grants)."
+      },
+      "novelty_verification": {
+        "audit_dataset_overlap": false,
+        "prior_wave_research_overlap": false,
+        "zero_prior_press_coverage": true,
+        "search_queries_checked": [
+          "\"San Diego Made\" \"San Diego Made LLC\" OR loan OR audit OR fraud OR investigation"
+        ]
+      },
+      "defamation_safety_note": "Strictly factual reporting of sworn TY 2024 Amended and TY 2025 Form 990 XML filings. Disclose transparently the organization's TY 2024 Amended Schedule O statement that the related LLC held assets in trust during nonprofit formation/tax-exempt transition, that the organization reports operating surpluses, a 6/9 independent board, COI and whistleblower policies, and board approval of the balance. Frame strictly as a growing ($204.6K -> $260.8K), Part-X-verified, unwritten insider-LLC receivable representing 72.3% of net assets without audited financial statements."
+    },
+    {
+      "id": "w23-irs-05",
+      "category": "insider_loan_anomaly",
+      "ein": "84-3519874",
+      "org_name": "Golden State Recuperative Care Inc.",
+      "city": "Los Angeles",
+      "state": "CA",
+      "domain": "Homeless Healthcare & Recuperative Care",
+      "taxonomy_id": "insider_loan_anomaly",
+      "tax_yr": "2025",
+      "tax_period_begin": "2025-01-01",
+      "tax_period_end": "2025-12-31",
+      "return_ts": "2026-08-09T13:57:37-04:00",
+      "irs_provenance": {
+        "object_id": "202602219349300155",
+        "xml_filename": "202602219349300155_public.xml",
+        "zip_filename": "2026_TEOS_XML_08A.zip",
+        "zip_member": "202602219349300155_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_08A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/843519874"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1840448,
+        "GovernmentGrantsPctOfRevenue": 99.999,
+        "CYTotalRevenueAmt": 1840462,
+        "CYTotalExpensesAmt": 2042936,
+        "OperatingSurplusOrDeficitAmt": -202474,
+        "NetAssetsOrFundBalancesBOYAmt": -286363,
+        "NetAssetsOrFundBalancesEOYAmt": -589954,
+        "TotalAssetsEOYAmt": 2592534,
+        "TotalLiabilitiesEOYAmt": 3182488,
+        "LiabilitiesToAssetsPct": 122.76,
+        "VotingMembersGoverningBodyCnt": 3,
+        "VotingMembersIndependentCnt": 3,
+        "BoardIndependenceDisclosureAnomaly": "Form 990 Part VI reports 3/3 independent voting members, yet Part VII lists only 3 total officers/directors\u2014two of whom are full-time salaried executives (VP & Sec Anthony Holton $169,387; CEO & Chair Ephrem Tilahun $153,174; combined $322,561 = 15.8% of total expenses) who cannot be independent under IRS Part VI instructions.",
+        "FamilyOrBusinessRlnInd": "false",
+        "ConflictOfInterestPolicyInd": "true",
+        "WhistleblowerPolicyInd": "true",
+        "DocumentRetentionPolicyInd": "true",
+        "FSAuditedInd": "false",
+        "PartX_BalanceSheet_Verification": {
+          "Line5_ReceivablesFromOfficersEtc_BOY": 268594,
+          "Line5_ReceivablesFromOfficersEtc_EOY": 249784,
+          "Line7_OtherNotesLoansReceivable_EOY": 0,
+          "Line22_LoansFromOfficersDirectors_EOY": 0,
+          "direction_verification": "CONFIRMED_LOAN_FROM_ORG: Part X Line 5 (ReceivablesFromOfficersEtcGrp) equals $268,594 BOY and $249,784 EOY (matching Schedule L Part II BalanceDueAmt $249,784 to the exact dollar), while Part X Line 22 = $0."
+        },
+        "ScheduleL_PartII_Loans": [
+          {
+            "interested_party": "EPHREM TILAHUN",
+            "relationship": "CEO AND CHAIR",
+            "direction": "LoanFromOrganizationInd = X (Part X Line 5 verified)",
+            "purpose": "LOAN AGAINST AMOUNT OWED",
+            "original_principal_usd": 199772,
+            "balance_due_usd": 249784,
+            "written_agreement": true,
+            "board_approved": true,
+            "in_default": false
+          }
+        ]
+      },
+      "headline_metric_usd": 249784,
+      "headline_metric_basis": "Part-X-verified ($268,594 BOY -> $249,784 EOY on Form 990 Part X Line 5; Line 22 = $0) insider loan receivable of $249,784 (exceeding its $199,772 original principal) FROM a 99.999%-government-funded ($1,840,448 GovGrants out of $1,840,462 revenue), chronically insolvent Los Angeles recuperative-care nonprofit (-$589,954 EOY net assets; -$202,474 TY 2025 deficit; liabilities at 122.8% of assets; no TY 2025 audited financial statements) TO CEO & Board Chair Ephrem Tilahun, overseen by a 3-person board where two full-time salaried officers ($322,561 combined pay) are simultaneously reported as 'independent' voting members.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PAGE 6, PART VI, LINE 12C",
+          "text": "ALL BOARD MEMBER RELATIONSHIPS ARE CONSTANTLY REVIEWED AND IF THEY ARE DETERMINED TO HAVE SIGNIFICANT CONFLICT OF INTEREST ARE ASKED TO RESIGN FROM THE BOARD."
+        },
+        {
+          "ref": "FORM 990, PAGE 6, PART VI, LINE 15A",
+          "text": "COMPENSATION IS SET BY THE BOARD OF DIRECTORS AND IS BASED UPON THE PREVAILING RATE FOR EXECUTIVES OF COMPARABLE NON PROFITS OF THIS SIZE."
+        },
+        {
+          "ref": "FORM 990, PART XI, LINE 9",
+          "text": "TO ADJUST FOR THE RESULTS OF THE 2024 INDEPENDENT AUDIT."
+        }
+      ],
+      "oag_and_irs_status": {
+        "irs_auto_revocation": "Not revoked (active 501(c)(3), ruling date 2021-12-01, deductibility code 1, NTEE E50)",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "tax_prd": 202412,
+            "total_revenue": 2076110,
+            "total_expenses": 1717659,
+            "net_assets_eoy": -286363,
+            "total_assets_eoy": 2714340
+          },
+          {
+            "tax_yr": 2023,
+            "tax_prd": 202312,
+            "total_revenue": 1909506,
+            "total_expenses": 1703414,
+            "net_assets_eoy": -618997,
+            "total_assets_eoy": 390759
+          },
+          {
+            "tax_yr": 2022,
+            "tax_prd": 202212,
+            "total_revenue": 1194298,
+            "total_expenses": 1069097,
+            "net_assets_eoy": 0,
+            "total_assets_eoy": 155762
+          },
+          {
+            "tax_yr": 2021,
+            "tax_prd": 202112,
+            "total_revenue": 830577,
+            "total_expenses": 818655,
+            "net_assets_eoy": 0,
+            "total_assets_eoy": 31177
+          },
+          {
+            "tax_yr": 2020,
+            "tax_prd": 202012,
+            "total_revenue": 387611,
+            "total_expenses": 686471,
+            "net_assets_eoy": -240278,
+            "total_assets_eoy": 11925
+          }
+        ]
+      },
+      "usaspending_verification": {
+        "direct_federal_grants_confirmed": false,
+        "note": "No direct federal grant awards on USAspending.gov; $1,840,448 (99.999% of TY 2025 revenue) reported on Form 990 Line 1e GovernmentGrantsAmt (consistent with Los Angeles County / Medi-Cal CalAIM recuperative-care government funding)."
+      },
+      "novelty_verification": {
+        "audit_dataset_overlap": false,
+        "prior_wave_research_overlap": false,
+        "zero_prior_press_coverage": true,
+        "search_queries_checked": [
+          "\"Golden State Recuperative Care\" \"Ephrem Tilahun\" OR fraud OR audit OR loan OR lawsuit"
+        ]
+      },
+      "defamation_safety_note": "Strictly factual reporting of sworn TY 2025 Form 990 XML and ProPublica historical filings. Disclose transparently that Schedule L Part II marks the loan as written, board-approved, and not in default, and states the purpose as 'LOAN AGAINST AMOUNT OWED', and that the organization reports COI, whistleblower, and document-retention policies and a prior 2024 audit adjustment on Part XI Line 9. Make no allegation of embezzlement or illegal conduct; document strictly as a Part-X-verified $249,784 CEO loan receivable carried during chronic multi-year insolvency (-$589,954 net assets) alongside a 3-person board independence reporting discrepancy."
+    },
+    {
+      "id": "w23-irs-06",
+      "category": "insider_loan_anomaly",
+      "ein": "45-2913797",
+      "org_name": "Crestmont Loft",
+      "city": "Bakersfield",
+      "state": "CA",
+      "domain": "Disability Services & Residential Care",
+      "taxonomy_id": "insider_loan_anomaly",
+      "tax_yr": "2024",
+      "tax_period_begin": "2024-06-01",
+      "tax_period_end": "2025-05-31",
+      "return_ts": "2026-04-09T15:28:34-07:00",
+      "irs_provenance": {
+        "object_id": "202600999349302100",
+        "xml_filename": "202600999349302100_public.xml",
+        "zip_filename": "2026_TEOS_XML_04A.zip",
+        "zip_member": "202600999349302100_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_04A.zip",
+        "prior_year_corroboration_xml": {
+          "tax_yr": "2022",
+          "object_id": "202441019349301879",
+          "xml_filename": "202441019349301879_public.xml",
+          "zip_filename": "2024_TEOS_XML_04A.zip"
+        },
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/452913797"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1237603,
+        "GovernmentGrantsPctOfRevenue": 91.73,
+        "CYTotalRevenueAmt": 1349129,
+        "CYTotalExpensesAmt": 1436567,
+        "OperatingSurplusOrDeficitAmt": -87438,
+        "NetAssetsOrFundBalancesBOYAmt": 448183,
+        "NetAssetsOrFundBalancesEOYAmt": 360745,
+        "TotalAssetsEOYAmt": 391089,
+        "TotalLiabilitiesEOYAmt": 30344,
+        "VotingMembersGoverningBodyCnt": 3,
+        "VotingMembersIndependentCnt": 3,
+        "FamilyOrBusinessRlnInd": "false",
+        "ConflictOfInterestPolicyInd": "true",
+        "WhistleblowerPolicyInd": "false",
+        "DocumentRetentionPolicyInd": "false",
+        "FSAuditedInd": "false",
+        "PartX_BalanceSheet_Verification": {
+          "TY2022_Line5_ReceivablesFromOfficersEtc_BOY": 51645,
+          "TY2022_Line5_ReceivablesFromOfficersEtc_EOY": 51645,
+          "TY2024_Line5_ReceivablesFromOfficersEtc_BOY": 51645,
+          "TY2024_Line5_ReceivablesFromOfficersEtc_EOY": 51645,
+          "TY2024_Line22_LoansFromOfficersDirectors_EOY": 30344,
+          "direction_verification": "CONFIRMED_TWO_WAY: Part X Line 5 (ReceivablesFromOfficersEtcGrp) equals $51,645 BOY and $51,645 EOY across BOTH TY 2022 and TY 2024 (matching Christie O'Neal's Schedule L Part II LoanFromOrganizationInd='X' BalanceDueAmt=$51,645 to the exact dollar), while Part X Line 22 ($30,344 EOY) matches CEO Dirk Johnson's LoanToOrganizationInd='X' BalanceDueAmt=$30,344."
+        },
+        "ScheduleL_PartII_Loans": [
+          {
+            "interested_party": "CHRISTIE O'NEAL",
+            "relationship": "OFFICER (ADMINISTRATOR)",
+            "direction": "LoanFromOrganizationInd = X (Part X Line 5 verified: $51,645 BOY & EOY in TY22 and TY24)",
+            "purpose": "",
+            "original_principal_usd": 47517,
+            "balance_due_usd": 51645,
+            "written_agreement": false,
+            "board_approved": true,
+            "in_default": false
+          },
+          {
+            "interested_party": "DIRK JOHNSON",
+            "relationship": "OFFICER (CEO)",
+            "direction": "LoanToOrganizationInd = X (Part X Line 22 verified: $30,344 EOY)",
+            "purpose": "",
+            "original_principal_usd": 60345,
+            "balance_due_usd": 30344,
+            "written_agreement": false,
+            "board_approved": true,
+            "in_default": false
+          }
+        ],
+        "ScheduleL_PartIV_Transactions_TY2024": [
+          {
+            "interested_party": "Christie O'neal",
+            "relationship": "Officer",
+            "amount_usd": 60000,
+            "description": "Rents"
+          },
+          {
+            "interested_party": "christie o'neal",
+            "relationship": "officer",
+            "amount_usd": 22000,
+            "description": "purchase of automobile"
+          }
+        ],
+        "ScheduleL_PartIV_Total_TY2024": 82000
+      },
+      "headline_metric_usd": 51645,
+      "headline_metric_basis": "Part-X-verified ($51,645 BOY & EOY on Form 990 Part X Line 5 across both TY 2022 and TY 2024) UNWRITTEN (WrittenAgreementInd=false) insider loan with blank stated purpose FROM a 91.7%-government-funded ($1,237,603 GovGrants) Bakersfield residential care nonprofit TO Administrator/Officer Christie O'Neal\u2014sitting completely unpaid and unchanged for 3+ consecutive fiscal years\u2014while the charity simultaneously paid Christie O'Neal $82,000 in TY 2024 Schedule L Part IV transactions ($60,000 rent + $22,000 automobile purchase) on top of executive compensation during a -$87,438 deficit year, with NO whistleblower policy, NO document retention policy, NO audited financial statements, NO board review of Form 990 ('No review was or will be conducted'), and Julie O'Neal sitting as Secretary on the 3-person voting board while reporting FamilyOrBusinessRlnInd=false.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Section B, Line 11b",
+          "text": "No review was or will be conducted."
+        },
+        {
+          "ref": "Form 990, Part VI, Section C, Line 18",
+          "text": "Available upon request."
+        },
+        {
+          "ref": "Form 990, Part VI, Section C, Line 19",
+          "text": "No documents available to the public."
+        }
+      ],
+      "oag_and_irs_status": {
+        "irs_auto_revocation": "Not revoked (active 501(c)(3), ruling date 2014-08-01, deductibility code 1, NTEE G84)",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "tax_prd": 202405,
+            "total_revenue": 1621064,
+            "total_expenses": 1469801,
+            "net_assets_eoy": 448183,
+            "total_assets_eoy": 501157
+          },
+          {
+            "tax_yr": 2023,
+            "tax_prd": 202305,
+            "total_revenue": 1336161,
+            "total_expenses": 1327777,
+            "net_assets_eoy": 296920,
+            "total_assets_eoy": 364812
+          },
+          {
+            "tax_yr": 2022,
+            "tax_prd": 202205,
+            "total_revenue": 1166695,
+            "total_expenses": 1058645,
+            "net_assets_eoy": 288536,
+            "total_assets_eoy": 356319
+          },
+          {
+            "tax_yr": 2021,
+            "tax_prd": 202105,
+            "total_revenue": 1234888,
+            "total_expenses": 947532,
+            "net_assets_eoy": 180486,
+            "total_assets_eoy": 261775
+          },
+          {
+            "tax_yr": 2020,
+            "tax_prd": 202005,
+            "total_revenue": 801299,
+            "total_expenses": 963996,
+            "net_assets_eoy": -106870,
+            "total_assets_eoy": 103902
+          }
+        ]
+      },
+      "usaspending_verification": {
+        "direct_federal_grants_confirmed": false,
+        "note": "No direct federal grant awards on USAspending.gov; $1,237,603 (91.7% of revenue) reported on Form 990 Line 1e GovernmentGrantsAmt (consistent with California Regional Center / DDS residential care funding). CDSS Community Care Licensing Facility #157202519."
+      },
+      "novelty_verification": {
+        "audit_dataset_overlap": false,
+        "prior_wave_research_overlap": false,
+        "zero_prior_press_coverage": true,
+        "search_queries_checked": [
+          "\"Crestmont Loft\" \"Christie O'Neal\" OR audit OR fraud OR loan OR Bakersfield"
+        ]
+      },
+      "defamation_safety_note": "Strictly factual reporting of sworn TY 2022 and TY 2024 Form 990 XML filings. Disclose transparently that Crestmont Loft reports a conflict-of-interest policy, board approval of the unwritten loans, and $360,745 in positive net assets, and that CEO Dirk Johnson separately lent money TO the organization ($30,344 EOY on Part X Line 22). Note that Julie O'Neal and Christie O'Neal share a surname on Part VII without asserting an unverified familial relationship beyond noting the Form 990 Part VI Line 2 'false' answer."
+    }
+  ]
+}

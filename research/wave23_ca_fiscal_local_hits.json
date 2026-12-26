@@ -1,0 +1,539 @@
+{
+  "metadata": {
+    "wave": 23,
+    "track": "ca-fiscal-local-23",
+    "generated_date": "2026-12-26",
+    "sources_mined": [
+      "Open FI$Cal Monthly & Department Vendor Transaction Files (open.fiscal.ca.gov, FY 2022-23 through FY 2025-26)",
+      "California Grants Portal (data.ca.gov, FY 2023-24 through FY 2025-26)",
+      "IRS Automatic Revocation of Exemption List (data-download-revocation.txt, Dec. 8, 2026)",
+      "IRS Exempt Organizations Business Master File \u2014 California (eo_ca.csv, Dec. 2026)",
+      "California Attorney General Registry of Charities and Fundraisers Delinquent/Suspended/Revoked List (Dec. 2026)",
+      "City of Richmond City Council Official Agenda Packet (March 17, 2026)",
+      "ProPublica Nonprofit Explorer API v2 & California Department of Education School Directory"
+    ],
+    "dedup_verified_against": "/home/antigravity/cole-dexter/california-audit/src/data/audit-dataset.json (366 cases, 417 entities \u2014 ZERO overlap)",
+    "skeptic_proof_rules_enforced": [
+      "Zero churches/religious orgs exempt from Form 990",
+      "Zero NAHC-listed California Native American Tribes",
+      "All 4 IRS Auto-Revocation hits verified: exact EIN in IRS Auto-Revocation CSV, absent from Dec. 2026 IRS EO BMF (unreinstated), single-EIN collision check passed via ProPublica/web/address match, and strict revocation_date < actual_cash_payment_date in Open FI$Cal",
+      "CA OAG Current Issuance Date NEVER cited as a delinquency/revocation date; CA OAG status framed strictly as current Dec. 2026 status overlapping active 2025-2026 payments/grants",
+      "Zero prior investigative press coverage verified via Google Search"
+    ],
+    "total_discoveries": 6
+  },
+  "discoveries": [
+    {
+      "id": "w23-fiscal-zero-net-energy-alliance-irs-revoked-cec-261m-post-rev-cash",
+      "rank": 1,
+      "category": "Post-IRS-Auto-Revocation State & Municipal Cash Disbursements",
+      "entity_name": "Zero Net Energy Alliance (DBA: ZNE Alliance)",
+      "ein": "47-5562137",
+      "city_state_zip": "Davis, CA 95616-3647",
+      "agency": "California Energy Commission (Energy Resources Conservation and Development Commission) & City of Richmond",
+      "region": "Sacramento Valley / Bay Area",
+      "timeframe": "FY 2022-23 through FY 2025-26 (Post-revocation cash: Dec 1, 2025 \u2013 Jun 11, 2026)",
+      "title": "IRS-Auto-Revoked Zero Net Energy Alliance Received $2.61M in Post-Revocation CEC Cash Disbursements Plus a $250K Richmond Sole-Source Contract",
+      "headline_metric": "$2,605,799.74 post-revocation CEC cash (14 payments Dec 2025\u2013Jun 2026) out of $7,457,129.05 FY22\u2013FY25 total, plus $250,000 City of Richmond sole-source contract approved Mar 17, 2026",
+      "amount_low_usd": 2605799.74,
+      "amount_high_usd": 7457129.05,
+      "amount_basis": "Exact Open FI$Cal post-revocation cash disbursed after 2025-11-15 ($2,605,799.74 across 14 payments) vs. total FY22\u2013FY25 Open FI$Cal CEC disbursements ($7,457,129.05 across 97 payments); excludes separate $250,000 City of Richmond sole-source contract approved March 17, 2026.",
+      "irs_auto_revocation_record": {
+        "ein": "47-5562137",
+        "legal_name": "ZERO NET ENERGY ALLIANCE",
+        "dba_name": "ZNE ALLIANCE",
+        "address": "744 EUREKA AVE, DAVIS, CA 95616-3647",
+        "exemption_type": "03 (501(c)(3))",
+        "revocation_date": "2025-11-15",
+        "revocation_posting_date": "2026-03-10",
+        "reinstatement_date": null,
+        "present_in_dec_2026_eo_bmf": false,
+        "last_form_990_filed": "FY 2022 ($807,774 revenue, $1,083,733 expenses; deficits in 3 consecutive years; -$208K net assets)"
+      },
+      "open_fiscal_disbursements": {
+        "vendor_name": "THE ZERO NET ENERGY ALLIANCE",
+        "department": "Energy Resources Conservation (California Energy Commission)",
+        "fy22_fy25_total_usd": 7457129.05,
+        "fy22_fy25_tx_count": 97,
+        "date_range": "2022-07-12 to 2026-06-11",
+        "post_revocation_total_usd": 2605799.74,
+        "post_revocation_tx_count": 14,
+        "post_posting_total_usd": 853500.06,
+        "post_posting_tx_count": 5,
+        "post_revocation_transactions": [
+          {
+            "date": "2025-12-01",
+            "amount_usd": 546245.43
+          },
+          {
+            "date": "2026-01-07",
+            "amount_usd": 72888.21
+          },
+          {
+            "date": "2026-01-08",
+            "amount_usd": 338066.96
+          },
+          {
+            "date": "2026-01-08",
+            "amount_usd": 31199.94
+          },
+          {
+            "date": "2026-01-08",
+            "amount_usd": 56493.56
+          },
+          {
+            "date": "2026-01-09",
+            "amount_usd": 58129.6
+          },
+          {
+            "date": "2026-02-10",
+            "amount_usd": 56518.55
+          },
+          {
+            "date": "2026-02-10",
+            "amount_usd": 19512.0
+          },
+          {
+            "date": "2026-02-24",
+            "amount_usd": 573245.43
+          },
+          {
+            "date": "2026-03-27",
+            "amount_usd": 63743.69
+          },
+          {
+            "date": "2026-04-01",
+            "amount_usd": 132205.0
+          },
+          {
+            "date": "2026-04-29",
+            "amount_usd": 73547.65
+          },
+          {
+            "date": "2026-04-29",
+            "amount_usd": 17544.31
+          },
+          {
+            "date": "2026-06-11",
+            "amount_usd": 566459.41
+          }
+        ]
+      },
+      "municipal_contract_overlap": {
+        "municipality": "City of Richmond, California",
+        "meeting_date": "2026-03-17",
+        "contract_type": "Sole-source contract",
+        "amount_usd": 250000.0,
+        "term": "2026-02-27 through 2026-09-30",
+        "scope": "Upgrade lighting infrastructure at 450 Civic Center Plaza (City Hall) and participate in Marin Clean Energy (MCE) Virtual Power Plant Program",
+        "source_url": "https://pub-richmond.escribemeetings.com/filestream.ashx?DocumentId=61123"
+      },
+      "framing_and_caveats": "Verified non-church, non-tribal 501(c)(3) corporation (single EIN 47-5562137 in California; confirmed via ProPublica, Cause IQ, and CEC dockets). Auto-revoked Nov. 15, 2025 for three consecutive years of unfiled Form 990s (last filing FY2022) and publicly posted March 10, 2026. CEC disbursed $2,605,799.74 across 14 payments after Nov. 15, 2025 \u2014 including $853,500.06 across 5 payments after the March 10, 2026 IRS public posting (largest: $566,459.41 on June 11, 2026). Separately, Richmond City Council approved a $250,000 sole-source contract on March 17, 2026. Note: CEC energy contracts do not uniformly require 501(c)(3) status for non-charitable vendors, but ZNEA represents itself as a 501(c)(3) nonprofit and failed to file federal tax returns while collecting $7.46M in state funds.",
+      "novelty_verification": "Zero overlap in audit-dataset.json (366 cases, 417 entities). Google Search confirms zero prior investigative press or audit reporting on ZNEA's IRS revocation or post-revocation state/municipal disbursements.",
+      "provenance_urls": [
+        "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_3360_EnergyResourcesConservation_FY25.csv",
+        "https://projects.propublica.org/nonprofits/organizations/475562137",
+        "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads",
+        "https://pub-richmond.escribemeetings.com/filestream.ashx?DocumentId=61123"
+      ]
+    },
+    {
+      "id": "w23-fiscal-our-global-humanity-irs-revoked-oag-delinquent-hcai-1m-cash",
+      "rank": 2,
+      "category": "Post-IRS-Auto-Revocation State Cash Disbursements & Dual Non-Compliance",
+      "entity_name": "Our Global Humanity, Inc.",
+      "ein": "83-2211129",
+      "city_state_zip": "Lawndale, CA 90260-1646",
+      "agency": "California Department of Health Care Access and Information (HCAI)",
+      "region": "Los Angeles",
+      "timeframe": "FY 2024-25 (Dec 9, 2024 \u2013 Jun 2, 2025; 3.1\u20133.5 years post-revocation)",
+      "title": "Our Global Humanity Received $1.00M in HCAI Cash More Than Three Years After IRS Auto-Revocation While Also Delinquent with CA Attorney General",
+      "headline_metric": "$1,000,000.00 in HCAI cash disbursed Dec 2024 \u2013 Jun 2025 (3.1\u20133.5 years after Nov 15, 2021 IRS auto-revocation; zero Form 990s ever filed; current Dec 2026 CA OAG Delinquent)",
+      "amount_low_usd": 1000000.0,
+      "amount_high_usd": 1000000.0,
+      "amount_basis": "100% of Open FI$Cal HCAI cash disbursements ($250,000.00 on 2024-12-09 and $750,000.00 on 2025-06-02) occurred more than 3 years after the 2021-11-15 IRS auto-revocation date and 2.7+ years after the 2022-03-14 IRS public posting date.",
+      "irs_auto_revocation_record": {
+        "ein": "83-2211129",
+        "legal_name": "OUR GLOBAL HUMANITY INC",
+        "dba_name": "",
+        "address": "14549 LARCH AVE, LAWNDALE, CA 90260-1646",
+        "exemption_type": "03 (501(c)(3))",
+        "revocation_date": "2021-11-15",
+        "revocation_posting_date": "2022-03-14",
+        "reinstatement_date": null,
+        "present_in_dec_2026_eo_bmf": false,
+        "last_form_990_filed": "None on file (zero Form 990/990-EZ returns in ProPublica)"
+      },
+      "ca_oag_status": {
+        "current_dec_2026_status": "Delinquent",
+        "registry_number": "CT0262632",
+        "sos_entity_number": "4201182",
+        "city": "LAWNDALE, CA 90260",
+        "framing_note": "Current Dec. 2026 CA OAG Registry of Charities status is Delinquent (initial registration approval date omitted as delinquency start date per audit methodology)."
+      },
+      "open_fiscal_disbursements": {
+        "vendor_name": "OUR GLOBAL HUMANITY",
+        "department": "Health Care Access and Information (HCAI)",
+        "total_usd": 1000000.0,
+        "tx_count": 2,
+        "post_revocation_total_usd": 1000000.0,
+        "post_revocation_tx_count": 2,
+        "transactions": [
+          {
+            "date": "2024-12-09",
+            "amount_usd": 250000.0
+          },
+          {
+            "date": "2025-06-02",
+            "amount_usd": 750000.0
+          }
+        ]
+      },
+      "framing_and_caveats": "100% identity match verified across four independent records: IRS Auto-Revocation list, ProPublica (single EIN 83-2211129 nationwide), CA OAG Delinquent list (CT0262632, SOS 4201182), and the organization's own website (ourglobalhumanity.org), which lists the identical address '14549 Larch Ave, Lawndale CA 90260', describes itself as a 'Los Angeles-based 501(c)(3) non-profit', and explicitly states 'Our Global Humanity, a grant awardee of HCAI \u2013 Department of Health Care Access and Information'. Despite losing federal 501(c)(3) status in Nov. 2021 (unreinstated through Dec. 2026) and holding current Dec. 2026 CA OAG Delinquent status, HCAI disbursed $1,000,000.00 in FY 2024-25.",
+      "novelty_verification": "Zero overlap in audit-dataset.json (366 cases, 417 entities). Google Search confirms zero prior investigative press, audit reports, or regulatory coverage.",
+      "provenance_urls": [
+        "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_4140_HealthCareAccessandInforma_FY24.csv",
+        "https://projects.propublica.org/nonprofits/organizations/832211129",
+        "https://ourglobalhumanity.org/about/",
+        "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads"
+      ]
+    },
+    {
+      "id": "w23-fiscal-studios-4-students-irs-revoked-cac-203k-post-rev-cash",
+      "rank": 3,
+      "category": "Post-IRS-Auto-Revocation State Cash Disbursements",
+      "entity_name": "Studios4Students (DBA: Studios 4 Students)",
+      "ein": "84-3070745",
+      "city_state_zip": "Sacramento, CA 95818-3140",
+      "agency": "California Arts Council (CAC)",
+      "region": "Sacramento Valley",
+      "timeframe": "FY 2022-23 through FY 2025-26 (Jul 5, 2022 \u2013 May 27, 2026; 100% post-revocation)",
+      "title": "IRS-Auto-Revoked Studios 4 Students Received $202.5K Across 66 California Arts Council Cash Payments Spanning Four Years After Revocation",
+      "headline_metric": "$202,545.90 across 66 consecutive California Arts Council cash disbursements (Jul 2022 \u2013 May 2026), 100% after May 15, 2022 IRS auto-revocation",
+      "amount_low_usd": 202545.9,
+      "amount_high_usd": 202545.9,
+      "amount_basis": "100% of Open FI$Cal California Arts Council disbursements (66 transactions totaling $202,545.90 from 2022-07-05 through 2026-05-27) occurred after the 2022-05-15 IRS auto-revocation effective date.",
+      "irs_auto_revocation_record": {
+        "ein": "84-3070745",
+        "legal_name": "STUDIOS4STUDENTS",
+        "dba_name": "STUDIOS 4 STUDENTS",
+        "address": "2140 MARKHAM WAY, SACRAMENTO, CA 95818-3140",
+        "exemption_type": "03 (501(c)(3))",
+        "revocation_date": "2022-05-15",
+        "revocation_posting_date": "2022-08-08",
+        "reinstatement_date": null,
+        "present_in_dec_2026_eo_bmf": false,
+        "last_form_990_filed": "None on file (founded 2019; zero Form 990s in ProPublica)"
+      },
+      "open_fiscal_disbursements": {
+        "vendor_name": "STUDIOS 4 STUDENTS",
+        "department": "CA Arts Council",
+        "fy22_fy25_total_usd": 202545.9,
+        "fy22_fy25_tx_count": 66,
+        "date_range": "2022-07-05 to 2026-05-27",
+        "post_revocation_total_usd": 202545.9,
+        "post_revocation_tx_count": 66,
+        "recent_2026_payments": [
+          {
+            "date": "2026-02-02",
+            "amount_usd": 17.56
+          },
+          {
+            "date": "2026-04-15",
+            "amount_usd": 4057.76
+          },
+          {
+            "date": "2026-05-07",
+            "amount_usd": 1966.01
+          },
+          {
+            "date": "2026-05-20",
+            "amount_usd": 186.09
+          },
+          {
+            "date": "2026-05-27",
+            "amount_usd": 2366.01
+          }
+        ]
+      },
+      "framing_and_caveats": "Single-EIN entity nationwide (EIN 84-3070745, Sacramento, CA; confirmed via ProPublica and Cause IQ; zero name collisions). Auto-revoked May 15, 2022 (posted Aug. 8, 2022) and unreinstated in Dec. 2026 EO BMF. California Arts Council disbursed 66 separate cash payments totaling $202,545.90 across four consecutive fiscal years (FY 2022-23 through FY 2025-26), continuing through May 27, 2026. Note: Open FI$Cal does not distinguish grant payments from vendor/contractor service payments; if these were CAC nonprofit grant disbursements, active 501(c)(3) status is a standard eligibility requirement.",
+      "novelty_verification": "Zero overlap in audit-dataset.json (366 cases, 417 entities). Google Search confirms zero prior investigative press or audit coverage.",
+      "provenance_urls": [
+        "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_8260_CAArtsCouncil_FY25.csv",
+        "https://projects.propublica.org/nonprofits/organizations/843070745",
+        "https://www.causeiq.com/organizations/studios4students,843070745/",
+        "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads"
+      ]
+    },
+    {
+      "id": "w23-fiscal-eko-multi-purpose-center-irs-revoked-cde-135k-post-rev-cash",
+      "rank": 4,
+      "category": "Post-IRS-Auto-Revocation State Cash Disbursements (CDE-Certified Non-Public School)",
+      "entity_name": "EKO Multi Purpose Center, Inc.",
+      "ein": "95-3419354",
+      "city_state_zip": "Compton, CA 90221-3243",
+      "agency": "California Department of Education (CDE)",
+      "region": "Los Angeles",
+      "timeframe": "FY 2022-23 through FY 2025-26 (Post-revocation cash: Feb 5, 2026 \u2013 May 22, 2026)",
+      "title": "CDE-Certified Non-Public Special Education School EKO Multi Purpose Center Continued Receiving State Education Cash After Jan 2026 IRS Auto-Revocation",
+      "headline_metric": "$12,246.54 in post-revocation CDE cash across 15 payments (Feb\u2013May 2026, including 12 payments totaling $10,297.56 after Apr 14 IRS public posting), out of $134,890.30 FY22\u2013FY25 total",
+      "amount_low_usd": 12246.54,
+      "amount_high_usd": 134890.3,
+      "amount_basis": "Exact Open FI$Cal CDE post-revocation cash disbursed after 2026-01-15 ($12,246.54 across 15 payments) vs. total FY22\u2013FY25 Open FI$Cal CDE disbursements ($134,890.30 across 142 payments); does not include local school district NPS tuition contracts (e.g., Compton Unified / LAUSD) which accounted for ~$1.14M\u2013$1.44M annual revenue on its last filed Form 990s.",
+      "irs_auto_revocation_record": {
+        "ein": "95-3419354",
+        "legal_name": "EKO MULTI PURPOSE CENTER INC",
+        "dba_name": "",
+        "address": "403 S SANTA FE AVE, COMPTON, CA 90221-3243",
+        "exemption_type": "03 (501(c)(3))",
+        "revocation_date": "2026-01-15",
+        "revocation_posting_date": "2026-04-14",
+        "reinstatement_date": null,
+        "present_in_dec_2026_eo_bmf": false,
+        "last_form_990_filed": "FY 2022 ($1,140,410 revenue, $1,240,404 expenses)"
+      },
+      "open_fiscal_disbursements": {
+        "vendor_name": "EKO MULTI PURPOSE CENTER INC",
+        "department": "Department of Education (CDE)",
+        "fy22_fy25_total_usd": 134890.3,
+        "fy22_fy25_tx_count": 142,
+        "date_range": "2022-08-01 to 2026-05-22",
+        "post_revocation_total_usd": 12246.54,
+        "post_revocation_tx_count": 15,
+        "post_posting_total_usd": 10297.56,
+        "post_posting_tx_count": 12,
+        "post_revocation_transactions": [
+          {
+            "date": "2026-02-05",
+            "amount_usd": 139.7
+          },
+          {
+            "date": "2026-02-05",
+            "amount_usd": 1056.64
+          },
+          {
+            "date": "2026-02-05",
+            "amount_usd": 752.64
+          },
+          {
+            "date": "2026-04-16",
+            "amount_usd": 790.86
+          },
+          {
+            "date": "2026-04-16",
+            "amount_usd": 202.95
+          },
+          {
+            "date": "2026-04-16",
+            "amount_usd": 1139.84
+          },
+          {
+            "date": "2026-04-16",
+            "amount_usd": 150.7
+          },
+          {
+            "date": "2026-04-16",
+            "amount_usd": 1535.04
+          },
+          {
+            "date": "2026-04-16",
+            "amount_usd": 1067.22
+          },
+          {
+            "date": "2026-05-22",
+            "amount_usd": 1726.4
+          },
+          {
+            "date": "2026-05-22",
+            "amount_usd": 165.0
+          },
+          {
+            "date": "2026-05-22",
+            "amount_usd": 1214.22
+          },
+          {
+            "date": "2026-05-22",
+            "amount_usd": 228.25
+          },
+          {
+            "date": "2026-05-22",
+            "amount_usd": 1248.0
+          },
+          {
+            "date": "2026-05-22",
+            "amount_usd": 829.08
+          }
+        ]
+      },
+      "framing_and_caveats": "Single-EIN entity nationwide (EIN 95-3419354, Compton, CA; confirmed via ProPublica and CDE School Directory CDS Code 19-73437-6934723 at identical address 403 S Santa Fe Ave, Compton). Operates an active CDE-certified Non-Public School (NPS) serving special-education students ages 5\u201322 (~$1.14M\u2013$1.44M annual revenue in FY2018\u2013FY2022). Stopped filing Form 990s after FY2022, triggering IRS auto-revocation effective Jan. 15, 2026 (publicly posted Apr. 14, 2026; unreinstated in Dec. 2026 EO BMF). CDE continued disbursing nutrition/education payments through May 22, 2026 (15 post-revocation payments, 12 after public posting). Note: NPS certification does not solely depend on 501(c)(3) status, but loss of federal tax exemption for 3+ years of unfiled 990s raises material governance and CDE nutrition/grant eligibility red flags.",
+      "novelty_verification": "Zero overlap in audit-dataset.json (366 cases, 417 entities). Google Search confirms zero prior investigative press or audit coverage.",
+      "provenance_urls": [
+        "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_6100_DepartmentofEducation_FY25.csv",
+        "https://projects.propublica.org/nonprofits/organizations/953419354",
+        "https://sd.cde.ca.gov/schooldirectory/details?cdscode=19734376934723",
+        "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads"
+      ]
+    },
+    {
+      "id": "w23-grants-fiscal-parent-university-fresno-oag-delinquent-cpuc-117m-capacity-gap",
+      "rank": 5,
+      "category": "CA OAG Delinquent Nonprofit / Extreme Award-to-Revenue Capacity Anomaly",
+      "entity_name": "Parent University",
+      "ein": "93-3905807",
+      "city_state_zip": "Fresno, CA",
+      "agency": "California Public Utilities Commission (CPUC)",
+      "region": "Central Valley",
+      "timeframe": "FY 2023-24 through FY 2025-26 (Grant term: Jun 24, 2024 \u2013 Jun 24, 2026)",
+      "title": "CA OAG-Delinquent Fresno Nonprofit Parent University Awarded $1.17M CPUC Broadband Grant Despite Only $65K Annual Form 990 Revenue (18x Capacity Gap)",
+      "headline_metric": "$1,174,434.00 CPUC CASF broadband grant (18.0x its $65,246 TY2024 Form 990 revenue and 192x its $6,105 TY2023 revenue) + $41,269.29 Open FI$Cal cash, overlapping current Dec 2026 CA OAG Delinquent status",
+      "amount_low_usd": 41269.29,
+      "amount_high_usd": 1174434.0,
+      "amount_basis": "Low: $41,269.29 verified Open FI$Cal CPUC cash disbursement (2025-04-17). High: $1,174,434.00 total CPUC CASF Adoption Account award in California Grants Portal (PortalID 86336, GrantID 41225; CPUC Resolution T-17819).",
+      "ca_oag_status": {
+        "current_dec_2026_status": "Delinquent",
+        "registry_number": "CT0293467",
+        "sos_entity_number": "5942705",
+        "city": "FRESNO, CA",
+        "framing_note": "Framed strictly as current Dec. 2026 CA OAG Delinquent status overlapping an active 2024\u20132026 state grant and 2025 Open FI$Cal disbursement (CA OAG Current Issuance Date is not used as delinquency start date)."
+      },
+      "form_990_capacity_context": {
+        "ty2023_revenue_usd": 6105,
+        "ty2023_expenses_usd": 6105,
+        "ty2024_revenue_usd": 65246,
+        "ty2024_expenses_usd": 63444,
+        "award_to_ty2024_revenue_ratio": 18.0,
+        "award_to_ty2023_revenue_ratio": 192.37
+      },
+      "open_fiscal_disbursements": {
+        "vendor_name": "PARENT UNIVERSITY",
+        "department": "Public Utilities Commission",
+        "total_usd": 41269.29,
+        "tx_count": 1,
+        "transactions": [
+          {
+            "date": "2025-04-17",
+            "amount_usd": 41269.29
+          }
+        ]
+      },
+      "california_grants_portal_awards": [
+        {
+          "portal_id": "86336",
+          "grant_id": "41225",
+          "fiscal_year": "2023-2024",
+          "agency": "Public Utilities Commission",
+          "project_title": "Parent University: California",
+          "award_amount_usd": 1174434.0,
+          "start_date": "2024-06-24",
+          "end_date": "2026-06-24",
+          "cpuc_resolution": "Resolution T-17819 (June 21, 2024)"
+        }
+      ],
+      "framing_and_caveats": "Verified Fresno 501(c)(3) (EIN 93-3905807, active in IRS EO BMF, SOS 5942705, RCT CT0293467). Note: IRS 501(c)(3) status is active; the dual anomaly is (1) an extreme 18x\u2013192x award-to-revenue capacity gap ($1.17M CPUC CASF award to a newly formed nonprofit with only $6,105 TY2023 and $65,246 TY2024 revenue, where only $41,269.29 or 3.5% had disbursed via Open FI$Cal by FY25-26), combined with (2) current Dec. 2026 CA OAG Registry Delinquent status prohibiting charitable solicitation/operation until cured.",
+      "novelty_verification": "Zero overlap in audit-dataset.json (366 cases, 417 entities). Google Search confirms zero prior investigative press or audit coverage.",
+      "provenance_urls": [
+        "https://data.ca.gov/dataset/california-grants-portal",
+        "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M534/K255/534255802.PDF",
+        "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
+        "https://projects.propublica.org/nonprofits/organizations/933905807"
+      ]
+    },
+    {
+      "id": "w23-fiscal-grants-root-and-rebound-oag-delinquent-bscc-cdcr-142m",
+      "rank": 6,
+      "category": "CA OAG Delinquent Nonprofit Receiving Active State Corrections Cash & Grants",
+      "entity_name": "Root & Rebound",
+      "ein": "46-3876220",
+      "city_state_zip": "Oakland, CA 94612",
+      "agency": "Board of State and Community Corrections (BSCC) & California Department of Corrections and Rehabilitation (CDCR)",
+      "region": "Bay Area",
+      "timeframe": "FY 2023-24 through FY 2027-28 (Open FI$Cal cash through Feb 20, 2026; CDCR grant through Jun 30, 2028)",
+      "title": "CA OAG-Delinquent Root & Rebound Received $705.8K in BSCC Cash (Including $347.8K in 2025\u20132026) Alongside an Active $717.4K CDCR Grant",
+      "headline_metric": "$705,794.00 in Open FI$Cal BSCC cash ($347,798.00 in 2025\u20132026 through Feb 20, 2026) + $717,426.00 active FY24-25 CDCR grant ($1,423,220.00 combined), overlapping current Dec 2026 CA OAG Delinquent status",
+      "amount_low_usd": 347798.0,
+      "amount_high_usd": 1423220.0,
+      "amount_basis": "Low: $347,798.00 net Open FI$Cal BSCC cash disbursed in CY 2025\u20132026 (8 transactions through 2026-02-20). High: $1,423,220.00 combined BSCC FY23\u2013FY25 Open FI$Cal cash ($705,794.00) plus active CDCR grant ($717,426.00, 2025-07-01 through 2028-06-30).",
+      "ca_oag_status": {
+        "current_dec_2026_status": "Delinquent",
+        "registry_number": "CT0201123",
+        "sos_entity_number": "3609528",
+        "city": "OAKLAND, CA",
+        "framing_note": "Framed strictly as current Dec. 2026 CA OAG Registry of Charities Delinquent status overlapping 2025\u20132026 BSCC disbursements and an active 2025\u20132028 CDCR grant (CA OAG Current Issuance Date is not used as delinquency start date)."
+      },
+      "form_990_context": {
+        "ty2023_revenue_usd": 3889803,
+        "ty2023_expenses_usd": 4126957,
+        "ty2022_revenue_usd": 4317467,
+        "ty2022_expenses_usd": 5002238,
+        "note": "Two consecutive operating deficits (-$684.8K in TY2022; -$237.2K in TY2023); active in IRS EO BMF."
+      },
+      "open_fiscal_disbursements": {
+        "vendor_name": "ROOT & REBOUND",
+        "department": "Board of State and Community Corrections (State & Community Corrections)",
+        "fy23_fy25_total_usd": 705794.0,
+        "fy23_fy25_tx_count": 14,
+        "cy2025_2026_net_usd": 347798.0,
+        "cy2025_2026_tx_count": 8,
+        "date_range": "2023-08-29 to 2026-02-20",
+        "cy2025_2026_transactions": [
+          {
+            "date": "2025-01-02",
+            "amount_usd": 57849.0
+          },
+          {
+            "date": "2025-03-06",
+            "amount_usd": 53727.0
+          },
+          {
+            "date": "2025-05-21",
+            "amount_usd": 55227.0
+          },
+          {
+            "date": "2025-05-21",
+            "amount_usd": 55227.0
+          },
+          {
+            "date": "2025-06-05",
+            "amount_usd": -55227.0
+          },
+          {
+            "date": "2025-09-09",
+            "amount_usd": 58266.0
+          },
+          {
+            "date": "2025-12-05",
+            "amount_usd": 63266.0
+          },
+          {
+            "date": "2026-02-20",
+            "amount_usd": 59463.0
+          }
+        ]
+      },
+      "california_grants_portal_awards": [
+        {
+          "portal_id": "118122",
+          "grant_id": "117258",
+          "fiscal_year": "2024-2025",
+          "agency": "CA Department of Corrections and Rehabilitation",
+          "project_title": "Root & Rebound",
+          "award_amount_usd": 717426.0,
+          "start_date": "2025-07-01",
+          "end_date": "2028-06-30"
+        }
+      ],
+      "framing_and_caveats": "Verified Oakland 501(c)(3) reentry legal nonprofit (EIN 46-3876220, active in IRS EO BMF, SOS 3609528, RCT CT0201123). Under California Government Code \u00a712586 and CA OAG regulations, a charity listed as Delinquent on the Registry of Charities and Fundraisers is prohibited from operating or soliciting charitable assets in California until filings are cured. Note: IRS 501(c)(3) status remains active; Open FI$Cal also shows a duplicate $55,227.00 BSCC payment on 2025-05-21 that required a -$55,227.00 reversal on 2025-06-05.",
+      "novelty_verification": "Zero overlap in audit-dataset.json (366 cases, 417 entities). Google Search confirms zero prior investigative press or audit coverage of its CA OAG delinquency or state corrections grant compliance.",
+      "provenance_urls": [
+        "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_5227_State&CommunityCorrections_FY25.csv",
+        "https://data.ca.gov/dataset/california-grants-portal",
+        "https://projects.propublica.org/nonprofits/organizations/463876220"
+      ]
+    }
+  ]
+}

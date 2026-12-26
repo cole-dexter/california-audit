@@ -1,0 +1,438 @@
+{
+  "metadata": {
+    "wave": 23,
+    "hunter": "fac-cal-untapped-23",
+    "generated_at": "2026-12-26",
+    "mission": "Discover 6 significant, provable, previously UNREPORTED California FY2024-FY2026 Federal Audit Clearinghouse (FAC) Single Audit breakthroughs with ZERO overlap against all 366 existing cases and 417 entities in src/data/audit-dataset.json.",
+    "dedup_baseline": {
+      "audit_dataset_cases": 366,
+      "audit_dataset_entities": 417,
+      "overlap_count": 0
+    },
+    "sources_mined": [
+      "GSA Federal Audit Clearinghouse Full Public Dissemination CSVs (app.fac.gov/dissemination/public-data/gsa/full/{general,findings,findings_text}.csv) \u2014 7,822 California FY2024-FY2026 public non-tribal Single Audits scanned completely",
+      "GSA Federal Audit Clearinghouse Public Search Portal (app.fac.gov/dissemination/search/) \u2014 FY2024-FY2026 California Single Audits cross-checked for latest Dec. 2026 acceptances",
+      "GSA Federal Audit Clearinghouse Official Single Audit PDFs (app.fac.gov/dissemination/report/pdf/<report_id>) \u2014 35 California Single Audit PDFs downloaded and read verbatim via pypdf",
+      "Google Web & News Search \u2014 press-coverage and novelty verification for all shortlisted candidates"
+    ],
+    "disqualified_candidates_audit_trail": [
+      "Rialto Unified School District (2025-06-GSAFAC-0000410706, FY2025, $3,043,824 USDA Child Nutrition questioned costs): DISQUALIFIED \u2014 already covered by Inland Empire Community News (Nov. 23, 2025) and disqualified in Wave 22.",
+      "County of Humboldt (2025-06-GSAFAC-0000419437, FY2025, $140.23M SEFA, Adverse GAAP Opinion): DISQUALIFIED after verbatim PDF check \u2014 Adverse opinion applied solely to a single omitted Discretely Presented Component Unit (Fortuna Fire Protection District) under GASB rules; all primary government opinion units were Unmodified.",
+      "Redwood Region Economic Development Commission (2025-06-GSAFAC-0000404285, FY2025, Adverse GAAP): DISQUALIFIED after verbatim PDF check \u2014 standard regulatory-basis financial statements (Unmodified on regulatory basis, zero audit findings).",
+      "San Dieguito Union High School District (2025-06-GSAFAC-0000404498, FY2025, Disclaimer GAAP): DISQUALIFIED after verbatim PDF check \u2014 Disclaimer applied solely to Aggregate Discretely Presented Component Units; primary district opinion units were Unmodified.",
+      "Highlands Community Charter and Technical Schools (2024-06-GSAFAC-0000396099, FY2024, Disclaimer GAAP + Going Concern): DISQUALIFIED \u2014 extensively covered in Sacramento Bee and FCMAT investigations.",
+      "North County LGBTQ Resource Center (2024-12-GSAFAC-0000377784, FY2024, Finding 2024-001 listing $407,450 Questioned Costs): Passed over because the $407,450 figure was attached to a Section II Financial Statement closing finding while Section III Federal Award Findings stated 'None identified' and compliance opinion was Unmodified, creating clerical ambiguity.",
+      "Pond Union School District (2024-06-GSAFAC-0000362361, FY2024, $363,910 COVID-19 ESF 84.425 Questioned Costs): Passed over in favor of stronger breakthroughs because all 19 sampled Personnel Activity Reports (PARs) were actually completed and signed, just completed late."
+    ]
+  },
+  "discoveries": [
+    {
+      "id": "w23-fac-esperanza-ffa-fy24-adverse-title-ive-450k-exec-settlement-qc",
+      "rank": 1,
+      "track": "GSA FAC Single Audit \u2014 Adverse Compliance Opinion & Known Questioned Costs",
+      "category": "Foster Care Nonprofit Adverse Compliance Opinion & Unallowable Executive Settlement",
+      "title": "Esperanza Foster Family Agency, Inc. (FY2024 Single Audit): Adverse Compliance Opinion on Federal Title IV-E Foster Care After Charging a $450,000 Former-Executive Employment Settlement Directly to Foster Care Funds \u2014 Alongside Unresolved Repeat Material Weaknesses Over Board Oversight & Unreviewed CEO/COO Credit Cards",
+      "agency": "Esperanza Foster Family Agency, Inc. (Board of Directors, Executive Leadership; Title IV-E Passed Through California Department of Social Services)",
+      "region": "Central Valley",
+      "timeframe": "FY2023-FY2024 (Year Ended December 31, 2024; Audit Report September 29, 2025; FAC Accepted October 9, 2025)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "critical",
+      "headline_metric": "Adverse Compliance Opinion on HHS Foster Care \u2014 Title IV-E (ALN 93.658) with $450,000 in auditor-verified Known Questioned Costs (34.6% of its entire $1,298,777 federal SEFA) after Esperanza charged a $450,000 employment-dispute settlement paid to a former executive directly to the federal foster care program (Finding 2024-004, MW), compounded by three financial-statement Material Weaknesses including unresolved repeat failures in Board oversight (2024-001 / 2023-001 Not Implemented) and unreviewed CEO/COO credit card spending (2024-002 / 2023-002 Not Implemented).",
+      "amount_low_usd": 450000,
+      "amount_high_usd": 450000,
+      "amount_basis": "Exact auditor-verified Known Questioned Costs ($450,000) reported in Finding 2024-004 (p. 31 of Single Audit PDF) for charging an unallowable employment-dispute settlement paid to a former executive directly to HHS Foster Care \u2014 Title IV-E (ALN 93.658), representing 34.6% of the agency's $1,298,777 total FY2024 SEFA. Prior-year Finding 2023-004 (Status: Not Implemented) had previously questioned $11,454 in unallowable costs ($2,275 employee meals + $9,179 investment advisory fees).",
+      "fac_metadata": {
+        "report_id": "2024-12-GSAFAC-0000385046",
+        "ein": "30-0710790",
+        "uei": "E7E3GH3MD5H5",
+        "audit_year": 2024,
+        "fy_end_date": "2024-12-31",
+        "audit_report_date": "2025-09-29",
+        "fac_accepted_date": "2025-10-09",
+        "auditor_firm": "Price Paige & Company (Clovis, CA)",
+        "sefa_total_usd": 1298777,
+        "gaap_opinion": "Unmodified",
+        "compliance_opinion": "Adverse on HHS Foster Care \u2014 Title IV-E (ALN 93.658)",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest filing on GSA FAC as of Dec. 26, 2026 (no FY2025 Single Audit filed; prior filings FY2020-FY2023 verified on FAC: 2023-12-GSAFAC-0000042672 accepted June 5, 2024).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2024-004",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Adverse Opinion)",
+          "program": "HHS Foster Care \u2014 Title IV-E (ALN 93.658, passed through CDSS)",
+          "questioned_costs_known_usd": 450000,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2023-004"
+          ],
+          "verbatim_summary": "During testing of allowable costs/cost principles charged to Foster Care \u2014 Title IV-E (93.658), auditors identified a $450,000 payment made to a former executive in settlement of an employment dispute that was charged directly to the federal program. Under 2 CFR 200.403, the $450,000 is unallowable and represents questioned costs that must be refunded to the federal awarding agency or otherwise resolved, driving an Adverse Opinion on Title IV-E compliance. Prior-year Finding 2023-004 ($11,454 unallowable employee meals and investment advisory fees) was marked 'Not implemented'."
+        },
+        {
+          "finding_id": "2024-001",
+          "type": "Material Weakness in Internal Control Over Financial Reporting & Compliance",
+          "program": "Entity-Wide Governance / Title IV-E (ALN 93.658)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2023-001"
+          ],
+          "verbatim_summary": "Lack of Board Oversight: The Board of Directors did not consistently exercise oversight of financial reporting and compliance matters, directly contributing to the additional FY2024 audit findings. Prior-year Finding 2023-001 (Status: Not implemented) documented missing Board meeting minutes, no written approval of disbursements over $1,000, and officer bonuses approved via email without a majority vote."
+        },
+        {
+          "finding_id": "2024-002",
+          "type": "Material Weakness in Internal Control Over Financial Reporting & Compliance",
+          "program": "Executive Disbursements / Title IV-E (ALN 93.658)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2023-002"
+          ],
+          "verbatim_summary": "Credit Card Approval Process: Credit card charges made by the CEO and COO were not subject to independent review or approval, violating internal policy requiring Board review of credit card transactions for Rigoberto Gutierrez (CEO) and Claudia Gutierrez (COO) (prior Finding 2023-002, Status: Not implemented)."
+        },
+        {
+          "finding_id": "2024-003",
+          "type": "Material Weakness in Internal Control Over Financial Reporting & Compliance",
+          "program": "Financial Statement Close / Title IV-E (ALN 93.658)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Failure to Accrue Material Expense: Auditors identified a material expense incurred prior to December 31, 2024 that was not recorded as an accrued liability, requiring a proposed audit adjustment to bring financial statements into GAAP compliance."
+        }
+      ],
+      "management_response_summary": "Esperanza referenced its attached Corrective Action Plan (PDF pages 36-37, scanned/image pages) in response to Findings 2024-001 through 2024-004. Notably, three of four prior-year findings (2023-001 Board Oversight, 2023-002 CEO/COO Credit Card Approval, and 2023-004 Allowable Costs) remained 'Not implemented' in FY2024; only 2023-003 (gift card tracking) was marked implemented.",
+      "framing_and_caveats": "No criminal fraud is alleged in the audit report. The Adverse Opinion applies to federal compliance for Title IV-E Foster Care (ALN 93.658), while the financial statement GAAP opinion was Unmodified. The $450,000 represents auditor-verified Known Questioned Costs requiring resolution or repayment to HHS/CDSS; whether CDSS or HHS has formally issued a final repayment determination after October 2025 is not disclosed in the FAC filing.",
+      "novelty_verification": "Google Search for '\"Esperanza Foster Family Agency\" audit OR \"450,000\" OR \"adverse\" OR \"questioned costs\"' returned zero news articles or investigative reports (only raw ProPublica Nonprofit Explorer and Philanthropy.org 990 aggregators). Zero overlap with all 366 cases and 417 entities in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2024-12-GSAFAC-0000385046",
+        "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000385046"
+      ]
+    },
+    {
+      "id": "w23-fac-merced-fy25-dual-qualified-slfrf-home-23m-unvetted-contracts",
+      "rank": 2,
+      "track": "GSA FAC Single Audit \u2014 Municipal Dual Qualified Compliance Opinions & 7 Material Weaknesses",
+      "category": "Municipal SLFRF & HUD HOME Procurement, Subrecipient & GAAP Control Breakdown",
+      "title": "City of Merced (FY2025 Single Audit, Accepted Aug. 25, 2026): Dual Qualified Compliance Opinions on $28.68M Federal Portfolio With 100% Failure Across $23.36M in Sampled SLFRF Contracts, Zero Subrecipient Monitoring, $3.19M SEFA Misreporting & $7.67M Fund Balance Error Restatement",
+      "agency": "City of Merced (Finance Department, Housing Division, Engineering Department)",
+      "region": "Central Valley",
+      "timeframe": "FY2024-FY2025 (Year Ended June 30, 2025; Audit Report August 13-14, 2026; FAC Accepted August 25, 2026)",
+      "taxonomy_id": "weak_internal_controls",
+      "severity": "critical",
+      "headline_metric": "Dual Qualified Compliance Opinions on Treasury COVID-19 SLFRF (ALN 21.027) and HUD HOME (ALN 14.239) across 7 Material Weaknesses (2025-001, 2025-002, 2025-004 through 2025-008): 7 of 7 sampled SLFRF contracts (100%, totaling $23,361,562) lacked ALL 2 CFR 200 Appendix II federal clauses and SAM.gov suspension/debarment checks (2025-007); 3 of 3 SLFRF subrecipients (100%) had zero 2 CFR 200.332 monitoring (2025-008); $3,185,688 in gross SEFA misreporting errors (2025-004); zero HOME HQS inspection policies or Davis-Bacon certified payrolls (2025-005, 2025-006); and a $7,671,877 governmental fund balance error-correction restatement (2025-001).",
+      "amount_low_usd": 3185688,
+      "amount_high_usd": 23361562,
+      "amount_basis": "Low bound ($3,185,688) is the exact sum of gross SEFA reporting misstatements identified in Material Weakness Finding 2025-004 ($2,591,181 overstatement of HOME ALN 14.239 subrecipient pass-throughs + $418,183 understatement of SLFRF ALN 21.027 subrecipient pass-throughs + $176,324 understatement of SLFRF expenditures). High bound ($23,361,562) is the exact contracted services dollar volume across the 7 of 7 sampled SLFRF procurement contracts that lacked both SAM.gov debarment verification and mandatory 2 CFR 200 Appendix II contract clauses (Finding 2025-007). Separately, Note 18 / Finding 2025-001 recorded a $7,671,877 governmental fund balance error-correction restatement (-$6,494,193 Public Facilities Impact Fee Fund; -$1,177,684 General Fund). Strictly non-additive across accounting/contracting metrics; $0 federal questioned costs were quantified.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000426650",
+        "ein": "94-6000371",
+        "uei": "L6YVDNJHHSQ7",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-08-14",
+        "fac_accepted_date": "2026-08-25",
+        "auditor_firm": "Eide Bailly LLP (Sacramento, CA)",
+        "sefa_total_usd": 28682887,
+        "gaap_opinion": "Unmodified (with Emphasis of Matter for Error Corrections, GASB 101, and Reporting Entity Change)",
+        "compliance_opinion": "Qualified on COVID-19 SLFRF (ALN 21.027) and HUD HOME (ALN 14.239); Unmodified on Highway Planning (20.205) and SAFER (97.083)",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest filing on GSA FAC as of Dec. 26, 2026 (prior filings: FY2024 2024-06-GSAFAC-0000400592 accepted Feb. 19, 2026; FY2023 2023-06-GSAFAC-0000382803 accepted Oct. 22, 2025). City's CAP sets HOME policy implementation target for end of January 2027.",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-007",
+          "type": "Material Weakness & Material Noncompliance (Basis for Qualified Opinion on SLFRF)",
+          "program": "U.S. Treasury COVID-19 SLFRF (ALN 21.027)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Procurement and Suspension & Debarment: For 7 of 7 sampled SLFRF procurement contracts (out of 15 total, representing $23,361,562 in contracted services), the City failed to include mandatory 2 CFR 200 Appendix II federal contract provisions AND had zero evidence that contractors were checked against SAM.gov for suspension or debarment prior to contracting."
+        },
+        {
+          "finding_id": "2025-008",
+          "type": "Material Weakness & Material Noncompliance / Scope Limitation (Basis for Qualified Opinion on SLFRF)",
+          "program": "U.S. Treasury COVID-19 SLFRF (ALN 21.027)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Subrecipient Monitoring: For 3 of 3 sampled SLFRF subrecipients (100%), the City performed none of the required 2 CFR 200.332(a)-(i) monitoring procedures, preventing auditors from performing compliance audit procedures and creating an audit scope limitation."
+        },
+        {
+          "finding_id": "2025-005 & 2025-006",
+          "type": "Material Weaknesses & Material Noncompliance / Scope Limitations (Basis for Qualified Opinion on HOME)",
+          "program": "HUD HOME Investment Partnerships Program (ALN 14.239, Awards M16-M24)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Finding 2025-005: City had not established formal Housing Quality Standards (HQS) monitoring procedures across active HOME projects. Finding 2025-006: City could not provide a schedule of construction weeks of performance or ANY Davis-Bacon certified payroll reports for the sampled HOME construction project, forcing a scope limitation where auditors could not determine whether questioned costs exist."
+        },
+        {
+          "finding_id": "2025-004",
+          "type": "Material Weakness in Internal Control Over Compliance",
+          "program": "SLFRF (ALN 21.027) & HUD HOME (ALN 14.239)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "SEFA Misreporting: Initial SEFA understated SLFRF expenditures by $176,324, understated SLFRF subrecipient pass-throughs by $418,183, and overstated HOME subrecipient pass-throughs by $2,591,181 ($3,185,688 gross reporting errors) because finance staff and program managers did not distinguish subrecipients from beneficiaries."
+        },
+        {
+          "finding_id": "2025-001 & 2025-002",
+          "type": "Material Weaknesses in Internal Control Over Financial Reporting",
+          "program": "Citywide Governmental Funds & Year-End Financial Close",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Finding 2025-001: Failure to defer receivables collected outside the 90-day availability window required a $7,671,877 error-correction restatement of beginning governmental fund balances (-$6,494,193 Public Facilities Impact Fee Fund; -$1,177,684 General Fund). Finding 2025-002: Unrecorded year-end AP/accruals, negative revenue balances, unrecorded GASB 96 SBITAs, improper land-held-for-resale valuation, and reliance on Eide Bailly to draft financial statements."
+        }
+      ],
+      "management_response_summary": "In its CAP (compiled by Deputy Finance Officer Kuljit Singh), Merced concurred with all 8 findings, acknowledging finance and program staff did not fully understand subrecipient vs. beneficiary distinctions (2025-004), that Housing Division lacked staff and training for rental monitoring with the Director of Development Services position currently vacant (2025-005, target completion end of January 2027), and that finance staff updated 60/90-day revenue availability policies.",
+      "framing_and_caveats": "No fraud, vendor debarment hits, or quantified federal questioned costs were identified in Eide Bailly's audit ($0 questioned costs; Finding 2025-006 explicitly noted auditors were unable to determine whether Davis-Bacon questioned costs exist due to missing certified payrolls). The $23,361,562 figure represents the total contract value of the 7 sampled SLFRF contracts that lacked mandatory federal clauses and SAM.gov checks, not unallowable spending.",
+      "novelty_verification": "Google Search for '\"City of Merced\" \"23,361,562\" OR \"7,671,877\" OR \"single audit\" \"2025\" OR \"HOME\" \"qualified opinion\"' returned zero news articles or press coverage. Zero overlap with existing dataset cases (existing entity ent-mission-merced is Mission Merced Incorporated, a separate nonprofit).",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000426650",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000426650"
+      ]
+    },
+    {
+      "id": "w23-fac-la-verne-fy25-9-87m-title-iv-excess-cash-questioned-costs",
+      "rank": 3,
+      "track": "GSA FAC Single Audit \u2014 Higher Education Multi-Million-Dollar Questioned Costs",
+      "category": "Higher Education Title IV Excess Cash & Student Financial Aid Controls",
+      "title": "University of La Verne (FY2025 Single Audit, Accepted March 26, 2026): $9.87M in Auditor-Verified Questioned Costs After Holding a $10.66M Title IV Student Aid Drawdown for 18 Days \u2014 Alongside Repeat R2T4 Review Breakdown & Late NSLDS Reporting",
+      "agency": "University of La Verne (Financial Aid Office, Registrar's Office, Finance/Treasury)",
+      "region": "Los Angeles",
+      "timeframe": "FY2024-FY2025 (Year Ended June 30, 2025; Audit Report March 24, 2026; FAC Accepted March 26, 2026)",
+      "taxonomy_id": "weak_internal_controls",
+      "severity": "high",
+      "headline_metric": "$9,872,238 in auditor-verified Questioned Costs on U.S. Department of Education Student Financial Assistance Cluster ($77,882,343 SEFA) after University of La Verne drew down $10,662,472 in January 2025 and held it 18 days before disbursing to students \u2014 violating 34 CFR 668.166(a) excess cash rules (Finding 2025-002) \u2014 accompanied by an unresolved repeat R2T4 withdrawal-return finding (2025-001 / 2024-001) with zero retained secondary review evidence across 20/20 sampled students, and delayed NSLDS enrollment reporting across two graduating cohorts (2025-003).",
+      "amount_low_usd": 9872238,
+      "amount_high_usd": 10662472,
+      "amount_basis": "Low bound ($9,872,238) is the exact auditor-verified Questioned Costs figure reported in Finding 2025-002 (p. 37 of Single Audit PDF), computed as the portion of the premature advance drawdown exceeding the 1% prior-year tolerance threshold held past 7 days under 34 CFR 668.166(a). High bound ($10,662,472) is the exact total January 2025 Title IV advance drawdown held for 18 days prior to student disbursement.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000411024",
+        "ein": "95-1644026",
+        "uei": "KGP6EXJ2DEM1",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-03-24",
+        "fac_accepted_date": "2026-03-26",
+        "auditor_firm": "Baker Tilly US, LLP (Los Angeles, CA)",
+        "sefa_total_usd": 77882343,
+        "gaap_opinion": "Unmodified",
+        "compliance_opinion": "Unmodified (3 Significant Deficiencies & Noncompliance on SFA Cluster)",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest filing on GSA FAC as of Dec. 26, 2026 (prior filings FY2021-FY2024 verified on FAC: FY2024 2024-06-GSAFAC-0000358736 accepted March 26, 2025).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-002",
+          "type": "Significant Deficiency in Internal Control Over Compliance & Instance of Noncompliance",
+          "program": "U.S. Department of Education \u2014 Student Financial Assistance Cluster",
+          "questioned_costs_known_usd": 9872238,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Cash Management (34 CFR 668.166(a) Excess Cash): Out of 7 sampled draws (48 total), University of La Verne made an advance drawdown of $10,662,472 in January 2025 to cover anticipated February 2025 disbursements and held the funds 18 days before disbursing to students \u2014 violating the 3-business-day disbursement rule and 7-day / 1% excess-cash tolerance limit. Advance drawdowns totaling $9,872,238 exceeded the 1% prior-year tolerance and were reported as Questioned Costs."
+        },
+        {
+          "finding_id": "2025-001",
+          "type": "Significant Deficiency in Internal Control Over Compliance & Instance of Noncompliance",
+          "program": "U.S. Department of Education \u2014 Student Financial Assistance Cluster",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-001"
+          ],
+          "verbatim_summary": "Return of Title IV Funds (34 CFR 668.22): Repeat of Finding 2024-001. In a sample of 20 withdrawn students (out of 109), 1 student's Title IV funds were returned late (48 days vs. 45-day limit) due to delayed Registrar reporting, and auditors could not observe retained evidence that ANY of the 20 R2T4 calculations were independently reviewed and approved."
+        },
+        {
+          "finding_id": "2025-003",
+          "type": "Significant Deficiency in Internal Control Over Compliance & Instance of Noncompliance",
+          "program": "U.S. Department of Education \u2014 Student Financial Assistance Cluster",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Enrollment Reporting (34 CFR 685.309(b)(2)): In a sample of 74 students, two graduating batches (May and June 2025) were reported to NSLDS 30 days and 4 days past the 60-day deadline, and 4 additional withdrawn students' status changes were reported late due to lack of internal controls over third-party NSLDS submissions."
+        }
+      ],
+      "management_response_summary": "Management agreed with Findings 2025-001, 2025-002, and 2025-003 and attached a Corrective Action Plan (PDF pages 44-46, scanned images). For Finding 2025-002, management stated the premature January 2025 drawdown reflected a conservative approach to ensure funds were available for February 2025 student disbursements, and calculated interest on the days outstanding and applied it to the program.",
+      "framing_and_caveats": "Critical context: This $9,872,238 Questioned Costs finding is a federal cash-management timing violation under 34 CFR 668.166(a), NOT theft, fraud, or unallowable student awards. The $10,662,472 drawdown was disbursed to students 18 days after receipt, the University calculated and applied interest to the program, and Baker Tilly issued an Unmodified compliance opinion on the Student Financial Assistance Cluster.",
+      "novelty_verification": "Google Search for '\"University of La Verne\" \"9,872,238\" OR \"10,662,472\" OR \"excess cash\" audit' returned zero news articles or investigative coverage. Zero overlap with all 366 cases and 417 entities in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000411024",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000411024"
+      ]
+    },
+    {
+      "id": "w23-fac-richmond-fy25-7yr-triple-disclaimer-rha-31-9m-unaudited",
+      "rank": 4,
+      "track": "GSA FAC Single Audit \u2014 Multi-Year Municipal Triple Disclaimer of Opinion",
+      "category": "Municipal Housing Authority 7-Year Audit Blackout & Triple Disclaimer of Opinion",
+      "title": "City of Richmond (FY2025 Single Audit, Accepted April 1, 2026): Seventh Consecutive Year of Triple Disclaimer of Opinion Over $31.88M in Unaudited Richmond Housing Authority Assets & All Three RHA Component Units \u2014 Leaving Business-Type Activities ($416.61M) Unauditable",
+      "agency": "City of Richmond (Finance Department, Richmond Housing Authority Enterprise Fund, RHA Properties, RHA Housing Corporation, RHA RAD LLC)",
+      "region": "Bay Area",
+      "timeframe": "FY2019-FY2025 (Year Ended June 30, 2025; Audit Report February 9, 2026; FAC Accepted April 1, 2026)",
+      "taxonomy_id": "weak_internal_controls",
+      "severity": "high",
+      "headline_metric": "Seventh consecutive fiscal year (FY2019-FY2025; verified FY2021-FY2025 on GSA FAC) of Triple Disclaimer of Opinion on City of Richmond's Business-Type Activities ($416,609,576 total assets; $169,393,685 net position), Richmond Housing Authority (RHA) Major Enterprise Fund ($31,879,403 unaudited assets; $25,935,217 unaudited net position \u2014 15.32% of Business-Type net position), and Aggregate Discretely Presented Component Units (RHA Properties, RHA Housing Corporation, RHA RAD LLC \u2014 100% of City discretely presented component units) because none of RHA's FY2025 financial statements have been audited.",
+      "amount_low_usd": 25935217,
+      "amount_high_usd": 31879403,
+      "amount_basis": "Low bound ($25,935,217) is the exact June 30, 2025 unaudited net position of the Richmond Housing Authority Major Enterprise Fund (ACFR p. 82, representing 15.32% of the City's $169,393,685 Business-Type Activities net position). High bound ($31,879,403) is the exact June 30, 2025 unaudited total assets of the RHA Enterprise Fund (ACFR p. 82, representing 7.52% of the City's $416,609,576 Business-Type Activities total assets, which also received a full Disclaimer of Opinion due to RHA's unaudited status). Strictly non-additive; $0 federal questioned costs on the City's $11,418,324 SEFA.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000412627",
+        "ein": "94-6000403",
+        "uei": "W856SVG77LP8",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-02-09",
+        "fac_accepted_date": "2026-04-01",
+        "auditor_firm": "Badawi & Associates, CPAs (Emeryville, CA)",
+        "sefa_total_usd": 11418324,
+        "gaap_opinion": "Disclaimer of Opinion on Business-Type Activities, Richmond Housing Authority Enterprise Fund, and Aggregate Discretely Presented Component Units; Unmodified on Governmental Activities, General Fund, Port of Richmond, Municipal Sewer, and Aggregate Remaining Fund Information",
+        "compliance_opinion": "Unmodified (on City of Richmond's $11,418,324 SEFA; RHA standalone federal compliance audits remain 4 years behind)",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest filing on GSA FAC as of Dec. 26, 2026. Five consecutive FAC filings (FY2021-FY2025: 2021-06-CENSUS-0000131955, 2022-06-CENSUS-0000131955, 2023-06-GSAFAC-0000030073, 2024-06-GSAFAC-0000356431, 2025-06-GSAFAC-0000412627) plus FY2019-FY2020 City ACFRs all carry identical Triple Disclaimers of Opinion. Official Richmond city records show RHA's standalone audit was only reaching FY2021 in April 2026 (with dual Disclaimers of Opinion).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "Triple Disclaimer of Opinion (FY2019-FY2025)",
+          "type": "Disclaimer of Opinion on Financial Statements (3 Opinion Units)",
+          "program": "Business-Type Activities, Richmond Housing Authority Enterprise Fund & RHA Component Units (RHA Properties, RHA Housing Corporation, RHA RAD LLC)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "FY2019-FY2024 Disclaimers of Opinion"
+          ],
+          "verbatim_summary": "Badawi & Associates disclaimed opinions on Business-Type Activities, the Richmond Housing Authority Enterprise Fund ($31,879,403 assets; $6,173,816 liabilities; $25,935,217 net position \u2014 7.52% of Business-Type assets, 15.32% of net position, and 4.89% of revenues), and Aggregate Discretely Presented Component Units (RHA Properties, RHA Housing Corporation, RHA RAD LLC \u2014 100% of City component units) because none of those entities have been audited for FY2025, extending an unbroken seven-year audit blackout dating back to FY2019."
+        }
+      ],
+      "management_response_summary": "In its March 3, 2026 Finance Department Council agenda report presenting the FY2025 ACFR, City staff transmitted the report for receipt without disputing the Triple Disclaimer. Separate Richmond Housing Authority audit catch-up filings (April 2025 for FY2020; April 2026 draft for FY2021) show RHA hired outside accounting consultants and added Finance Department staffing, yet remained four full fiscal years behind schedule with auditors still unable to render opinions on RHA's FY2020 and FY2021 statements.",
+      "framing_and_caveats": "Exact opinion scope: The Triple Disclaimer applies ONLY to Business-Type Activities, the Richmond Housing Authority Enterprise Fund, and the three RHA discretely presented component units. All other City of Richmond opinion units \u2014 including Governmental Activities, the General Fund, Port of Richmond, Municipal Sewer, and the City's $11,418,324 federal Single Audit \u2014 received Unmodified opinions with zero reportable Single Audit findings. No fraud is alleged in the FY2025 City ACFR.",
+      "novelty_verification": "Google Search for '\"City of Richmond\" \"Richmond Housing Authority\" \"Disclaimer of Opinion\" \"2025\"' and local Bay Area press checks ('Richmondside', 'Richmond Standard', 'East Bay Times') returned zero news articles covering the FY2025 seventh-consecutive-year Triple Disclaimer of Opinion (only municipal agenda packets and PDF archives). Zero overlap with all 366 cases and 417 entities in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000412627",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000412627"
+      ]
+    },
+    {
+      "id": "w23-fac-scintillon-fy25-900k-unliquidated-nih-dod-indirect-drawdowns",
+      "rank": 5,
+      "track": "GSA FAC Single Audit \u2014 Research Nonprofit Material Weakness & Repeat Cash Management Noncompliance",
+      "category": "Biomedical Research NIH/DoD Premature Indirect-Cost Drawdowns",
+      "title": "The Scintillon Institute (FY2025 Single Audit, Accepted Sept. 29, 2026): Material Weakness After Drawing ~$900,000 in NIH & DoD Federal R&D Funds for Unpaid Accounts-Payable Indirect Costs \u2014 Plus Unresolved Repeat Excess-Cash Noncompliance",
+      "agency": "The Scintillon Institute (San Diego Biomedical Research Nonprofit; HHS/NIH & DoD R&D Cluster)",
+      "region": "San Diego",
+      "timeframe": "FY2024-FY2025 (Year Ended December 31, 2025; Audit Report September 25, 2026; FAC Accepted September 29, 2026)",
+      "taxonomy_id": "weak_internal_controls",
+      "severity": "high",
+      "headline_metric": "Dual Financial-Statement & Federal-Compliance Material Weakness (Finding 2025-001) on $6,813,658 NIH/DoD Research & Development Cluster (ALNs 93.RD & 12.420) after Scintillon drew down approximately $900,000 in federal cash from the DHHS Payment Management System (13.2% of total SEFA) for indirect-cost-pool expenses that remained unpaid in Accounts Payable as of December 31, 2025 \u2014 exposing the institute to CMIA interest liability and potential questioned costs \u2014 paired with an unresolved Repeat Finding (2025-002 / 2024-001) for chronic federal drawdowns exceeding the 3-day disbursement limit.",
+      "amount_low_usd": 900000,
+      "amount_high_usd": 900000,
+      "amount_basis": "Exact ~$900,000 figure cited verbatim in Material Weakness Finding 2025-001 (pp. 25-28 of Single Audit PDF) for costs included in Scintillon's indirect cost pool that remained unliquidated in Accounts Payable at December 31, 2025 despite the related federal funds having already been drawn down from DHHS PMS (13.2% of $6,813,658 FY2025 SEFA, comprising $1,473,608 DoD Military Medical R&D ALN 12.420 and $5,340,050 NIH/HHS R&D).",
+      "fac_metadata": {
+        "report_id": "2025-12-GSAFAC-0000428335",
+        "ein": "45-4323888",
+        "uei": "WAADZMTALN67",
+        "audit_year": 2025,
+        "fy_end_date": "2025-12-31",
+        "audit_report_date": "2026-09-25",
+        "fac_accepted_date": "2026-09-29",
+        "auditor_firm": "Leaf & Cole, LLP (San Diego, CA)",
+        "sefa_total_usd": 6813658,
+        "gaap_opinion": "Unmodified",
+        "compliance_opinion": "Unmodified (Material Weakness 2025-001 & Repeat Significant Deficiency/Noncompliance 2025-002 on R&D Cluster)",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest filing on GSA FAC as of Dec. 26, 2026 (accepted Sept. 29, 2026; prior filings FY2021-FY2024 verified on FAC: FY2024 2024-12-GSAFAC-0000383519 accepted Sept. 30, 2025 had Cash Management Finding 2024-001, which remained unresolved in FY2025 as 2025-002).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-001",
+          "type": "Material Weakness in Internal Control Over Financial Reporting & Federal Compliance",
+          "program": "NIH & DoD Research and Development Cluster (ALNs 93.RD, 12.420)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Cash Management \u2014 Federal Funds Drawn Down for Indirect Costs Not Yet Liquidated: Approximately $900,000 in costs included in Scintillon's indirect cost pool remained recorded in Accounts Payable and had not been disbursed as of December 31, 2025, yet the related federal funds had already been drawn down from the DHHS Payment Management System based on accrual/invoice entry rather than actual cash outlays, violating 2 CFR 200.305(b) and exposing the Institute to CMIA interest liability and potential questioned costs."
+        },
+        {
+          "finding_id": "2025-002",
+          "type": "Significant Deficiency in Internal Control Over Compliance & Noncompliance",
+          "program": "NIH & DoD Research and Development Cluster (ALNs 93.RD, 12.420)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-001"
+          ],
+          "verbatim_summary": "Cash Management (Repeat of 2024-001): For a second consecutive year, funds were drawn down in excess of the three-day period recommended by the funding agency and failed to minimize the time elapsing between federal cash transfers and disbursement."
+        }
+      ],
+      "management_response_summary": "In its Corrective Action Plan (PDF pp. 33-37), management acknowledged both findings and explicitly recognized 'that it has drawn down excess funds' from the DHHS Payment Management System, committing to improve cash management policies and procedures in 2026 to tie federal drawdowns to actual immediate cash needs.",
+      "framing_and_caveats": "No fraud or misappropriation is alleged. Leaf & Cole issued Unmodified GAAP and Unmodified federal compliance opinions, and did not formally quantify adjudicated questioned costs (instead warning that the ~$900,000 accrual-based indirect drawdown 'may expose the Institute to... Questioned costs to the extent the $900,000 was allocated through the indirect cost rate prior to liquidation' and CMIA interest). Note also that FAC metadata reflects 17 finding rows because Findings 2025-001 and 2025-002 map across each individual R&D award line on the SEFA, not 17 separate audit findings.",
+      "novelty_verification": "Google Search for '\"Scintillon Institute\" \"900,000\" OR \"single audit\" OR \"cash management\" OR \"material weakness\"' returned zero news articles or press coverage (only ProPublica Nonprofit Explorer). Zero overlap with all 366 cases and 417 entities in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-12-GSAFAC-0000428335",
+        "https://app.fac.gov/dissemination/report/pdf/2025-12-GSAFAC-0000428335"
+      ]
+    },
+    {
+      "id": "w23-fac-loma-linda-univ-fy25-qualified-ntia-176k-broadband-qc",
+      "rank": 6,
+      "track": "GSA FAC Single Audit \u2014 Major University Qualified Compliance Opinion & Known Questioned Costs",
+      "category": "Higher Education Federal Broadband Grant Qualified Opinion & Misreported FFR",
+      "title": "Loma Linda University (FY2025 Single Audit, Accepted March 24, 2026): Qualified Compliance Opinion & $176,003 Known Questioned Costs on Commerce NTIA Broadband Grant After Drawing Reimbursement Early Without Full Payment & Misreporting Unpaid Costs on Federal Financial Report",
+      "agency": "Loma Linda University (Research Innovation & Industry Relations; U.S. Department of Commerce NTIA Award 06-09-C13050)",
+      "region": "Inland Empire",
+      "timeframe": "FY2024-FY2025 (Year Ended June 30, 2025; Audit Report March 24, 2026; FAC Accepted March 24, 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "headline_metric": "Qualified Compliance Opinion and Material Weakness (Finding 2025-001, Ernst & Young LLP) with $176,003 in auditor-verified Known Questioned Costs on U.S. Department of Commerce Connecting Minority Communities Pilot Program (ALN 11.028, Award 06-09-C13050, within LLU's $185,720,621 federal SEFA) after Loma Linda University received federal reimbursement >30 calendar days before disbursement without making full payment for multi-year broadband services during FY2025, and inaccurately reported the unpaid $176,003 as disbursed expenditures on Federal Financial Report lines 10b and 10e.",
+      "amount_low_usd": 176003,
+      "amount_high_usd": 176003,
+      "amount_basis": "Exact auditor-verified Known Questioned Costs ($176,003) reported by Ernst & Young LLP in Finding 2025-001 (p. 88 of Single Audit PDF) for an individually significant multi-year broadband service expenditure under ALN 11.028 (FAIN 06-09-C13050) drawn down more than 30 days prior to disbursement without full payment during the audit period and misreported on the Federal Financial Report.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000400414",
+        "ein": "95-1816009",
+        "uei": "SZAKFNU35ZX5",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-03-24",
+        "fac_accepted_date": "2026-03-24",
+        "auditor_firm": "Ernst & Young LLP (Irvine, CA)",
+        "sefa_total_usd": 185720621,
+        "gaap_opinion": "Unmodified",
+        "compliance_opinion": "Qualified on U.S. Dept. of Commerce Connecting Minority Communities Pilot Program (ALN 11.028); Unmodified on SFA Cluster, HHS Centers of Excellence (93.157), and Ryan White HIV/AIDS (93.686)",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest filing on GSA FAC as of Dec. 26, 2026 (prior filings FY2021-FY2024 verified on FAC: FY2024 2024-06-GSAFAC-0000355271 accepted Feb. 24, 2025 had prior payroll/reporting findings 2024-001 & 2024-002, both marked implemented after refunding prior questioned costs).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-001",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Qualified Opinion)",
+          "program": "U.S. Department of Commerce \u2014 Connecting Minority Communities Pilot Program (ALN 11.028, Award 06-09-C13050)",
+          "questioned_costs_known_usd": 176003,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Activities Allowed/Unallowed, Allowable Costs/Cost Principles, and Reporting: Management did not make full payment to prepay for multiple years of qualifying broadband services ($176,003 individually significant expenditure) during the FY2025 audit period, yet submitted and received federal reimbursement more than 30 calendar days before disbursement and inaccurately included the unpaid $176,003 on Federal Financial Report lines 10b (Cash Disbursements) and 10e (Federal Share of Expenditures)."
+        }
+      ],
+      "management_response_summary": "In its Corrective Action Plan (signed by Responsible Person Cindy Dickson, Executive Director/AOR, Research Innovation & Industry Relations; Target Date: January 2026), Loma Linda University stated it subsequently completed full prepayment for the broadband services before the January 14, 2026 grant period end date and will implement additional reviews of future prepaid expenditures and Federal Financial Reports.",
+      "framing_and_caveats": "No fraud or misappropriation is alleged. The Qualified Opinion applies strictly to ALN 11.028 (Connecting Minority Communities Pilot Program); LLU's GAAP financial statements and all three other major federal programs (including its Student Financial Assistance Cluster, ALN 93.157, and ALN 93.686 within its $185.72M SEFA) received Unmodified opinions. Management states it cured the underlying prepayment before the January 14, 2026 award expiration, though verification of remediation will not occur until the FY2026 Single Audit.",
+      "novelty_verification": "Google Search for '\"Loma Linda University\" \"176,003\" OR \"Connecting Minority Communities\" audit OR \"questioned costs\"' returned zero news articles or press coverage. Zero overlap with all 366 cases and 417 entities in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000400414",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000400414"
+      ]
+    }
+  ]
+}

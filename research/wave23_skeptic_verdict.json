@@ -1,0 +1,309 @@
+{
+  "metadata": {
+    "wave": 23,
+    "auditor": "breakthrough-skeptic-23",
+    "generated_utc": "2026-12-26T23:18:30Z",
+    "total_candidates_audited": 24,
+    "summary_counts": {
+      "CONFIRMED_UNREPORTED_BREAKTHROUGH": 4,
+      "CONFIRMED_WITH_CAVEAT": 18,
+      "REJECT": 2
+    },
+    "zero_overlap_audit": {
+      "audit_dataset_path": "/home/antigravity/cole-dexter/california-audit/src/data/audit-dataset.json",
+      "existing_cases_checked": 366,
+      "existing_entities_checked": 417,
+      "case_ein_npi_uei_overlaps": 2,
+      "overlap_details": [
+        "w23-cms-02 (Second Bio Lab Clinical Laboratory, NPI 1194478867, $5,104,205 CY2024 Part B) is ALREADY COUNTED by name, address, and exact dollar total inside existing Wave 11 case 'ca-socal-independent-labs-87798-pcr-drug-stacking-2024' ($40,729,307 6-lab total). REJECTED to prevent $5.10M double-counting.",
+        "w23-cms-03 (Riverside Clinical Laboratory Inc, NPI 1033861935, $4,474,055 CY2024 Part B) is ALREADY COUNTED by name, address, and exact dollar total inside existing Wave 11 case 'ca-socal-independent-labs-87798-pcr-drug-stacking-2024' ($40,729,307 6-lab total). REJECTED to prevent $4.47M double-counting."
+      ],
+      "cross_wave23_overlaps": 0,
+      "cross_wave23_shared_entities": [
+        "City of Richmond (EIN 94-6000403) appears as primary auditee in Track 4 (w23-fac-richmond-fy25-7yr-triple-disclaimer-rha-31-9m-unaudited) and as municipal contracting counterparty ($250K sole-source lighting contract) in Track 3 (w23-fiscal-zero-net-energy-alliance-irs-revoked-cec-261m-post-rev-cash). Distinct cases, zero dollar overlap, but create and reuse ONE shared entity_id for City of Richmond in entity_directory."
+      ],
+      "reusable_primary_entity_ids": [],
+      "distinct_similar_entities_not_to_conflate": [
+        "ent-mission-merced (Mission Merced Incorporated) != City of Merced (EIN 94-6000371)",
+        "ent-montclair-palo-verde-cluster (4959 & 5050 Palo Verde St, Montclair) != Edward Azar, DPM (CY24 address 9675 Monte Vista Ave Ste D, Montclair; current NPPES 534 N Campus Ave, Ontario)",
+        "ent-new-horizon-foster-care (EIN 04-3686610) != Horizon OC LLC (NPI 1548924574) and != Esperanza Foster Family Agency, Inc. (EIN 30-0710790)",
+        "la-adhc-home-health-dme-fraud-wave (mentions Star Home Health in La Verne) != University of La Verne (EIN 95-1644026)"
+      ]
+    }
+  },
+  "verdicts_by_track": {
+    "wave23_cms_amb_molpath_hits": [
+      {
+        "id": "w23-cms-01",
+        "entity_name": "HORIZON OC LLC",
+        "identifier": "NPI 1548924574",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live CMS Part B CY2024 verified to exact penny: $1,414,599.38 across 3,106 benes and 37,080.3 services (A0429 $652,256.81, A0428 $466,894.58, A0425 $209,670.51, A0427 $83,105.02) vs CY2023 $455,588.07 (3.10x YoY). Live NPPES confirms Active NPI-2 org (enumerated 2021-10-26, 144 E Emerson Ave, Orange, CA 92865; SoleProp N/A). OIG LEIE=0, DOJ/FCA/investigative press=0 (one routine civil personal-injury tort suit, Sanabria v. Horizon OC Ambulance Inc., OC Superior Court Sept 2025, unrelated to Medicare billing).",
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical Medicare Part B billing surge (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud or unlawful conduct).",
+          "Note that rapid private-ambulance Part B growth can reflect legitimate new hospital, SNF, or dialysis transport contracts."
+        ]
+      },
+      {
+        "id": "w23-cms-02",
+        "entity_name": "SECOND BIO LAB CLINICAL LABORATORY",
+        "identifier": "NPI 1194478867 (companion NPI 1285590687)",
+        "verdict": "REJECT",
+        "live_verification": "Live CMS CY2024 ($5,104,204.81, 1,450 benes, 122,647 services) and CY2023 ($536,678.70) match, BUT full-text overlap audit against audit-dataset.json proves Second Bio Lab Clinical Laboratory (San Gabriel, 316 E Las Tunas Dr Ste 206, $5,104,205, +851% YoY) is ALREADY COUNTED inside existing Wave 11 case 'ca-socal-independent-labs-87798-pcr-drug-stacking-2024' ($40,729,307 6-lab total).",
+        "mandatory_caveats": [
+          "DO NOT ingest as a new Wave 23 case (would double-count $5,104,205 in audit-dataset.json).",
+          "Optional non-additive enrichment: companion NPI 1285590687 at the same San Gabriel address may be noted in the existing Wave 11 case without adding dollars."
+        ]
+      },
+      {
+        "id": "w23-cms-03",
+        "entity_name": "RIVERSIDE CLINICAL LABORATORY INC",
+        "identifier": "NPI 1033861935",
+        "verdict": "REJECT",
+        "live_verification": "Live CMS CY2024 ($4,474,055.44, 1,827 benes, 104,788 services) and CY2023 ($150,034.61) match, BUT full-text overlap audit against audit-dataset.json proves Riverside Clinical Laboratory Inc (Riverside, 7177 Brockton Ave Ste 338, $4,474,055, +2,882% YoY) is ALREADY COUNTED inside existing Wave 11 case 'ca-socal-independent-labs-87798-pcr-drug-stacking-2024' ($40,729,307 6-lab total).",
+        "mandatory_caveats": [
+          "DO NOT ingest as a new Wave 23 case (would double-count $4,474,055 in audit-dataset.json)."
+        ]
+      },
+      {
+        "id": "w23-cms-04",
+        "entity_name": "EDWARD YOUNG, MD",
+        "identifier": "NPI 1447324850",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live CMS Part B CY2024 verified to exact penny: $1,244,466.08 across 593 benes and 38,721 services (95886 Needle EMG 1,948 units / 571 benes / $167,095.09; 95911 NCS $120,166.08; 93880 Carotid Duplex $115,155.80; 99213 $110,213.61; 95925 $104,562.33) vs CY2023 $445,208.87 (2.80x YoY). Live NPPES confirms Active NPI-1, Sole Proprietor=YES, Dermatology/Dermatopathology (207ND0900X), 5204 Melvin Ave, Tarzana, CA 91356. CMS Revalidation lists group reassignment to Riverside Medical Clinic Inc (370 PAs). OIG LEIE=0, DOJ/FCA/press=0.",
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical cross-specialty billing anomaly (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud or unlawful conduct).",
+          "Disclose CMS Medicare Revalidation group reassignment affiliation with Riverside Medical Clinic Inc (370 reassignments/PAs), as cross-specialty electrodiagnostic billing under a Dermatology NPI may reflect multi-specialty group or supervisory billing arrangements."
+        ]
+      },
+      {
+        "id": "w23-cms-05",
+        "entity_name": "EDWARD AZAR, DPM",
+        "identifier": "NPI 1003291832 (Org NPI 1508310855)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live CMS Part B CY2024 verified to exact penny: $2,027,308.50 across 616 benes and 10,150 services ($795,892.79 visible lines led by 95912 $108,694.17, 93925 $103,359.07, 95886 $101,054.63; plus $1,231,415.71 <11-bene suppressed gap) vs CY2023 $731,874.16 (2.77x YoY). Live NPPES confirms Active NPI-1, Sole Proprietor=YES, Podiatrist Foot & Ankle Surgery (213ES0103X), current location 534 N Campus Ave, Ontario, CA 91764 (CMS CY2024 billing address was 9675 Monte Vista Ave Ste D, Montclair, CA 91763 \u2014 distinct from ent-montclair-palo-verde-cluster). CMS Revalidation lists Azar Foot & Ankle Specialist (1 PA) and Southern California Permanente Medical Group (5,604 PAs). OIG LEIE=0, DOJ/FCA/press=0.",
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical cross-specialty billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud or unlawful conduct).",
+          "Note both the CMS CY2024 Montclair billing address (9675 Monte Vista Ave Ste D) and the updated live NPPES Ontario location (534 N Campus Ave), and explicitly disclose reassignments to Azar Foot & Ankle Specialist and Southern California Permanente Medical Group (5,604 PAs).",
+          "Disclose that $1,231,415.71 (60.7%) of CY2024 Part B payments sit in CMS-suppressed (<11 beneficiary) service lines whose specific HCPCS codes are redacted by CMS privacy rules."
+        ]
+      },
+      {
+        "id": "w23-cms-06",
+        "entity_name": "NORCAL ANESTHESIA AND PAIN AFFILIATES, INC. (DBA Chico Surgical Affiliates)",
+        "identifier": "NPI 1306475645",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live CMS Part B CY2024 verified to exact penny: $4,411,945.37 across 558 benes ($7,906.71/bene) and 1,944 services (63685 $1,179,749.79, 64555 $827,696.98, 63650 $611,913.01, 64590 $544,279.38, 27279 $276,937.11), which is DOWN 15.0% YoY from CY2023 $5,187,887.75. Live NPPES confirms Active NPI-2 Medicare-certified, AAAHC-accredited 3-OR ASC at 615 W East Ave, Chico, CA 95926 (enumerated 2020-04-08, SoleProp N/A). OIG LEIE=0, DOJ/FCA/press=0.",
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical high-cost neurostimulator concentration outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud or unlawful conduct).",
+          "Explicitly note that total CY2024 Medicare Part B payments DECLINED 15.0% YoY (from $5.19M in CY2023 to $4.41M in CY2024).",
+          "Explicitly note that Chico Surgical Affiliates is a Medicare-certified, AAAHC-accredited 3-OR Ambulatory Surgical Center specializing in interventional pain management, where high per-beneficiary ASC facility fees for implantable neurostimulators are structurally expected."
+        ]
+      }
+    ],
+    "wave23_irs_xml_hits": [
+      {
+        "id": "w23-irs-01",
+        "entity_name": "Community Health Centers of America",
+        "identifier": "EIN 82-1948361 (TY2025 XML 202643199349301254_public.xml)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Raw TY2025 IRS XML independently fetched via HTTP Range from 2026_TEOS_XML_11B.zip. Verified to exact dollar: Schedule L Part IV = $1,130,000 (RAN Health Services $771,000 clinic leases; Dr. Anitha Channabasavaiah $227,000 leases; Channaveerappa & Phipps $132,000 legal). Part X Line 5 (ReceivablesFromOfficersEtcGrp) = $0 BOY -> $185,470 EOY (matches Sched L Part II LoanFromOrganizationInd='X' $185,470 AR); Part X Line 22 (LoansFromOfficersDirectorsGrp) = $5,141,842 BOY -> $6,018,876 EOY (matches Sched L Part II LoanToOrganizationInd='X' $6,018,876 operational loan). ZERO direction inversion. Part VI: 9/9 independent voting members, COI=1, Whistleblower=0, DocRetention=0, FamBus=1. ProPublica confirms rapid growth ($6.18M TY22 -> $52.03M TY25, $10.46M surplus).",
+        "mandatory_caveats": [
+          "All related-party leases, legal fees, and loans were formally disclosed on Form 990 Schedule L, board-approved (BoardOrCommitteeApprovalInd=1), and supported by written agreements (WrittenAgreementInd=1).",
+          "Clearly distinguish the $6,018,876 Part X Line 22 operational loan TO the charity (liability owed by CHCA) from the $185,470 Part X Line 5 receivable FROM the related party.",
+          "Frame as a related-party governance and self-dealing oversight indicator (missing whistleblower and document-retention policies despite $52M scale), not proven unlawful conduct or IRS penalty."
+        ]
+      },
+      {
+        "id": "w23-irs-02",
+        "entity_name": "Mountain Valley Child and Family Services Inc.",
+        "identifier": "EIN 94-2742653 (TY2022 XML 202420949349301027_public.xml)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Raw TY2022 (FYE 2023-06-30) IRS XML independently fetched via HTTP Range from 2024_TEOS_XML_04A.zip. Verified to exact dollar: Schedule L Part IV = $1,033,406 across 12 related-party transactions ($594,442 payroll across 8 relatives of CEO/CFO + $438,964 facilities/supplies to CFO Richard Milhous, Ezra Properties, and Milhous Properties). Part VI: 4/4 independent voting members, COI=true, FamBus=true. ProPublica shows subsequent FYE 2024-06 filing ($11.24M revenue, $11.40M expenses, $3.69M net assets).",
+        "mandatory_caveats": [
+          "All 12 family-employment and related-party lease transactions were formally disclosed on Form 990 Schedule L.",
+          "Note that Mountain Valley is a long-operating rural Nevada City STRTP/residential treatment provider and subsequent FYE 2024-06 ProPublica summary data shows continued operations ($11.24M rev, $3.69M net assets); frame strictly as a disclosed related-party governance/nepotism risk indicator, not proven fraud."
+        ]
+      },
+      {
+        "id": "w23-irs-03",
+        "entity_name": "DebtWave Credit Counseling Inc. (dba San Diego Financial Literacy Center)",
+        "identifier": "EIN 91-2156504 (TY2023 XML 202411099349300216_public.xml)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Raw TY2023 IRS XML independently fetched via HTTP Range from 2024_TEOS_XML_04A.zip. Verified to exact dollar: Schedule L Part IV = $547,425 IT consulting fees to Triple Three Inc (Board Chairman) = 18.95% of $2,888,871 revenue and 4.74x ending net assets of $115,602. Part VI: 7/7 independent voting members, COI=true, FamBus=true. ProPublica subsequent TY2024 filing shows continued slim net assets ($2,604,961 rev, $2,610,740 exp, $109,823 net assets).",
+        "mandatory_caveats": [
+          "Transaction was formally disclosed on Form 990 Schedule L; Schedule L disclosure does not by itself establish above-FMV pricing or excess benefit.",
+          "Note that DebtWave is a fee-based 501(c)(3) credit-counseling organization (not primarily government-grant-funded) and frame strictly as a related-party governance concentration risk."
+        ]
+      },
+      {
+        "id": "w23-irs-04",
+        "entity_name": "San Diego Made",
+        "identifier": "EIN 92-2808547 (TY2025 XML 202622649349301232_public.xml)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Raw TY2025 IRS XML independently fetched via HTTP Range from 2026_TEOS_XML_09A.zip. Part X Line 5 (ReceivablesFromOfficersEtcGrp) = $204,624 BOY -> $260,833 EOY; Part X Line 22 = None ($0). Schedule L Part II confirms LoanFromOrganizationInd='X', Relationship='OFFICERS OWN', Purpose='START-UP COSTS', OriginalPrincipal=$204,624, BalanceDue=$260,833, BoardOrCommitteeApprovalInd='1', WrittenAgreementInd='0' (UNWRITTEN). ZERO direction inversion. Part VI: 9 voting / 6 independent, COI=1, Whistleblower=1, DocRetention=0. GovGrants=$11,105 (TY25) + $103,761 (TY24 Amended).",
+        "mandatory_caveats": [
+          "Loan was formally disclosed on Form 990 Schedule L and reported as board-approved (BoardOrCommitteeApprovalInd=1), though lacking a written agreement (WrittenAgreementInd=0).",
+          "Frame as an unwritten officer-affiliated loan / California Corp. Code \u00a7 5236 & IRS private-benefit governance red flag, not an adjudicated legal violation."
+        ]
+      },
+      {
+        "id": "w23-irs-05",
+        "entity_name": "Golden State Recuperative Care Inc.",
+        "identifier": "EIN 84-3519874 (TY2025 XML 202602219349300155_public.xml)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Raw TY2025 IRS XML independently fetched via HTTP Range from 2026_TEOS_XML_08A.zip. Part X Line 5 (ReceivablesFromOfficersEtcGrp) = $268,594 BOY -> $249,784 EOY; Part X Line 22 = None ($0). Schedule L Part II confirms LoanFromOrganizationInd='X' to CEO Ephrem Tilahun, Purpose='LOAN AGAINST AMOUNT OWED', OriginalPrincipal=$199,772, BalanceDue=$249,784, BoardOrCommitteeApprovalInd='true', WrittenAgreementInd='true'. ZERO direction inversion. GovGrants=$1,840,448 of $1,840,462 total revenue (99.999%), operating deficit -$202,474, negative net assets -$589,954. Part VI: 3 voting / 3 independent (disclosure anomaly if CEO serves on board, or 3 non-CEO directors), COI=true, Whistleblower=true, DocRetention=true.",
+        "mandatory_caveats": [
+          "Loan was formally disclosed on Form 990 Schedule L with reported board approval and written agreement ('LOAN AGAINST AMOUNT OWED').",
+          "Frame as a high-priority California Corp. Code \u00a7 5236 officer-loan and solvency governance red flag at a 99.999% government-funded nonprofit with -$590K net assets, not a proven crime or adjudicated violation."
+        ]
+      },
+      {
+        "id": "w23-irs-06",
+        "entity_name": "Crestmont Loft",
+        "identifier": "EIN 45-2913797 (TY2024 XML 202600999349302100_public.xml)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Raw TY2024 (FYE 2025-05-31) IRS XML independently fetched via HTTP Range from 2026_TEOS_XML_04A.zip. Part X Line 5 (ReceivablesFromOfficersEtcGrp) = $51,645 BOY & EOY; Part X Line 22 (LoansFromOfficersDirectorsGrp) = $30,344 BOY & EOY. Schedule L Part II confirms BOTH loans: (1) LoanFromOrganizationInd='X' to Officer Christie O'Neal (Orig $47,517, Bal $51,645, WrittenAgreementInd='false', BoardApproved='true', blank purpose); (2) LoanToOrganizationInd='X' from Officer Dirk Johnson (Orig $60,345, Bal $30,344, WrittenAgreementInd='false'). ZERO direction inversion. GovGrants=$1,237,603 of $1,349,129 total revenue (91.73%). Part VI: 3/3 independent, COI=true, Whistleblower=false, DocRetention=false.",
+        "mandatory_caveats": [
+          "Both officer loans were formally disclosed on Form 990 Schedule L and reported as board-approved; explicitly note the offsetting $30,344 unwritten loan FROM Officer Dirk Johnson TO the organization alongside the $51,645 loan TO Officer Christie O'Neal.",
+          "Frame as an unwritten officer-loan governance red flag (California Corp. Code \u00a7 5236) at a 91.7% government-funded nonprofit, not proven unlawful conduct."
+        ]
+      }
+    ],
+    "wave23_ca_fiscal_local_hits": [
+      {
+        "id": "w23-fiscal-zero-net-energy-alliance-irs-revoked-cec-261m-post-rev-cash",
+        "entity_name": "Zero Net Energy Alliance (DBA: ZNE Alliance)",
+        "identifier": "EIN 47-5562137",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live IRS Auto-Revocation ZIP confirms EIN 47-5562137 (Davis, CA) revoked effective 2025-11-15, publicly posted 2026-03-10, blank reinstatement; ABSENT from Dec. 2026 IRS EO BMF (0 alternate active EINs). Live Open FI$Cal Azure Blob (Vendor_3360_EnergyResourcesConservation_FY25.csv) verified to exact penny: 14 post-revocation CEC payments totaling $2,605,799.74 (2025-12-01 through 2026-06-11). Live search also confirms City of Richmond March 17, 2026 $250,000 sole-source lighting contract (ECIA $50K + Econ Dev GF $200K) and CEC Richmond Advanced Energy Community project.",
+        "mandatory_caveats": [
+          "CRITICAL LEGAL NUANCE: California Energy Commission (CEC) EPIC/clean-energy grants and municipal vendor contracts frequently permit for-profit or taxable entities; do NOT claim IRS 501(c)(3) revocation automatically rendered ZNE Alliance statutorily ineligible for CEC or City of Richmond funds.",
+          "Frame accurately as an IRS-auto-revoked 501(c)(3) (zero Form 990s filed since FY2022, unreinstated in Dec. 2026 EO BMF) continuing to receive $2.61M in state energy cash and a $250K sole-source municipal contract without public tax-exempt accountability.",
+          "Reuse ONE shared entity_id for City of Richmond across this case and Track 4's w23-fac-richmond-fy25-7yr-triple-disclaimer-rha-31-9m-unaudited."
+        ]
+      },
+      {
+        "id": "w23-fiscal-our-global-humanity-irs-revoked-oag-delinquent-hcai-1m-cash",
+        "entity_name": "Our Global Humanity, Inc.",
+        "identifier": "EIN 83-2211129 (CA OAG CT0262632)",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "live_verification": "Quadruple-verified live: (1) IRS Auto-Revocation ZIP confirms EIN 83-2211129 (14549 Larch Ave, Lawndale, CA 90260) revoked 2021-11-15, posted 2022-03-14, unreinstated, ABSENT from Dec. 2026 IRS EO BMF (0 alternate EINs, 0 Form 990s on ProPublica); (2) Dec. 2026 CA OAG Delinquent CSV confirms 'Delinquent' (CT0262632, SOS 4201182); (3) Live Open FI$Cal Azure Blob (Vendor_4140_HealthCareAccessandInforma_FY24.csv) verified to exact penny: $1,000,000.00 across 2 HCAI payments ($250,000 on 2024-12-09 and $750,000 on 2025-06-02 \u2014 >3 years post-revocation); (4) Organization's live website (ourglobalhumanity.org) explicitly represents itself as a '501(c)(3) non-profit' and 'grant awardee of HCAI'. Zero prior press.",
+        "mandatory_caveats": [
+          "Note that HCAI behavioral-health/CYBHI grants typically require active nonprofit/CBO standing and CA OAG charitable registry compliance (Gov. Code \u00a7 12586 prohibits delinquent charities from operating/soliciting), while noting no criminal fraud is alleged and Open FI$Cal does not expose individual grant contract waivers."
+        ]
+      },
+      {
+        "id": "w23-fiscal-studios-4-students-irs-revoked-cac-203k-post-rev-cash",
+        "entity_name": "Studios4Students (DBA: Studios 4 Students)",
+        "identifier": "EIN 84-3070745",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live IRS Auto-Revocation ZIP confirms EIN 84-3070745 (Sacramento, CA) revoked 2022-05-15, posted 2022-08-08, unreinstated, ABSENT from Dec. 2026 IRS EO BMF (0 alternate EINs, 0 Form 990s on ProPublica). Live Open FI$Cal Azure Blob (Vendor_8260_CAArtsCouncil_FY25.csv) confirms 10 FY25 payments totaling $37,883.63 through 2026-05-27 (part of 66 post-revocation payments totaling $202,545.90 across FY22\u2013FY25). Zero prior press.",
+        "mandatory_caveats": [
+          "CRITICAL LEGAL NUANCE: Open FI$Cal does not distinguish California Arts Council grant disbursements (which generally require active 501(c)(3) status or a fiscal sponsor) from direct vendor/contractor service payments (e.g., Arts in Corrections contracts, which may be paid to non-501(c)(3) vendors).",
+          "Do not assert statutory ineligibility without underlying CAC contract documents; frame as 4 years of post-revocation state arts cash to an unreinstated, non-filing nonprofit."
+        ]
+      },
+      {
+        "id": "w23-fiscal-eko-multi-purpose-center-irs-revoked-cde-135k-post-rev-cash",
+        "entity_name": "EKO Multi Purpose Center, Inc.",
+        "identifier": "EIN 95-3419354",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live IRS Auto-Revocation ZIP confirms EIN 95-3419354 (403 S Santa Fe Ave, Compton, CA 90221) revoked effective 2026-01-15, publicly posted 2026-04-14, unreinstated, ABSENT from Dec. 2026 IRS EO BMF (0 alternate EINs; last ProPublica 990 was FY2022 $1.14M rev). Live Open FI$Cal Azure Blob (Vendor_6100_DepartmentofEducation_FY25.csv) verified to exact penny: 15 post-revocation CDE payments totaling $12,246.54 (2026-02-05 through 2026-05-22) within FY25 total $31,450.55 (and $134,890.30 FY22\u2013FY25). Zero prior press.",
+        "mandatory_caveats": [
+          "CRITICAL LEGAL NUANCE: Under CA Education Code \u00a7 56366.1, CDE Non-Public School (NPS) certification is open to both for-profit and nonprofit operators \u2014 IRS 501(c)(3) auto-revocation does NOT automatically disqualify an NPS from special-education tuition or general vendor payments, though it removes federal tax-exempt status/990 transparency and may affect nonprofit-restricted CDE nutrition/grant programs.",
+          "Anchor headline figure to exact post-revocation CDE cash ($12,246.54) alongside broader FY22\u2013FY25 context ($134,890.30)."
+        ]
+      },
+      {
+        "id": "w23-grants-fiscal-parent-university-fresno-oag-delinquent-cpuc-117m-capacity-gap",
+        "entity_name": "Parent University",
+        "identifier": "EIN 93-3905807 (CA OAG CT0293467)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live Dec. 2026 CA OAG Delinquent CSV confirms 'Delinquent' (CT0293467, Fresno, registered 2024-07-11). Live IRS EO BMF confirms active 501(c)(3) newly formed with RULING=202405 (May 2024) and latest BMF revenue=$108,359 (ProPublica shows TY23 $6,105 and TY24 $65,246; related entity Parent University Consortium EIN 99-3135951 has ruling 202406, $0 rev). Live CPUC Resolution T-17819 (June 20, 2024) confirms CASF Broadband Adoption Account award; live Open FI$Cal Azure Blob (Vendor_8660_PublicUtilitiesCommission_FY24.csv) verified to exact penny: $41,269.29 on 2025-04-17 (3.5% of $1.17M award). Zero prior press.",
+        "mandatory_caveats": [
+          "Explicitly note that Parent University is a NEWLY FORMED nonprofit (IRS 501(c)(3) ruling May 2024), which naturally explains low TY2023 ($6,105) and TY2024 ($65,246) Form 990 revenue \u2014 and note that Dec. 2026 IRS EO BMF already reflects $108,359 latest revenue (~10.8x award-to-revenue ratio, alongside 18x vs TY24).",
+          "Note that CPUC CASF is reimbursement-based (only $41,269.29 or 3.5% disbursed so far) and IRS 501(c)(3) status remains active; the actionable regulatory defect is Dec. 2026 CA OAG Delinquent status (CT0293467) prohibiting charitable operations/solicitation under Gov. Code \u00a7 12586 until cured."
+        ]
+      },
+      {
+        "id": "w23-fiscal-grants-root-and-rebound-oag-delinquent-bscc-cdcr-142m",
+        "entity_name": "Root & Rebound",
+        "identifier": "EIN 46-3876220 (CA OAG CT0201123)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live Dec. 2026 CA OAG Delinquent CSV confirms 'Delinquent' (CT0201123, Oakland, registered 2013-11-07). Live IRS EO BMF confirms active 501(c)(3) (RULING=201408, REV=$3,889,803; affiliate Root and Rebound 2 EIN 92-2831744 ruling 202404). Live Open FI$Cal Azure Blob (Vendor_5227_State&CommunityCorrections_FY25.csv) confirms 3 FY25 BSCC payments totaling $180,995.00 (2025-09-09 to 2026-02-20; part of $347,798.00 net CY2025\u20132026 and $705,794.00 FY23\u2013FY25 BSCC cash) alongside active $717,426 CDCR grant. Zero prior press.",
+        "mandatory_caveats": [
+          "Explicitly note that Root & Rebound maintains active IRS 501(c)(3) tax-exempt status ($3.89M annual revenue) and that CA OAG Delinquency is an administrative state-registry filing defect (Gov. Code \u00a7 12586) curable by submitting overdue RRF-1/fees, NOT an allegation of fraud or misappropriation.",
+          "Note that the duplicate $55,227.00 BSCC payment on 2025-05-21 was reversed (-$55,227.00) in Open FI$Cal."
+        ]
+      }
+    ],
+    "wave23_fac_hits": [
+      {
+        "id": "w23-fac-esperanza-ffa-fy24-adverse-title-ive-450k-exec-settlement-qc",
+        "entity_name": "Esperanza Foster Family Agency, Inc.",
+        "identifier": "EIN 30-0710790 | UEI E7E3GH3MD5H5 | FAC 2024-12-GSAFAC-0000385046",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "live_verification": "Live app.fac.gov summary & PDF HTTP 200 verified: Esperanza Foster Family Agency (Fresno, CA), FY2024 (Jan 1 \u2013 Dec 31, 2024), FAC accepted Oct. 9, 2025, EIN 30-0710790, UEI E7E3GH3MD5H5. Adverse compliance opinion on Title IV-E Foster Care (ALN 93.658) with $450,000 formal auditor-verified Known Questioned Costs (former-executive employment settlement charged directly to foster care funds) plus repeat board-oversight & CEO/COO credit-card material weaknesses. Zero prior news coverage.",
+        "mandatory_caveats": [
+          "Note that the financial-statement GAAP opinion was Unmodified, no criminal fraud is alleged, and whether HHS/CDSS has formally issued a final disallowance/repayment demand is not disclosed in the Single Audit."
+        ]
+      },
+      {
+        "id": "w23-fac-merced-fy25-dual-qualified-slfrf-home-23m-unvetted-contracts",
+        "entity_name": "City of Merced",
+        "identifier": "EIN 94-6000371 | UEI L6YVDNJHHSQ7 | FAC 2025-06-GSAFAC-0000426650",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "live_verification": "Live app.fac.gov summary & PDF HTTP 200 verified: CITY OF MERCED, FY2025 (July 1, 2024 \u2013 June 30, 2025), FAC accepted Aug. 25, 2026, EIN 94-6000371, UEI L6YVDNJHHSQ7. Dual Qualified Compliance Opinions (SLFRF ALN 21.027 & HOME ALN 14.239) on $28.68M SEFA, 100% failure across $23.36M sampled SLFRF contracts, $3.19M gross SEFA misstatements, $7.67M fund-balance error restatement. Zero newer FY26 filing and zero prior news coverage.",
+        "mandatory_caveats": [
+          "Explicitly note $0 formal auditor-quantified questioned costs (Finding 2025-006 could not determine Davis-Bacon questioned costs due to missing certified payrolls) and no fraud or debarment hits identified.",
+          "Distinguish City of Merced (EIN 94-6000371) from existing entity ent-mission-merced (Mission Merced Incorporated)."
+        ]
+      },
+      {
+        "id": "w23-fac-la-verne-fy25-9-87m-title-iv-excess-cash-questioned-costs",
+        "entity_name": "University of La Verne",
+        "identifier": "EIN 95-1644026 | UEI KGP6EXJ2DEM1 | FAC 2025-06-GSAFAC-0000411024",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live app.fac.gov summary & PDF HTTP 200 verified: University of La Verne (La Verne, CA), FY2025 (July 1, 2024 \u2013 June 30, 2025), FAC accepted March 26, 2026, EIN 95-1644026, UEI KGP6EXJ2DEM1. $9,872,238 auditor-verified Questioned Costs on $10,662,472 Title IV advance drawdown held 18 days past 7-day limit under 34 CFR 668.166(a), plus repeat R2T4/NSLDS findings. Zero newer FY26 filing and zero prior news coverage.",
+        "mandatory_caveats": [
+          "CRITICAL CAVEAT: The $9,872,238 Questioned Costs figure is an 18-day federal cash-management TIMING violation under 34 CFR 668.166(a), NOT missing, stolen, or unallowable student aid.",
+          "Explicitly note that the full $10,662,472 drawdown was disbursed to students 18 days after receipt, the University calculated and applied interest to the program, and Baker Tilly issued Unmodified GAAP and Unmodified federal compliance opinions."
+        ]
+      },
+      {
+        "id": "w23-fac-richmond-fy25-7yr-triple-disclaimer-rha-31-9m-unaudited",
+        "entity_name": "City of Richmond",
+        "identifier": "EIN 94-6000403 | UEI W856SVG77LP8 | FAC 2025-06-GSAFAC-0000412627",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "live_verification": "Live app.fac.gov summary & PDF HTTP 200 verified: City of Richmond, FY2025 (July 1, 2024 \u2013 June 30, 2025), FAC accepted April 1, 2026, EIN 94-6000403, UEI W856SVG77LP8. Seventh consecutive year of Triple Disclaimer of Opinion over $31,879,403 unaudited Richmond Housing Authority assets ($25,935,217 net position) and all three RHA discretely presented component units, rendering $416.61M Business-Type Activities unauditable. Zero newer FY26 filing and zero prior news coverage of the FY25 7th-year disclaimer.",
+        "mandatory_caveats": [
+          "Explicitly state $0 City federal questioned costs and exact opinion scope: the Triple Disclaimer applies ONLY to Business-Type Activities, the RHA Enterprise Fund, and RHA's three component units \u2014 Governmental Activities, General Fund, Port of Richmond, Municipal Sewer, and the City's $11.42M SEFA received Unmodified opinions.",
+          "Reuse ONE shared entity_id for City of Richmond across this case and Track 3's Zero Net Energy Alliance case."
+        ]
+      },
+      {
+        "id": "w23-fac-scintillon-fy25-900k-unliquidated-nih-dod-indirect-drawdowns",
+        "entity_name": "The Scintillon Institute",
+        "identifier": "EIN 45-4323888 | UEI WAADZMTALN67 | FAC 2025-12-GSAFAC-0000428335",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live app.fac.gov summary & PDF HTTP 200 verified: THE SCINTILLON INSTITUTE (San Diego, CA), FY2025 (Jan 1 \u2013 Dec 31, 2025), FAC accepted Sept. 29, 2026, EIN 45-4323888, UEI WAADZMTALN67. Material Weakness Finding 2025-001 citing ~$900,000 in unliquidated Accounts Payable indirect costs already drawn down from NIH/DoD R&D grants, plus repeat excess-cash noncompliance. Zero newer FY26 filing and zero prior news coverage.",
+        "mandatory_caveats": [
+          "CRITICAL CAVEAT: The ~$900,000 figure is auditor-noted POTENTIAL questioned costs / unliquidated Accounts Payable indirect-cost drawdowns, NOT formal adjudicated Known Questioned Costs.",
+          "Explicitly note that Leaf & Cole LLP issued Unmodified GAAP and Unmodified federal compliance opinions and alleged no fraud or misappropriation."
+        ]
+      },
+      {
+        "id": "w23-fac-loma-linda-univ-fy25-qualified-ntia-176k-broadband-qc",
+        "entity_name": "Loma Linda University",
+        "identifier": "EIN 95-1816009 | UEI SZAKFNU35ZX5 | FAC 2025-06-GSAFAC-0000400414",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live app.fac.gov summary & PDF HTTP 200 verified: Loma Linda University (Loma Linda, CA), FY2025 (July 1, 2024 \u2013 June 30, 2025), FAC accepted March 24, 2026, EIN 95-1816009, UEI SZAKFNU35ZX5. Qualified Compliance Opinion on NTIA ALN 11.028 (Connecting Minority Communities Pilot Program) with $176,003 formal Known Questioned Costs by Ernst & Young LLP. Zero newer FY26 filing and zero prior news coverage.",
+        "mandatory_caveats": [
+          "Explicitly note management's prepayment/timing caveat (multi-year broadband service expenditure drawn down >30 days before full vendor disbursement and misreported on FFR; no fraud or misappropriation alleged).",
+          "Explicitly state scope: the Qualified Opinion applies ONLY to NTIA ALN 11.028; LLU's GAAP financial statements and all other major federal programs within its $185.72M SEFA received Unmodified opinions."
+        ]
+      }
+    ]
+  }
+}

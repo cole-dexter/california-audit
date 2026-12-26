@@ -7,9 +7,9 @@
   "license": "CC-BY-4.0 (data) / MIT (code)",
   "non_additive_warning": "DO NOT sum dollar figures across categories, eras, regions, or cases into a single headline total. Specifically: (1) EDD prison-inmate claims ($400M–$810M) are a subset of EDD pandemic UI fraud ($20.0B–$32.6B); (2) Private-insurer fraud schemes (e.g., $1.6B EKRA portion of the Oct 2026 LA healthcare takedown; private/employer-insured workers' comp lien rings) are explicitly separated from California public-program totals; (3) High-Speed Rail ($126.1B–$231.3B), Delta Conveyance ($20.1B), and pre-AB 182 school CAB repayment schedules ($1.405B) are multi-decade capital/debt figures rather than single-year stolen funds; (4) Regional & local audits (LAHSA, SF HSH, CalOptima, Sacramento/San Diego homelessness) include state/federal pass-through grants counted in statewide portfolios; (5) Improper payment rates (CMS PERM, CalFresh PER) and unverified outcomes are not equivalent to proven criminal theft; and (6) Historical 2000–2017 cases are reported in nominal dollars of their respective eras alongside 2018–2026 audits.",
   "stats": {
-    "total_cases": 366,
+    "total_cases": 378,
     "regions": 8,
-    "timeline_events": 317,
+    "timeline_events": 325,
     "corruption_cases": 135,
     "statement_checks": 78,
     "fiscal_years_tracked": 27,
@@ -23,7 +23,7 @@
     "network_edges": 68,
     "high_risk_areas": 8,
     "reforms": 11,
-    "forensic_discoveries": 118,
+    "forensic_discoveries": 122,
     "cab_districts_analyzed": 8,
     "healthcare_fraud_waves": 5,
     "nonprofit_990_orgs": 16,
@@ -31,7 +31,7 @@
     "overtime_outliers": 14,
     "behested_overlaps": 14,
     "multi_domain_actors": 16,
-    "unique_sources": 1643
+    "unique_sources": 1672
   },
   "headline_metrics": [
     {
@@ -146,7 +146,7 @@
     },
     {
       "url": "https://california.co-dex.io/forensics",
-      "description": "Original Forensic Discoveries Lab — 118 Discoveries & 78 Statement Cross-Checks Across 20 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks, Wave 15 Six-Track Audit, Wave 16 Original Breakthroughs, Wave 17 Deep Breakthroughs, Wave 18 Breakthroughs, Wave 19 Breakthroughs, Wave 20 Breakthroughs, Wave 21 Breakthroughs & Wave 22 Breakthroughs)"
+      "description": "Original Forensic Discoveries Lab — 122 Discoveries & 78 Statement Cross-Checks Across 21 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks, Wave 15 Six-Track Audit, Wave 16 Original Breakthroughs, Wave 17 Deep Breakthroughs, Wave 18 Breakthroughs, Wave 19 Breakthroughs, Wave 20 Breakthroughs, Wave 21 Breakthroughs, Wave 22 Breakthroughs & Wave 23 Breakthroughs)"
     },
     {
       "url": "https://california.co-dex.io/money",
@@ -154,19 +154,19 @@
     },
     {
       "url": "https://california.co-dex.io/cases",
-      "description": "Cases & Ledger — 366 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
+      "description": "Cases & Ledger — 378 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
     },
     {
       "url": "https://california.co-dex.io/regions",
-      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 317-Milestone Chronology (1999–2026)"
+      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 325-Milestone Chronology (1999–2026)"
     },
     {
       "url": "https://california.co-dex.io/politics",
-      "description": "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 417 Entities"
+      "description": "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 439 Entities"
     },
     {
       "url": "https://california.co-dex.io/oversight",
-      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,643 Verified Primary Source URLs"
+      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,672 Verified Primary Source URLs"
     }
   ],
   "cases_index": [
@@ -4927,6 +4927,162 @@
       "amount_high_usd": 1811652,
       "is_subset": false,
       "url": "https://california.co-dex.io/cases?case=w22-fac-lyric-sf-fy24-hud-earmark-qualified-220k-qc-2024-2026"
+    },
+    {
+      "id": "w23-cms-partb-ambulance-and-pain-asc-outliers-horizon-oc-chico-surgical-2022-2024",
+      "title": "CMS Part B CY2024 Facility Outliers: Horizon OC Ambulance ($1.41M, 3.1x YoY Surge) & Chico Surgical Affiliates 3-OR Pain ASC ($4.41M Neurostimulators, Down 15% YoY)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "CMS Medicare Part B (CY2022–CY2024) — Horizon OC LLC & Norcal Anesthesia and Pain Affiliates, Inc.",
+      "amount_display": "$1.41M Horizon OC · $4.41M Chico ASC (-15% YoY)",
+      "amount_low_usd": 1414599,
+      "amount_high_usd": 5826545,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w23-cms-partb-ambulance-and-pain-asc-outliers-horizon-oc-chico-surgical-2022-2024"
+    },
+    {
+      "id": "w23-cms-partb-cross-specialty-emg-outliers-young-azar-2022-2024",
+      "title": "CMS Part B CY2024 Cross-Specialty EMG Outliers: Dr. Edward Young, MD ($1.24M Dermatology EMG; Riverside Medical Clinic) & Dr. Edward Azar, DPM ($2.03M Podiatry / $1.23M Suppressed; SCPMG)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "CMS Medicare Part B (CY2022–CY2024) — Riverside Medical Clinic Inc & SCPMG Reassignments Disclosed",
+      "amount_display": "$3.27M CY24 Part B ($1.23M Suppressed)",
+      "amount_low_usd": 1231416,
+      "amount_high_usd": 3271775,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w23-cms-partb-cross-specialty-emg-outliers-young-azar-2022-2024"
+    },
+    {
+      "id": "w23-irs-xml-schedule-l-related-party-chca-mountain-valley-debtwave-2022-2025",
+      "title": "IRS 990 XML Schedule L Governance Outliers: Community Health Centers of America ($1.13M; $6.02M Line 22 Loan TO Charity), Mountain Valley ($1.03M / 12 Family Deals) & DebtWave ($547K / 4.74x Net Assets)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "IRS Form 990 TEOS XMLs (2024_TEOS_XML_04A & 2026_TEOS_XML_11B) — CHCA, Mountain Valley & DebtWave",
+      "amount_display": "$1.13M CHCA · $1.03M Mtn Valley · $547K DebtWave",
+      "amount_low_usd": 547425,
+      "amount_high_usd": 1130000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w23-irs-xml-schedule-l-related-party-chca-mountain-valley-debtwave-2022-2025"
+    },
+    {
+      "id": "w23-irs-xml-partx-verified-officer-loans-sd-made-golden-state-crestmont-2024-2025",
+      "title": "IRS 990 XML Part-X-Verified Officer Loans (Corp. Code § 5236 Red Flags): San Diego Made ($261K Unwritten), Golden State Recuperative ($250K / 99.999% Gov-Funded) & Crestmont Loft ($51.6K vs. $30.3K Offset)",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "unverified_spending",
+      "agency": "IRS Form 990 TEOS XMLs (2026_TEOS_XML_04A/08A/09A) — San Diego Made, Golden State & Crestmont Loft",
+      "amount_display": "$261K SD Made · $250K Golden State · $51.6K Crestmont",
+      "amount_low_usd": 51645,
+      "amount_high_usd": 260833,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w23-irs-xml-partx-verified-officer-loans-sd-made-golden-state-crestmont-2024-2025"
+    },
+    {
+      "id": "w23-ca-fiscal-our-global-humanity-irs-revoked-oag-delinquent-hcai-1m-2021-2026",
+      "title": "Our Global Humanity, Inc. (EIN 83-2211129): $1.00M in HCAI Behavioral-Health Cash Paid >3 Years After IRS 501(c)(3) Auto-Revocation & While CA OAG Delinquent (Still Claims 501(c)(3) Live)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "agency": "Department of Health Care Access and Information (HCAI) — Open FI$Cal FY2024–25",
+      "amount_display": "$1.00M HCAI Cash (>3 Yrs Post-Rev.)",
+      "amount_low_usd": 1000000,
+      "amount_high_usd": 1000000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w23-ca-fiscal-our-global-humanity-irs-revoked-oag-delinquent-hcai-1m-2021-2026"
+    },
+    {
+      "id": "w23-ca-fiscal-zero-net-energy-alliance-irs-revoked-cec-and-richmond-2025-2026",
+      "title": "Zero Net Energy Alliance (EIN 47-5562137): $2.61M Post-Revocation CEC Energy Cash & $250K City of Richmond Sole-Source Contract Without Form 990 Transparency (EPIC/Municipal Rules Permit Taxable Operators)",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California Energy Commission (CEC) & City of Richmond — Open FI$Cal FY2022–FY2026",
+      "amount_display": "$2.61M Post-Rev. CEC · $250K Richmond",
+      "amount_low_usd": 2605800,
+      "amount_high_usd": 7457129,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w23-ca-fiscal-zero-net-energy-alliance-irs-revoked-cec-and-richmond-2025-2026"
+    },
+    {
+      "id": "w23-ca-fiscal-studios4students-cac-and-eko-multi-purpose-cde-irs-revoked-2022-2026",
+      "title": "Post-Revocation State Payments With Vendor/NPS Caveats: Studios4Students ($202.5K CAC Over 4 Years) & EKO Multi Purpose Center ($12.2K Post-Revocation CDE / Ed. Code § 56366.1)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "California Arts Council (CAC) & California Department of Education (CDE) — Open FI$Cal FY2022–FY2026",
+      "amount_display": "$202.5K CAC · $12.2K Post-Rev. CDE",
+      "amount_low_usd": 12247,
+      "amount_high_usd": 202546,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w23-ca-fiscal-studios4students-cac-and-eko-multi-purpose-cde-irs-revoked-2022-2026"
+    },
+    {
+      "id": "w23-ca-grants-fiscal-parent-university-and-root-and-rebound-oag-delinquent-2024-2026",
+      "title": "CA OAG-Delinquent Active 501(c)(3) Grantees: Parent University ($41.3K Disbursed of $1.17M CPUC CASF; Newly Formed May 2024) & Root & Rebound ($347.8K CY25–26 BSCC + $717K CDCR; Curable Filing Defect)",
+      "era": "2018–2026",
+      "domain": "Corrections & Utilities",
+      "taxonomy_id": "unverified_spending",
+      "agency": "CPUC, BSCC & CDCR — Open FI$Cal & CA Grants Portal (FY2023–FY2026)",
+      "amount_display": "$41.3K/$1.17M CPUC · $347.8K BSCC / $1.42M",
+      "amount_low_usd": 41269,
+      "amount_high_usd": 1423220,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w23-ca-grants-fiscal-parent-university-and-root-and-rebound-oag-delinquent-2024-2026"
+    },
+    {
+      "id": "w23-fac-esperanza-ffa-fy24-adverse-title-ive-450k-exec-settlement-qc-2024-2025",
+      "title": "Esperanza Foster Family Agency, Inc. (FY2024 Single Audit): Adverse Title IV-E Compliance Opinion & $450,000 Known Questioned Costs Over Former-Executive Settlement Charged to Foster Care Funds",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "agency": "Esperanza Foster Family Agency, Inc. — HHS Title IV-E Foster Care (ALN 93.658) / GSA FAC",
+      "amount_display": "$450,000 Known QC (Adverse Opinion)",
+      "amount_low_usd": 450000,
+      "amount_high_usd": 450000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w23-fac-esperanza-ffa-fy24-adverse-title-ive-450k-exec-settlement-qc-2024-2025"
+    },
+    {
+      "id": "w23-fac-city-of-merced-fy25-dual-qualified-slfrf-home-23m-contracts-2025-2026",
+      "title": "City of Merced (FY2025 Single Audit): Dual Qualified Compliance Opinions (SLFRF & HOME), 100% Failure Across $23.36M Sampled SLFRF Contracts & $3.19M SEFA Misstatements ($0 Formal QC)",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "unverified_spending",
+      "agency": "City of Merced — U.S. Treasury SLFRF (21.027) & HUD HOME (14.239) / GSA FAC",
+      "amount_display": "$23.36M Unvetted SLFRF · $3.19M SEFA Errors ($0 QC)",
+      "amount_low_usd": 3185688,
+      "amount_high_usd": 23361562,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w23-fac-city-of-merced-fy25-dual-qualified-slfrf-home-23m-contracts-2025-2026"
+    },
+    {
+      "id": "w23-fac-city-of-richmond-fy25-7yr-triple-disclaimer-rha-31-9m-2025-2026",
+      "title": "City of Richmond (FY2025 Single Audit): 7th Consecutive Year of Triple Disclaimer of Opinion Over $31.88M Unaudited Richmond Housing Authority Assets ($0 City Federal QC; Limited to RHA/BTA)",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "unverified_spending",
+      "agency": "City of Richmond / Richmond Housing Authority — GSA FAC FY2025 Single Audit",
+      "amount_display": "$31.88M Unaudited RHA Assets ($0 Fed QC)",
+      "amount_low_usd": 25935217,
+      "amount_high_usd": 31879403,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w23-fac-city-of-richmond-fy25-7yr-triple-disclaimer-rha-31-9m-2025-2026"
+    },
+    {
+      "id": "w23-fac-la-verne-scintillon-loma-linda-fy25-cash-mgmt-and-ntia-qc-2025-2026",
+      "title": "CA University & Research FY2025 Single Audits: Univ. of La Verne ($9.87M 18-Day Excess-Cash Timing QC), Scintillon Institute (~$900K Potential AP Drawdown QC) & Loma Linda Univ. ($176K NTIA Qualified QC)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "University of La Verne, The Scintillon Institute & Loma Linda University — GSA FAC FY2025",
+      "amount_display": "$9.87M Timing QC · ~$900K Potential · $176K NTIA QC",
+      "amount_low_usd": 176003,
+      "amount_high_usd": 9872238,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w23-fac-la-verne-scintillon-loma-linda-fy25-cash-mgmt-and-ntia-qc-2025-2026"
     }
   ],
   "corruption_cases_index": [
