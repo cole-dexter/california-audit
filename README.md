@@ -61,7 +61,7 @@ This project strictly separates **six non-additive evidentiary categories** and 
   - **6** public-budget-to-politics recipient ecosystems & FPPC Form 803 behested payment analysis
 - **417** cross-audit entity profiles (agencies, contractors, interest groups, utilities, political committees, defendants)
 - **8** active California State Auditor High-Risk designations, **7** oversight bodies, **5** structural root causes, and **11** accountability reforms
-- **1,643** unique verified primary source URLs (California State Auditor, LAO, DOJ, HUD-OIG, HHS-OIG, CA OAG, County DAs, SEC, CDIAC DebtWatch, SCO ByTheNumbers, IRS Form 990 / ProPublica / Auto-Revocation DB, USASpending.gov, OpenFEMA, CTCAC, SWRCB SAFER, DGS SCPRS & NCB Open Data, FAC Single Audits, Transparent California, LA Controller & DataSF Payroll, HUD, CMS & NPPES, FPPC, CAL-ACCESS, CPUC, CARB, CalGEM, USDOT OIG, county/city auditors & civil grand juries, CalMatters, LAist, etc.)
+- **1,646** unique verified primary source URLs (California State Auditor, LAO, DOJ, HUD-OIG, HHS-OIG, CA OAG, County DAs, SEC, CDIAC DebtWatch, SCO ByTheNumbers, IRS Form 990 / ProPublica / Auto-Revocation DB, USASpending.gov, OpenFEMA, CTCAC, SWRCB SAFER, DGS SCPRS & NCB Open Data, FAC Single Audits, Transparent California, LA Controller & DataSF Payroll, HUD, CMS & NPPES, FPPC, CAL-ACCESS, CPUC, CARB, CalGEM, USDOT OIG, county/city auditors & civil grand juries, CalMatters, LAist, etc.)
 - **Phase 6–15 UI/UX Readability, Complete 26-Year Coverage & Six-Track Forensic Expansion** — Top scroll-linked reading progress bar, WCAG AA+ light/dark contrast tokens, progressive disclosure for long case/entity/timeline grids, wider `920px` dossier modal with crisp sticky close controls, floating Back-to-Top button (FAB), Wave 8–13 cross-database, conviction & 26-year coverage breakthroughs, and Wave 14–15 public-statement vs. primary-record verification (`78` checks) & six-track deep forensic audits
 - **7-View Dynamic SPA Architecture (`src/router.js`)** — Clean History API routes on `california.co-dex.io` (`/`, `/forensics`, `/money`, `/cases`, `/regions`, `/politics`, `/oversight`) with Cloudflare Workers SPA fallback (`wrangler.jsonc`), lazy Vite `import()` code-splitting across 11 view chunks, same-document View Transitions with `prefers-reduced-motion` fallback, automatic legacy hash redirects (`/#discoveries` → `/forensics`, `/#ledger` → `/cases`, etc.), and `?case=` / `?corruption=` / `?entity=` / `?tab=` deep links
 
@@ -188,7 +188,7 @@ california-audit/
         ├── timelineExplorer.js          # 317-milestone chronological timeline (1999–2026)
         ├── globalSearch.js              # ⌘K instant audit search across all dataset & forensic records
         ├── entityDirectory.js           # 417 cross-linked entity profiles
-        └── oversightTracker.js          # High-Risk list, reforms & 1,643-source archive
+        └── oversightTracker.js          # High-Risk list, reforms & 1,646-source archive
 ```
 
 ## Local Development
@@ -226,6 +226,8 @@ python3 scripts/forensic_wave22_breakthroughs.py
 python3 scripts/build_dataset.py
 python3 scripts/generate_seo_assets.py
 ```
+
+The [Wave 22 payment-scope correction](research/wave22_payment_scope_correction.md) documents matched CMS provider-total comparisons and the IRS return-period clarification.
 
 ## Governance, Corrections & License
 

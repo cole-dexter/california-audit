@@ -41,7 +41,7 @@
 | `oversight_and_reforms.oversight_bodies` | 7 | State & federal oversight institutions |
 | `oversight_and_reforms.reforms_tracker` | 11 | Enacted, in-progress & proposed accountability reforms |
 | `statement_checks` | 78 | Wave 14 + Wave 15 verbatim public claims vs. primary audit/court/IRS-990/SEC/FPPC records (NGOs, agencies, public officials, transit, bonds, utilities & contractors) |
-| `all_sources` | 1643 | Recursively harvested, deduplicated source URLs (`https://`) |
+| `all_sources` | 1646 | Recursively harvested, deduplicated source URLs (`https://`) |
 
 ---
 
@@ -63,7 +63,7 @@ interface AuditDataset {
   oversight_and_reforms: OversightAndReforms;
   forensic_lab: ForensicLab;            // 20 forensic modules (118 module findings, 103 featured)
   statement_checks: StatementCheck[];   // 78 verbatim claim vs. primary-record cross-checks
-  all_sources: SourceRecord[];          // 1643 unique source URLs
+  all_sources: SourceRecord[];          // 1646 unique source URLs
 }
 ```
 
@@ -660,9 +660,9 @@ Merges twenty reproducible Python forensic analyses (`scripts/forensic_990_audit
   "id": "fd-wave22-cms-partb-q4-wound-grafts-and-rpm-outliers",
   "module": "hidden_blindspots",
   "kicker": "Wave 22 · CMS Medicare Part B CY2024 Q4xxx Skin Substitutes & #1 CA RPM Outlier (6 NPIs)",
-  "stat_display": "$88.85M CY24 Part B (6 NPIs) · $23.5M Suppressed (<11 Benes) · #1 CA RPM ($2.86M)",
-  "title": "CMS Part B CY2024 Outliers: 5 California Q4xxx Wound-Graft Clinicians ($84.98M; Up to 577x YoY) & #1 California Remote Patient Monitoring Biller ($2.86M) With Full Group Affiliations",
-  "summary": "Live mining of CMS Medicare Part B CY2022–CY2024 APIs, NPPES v2.1, CMS Medicare Revalidation, and HHS OIG LEIE (0 exclusions, 0 DOJ/FCA charges) surfaced 6 unreported uncharged statistical billing outliers with full clinic/group context: (1) Pomona PA Nicole Castillo (Harbor Wound Care P.C., Org NPI 1427922392; NPPES Sole Proprietor = YES) surged 412.8x YoY to $22.61M across 176 benes ($13.97M in <11-bene suppressed lines); (2) San Diego dermatologist Dr. Jamison Feramisco (San Diego Dermatology Partners APC, Org NPI 1396304986) surged 5.17x in Q4xxx to $16.43M ($20.53M total); (3) Modesto Mohs surgeon Dr. Khosrow Mehrany (Khosrow Mehrany MD Inc.) billed $16.02M (95.0% of $16.86M) in single code Q4164 Helicoll across 60 benes; (4) Live Oak FNP Hardeep Mundh (Mundh NP & Garretson MD Medical Corp. / Feather River Health Solutions, Org NPI 1013596683) surged 190.8x to $12.88M ($5.63M suppressed); (5) San Bernardino NP-C Jenelyn Almonte (Goldencrest Primary Care & Precision Mobile MD Inc.) surged 576.8x to $12.09M ($3.89M suppressed); and (6) Daly City hospitalist Dr. David Portier (Senior Medical Director, Pacific Inpatient Medical Group) ranked #1 in California for RPM (99453–99458) at $2.86M (67,725 services; 127.2x CA median). Strictly non-additive; no fraud alleged.",
+  "stat_display": "$88.85M CY24 Part B (6 NPIs) · $23.5M Provider-minus-visible gap (3 NPIs) · #1 CA RPM ($2.86M)",
+  "title": "CMS Part B CY2024 Outliers: 5 California Q4xxx Wound-Graft Clinicians ($84.98M; Up to 567.30x provider-total ratio) & #1 California Remote Patient Monitoring Biller ($2.86M) With Full Group Affiliations",
+  "summary": "Live mining of CMS Medicare Part B CY2022–CY2024 APIs, NPPES v2.1, CMS Medicare Revalidation, and HHS OIG LEIE (0 exclusions, 0 DOJ/FCA charges) surfaced 6 unreported uncharged statistical billing outliers with clinic/group lookup context as of December 2026 (not historical affiliations): (1) Pomona PA Nicole Castillo (Harbor Wound Care P.C., Org NPI 1427922392; NPPES Sole Proprietor = YES) recorded a 5.25x provider-total ratio to $22.61M across 176 benes ($13.97M provider-minus-visible gap); (2) San Diego dermatologist Dr. Jamison Feramisco (San Diego Dermatology Partners APC, Org NPI 1396304986) recorded 5.17x the published CY2023 Q4xxx service-row sum to $16.43M ($20.53M total); (3) Modesto Mohs surgeon Dr. Khosrow Mehrany (Khosrow Mehrany MD Inc.) billed $16.02M (95.0% of $16.86M) in single code Q4164 Helicoll across 60 benes; (4) Live Oak FNP Hardeep Mundh (Mundh NP & Garretson MD Medical Corp. / Feather River Health Solutions, Org NPI 1013596683) recorded a 187.58x provider-total ratio to $12.88M ($5.63M provider-minus-visible gap); (5) San Bernardino NP-C Jenelyn Almonte (Goldencrest Primary Care & Precision Mobile MD Inc.) recorded a 567.30x provider-total ratio to $12.09M ($3.89M provider-minus-visible gap); and (6) Daly City hospitalist Dr. David Portier (Senior Medical Director, Pacific Inpatient Medical Group) ranked #1 in California for RPM (99453–99458) at $2.86M (67,725 services; 127.2x CA median). Strictly non-additive; no fraud alleged. Provider-total ratios use matched CMS by-Provider rows; visible category ratios are affected by suppression.",
   "ethics_tag": "Strictly Non-Additive · 0 OIG LEIE Exclusions · 0 DOJ/FCA Charges (Group Context Disclosed)",
   "source_url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners",
   "source_label": "CMS Part B CY22–CY24 APIs, NPPES v2.1, CMS Revalidation & HHS OIG LEIE"
@@ -1127,8 +1127,8 @@ Entity types: `Ambulance Service Provider` (1), `Bipartisan Lobbying & Public Af
 
 ---
 
-## 14. `all_sources` (1643 Deduplicated Primary Sources)
+## 14. `all_sources` (1646 Deduplicated Primary Sources)
 
 Fields: `{ id, title, publisher, date, report_id, url, category }`
-Category distribution: `Budget & Oversight` (19), `Forensic Lab` (210), `Fraud & Improper Payments` (601), `Politics & Corruption` (157), `Regional & County Audits` (53), `Waste & Cost Overruns` (603).
+Category distribution: `Budget & Oversight` (19), `Forensic Lab` (213), `Fraud & Improper Payments` (601), `Politics & Corruption` (157), `Regional & County Audits` (53), `Waste & Cost Overruns` (603).
 Recursively harvested from all Phase 1–7 dossiers (including inline URLs); every URL is validated (`https://` or `http://`) with clean RFC 3986 encoding (zero unencoded apostrophes or spaces, zero `file://`).
