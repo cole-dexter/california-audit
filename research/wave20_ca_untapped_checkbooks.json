@@ -1,0 +1,557 @@
+{
+  "metadata": {
+    "wave": 20,
+    "hunter": "ca-untapped-checkbook-20",
+    "module": "Untapped CA Municipal Checkbooks, Purchase Orders & AB 132 Grant Awards x CA OAG / IRS Sanctions & PO Splitting",
+    "generated_utc": "2026-12-26T12:56:53Z",
+    "non_overlap_verification": {
+      "checked_against": [
+        "src/data/audit-dataset.json",
+        "research/wave16_revoked_excluded_hits.json",
+        "research/wave17_muni_checkbook_sanctions.json",
+        "research/wave18_ca_state_county_checkbooks.json",
+        "research/wave19_ca_county_checkbooks.json"
+      ],
+      "excluded_eins_count": 97,
+      "excluded_ct_numbers_count": 64,
+      "duplicate_entities_added": 0,
+      "notes": "Zero overlap with prior waves. Wave 18 analyzed Sacramento formal contracts ($250K City Manager cliff) and San Diego sub-$25K PO splitting; Wave 20 mines Sacramento Purchase Orders (distinct ArcGIS FeatureServer table purchaseorder/FeatureServer/1 for $25K/$50K/$100K PO splitting), San Diego PO Vendors cross-matched to CA OAG Delinquent registry, and the previously untapped AB 132 California Grants Portal (FY 2022-23 through FY 2025-26, 40,753 awards updated Dec. 24, 2026)."
+    },
+    "data_sources_mined": [
+      {
+        "portal": "City of Sacramento Open Data \u2014 Purchase Orders to Date",
+        "api_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/purchaseorder/FeatureServer/1",
+        "scope": "36,885 PO line items / 23,479 unique POs (2022\u2013Nov. 30, 2026) totaling $2.15B+; 1,390 POs exceed $260K ($1.70B), proving zero dataset truncation"
+      },
+      {
+        "portal": "City of San Diego Open Data \u2014 Purchase Order Vendors (Daily CSV)",
+        "portal_url": "https://data.sandiego.gov/datasets/purchase-order-vendors/",
+        "csv_url": "https://seshat.datasd.org/purchasing_contracting/purchase_order_vendors_datasd.csv",
+        "scope": "1,304,358 PO line items updated through Dec. 24, 2026, cross-matched strictly by legal name + city + 5-digit ZIP + EIN against CA OAG & IRS lists"
+      },
+      {
+        "portal": "California Grants Portal \u2014 AB 132 Grant Awards (FY 2022-23 through FY 2025-26)",
+        "portal_url": "https://data.ca.gov/@california-state-library/california-grants-portal",
+        "csv_urls": [
+          "https://publish.data.ca.gov/dataset/270d2b0c-8042-4f2b-ba5a-4ffa1498960b/resource/3b2bd98d-2151-4474-82ad-70741c588b42/download/grant-awards-fiscal-year-2025-2026.csv",
+          "https://publish.data.ca.gov/dataset/14aca9b5-d384-43eb-ba8e-81fc94aea432/resource/97bbaf09-c935-4897-9529-b8cc56b080a1/download/grant-awards-fiscal-year-2024-2025.csv",
+          "https://publish.data.ca.gov/dataset/572d06aa-4f1f-44ad-80a4-167bec020881/resource/018f3523-652d-4197-a4a8-a055bfd1544f/download/grant-awards-fiscal-year-2023-2024.csv",
+          "https://publish.data.ca.gov/dataset/0ae62873-b7f0-498e-a595-476fa8478b0b/resource/86870d5c-e9fa-46f5-8f86-2a9893662ce1/download/grant-awards-fiscal-year-2022-2023.csv"
+        ],
+        "scope": "40,753 California grant awards updated through Dec. 24, 2026, filtered to Nonprofit recipients >= $500K and strictly verified by EIN + EO BMF + ProPublica"
+      },
+      {
+        "portal": "San Mateo County Open Checkbook & City of Corona Open Expenditures & City of Sacramento Checks Issued & City of Pasadena All Payments",
+        "urls": [
+          "https://checkbook.smcgov.org/api/chart_data.json",
+          "https://discovercorona.data.socrata.com/resource/mdmf-aswt.json",
+          "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0",
+          "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/All_Payments_from_July_2025_to_June_2026/FeatureServer/0"
+        ],
+        "scope": "Full programmatic screening completed across all four portals; false positives (reinstated/alternate EINs, 501(c)(5) union dues, churches, smooth payment curves) filtered out"
+      },
+      {
+        "portal": "CA OAG Registry of Charities & Fundraisers (May Not Operate or Solicit) + IRS Auto-Revocation List + IRS EO BMF (CA)",
+        "urls": [
+          "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+          "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+          "https://www.irs.gov/pub/irs-soi/eo_ca.csv"
+        ],
+        "snapshot_date": "2026-12-26 (OAG 49,637 rows; IRS EO BMF 205,183 CA orgs; IRS Auto-Revocation snapshot 2026-12-08)"
+      }
+    ],
+    "false_positives_and_prior_press_filtered_out": [
+      "San Mateo County \u2014 Taulama for Tongans ($459.9K): rev. EIN 94-3198487 superseded by active 501(c)(3) EIN 68-0488293 in IRS EO BMF.",
+      "San Mateo County \u2014 Pacifica Community Television ($406.1K): EIN 94-2524196 appears active (STATUS 01) in current IRS EO BMF.",
+      "San Mateo County \u2014 The MBA Project Inc ($348.3K): rev. EIN 31-1814351 superseded by active 501(c)(3) EIN 91-2167480 in IRS EO BMF.",
+      "Pasadena \u2014 Pasadena Police Officers Association ($1.03M): 501(c)(5) labor union (payroll dues pass-through), not a charitable grant.",
+      "CA Grants Portal \u2014 Natomas Pacific Pathways Prep ($18.27M), US Vets ($7.68M), Magnolia Science Academy ($3.63M): distinct active school/parent EINs vs. historical revoked booster/affiliate EINs.",
+      "Sacramento Checks Issued \u2014 South Sacramento Christian Center ($261K) & Fountain of New Life Ministries ($155K): churches exempt from Form 990 under IRC 6033(a)(3)(A)(i).",
+      "City of Corona \u2014 CorStat Open Expenditures: smooth payment distribution across $25K/$50K/$100K (no threshold cliff)."
+    ]
+  },
+  "discoveries": [
+    {
+      "id": "w20-sacramento-multi-tier-po-splitting-25k-50k-100k-2022-2026",
+      "rank": 1,
+      "category": "Municipal Procurement / Sub-Threshold PO Splitting",
+      "title": "City of Sacramento Purchase Orders Exhibit 6.58-to-1 ($100K), 5.07-to-1 ($50K), and 2.75-to-1 ($25K) Cliffs Across 23,479 POs (2022\u2013Nov. 2026), Led by 24 Same-Day Exact-Cap POs ($950K) to Alpha Renovation LLC",
+      "agency": "City of Sacramento (Finance / Procurement)",
+      "region": "Sacramento County",
+      "timeframe": "2022-01-01 to 2026-11-30",
+      "statutory_threshold_context": "Sacramento City Code Chapter 3.56 establishes tiered informal/formal competitive bidding and approval thresholds at $25,000 (micro/informal quote boundary), $50,000, and $100,000 (formal sealed solicitation / Council authority). Distinct from Wave 18's formal contracts ($250K City Manager cliff), this analysis examines the separate Purchase Orders to Date register (purchaseorder/FeatureServer/1).",
+      "headline_metric": "6.58-to-1 PO cliff at $100K (171 POs / $17.08M in $99K\u2013$100K vs. 26 POs / $2.61M in $100K.01\u2013$101K), 5.07-to-1 cliff at $50K (365 POs / $18.22M in $49K\u2013$50K vs. 72 POs / $3.63M in $50K.01\u2013$51K), and 2.75-to-1 cliff at $25K (380 POs / $9.41M vs. 138 POs / $3.52M), with 1,390 POs > $260K ($1.70B) proving zero dataset truncation.",
+      "amount_low_usd": 950000.0,
+      "amount_high_usd": 44700344.98,
+      "amount_basis": "Low: $950,000.00 in 24 same-day exact-cap POs ($25K/$50K/$100K) to Scott Hanchen dba Alpha Renovation LLC across Jul. 2024\u2013Jul. 2026. High: $44,700,344.98 combined total of 916 POs clustered within $1,000 below the $25K ($9,406,060.30), $50K ($18,216,857.48), and $100K ($17,077,427.20) ceilings (2022\u2013Nov. 2026).",
+      "dataset_truncation_verification": {
+        "total_line_items_2022_2026": 36885,
+        "unique_pos_2022_2026": 23479,
+        "pos_above_260k_count": 1390,
+        "pos_above_260k_total_usd": 1701477772.6,
+        "truncation_artifact_ruled_out": true
+      },
+      "po_cliff_statistics_2022_2026": {
+        "sub_25k_band_24k_to_25k": {
+          "po_count": 380,
+          "total_usd": 9406060.3
+        },
+        "above_25k_band_25001_to_26k": {
+          "po_count": 138,
+          "total_usd": 3517867.06
+        },
+        "ratio_25k_cliff": 2.75,
+        "sub_50k_band_49k_to_50k": {
+          "po_count": 365,
+          "total_usd": 18216857.48
+        },
+        "above_50k_band_50001_to_51k": {
+          "po_count": 72,
+          "total_usd": 3633845.71
+        },
+        "ratio_50k_cliff": 5.07,
+        "sub_100k_band_99k_to_100k": {
+          "po_count": 171,
+          "total_usd": 17077427.2
+        },
+        "above_100k_band_100001_to_101k": {
+          "po_count": 26,
+          "total_usd": 2613460.93
+        },
+        "ratio_100k_cliff": 6.58,
+        "sub_250k_band_249k_to_250k": {
+          "po_count": 67,
+          "total_usd": 16731721.74
+        },
+        "above_250k_band_250001_to_260k": {
+          "po_count": 42,
+          "total_usd": 10673471.58
+        }
+      },
+      "repeat_vendors_subthreshold_pos": [
+        {
+          "vendor_name": "Scott Hanchen dba Alpha Renovation LLC",
+          "total_2022_2026_pos": 53,
+          "total_2022_2026_usd": 1751729.64,
+          "same_day_exact_cap_pattern": "Three consecutive fiscal years of 8 same-day consecutive POs totaling $950,000.00: (1) 2024-07-03: 8 consecutive POs (75845\u201375852) at exactly $50,000.00 each ($400,000 total across Carpentry, Acoustical Ceiling, Cabinet/Countertop, Drywall, Fencing, Insulation, Masonry-Tile, Stucco-Plaster); (2) 2025-07-10: 8 POs (81211\u201381214, 81217\u201381220) consisting of 1 x $100,000 + 7 x $25,000 ($275,000 total); (3) 2026-07-06: 8 POs (85173, 85193\u201385196, 85220\u201385222) consisting of 1 x $100,000 + 7 x $25,000 ($275,000 total).",
+          "sample_po_numbers": [
+            "75845",
+            "75846",
+            "75847",
+            "75848",
+            "75849",
+            "75850",
+            "75851",
+            "75852",
+            "81211",
+            "81212",
+            "85173",
+            "85193"
+          ]
+        },
+        {
+          "vendor_name": "BLISS POWER LAWN EQUIP. CO.",
+          "total_2022_2026_pos": 44,
+          "total_2022_2026_usd": 559776.12,
+          "same_day_exact_cap_pattern": "Four POs pegged literally one cent below $25,000 ($24,999.99 each = $99,999.96): PO 65544 (2022-07-01), PO 70620 (2023-07-05), PO 75507 (2024-07-02), and PO 79496 (2025-03-18 \u2014 two $24,999.99 POs in FY25).",
+          "sample_po_numbers": [
+            "65544",
+            "70620",
+            "75507",
+            "79496"
+          ]
+        },
+        {
+          "vendor_name": "JAM SERVICES, INC.",
+          "total_2022_2026_pos": 90,
+          "total_2022_2026_usd": 2664925.91,
+          "same_day_exact_cap_pattern": "11 POs in $24K\u2013$25K and $45K\u2013$50K including same-day consecutive pairs: PO 66205 ($24,990.75) + PO 66206 ($49,995.64) on 2022-07-08; PO 71998 ($25,000.00) + PO 71999 ($50,000.00) on 2023-07-31; PO 86617 ($24,360.00) + PO 86618 ($25,000.00) on 2026-08-06.",
+          "sample_po_numbers": [
+            "66205",
+            "66206",
+            "71998",
+            "71999",
+            "86617",
+            "86618",
+            "87033"
+          ]
+        },
+        {
+          "vendor_name": "DEAN GAZZO ROISTACHER LLP",
+          "total_2022_2026_pos": 12,
+          "total_2022_2026_usd": 880970.77,
+          "same_day_exact_cap_pattern": "Five POs in $95K\u2013$99K ($483,000) plus consecutive same-day sub-$50K pairs on 2026-03-19 (PO 84112 $50,000 + PO 84113 $50,000) and 2026-11-12 (PO 87660 $49,616.50 + PO 87661 $47,606.50) and 2023-10-24 (PO 73311 $95,000 + PO 73312 $95,000).",
+          "sample_po_numbers": [
+            "70314",
+            "73311",
+            "73312",
+            "75995",
+            "84112",
+            "84113",
+            "87660",
+            "87661"
+          ]
+        }
+      ],
+      "framing_and_caveats": "Statistical threshold-clustering and repeat same-day sub-cap PO issuance anomaly; does not prove illegal bid-splitting. Some POs may be issued under separate departmental budgets, trade categories, litigation matters, or on-call master agreements, and require City Auditor review of underlying solicitation files.",
+      "novelty_verification": "Live Google searches for Sacramento Alpha Renovation / Scott Hanchen PO splitting and Sacramento Purchase Orders $25K/$50K/$100K cliffs returned zero prior press coverage or audit reports.",
+      "provenance_urls": [
+        "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/purchaseorder/FeatureServer/1",
+        "https://data.cityofsacramento.org/"
+      ]
+    },
+    {
+      "id": "w20-sandiego-uptown-partnership-oag-delinquent-656m-pos",
+      "rank": 2,
+      "category": "Municipal Checkbook x CA OAG Delinquent Charity",
+      "entity_name": "Uptown Partnership Inc.",
+      "ein": "33-0845585",
+      "ca_oag_ct_number": "114190",
+      "city_vendor_id": "0010010475",
+      "city_state_zip": "San Diego, CA 92103",
+      "agency": "City of San Diego \u2014 Sustainability & Mobility Department",
+      "region": "San Diego County",
+      "timeframe": "2022-01-01 to 2026-12-26",
+      "title": "City of San Diego Encumbered $6.56M in Community Parking District POs (2022\u20132024, Including $1.82M FY25 Authorization) to Uptown Partnership Inc., Currently CA OAG 'Delinquent \u2014 May Not Operate or Solicit' With $289.6K TY2024 Form 990 Revenue",
+      "headline_metric": "$6,558,548.37 in City of San Diego Sustainability & Mobility POs (2022\u20132024; 28 line items) to Uptown Partnership Inc. (EIN 33-0845585, CT 114190, San Diego 92103), currently listed CA OAG 'Listed / Delinquent \u2014 May Not Operate or Solicit' (Dec. 2026), while reporting only $289,635 TY2024 Form 990 revenue and $0 in IRS EO BMF (TAX_PERIOD 202606 / Form 990-N).",
+      "amount_low_usd": 1817500.0,
+      "amount_high_usd": 6558548.37,
+      "amount_basis": "Low: $1,817,500.00 FY25 PO 4500123688 issued Oct. 8, 2024 ($1,596,500 contractual services + $221,000 contingency). High: $6,558,548.37 total City of San Diego PO authorizations across 2022\u20132024 (2022: $1,394,332.65; 2023: $3,038,580.35; 2024: $2,125,635.37).",
+      "ca_oag_registry_record": {
+        "entity_name": "UPTOWN PARTNERSHIP INC.",
+        "registration_number": "114190",
+        "fein": "33-0845585",
+        "sos_entity_number": "2043130",
+        "entity_status": "Listed",
+        "registration_status": "Delinquent",
+        "city_state_zip": "SAN DIEGO, CA 92103",
+        "current_issuance_date": "5/18/2026",
+        "date_legend_note": "Per CA OAG Charity Registration Reports Data Legend, Current Issuance Date is the registration approval/issuance date, NOT the delinquency start date."
+      },
+      "irs_eo_bmf_record": {
+        "ein": "33-0845585",
+        "name": "UPTOWN PARTNERSHIP INC",
+        "address": "3910 NORMAL ST STE A, SAN DIEGO, CA 92103-3488",
+        "subsection": "03 (501(c)(3))",
+        "status": "01 (Active)",
+        "ruling_date": "2000-01",
+        "tax_period": "202606",
+        "revenue_amt": 0,
+        "propublica_ty2024_revenue": 289635,
+        "propublica_ty2024_expenses": 289584
+      },
+      "payment_summary_2022_2026": {
+        "total_po_line_items": 28,
+        "total_usd": 6558548.37,
+        "by_calendar_year": {
+          "2022": 1394332.65,
+          "2023": 3038580.35,
+          "2024": 2125635.37
+        },
+        "vendor_address_in_city_data": "2720 Fifth Avenue, San Diego, CA 92103-3398",
+        "vendor_email_in_city_data": "uptowngerrie@gmail.com",
+        "sample_largest_pos": [
+          {
+            "po_number": "4500123688",
+            "date": "2024-10-08",
+            "amount_usd": 1596500.0,
+            "description": "FY25 Contractual Svcs Uptown"
+          },
+          {
+            "po_number": "4500118751",
+            "date": "2023-02-10",
+            "amount_usd": 1220712.0,
+            "description": "Contract Svcs - UPI FY23 CPD"
+          },
+          {
+            "po_number": "4500120538",
+            "date": "2023-10-05",
+            "amount_usd": 1050952.0,
+            "description": "CPD PROJ IMP - Uptown"
+          },
+          {
+            "po_number": "4500115715",
+            "date": "2022-02-10",
+            "amount_usd": 837092.0,
+            "description": "Contractual Services"
+          },
+          {
+            "po_number": "4500123688",
+            "date": "2024-10-08",
+            "amount_usd": 221000.0,
+            "description": "FY25 Contingency"
+          }
+        ]
+      },
+      "framing_and_caveats": "Purchase orders reflect encumbered municipal contract authorizations rather than verified cash disbursements, and Community Parking District funds may be partially drawn or passed through to sub-contractors. CA OAG Delinquent status as of Dec. 26, 2026 reflects unfiled or incomplete charitable registration renewals (Form RRF-1) and does not by itself prove misuse of funds.",
+      "novelty_verification": "Live Google searches for '\"Uptown Partnership\" \"San Diego\" \"delinquent\" OR \"attorney general\" OR \"audit\" OR \"fraud\"' returned zero prior press coverage of its CA OAG delinquency or 990-vs-PO discrepancy.",
+      "provenance_urls": [
+        "https://seshat.datasd.org/purchasing_contracting/purchase_order_vendors_datasd.csv",
+        "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+        "https://projects.propublica.org/nonprofits/organizations/330845585"
+      ]
+    },
+    {
+      "id": "w20-ca-grants-magnolia-properties-oag-delinquent-290m-csfa",
+      "rank": 3,
+      "category": "AB 132 Grant Awards x CA OAG Delinquent Charity",
+      "entity_name": "Magnolia Properties Management, Inc.",
+      "ein": "45-4683724",
+      "ca_oag_ct_number": "CT0249724",
+      "city_state_zip": "Los Angeles, CA 90012",
+      "agency": "California State Treasurer's Office \u2014 California School Finance Authority (CSFA)",
+      "region": "Los Angeles County / Orange County",
+      "timeframe": "2025-04-17 to 2026-12-26",
+      "title": "Magnolia Properties Management, Inc. Received $2.90M in FY25\u2013FY26 State Treasurer Credit Enhancement Grants (Plus a New $2.0M Sept. 24, 2026 CSFA Resolution 26-26) While Listed CA OAG 'Delinquent \u2014 May Not Operate or Solicit' (Dec. 2026)",
+      "headline_metric": "$2,896,237.00 in FY 2024\u201325 and FY 2025\u201326 CSFA Credit Enhancement grants (GrantID 175863: $1,808,650 Apr. 2025 + $1,087,587 Mar. 2026), followed by CSFA Resolution No. 26-26 (Sept. 24, 2026) authorizing an additional $2,000,000 credit enhancement award \u2014 while Magnolia Properties Management, Inc. (EIN 45-4683724, CT0249724, $125.6M assets) is currently CA OAG 'Listed / Delinquent \u2014 May Not Operate or Solicit' (Dec. 2026).",
+      "amount_low_usd": 2896237.0,
+      "amount_high_usd": 4896237.0,
+      "amount_basis": "Low: $2,896,237.00 recorded in AB 132 California Grants Portal (PortalID 175902 $1,808,650 + PortalID 175989 $1,087,587). High: $4,896,237.00 including CSFA Resolution No. 26-26 (Sept. 24, 2026) authorizing up to $2,000,000 in additional federal Credit Enhancement grant funds (ALN #84.354A).",
+      "ca_oag_registry_record": {
+        "entity_name": "MAGNOLIA PROPERTIES MANAGEMENT, INC.",
+        "registration_number": "CT0249724",
+        "fein": "45-4683724",
+        "sos_entity_number": "3443936",
+        "entity_status": "Listed",
+        "registration_status": "Delinquent",
+        "city_state_zip": "LOS ANGELES, CA 90012",
+        "current_issuance_date": "5/26/2026",
+        "date_legend_note": "Per CA OAG Data Legend, Current Issuance Date (5/26/2026) is the registration approval/re-issuance date, NOT the delinquency start date."
+      },
+      "irs_eo_bmf_record": {
+        "ein": "45-4683724",
+        "name": "MAGNOLIA PROPERTIES MANAGEMENT INC",
+        "address": "250 E 1ST ST STE 1500, LOS ANGELES, CA 90012-3831",
+        "subsection": "03 (501(c)(3))",
+        "status": "01 (Active)",
+        "ruling_date": "2012-08",
+        "tax_period": "202506",
+        "revenue_amt": 604452,
+        "asset_amt": 125639592
+      },
+      "grant_awards": [
+        {
+          "portal_id": "175902",
+          "grant_id": "175863",
+          "fiscal_year": "2024-2025",
+          "agency": "State Treasurer's Office",
+          "project_title": "2024 Credit Enhancement",
+          "amount_usd": 1808650.0,
+          "start_date": "2025-04-17",
+          "end_date": "2025-04-17"
+        },
+        {
+          "portal_id": "175989",
+          "grant_id": "175863",
+          "fiscal_year": "2025-2026",
+          "agency": "State Treasurer's Office",
+          "project_title": "2024 Credit Enhancement",
+          "amount_usd": 1087587.0,
+          "start_date": "2026-03-26",
+          "end_date": "2026-03-26"
+        }
+      ],
+      "additional_forensic_context": "CSFA Resolution No. 26-26 (adopted Sept. 24, 2026) authorized up to $2,000,000 in federal Charter School Facilities Credit Enhancement Grant Program funds (ALN #84.354A) for Magnolia Properties Management, Inc. on behalf of Magnolia Public Schools (MSA 1, 2, 5, 7, and Orange County). Notably, CSFA's own financing documents list the Office of the Attorney General as Issuer's Counsel, highlighting an inter-agency compliance blind spot with the AG's own Registry of Charities.",
+      "framing_and_caveats": "Framed strictly as an active compliance discrepancy: Magnolia Properties Management, Inc. is currently listed Delinquent on the Dec. 26, 2026 CA OAG Registry while holding recent and newly authorized CSFA Credit Enhancement grants. Delinquency reflects unfiled or deficient Registry renewal paperwork and does not allege financial wrongdoing.",
+      "novelty_verification": "Live Google searches for '\"Magnolia Properties Management\" \"delinquent\" OR \"attorney general\" OR \"audit\"' returned zero prior press coverage of its CA OAG delinquency.",
+      "provenance_urls": [
+        "https://publish.data.ca.gov/dataset/14aca9b5-d384-43eb-ba8e-81fc94aea432/resource/97bbaf09-c935-4897-9529-b8cc56b080a1/download/grant-awards-fiscal-year-2024-2025.csv",
+        "https://publish.data.ca.gov/dataset/270d2b0c-8042-4f2b-ba5a-4ffa1498960b/resource/3b2bd98d-2151-4474-82ad-70741c588b42/download/grant-awards-fiscal-year-2025-2026.csv",
+        "https://www.treasurer.ca.gov/sites/default/files/csfa/Item%208R%20-%20Magnolia%20CE%20Resolution%2026-26%20KMJ.pdf",
+        "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv"
+      ]
+    },
+    {
+      "id": "w20-ca-grants-central-valley-empowerment-irs-revoked-200m",
+      "rank": 4,
+      "category": "AB 132 Grant Awards x IRS Auto-Revoked Nonprofit",
+      "entity_name": "Central Valley Empowerment Alliance Inc.",
+      "ein": "85-0572401",
+      "ca_oag_ct_number": null,
+      "city_state_zip": "Poplar, CA 93257",
+      "agency": "California Department of Industrial Relations (DIR) & Department of Health Care Services (DHCS)",
+      "region": "Central Valley (Tulare, Kern & Kings Counties)",
+      "timeframe": "2025-08-14 to 2028-12-31",
+      "title": "Central Valley Empowerment Alliance Holds $2.00M in Active FY25\u2013FY26 DIR & DHCS State Grants Running Through 2028 Despite IRS 501(c)(3) Auto-Revocation Effective May 15, 2026 (Posted Aug. 11, 2026) and Zero Form 990 Filings",
+      "headline_metric": "$2,000,000.00 across two active multi-year California state grants ($1,100,000 DIR GrantID 83045 running Aug. 2025\u2013Jul. 2027 + $900,000 DHCS GrantID 145041 running Jan. 2026\u2013Dec. 2028) awarded to Central Valley Empowerment Alliance (EIN 85-0572401, Poplar, CA 93257), whose federal 501(c)(3) status was automatically revoked by the IRS effective May 15, 2026 (publicly posted Aug. 11, 2026), with zero Form 990 filings on record and no reinstatement.",
+      "amount_low_usd": 900000.0,
+      "amount_high_usd": 2000000.0,
+      "amount_basis": "Low: $900,000.00 FY 2025\u201326 DHCS grant (2026\u20132028). High: $2,000,000.00 combined active DIR ($1,100,000, 2025\u20132027) and DHCS ($900,000, 2026\u20132028) awards active through and beyond its May 15, 2026 / Aug. 11, 2026 IRS auto-revocation.",
+      "irs_auto_revocation_record": {
+        "ein": "85-0572401",
+        "legal_name": "CENTRAL VALLEY EMPOWERMENT ALLIANCE INC",
+        "address": "LARRY ITLIONG RESOURCE CENTER 14665, POPLAR, CA 93257",
+        "exemption_type": "03 (501(c)(3))",
+        "revocation_effective_date": "2026-05-15",
+        "revocation_posting_date": "2026-08-11",
+        "reinstatement_date": null,
+        "present_in_active_irs_eo_bmf_dec_2026": false,
+        "propublica_form_990_filings_count": 0
+      },
+      "grant_awards": [
+        {
+          "portal_id": "182961",
+          "grant_id": "83045",
+          "fiscal_year": "2024-2025",
+          "agency": "Department of Industrial Relations",
+          "project_title": "Central Valley Empowerment Alliance",
+          "amount_usd": 1100000.0,
+          "start_date": "2025-08-14",
+          "end_date": "2027-07-31",
+          "counties_served": "Kern; Kings; Tulare"
+        },
+        {
+          "portal_id": "155862",
+          "grant_id": "145041",
+          "fiscal_year": "2025-2026",
+          "agency": "Department of Health Care Services",
+          "project_title": "Tulare County Youth Programming",
+          "amount_usd": 900000.0,
+          "start_date": "2026-01-01",
+          "end_date": "2028-12-31",
+          "counties_served": "Kern; Tulare"
+        }
+      ],
+      "framing_and_caveats": "Both grants were awarded prior to the May 15, 2026 IRS revocation effective date and Aug. 11, 2026 public posting date, but both remain active multi-year awards running through 2027\u20132028 while the organization lacks active federal 501(c)(3) tax-exempt status. Automatic revocation under IRC 6033(j) results from three consecutive years of non-filing of Form 990-series returns and does not by itself establish fraud; the organization may be seeking reinstatement or utilizing a fiscal sponsor.",
+      "novelty_verification": "Live Google searches for '\"Central Valley Empowerment Alliance\" \"revoked\" OR \"IRS\" OR \"delinquent\" OR \"audit\"' returned zero prior press coverage of its May/August 2026 IRS auto-revocation.",
+      "provenance_urls": [
+        "https://publish.data.ca.gov/dataset/14aca9b5-d384-43eb-ba8e-81fc94aea432/resource/97bbaf09-c935-4897-9529-b8cc56b080a1/download/grant-awards-fiscal-year-2024-2025.csv",
+        "https://publish.data.ca.gov/dataset/270d2b0c-8042-4f2b-ba5a-4ffa1498960b/resource/3b2bd98d-2151-4474-82ad-70741c588b42/download/grant-awards-fiscal-year-2025-2026.csv",
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+        "https://projects.propublica.org/nonprofits/organizations/850572401"
+      ]
+    },
+    {
+      "id": "w20-ca-grants-brothers-against-banging-youth-oag-delinquent-208m",
+      "rank": 5,
+      "category": "AB 132 Grant Awards x CA OAG Delinquent & Repeat IRS-Revoked Charity",
+      "entity_name": "Brothers Against Banging Youth (BABY)",
+      "ein": "26-4019285",
+      "ca_oag_ct_number": "CT0150466",
+      "city_state_zip": "Los Angeles, CA 90043",
+      "agency": "Board of State and Community Corrections (BSCC)",
+      "region": "Los Angeles County",
+      "timeframe": "2022-10-01 to 2026-12-26",
+      "title": "Los Angeles Nonprofit Brothers Against Banging Youth (BABY) Awarded $2.08M BSCC Gang Prevention Grant (36x Its Last Filed $57K Form 990 Revenue & $3.3K Assets) After Two Prior IRS Auto-Revocations and Now CA OAG 'Delinquent \u2014 May Not Operate or Solicit' (Dec. 2026)",
+      "headline_metric": "$2,079,033.00 BSCC grant (GrantID 11705, Oct. 2022\u2013Dec. 2025) awarded to Brothers Against Banging Youth (EIN 26-4019285, CT0150466, Los Angeles 90043), which has two historical IRS auto-revocations (2012 & 2020, reinstated Jan. 2026), last reported just $57,141 revenue and $3,292 total assets on IRS EO BMF (TAX_PERIOD 202112), and is currently CA OAG 'Listed / Delinquent \u2014 May Not Operate or Solicit' (Dec. 2026).",
+      "amount_low_usd": 2079033.0,
+      "amount_high_usd": 2079033.0,
+      "amount_basis": "$2,079,033.00 BSCC Comprehensive Gang Prevention Program grant (PortalID 29876, GrantID 11705, FY 2022\u201323, performance period 2022-10-01 through 2025-12-31).",
+      "ca_oag_registry_record": {
+        "entity_name": "BROTHERS AGAINST BANGING YOUTH (BABY).",
+        "registration_number": "CT0150466",
+        "fein": "26-4019285",
+        "sos_entity_number": "3164468",
+        "entity_status": "Listed",
+        "registration_status": "Delinquent",
+        "city_state_zip": "LOS ANGELES, CA 90043",
+        "current_issuance_date": "4/6/2009",
+        "date_legend_note": "Per CA OAG Data Legend, Current Issuance Date (4/6/2009) is the initial CA OAG registration approval date, NOT the delinquency start date."
+      },
+      "irs_history_and_eo_bmf_record": {
+        "ein": "26-4019285",
+        "name": "BROTHERS AGAINST BANGING YOUTH",
+        "address": "5472 CRENSHAW BLVD STE 562, LOS ANGELES, CA 90043-7130",
+        "subsection": "03 (501(c)(3))",
+        "status": "01 (Active; Ruling Date 2026-01 after prior revocations)",
+        "latest_tax_period_in_bmf": "202112",
+        "latest_revenue_amt": 57141,
+        "latest_asset_amt": 3292,
+        "historical_irs_auto_revocations": [
+          {
+            "effective_date": "2012-05-15",
+            "posting_date": "2013-02-11",
+            "reinstatement_date": "2012-05-15"
+          },
+          {
+            "effective_date": "2020-05-15",
+            "posting_date": "2020-11-03",
+            "reinstatement_date": "2020-05-15"
+          }
+        ]
+      },
+      "grant_awards": [
+        {
+          "portal_id": "29876",
+          "grant_id": "11705",
+          "fiscal_year": "2022-2023",
+          "agency": "Board of State and Community Corrections",
+          "project_title": "Comprehensice Gang Prevention Program",
+          "amount_usd": 2079033.0,
+          "start_date": "2022-10-01",
+          "end_date": "2025-12-31",
+          "counties_served": "Los Angeles"
+        }
+      ],
+      "framing_and_caveats": "Compliance and oversight red-flag profile combining current Dec. 2026 CA OAG delinquency, two prior IRS auto-revocations, and an extreme grant-to-prior-scale ratio ($2.08M award vs. $57.1K revenue / $3.3K assets on latest filed Form 990). Does not allege misappropriation of grant funds; IRS status was retroactively reinstated.",
+      "novelty_verification": "Live Google search for '\"Brothers Against Banging Youth\" \"delinquent\" OR \"attorney general\" OR \"audit\" OR \"fraud\"' returned zero results.",
+      "provenance_urls": [
+        "https://publish.data.ca.gov/dataset/0ae62873-b7f0-498e-a595-476fa8478b0b/resource/86870d5c-e9fa-46f5-8f86-2a9893662ce1/download/grant-awards-fiscal-year-2022-2023.csv",
+        "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+        "https://projects.propublica.org/nonprofits/organizations/264019285"
+      ]
+    },
+    {
+      "id": "w20-ca-grants-inter-city-services-berkeley-oag-delinquent-187m",
+      "rank": 6,
+      "category": "AB 132 Grant Awards x CA OAG Delinquent Charity",
+      "entity_name": "Inter-City Services, Inc.",
+      "ein": "94-2947930",
+      "ca_oag_ct_number": "056528",
+      "city_state_zip": "Berkeley, CA 94703",
+      "agency": "California Employment Development Department (EDD)",
+      "region": "Bay Area (Alameda & Contra Costa Counties)",
+      "timeframe": "2024-06-01 to 2027-03-31",
+      "title": "Berkeley Nonprofit Inter-City Services, Inc. Holds Active $1.87M EDD Workforce Grant Running Through March 2027 While Listed CA OAG 'Delinquent \u2014 May Not Operate or Solicit' (Dec. 2026)",
+      "headline_metric": "$1,874,000.00 active EDD workforce grant (PortalID 60966, GrantID 46511, Jun. 2024\u2013Mar. 2027, Contra Costa County) held by Berkeley nonprofit Inter-City Services, Inc. (EIN 94-2947930, CT 056528, Berkeley 94703), currently listed CA OAG 'Listed / Delinquent \u2014 May Not Operate or Solicit' as of Dec. 26, 2026.",
+      "amount_low_usd": 1874000.0,
+      "amount_high_usd": 1874000.0,
+      "amount_basis": "$1,874,000.00 active EDD grant (DOGWF PY 23-24, performance period 2024-06-01 through 2027-03-31).",
+      "ca_oag_registry_record": {
+        "entity_name": "INTER-CITY SERVICES, INC.",
+        "registration_number": "056528",
+        "fein": "94-2947930",
+        "sos_entity_number": "1181587",
+        "entity_status": "Listed",
+        "registration_status": "Delinquent",
+        "city_state_zip": "BERKELEY, CA 94703",
+        "current_issuance_date": "12/31/1990",
+        "date_legend_note": "Per CA OAG Data Legend, Current Issuance Date (12/31/1990) is the initial CA OAG registration approval date, NOT the delinquency start date."
+      },
+      "irs_eo_bmf_record": {
+        "ein": "94-2947930",
+        "name": "INTER CITY SERVICES INC",
+        "address": "3282 ADELINE ST, BERKELEY, CA 94703-2439",
+        "subsection": "03 (501(c)(3))",
+        "status": "01 (Active)",
+        "ruling_date": "1984-12",
+        "tax_period": "202506",
+        "revenue_amt": 800671,
+        "asset_amt": 139285,
+        "propublica_ty2024_revenue": 266608,
+        "propublica_ty2024_expenses": 252437
+      },
+      "grant_awards": [
+        {
+          "portal_id": "60966",
+          "grant_id": "46511",
+          "fiscal_year": "2023-2024",
+          "agency": "Employment Development Department",
+          "project_title": "DOGWF PY 23-24",
+          "amount_usd": 1874000.0,
+          "start_date": "2024-06-01",
+          "end_date": "2027-03-31",
+          "counties_served": "Contra Costa"
+        }
+      ],
+      "framing_and_caveats": "Framed strictly as an active regulatory compliance gap: Inter-City Services, Inc. holds an active $1.87M EDD grant through March 2027 while listed Delinquent on the Dec. 26, 2026 CA OAG Registry (despite filing an active TY2025 IRS Form 990 showing $800,671 revenue). Delinquency does not prove misuse of grant funds.",
+      "novelty_verification": "Live Google search for '\"Inter-City Services\" Berkeley \"delinquent\" OR \"attorney general\" OR \"audit\" OR \"investigation\"' returned zero prior press coverage.",
+      "provenance_urls": [
+        "https://publish.data.ca.gov/dataset/572d06aa-4f1f-44ad-80a4-167bec020881/resource/018f3523-652d-4197-a4a8-a055bfd1544f/download/grant-awards-fiscal-year-2023-2024.csv",
+        "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+        "https://projects.propublica.org/nonprofits/organizations/942947930"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1803 @@
+{
+  "metadata": {
+    "wave": 20,
+    "hunter": "cms-lab-snf-20",
+    "generated_utc": "2026-12-26T12:47:00Z",
+    "scope": "California Medicare Part B Clinical Laboratories (HCPCS 87798/87631/G0483/86003) and Skilled Nursing Facility (SNF) Federal CMP/DPNA Ownership Chains (CY 2022\u20132024)",
+    "cms_datasets_queried": {
+      "part_b_provider_cy2024": "8889d81e-2ee7-448f-8713-f071038289b5",
+      "part_b_provider_cy2023": "8ba584c6-a43a-4b0b-a35a-eb9a59e3a571",
+      "part_b_provider_service_cy2024": "92396110-2aed-4d63-a6a2-5d6207d46a29",
+      "part_b_provider_service_cy2023": "0e9f2f2b-7bf9-451a-912c-e02e654dd725",
+      "part_b_provider_service_cy2022": "e650987d-01b7-4f09-b75e-b0b075afbf98",
+      "snf_care_compare_penalties": "g6vv-u9sr",
+      "snf_care_compare_provider_info": "4pq5-n9py",
+      "snf_utilization_cy2024": "e912267c-e686-441e-b4b4-880d6ae4138f",
+      "snf_utilization_cy2023": "48194a27-dd29-4579-b694-adbef72ce8c8",
+      "snf_utilization_cy2022": "451b0125-9bfa-4b20-b1eb-7a426dabba76",
+      "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1",
+      "hhs_oig_leie_csv": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv"
+    },
+    "audit_dataset_overlap_check": {
+      "existing_audit_dataset_cases_checked": 330,
+      "existing_research_files_checked": 74,
+      "existing_npis_excluded": 245,
+      "existing_ccns_excluded": 60,
+      "duplicate_npis_found": 0,
+      "duplicate_ccns_found": 0,
+      "total_new_npis_in_deliverable": 16,
+      "total_new_ccns_in_deliverable": 61
+    },
+    "defamation_guardrail_notice": "STRICT STATISTICAL-ANOMALY & OFFICIAL-ADMINISTRATIVE-PENALTY FRAMING: None of the 16 California clinical laboratories profiled in Discoveries 1\u20134 have been criminally charged, indicted, convicted, named in a False Claims Act settlement, or excluded on the HHS OIG LEIE as of December 26, 2026. Their billing profiles are verifiable public-record CMS Medicare statistical anomalies warranting claims/medical-necessity review and are NOT proof of criminal fraud. Discoveries 5\u20136 document official CMS federal Civil Money Penalties (CMPs), Denials of Payment for New Admissions (DPNAs), Care Compare star ratings, and Medicare SNF utilization payments from public CMS datasets.",
+    "combined_part_b_cy2024_medicare_payments_usd": 48162847.34,
+    "combined_snf_chains_cy2024_medicare_payments_usd": 282214725.0,
+    "combined_snf_chains_cy2022_2024_medicare_payments_usd": 795750365.0,
+    "combined_snf_chains_federal_cmps_usd": 2570676.0
+  },
+  "california_peer_benchmarks": {
+    "clinical_laboratory_cy2024": {
+      "ca_provider_count": 324,
+      "ca_median_total_medicare_payment_usd": 403729.64,
+      "ca_median_payment_per_beneficiary_usd": 253.7
+    },
+    "skilled_nursing_facility_ca": {
+      "ca_certified_snf_count": 1164,
+      "ca_snf_utilization_cy2024_count": 1058,
+      "ca_median_cy2024_medicare_snf_payment_usd": 3360433.0,
+      "ca_mean_3yr_federal_cmp_per_facility_usd": 23073.83,
+      "ca_median_3yr_federal_cmp_per_facility_usd": 0.0
+    }
+  },
+  "discoveries": [
+    {
+      "id": "wave20-ca-lab-north-hollywood-91606-three-building-cluster",
+      "program": "Medicare Part B (Clinical Laboratory)",
+      "category": "Shared-Building Clinical Laboratory Billing Cluster & Amplified-Probe (87798) Surge",
+      "region": "Los Angeles County (North Hollywood, ZIP 91606)",
+      "title": "North Hollywood ZIP 91606 Three-Building Clinical Lab Cluster (9 Labs at 12444 Victory Blvd, 6450 Bellingham Ave & 11755 Victory Blvd \u2014 $16.61M CY 2024)",
+      "summary": "Nine Medicare-enrolled California clinical laboratories concentrated inside just three North Hollywood buildings (12444 Victory Blvd [4 labs, $7.93M], 6450 Bellingham Ave [3 labs, $5.05M], and 11755 Victory Blvd [2 labs, $3.63M]) collectively received $16,612,403.47 in CY 2024 Medicare Part B payments (+162.1% from $6,337,229.18 in CY 2023), with ALL NINE listing HCPCS 87798 (amplified nucleic acid probe) as their #1 billing code. Key structural anomalies: (1) At 12444 Victory Blvd, Xpress Labs Inc (Ste 108, enum 2023-10-10, $3.33M, +1,962% YoY) and Rapid Pax Labs Inc (Ste 503A, enum 17 days later on 2023-10-27, $3.30M, +1,234% YoY; Auth: Karen Shirinyan \u2014 same surname as Sarzan Lab Inc in Ste 406, Auth: Tsaghik Shirinyan) billed 67%\u201370% of revenue from 87798 at 17.2\u201318.0 units/beneficiary; (2) At 6450 Bellingham Ave, Gevorg Stepanyan is the identical Authorized Official of adjacent suites Patex Labs Inc (Ste D, dropping from $1.17M to $249K) and Titan Labs (Ste F, surging from $704K to $2.08M), alongside newly-enumerated Moldx Labs Inc (Ste G, enum 2024-03-18, $2.72M from $0 in CY 2023).",
+      "defamation_guardrail_status": "UNCHARGED_CMS_STATISTICAL_ANOMALY \u2014 0 of 9 NPIs appear on HHS OIG LEIE; no criminal indictment, DOJ press release, or FCA settlement found.",
+      "novelty_and_press_check": {
+        "checked_utc": "2026-12-26T12:47:00Z",
+        "prior_press_or_doj_coverage_found": false,
+        "queries_verified": [
+          "\"Xpress Labs\" OR \"Rapid Pax Labs\" \"12444 Victory\" OR \"North Hollywood\" Medicare OR fraud OR DOJ",
+          "\"Moldx Labs\" OR \"Titan Labs\" OR \"Sirona Lab Diagnostics\" OR \"L and A Labs\" \"North Hollywood\" Medicare OR fraud",
+          "\"6450 Bellingham\" OR \"11755 Victory\" \"North Hollywood\" lab Medicare OR fraud"
+        ],
+        "notes": "Live web searches returned only automated NPI directory listings (e.g., providerwire.com); zero journalism, DOJ, or OIG enforcement coverage."
+      },
+      "cms_dataset_uuids": [
+        "8889d81e-2ee7-448f-8713-f071038289b5",
+        "8ba584c6-a43a-4b0b-a35a-eb9a59e3a571",
+        "92396110-2aed-4d63-a6a2-5d6207d46a29",
+        "e650987d-01b7-4f09-b75e-b0b075afbf98"
+      ],
+      "cluster_totals": {
+        "provider_count": 9,
+        "buildings": [
+          {
+            "address": "12444 Victory Blvd, North Hollywood, CA 91606",
+            "lab_count": 4,
+            "cy2024_medicare_payment_usd": 7927504.46
+          },
+          {
+            "address": "6450 Bellingham Ave, North Hollywood, CA 91606",
+            "lab_count": 3,
+            "cy2024_medicare_payment_usd": 5050824.47
+          },
+          {
+            "address": "11755 Victory Blvd, North Hollywood, CA 91606",
+            "lab_count": 2,
+            "cy2024_medicare_payment_usd": 3634074.54
+          }
+        ],
+        "cy2024_medicare_payment_usd": 16612403.47,
+        "cy2023_medicare_payment_usd": 6337229.18,
+        "yoy_growth_pct": 162.1
+      },
+      "providers": [
+        {
+          "npi": "1528849171",
+          "provider_name": "Xpress Labs Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "12444 VICTORY BLVD STE 108, NORTH HOLLYWOOD, CA 91606",
+          "city": "NORTH HOLLYWOOD",
+          "zip5": "91606",
+          "nppes_enumeration_date": "2023-10-10",
+          "authorized_official": "HAROUT MOROYAN",
+          "authorized_official_title": "CEO",
+          "telephone": "747-295-8537",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 3333436.47,
+          "cy2024_beneficiaries": 3637,
+          "cy2024_services": 96934,
+          "cy2024_payment_per_beneficiary_usd": 916.53,
+          "cy2023_medicare_payment_usd": 161660.95,
+          "cy2023_beneficiaries": 248,
+          "cy2022_service_sum_medicare_payment_usd": 0,
+          "yoy_2023_to_2024_pct": 1962.0,
+          "yoy_2023_to_2024_multiple": 20.62,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 3613,
+              "services": 64935,
+              "services_per_beneficiary": 17.97,
+              "medicare_payment_usd": 2233014.75,
+              "share_of_total_pct": 67.0
+            },
+            {
+              "hcpcs": "87481",
+              "description": "Detection test for candida species (yeast), amplified probe technique",
+              "beneficiaries": 3624,
+              "services": 10588,
+              "services_per_beneficiary": 2.92,
+              "medicare_payment_usd": 364102.97,
+              "share_of_total_pct": 10.9
+            },
+            {
+              "hcpcs": "87150",
+              "description": "Identification of organisms by genetic analysis, amplified probe technique",
+              "beneficiaries": 1908,
+              "services": 5171,
+              "services_per_beneficiary": 2.71,
+              "medicare_payment_usd": 177825.15,
+              "share_of_total_pct": 5.3
+            },
+            {
+              "hcpcs": "87491",
+              "description": "Detection test by nucleic acid for chlamydia trachomatis, amplified probe technique",
+              "beneficiaries": 2410,
+              "services": 3249,
+              "services_per_beneficiary": 1.35,
+              "medicare_payment_usd": 111733.11,
+              "share_of_total_pct": 3.4
+            },
+            {
+              "hcpcs": "87591",
+              "description": "Detection test by nucleic acid for neisseria gonorrhoeae (gonorrhoeae bacteria), amplified probe technique",
+              "beneficiaries": 2409,
+              "services": 3248,
+              "services_per_beneficiary": 1.35,
+              "medicare_payment_usd": 111698.72,
+              "share_of_total_pct": 3.4
+            }
+          ]
+        },
+        {
+          "npi": "1548032907",
+          "provider_name": "Rapid Pax Labs Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "12444 VICTORY BLVD STE 503A, NORTH HOLLYWOOD, CA 91606",
+          "city": "NORTH HOLLYWOOD",
+          "zip5": "91606",
+          "nppes_enumeration_date": "2023-10-27",
+          "authorized_official": "KAREN SHIRINYAN",
+          "authorized_official_title": "CEO",
+          "telephone": "626-600-0005",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 3300251.82,
+          "cy2024_beneficiaries": 3894,
+          "cy2024_services": 95969,
+          "cy2024_payment_per_beneficiary_usd": 847.52,
+          "cy2023_medicare_payment_usd": 247476.38,
+          "cy2023_beneficiaries": 395,
+          "cy2022_service_sum_medicare_payment_usd": 0,
+          "yoy_2023_to_2024_pct": 1233.6,
+          "yoy_2023_to_2024_multiple": 13.34,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 3883,
+              "services": 66937,
+              "services_per_beneficiary": 17.24,
+              "medicare_payment_usd": 2301860.45,
+              "share_of_total_pct": 69.7
+            },
+            {
+              "hcpcs": "87481",
+              "description": "Detection test for candida species (yeast), amplified probe technique",
+              "beneficiaries": 1496,
+              "services": 7766,
+              "services_per_beneficiary": 5.19,
+              "medicare_payment_usd": 267053.63,
+              "share_of_total_pct": 8.1
+            },
+            {
+              "hcpcs": "87640",
+              "description": "Detection test by nucleic acid for staphylococcus aureus (bacteria), amplified probe technique",
+              "beneficiaries": 2692,
+              "services": 3244,
+              "services_per_beneficiary": 1.21,
+              "medicare_payment_usd": 111561.16,
+              "share_of_total_pct": 3.4
+            },
+            {
+              "hcpcs": "87653",
+              "description": "Detection test by nucleic acid for strep (streptococcus, group b), amplified probe technique",
+              "beneficiaries": 2692,
+              "services": 3244,
+              "services_per_beneficiary": 1.21,
+              "medicare_payment_usd": 111561.16,
+              "share_of_total_pct": 3.4
+            },
+            {
+              "hcpcs": "87541",
+              "description": "Detection test by nucleic acid for legionella pneumophila (water borne bacteria), amplified probe technique",
+              "beneficiaries": 2601,
+              "services": 3131,
+              "services_per_beneficiary": 1.2,
+              "medicare_payment_usd": 107675.09,
+              "share_of_total_pct": 3.3
+            }
+          ]
+        },
+        {
+          "npi": "1841959160",
+          "provider_name": "L And A Labs Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "12444 VICTORY BLVD STE 502, NORTH HOLLYWOOD, CA 91606",
+          "city": "NORTH HOLLYWOOD",
+          "zip5": "91606",
+          "nppes_enumeration_date": "2021-12-14",
+          "authorized_official": "ANDRANIK TERPOGOSYAN",
+          "authorized_official_title": "CEO",
+          "telephone": "818-477-3917",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 1061760.33,
+          "cy2024_beneficiaries": 1319,
+          "cy2024_services": 30875,
+          "cy2024_payment_per_beneficiary_usd": 804.97,
+          "cy2023_medicare_payment_usd": 930394.39,
+          "cy2023_beneficiaries": 1160,
+          "cy2022_service_sum_medicare_payment_usd": 264829.69,
+          "yoy_2023_to_2024_pct": 14.1,
+          "yoy_2023_to_2024_multiple": 1.14,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 1299,
+              "services": 17654,
+              "services_per_beneficiary": 13.59,
+              "medicare_payment_usd": 607093.9,
+              "share_of_total_pct": 57.2
+            },
+            {
+              "hcpcs": "87481",
+              "description": "Detection test for candida species (yeast), amplified probe technique",
+              "beneficiaries": 1314,
+              "services": 2752,
+              "services_per_beneficiary": 2.09,
+              "medicare_payment_usd": 94641.28,
+              "share_of_total_pct": 8.9
+            },
+            {
+              "hcpcs": "87150",
+              "description": "Identification of organisms by genetic analysis, amplified probe technique",
+              "beneficiaries": 188,
+              "services": 2256,
+              "services_per_beneficiary": 12.0,
+              "medicare_payment_usd": 77580.08,
+              "share_of_total_pct": 7.3
+            },
+            {
+              "hcpcs": "87491",
+              "description": "Detection test by nucleic acid for chlamydia trachomatis, amplified probe technique",
+              "beneficiaries": 1318,
+              "services": 1380,
+              "services_per_beneficiary": 1.05,
+              "medicare_payment_usd": 47458.2,
+              "share_of_total_pct": 4.5
+            },
+            {
+              "hcpcs": "87591",
+              "description": "Detection test by nucleic acid for neisseria gonorrhoeae (gonorrhoeae bacteria), amplified probe technique",
+              "beneficiaries": 1317,
+              "services": 1379,
+              "services_per_beneficiary": 1.05,
+              "medicare_payment_usd": 47423.81,
+              "share_of_total_pct": 4.5
+            }
+          ]
+        },
+        {
+          "npi": "1235987132",
+          "provider_name": "Sarzan Lab Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "12444 VICTORY BLVD STE 406, NORTH HOLLYWOOD, CA 91606",
+          "city": "NORTH HOLLYWOOD",
+          "zip5": "91606",
+          "nppes_enumeration_date": "2024-05-07",
+          "authorized_official": "TSAGHIK SHIRINYAN",
+          "authorized_official_title": "CEO",
+          "telephone": "818-824-3258",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 232055.84,
+          "cy2024_beneficiaries": 433,
+          "cy2024_services": 6748,
+          "cy2024_payment_per_beneficiary_usd": 535.93,
+          "cy2023_medicare_payment_usd": 0.0,
+          "cy2023_beneficiaries": 0,
+          "cy2022_service_sum_medicare_payment_usd": 0,
+          "yoy_2023_to_2024_pct": null,
+          "yoy_2023_to_2024_multiple": null,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 407,
+              "services": 5135,
+              "services_per_beneficiary": 12.62,
+              "medicare_payment_usd": 176584.77,
+              "share_of_total_pct": 76.1
+            },
+            {
+              "hcpcs": "87486",
+              "description": "Detection test by nucleic acid for chlamydia pneumoniae, amplified probe technique",
+              "beneficiaries": 256,
+              "services": 256,
+              "services_per_beneficiary": 1.0,
+              "medicare_payment_usd": 8803.84,
+              "share_of_total_pct": 3.8
+            },
+            {
+              "hcpcs": "87581",
+              "description": "Detection test by nucleic acid for mycoplasma pneumoniae (bacteria), amplified probe technique",
+              "beneficiaries": 256,
+              "services": 256,
+              "services_per_beneficiary": 1.0,
+              "medicare_payment_usd": 8803.84,
+              "share_of_total_pct": 3.8
+            },
+            {
+              "hcpcs": "87541",
+              "description": "Detection test by nucleic acid for legionella pneumophila (water borne bacteria), amplified probe technique",
+              "beneficiaries": 231,
+              "services": 231,
+              "services_per_beneficiary": 1.0,
+              "medicare_payment_usd": 7944.09,
+              "share_of_total_pct": 3.4
+            },
+            {
+              "hcpcs": "87640",
+              "description": "Detection test by nucleic acid for staphylococcus aureus (bacteria), amplified probe technique",
+              "beneficiaries": 231,
+              "services": 231,
+              "services_per_beneficiary": 1.0,
+              "medicare_payment_usd": 7944.09,
+              "share_of_total_pct": 3.4
+            }
+          ]
+        },
+        {
+          "npi": "1306605795",
+          "provider_name": "Moldx Labs Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "6450 BELLINGHAM AVE STE G, NORTH HOLLYWOOD, CA 91606",
+          "city": "NORTH HOLLYWOOD",
+          "zip5": "91606",
+          "nppes_enumeration_date": "2024-03-18",
+          "authorized_official": "VARDAN TADEVOSYAN",
+          "authorized_official_title": "CEO",
+          "telephone": "820-600-0006",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 2721134.78,
+          "cy2024_beneficiaries": 3124,
+          "cy2024_services": 79128,
+          "cy2024_payment_per_beneficiary_usd": 871.04,
+          "cy2023_medicare_payment_usd": 0.0,
+          "cy2023_beneficiaries": 0,
+          "cy2022_service_sum_medicare_payment_usd": 0,
+          "yoy_2023_to_2024_pct": null,
+          "yoy_2023_to_2024_multiple": null,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 2946,
+              "services": 45552,
+              "services_per_beneficiary": 15.46,
+              "medicare_payment_usd": 1566463.2,
+              "share_of_total_pct": 57.6
+            },
+            {
+              "hcpcs": "87481",
+              "description": "Detection test for candida species (yeast), amplified probe technique",
+              "beneficiaries": 3102,
+              "services": 7482,
+              "services_per_beneficiary": 2.41,
+              "medicare_payment_usd": 257305.98,
+              "share_of_total_pct": 9.5
+            },
+            {
+              "hcpcs": "87150",
+              "description": "Identification of organisms by genetic analysis, amplified probe technique",
+              "beneficiaries": 352,
+              "services": 4240,
+              "services_per_beneficiary": 12.05,
+              "medicare_payment_usd": 145806.54,
+              "share_of_total_pct": 5.4
+            },
+            {
+              "hcpcs": "87661",
+              "description": "Detection test by nucleic acid for trichomonas vaginalis (genital parasite), amplified probe technique",
+              "beneficiaries": 3119,
+              "services": 3764,
+              "services_per_beneficiary": 1.21,
+              "medicare_payment_usd": 129443.96,
+              "share_of_total_pct": 4.8
+            },
+            {
+              "hcpcs": "87491",
+              "description": "Detection test by nucleic acid for chlamydia trachomatis, amplified probe technique",
+              "beneficiaries": 3104,
+              "services": 3746,
+              "services_per_beneficiary": 1.21,
+              "medicare_payment_usd": 128824.94,
+              "share_of_total_pct": 4.7
+            }
+          ]
+        },
+        {
+          "npi": "1699485789",
+          "provider_name": "Titan Labs",
+          "provider_type": "Clinical Laboratory",
+          "address": "6450 BELLINGHAM AVE STE F, NORTH HOLLYWOOD, CA 91606",
+          "city": "NORTH HOLLYWOOD",
+          "zip5": "91606",
+          "nppes_enumeration_date": "2022-11-29",
+          "authorized_official": "GEVORG STEPANYAN",
+          "authorized_official_title": "CEO",
+          "telephone": "310-774-7747",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 2080472.98,
+          "cy2024_beneficiaries": 2402,
+          "cy2024_services": 60499,
+          "cy2024_payment_per_beneficiary_usd": 866.14,
+          "cy2023_medicare_payment_usd": 704312.17,
+          "cy2023_beneficiaries": 1145,
+          "cy2022_service_sum_medicare_payment_usd": 0,
+          "yoy_2023_to_2024_pct": 195.4,
+          "yoy_2023_to_2024_multiple": 2.95,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 2392,
+              "services": 42809,
+              "services_per_beneficiary": 17.9,
+              "medicare_payment_usd": 1472135.65,
+              "share_of_total_pct": 70.8
+            },
+            {
+              "hcpcs": "87481",
+              "description": "Detection test for candida species (yeast), amplified probe technique",
+              "beneficiaries": 1960,
+              "services": 8708,
+              "services_per_beneficiary": 4.44,
+              "medicare_payment_usd": 299446.35,
+              "share_of_total_pct": 14.4
+            },
+            {
+              "hcpcs": "87150",
+              "description": "Identification of organisms by genetic analysis, amplified probe technique",
+              "beneficiaries": 1968,
+              "services": 2189,
+              "services_per_beneficiary": 1.11,
+              "medicare_payment_usd": 75279.71,
+              "share_of_total_pct": 3.6
+            },
+            {
+              "hcpcs": "87541",
+              "description": "Detection test by nucleic acid for legionella pneumophila (water borne bacteria), amplified probe technique",
+              "beneficiaries": 915,
+              "services": 1143,
+              "services_per_beneficiary": 1.25,
+              "medicare_payment_usd": 39307.77,
+              "share_of_total_pct": 1.9
+            },
+            {
+              "hcpcs": "87486",
+              "description": "Detection test by nucleic acid for chlamydia pneumoniae, amplified probe technique",
+              "beneficiaries": 911,
+              "services": 1130,
+              "services_per_beneficiary": 1.24,
+              "medicare_payment_usd": 38860.7,
+              "share_of_total_pct": 1.9
+            }
+          ]
+        },
+        {
+          "npi": "1316551229",
+          "provider_name": "Patex Labs Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "6450 BELLINGHAM AVE STE D, NORTH HOLLYWOOD, CA 91606",
+          "city": "NORTH HOLLYWOOD",
+          "zip5": "91606",
+          "nppes_enumeration_date": "2020-09-08",
+          "authorized_official": "GEVORG STEPANYAN",
+          "authorized_official_title": "ceo",
+          "telephone": "818-743-4443",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 249216.71,
+          "cy2024_beneficiaries": 412,
+          "cy2024_services": 7247,
+          "cy2024_payment_per_beneficiary_usd": 604.89,
+          "cy2023_medicare_payment_usd": 1171756.32,
+          "cy2023_beneficiaries": 1384,
+          "cy2022_service_sum_medicare_payment_usd": 864599.48,
+          "yoy_2023_to_2024_pct": -78.7,
+          "yoy_2023_to_2024_multiple": 0.21,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 379,
+              "services": 4953,
+              "services_per_beneficiary": 13.07,
+              "medicare_payment_usd": 170326.05,
+              "share_of_total_pct": 68.3
+            },
+            {
+              "hcpcs": "87640",
+              "description": "Detection test by nucleic acid for staphylococcus aureus (bacteria), amplified probe technique",
+              "beneficiaries": 380,
+              "services": 382,
+              "services_per_beneficiary": 1.01,
+              "medicare_payment_usd": 13136.98,
+              "share_of_total_pct": 5.3
+            },
+            {
+              "hcpcs": "87653",
+              "description": "Detection test by nucleic acid for strep (streptococcus, group b), amplified probe technique",
+              "beneficiaries": 380,
+              "services": 382,
+              "services_per_beneficiary": 1.01,
+              "medicare_payment_usd": 13136.98,
+              "share_of_total_pct": 5.3
+            },
+            {
+              "hcpcs": "87541",
+              "description": "Detection test by nucleic acid for legionella pneumophila (water borne bacteria), amplified probe technique",
+              "beneficiaries": 312,
+              "services": 313,
+              "services_per_beneficiary": 1.0,
+              "medicare_payment_usd": 10764.07,
+              "share_of_total_pct": 4.3
+            },
+            {
+              "hcpcs": "87651",
+              "description": "Detection test by nucleic acid for strep (streptococcus, group a), amplified probe technique",
+              "beneficiaries": 303,
+              "services": 304,
+              "services_per_beneficiary": 1.0,
+              "medicare_payment_usd": 10454.56,
+              "share_of_total_pct": 4.2
+            }
+          ]
+        },
+        {
+          "npi": "1710567672",
+          "provider_name": "Dxlabs Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "11755 VICTORY BLVD # 216, NORTH HOLLYWOOD, CA 91606",
+          "city": "NORTH HOLLYWOOD",
+          "zip5": "91606",
+          "nppes_enumeration_date": "2021-04-13",
+          "authorized_official": "DIANA BOIADJYAN",
+          "authorized_official_title": "CEO",
+          "telephone": "818-752-1017",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 1903553.42,
+          "cy2024_beneficiaries": 2849,
+          "cy2024_services": 98643,
+          "cy2024_payment_per_beneficiary_usd": 668.15,
+          "cy2023_medicare_payment_usd": 1730622.04,
+          "cy2023_beneficiaries": 2739,
+          "cy2022_service_sum_medicare_payment_usd": 1768638.92,
+          "yoy_2023_to_2024_pct": 10.0,
+          "yoy_2023_to_2024_multiple": 1.1,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 1558,
+              "services": 26234,
+              "services_per_beneficiary": 16.84,
+              "medicare_payment_usd": 902146.9,
+              "share_of_total_pct": 47.4
+            },
+            {
+              "hcpcs": "87481",
+              "description": "Detection test for candida species (yeast), amplified probe technique",
+              "beneficiaries": 544,
+              "services": 2874,
+              "services_per_beneficiary": 5.28,
+              "medicare_payment_usd": 98829.85,
+              "share_of_total_pct": 5.2
+            },
+            {
+              "hcpcs": "82306",
+              "description": "Vitamin d-3 level",
+              "beneficiaries": 1642,
+              "services": 2146,
+              "services_per_beneficiary": 1.31,
+              "medicare_payment_usd": 62255.46,
+              "share_of_total_pct": 3.3
+            },
+            {
+              "hcpcs": "87640",
+              "description": "Detection test by nucleic acid for staphylococcus aureus (bacteria), amplified probe technique",
+              "beneficiaries": 1054,
+              "services": 1317,
+              "services_per_beneficiary": 1.25,
+              "medicare_payment_usd": 45291.63,
+              "share_of_total_pct": 2.4
+            },
+            {
+              "hcpcs": "87653",
+              "description": "Detection test by nucleic acid for strep (streptococcus, group b), amplified probe technique",
+              "beneficiaries": 1054,
+              "services": 1317,
+              "services_per_beneficiary": 1.25,
+              "medicare_payment_usd": 45291.63,
+              "share_of_total_pct": 2.4
+            }
+          ]
+        },
+        {
+          "npi": "1356951040",
+          "provider_name": "Sirona Lab Diagnostics Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "11755 VICTORY BLVD STE 108, NORTH HOLLYWOOD, CA 91606",
+          "city": "NORTH HOLLYWOOD",
+          "zip5": "91606",
+          "nppes_enumeration_date": "2020-08-06",
+          "authorized_official": "RUZAN ASATRYAN",
+          "authorized_official_title": "CEO",
+          "telephone": "747-444-1940",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 1730521.12,
+          "cy2024_beneficiaries": 1912,
+          "cy2024_services": 50322,
+          "cy2024_payment_per_beneficiary_usd": 905.08,
+          "cy2023_medicare_payment_usd": 1391006.93,
+          "cy2023_beneficiaries": 1847,
+          "cy2022_service_sum_medicare_payment_usd": 852596.81,
+          "yoy_2023_to_2024_pct": 24.4,
+          "yoy_2023_to_2024_multiple": 1.24,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 1907,
+              "services": 34099,
+              "services_per_beneficiary": 17.88,
+              "medicare_payment_usd": 1172612.15,
+              "share_of_total_pct": 67.8
+            },
+            {
+              "hcpcs": "87640",
+              "description": "Detection test by nucleic acid for staphylococcus aureus (bacteria), amplified probe technique",
+              "beneficiaries": 1907,
+              "services": 2622,
+              "services_per_beneficiary": 1.37,
+              "medicare_payment_usd": 90170.58,
+              "share_of_total_pct": 5.2
+            },
+            {
+              "hcpcs": "87653",
+              "description": "Detection test by nucleic acid for strep (streptococcus, group b), amplified probe technique",
+              "beneficiaries": 1907,
+              "services": 2622,
+              "services_per_beneficiary": 1.37,
+              "medicare_payment_usd": 90170.58,
+              "share_of_total_pct": 5.2
+            },
+            {
+              "hcpcs": "87541",
+              "description": "Detection test by nucleic acid for legionella pneumophila (water borne bacteria), amplified probe technique",
+              "beneficiaries": 1465,
+              "services": 1761,
+              "services_per_beneficiary": 1.2,
+              "medicare_payment_usd": 60560.79,
+              "share_of_total_pct": 3.5
+            },
+            {
+              "hcpcs": "87486",
+              "description": "Detection test by nucleic acid for chlamydia pneumoniae, amplified probe technique",
+              "beneficiaries": 1461,
+              "services": 1755,
+              "services_per_beneficiary": 1.2,
+              "medicare_payment_usd": 60354.45,
+              "share_of_total_pct": 3.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wave20-ca-lab-ahsan-baseer-dual-npi-pair",
+      "program": "Medicare Part B (Clinical Laboratory)",
+      "category": "Shared-Authorized-Official Dual-NPI Clinical Lab Surge",
+      "region": "Los Angeles County (Burbank & Van Nuys)",
+      "title": "Ahsan Baseer Shared-Official Clinical Lab Pair (Nbio Lab Inc & L&g Laboratory Inc \u2014 $9.31M CY 2024, +436.5% YoY)",
+      "summary": "Two San Fernando Valley clinical laboratories sharing the identical NPPES Authorized Official (Ahsan Baseer) and enumerated 29 days apart in August\u2013September 2023 \u2014 Nbio Lab Inc (NPI 1275319196, Burbank, enumerated 2023-09-06) and L&g Laboratory Inc (NPI 1447933312, Van Nuys, enumerated 2023-08-08) \u2014 surged from $1,735,423.44 combined in CY 2023 to $9,309,984.54 in CY 2024 (+436.5% YoY; L&g Laboratory alone surged 321.5x from $9,825 to $3.16M). Both laboratories are heavily concentrated in HCPCS 87798 ($3.56M combined across 103,548 amplified-probe services, averaging 15.2\u201316.2 units per beneficiary) and respiratory multiplex panels (87631), with per-beneficiary payments of $864.92 and $880.58 (3.4x\u20133.5x the $253.70 California clinical lab peer median).",
+      "defamation_guardrail_status": "UNCHARGED_CMS_STATISTICAL_ANOMALY \u2014 0 of 2 NPIs appear on HHS OIG LEIE; no criminal indictment, DOJ press release, or FCA settlement found.",
+      "novelty_and_press_check": {
+        "checked_utc": "2026-12-26T12:47:00Z",
+        "prior_press_or_doj_coverage_found": false,
+        "queries_verified": [
+          "\"Nbio Lab\" OR \"Diagnostic Relief\" OR \"L&G Laboratory\" \"Burbank\" OR \"Tujunga\" OR \"Van Nuys\" Medicare OR fraud",
+          "\"Ahsan Baseer\" \"Nbio\" OR \"L&G Laboratory\" OR Medicare OR fraud"
+        ],
+        "notes": "Zero press, investigative, or DOJ enforcement hits."
+      },
+      "cms_dataset_uuids": [
+        "8889d81e-2ee7-448f-8713-f071038289b5",
+        "8ba584c6-a43a-4b0b-a35a-eb9a59e3a571",
+        "92396110-2aed-4d63-a6a2-5d6207d46a29",
+        "e650987d-01b7-4f09-b75e-b0b075afbf98"
+      ],
+      "cluster_totals": {
+        "provider_count": 2,
+        "shared_authorized_official": "AHSAN BASEER",
+        "cy2024_medicare_payment_usd": 9309984.54,
+        "cy2023_medicare_payment_usd": 1735423.44,
+        "yoy_growth_pct": 436.5
+      },
+      "providers": [
+        {
+          "npi": "1275319196",
+          "provider_name": "Nbio Lab Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "9795 CABRINI DR STE 107, BURBANK, CA 91504",
+          "city": "BURBANK",
+          "zip5": "91504",
+          "nppes_enumeration_date": "2023-09-06",
+          "authorized_official": "AHSAN BASEER",
+          "authorized_official_title": "Manager",
+          "telephone": "747-788-6223",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 6151335.17,
+          "cy2024_beneficiaries": 7112,
+          "cy2024_services": 319944,
+          "cy2024_payment_per_beneficiary_usd": 864.92,
+          "cy2023_medicare_payment_usd": 1725598.1,
+          "cy2023_beneficiaries": 3217,
+          "cy2022_service_sum_medicare_payment_usd": 0,
+          "yoy_2023_to_2024_pct": 256.5,
+          "yoy_2023_to_2024_multiple": 3.56,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 3523,
+              "services": 57135,
+              "services_per_beneficiary": 16.22,
+              "medicare_payment_usd": 1964784.75,
+              "share_of_total_pct": 31.9
+            },
+            {
+              "hcpcs": "87631",
+              "description": "Detection test by nucleic acid for multiple types of respiratory virus, multiple types or subtypes, 3-5 targets",
+              "beneficiaries": 3580,
+              "services": 4485,
+              "services_per_beneficiary": 1.25,
+              "medicare_payment_usd": 626913.3,
+              "share_of_total_pct": 10.2
+            },
+            {
+              "hcpcs": "82306",
+              "description": "Vitamin d-3 level",
+              "beneficiaries": 4642,
+              "services": 6770,
+              "services_per_beneficiary": 1.46,
+              "medicare_payment_usd": 196397.7,
+              "share_of_total_pct": 3.2
+            },
+            {
+              "hcpcs": "83970",
+              "description": "Parathormone (parathyroid hormone) level",
+              "beneficiaries": 2800,
+              "services": 3992,
+              "services_per_beneficiary": 1.43,
+              "medicare_payment_usd": 161476.4,
+              "share_of_total_pct": 2.6
+            },
+            {
+              "hcpcs": "86769",
+              "description": "Measure of severe acute respiratory syndrome coronavirus 2 (covid-19) antibody",
+              "beneficiaries": 2038,
+              "services": 3746,
+              "services_per_beneficiary": 1.84,
+              "medicare_payment_usd": 154672.34,
+              "share_of_total_pct": 2.5
+            }
+          ]
+        },
+        {
+          "npi": "1447933312",
+          "provider_name": "L&g Laboratory Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "14546 HAMLIN ST., UNIT 110, VAN NUYS, CA 91411",
+          "city": "VAN NUYS",
+          "zip5": "91411",
+          "nppes_enumeration_date": "2023-08-08",
+          "authorized_official": "AHSAN BASEER",
+          "authorized_official_title": "Technical Supervisor",
+          "telephone": "818-479-3548",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 3158649.37,
+          "cy2024_beneficiaries": 3587,
+          "cy2024_services": 106010,
+          "cy2024_payment_per_beneficiary_usd": 880.58,
+          "cy2023_medicare_payment_usd": 9825.34,
+          "cy2023_beneficiaries": 21,
+          "cy2022_service_sum_medicare_payment_usd": 0,
+          "yoy_2023_to_2024_pct": 32048.0,
+          "yoy_2023_to_2024_multiple": 321.48,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 3047,
+              "services": 46413,
+              "services_per_beneficiary": 15.23,
+              "medicare_payment_usd": 1596070.39,
+              "share_of_total_pct": 50.5
+            },
+            {
+              "hcpcs": "87631",
+              "description": "Detection test by nucleic acid for multiple types of respiratory virus, multiple types or subtypes, 3-5 targets",
+              "beneficiaries": 2013,
+              "services": 2098,
+              "services_per_beneficiary": 1.04,
+              "medicare_payment_usd": 293258.44,
+              "share_of_total_pct": 9.3
+            },
+            {
+              "hcpcs": "87481",
+              "description": "Detection test for candida species (yeast), amplified probe technique",
+              "beneficiaries": 1461,
+              "services": 7845,
+              "services_per_beneficiary": 5.37,
+              "medicare_payment_usd": 269773.86,
+              "share_of_total_pct": 8.5
+            },
+            {
+              "hcpcs": "87640",
+              "description": "Detection test by nucleic acid for staphylococcus aureus (bacteria), amplified probe technique",
+              "beneficiaries": 3054,
+              "services": 3647,
+              "services_per_beneficiary": 1.19,
+              "medicare_payment_usd": 125420.33,
+              "share_of_total_pct": 4.0
+            },
+            {
+              "hcpcs": "87651",
+              "description": "Detection test by nucleic acid for strep (streptococcus, group a), amplified probe technique",
+              "beneficiaries": 2614,
+              "services": 2927,
+              "services_per_beneficiary": 1.12,
+              "medicare_payment_usd": 100659.53,
+              "share_of_total_pct": 3.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wave20-ca-lab-2024-launch-and-g0483-rcfe-outliers",
+      "program": "Medicare Part B (Clinical Laboratory)",
+      "category": "Extreme-Velocity Mid-Year Launch, Definitive Drug Testing (G0483) & RCFE-Named Lab Outliers",
+      "region": "Orange County (Laguna Hills) & Los Angeles County (Burbank, Tujunga)",
+      "title": "High-Velocity Southern California Clinical Lab Trio: Mid-2024 Launch Bio Medical Labs ($5.63M in ~6.5 Mos), Daylight RCFE Inc ($4.55M) & Diagnostic Relief Inc ($3.37M, 79.2x YoY on G0483)",
+      "summary": "Three independent Southern California clinical laboratories exhibited extreme CY 2024 statistical billing velocity totaling $13,549,109.10 (up from $608,296.91 in CY 2023, +2,127%): (1) Bio Medical Laboratories Incorporated (NPI 1750124756, Laguna Hills), enumerated June 17, 2024, collected $5,630,888.45 in roughly 6.5 months of CY 2024 (~$10.4M annualized run-rate, 13.9x the CA lab median) led by 87798 ($2.25M) and respiratory PCR panels 87631/87637/87635 ($2.38M); (2) Daylight RCFE Inc (NPI 1013615665, Burbank \u2014 legally named as a Residential Care Facility for the Elderly while enrolled as a Clinical Laboratory) surged +703.5% to $4,545,862.29 ($1,038.82/bene = 4.1x CA median), billing 24.5 units/bene of 87798 ($1.97M) and 69.3 units/bene of 86003 allergen IgE testing (78,024 services across 1,126 benes); and (3) Diagnostic Relief Inc (NPI 1174284483, Tujunga) surged 79.2x (+7,822%) from $42,569 to $3,372,358.68, driven by $1,790,893.98 in HCPCS G0483 definitive drug testing (7,401 tests across 5,616 beneficiaries).",
+      "defamation_guardrail_status": "UNCHARGED_CMS_STATISTICAL_ANOMALY \u2014 0 of 3 NPIs appear on HHS OIG LEIE; no criminal indictment, DOJ press release, or FCA settlement found.",
+      "novelty_and_press_check": {
+        "checked_utc": "2026-12-26T12:47:00Z",
+        "prior_press_or_doj_coverage_found": false,
+        "queries_verified": [
+          "\"Bio Medical Laboratories\" \"Laguna Hills\" OR \"Ansar Dhillou\" Medicare OR fraud OR DOJ",
+          "\"Daylight RCFE\" OR \"Ameri Labpro\" OR \"Apex Labs\" \"Burbank\" OR \"Torrance\" OR \"Valley Village\" Medicare OR fraud",
+          "\"Nbio Lab\" OR \"Diagnostic Relief\" OR \"L&G Laboratory\" \"Burbank\" OR \"Tujunga\" OR \"Van Nuys\" Medicare OR fraud"
+        ],
+        "notes": "Zero press, investigative, or DOJ enforcement coverage found for any of the three entities."
+      },
+      "cms_dataset_uuids": [
+        "8889d81e-2ee7-448f-8713-f071038289b5",
+        "8ba584c6-a43a-4b0b-a35a-eb9a59e3a571",
+        "92396110-2aed-4d63-a6a2-5d6207d46a29",
+        "e650987d-01b7-4f09-b75e-b0b075afbf98"
+      ],
+      "cluster_totals": {
+        "provider_count": 3,
+        "cy2024_medicare_payment_usd": 13549109.1,
+        "cy2023_medicare_payment_usd": 608296.91,
+        "yoy_growth_pct": 2127.4
+      },
+      "providers": [
+        {
+          "npi": "1750124756",
+          "provider_name": "Bio Medical Laboratories Incorporated",
+          "provider_type": "Clinical Laboratory",
+          "address": "23232 PERALTA DR STE 219, LAGUNA HILLS, CA 92653",
+          "city": "LAGUNA HILLS",
+          "zip5": "92653",
+          "nppes_enumeration_date": "2024-06-17",
+          "authorized_official": "ANSAR DHILLOU",
+          "authorized_official_title": "OWNER",
+          "telephone": "213-476-9779",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 5630888.13,
+          "cy2024_beneficiaries": 7675,
+          "cy2024_services": 121969,
+          "cy2024_payment_per_beneficiary_usd": 733.67,
+          "cy2023_medicare_payment_usd": 0.0,
+          "cy2023_beneficiaries": 0,
+          "cy2022_service_sum_medicare_payment_usd": 0,
+          "yoy_2023_to_2024_pct": null,
+          "yoy_2023_to_2024_multiple": null,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 6013,
+              "services": 65416,
+              "services_per_beneficiary": 10.88,
+              "medicare_payment_usd": 2249574.47,
+              "share_of_total_pct": 40.0
+            },
+            {
+              "hcpcs": "87631",
+              "description": "Detection test by nucleic acid for multiple types of respiratory virus, multiple types or subtypes, 3-5 targets",
+              "beneficiaries": 6644,
+              "services": 8814,
+              "services_per_beneficiary": 1.33,
+              "medicare_payment_usd": 1232020.92,
+              "share_of_total_pct": 21.9
+            },
+            {
+              "hcpcs": "87637",
+              "description": "Detection test by multiplex amplified probe technique for severe acute respiratory syndrome coronavirus 2 (sars-cov-2) (covid-19), influenza virus types a and b, and respiratory syncytial virus",
+              "beneficiaries": 3468,
+              "services": 5044,
+              "services_per_beneficiary": 1.45,
+              "medicare_payment_usd": 705050.32,
+              "share_of_total_pct": 12.5
+            },
+            {
+              "hcpcs": "87635",
+              "description": "Amplifed dna or rna probe detection of severe acute respiratory syndrome coronavirus 2 (covid-19) antigen",
+              "beneficiaries": 6657,
+              "services": 8831,
+              "services_per_beneficiary": 1.33,
+              "medicare_payment_usd": 443779.36,
+              "share_of_total_pct": 7.9
+            },
+            {
+              "hcpcs": "87486",
+              "description": "Detection test by nucleic acid for chlamydia pneumoniae, amplified probe technique",
+              "beneficiaries": 6644,
+              "services": 8813,
+              "services_per_beneficiary": 1.33,
+              "medicare_payment_usd": 303147.04,
+              "share_of_total_pct": 5.4
+            }
+          ]
+        },
+        {
+          "npi": "1013615665",
+          "provider_name": "Daylight Rcfe Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "1301 N SAN FERNANDO BLVD, BURBANK, CA 91504",
+          "city": "BURBANK",
+          "zip5": "91504",
+          "nppes_enumeration_date": "2023-02-22",
+          "authorized_official": "DIANA SHEYNIS",
+          "authorized_official_title": "ceo",
+          "telephone": "818-557-0004",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 4545862.29,
+          "cy2024_beneficiaries": 4376,
+          "cy2024_services": 254305,
+          "cy2024_payment_per_beneficiary_usd": 1038.82,
+          "cy2023_medicare_payment_usd": 565727.43,
+          "cy2023_beneficiaries": 1370,
+          "cy2022_service_sum_medicare_payment_usd": 0,
+          "yoy_2023_to_2024_pct": 703.5,
+          "yoy_2023_to_2024_multiple": 8.04,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 2341,
+              "services": 57306,
+              "services_per_beneficiary": 24.48,
+              "medicare_payment_usd": 1970665.18,
+              "share_of_total_pct": 43.4
+            },
+            {
+              "hcpcs": "86003",
+              "description": "Measurement of antibody (ige) to allergic substance, crude allergen extract, each",
+              "beneficiaries": 1126,
+              "services": 78024,
+              "services_per_beneficiary": 69.29,
+              "medicare_payment_usd": 399134.77,
+              "share_of_total_pct": 8.8
+            },
+            {
+              "hcpcs": "87150",
+              "description": "Identification of organisms by genetic analysis, amplified probe technique",
+              "beneficiaries": 1178,
+              "services": 9567,
+              "services_per_beneficiary": 8.12,
+              "medicare_payment_usd": 328993.53,
+              "share_of_total_pct": 7.2
+            },
+            {
+              "hcpcs": "87640",
+              "description": "Detection test by nucleic acid for staphylococcus aureus (bacteria), amplified probe technique",
+              "beneficiaries": 2298,
+              "services": 4058,
+              "services_per_beneficiary": 1.77,
+              "medicare_payment_usd": 139554.62,
+              "share_of_total_pct": 3.1
+            },
+            {
+              "hcpcs": "87651",
+              "description": "Detection test by nucleic acid for strep (streptococcus, group a), amplified probe technique",
+              "beneficiaries": 2251,
+              "services": 4022,
+              "services_per_beneficiary": 1.79,
+              "medicare_payment_usd": 138316.58,
+              "share_of_total_pct": 3.0
+            }
+          ]
+        },
+        {
+          "npi": "1174284483",
+          "provider_name": "Diagnostic Relief Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "6857 FOOTHILL BLVD, TUJUNGA, CA 91042",
+          "city": "TUJUNGA",
+          "zip5": "91042",
+          "nppes_enumeration_date": "2022-01-07",
+          "authorized_official": "KIEMUDDIN IBRAGIMOV",
+          "authorized_official_title": "OWNER",
+          "telephone": "818-405-1027",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 3372358.68,
+          "cy2024_beneficiaries": 8677,
+          "cy2024_services": 50935,
+          "cy2024_payment_per_beneficiary_usd": 388.65,
+          "cy2023_medicare_payment_usd": 42569.48,
+          "cy2023_beneficiaries": 37,
+          "cy2022_service_sum_medicare_payment_usd": 66616.56,
+          "yoy_2023_to_2024_pct": 7822.0,
+          "yoy_2023_to_2024_multiple": 79.22,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "G0483",
+              "description": "Drug test(s), definitive, utilizing (1) drug identification methods able to identify individual drugs and distinguish between structural isomers (but not necessarily stereoisomers), including, but not limited to gc/ms (any type, single or tandem) and lc/ms",
+              "beneficiaries": 5616,
+              "services": 7401,
+              "services_per_beneficiary": 1.32,
+              "medicare_payment_usd": 1790893.98,
+              "share_of_total_pct": 53.1
+            },
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 630,
+              "services": 8190,
+              "services_per_beneficiary": 13.0,
+              "medicare_payment_usd": 281641.5,
+              "share_of_total_pct": 8.4
+            },
+            {
+              "hcpcs": "87150",
+              "description": "Identification of organisms by genetic analysis, amplified probe technique",
+              "beneficiaries": 3042,
+              "services": 7989,
+              "services_per_beneficiary": 2.63,
+              "medicare_payment_usd": 274737.95,
+              "share_of_total_pct": 8.1
+            },
+            {
+              "hcpcs": "87481",
+              "description": "Detection test for candida species (yeast), amplified probe technique",
+              "beneficiaries": 5621,
+              "services": 7421,
+              "services_per_beneficiary": 1.32,
+              "medicare_payment_usd": 255208.13,
+              "share_of_total_pct": 7.6
+            },
+            {
+              "hcpcs": "87500",
+              "description": "Detection test by nucleic acid for vancomycin resistance strep (vre), amplified probe technique",
+              "beneficiaries": 5615,
+              "services": 7396,
+              "services_per_beneficiary": 1.32,
+              "medicare_payment_usd": 254348.44,
+              "share_of_total_pct": 7.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wave20-ca-lab-feb2023-cohort-ameri-labpro-apex-labs",
+      "program": "Medicare Part B (Clinical Laboratory)",
+      "category": "Extreme Per-Beneficiary Amplified-Probe (87798) & Definitive Drug Testing (G0483) Surge",
+      "region": "Los Angeles County (Torrance & Valley Village)",
+      "title": "February 2023 Los Angeles Clinical Lab Cohort: Ameri Labpro Inc ($4.59M, 41.2x YoY, 30.8 87798 Units/Bene) & Apex Labs Inc ($4.11M, 24.8x YoY, $1,300/Bene = 5.1x CA Median)",
+      "summary": "Two Los Angeles County clinical laboratories enumerated 10 days apart in February 2023 \u2014 Ameri Labpro Inc (NPI 1568169266, Torrance, enum 2023-02-13) and Apex Labs Inc (NPI 1770289456, Valley Village, enum 2023-02-03) \u2014 surged +3,042% combined from $276,607.98 in CY 2023 to $8,691,350.23 in CY 2024. Both stand out for extreme per-beneficiary Medicare payments ($1,220.34 and $1,299.56 \u2014 4.8x and 5.1x the $253.70 California clinical lab peer median) driven by intensive HCPCS 87798 amplified-probe panel billing: Ameri Labpro billed 82,966 units of 87798 across 2,693 beneficiaries (30.81 units/beneficiary, $2.85M) plus $370,955 in G0483 definitive drug testing, while Apex Labs billed 68,123 units of 87798 across 3,052 beneficiaries (22.32 units/beneficiary, $2.34M) plus $826,694 in 87481/87150 microbial genetic panels.",
+      "defamation_guardrail_status": "UNCHARGED_CMS_STATISTICAL_ANOMALY \u2014 0 of 2 NPIs appear on HHS OIG LEIE; no criminal indictment, DOJ press release, or FCA settlement found.",
+      "novelty_and_press_check": {
+        "checked_utc": "2026-12-26T12:47:00Z",
+        "prior_press_or_doj_coverage_found": false,
+        "queries_verified": [
+          "\"Daylight RCFE\" OR \"Ameri Labpro\" OR \"Apex Labs\" \"Burbank\" OR \"Torrance\" OR \"Valley Village\" Medicare OR fraud"
+        ],
+        "notes": "Zero press, investigative, or DOJ enforcement hits."
+      },
+      "cms_dataset_uuids": [
+        "8889d81e-2ee7-448f-8713-f071038289b5",
+        "8ba584c6-a43a-4b0b-a35a-eb9a59e3a571",
+        "92396110-2aed-4d63-a6a2-5d6207d46a29",
+        "e650987d-01b7-4f09-b75e-b0b075afbf98"
+      ],
+      "cluster_totals": {
+        "provider_count": 2,
+        "cy2024_medicare_payment_usd": 8691350.23,
+        "cy2023_medicare_payment_usd": 276607.98,
+        "yoy_growth_pct": 3042.1
+      },
+      "providers": [
+        {
+          "npi": "1568169266",
+          "provider_name": "Ameri Labpro Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "3555 VOYAGER ST STE 104D, TORRANCE, CA 90503",
+          "city": "TORRANCE",
+          "zip5": "90503",
+          "nppes_enumeration_date": "2023-02-13",
+          "authorized_official": "KARINE SARGSYAN",
+          "authorized_official_title": "CEO",
+          "telephone": "310-563-7313",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 4586041.79,
+          "cy2024_beneficiaries": 3758,
+          "cy2024_services": 145978,
+          "cy2024_payment_per_beneficiary_usd": 1220.34,
+          "cy2023_medicare_payment_usd": 111267.74,
+          "cy2023_beneficiaries": 568,
+          "cy2022_service_sum_medicare_payment_usd": 0,
+          "yoy_2023_to_2024_pct": 4021.6,
+          "yoy_2023_to_2024_multiple": 41.22,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 2693,
+              "services": 82966,
+              "services_per_beneficiary": 30.81,
+              "medicare_payment_usd": 2853073.1,
+              "share_of_total_pct": 62.2
+            },
+            {
+              "hcpcs": "G0483",
+              "description": "Drug test(s), definitive, utilizing (1) drug identification methods able to identify individual drugs and distinguish between structural isomers (but not necessarily stereoisomers), including, but not limited to gc/ms (any type, single or tandem) and lc/ms",
+              "beneficiaries": 1350,
+              "services": 1533,
+              "services_per_beneficiary": 1.14,
+              "medicare_payment_usd": 370955.34,
+              "share_of_total_pct": 8.1
+            },
+            {
+              "hcpcs": "87150",
+              "description": "Identification of organisms by genetic analysis, amplified probe technique",
+              "beneficiaries": 584,
+              "services": 4881,
+              "services_per_beneficiary": 8.36,
+              "medicare_payment_usd": 167850.5,
+              "share_of_total_pct": 3.7
+            },
+            {
+              "hcpcs": "87581",
+              "description": "Detection test by nucleic acid for mycoplasma pneumoniae (bacteria), amplified probe technique",
+              "beneficiaries": 2222,
+              "services": 3949,
+              "services_per_beneficiary": 1.78,
+              "medicare_payment_usd": 135806.11,
+              "share_of_total_pct": 3.0
+            },
+            {
+              "hcpcs": "87486",
+              "description": "Detection test by nucleic acid for chlamydia pneumoniae, amplified probe technique",
+              "beneficiaries": 2206,
+              "services": 3911,
+              "services_per_beneficiary": 1.77,
+              "medicare_payment_usd": 134499.29,
+              "share_of_total_pct": 2.9
+            }
+          ]
+        },
+        {
+          "npi": "1770289456",
+          "provider_name": "Apex Labs Inc",
+          "provider_type": "Clinical Laboratory",
+          "address": "5301 LAUREL CANYON BLVD STE 140, VALLEY VILLAGE, CA 91607",
+          "city": "VALLEY VILLAGE",
+          "zip5": "91607",
+          "nppes_enumeration_date": "2023-02-03",
+          "authorized_official": "RAISA AYTAYAN",
+          "authorized_official_title": "CEO",
+          "telephone": "818-824-3220",
+          "hhs_oig_leie_excluded": false,
+          "existing_dataset_overlap": false,
+          "cy2024_medicare_payment_usd": 4105308.44,
+          "cy2024_beneficiaries": 3159,
+          "cy2024_services": 124198,
+          "cy2024_payment_per_beneficiary_usd": 1299.56,
+          "cy2023_medicare_payment_usd": 165340.24,
+          "cy2023_beneficiaries": 264,
+          "cy2022_service_sum_medicare_payment_usd": 0,
+          "yoy_2023_to_2024_pct": 2382.9,
+          "yoy_2023_to_2024_multiple": 24.83,
+          "top_hcpcs_cy2024": [
+            {
+              "hcpcs": "87798",
+              "description": "Detection test by nucleic acid for organism, amplified probe technique",
+              "beneficiaries": 3052,
+              "services": 68123,
+              "services_per_beneficiary": 22.32,
+              "medicare_payment_usd": 2342643.69,
+              "share_of_total_pct": 57.1
+            },
+            {
+              "hcpcs": "87481",
+              "description": "Detection test for candida species (yeast), amplified probe technique",
+              "beneficiaries": 1791,
+              "services": 12099,
+              "services_per_beneficiary": 6.76,
+              "medicare_payment_usd": 416058.24,
+              "share_of_total_pct": 10.1
+            },
+            {
+              "hcpcs": "87150",
+              "description": "Identification of organisms by genetic analysis, amplified probe technique",
+              "beneficiaries": 1793,
+              "services": 11941,
+              "services_per_beneficiary": 6.66,
+              "medicare_payment_usd": 410635.49,
+              "share_of_total_pct": 10.0
+            },
+            {
+              "hcpcs": "87653",
+              "description": "Detection test by nucleic acid for strep (streptococcus, group b), amplified probe technique",
+              "beneficiaries": 2691,
+              "services": 4244,
+              "services_per_beneficiary": 1.58,
+              "medicare_payment_usd": 145951.16,
+              "share_of_total_pct": 3.6
+            },
+            {
+              "hcpcs": "87640",
+              "description": "Detection test by nucleic acid for staphylococcus aureus (bacteria), amplified probe technique",
+              "beneficiaries": 2687,
+              "services": 4222,
+              "services_per_beneficiary": 1.57,
+              "medicare_payment_usd": 145194.58,
+              "share_of_total_pct": 3.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wave20-ca-snf-corporate-interface-services-chain",
+      "program": "Medicare Part A (Skilled Nursing Facility) & CMS Care Compare Enforcement",
+      "category": "Repeat-CMP California SNF Ownership Chain Continuing High-Volume Medicare Billing",
+      "region": "Statewide California (40 Facilities; Concentrated in Los Angeles County)",
+      "title": "Corporate Interface Services (CMS Chain ID 863) \u2014 $1.27M in Federal CMPs, 14 DPNAs & 7 Abuse Icons Alongside $475.6M (CY 2022\u20132024) in Medicare SNF Payments",
+      "summary": "Corporate Interface Services (CMS Chain ID 863), a 40-facility California-only skilled nursing home chain, ranks #2 statewide in cumulative federal Civil Money Penalties (trailing only publicly traded PACS Group) with $1,267,153.00 across 42 federal fines and 14 Denials of Payment for New Admissions (DPNAs) in the current CMS 3-year penalty window. Nine of its 40 facilities (22.5%) hold CMS's lowest 1-star overall rating and 7 carry the federal Care Compare abuse icon. Despite repeated federal enforcement actions, the chain collected $170,437,314.00 in CY 2024 Medicare SNF payments and $475,584,475.00 over CY 2022\u20132024 (federal CMPs equal just 0.27% of 3-year Medicare SNF revenue).",
+      "defamation_guardrail_status": "OFFICIAL_CMS_ADMINISTRATIVE_PENALTIES \u2014 All CMP dollar totals, DPNA counts, star ratings, abuse icons, and Medicare SNF payments are official public records from CMS Care Compare (g6vv-u9sr, 4pq5-n9py) and CMS SNF Utilization datasets. Not an allegation of criminal fraud.",
+      "novelty_and_press_check": {
+        "checked_utc": "2026-12-26T12:47:00Z",
+        "prior_press_or_doj_coverage_found": false,
+        "queries_verified": [
+          "\"Corporate Interface Services\" nursing home OR Medicare OR penalties OR California"
+        ],
+        "notes": "No investigative journalism, news articles, or DOJ enforcement actions found; only automated public database mirrors (ProPublica Nursing Home Inspect, Care Compare, attorney directories) exist, none of which cross-link CMS Medicare SNF utilization revenue ($475.6M) against chain-wide CMP totals."
+      },
+      "cms_dataset_uuids": [
+        "g6vv-u9sr",
+        "4pq5-n9py",
+        "e912267c-e686-441e-b4b4-880d6ae4138f",
+        "48194a27-dd29-4579-b694-adbef72ce8c8",
+        "451b0125-9bfa-4b20-b1eb-7a426dabba76"
+      ],
+      "chain_summary": {
+        "chain_name": "CORPORATE INTERFACE SERVICES",
+        "cms_chain_id": "863",
+        "california_facility_count": 40,
+        "one_star_facility_count": 9,
+        "one_star_share_pct": 22.5,
+        "federal_abuse_icon_count": 7,
+        "total_federal_cmp_usd": 1267153.0,
+        "mean_cmp_per_facility_usd": 31678.83,
+        "cmp_vs_ca_mean_multiple": 1.37,
+        "total_cmp_fine_count": 42,
+        "total_dpna_count": 14,
+        "cy2024_medicare_snf_payment_usd": 170437314.0,
+        "cy2023_medicare_snf_payment_usd": 150697706.0,
+        "cy2022_medicare_snf_payment_usd": 154449455.0,
+        "cy2022_2024_medicare_snf_payment_usd": 475584475.0,
+        "top_penalized_facilities": [
+          {
+            "ccn": "056114",
+            "facility_name": "EAST TERRACE REHABILITATION & WELLNESS CENTRE, LP",
+            "city": "LOS ANGELES",
+            "county": "Los Angeles",
+            "certified_beds": 99,
+            "overall_star_rating": 1,
+            "abuse_icon": "N",
+            "federal_cmp_usd": 157728.0,
+            "cmp_count": 3,
+            "dpna_count": 0,
+            "cy2024_medicare_snf_payment_usd": 5910602.0,
+            "cy2022_2024_medicare_snf_payment_usd": 10906135.0
+          },
+          {
+            "ccn": "055077",
+            "facility_name": "CORAL COVE POST ACUTE",
+            "city": "LONG BEACH",
+            "county": "Los Angeles",
+            "certified_beds": 117,
+            "overall_star_rating": 1,
+            "abuse_icon": "N",
+            "federal_cmp_usd": 146356.0,
+            "cmp_count": 4,
+            "dpna_count": 2,
+            "cy2024_medicare_snf_payment_usd": 3573057.0,
+            "cy2022_2024_medicare_snf_payment_usd": 8432728.0
+          },
+          {
+            "ccn": "056361",
+            "facility_name": "FORTUNA REHABILITATION AND WELLNESS CENTER, LP",
+            "city": "FORTUNA",
+            "county": "Humboldt",
+            "certified_beds": 104,
+            "overall_star_rating": 2,
+            "abuse_icon": "Y",
+            "federal_cmp_usd": 117116.0,
+            "cmp_count": 2,
+            "dpna_count": 0,
+            "cy2024_medicare_snf_payment_usd": 2058534.0,
+            "cy2022_2024_medicare_snf_payment_usd": 6775501.0
+          },
+          {
+            "ccn": "055060",
+            "facility_name": "WESTWOOD POST ACUTE CARE",
+            "city": "LOS ANGELES",
+            "county": "Los Angeles",
+            "certified_beds": 93,
+            "overall_star_rating": 2,
+            "abuse_icon": "Y",
+            "federal_cmp_usd": 110919.0,
+            "cmp_count": 2,
+            "dpna_count": 0,
+            "cy2024_medicare_snf_payment_usd": 3934562.0,
+            "cy2022_2024_medicare_snf_payment_usd": 8720257.0
+          },
+          {
+            "ccn": "056074",
+            "facility_name": "AUTUMN CREEK POST ACUTE",
+            "city": "CHICO",
+            "county": "Butte",
+            "certified_beds": 184,
+            "overall_star_rating": 1,
+            "abuse_icon": "Y",
+            "federal_cmp_usd": 106707.0,
+            "cmp_count": 2,
+            "dpna_count": 3,
+            "cy2024_medicare_snf_payment_usd": 6002308.0,
+            "cy2022_2024_medicare_snf_payment_usd": 18100553.0
+          },
+          {
+            "ccn": "055664",
+            "facility_name": "YORK HEALTHCARE & WELLNESS CENTRE",
+            "city": "LOS ANGELES",
+            "county": "Los Angeles",
+            "certified_beds": 107,
+            "overall_star_rating": 2,
+            "abuse_icon": "N",
+            "federal_cmp_usd": 99206.0,
+            "cmp_count": 1,
+            "dpna_count": 1,
+            "cy2024_medicare_snf_payment_usd": 5627294.0,
+            "cy2022_2024_medicare_snf_payment_usd": 15674798.0
+          },
+          {
+            "ccn": "555557",
+            "facility_name": "PIONEERS MEMORIAL SKILLED NURSING CENTER",
+            "city": "BRAWLEY",
+            "county": "Imperial",
+            "certified_beds": 99,
+            "overall_star_rating": 1,
+            "abuse_icon": "N",
+            "federal_cmp_usd": 86881.0,
+            "cmp_count": 4,
+            "dpna_count": 1,
+            "cy2024_medicare_snf_payment_usd": 1358600.0,
+            "cy2022_2024_medicare_snf_payment_usd": 5338683.0
+          },
+          {
+            "ccn": "055932",
+            "facility_name": "FOUR SEASONS HEALTHCARE & WELLNESS CENTER, LP",
+            "city": "NORTH HOLLYWOOD",
+            "county": "Los Angeles",
+            "certified_beds": 201,
+            "overall_star_rating": 1,
+            "abuse_icon": "Y",
+            "federal_cmp_usd": 63489.0,
+            "cmp_count": 2,
+            "dpna_count": 0,
+            "cy2024_medicare_snf_payment_usd": 4818307.0,
+            "cy2022_2024_medicare_snf_payment_usd": 21243571.0
+          }
+        ],
+        "all_ccns": [
+          "056114",
+          "055077",
+          "056361",
+          "055060",
+          "056074",
+          "055664",
+          "555557",
+          "055932",
+          "555726",
+          "056380",
+          "055656",
+          "056300",
+          "055206",
+          "055516",
+          "056042",
+          "055760",
+          "055003",
+          "555485",
+          "055331",
+          "555897",
+          "055056",
+          "055119",
+          "055160",
+          "055163",
+          "055208",
+          "055344",
+          "055441",
+          "055504",
+          "055548",
+          "055649",
+          "055693",
+          "055710",
+          "055876",
+          "056258",
+          "056280",
+          "056379",
+          "555179",
+          "555354",
+          "555677",
+          "555688"
+        ]
+      }
+    },
+    {
+      "id": "wave20-ca-snf-pursue-health-and-pacific-healthcare-holdings",
+      "program": "Medicare Part A (Skilled Nursing Facility) & CMS Care Compare Enforcement",
+      "category": "High-Intensity Repeat-CMP California SNF Chains Continuing High-Volume Medicare Billing",
+      "region": "Southern California (Los Angeles, Lancaster, Downey, Palm Springs)",
+      "title": "Pursue Health (Chain ID 878, $92,954/Facility CMP = 4.0x CA Mean) & Pacific Healthcare Holdings (Chain ID 792) \u2014 $1.30M Combined Federal CMPs, 16 DPNAs & $320.2M (CY 2022\u20132024) in Medicare SNF Payments",
+      "summary": "Two mid-sized Southern California SNF chains exhibit extreme per-facility federal penalty intensity while continuing to receive over $111M/year in Medicare SNF funding: (1) Pursue Health (CMS Chain ID 878, 6 CA facilities, 50% 1-star) accumulated $557,725.00 across 10 fines and 5 DPNAs \u2014 averaging $92,954 per facility (4.03x the $23,074 California SNF mean), led by The Ellison John Transitional Care Center ($199,594 CMPs, 2 DPNAs, $19.23M 3-yr Medicare) and The Rehabilitation Center on Pico ($193,710 CMPs, 2 DPNAs, $7.80M 3-yr Medicare) \u2014 while collecting $28,952,530.00 in CY 2024 ($86,303,033.00 CY 2022\u20132024); and (2) Pacific Healthcare Holdings (CMS Chain ID 792, 15 CA facilities, 5 1-star, 3 federal abuse icons) accumulated $745,798.00 across 23 fines and 11 DPNAs ($49,720/facility = 2.15x CA mean) while collecting $82,824,881.00 in CY 2024 ($233,862,857.00 CY 2022\u20132024).",
+      "defamation_guardrail_status": "OFFICIAL_CMS_ADMINISTRATIVE_PENALTIES \u2014 All CMP dollar totals, DPNA counts, star ratings, abuse icons, and Medicare SNF payments are official public records from CMS Care Compare (g6vv-u9sr, 4pq5-n9py) and CMS SNF Utilization datasets. Not an allegation of criminal fraud.",
+      "novelty_and_press_check": {
+        "checked_utc": "2026-12-26T12:47:00Z",
+        "prior_press_or_doj_coverage_found": false,
+        "queries_verified": [
+          "\"Pursue Health\" \"Ellison John\" OR \"Rehabilitation Center on Pico\" nursing home Medicare OR penalties",
+          "\"Pacific Healthcare Holdings\" nursing home California Medicare OR penalties OR lawsuit"
+        ],
+        "notes": "Zero journalism, news coverage, or DOJ enforcement actions found; only automated Care Compare / CDPH directory mirrors exist, none linking federal CMP intensity to 3-year Medicare SNF utilization payouts ($320.17M combined)."
+      },
+      "cms_dataset_uuids": [
+        "g6vv-u9sr",
+        "4pq5-n9py",
+        "e912267c-e686-441e-b4b4-880d6ae4138f",
+        "48194a27-dd29-4579-b694-adbef72ce8c8",
+        "451b0125-9bfa-4b20-b1eb-7a426dabba76"
+      ],
+      "chains": [
+        {
+          "chain_name": "PURSUE HEALTH",
+          "cms_chain_id": "878",
+          "california_facility_count": 6,
+          "one_star_facility_count": 3,
+          "one_star_share_pct": 50.0,
+          "federal_abuse_icon_count": 0,
+          "total_federal_cmp_usd": 557725.0,
+          "mean_cmp_per_facility_usd": 92954.17,
+          "cmp_vs_ca_mean_multiple": 4.03,
+          "total_cmp_fine_count": 10,
+          "total_dpna_count": 5,
+          "cy2024_medicare_snf_payment_usd": 28952530.0,
+          "cy2023_medicare_snf_payment_usd": 29222729.0,
+          "cy2022_medicare_snf_payment_usd": 28127774.0,
+          "cy2022_2024_medicare_snf_payment_usd": 86303033.0,
+          "top_penalized_facilities": [
+            {
+              "ccn": "555904",
+              "facility_name": "THE ELLISON JOHN TRANSITIONAL CARE CENTER",
+              "city": "LANCASTER",
+              "county": "Los Angeles",
+              "certified_beds": 170,
+              "overall_star_rating": 2,
+              "abuse_icon": "N",
+              "federal_cmp_usd": 199594.0,
+              "cmp_count": 3,
+              "dpna_count": 2,
+              "cy2024_medicare_snf_payment_usd": 5785092.0,
+              "cy2022_2024_medicare_snf_payment_usd": 19233899.0
+            },
+            {
+              "ccn": "056377",
+              "facility_name": "THE REHABILITATION CENTER ON PICO",
+              "city": "LOS ANGELES",
+              "county": "Los Angeles",
+              "certified_beds": 99,
+              "overall_star_rating": 2,
+              "abuse_icon": "N",
+              "federal_cmp_usd": 193710.0,
+              "cmp_count": 4,
+              "dpna_count": 2,
+              "cy2024_medicare_snf_payment_usd": 3079923.0,
+              "cy2022_2024_medicare_snf_payment_usd": 7804034.0
+            },
+            {
+              "ccn": "056367",
+              "facility_name": "THE REHABILITATION CENTER OF NORTH HILLS",
+              "city": "NORTH HILLS",
+              "county": "Los Angeles",
+              "certified_beds": 138,
+              "overall_star_rating": 1,
+              "abuse_icon": "N",
+              "federal_cmp_usd": 102986.0,
+              "cmp_count": 1,
+              "dpna_count": 1,
+              "cy2024_medicare_snf_payment_usd": 1912728.0,
+              "cy2022_2024_medicare_snf_payment_usd": 7662115.0
+            },
+            {
+              "ccn": "555397",
+              "facility_name": "THE REHABILITATION CENTER OF LOS ANGELES",
+              "city": "LOS ANGELES",
+              "county": "Los Angeles",
+              "certified_beds": 180,
+              "overall_star_rating": 1,
+              "abuse_icon": "N",
+              "federal_cmp_usd": 61435.0,
+              "cmp_count": 2,
+              "dpna_count": 0,
+              "cy2024_medicare_snf_payment_usd": 1850059.0,
+              "cy2022_2024_medicare_snf_payment_usd": 5352056.0
+            },
+            {
+              "ccn": "555733",
+              "facility_name": "THE PAVILION AT SUNNY HILLS",
+              "city": "FULLERTON",
+              "county": "Orange",
+              "certified_beds": 300,
+              "overall_star_rating": 1,
+              "abuse_icon": "N",
+              "federal_cmp_usd": 0.0,
+              "cmp_count": 0,
+              "dpna_count": 0,
+              "cy2024_medicare_snf_payment_usd": 6494623.0,
+              "cy2022_2024_medicare_snf_payment_usd": 20198650.0
+            },
+            {
+              "ccn": "555915",
+              "facility_name": "THE SPRINGS HEALTH AND REHABILITATION CENTER",
+              "city": "MURRIETA",
+              "county": "Riverside",
+              "certified_beds": 170,
+              "overall_star_rating": 4,
+              "abuse_icon": "N",
+              "federal_cmp_usd": 0.0,
+              "cmp_count": 0,
+              "dpna_count": 0,
+              "cy2024_medicare_snf_payment_usd": 9830105.0,
+              "cy2022_2024_medicare_snf_payment_usd": 26052279.0
+            }
+          ],
+          "all_ccns": [
+            "555904",
+            "056377",
+            "056367",
+            "555397",
+            "555733",
+            "555915"
+          ]
+        },
+        {
+          "chain_name": "PACIFIC HEALTHCARE HOLDINGS",
+          "cms_chain_id": "792",
+          "california_facility_count": 15,
+          "one_star_facility_count": 5,
+          "one_star_share_pct": 33.3,
+          "federal_abuse_icon_count": 3,
+          "total_federal_cmp_usd": 745798.0,
+          "mean_cmp_per_facility_usd": 49719.87,
+          "cmp_vs_ca_mean_multiple": 2.15,
+          "total_cmp_fine_count": 23,
+          "total_dpna_count": 11,
+          "cy2024_medicare_snf_payment_usd": 82824881.0,
+          "cy2023_medicare_snf_payment_usd": 76015585.0,
+          "cy2022_medicare_snf_payment_usd": 75022391.0,
+          "cy2022_2024_medicare_snf_payment_usd": 233862857.0,
+          "top_penalized_facilities": [
+            {
+              "ccn": "055167",
+              "facility_name": "VERNON HEALTHCARE CENTER",
+              "city": "LOS ANGELES",
+              "county": "Los Angeles",
+              "certified_beds": 99,
+              "overall_star_rating": 1,
+              "abuse_icon": "Y",
+              "federal_cmp_usd": 192819.0,
+              "cmp_count": 4,
+              "dpna_count": 2,
+              "cy2024_medicare_snf_payment_usd": 4979946.0,
+              "cy2022_2024_medicare_snf_payment_usd": 10181580.0
+            },
+            {
+              "ccn": "555099",
+              "facility_name": "LAKEWOOD HEALTHCARE CENTER",
+              "city": "DOWNEY",
+              "county": "Los Angeles",
+              "certified_beds": 290,
+              "overall_star_rating": 1,
+              "abuse_icon": "Y",
+              "federal_cmp_usd": 128597.0,
+              "cmp_count": 3,
+              "dpna_count": 2,
+              "cy2024_medicare_snf_payment_usd": 13680454.0,
+              "cy2022_2024_medicare_snf_payment_usd": 35845516.0
+            },
+            {
+              "ccn": "056478",
+              "facility_name": "LIGHTHOUSE  HEALTHCARE CENTER",
+              "city": "LOS ANGELES",
+              "county": "Los Angeles",
+              "certified_beds": 149,
+              "overall_star_rating": 2,
+              "abuse_icon": "N",
+              "federal_cmp_usd": 109306.0,
+              "cmp_count": 3,
+              "dpna_count": 2,
+              "cy2024_medicare_snf_payment_usd": 4806303.0,
+              "cy2022_2024_medicare_snf_payment_usd": 15102418.0
+            },
+            {
+              "ccn": "555057",
+              "facility_name": "LAS FLORES CONVALESCENT HOSPITAL",
+              "city": "GARDENA",
+              "county": "Los Angeles",
+              "certified_beds": 144,
+              "overall_star_rating": 1,
+              "abuse_icon": "Y",
+              "federal_cmp_usd": 107406.0,
+              "cmp_count": 4,
+              "dpna_count": 2,
+              "cy2024_medicare_snf_payment_usd": 5035026.0,
+              "cy2022_2024_medicare_snf_payment_usd": 16135033.0
+            },
+            {
+              "ccn": "056428",
+              "facility_name": "CALIFORNIA NURSING & REHABILITATION CENTER",
+              "city": "PALM SPRINGS",
+              "county": "Riverside",
+              "certified_beds": 80,
+              "overall_star_rating": 1,
+              "abuse_icon": "N",
+              "federal_cmp_usd": 82845.0,
+              "cmp_count": 3,
+              "dpna_count": 1,
+              "cy2024_medicare_snf_payment_usd": 2330683.0,
+              "cy2022_2024_medicare_snf_payment_usd": 7549747.0
+            },
+            {
+              "ccn": "555668",
+              "facility_name": "NORWALK SKILLED NURSING & WELLNESS CENTRE, LLC",
+              "city": "NORWALK",
+              "county": "Los Angeles",
+              "certified_beds": 99,
+              "overall_star_rating": 2,
+              "abuse_icon": "N",
+              "federal_cmp_usd": 72794.0,
+              "cmp_count": 3,
+              "dpna_count": 0,
+              "cy2024_medicare_snf_payment_usd": 4334526.0,
+              "cy2022_2024_medicare_snf_payment_usd": 13629990.0
+            },
+            {
+              "ccn": "056322",
+              "facility_name": "MONTROSE SPRINGS SKILLED NURSING & WELLNESS CENTER",
+              "city": "MONTROSE",
+              "county": "Los Angeles",
+              "certified_beds": 109,
+              "overall_star_rating": 2,
+              "abuse_icon": "N",
+              "federal_cmp_usd": 32139.0,
+              "cmp_count": 1,
+              "dpna_count": 1,
+              "cy2024_medicare_snf_payment_usd": 5995297.0,
+              "cy2022_2024_medicare_snf_payment_usd": 16775247.0
+            },
+            {
+              "ccn": "555130",
+              "facility_name": "MAYWOOD SKILLED NURSING & WELLNESS CENTRE",
+              "city": "MAYWOOD",
+              "county": "Los Angeles",
+              "certified_beds": 133,
+              "overall_star_rating": 1,
+              "abuse_icon": "N",
+              "federal_cmp_usd": 19892.0,
+              "cmp_count": 2,
+              "dpna_count": 0,
+              "cy2024_medicare_snf_payment_usd": 16125537.0,
+              "cy2022_2024_medicare_snf_payment_usd": 43981841.0
+            }
+          ],
+          "all_ccns": [
+            "055167",
+            "555099",
+            "056478",
+            "555057",
+            "056428",
+            "555668",
+            "056322",
+            "555130",
+            "055322",
+            "055685",
+            "055795",
+            "056062",
+            "056143",
+            "056167",
+            "555165"
+          ]
+        }
+      ]
+    }
+  ]
+}

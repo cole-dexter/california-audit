@@ -1,0 +1,729 @@
+{
+  "metadata": {
+    "wave": 20,
+    "hunter": "fac-edu-special-20",
+    "track": "GSA FAC 2025–2026 Charter/Public Schools, Community College Districts, Water/Irrigation/Transit Special Districts & Tribal Health Single Audit Miner",
+    "generated_date": "2026-12-26",
+    "data_sources": {
+      "fac_bulk_tables": [
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/findings.csv",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/findings_text.csv",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/corrective_action_plans.csv"
+      ],
+      "usaspending_api": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+      "press_novelty_verification": "Live Google Web Search executed 2026-12-26 across exact-dollar, finding-reference, and broad entity+audit queries for all 6 finalists; zero prior press coverage confirmed for all 6."
+    },
+    "scope": "Programmatic scan of all 6,111 California FY2024–FY2026 non-city/county/regular-K12 Single Audits in live GSA FAC bulk tables targeting Charter/Public School Districts, Community College Districts, County Offices of Education, Water/Irrigation/Fire/Healthcare/Transit Special Districts, and Tribal/Workforce entities. Programmatically verified ZERO overlap (by UEI, EIN, report_id, and entity name) with src/data/audit-dataset.json and all 24 FAC entities in Waves 16–19.",
+    "strict_non_additive_discipline": "All dollar metrics are strictly separated and typed: (1) annual SEFA federal_expenditures_expended_usd, (2) exact non_overlapping_known_questioned_costs_usd vs. likely_questioned_costs_usd (null when not quantified in FAC text, as in LACCD), (3) SEFA misstatement/omission figures (CCID), and (4) USASpending.gov direct prime award obligations strictly separated into pre-audit vs. post-audit relative to fac_accepted_date (noting pass-through grants where applicable). Unlike measures are NEVER summed.",
+    "defamation_safety_standard": "Every finding is quoted verbatim directly from official GSA FAC findings_text.csv and corrective_action_plans.csv records. No criminal guilt or unproven fraud is alleged; all compliance, procurement, payroll-allocation, and reporting deficiencies are attributed strictly to the independent CPA auditor's published Single Audit report and management's recorded responses, with follow-up cure status transparently noted (e.g., El Dorado Irrigation District's clean FY2025 follow-up audit).",
+    "counts": {
+      "verified_unreported_discoveries": 6,
+      "fac_single_audit_reports_cited": 8,
+      "entity_types_covered": [
+        "local (public school & charter-authorizing district — 1)",
+        "local (water & irrigation special districts — 2)",
+        "local (public transit special district / JPA — 1)",
+        "non-profit (workforce development & job training organization — 1)",
+        "non-profit (Urban Indian Health / Tribal Health Organization — 1)"
+      ]
+    }
+  },
+  "discoveries": [
+    {
+      "id": "fac-w20-petaluma-city-schools-553k-idea-noncompetitive-procurement-qc",
+      "rank": 1,
+      "auditee_name": "Petaluma City Schools",
+      "fac_legal_name": "PETALUMA CITY SCHOOLS",
+      "auditee_city": "PETALUMA",
+      "auditee_state": "CA",
+      "entity_type": "local (public school & charter-authorizing district — elementary & joint union high)",
+      "uei": "JGGUYTBSEET1",
+      "ein": "680343405",
+      "headline": "Petaluma City Schools (FY2025 Single Audit, Accepted Jan 2026): $553,091 in Federal IDEA Special Education Contracts Awarded Without Formal Competitive Bidding Documentation Above the $250,000 Federal Threshold",
+      "taxonomy_id": "procurement_violations",
+      "severity": "HIGH — $553,091 Exact Known Questioned Costs (8.8% of Total Annual Federal Expenditures) for Unverified Non-Competitive Federal IDEA Procurement",
+      "auditor_firm": "NIGRO & NIGRO, PC",
+      "fac_reports": [
+        {
+          "report_id": "2025-06-GSAFAC-0000396250",
+          "audit_year": 2025,
+          "fy_end_date": "2025-06-30",
+          "fac_accepted_date": "2026-01-08",
+          "federal_expenditures_expended_usd": 6274567.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "NIGRO & NIGRO, PC",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000396250",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000396250",
+          "key_findings": [
+            {
+              "reference_number": "2025-001",
+              "title": "IDEA Special Education Cluster (ALN 84.027, 84.173) — Significant Deficiency & $553,091 Known Questioned Costs for Awarding Contract Above $250,000 Simplified Acquisition Threshold Without Formal Bidding Documentation",
+              "aln": "84.027, 84.173",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": true,
+              "known_questioned_costs_usd": 553091,
+              "likely_questioned_costs_usd": null,
+              "questioned_costs_note": "Exact known questioned costs of $553,091 in awarded federal IDEA contracts tested by Nigro & Nigro, PC. The District could not produce documentation showing formal bidding methods required under 2 CFR 200.320(b) for purchases exceeding $250,000 were followed. Management responded by reclassifying certain vendor contracts from federal funds to state funds and utilizing the SELPA Master Contract for FY2025-26.",
+              "verbatim_excerpt": "Finding 2025-001: Procurement (50000)\nRepeat Finding? No\nProgram Identification:\nFederal Agency: U.S. Department of Education\nPass-through Entity: California Department of Education\nProgram Name: Individuals with Disabilities Education Act (IDEA) (AL No. 84.027, 84.173)\nCriteria: Code of Federal Regulations, CFR 200.320(b), mandates formal bidding methods are required for purchases over the simplified acquisition threshold, currently $250,000, requiring public solicitation, detailed specifications, written awards to the lowest responsible bidder and transparent evaluation.\nCondition: During our testing of procurement, we sampled one contract that would require “formal procurement\nmethods” when awarding a contract. The district could not provide documentation that would demonstrate that formal procurement methods were followed when awarding the contract.\nContext: Deficiency was isolated to the one contract tested.\nQuestioned Costs: $553,091 in awarded contracts.\nCause: Lack of oversight resulted in a contract being awarded without following the required formal procurement method.\nEffect: This resulted in roughly $553,091 awarded in contracts, without following proper procedures.\nRecommendation: We recommend that the District train employees and implement the required federal procurement procedures to ensure compliance. In addition, we recommend that the District adopt a board policy that addresses procedures related to federal procurement.\nViews of Responsible Officials: During the 2025-26 fiscal year, the District implemented changes to reclassify certain contracts from federal funding sources to state funding. The District utilized the SELPA Master Contract for applicable vendors to ensure proper contracting and compliance. Federal funds will continue to be used to support Instructional Aides (IAs). These actions were taken to improve alignment with funding requirements and strengthen fiscal compliance.",
+              "corrective_action_plan_excerpt": "FINDING 2025-001: PROCUREMENT (50000)\nFederal Agency: U.S. Department of Education\nPassthrough Entity: California Department of Education\nProgram Names: Individuals with Disabilities Education Act (IDEA)\n(AL No. 84.027, 84.173)\nResponse to finding:\nDuring the 2025-26 fiscal year, the District implemented changes to reclassify certain contracts from federal funding sources to state funding. The District utilized the SELPA Master Contract\nfor applicable vendors to ensure proper contracting and compliance. Federal funds will continue to be used to support Instructional Aides (IAs). These actions were taken to improve alignment with funding requirements and strengthen fiscal compliance.\nThe Assistant Superintendent of Educational Services is responsible for monitoring and implementing federal procurement procedures to ensure compliance.\nThis procedure was implemented beginning the 2025–26 School Year."
+            }
+          ]
+        }
+      ],
+      "follow_up_audit_status": "No FY2026 Single Audit yet filed as of 2026-12-26 (FY2025 accepted 2026-01-08). Prior history: FY2023 (2023-06-GSAFAC-0000037581) had 5 QC-flagged finding rows; FY2024 (2024-06-GSAFAC-0000344398) had 0 findings; FY2025 relapsed with $553,091 questioned costs in IDEA procurement.",
+      "financial_metrics_non_additive": {
+        "fy2025_federal_expenditures_expended_usd": 6274567.0,
+        "non_overlapping_known_questioned_costs_usd": 553091,
+        "likely_questioned_costs_usd": null,
+        "max_potential_questioned_costs_usd": 553091,
+        "qc_share_of_annual_sefa_pct": 8.81,
+        "strict_non_additive_note": "SEFA expenditures ($6,274,567) and known questioned costs ($553,091) are distinct measures and are never summed. USASpending direct prime awards are $0 because IDEA funds (ALN 84.027/84.173) are passed through the California Department of Education."
+      },
+      "usaspending_verification": {
+        "uei_queried": "JGGUYTBSEET1",
+        "query_date": "2026-12-26",
+        "cutoff_fac_accepted_date": "2026-01-08",
+        "pre_audit_prime_awards_count": 0,
+        "pre_audit_prime_awards_total_usd": 0,
+        "post_audit_prime_awards_count": 0,
+        "post_audit_prime_awards_total_usd": 0,
+        "top_pre_audit_awards": [],
+        "top_post_audit_awards": [],
+        "strict_non_additive_note": "Zero direct prime federal awards on USASpending.gov (2018-2026); Petaluma City Schools' $6.27M annual federal funding (including the audited IDEA cluster ALN 84.027/84.173) is received as subawards passed through the California Department of Education."
+      },
+      "novelty_proof": {
+        "search_date": "2026-12-26",
+        "queries_executed": [
+          "\"Petaluma City Schools\" \"553,091\" OR \"2025-001\" OR \"questioned costs\" IDEA procurement",
+          "\"Petaluma City Schools\" \"single audit\" OR \"federal audit\" 2025 OR 2026"
+        ],
+        "prior_press_coverage_found": false,
+        "notes": "Live Google Web Search returned only raw district-hosted Cloudfront audit/budget PDFs. Zero news articles, press releases, or watchdog reports have covered the $553,091 IDEA procurement questioned costs in FY2025 Single Audit 2025-06-GSAFAC-0000396250."
+      }
+    },
+    {
+      "id": "fac-w20-el-dorado-irrigation-district-484k-fema-caloes-duplicate-billing-qc",
+      "rank": 2,
+      "auditee_name": "El Dorado Irrigation District",
+      "fac_legal_name": "El Dorado Irrigation District",
+      "auditee_city": "Placerville",
+      "auditee_state": "CA",
+      "entity_type": "local (water & irrigation special district)",
+      "uei": "MDSQGH8NTC51",
+      "ein": "946036480",
+      "headline": "El Dorado Irrigation District (FY2024 Single Audit, Accepted Dec 2025): $484,041 in Exact Known Questioned Costs After Duplicate FEMA Hazard Mitigation Grant Claims to Cal-OES Caused Receipt of Federal Funds to Which District Was Not Entitled",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — $484,041 Exact Known Questioned Costs (10.87% of Total Annual Federal Expenditures) from Duplicate Federal Grant Reimbursement Claims; Internal Controls Later Remediated in FY2025 Follow-Up Audit",
+      "auditor_firm": "BADAWI & ASSOCIATES, CPAS",
+      "fac_reports": [
+        {
+          "report_id": "2024-12-GSAFAC-0000387857",
+          "audit_year": 2024,
+          "fy_end_date": "2024-12-31",
+          "fac_accepted_date": "2025-12-22",
+          "federal_expenditures_expended_usd": 4452943.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": true,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "BADAWI & ASSOCIATES, CPAS",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-12-GSAFAC-0000387857",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000387857",
+          "key_findings": [
+            {
+              "reference_number": "2024-001",
+              "title": "DHS/FEMA Hazard Mitigation Grant (ALN 97.039, Passed Through Cal-OES) — $484,041 Exact Known Questioned Costs for Duplicate Expenditure Entries Overstating Reported Expenses",
+              "aln": "97.039",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": true,
+              "known_questioned_costs_usd": 484041,
+              "likely_questioned_costs_usd": null,
+              "questioned_costs_note": "Independent auditor Badawi & Associates, CPAs questioned 100% of the $484,041 overstatement, finding that duplicate expenditure entries caused EID's reported expenses to Cal-OES to exceed actual expenses by $484,041 and resulted in EID receiving federal funds for which it was not entitled. Note: FAC general.csv also records is_going_concern_included = 'Yes' for FY2024 (cleared to 'No' in FY2025).",
+              "verbatim_excerpt": "SA2024-001: Discrepancy in Expenses Reported to Cal-OES– Significant Deficiency\nAL number: 97.039\nAL Title: Hazard Mitigation Grant\nName of Federal Agency: Department of Homeland Security\nCriteria\nThe District is responsible for a timely and accurate reporting of eligible grant expenses.\nCondition\nDuring the performance of the audit, we noted that District‘s reported expenses to Cal-OES exceeded\nthe actual expenses by $484,041.\nCause\nThe District’s incorrectly recorded duplicate expenditures entries resulting in overstatement of reported\nexpenditures.\nQuestioned Costs:\nWe question all costs noted above in the total amount of $484,041.\nEffect\nBecause of overstatement of expenses, District received federal funds for which it was not entitled in\naddition to non-compliance of grant terms and uniform guidance reporting compliance requirements.\nRecommendation\nWe recommend that the District simplify its structure of accounting records and properly review\nreports before submission.\nManagement Response\nThe duplicate reporting of costs occurred during a time when the District was transitioning grant\nfinancial reporting from the engineering department to the finance department. At the same time as this\ntransition, the role assigned to grant financial reporting experienced turnover which required\ntemporary workload redistribution. Because multiple employees across different departments were\nassisting with grant reporting during this period, there was an increased opportunity for error, and\nexpenditures that had already been reported were inadvertently captured again on a later\nreimbursement request.\nResponsibility for financial expenditure reporting has now been formally transitioned to the Finance\nDepartment. This change minimizes errors in expenditure reporting due to Finance staff’s specialized\nknowledge of the financial system, and their experience in researching variances and verifying financial\ndata. Engineering staff remain the program specialists and continue to provide programmatic narrative,\ntechnical context, and compliance reporting. This restructuring also centralizes financial reporting, and\nallows Finance to export data directly from the financial system rather than relying on a reporting tool\nthat summarizes information separately.\nAdditionally, after Engineering completes its programmatic review, the Finance Manager and the\nFinance Director provides review and approval of all grant-related financial reporting. This added layer\nof review and approval, ensures that all data is verified by multiple parties and accurately reported.",
+              "corrective_action_plan_excerpt": "Responsibility for grant-related financial expenditure reporting has been formally transitioned to the Finance Department. This change reduces the risk of reporting errors by leveraging Finance Staff’s specialized knowledge of the financial system and experience in researching variances, reconciling accounts, and verifying financial data. Engineering staff will continue to serve as the program specialists and remain responsible for providing programmatic narratives, technical documentation, and compliance related information. This restricting centralizes financial reporting within Finance and allows expenditure data to be exported directly from the District’s financial system rather than relying on separate reporting tools that summarize information\noutside the general ledger. The District has also implemented a multi-staff financial review process to minimize errors with the creation of the Accounting Supervisor and Finance Manager positions. In addition, the District will simplify its structure of accounting records to minimize the possibility of errors to occur through the implementation of a new financial system."
+            }
+          ]
+        },
+        {
+          "report_id": "2025-12-GSAFAC-0000431036",
+          "audit_year": 2025,
+          "fy_end_date": "2025-12-31",
+          "fac_accepted_date": "2026-09-30",
+          "federal_expenditures_expended_usd": 1991832.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "BADAWI & ASSOCIATES, CPAS",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-12-GSAFAC-0000431036",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-12-GSAFAC-0000431036",
+          "key_findings": []
+        }
+      ],
+      "follow_up_audit_status": "CURED / REMEDIATED IN FY2025 FOLLOW-UP AUDIT: El Dorado Irrigation District's subsequent FY2025 Single Audit (2025-12-GSAFAC-0000431036, accepted 2026-09-30, $1,991,832 federal expenditures) reported 0 federal audit findings, unmodified opinion, and is_going_concern_included = False after financial grant reporting was transitioned from Engineering to the Finance Department.",
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 4452943.0,
+        "fy2025_federal_expenditures_expended_usd": 1991832.0,
+        "non_overlapping_known_questioned_costs_usd": 484041,
+        "likely_questioned_costs_usd": null,
+        "max_potential_questioned_costs_usd": 484041,
+        "qc_share_of_fy2024_sefa_pct": 10.87,
+        "strict_non_additive_note": "FY2024 SEFA ($4,452,943), FY2025 SEFA ($1,991,832), FY2024 known questioned costs ($484,041), and USASpending direct Bureau of Reclamation prime awards ($8,548,305.77 pre-audit) are separate typed metrics and are never summed."
+      },
+      "usaspending_verification": {
+        "uei_queried": "MDSQGH8NTC51",
+        "query_date": "2026-12-26",
+        "cutoff_fac_accepted_date": "2025-12-22",
+        "pre_audit_prime_awards_count": 3,
+        "pre_audit_prime_awards_total_usd": 8548305.77,
+        "post_audit_prime_awards_count": 0,
+        "post_audit_prime_awards_total_usd": 0,
+        "top_pre_audit_awards": [
+          {
+            "award_id": "R14AC00061",
+            "start_date": "2014-09-19",
+            "end_date": "2021-12-31",
+            "award_amount_usd": 7075777.0,
+            "awarding_sub_agency": "Bureau of Reclamation",
+            "description": "TEMPERATURE CONTROL DEVICE"
+          },
+          {
+            "award_id": "R16AP00125",
+            "start_date": "2016-09-13",
+            "end_date": "2022-06-30",
+            "award_amount_usd": 977516.0,
+            "awarding_sub_agency": "Bureau of Reclamation",
+            "description": "MAIN DITCH PIPING PROJECT"
+          },
+          {
+            "award_id": "R23AC00594",
+            "start_date": "2023-09-15",
+            "end_date": "2023-12-31",
+            "award_amount_usd": 495012.77,
+            "awarding_sub_agency": "Bureau of Reclamation",
+            "description": "1.  AWARD PURPOSE - THE PURPOSE OF THIS ACTION IS TO ADD PREVIOUSLY AGREED UPON FUNDING FOR THE REMAINDER OF THE WORK THAT TOOK PLACE DURING THE 2014-2021 CONTRACTION.  ALL OTHER T"
+          }
+        ],
+        "top_post_audit_awards": [],
+        "strict_non_additive_note": "All 3 direct prime federal awards on USASpending.gov ($8,548,305.77 from U.S. Bureau of Reclamation, 2014-2023) were obligated prior to the 2025-12-22 FAC acceptance date ($0 post-audit direct prime awards). The audited FEMA Hazard Mitigation Grant (ALN 97.039) was passed through Cal-OES and therefore does not appear as a direct prime award on USASpending."
+      },
+      "novelty_proof": {
+        "search_date": "2026-12-26",
+        "queries_executed": [
+          "\"El Dorado Irrigation District\" \"484,041\" OR \"questioned costs\" OR \"SA2024-001\" OR \"duplicate\" \"Cal-OES\"",
+          "\"El Dorado Irrigation District\" \"single audit\" OR \"FEMA\" OR \"Cal-OES\" audit 2024 OR 2025 OR 2026"
+        ],
+        "prior_press_coverage_found": false,
+        "notes": "While an April 30, 2025 El Dorado County Civil Grand Jury report examined general EID finances, live Google Web Search confirmed ZERO press coverage of the December 22, 2025 GSA FAC Single Audit finding SA2024-001 documenting $484,041 in duplicate FEMA/Cal-OES expenditure claims and questioned costs."
+      }
+    },
+    {
+      "id": "fac-w20-yuba-sutter-transit-300k-caltrans-sanction-sole-source-aecom-leflore",
+      "rank": 3,
+      "auditee_name": "Yuba-Sutter Transit Authority",
+      "fac_legal_name": "YUBA-SUTTER TRANSIT AUTHORITY",
+      "auditee_city": "MARYSVILLE",
+      "auditee_state": "CA",
+      "entity_type": "local (public transit special district / JPA)",
+      "uei": "GKBMSWZ6WK19",
+      "ein": "942552168",
+      "headline": "Yuba-Sutter Transit Authority (FY2025 Single Audit, Accepted Mar 2026): Caltrans Issued Dec 9, 2025 Sanction Letter Halting Work & Demanding $300,000 Repayment Over Non-Compliant Sole-Source AECOM & LeFlore Contracts — Just 4 Days After Transit Agency Touted $12.71M Federal Grant",
+      "taxonomy_id": "procurement_violations",
+      "severity": "HIGH — Modified Major Program Opinion, Material Weakness, Formal Caltrans Sanction Letter (Dec 9, 2025), Mandatory Work Halt, and $300,000 Repayment Demand; $3.36M in Additional FTA Prime Awards Obligated Jan–Mar 2026 Before FAC Acceptance",
+      "auditor_firm": "RICHARDSON & COMPANY, LLP",
+      "fac_reports": [
+        {
+          "report_id": "2025-06-GSAFAC-0000403799",
+          "audit_year": 2025,
+          "fy_end_date": "2025-06-30",
+          "fac_accepted_date": "2026-03-31",
+          "federal_expenditures_expended_usd": 3038105.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "RICHARDSON & COMPANY, LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000403799",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000403799",
+          "key_findings": [
+            {
+              "reference_number": "2025-001",
+              "title": "FHWA Highway Planning & Construction (ALN 20.205, Passed Through Caltrans & SACOG) — Material Weakness, Modified Opinion & $300,000 Known Questioned Costs After Caltrans Sanction Letter for Non-Compliant Sole-Source AECOM A&E and LeFlore Consulting Contracts",
+              "aln": "20.205",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "known_questioned_costs_usd": 300000,
+              "likely_questioned_costs_usd": null,
+              "questioned_costs_note": "Exact known questioned costs of $300,000 backed by a formal Caltrans sanction letter dated December 9, 2025 requiring Yuba-Sutter Transit Authority to halt work and repay $300,000 in reimbursed FHWA funds because the AECOM A&E sole-source contract lacked a Public Interest Finding (Caltrans LAPM 10.01/10.1.9), the LeFlore Group non-A&E contract violated LAPM 10.3, and no Disadvantaged Business Enterprise (DBE) goal was established before advertisement (LAPM 9.7.2). Note: The auditor documented mitigating pass-through confusion (Caltrans's FTA branch had approved the procurement while Caltrans's FHWA branch had jurisdiction). May 21, 2026 Board Minutes confirm the $300,000 was retroactively pulled back by Caltrans and the Board adopted revised Chapter 12 procurement procedures.",
+              "verbatim_excerpt": "Finding 2025-001 – Material Weakness\nAL No: 20.205 Highway Planning and Construction\nFederal Grantor: U.S. Department of Transportation, Federal Highway Administration (FHWA)\nPassed-through: California Department of Transportation (Caltrans) and the Sacramento Area Council of\nGovernments (SACOG)\nPassed-through Grantor’s No’s.: SPIL-6085 (091) for Caltrans and #240023 for SACOG.\nCompliance Requirement: Procurement, Suspension and Debarment\nCriteria: 2 CFR Part 200, Subpart E (Uniform Guidance) Section 200.318(a) states that the “The recipient or\nsubrecipient must maintain and use documented procedures for procurement transactions under a Federal award or\nsubaward, including for acquisition of property or services. These documented procurement procedures must be\nconsistent with State, local, and tribal laws and regulations and the standards identified in Sections 200.317 through\n200.327.” The contract should have conformed to the following sections in the Caltrans Local Assistance Procedures\nManual (LAPM):\n- Section 10.1 provides requirements for federally funded architectural and engineering (A&E) contracts.\n- Section 10.3 provides requirements for non-A&E contracts.\n- Section 10.1.9 states that the local public agency (LPA) must “obtain Caltrans approval on the Exhibit 12-\nF: Cost Effectiveness/Public Interest Finding/A&E Noncompetitive and retain all documents in the project\nfiles” for procurements by noncompetitive proposals.\n- Section 9.7.2 states that the LPA must have a Disadvantaged Business Enterprise (DBE) goal set, and\n“must have an Exhibit 9-D: DBE Contract Goal Methodology submitted to the” District Local Assistance\nEngineer (DLAE). “LPAs may not advertise the contract before receiving DLAE feedback on the DBE\ngoal.”\nCondition: Caltrans notified the Authority that two Next-Generation Facility Project (the Project) consulting\ncontracts were procured in compliance the Federal Transit Administration’s (FTA’s) procurement guidelines but did\nnot conform with the State of California LAPM. Caltrans indicated that the AECOM A&E consultant contract\nprocurement did not comply with Sections 10.01 and 10.1.9 of the LAPM, including not including a Public Interest\nFinding for the sole source procurement of the agreement, and the LeFlore Group, LLC non-A&E consultant\ncontract procurement did not comply with Section 10.3 of the LAPM. In addition, a Disadvantaged Business\nEnterprise goal was not requested nor completed as part of the advertisement for the project, which was required\nunder Section 9.7.2 of the Caltrans LAPM.\nEffect: The Authority was not in compliance with the Caltrans LAPM and as a result, the Authority was required to\nhalt work and repay Caltrans and SACOG for funds already reimbursed to the Project of $300,000 under AL 20.205.\nCause: Caltrans and SACOG are both pass-through agencies for this grant, with the Authority being the final\nsubrecipient. SACOG was not aware that the procurement requirements under this grant follow U.S. Department of\nTransportation, Federal Highway Administration requirements that differ from U.S. Department of Transportation,\nFederal Transit Administration requirements, which are administered by a different Caltrans department. As a result,\nthe additional requirements in the LAPM were not communicated to the Authority and the Authority was not aware\nof the requirements and failed to comply with the LAPM.                                                                                                                                   Context: The Authority submitted the procurement to the Caltrans Federal Transit Administration Programs\nProcurement Oversight Branch for approval prior to contracting with the consultants and the procurement was\napproved. However, the grant was provided through the Federal Highway Administration (FHWA) and Caltrans has\na different oversight Branch for FHWA funded projects, which was not made clear to the Authority by either passthrough\nagency. AL 20.205 was originally reported on the SEFA and was selected for testing a major program as it\nwas a high-risk Type B program under which the Authority incurred $300,000 of grant expenses and received the\ngrant proceeds prior to June 30, 2025. Caltrans issued a sanction letter on December 9, 2025, which required the\ngrant funds to be returned to Caltrans. As a result, the Authority removed the expenses from the SEFA, but the\nprogram is reported as a major program to report the procurement finding on the schedule of findings and\nquestioned costs.\n- Questioned Costs: $300,000\nRecommendation: We recommend the Authority add additional language to its Procurement Policy documenting the\nrequirement to follow Section 10 of the LAPM and the criteria under which it applies when grants are received from\nthe FHWA.\nManagement’s Response: Management’s response is included in the attached Corrective Action Plan.\nReport on Internal Control over Compliance\nSee finding 2025-001 above, which is also considered to be an internal control over compliance finding in the Major\nFederal Awards Program Audit.",
+              "corrective_action_plan_excerpt": "Finding 2025-001 - Material Weakness                                                               Condition:  Two (2) Next-Generation Facility Project (the Project) consulting contracts were procured in compliance with the Federal Transit Administration's (FTA's) procurement guidelines but did not conform with the Caltrans Local Assistance Procedures Manual (LAPM) Sections 10.01 and 10.1.9 of the LAPM, including not including a Public Interest Finding for the sole source procurement of the agreement, and the LeFlore group, LLC non-A&E consultant contract  procurement did not comply with Section 10.3 of the LAPM.  In addition, a Disadvantaged Business Enterprise goal was not requested nor completed as part of the advertisement for the project, which was required under Section 9.7.2 of the Caltrans LAPM.                                                                                                                                                                                                                            Recommendation: The Authority add additional language to its Procurement Policy documenting the requirement to follow Section 10 of the LAPM and the criteria under which it applies when grants are received from the Federal Highway Administration (FHWA).                                                                                         Management's Response:  Management will ensure additional language is added to its Procurement Policy documenting the requirement to follow Section 10 of the LAPM and the criteria under which it applies when grants are received from the FHWA.  The action will be completed with Board adoption of an updated Procurement Policies and Procedures Manual at or before its regular June 18, 2026, meeting.  The contact person responsible for this action is Matthew Mauk, Executive Director, (530) 634-6880."
+            }
+          ]
+        }
+      ],
+      "follow_up_audit_status": "No FY2026 Single Audit yet filed as of 2026-12-26 (FY2025 accepted 2026-03-31). Prior FY2022–FY2024 Single Audits had 0 findings. Yuba-Sutter Transit Board Minutes of May 21, 2026 confirm Caltrans retroactively pulled back the funding and the Board adopted updated Chapter 12 FHWA procurement rules effective May 21, 2026.",
+      "financial_metrics_non_additive": {
+        "fy2025_federal_expenditures_expended_usd": 3038105.0,
+        "non_overlapping_known_questioned_costs_usd": 300000,
+        "likely_questioned_costs_usd": null,
+        "max_potential_questioned_costs_usd": 300000,
+        "qc_share_of_annual_sefa_pct": 9.87,
+        "fta_awards_obligated_between_sanction_and_fac_acceptance_usd": 3355500,
+        "strict_non_additive_note": "SEFA expenditures ($3,038,105 — after $300,000 was removed from SEFA per Caltrans sanction), known questioned costs/repayment ($300,000), and USASpending FTA prime awards ($32,805,107 total pre-FAC-acceptance, of which $3,355,500 across CA-2026-004 [$2.6M on 2026-01-05] and CA-2026-031 [$755.5K on 2026-03-19] were obligated AFTER the Dec 9, 2025 Caltrans sanction letter) are strictly separated and never summed."
+      },
+      "usaspending_verification": {
+        "uei_queried": "GKBMSWZ6WK19",
+        "query_date": "2026-12-26",
+        "cutoff_fac_accepted_date": "2026-03-31",
+        "pre_audit_prime_awards_count": 15,
+        "pre_audit_prime_awards_total_usd": 32805107.0,
+        "post_audit_prime_awards_count": 0,
+        "post_audit_prime_awards_total_usd": 0,
+        "top_pre_audit_awards": [
+          {
+            "award_id": "CA-2020-083",
+            "start_date": "2020-05-19",
+            "end_date": "2022-06-08",
+            "award_amount_usd": 7366125.0,
+            "awarding_sub_agency": "Federal Transit Administration",
+            "description": "YUBA-SUTTER TRANSIT FFY20 5307-6 CARES ACT GRANT - OPERATING ASSISTANCE"
+          },
+          {
+            "award_id": "CA-2019-026",
+            "start_date": "2019-03-20",
+            "end_date": "2020-02-05",
+            "award_amount_usd": 6377598.0,
+            "awarding_sub_agency": "Federal Transit Administration",
+            "description": "5307 5339 REPLACE BUSES OPERATING FFYS 2016 - 2017 - 2018"
+          },
+          {
+            "award_id": "CA-2026-004",
+            "start_date": "2026-01-05",
+            "end_date": "2026-08-10",
+            "award_amount_usd": 2600000.0,
+            "awarding_sub_agency": "Federal Transit Administration",
+            "description": "APPLICATION PURPOSE: THIS OPERATING ASSISTANCE WILL ENABLE THE YUBA-SUTTER TRANSIT AUTHORITY TO MAINTAIN RELIABLE TRANSIT SERVICE IN THE YUBA CITY/MARYSVILLE URBANIZED AREA FROM JU"
+          },
+          {
+            "award_id": "CA-2025-013",
+            "start_date": "2025-02-04",
+            "end_date": "2025-06-30",
+            "award_amount_usd": 2500000.0,
+            "awarding_sub_agency": "Federal Transit Administration",
+            "description": "APPLICATION PURPOSE: THIS OPERATING ASSISTANCE WILL ENABLE THE YUBA-SUTTER TRANSIT AUTHORITY TO MAINTAIN RELIABLE TRANSIT SERVICE IN THE YUBA CITY/MARYSVILLE URBANIZED AREA FROM JU"
+          },
+          {
+            "award_id": "CA-2024-004",
+            "start_date": "2023-12-23",
+            "end_date": "2024-08-22",
+            "award_amount_usd": 2200000.0,
+            "awarding_sub_agency": "Federal Transit Administration",
+            "description": "APPLICATION PURPOSE: THIS OPERATING ASSISTANCE WILL ENABLE THE YUBA-SUTTER TRANSIT AUTHORITY TO MAINTAIN RELIABLE TRANSIT SERVICE IN THE YUBA CITY/MARYSVILLE URBANIZED AREA FROM JU"
+          }
+        ],
+        "top_post_audit_awards": [],
+        "strict_non_additive_note": "15 FTA prime awards totaling $32,805,107.00 (2018-2026), all obligated prior to the 2026-03-31 FAC acceptance date ($0 post-FAC-acceptance). Crucially, $3,355,500.00 in new FTA awards (CA-2026-004 for $2,600,000 on 2026-01-05 and CA-2026-031 for $755,500 on 2026-03-19) were obligated AFTER Caltrans's December 9, 2025 sanction letter. Separately, Yuba-Sutter Transit announced a $12.71M FTA Buses & Bus Facilities grant on December 5, 2025 — 4 days before Caltrans issued the December 9, 2025 sanction letter on the same NextGen Transit Facility project."
+      },
+      "novelty_proof": {
+        "search_date": "2026-12-26",
+        "queries_executed": [
+          "\"Yuba-Sutter Transit\" \"300,000\" OR \"sanction\" OR \"AECOM\" OR \"LeFlore\" OR \"2025-001\"",
+          "\"Yuba-Sutter Transit\" \"Caltrans\" sanction OR repayment OR \"audit finding\" 2025 OR 2026"
+        ],
+        "prior_press_coverage_found": false,
+        "notes": "Live Google Web Search returned only Yuba-Sutter Transit's own agency website (including its celebratory Dec 5, 2025 $12.71M press release, its raw FY2025 audit PDF, and May 21, 2026 Board Minutes). ZERO news articles or watchdog reports have covered Caltrans's Dec 9, 2025 sanction letter, work halt, or $300,000 repayment demand."
+      }
+    },
+    {
+      "id": "fac-w20-taller-san-jose-hope-builders-419k-slfrf-period-of-performance-qc",
+      "rank": 4,
+      "auditee_name": "Taller San Jose Hope Builders",
+      "fac_legal_name": "Taller San Jose Hope Builders",
+      "auditee_city": "Santa Ana",
+      "auditee_state": "CA",
+      "entity_type": "non-profit (workforce development & job training organization)",
+      "uei": "SYUWJWBCZKU3",
+      "ein": "593816355",
+      "headline": "Taller San Jose Hope Builders (FY2025 Single Audit, Accepted Mar 2026): $419,226 in Non-Overlapping Known Questioned Costs (19.1% of Annual Federal Spending) Across Three Material Weaknesses on Treasury SLFRF & City of Anaheim Workforce Grants",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — Three Material Weaknesses and $419,226 in Exact Non-Overlapping Known Questioned Costs ($283,416 Prior-Year Costs Overstated in FY2025 SEFA + $135,810 FY2025 Costs Shifted to Subsequent Year) Plus Zero Review/Approval Controls Over Reports Submitted to City of Anaheim",
+      "auditor_firm": "RJI International CPAs",
+      "fac_reports": [
+        {
+          "report_id": "2025-06-GSAFAC-0000414263",
+          "audit_year": 2025,
+          "fy_end_date": "2025-06-30",
+          "fac_accepted_date": "2026-03-31",
+          "federal_expenditures_expended_usd": 2194044.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": true,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "RJI International CPAs",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000414263",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000414263",
+          "key_findings": [
+            {
+              "reference_number": "2025-001",
+              "title": "Treasury Coronavirus SLFRF (ALN 21.027) — Material Weakness & $283,416 Known Questioned Costs for Recording Prior-Year Expenditures in FY2025 SEFA (When Invoiced Rather Than Incurred)",
+              "aln": "21.027",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": true,
+              "known_questioned_costs_usd": 283416,
+              "likely_questioned_costs_usd": null,
+              "questioned_costs_note": "Exact known questioned costs of $283,416 documented by RJI International CPAs for prior-year SLFRF costs improperly included in the FY2025 SEFA (overstating FY2025 federal expenditures).",
+              "verbatim_excerpt": "Criteria: Under 2 CFR 200.510(b), the auditee must prepare a Schedule of Expenditures of Federal\nAwards (SEFA) for the period covered by the consolidated financial statements, and the determination of\nwhen a Federal award is expended is based on when the activity related to the Federal award occurs under\n2 CFR 200.502. In addition, allowable costs must be allocable, adequately documented, and incurred\nduring the approved budget period under 2 CFR 200.403 and 2 CFR 200.405.\nb. Condition: During our period of performance test work over the Coronavirus State and Local Fiscal\nRecovery Funds program, we noted certain costs included in the SEFA for the year ended June 30, 2025\nwere incurred in the prior fiscal year. These specific costs were recorded to the SEFA when invoiced\nrather than when actually incurred.\nc. Effect: Federal expenditures were reported in the incorrect audit period. As a result, the SEFA for the\nyear ended June 30, 2025 was overstated and the prior-year SEFA was understated for the related\nexpenditures.\nd. Questioned Cost(s): $283,416\ne. Cause: Management indicated these specific costs were recorded to the SEFA when invoiced rather than\nwhen actually incurred.\nf. Recommendation: We recommend management implement a year-end SEFA cutoff and review process\nto ensure Federal expenditures are recorded in the fiscal year in which the related costs are incurred. The\nprocess should include a reconciliation of invoices, accruals, and supporting documentation before the\nSEFA is finalized.",
+              "corrective_action_plan_excerpt": "Finding 2025 001\nPrior-Year Coronavirus State and Local Fiscal Recovery Funds Expenditures Included in the Current-Year SEFA\nCorrective Action Plan\nThe Organization records expenses in QuickBooks using the accrual basis of accounting, with each transaction coded to its specific grant using grant/customer level designation. At the time an expense is incurred, management records accruals directly to the appropriate expense account and assigns the applicable grant class, ensuring that costs are attributed to the correct funding source.\nTo strengthen year end accuracy and prevent prior period costs from being reported in the incorrect SEFA period, management will implement a formal year end SEFA cutoff and reconciliation process. This process will include:\n•\tReviewing all grant related expenses recorded near year end to confirm they were incurred within the correct fiscal year.\n•\tRecording accrual journal entries by grant in QuickBooks for costs incurred but not yet invoiced at June 30.\n•\tReconciling accrued expenses to supporting documentation, including payroll reports, vendor statements, contracts, and service period confirmations.\n•\tReconciling total grant expenditures per the general ledger (by grant class) to amounts reported on the SEFA.\nBecause all accruals are tagged with the appropriate grant/customer in QuickBooks, this process ensures that federal expenditures are reported in the correct audit period and by individual grant, in compliance with Uniform Guidance requirements."
+            },
+            {
+              "reference_number": "2025-002",
+              "title": "Treasury Coronavirus SLFRF (ALN 21.027) — Material Weakness & $135,810 Known Questioned Costs for Shifting FY2025 Expenditures Into Subsequent-Year SEFA",
+              "aln": "21.027",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": true,
+              "known_questioned_costs_usd": 135810,
+              "likely_questioned_costs_usd": null,
+              "questioned_costs_note": "Exact known questioned costs of $135,810 (strictly non-overlapping with Finding 2025-001's $283,416) for FY2025 SLFRF expenditures improperly recorded in the subsequent year's SEFA when invoiced rather than incurred.",
+              "verbatim_excerpt": "Criteria: Under 2 CFR 200.510(b), the auditee must prepare a SEFA for the period covered by the\nfinancial statements, and the determination of when a Federal award is expended is based on when the\nactivity related to the Federal award occurs under 2 CFR 200.502. In addition, allowable costs must be\nallocable, adequately documented, and incurred during the approved budget period under 2 CFR 200.403\nand 2 CFR 200.405.\ni. Condition: During our period of performance test work over the Coronavirus State and Local Fiscal\nRecovery Funds program, we noted certain costs incurred during the year ended June 30, 2025 were\nrecorded in the subsequent year’s SEFA. These specific costs were recorded to the SEFA when invoiced\nrather than when actually incurred.\nj. Effect: Federal expenditures were reported in the incorrect audit period. As a result, the SEFA for the\nyear ended June 30, 2025 was understated and the subsequent-year SEFA may be overstated for the\nrelated expenditures.\nk. Questioned Cost(s): $135,810\nl. Cause: Management indicated these specific costs were recorded to the SEFA when invoiced rather than\nwhen actually incurred.\nm. Recommendation: We recommend management implement a year-end SEFA cutoff and review process\nto ensure Federal expenditures are recorded in the fiscal year in which the related costs are incurred. The\nprocess should include a reconciliation of invoices, accruals, and supporting documentation before the\nSEFA is finalized.",
+              "corrective_action_plan_excerpt": "Finding 2025 002\nCurrent-Year Coronavirus State and Local Fiscal Recovery Funds Expenditures Recorded in the Subsequent-Year SEFA\nCorrective Action Plan\nManagement will continue to record grant expenditures based on when costs are incurred, not when invoices are received, using accrual accounting within QuickBooks. All accrual entries are already booked by grant, using the Organization’s grant specific class structure, which allows expenditures to be tracked and reported accurately on a per grant basis.\nTo address this finding, management will enhance consistency and oversight by implementing the following controls:\n•\tA standardized year end grant accrual checklist identifying all grants with activity near fiscal year end.\n•\tA required reconciliation of accrued expenses by grant class to ensure that all current year costs are reflected in the appropriate SEFA period.\n•\tVerification that subsequent year invoices tied to prior year services are matched to existing accruals rather than recorded as current year expenses.\n•\tReview and approval of the final SEFA by the Controller, with documentation supporting the timing and allocation of expenses.\nThese procedures, combined with the existing grant level coding in QuickBooks, ensure that expenditures are properly classified by grant and by fiscal year, allowing the Organization to meet federal reporting requirements and avoid misstated SEFA amounts in future periods."
+            },
+            {
+              "reference_number": "2025-003",
+              "title": "Treasury Coronavirus SLFRF (ALN 21.027) — Material Weakness for Complete Absence of Review & Approval Controls Over Nonfinancial Reports Submitted to City of Anaheim",
+              "aln": "21.027",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": null,
+              "questioned_costs_note": "Material weakness with $0 questioned costs: no formal internal controls existed to review and approve nonfinancial SLFRF program reports prior to submission to the City of Anaheim.",
+              "verbatim_excerpt": "Criteria: Under 2 CFR 200.303, recipients must establish, document, and maintain effective internal\ncontrol over Federal awards and evaluate and monitor compliance with applicable statutes, regulations,\nand award terms. In addition, 2 CFR 200.329 requires recipients to monitor activities under Federal\nawards and submit performance reports as required by the award. Treasury’s SLFRF guidance also states\nthat recipients generally must submit required reports and implement effective internal controls over\nSLFRF compliance.\np. Condition: We noted no review and approval controls were in place for nonfinancial reports submitted\nto the City of Anaheim.\nq. Effect: Required nonfinancial reports may be submitted untimely or with incomplete or inaccurate\ninformation, which increases the risk of noncompliance with reporting requirements.\nr. Questioned Cost(s): None.\ns. Cause: Management indicated the Organization did not have formal internal controls in place to review\nand approve nonfinancial reports prior to submission.\nt. Recommendation: We recommend management implement documented review and approval controls\nover all required nonfinancial reports, including preparation checklists, supervisory sign-off, retention of\nevidence of review, and submission tracking to help ensure reports are timely, accurate, and complete.",
+              "corrective_action_plan_excerpt": "Finding 2025 003\nLack of Review and Approval Controls Over Nonfinancial (Program) Reports\nCorrective Action Plan\nManagement will implement a documented review and approval system for all nonfinancial reports submitted to granting agencies, including programmatic and performance reports.\nThe new process will include the following components:\n1.\tPreparation and Initial Review\no\tProgram staff will prepare nonfinancial reports using source data from internal program tracking systems (Paychex Flex and QuickBooks).\no\tReports will reference applicable grant agreements and performance requirements.\n2.\tCross Referencing and Financial Tie Out\no\tManagement will incorporate a cross referencing step that compares program reports to: \n\tGrant expenditures recorded in QuickBooks by grant class,\n\tPayroll and participant records, and\no\tThis cross check ensures consistency between financial activity and reported program outcomes.\n3.\tFormal Approval\no\tCompleted reports will be routed to the Controller (or other designated reviewer) for review.\no\tThe reviewer will verify completeness, accuracy, consistency with financial records, and compliance with grant requirements.\no\tWritten or electronic evidence of review and approval will be retained with the reporting package.\n4.\tSubmission Tracking\no\tManagement will maintain a centralized submission log identifying due dates, submission dates, and approver sign offs to monitor timeliness and compliance.\nBy linking program reporting to grant specific financial data in QuickBooks and requiring documented approval, this system strengthens internal control over compliance and ensures that all nonfinancial reports are accurate, complete, timely, and consistent with per grant financial reporting requirements."
+            }
+          ]
+        }
+      ],
+      "follow_up_audit_status": "No FY2026 Single Audit yet filed as of 2026-12-26 (FY2025 accepted 2026-03-31). First Single Audit on GSA FAC for this UEI.",
+      "financial_metrics_non_additive": {
+        "fy2025_federal_expenditures_expended_usd": 2194044.0,
+        "non_overlapping_known_questioned_costs_usd": 419226,
+        "finding_2025_001_known_qc_usd": 283416,
+        "finding_2025_002_known_qc_usd": 135810,
+        "likely_questioned_costs_usd": null,
+        "max_potential_questioned_costs_usd": 419226,
+        "qc_share_of_annual_sefa_pct": 19.11,
+        "strict_non_additive_note": "Findings 2025-001 ($283,416 prior-year costs booked in FY25) and 2025-002 ($135,810 FY25 costs shifted to FY26) involve two disjoint sets of cutoff errors totaling $419,226 in non-overlapping known questioned costs. FY2025 SEFA ($2,194,044), known questioned costs ($419,226), and USASpending DOL ETA direct prime award ($500,000 pre-audit) are strictly separated and never summed."
+      },
+      "usaspending_verification": {
+        "uei_queried": "SYUWJWBCZKU3",
+        "query_date": "2026-12-26",
+        "cutoff_fac_accepted_date": "2026-03-31",
+        "pre_audit_prime_awards_count": 1,
+        "pre_audit_prime_awards_total_usd": 500000.0,
+        "post_audit_prime_awards_count": 0,
+        "post_audit_prime_awards_total_usd": 0,
+        "top_pre_audit_awards": [
+          {
+            "award_id": "24A60CP000180",
+            "start_date": "2024-02-01",
+            "end_date": "2026-01-31",
+            "award_amount_usd": 500000.0,
+            "awarding_sub_agency": "Employment and Training Administration",
+            "description": "SEE NOTICE OF AWARD, ATTACHMENT 1 -  TERMS AND CONDITIONS, ATTACHMENT D, STATEMENT OF WORK, ABSTRACT"
+          }
+        ],
+        "top_post_audit_awards": [],
+        "strict_non_additive_note": "1 direct prime federal award on USASpending.gov ($500,000.00 from U.S. Department of Labor Employment and Training Administration, Award ID 24A60CP000180, Start Date 2024-02-01, pre-audit relative to 2026-03-31 FAC acceptance; $0 post-audit). The audited SLFRF funds (ALN 21.027) were passed through local government (including City of Anaheim)."
+      },
+      "novelty_proof": {
+        "search_date": "2026-12-26",
+        "queries_executed": [
+          "\"Taller San Jose\" OR \"Hope Builders\" \"283,416\" OR \"2025-001\" OR \"questioned cost\" SLFRF audit",
+          "\"Taller San Jose\" OR \"Hope Builders\" \"single audit\" 2025 OR 2026"
+        ],
+        "prior_press_coverage_found": false,
+        "notes": "Live Google Web Search returned zero news articles or investigative reports — only an automated Philanthropy.org Form 990 profile. ZERO press coverage exists of the March 31, 2026 FY2025 Single Audit (2025-06-GSAFAC-0000414263), its $419,226 in SLFRF questioned costs, or its three Material Weaknesses."
+      }
+    },
+    {
+      "id": "fac-w20-bakersfield-american-indian-health-224k-ihs-estimated-costs-qualified-gaap",
+      "rank": 5,
+      "auditee_name": "Bakersfield American Indian Health Project",
+      "fac_legal_name": "BAKERSFIELD AMERICAN INDIAN HEALTH PROJECT",
+      "auditee_city": "BAKERSFIELD",
+      "auditee_state": "CA",
+      "entity_type": "non-profit (Urban Indian Health / Tribal Health Organization)",
+      "uei": "KTV2FNPR2BR7",
+      "ein": "455281837",
+      "headline": "Bakersfield American Indian Health Project (FY2024 Single Audit, Accepted Sept 2026): 3-Year Audit Escalation to Qualified GAAP Opinion, Modified Major Program Opinion & $224,506 Known Questioned Costs for Booking Estimated IHS Costs Before Incurred — After Receiving $2.97M New IHS Contract",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — Qualified Financial Statement (GAAP) Opinion, Modified Major Program Opinion, Material Weakness, $224,506 Exact Known Questioned Costs (6.85% of Annual SEFA), and 3 Consecutive Years of Severe Federal Audit Findings (FY2022–FY2024)",
+      "auditor_firm": "Price, Paige, & Company CPA",
+      "fac_reports": [
+        {
+          "report_id": "2024-12-GSAFAC-0000427799",
+          "audit_year": 2024,
+          "fy_end_date": "2024-12-31",
+          "fac_accepted_date": "2026-09-01",
+          "federal_expenditures_expended_usd": 3277672.0,
+          "gaap_results": "qualified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "Price, Paige, & Company CPA",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-12-GSAFAC-0000427799",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000427799",
+          "key_findings": [
+            {
+              "reference_number": "2024-005",
+              "title": "Indian Health Service Behavioral Health Programs (ALN 93.654) — Material Weakness, Modified Opinion & $224,506 Known Questioned Costs for Recording Estimated Costs Before Incurred Without Support, Missing Procurement Policies & Unreconciled/Late Federal Reports",
+              "aln": "93.654",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "known_questioned_costs_usd": 224506,
+              "likely_questioned_costs_usd": null,
+              "questioned_costs_note": "Exact known questioned costs of $224,506 documented by Price, Paige, & Company CPA. BAIHP booked $224,506 of estimated project costs onto the FY2024 SEFA before costs were incurred, never reconciled them to actual costs, lacked an audit trail, had no written federal procurement policies, and filed late federal reports that could not be traced to accounting records. Submitted 11 months past the standard 9-month Single Audit deadline (accepted Sept 1, 2026 for FY ended Dec 31, 2024).",
+              "verbatim_excerpt": "Program: Indian Health Service Behavioral Health Programs\nAssistance Listing No.: 93.654\nFederal Agency: U.S. Department of Health and Human Services, Indian Health Service\nPass-Through Agency: N/A\nFederal Award Year: FY23-24\nCompliance Requirement: Activities Allowed or Unallowed; Allowable Costs/Cost Principles; Procurement and Suspension\nand Debarment; and Reporting.\nQuestioned Cost: $224,506\nRepeat Finding: No\nCondition: BAIHP recorded $224,506 of estimated project costs as federal expenditures before the related costs were\nincurred and without sufficient documentation supporting the nature, amount, timing, allowability, and allocation of the\ncosts. The estimated amounts were included in the SEFA for the year ended December 31, 2024. BAIHP did not reconcile\nthese estimated amounts to actual costs subsequently incurred and could not provide a complete audit trail between the\namounts recorded, underlying source documentation, and amounts reported on the SEFA.\nBAIHP also had not established written procurement policies incorporating the applicable federal procurement\nrequirements. Documentation was not retained to demonstrate that purchases were procured in accordance with\napplicable federal requirements and BAIHP’s established purchasing procedures.\nIn addition, financial reports submitted to the federal agency included amounts that could not be traced to or reconciled\nwith the accounting records and supporting documentation. Required financial reports were submitted after the\ndeadlines established by the federal award.\nCriteria: Federal awards may only be used for costs that are allowable, allocable, reasonable, necessary, and adequately\ndocumented in accordance with applicable federal cost principles and the terms and conditions of the federal award.\nRecords supporting expenditures charged to a federal award should be sufficient to demonstrate the nature, amount, and\ntiming of the costs and permit the costs to be traced to the underlying accounting records.\nNon-Federal entities must establish and maintain effective internal controls over federal awards and must maintain and\nuse documented procurement procedures that comply with applicable federal requirements. Procurement transactions\nmust be conducted in a manner consistent with applicable federal procurement standards and an entity's established\nprocedures.Recipients are also required to submit complete, accurate, and timely financial reports in accordance with applicable\nfederal requirements and the terms and conditions of the federal award. Reported amounts should be supported by\nunderlying accounting records and other appropriate documentation.\nCause: BAIHP did not have adequate controls over the recording, review, and reporting of federal award expenditures.\nSpecifically, procedures were not in place to ensure that expenditures were recorded based on actual costs incurred and\nsupported by appropriate documentation before being charged to the federal award.\nAdditionally, BAIHP had not established procurement policies and procedures that incorporated applicable federal\nprocurement requirements and did not maintain sufficient documentation to demonstrate compliance with its internal\npurchasing procedures. BAIHP also lacked adequate procedures for reconciling amounts reported to the federal agency to\nunderlying accounting records and for ensuring required reports were submitted by the applicable deadlines.Effect: BAIHP reported federal expenditures before the related costs were incurred and could not demonstrate that\ncertain expenditures were allowable, allocable, adequately supported, and incurred within the applicable period of\nperformance. BAIHP also could not demonstrate compliance with applicable procurement requirements for certain\npurchases. Certain financial reports could not be reconciled to the accounting records and supporting documentation, and\nrequired reports were not submitted by the established deadlines.\nThese conditions resulted in material noncompliance with the affected compliance requirements and were the basis for\nthe adverse opinion on compliance for the Indian Health Service Behavioral Health Programs.\nKnown questioned costs of $224,506 were identified under Activities Allowed or Unallowed and Allowable Costs/Cost\nPrinciples. Because BAIHP did not maintain sufficient documentation for the remaining affected expenditures, additional\nquestioned costs may exist, but their amount could not be determined.\nRecommendation: Management should strengthen its internal controls over federal award expenditures from the initial\npurchasing and recording of costs through the reporting of those costs to the federal agency.\nManagement should discontinue the practice of recording estimated expenditures to federal awards and record\nexpenditures only when allowable costs have been incurred and can be adequately supported. Supporting documentation\nshould demonstrate the nature, amount, purpose, and timing of each expenditure and should be maintained in a manner\nthat allows the expenditure to be readily traced to the general ledger and underlying source documentation.\nManagement should establish and implement written policies and procedures that are consistent with applicable federal\nprocurement requirements and clearly define the procurement methods, approval requirements, documentation, and\nmonitoring procedures applicable to federally funded purchases. Management should also retain sufficient\ndocumentation to demonstrate compliance with both federal procurement requirements and internally established\npurchasing procedures.\nManagement should also establish procedures requiring federal financial reports to be reconciled to the underlying\naccounting records and supporting documentation before submission. Such procedures should include documented\nsupervisory review to verify the accuracy and completeness of reported amounts and to ensure reports are submitted by\nthe deadlines established by the federal award or grant agreement.\nQuestioned Costs: Known questioned costs of $224,506 were identified under Activities Allowed or Unallowed and\nAllowable Costs/Cost Principles. Additional questioned costs may exist; however, their amount could not be determined\nbecause sufficient supporting documentation was not available.\nManagement's Response: See Corrective Action Plan.",
+              "corrective_action_plan_excerpt": "Finding 2024-005 – Unsupported Expenditures Charged to Federal Award and Related Compliance Requirements\n \n• Implement Uniform Guidance-compliant grant management procedures.\n• Record only actual, supported costs.\n• Update procurement policies.\n• Maintain complete procurement files for federally funded purchases.\n• Provide training for program managers, finance personnel, procurement staff, and executive leadership on updated policies and procedures.\n• Reconcile all federal reports to underlying accounting records.\n• Ensure timely grant reporting.\n• Conduct ongoing compliance monitoring."
+            }
+          ]
+        },
+        {
+          "report_id": "2023-12-GSAFAC-0000369124",
+          "audit_year": 2023,
+          "fy_end_date": "2023-12-31",
+          "fac_accepted_date": "2025-05-14",
+          "federal_expenditures_expended_usd": 3333469.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "Price Paige & Company",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2023-12-GSAFAC-0000369124",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2023-12-GSAFAC-0000369124",
+          "key_findings": []
+        }
+      ],
+      "follow_up_audit_status": "UNRESOLVED / ESCALATING 3-YEAR FAILURE: FY2022 (2022-12-GSAFAC-0000037701, accepted 2024-05-06) had 3 Material Weaknesses; FY2023 (2023-12-GSAFAC-0000369124, accepted 2025-05-14) escalated to 4 Modified Opinions + 4 Material Weaknesses; FY2024 (2024-12-GSAFAC-0000427799, accepted 2026-09-01) escalated further to a Qualified GAAP Opinion + Modified Major Program Opinion + $224,506 exact known questioned costs. No FY2025 audit yet filed.",
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 3277672.0,
+        "non_overlapping_known_questioned_costs_usd": 224506,
+        "likely_questioned_costs_usd": null,
+        "max_potential_questioned_costs_usd": 224506,
+        "qc_share_of_annual_sefa_pct": 6.85,
+        "ihs_contract_obligated_after_fy2023_modified_audit_usd": 2971030,
+        "strict_non_additive_note": "FY2024 SEFA ($3,277,672), known questioned costs ($224,506), and USASpending IHS prime awards ($17,620,784.43 pre-FY24-audit, including $2,971,030 on contract 75H70325C00015 obligated 2025-08-27 — 3.5 months AFTER the FY2023 audit with 4 Modified Opinions was accepted on 2025-05-14) are distinct typed metrics and are never summed."
+      },
+      "usaspending_verification": {
+        "uei_queried": "KTV2FNPR2BR7",
+        "query_date": "2026-12-26",
+        "cutoff_fac_accepted_date": "2026-09-01",
+        "pre_audit_prime_awards_count": 6,
+        "pre_audit_prime_awards_total_usd": 17620784.43,
+        "post_audit_prime_awards_count": 0,
+        "post_audit_prime_awards_total_usd": 0,
+        "top_pre_audit_awards": [
+          {
+            "award_id": "75H70320C00012",
+            "start_date": "2020-08-26",
+            "end_date": "2025-08-31",
+            "award_amount_usd": 9356351.0,
+            "awarding_sub_agency": "Indian Health Service",
+            "description": "O ENSURE THE AVAILABILITY OF THE SERVICES AND PROCEDURES STATED HEREIN, WITHIN THE WITHIN THE CITY OF BAKERSFIELD, ARVIN, OILDALE, AND LAMONT, AND MAY INCLUDE AI/AN IN OUTLYING COM"
+          },
+          {
+            "award_id": "HHSI235201700008C",
+            "start_date": "2017-08-29",
+            "end_date": "2022-08-31",
+            "award_amount_usd": 2981570.43,
+            "awarding_sub_agency": "Indian Health Service",
+            "description": "IGF::OT::IGF  PUBLIC HEALTH CASE MANAGEMENT FOR ELIGIBLE AMERICAN INDIANS AND ALASKAN NATIVES RESIDING IN THE BAKERSFIELD SERVICE AREA."
+          },
+          {
+            "award_id": "75H70325C00015",
+            "start_date": "2025-08-27",
+            "end_date": "2027-08-31",
+            "award_amount_usd": 2971030.0,
+            "awarding_sub_agency": "Indian Health Service",
+            "description": "BAKERSFIELD AMERICAN INDIAN HEALTH PROJECT"
+          },
+          {
+            "award_id": "H1D1IHS0903",
+            "start_date": "2016-04-01",
+            "end_date": "2016-03-31",
+            "award_amount_usd": 1461833.0,
+            "awarding_sub_agency": "Indian Health Service",
+            "description": "BAIHP PROVIDES SDPI SERVICES TO THE AI/AN'S RESIDING IN BAKERSFIELD, ARVIN, LAMONT AND OILDALE. BAIHP ALSO PROVIDES SERVICES TO AI/AN'S RESIDING IN O"
+          },
+          {
+            "award_id": "BH16IHS0115",
+            "start_date": "2016-09-29",
+            "end_date": "2021-09-29",
+            "award_amount_usd": 500000.0,
+            "awarding_sub_agency": "Indian Health Service",
+            "description": "MSPI GEN-I"
+          }
+        ],
+        "top_post_audit_awards": [],
+        "strict_non_additive_note": "6 direct Indian Health Service prime awards totaling $17,620,784.43 (2016-2025), all obligated prior to the 2026-09-01 FY2024 FAC acceptance date ($0 post-FY24-audit). Critically, IHS obligated a new $2,971,030.00 prime contract (75H70325C00015, Start Date 2025-08-27) three and a half months AFTER BAIHP's FY2023 Single Audit (4 Modified Opinions, 4 Material Weaknesses) was accepted on 2025-05-14, and while BAIHP's FY2024 Single Audit was still delinquent."
+      },
+      "novelty_proof": {
+        "search_date": "2026-12-26",
+        "queries_executed": [
+          "\"Bakersfield American Indian Health Project\" \"224,506\" OR \"2024-005\" OR \"questioned cost\" audit",
+          "\"Bakersfield American Indian Health Project\" \"single audit\" OR \"qualified opinion\" OR \"Indian Health Service\" audit 2024 OR 2025 OR 2026"
+        ],
+        "prior_press_coverage_found": false,
+        "notes": "Live Google Web Search returned only an automated Philanthropy.org 990 summary stub mentioning '1 finding'. ZERO news articles or investigative reports have covered BAIHP's September 1, 2026 Qualified GAAP Opinion, $224,506 in IHS estimated-cost questioned costs, or 3-year audit deterioration."
+      }
+    },
+    {
+      "id": "fac-w20-central-california-irrigation-district-usbr-sole-source-3-mod-opinions-126m-sefa",
+      "rank": 6,
+      "auditee_name": "Central California Irrigation District",
+      "fac_legal_name": "Central California Irrigation District",
+      "auditee_city": "Los Banos",
+      "auditee_state": "CA",
+      "entity_type": "local (water & irrigation special district)",
+      "uei": "CXJNCZKDTLF7",
+      "ein": "946019216",
+      "headline": "Central California Irrigation District (FY2024 Single Audit, Accepted July 2025): 3 Modified Opinions & 3 Material Weaknesses on U.S. Bureau of Reclamation Grants — Missing Written Grantor Approval for Sole-Source Water Engineering Contracts & $1.26M Federal Grant Omitted from SEFA",
+      "taxonomy_id": "procurement_violations",
+      "severity": "HIGH — 3 Modified Major Program Opinions & 3 Material Weaknesses on Federal Water Infrastructure Grants (ALN 15.555 & 15.074), Unverified Sole-Source A&E Procurements, Missing Mandatory Federal Contract Clauses, and $1.29M in Total SEFA Reporting Errors ($1,262,928 Omitted + $30,335 Unapproved Amendment Booked)",
+      "auditor_firm": "Richardson & Company, LLP",
+      "fac_reports": [
+        {
+          "report_id": "2024-12-GSAFAC-0000376210",
+          "audit_year": 2024,
+          "fy_end_date": "2024-12-31",
+          "fac_accepted_date": "2025-07-28",
+          "federal_expenditures_expended_usd": 2717331.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": true,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "Richardson & Company, LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-12-GSAFAC-0000376210",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000376210",
+          "key_findings": [
+            {
+              "reference_number": "2024-003",
+              "title": "USBR San Joaquin River Restoration (ALN 15.555) & Small Surface Water/Groundwater Storage (ALN 15.074) — Material Weakness & 3 Modified Opinions for Missing Competitive Bidding Records, Missing Written Grantor Sole-Source Approvals & Omitted Federal Appendix II Contract Clauses",
+              "aln": "15.555, 15.074",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": null,
+              "questioned_costs_note": "No formal dollar questioned costs were asserted, but Richardson & Company, LLP issued 3 Modified Opinions and 3 Material Weaknesses across USBR awards because CCID could not produce evidence of adequate price competition, solicitation advertisement, or written USBR approval for sole-source A&E design contracts on the Mendota Pool Fish Screen & Control Structure Project and Poso Canal Bridge Replacement Project, nor proof that mandatory 2 CFR 200 Appendix II federal clauses (Davis-Bacon, Byrd Anti-Lobbying, Debarment, EEO) were included in contracts.",
+              "verbatim_excerpt": "Finding 2024-003 – Material Weakness\nAward No.: Assistance List No. 15.555 and No. 15.074\nFederal Grantor: U.S. Department of the Interior, Bureau of Reclamation. AL No. 15.074 Passed-through\nthe Del Puerto Water District.\nCompliance Requirement: Procurement, Suspension and Debarment.                                                                                       Condition: The following conditions were noted during the single audit:\nThe District was not able to provide evidence that procurements for the Mendota Pool Fish\nScreen and Control Structure Project and Poso Canal Bridge Replacement Project design\ncontractors under AL 15.555 met the requirements for adequate price competition and was\nunable to provide documentation confirming the sole-source solicitations met the\nrequirements of Uniform Guidance. Specifically the District was unable to provide evidence\nit received enough statements of qualification to have adequate price competition or complied\nwith one or more provisions of Section 200.210(c) that allows a sole source agreement to\noccur. It would appear the District would need evidence that the grantor approved the sole\nsource procurement, but was not able to provide documentation of approvals of sole source\nprocurements by the grantors. The District also was unable to provide documentation of the\nadvertisement of the solicitation of requests for qualifications for the Fish Screen and Control\nStructure Project.\nThe District was not able to provide adequate documentation that the Mendota Pool Fish\nScreen and Control Structure Project contract under AL 15.555 and Orestimba Creek\nRecharge and Recovery Expansion Project contract under AL 15.074 complied with Section\n200.327 and appendix II to this part requiring federal contract provisions to be included in the\napproved contract. This resulted in the District not having evidence that the contractor\ncertified it was in compliance with all required federal provisions.\nCriteria: Uniform Guidance states the following:\nSection 200.318(i) states that “The non-Federal entity must maintain records sufficient to\ndetail the history of procurement. These records will include, but are not necessarily limited\nto, the following: Rationale for the method of procurement, selection of contract type,\ncontractors selection or rejection, and the basis for the contract price.”\nSection 300.320(c) states “There are specific circumstances in which the recipient or\nsubrecipient may use a noncompetitive procurement method. The noncompetitive\nprocurement method may only be used if one of the following circumstances applies: (1) The\naggregate amount of the procurement transaction does not exceed the micro-purchase\nthreshold (see paragraph (a)(1) of this section); (2) The procurement transaction can only be\nfulfilled by a single source; (3) The public exigency or emergency for the requirement will\nnot permit a delay resulting from providing public notice of a competitive solicitation; (4)\nThe recipient or subrecipient requests in writing to use a noncompetitive procurement\nmethod, and the Federal agency or pass-through entity provides written approval; or (5) After\nsoliciting several sources, competition is determined inadequate.\nThe provisions of the Brooks Act (49 United State Code, Section 1104) require local agencies\nto award federally funded engineering and design related contracts, otherwise know as A&E\ncontracts, on the basis of fair and open competitive negotiations, demonstrated competence,\nand professional qualifications (23 Code of Federal Regulations (CFR), Part 172) at a fair and\nreasonable price (48 CFR 31.201-3). Both federal regulation and California state law\n(Government Code 4525-4529 et a) require selection of A&E consultant services on the basis\nof demonstrated competence and professional qualifications. Procurement by noncompetitive\nproposals may be used only when the award of a contract is infeasible under small purchase\nprocedures, sealed bids or competitive proposals, as cited above.                                                                                                                  Section 200.327 states “The non-federal entity’s contracts must contain the applicable\nprovisions described in appendix II to this part.” Appendix II contains requirements to\ninclude in federally funded contracts termination for cause and convenience provisions, Equal\nEmployment Opportunity provisions, Davis-Bacon Act provisions, Contract Work Hours and\nSafety Standards Act provisions, Clean Air Act provisions, debarment and suspension\nprovisions, Byrd Anti-Lobbying Amendment provisions, and other provisions, as applicable.\nCause: The current staff was not able to find procurement documentation prepared before they were\nhired.\nEffect: The District was unable to provide evidence that it was in compliance with the requirement to\nmaintain documentation indicating the procurement was in compliance with Uniform Guidance\nSections 200.318 to 200.327 and appendix II to this part.\nContext: The original procurement for the consulting firm for the Mendota Pool Fish Screens and\nControl Structure project was performed in September 2018 and awarded in late October 2018. This\nprocurement precedes the current staff. Staff indicated the grantor approved the Mendota Pool Fish\nScreen and Control Structure Project sole source procurement and the Board Resolution approving\nthe agreement indicated the grantor approved the sole source procurement, but staff was not able to\nprovide proof of written approval by the grantor.\nRecommendation: We recommend management implement additional controls over the\nprocurement process that ensures each procurement complies with Uniform Guidance Section\n200.318 to 200.326, including training of staff working on procurements of the documentation\nretention and other requirements under the Uniform Guidance. We further recommend the District\nestablish a procurement folder on its server with subfolder for each individual procurement where\ndocumentation of each procurement is maintained, including advertising of the procurement, requests\nfor proposals/qualifications with language that satisfies Uniform Guidance requirements, proposals\nreceived, executed contracts, certifications of compliance with federal contracting provisions by the\ncontractor if not part of the proposal or executed contracts, documented quantitative and qualitative\nanalysis indicating why the recommended bid was selected for approval, management report to board\nrecommending which bid should be approved, board resolution approving the winning bid and for\ncontracts under $250,000 a memo or form documenting bids received and reason for selecting the bid,\nincluding reasons for not selecting the lowest bid if applicable. If a sole source procurement method is\nused, documentation showing the sole source procurement is allowable under criteria listed in Section\n300.320(c) should be retained.\nViews of Responsible Officials and Planned Corrective Actions: Management’s response and\nplanned corrective action is included in the Corrective Action Plan included at the end of the report.",
+              "corrective_action_plan_excerpt": "Finding 2024-003 – Material Weakness \nAward No.: AL No. 15.555 and AL No. 15.074\n\nFederal Grantor:  U.S.  Department of the Interior, Bureau of Reclamation. AL No. 15.074 Passed-through the Del Puerto Water District.\nCompliance Requirement: Procurement, Suspension and Debarment.\nCondition: The following conditions were noted during the single audit:\n•\tThe District was not able to provide evidence that procurements for the Mendota Pool Fish Screen and Control Structure Project and Poso Canal Bridge Replacement Project design contractors under AL 15.555 met the requirements for adequate price competition and was unable to provide documentation confirming the sole-source solicitations met the requirements of Uniform Guidance. Specifically the District was unable to provide evidence it received enough statements of qualification to have adequate price competition or complied with one or more provisions of Section 200.210(c) that allows a sole source agreement to occur.  It would appear the District would need evidence that the grantor approved the sole source procurement, but was not able to provide documentation of approvals of sole source procurements by the grantors. The District also was unable to provide documentation of the advertisement of the solicitation of requests for qualifications for the Fish Screen and Control Structure Project. \n•\tThe District was not able to provide adequate documentation that the Mendota Pool Fish Screen and Control Structure Project contract under AL 15.555 and Orestimba Creek Recharge and Recovery Expansion Project contract under AL 15.074 complied with Section 200.327 and appendix II to this part requiring federal contract provisions to be included in the approved contract.  This resulted in the District not having evidence that the contractor certified it was in compliance with all required federal provisions.  \nCriteria: Uniform Guidance states the following:\n•\tSection 200.318(i) states that “The non-Federal entity must maintain records sufficient to detail the history of procurement. These records will include, but are not necessarily limited to, the following: Rationale for the method of procurement, selection of contract type, contractors selection or rejection, and the basis for the contract price.”\n•\tSection 300.320(c) states “There are specific circumstances in which the recipient or subrecipient may use a noncompetitive procurement method.  The noncompetitive procurement method may only be used if one of the following circumstances applies: (1) The aggregate amount of the procurement transaction does not exceed the micro-purchase threshold (see paragraph (a)(1) of this section); (2) The procurement transaction can only be fulfilled by a single source;  (3) The public exigency or emergency for the requirement will not permit a delay resulting from providing public notice of a competitive solicitation; (4) The recipient or subrecipient requests in writing to use a noncompetitive procurement method, and the Federal agency or pass-through entity provides written approval; or (5) After soliciting several sources, competition is determined inadequate.\n•\tThe provisions of the Brooks Act (49 United State Code, Section 1104) require local agencies to award federally funded engineering and design related contracts, otherwise know as A&E contracts, on the basis of fair and open competitive negotiations, demonstrated competence, and professional qualifications (23 Code of Federal Regulations (CFR), Part 172) at a fair and reasonable price (48 CFR 31.201-3). Both federal regulation and California state law (Government Code 4525-4529 et a) require selection of A&E consultant services on the basis of demonstrated competence and professional qualifications. Procurement by noncompetitive proposals may be used only when the award of a contract is infeasible under small purchase procedures, sealed bids or competitive proposals, as cited above. \n•\tSection 200.327 states “The non-federal entity’s contracts must contain the applicable provisions described in appendix II to this part.” Appendix II contains requirements to include in federally funded contracts termination for cause and convenience provisions, Equal Employment Opportunity provisions, Davis-Bacon Act provisions, Contract Work Hours and Safety Standards Act provisions, Clean Air Act provisions, debarment and suspension provisions, Byrd Anti-Lobbying Amendment provisions, and other provisions, as applicable.\nCause: The current staff was not able to find procurement documentation prepared before they were hired.\nEffect: The District was unable to provide evidence that it was in compliance with the requirement to maintain documentation indicating the procurement was in compliance with Uniform Guidance Sections 200.318 to 200.327 and appendix II to this part.  \nContext: The original procurement for the consulting firm for the Mendota Pool Fish Screens and Control Structure project was performed in September 2018 and awarded in late October 2018. This procurement precedes the current staff.  Staff indicated the grantor approved the Mendota Pool Fish Screen and Control Structure Project sole source procurement and the Board Resolution approving the agreement indicated the grantor approved the sole source procurement, but staff was not able to provide proof of written approval by the grantor.  \nRecommendation: We recommend management implement additional controls over the procurement process that ensures each procurement complies with Uniform Guidance Section 200.318 to 200.326, including training of staff working on procurements of the documentation retention and other requirements under the Uniform Guidance.  We further recommend the District establish a procurement folder on its server with subfolder for each individual procurement where documentation of each procurement is maintained, including advertising of the procurement, requests for proposals/qualifications with language that satisfies Uniform Guidance requirements, proposals received, executed contracts, certifications of compliance with federal contracting provisions by the contractor if not part of the proposal or executed contracts, documented quantitative and qualitative analysis indicating why the recommended bid was selected for approval, management report to board recommending which bid should be approved, board resolution approving the winning bid and for contracts under $250,000 a memo or form documenting bids received and reason for selecting the bid, including reasons for not selecting the lowest bid if applicable. If a sole source procurement method is used, documentation showing the sole source procurement is allowable under criteria listed in Section 300.320(c) should be retained.  \nViews of Responsible Officials and Planned Corrective Actions:  Management will keep procurement folders on each procurement in the future that includes the confirmation in the recommendation and will consult with Reclamation on whether a contract amendment is necessary to document the federal contract.\nEstimated Completion Date of Corrective Action:  Future procurement projects"
+            },
+            {
+              "reference_number": "2024-002",
+              "title": "SEFA Reporting Deficiency — $30,335 of Unapproved USBR Grant Amendment Costs Claimed on SEFA & $1,262,928 of Authorized Orestimba Creek Recharge Funding Omitted from Initial SEFA",
+              "aln": "15.555, 15.074",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": null,
+              "questioned_costs_note": "SEFA had to be revised during the audit for multiple grants: $30,335 in unapproved amendment estimates had to be removed (Poso Canal Bridge Replacement, ALN 15.555) while $1,262,928 in authorized federal funding (Orestimba Creek Recharge & Recovery Expansion, ALN 15.074/15.704) had been omitted because the Finance Department was not informed of grant amendments.",
+              "verbatim_excerpt": "Finding 2024-002 – Significant Deficiency \nAward No.:  Assistance List No. 15.555 and No. 15.074\n\nFederal Grantor:  U.S. Department of the Interior, Bureau of Reclamation, AL No. 15.074 Passed- Through the Del Puerto Water District\nCompliance Requirement:  Other compliance requirements.\nCondition:  The Schedule of Expenditures of Federal Awards (SEFA) was not complete, and expenditures reported on the SEFA were revised during the single audit.\nCriteria:  2 CFR Part 200, Subpart F (Uniform Guidance) Section 200.502 states, “The auditee should prepare a Schedule of Expenditures of Federal Awards for the period covered by the auditee’s financial statements.” Internal controls over preparation of the SEFA should be in place to ensure accrual basis expenses incurred under each federal program are properly reported as expenses on the SEFA and are properly reported as revenue in the financial statements prior to the start of the single audit.\nCause:  SEFA was not fully reconciled and finalized until after the single audit began.\nEffect: Expenses were omitted from the SEFA that should have been included and other expenses were included on the SEFA that were not eligible. The SEFA had to be revised for multiple grants over the course of the audit.  This delayed the audit testing and major program determination process and could have resulted in the wrong programs being tested as major programs and the single audit not complying with the Uniform Guidance.\nContext:  The District’s Finance Department was not informed of grant amendments that changed the amount of federal funding available. The expenses reported on the SEFA were revised during the single audit as follows.\n•\tAL No. 15.555 San Joaquin River Restoration Program Poso Canal Bridge Replacement: The District estimated additional reimbursable costs of $30,335 existed for the Poso Canal Bridge Replacement grant under a potential new $990,000 grant amendment that was to be signed by the USBR in 2025. The amendment was not approved for the Poso Canal Bridge Replacement but the District included the additional reimbursable expenses on the SEFA.  The expenses on the SEFA had to be reduced to reflect the eligible federal grant maximum reimbursable expenses under the approved grant agreement at year-end.\n•\tAL No. 15.704 Small Surface Water and Groundwater Storage Projects Orestimba Creek Recharge and Recovery Expansion: An additional grant amendment was identified during the single audit that authorized an additional $1,262,928 of federal funding. The District had eligible expenses during the period of performance to fully claim the additional funding, but did not include the expenses on the SEFA. \nRecommendation:  We recommend additional review procedures be implemented to ensure the SEFA is complete and accurate when the single audit begins, which includes working with program managers to identify each grant awarded, obtain current executed grant agreements and amendments, reconciling all expenses incurred under each federal awards down to the invoice, payroll check and lowest level of any other costs claimed, cutting-off each expense at year-end and claiming the reconciled qualifying expenses within 45 days after quarter end.  At year-end, programs should be reviewed for cost adjustments, extensions, and other changes that should be reflected on the SEFA when reconciling expenses for the SEFA. Separate general ledger program codes should be used for each grant on the SEFA that summarizes expenses down to the individual invoice level that should be provided to the auditor for the single audit.  If overclaimed amounts are identified, the grantor and/or pass-through agency should be contacted to determine whether to return the funds or apply the overclaimed amounts to future claims.\nViews of Responsible Officials and Planned Corrective Actions: Management’s response and planned corrective action is included in the Corrective Action Plan included at the end of the report.",
+              "corrective_action_plan_excerpt": "Finding 2024-002 – Significant Deficiency \nAward No.: Assistance List (AL) No. 15.555 and No. 15.704\n\nFederal Grantor: U.S. Department of the Interior, Bureau of Reclamation. AL No. 15.074 Passed-through the Del Puerto Water District\nCompliance Requirement: Other compliance requirements.\nCondition: The Schedule of Expenditures of Federal Awards (SEFA) was not complete, and expenditures reported on the SEFA were revised during the single audit.\nCriteria2 CFR Part 200, Subpart F (Uniform Guidance) Section 200.502 states, “The auditee should prepare a Schedule of Expenditures of Federal Awards for the period covered by the auditee’s financial statements.” Internal controls over preparation of the SEFA should be in place to ensure accrual basis expenses incurred under each federal program are properly reported as expenses on the SEFA and are properly reported as revenue in the financial statements prior to the start of the single audit.\nCause:  SEFA was not fully reconciled and finalized until after the single audit began.\nEffect: Expenses were omitted from the SEFA that should have been included and other expenses were included on the SEFA that were not eligible. The SEFA had to be revised for multiple grants over the course of the audit.  This delayed the audit testing and major program determination process and could have resulted in the wrong programs being tested as major programs and the single audit not complying with the Uniform Guidance.\nContext:  The District’s Finance Department was not informed of grant amendments that changed the amount of federal funding available. The expenses reported on the SEFA were revised during the single audit as follows.\n•\tAL No. 15.555 San Joaquin River Restoration Program Poso Canal Bridge Replacement: The District estimated additional reimbursable costs of $30,335 existed for the Poso Canal Bridge Replacement grant under a potential new $990,000 grant amendment that was to be signed by the USBR in 2025. The amendment was not approved for the Poso Canal Bridge Replacement but the District included the additional reimbursable expenses on the SEFA.  The expenses on the SEFA had to be reduced to reflect the eligible federal grant maximum reimbursable expenses under the approved grant agreement at year-end.\n•\tAL No. 15.704 Small Surface Water and Groundwater Storage Projects Orestimba Creek Recharge and Recovery Expansion: An additional grant amendment was identified during the single audit that authorized an additional $1,262,928 of federal funding. The District had eligible expenses during the period of performance to fully claim the additional funding, but did not include the expenses on the SEFA. \nRecommendation:  We recommend additional review procedures be implemented to ensure the SEFA is complete and accurate when the single audit begins, which includes working with program managers to identify each grant awarded, obtain current executed grant agreements and amendments, reconciling all expenses incurred under each federal awards down to the invoice, payroll check and lowest level of any other costs claimed, cutting-off each expense at year-end and claiming the reconciled qualifying expenses within 45 days after quarter end.  At year-end, programs should be reviewed for cost adjustments, extensions, and other changes that should be reflected on the SEFA when reconciling expenses for the SEFA. Separate general ledger program codes should be used for each grant on the SEFA that summarizes expenses down to the individual invoice level that should be provided to the auditor for the single audit.  If overclaimed amounts are identified, the grantor and/or pass-through agency should be contacted to determine whether to return the funds or apply the overclaimed amounts to future claims.\nViews of Responsible Officials and Planned Corrective Actions:  Prepare a summary of grant expenses to reconcile to claims with performance periods included.  Staff has prepared an expense summary for Orestimba Creek Recharge and Recovery project and will be updated moving forward.  A similar file will be created for each grant received.\nEstimated Completion Date of Corrective Action:  File started for Orestimba Creek."
+            }
+          ]
+        }
+      ],
+      "follow_up_audit_status": "No FY2025 Single Audit yet filed on FAC as of 2026-12-26 (FY2024 accepted 2025-07-28). Prior FY2022 Single Audit (2022-12-CENSUS-0000202593) had 0 findings.",
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 2717331.0,
+        "non_overlapping_known_questioned_costs_usd": 0,
+        "likely_questioned_costs_usd": null,
+        "sefa_omitted_authorized_grant_amendment_usd": 1262928,
+        "sefa_unapproved_amendment_costs_removed_usd": 30335,
+        "strict_non_additive_note": "FY2024 SEFA ($2,717,331), omitted SEFA amendment ($1,262,928), removed unapproved SEFA costs ($30,335), and USASpending direct Bureau of Reclamation prime awards ($4,915,523.89 pre-audit) are strictly separated and never summed."
+      },
+      "usaspending_verification": {
+        "uei_queried": "CXJNCZKDTLF7",
+        "query_date": "2026-12-26",
+        "cutoff_fac_accepted_date": "2025-07-28",
+        "pre_audit_prime_awards_count": 5,
+        "pre_audit_prime_awards_total_usd": 4915523.89,
+        "post_audit_prime_awards_count": 0,
+        "post_audit_prime_awards_total_usd": 0,
+        "top_pre_audit_awards": [
+          {
+            "award_id": "R13AC20501",
+            "start_date": "1998-06-12",
+            "end_date": "2023-02-28",
+            "award_amount_usd": 4319833.14,
+            "awarding_sub_agency": "Bureau of Reclamation",
+            "description": "CONVEYANCE OF CENTRAL VALLEY PROJECT WATER TO PROVIDE A YEAR-ROUND WATER SUPPLY TO SPECIFIED WILDLIFE REFUGES WITHIN THE SAN JOAQUIN BASIN"
+          },
+          {
+            "award_id": "R15AP00167",
+            "start_date": "2015-09-23",
+            "end_date": "2019-12-31",
+            "award_amount_usd": 552720.03,
+            "awarding_sub_agency": "Bureau of Reclamation",
+            "description": "ORESTIMBA CREEK GROUNDWATER RECHARGE AND BANKING PROJECT"
+          },
+          {
+            "award_id": "R14AC00095",
+            "start_date": "2014-09-19",
+            "end_date": "2020-09-30",
+            "award_amount_usd": 42970.72,
+            "awarding_sub_agency": "Bureau of Reclamation",
+            "description": "SAN JOAQUIN RIVER RESTORATION PROGRAM SEEPAGE PROJECTS"
+          },
+          {
+            "award_id": "R15AP00104",
+            "start_date": "2015-09-18",
+            "end_date": "2019-06-30",
+            "award_amount_usd": 0.0,
+            "awarding_sub_agency": "Bureau of Reclamation",
+            "description": "MOLASSES DITCH LINING PROJECT"
+          },
+          {
+            "award_id": "R12AP20030",
+            "start_date": "2012-09-24",
+            "end_date": "2017-09-30",
+            "award_amount_usd": 0.0,
+            "awarding_sub_agency": "Bureau of Reclamation",
+            "description": "EAST DITCH RESERVOIR AND POSO CANAL RESERVOIR PROJECT"
+          }
+        ],
+        "top_post_audit_awards": [],
+        "strict_non_additive_note": "5 direct Bureau of Reclamation prime awards totaling $4,915,523.89 (all pre-audit relative to 2025-07-28 FAC acceptance; $0 post-audit), including R15AP00167 ($552,720.03, Orestimba Creek Groundwater Recharge and Banking Project) and R13AC20501 ($4,319,833.14, CVP water conveyance). Additional ALN 15.074 funding was passed through Del Puerto Water District."
+      },
+      "novelty_proof": {
+        "search_date": "2026-12-26",
+        "queries_executed": [
+          "\"Central California Irrigation District\" \"2024-003\" OR \"Mendota Pool\" \"sole source\" audit OR \"1,262,928\"",
+          "\"Central California Irrigation District\" \"single audit\" OR \"Bureau of Reclamation\" audit 2024 OR 2025 OR 2026"
+        ],
+        "prior_press_coverage_found": false,
+        "notes": "Live Google Web Search returned zero press articles, water-newsletter items, or watchdog reports covering Central California Irrigation District's July 28, 2025 FY2024 Single Audit (2024-12-GSAFAC-0000376210), its 3 Modified Opinions, or its unverified sole-source USBR engineering procurements."
+      }
+    }
+  ]
+}

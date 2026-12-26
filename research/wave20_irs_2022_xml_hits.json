@@ -1,0 +1,692 @@
+{
+  "metadata": {
+    "hunter": "irs-2022-xml-miner-20",
+    "wave": 20,
+    "date": "2026-12-26",
+    "track": "Wave 20 Hunter 2 — Untouched 2022 IRS TEOS Form 990 XML Bulk Miner (Sworn Asset Diversions, Defaulted Insider Loans & Extreme Insider Self-Dealing)",
+    "corpus_scanned": "Untouched 2022 IRS TEOS Form 990 XML bulk archive 2022_TEOS_XML_02A.zip (222,974 XML returns scanned; 1,049 California-domiciled 501(c)(3) Form 990s with GovernmentGrantsAmt >= $500,000; note: sibling archive 2022_TEOS_XML_01A.zip returned HTTP 403 from Akamai CDN on GET requests and was not bypassed) with zero EIN overlap against src/data/audit-dataset.json, Wave 16, Wave 17, Wave 18, Wave 19, and all prior research/*.json files (518 unique existing EINs excluded).",
+    "rejected_candidates": [
+      "SafeQuest Solano Inc (94-2853669, Fairfield): rejected because although MaterialDiversionOrMisuseInd=true was checked on TY 2020 return 202223319349300602_public.xml, Schedule O contained no Line 5 diversion narrative (apparent checkbox artifact).",
+      "Sutter Bay Hospitals (94-0562680), Pasadena Hospital Association (95-1644036), USC Arcadia Hospital (95-1643336), Cottage Health / large hospital split-dollar insurance loans: deprioritized because government grants represented <0.5% of massive hospital revenue and split-dollar executive insurance loans are standard hospital benefits rather than high-taxpayer-dependence anomalies."
+    ],
+    "summary": "Programmatic bulk mining of untouched 2022 IRS TEOS Form 990 XML archive 2022_TEOS_XML_02A.zip (222,974 XML filings; 1,049 CA 501(c)(3)s with GovernmentGrantsAmt >= $500,000) surfaced 6 provable, 100% raw-XML-verified, previously unreported California taxpayer-funded nonprofit discoveries (all verified zero_prior_press_coverage: true via live Google searches and zero EIN overlap against 518 existing EINs): (1) Inner City Law Center's sworn Part VI Line 5 MaterialDiversionOrMisuseInd=1 disclosure of $413,447 in fraudulent spear-phishing payments ($281,444 insured recovery; $132,003 net unrecovered loss) at a 79.9%-government-funded LA legal aid nonprofit ($13.76M GovGrants; $918K direct VA); (2) Bayberry Inc.'s sworn Schedule L Part II defaulted $55,329 ($22,884 balance due) 'Unauthorized advance' to Former CEO Cris Hangman with DefaultInd=true and BoardOrCommitteeApprovalInd=false ($1.07M GovGrants); (3) Homestead Schools Inc.'s double insider hit—$1,085,000 (19.3% of revenue) paid to two Pres/CEO-related publishers plus a separate $520,425 board-unapproved loan to President/CEO Vijay Fadia with only 1 of 3 independent voting board members ($1.97M direct U.S. Dept. of Education HEERF grants); (4) Harmony Health Medical Clinic's $1,543,800 (16.9% of revenue) real-estate purchase and lease paid to CEO Rachel Farrell's Farrell Social Enterprise ($5.81M direct HHS/HRSA grants); (5) California Deer Association's $1,008,396 (37.6% of total revenue) paid to employee-owned Patriot Restoration Systems at a 51.5%-government-funded conservation group ($517K direct USDA/DOI grants) that later sued Patriot Restoration Systems and its own project managers in E.D. Cal. (2:2026cv01186); and (6) New Horizon Foster Care Agency Inc.'s $165,000 unwritten loan (WrittenAgreementInd=false) to CEO/CFO Terrell Lowery—equal to 250.2% of net assets ($65,957)—at a 100.0%-government-funded ($872,653/$872,653) West Sacramento foster care agency.",
+    "non_additive_policy": "Strictly non-additive: never sums unlike measures across filings or categories (GovernmentGrantsAmt, CYTotalRevenueAmt, gross diverted amounts, insurance recoveries, defaulted loan balances, non-defaulted insider loans, and Schedule L Part IV business transactions are reported strictly separately as single-filing primary-record figures). Neutral, defamation-safe prose quoting each organization's own sworn IRS Form 990 / Schedule O / Schedule L disclosures verbatim and clearly distinguishing lawful disclosed Schedule L transactions from sworn Part VI Line 5 asset diversions or defaulted unauthorized advances."
+  },
+  "discoveries": [
+    {
+      "id": "w20-irs-01",
+      "category": "primary_material_diversion",
+      "ein": "95-3697572",
+      "org_name": "Inner City Law Center",
+      "city": "Los Angeles",
+      "state": "CA",
+      "domain": "Housing & Homelessness",
+      "taxonomy_id": "verified_fraud",
+      "tax_yr": "2021",
+      "tax_period_begin": "2021-01-01",
+      "tax_period_end": "2021-12-31",
+      "return_ts": "2022-11-14T11:41:18-06:00",
+      "irs_provenance": {
+        "object_id": "202213189349306946",
+        "xml_filename": "202213189349306946_public.xml",
+        "zip_filename": "2022_TEOS_XML_02A.zip",
+        "zip_member": "Cycles_202242_202252/202213189349306946_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2022/2022_TEOS_XML_02A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/953697572"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 13755983,
+        "CYTotalRevenueAmt": 17206542,
+        "CYTotalExpensesAmt": 16151448,
+        "NetAssetsOrFundBalancesEOYAmt": 12411046,
+        "MaterialDiversionOrMisuseInd": "1",
+        "VotingMembersGoverningBodyCnt": 35,
+        "VotingMembersIndependentCnt": 35
+      },
+      "headline_metric_usd": 413447,
+      "headline_metric_basis": "Sworn TY 2021 Form 990 Part VI Line 5 (MaterialDiversionOrMisuseInd=1) and verbatim Schedule O disclosure of $413,447 in fraudulent spear-phishing payments to entities impersonating subcontractors discovered February 9, 2021 ($281,444 recovered via insurance settlements in 2021; $132,003 net unrecovered loss) at a 79.9%-government-funded Los Angeles homelessness and housing legal aid nonprofit ($13,755,983 GovernmentGrantsAmt out of $17,206,542 total revenue; $918,179.06 in direct VA grants on USASpending.gov). Strictly single-filing gross diverted amount (does not add GovernmentGrantsAmt or insurance recovery).",
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Section A, line 5",
+          "text": "On February 9, 2021, ICLC learned that it had been targeted by a very sophisticated spear-phishing scheme, resulting in fraudulent payments totaling $413,447 to entities impersonating ICLC subcontractors. In the year ending December 31, 2021, ICLC recovered insurance settlements totaling $281,444 related to the fraudulent spear-phishing payments."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 3,
+        "total_award_amount_sampled_usd": 918179.06,
+        "awarding_agencies": [
+          "Department of Veterans Affairs"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 91624229,
+            "Award ID": "CA-572-LSV-921-26",
+            "Recipient Name": "INNER CITY LAW CENTER",
+            "Award Amount": 500000.0,
+            "Awarding Agency": "Department of Veterans Affairs",
+            "Start Date": "2025-10-01",
+            "End Date": "2027-09-30",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 561,
+            "agency_slug": "department-of-veterans-affairs",
+            "generated_internal_id": "ASST_NON_CA-572-LSV-921-26_036"
+          },
+          {
+            "internal_id": 91624228,
+            "Award ID": "CA-572-LSV-430-24",
+            "Recipient Name": "INNER CITY LAW CENTER",
+            "Award Amount": 298094.25,
+            "Awarding Agency": "Department of Veterans Affairs",
+            "Start Date": null,
+            "End Date": "2025-09-30",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 561,
+            "agency_slug": "department-of-veterans-affairs",
+            "generated_internal_id": "ASST_NON_CA-572-LSV-430-24_036"
+          },
+          {
+            "internal_id": 91624227,
+            "Award ID": "CA-572-LSV-247-22",
+            "Recipient Name": "INNER CITY LAW CENTER",
+            "Award Amount": 120084.81,
+            "Awarding Agency": "Department of Veterans Affairs",
+            "Start Date": null,
+            "End Date": null,
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 561,
+            "agency_slug": "department-of-veterans-affairs",
+            "generated_internal_id": "ASST_NON_CA-572-LSV-247-22_036"
+          }
+        ]
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Inner City Law Center\" \"spear-phishing\" OR \"phishing\" OR \"413,447\" OR \"281,444\" OR \"diversion\" OR \"fraudulent payments\"",
+          "\"Inner City Law Center\" phishing OR embezzlement OR fraud OR \"413,447\""
+        ],
+        "finding": "Zero local or national news coverage found reporting Inner City Law Center's February 2021 $413,447 spear-phishing payment diversion or $132,003 net unrecovered loss disclosed in its TY 2021 Form 990 Part VI Line 5 and Schedule O."
+      },
+      "defamation_safety_note": "Quotes the organization's own sworn TY 2021 Form 990 Part VI Line 5 and Schedule O disclosure verbatim, explicitly noting that ICLC reported being targeted by an external spear-phishing scheme impersonating subcontractors and recovered $281,444 through insurance in 2021; makes no allegation of insider wrongdoing."
+    },
+    {
+      "id": "w20-irs-02",
+      "category": "defaulted_insider_loan",
+      "ein": "94-2780251",
+      "org_name": "BAYBERRY INC",
+      "city": "NAPA",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2021",
+      "tax_period_begin": "2021-01-01",
+      "tax_period_end": "2021-12-31",
+      "return_ts": "2022-11-14T16:38:11-08:00",
+      "irs_provenance": {
+        "object_id": "202233189349318798",
+        "xml_filename": "202233189349318798_public.xml",
+        "zip_filename": "2022_TEOS_XML_02A.zip",
+        "zip_member": "Cycles_202242_202252/202233189349318798_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2022/2022_TEOS_XML_02A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/942780251"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1072696,
+        "CYTotalRevenueAmt": 8538782,
+        "CYTotalExpensesAmt": 7532638,
+        "NetAssetsOrFundBalancesEOYAmt": 1922531,
+        "MaterialDiversionOrMisuseInd": "false",
+        "VotingMembersGoverningBodyCnt": 7,
+        "VotingMembersIndependentCnt": 7,
+        "ScheduleL_PartII_DefaultedLoans": [
+          {
+            "person": "CRIS HANGMAN",
+            "relationship": "FORMER CEO",
+            "purpose": "Unauthorized advance",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 55329,
+            "balance_due_amt": 22884,
+            "default_ind": "true",
+            "board_approval_ind": "false",
+            "written_agreement_ind": "true"
+          }
+        ]
+      },
+      "headline_metric_usd": 55329,
+      "headline_metric_basis": "Sworn TY 2021 Schedule L Part II OriginalPrincipalAmt of $55,329 (BalanceDueAmt $22,884 at year-end) for an 'Unauthorized advance' FROM Napa developmental-disabilities provider Bayberry Inc. to Former CEO Cris Hangman reported in default (DefaultInd=true) and without board approval (BoardOrCommitteeApprovalInd=false), alongside $1,072,696 in TY 2021 GovernmentGrantsAmt (out of $8,538,782 total revenue). Strictly single-filing original principal of the defaulted unauthorized insider advance.",
+      "verbatim_schedule_l": [
+        {
+          "person": "CRIS HANGMAN",
+          "relationship": "FORMER CEO",
+          "purpose": "Unauthorized advance",
+          "loan_to_org": null,
+          "loan_from_org": "X",
+          "original_principal_amt": 55329,
+          "balance_due_amt": 22884,
+          "default_ind": "true",
+          "board_approval_ind": "false",
+          "written_agreement_ind": "true"
+        }
+      ],
+      "usaspending_verification": {
+        "verified": false,
+        "award_count_2018_2026": 0,
+        "total_award_amount_sampled_usd": 0.0,
+        "note": "USASpending.gov shows 0 direct federal prime awards; the sworn $1,072,696 TY 2021 GovernmentGrantsAmt (12.6% of $8,538,782 total revenue) reflects California state/Regional Center developmental-disabilities and local public funding."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Bayberry\" Napa \"Cris Hangman\" OR \"Hangman\" OR \"unauthorized advance\" OR \"55,329\" OR \"22,884\" OR embezzlement OR loan",
+          "\"Bayberry Inc\" Napa \"Cris Hangman\" OR \"unauthorized advance\" OR default OR fraud"
+        ],
+        "finding": "Zero local (Napa County / North Bay) or national news articles found covering Bayberry Inc.'s sworn Schedule L Part II disclosure of a defaulted $55,329 ($22,884 balance due) unauthorized advance to Former CEO Cris Hangman without board approval."
+      },
+      "defamation_safety_note": "Reports verbatim TY 2021 IRS Form 990 Schedule L Part II fields (PersonNm='CRIS HANGMAN', RelationshipWithOrgTxt='FORMER CEO', LoanPurposeTxt='Unauthorized advance', LoanFromOrganizationInd='X', OriginalPrincipalAmt=55329, BalanceDueAmt=22884, DefaultInd='true', BoardOrCommitteeApprovalInd='false', WrittenAgreementInd='true') without alleging criminal charges or misconduct beyond the sworn filing."
+    },
+    {
+      "id": "w20-irs-03",
+      "category": "extreme_insider_loan_and_business_transactions",
+      "ein": "33-0499514",
+      "org_name": "HOMESTEAD SCHOOLS INC",
+      "city": "TORRANCE",
+      "state": "CA",
+      "domain": "Education & Workforce",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2021",
+      "tax_period_begin": "2021-01-01",
+      "tax_period_end": "2021-12-31",
+      "return_ts": "2022-11-07T12:46:17-08:00",
+      "irs_provenance": {
+        "object_id": "202243119349302634",
+        "xml_filename": "202243119349302634_public.xml",
+        "zip_filename": "2022_TEOS_XML_02A.zip",
+        "zip_member": "Cycles_202242_202252/202243119349302634_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2022/2022_TEOS_XML_02A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/330499514"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 964895,
+        "CYTotalRevenueAmt": 5635224,
+        "CYTotalExpensesAmt": 3371472,
+        "NetAssetsOrFundBalancesEOYAmt": 11461104,
+        "MaterialDiversionOrMisuseInd": "false",
+        "VotingMembersGoverningBodyCnt": 3,
+        "VotingMembersIndependentCnt": 1,
+        "ScheduleL_PartII_Loans": [
+          {
+            "person": "Vijay Fadia",
+            "relationship": "Pres/CEO",
+            "purpose": "Related Party",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 0,
+            "balance_due_amt": 520425,
+            "default_ind": "false",
+            "board_approval_ind": "false",
+            "written_agreement_ind": "true"
+          }
+        ],
+        "ScheduleL_PartIV_TotalTransactionAmt": 1085000,
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "person_or_entity": "Homestead Publishing",
+            "relationship": "Pres/CEO",
+            "transaction_amt": 588760,
+            "description": "Purchased Services",
+            "sharing_of_revenues_ind": "false"
+          },
+          {
+            "person_or_entity": "Times Publishing Inc",
+            "relationship": "Pres/CEO",
+            "transaction_amt": 496240,
+            "description": "Purchased Services",
+            "sharing_of_revenues_ind": "false"
+          }
+        ]
+      },
+      "headline_metric_usd": 1085000,
+      "headline_metric_basis": "Combined $1,085,000 in single-year TY 2021 Schedule L Part IV payments (19.3% of $5,635,224 total revenue) to two President/CEO-related publishing firms (Homestead Publishing $588,760; Times Publishing Inc $496,240), reported alongside a separate $520,425 Schedule L Part II loan FROM the nonprofit school to President/CEO Vijay Fadia with BoardOrCommitteeApprovalInd=false, only 1 of 3 independent voting board members, $964,895 in TY 2021 GovernmentGrantsAmt, and $1,972,801 in direct U.S. Department of Education HEERF grants on USASpending.gov. Strictly single-filing Schedule L Part IV sum (does not add the $520,425 loan or grants).",
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 2,
+        "total_award_amount_sampled_usd": 1972801.0,
+        "awarding_agencies": [
+          "Department of Education"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 101827556,
+            "Award ID": "P425F204247",
+            "Recipient Name": "HOMESTEAD SCHOOLS, INC.",
+            "Award Amount": 1134138.0,
+            "Awarding Agency": "Department of Education",
+            "Start Date": "2020-07-02",
+            "End Date": "2022-01-27",
+            "Award Type": "FORMULA GRANT (A)",
+            "awarding_agency_id": 1068,
+            "agency_slug": "department-of-education",
+            "generated_internal_id": "ASST_NON_P425F204247_091"
+          },
+          {
+            "internal_id": 101820608,
+            "Award ID": "P425E202145",
+            "Recipient Name": "HOMESTEAD SCHOOLS, INC.",
+            "Award Amount": 838663.0,
+            "Awarding Agency": "Department of Education",
+            "Start Date": "2020-04-24",
+            "End Date": "2022-02-04",
+            "Award Type": "FORMULA GRANT (A)",
+            "awarding_agency_id": 1068,
+            "agency_slug": "department-of-education",
+            "generated_internal_id": "ASST_NON_P425E202145_091"
+          }
+        ]
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Homestead Schools\" \"Vijay Fadia\" loan OR \"520,425\" OR fraud OR audit OR investigation",
+          "\"Homestead Schools\" Torrance \"Homestead Publishing\" OR \"Times Publishing\" OR \"Vijay Fadia\" conflict OR fraud"
+        ],
+        "finding": "Zero news articles or investigative reports found examining Homestead Schools Inc.'s $520,425 board-unapproved loan to President/CEO Vijay Fadia or its $1,085,000 in single-year payments to Pres/CEO-related publishers alongside $1.97M in direct U.S. Department of Education grants; only automated 990 aggregators (ProPublica, Philanthropy.org) index the raw filings."
+      },
+      "defamation_safety_note": "Reports verbatim TY 2021 Form 990 Part VI governance counts (1 of 3 independent voting members), Schedule L Part II (BalanceDueAmt=520425, LoanFromOrganizationInd='X', DefaultInd='false', BoardOrCommitteeApprovalInd='false', WrittenAgreementInd='true'), and Schedule L Part IV vendor payments alongside USASpending.gov Department of Education grant records without alleging unlawful conduct."
+    },
+    {
+      "id": "w20-irs-04",
+      "category": "extreme_insider_business_transactions",
+      "ein": "57-1195947",
+      "org_name": "Harmony Health Medical Clinic and Family Resource Center",
+      "city": "Marysville",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2021",
+      "tax_period_begin": "2021-01-01",
+      "tax_period_end": "2021-12-31",
+      "return_ts": "2022-11-08T17:37:18-08:00",
+      "irs_provenance": {
+        "object_id": "202203129349305040",
+        "xml_filename": "202203129349305040_public.xml",
+        "zip_filename": "2022_TEOS_XML_02A.zip",
+        "zip_member": "Cycles_202242_202252/202203129349305040_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2022/2022_TEOS_XML_02A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/571195947"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 2509946,
+        "CYTotalRevenueAmt": 9161724,
+        "CYTotalExpensesAmt": 6937182,
+        "NetAssetsOrFundBalancesEOYAmt": 5214438,
+        "MaterialDiversionOrMisuseInd": "false",
+        "VotingMembersGoverningBodyCnt": 12,
+        "VotingMembersIndependentCnt": 12,
+        "ScheduleL_PartII_LoansToOrg": [
+          {
+            "person": "Rachel Farrell CEO",
+            "relationship": "Officer",
+            "purpose": "Purchase of PA Corp",
+            "loan_to_org": "X",
+            "loan_from_org": null,
+            "original_principal_amt": 200000,
+            "balance_due_amt": 60000,
+            "default_ind": "false",
+            "board_approval_ind": "true",
+            "written_agreement_ind": "true"
+          }
+        ],
+        "ScheduleL_PartIV_TotalTransactionAmt": 1543800,
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "person_or_entity": "Rachel Farrell CEO",
+            "relationship": "Officer",
+            "transaction_amt": 28000,
+            "description": "Lease, Office Space",
+            "sharing_of_revenues_ind": "false"
+          },
+          {
+            "person_or_entity": "Rachel Farrell CEO",
+            "relationship": "Officer",
+            "transaction_amt": 1515800,
+            "description": "Land & Bldg Purchase",
+            "sharing_of_revenues_ind": "false"
+          }
+        ]
+      },
+      "headline_metric_usd": 1543800,
+      "headline_metric_basis": "Combined $1,543,800 in single-year TY 2021 Schedule L Part IV real-estate payments (16.9% of $9,161,724 total revenue) from the federally funded Marysville community health center ($2,509,946 TY 2021 GovernmentGrantsAmt; $5,814,821.37 across 8 direct HHS/HRSA grants on USASpending.gov) to CEO Rachel Farrell's wholly owned Farrell Social Enterprise ($1,515,800 land & building purchase in April 2021 plus $28,000 office lease), separate from a $60,000 remaining 2014 merger note payable to the CEO. Strictly single-filing Schedule L Part IV sum.",
+      "verbatim_schedule_l_supplemental": [
+        {
+          "ref": "Schedule L, Part V Supplemental Information",
+          "text": "Loan: In September 2014, Harmony Health Medical Clinic (the Clinic) merged with Harmony Health Family Resource Center and the two entities began operating as Harmony Health Medical Clinic and Family Resource Center (the Center). Rachel Farrell, owner of the management company who managed the Clinic (the Clinic was owned by Roger Hicks, MD), was hired as the Chief Executive Officer (CEO) of the Center. As a part of this merger, the Center agreed to pay the CEO $200,000 plus assume much of the minor debt borrowings (now repaid). In exchange, the Center gained the right to the various healthcare and social services previously performed by the Clinic. The balance on this note as of year end, is $60,000, with $20,000 due annually until paid in full.Business transactions: The Center leases all of their facility space from Farrell Social Enterprise (FSE), which is owned by the CEO. The Center had a lease agreement in place with FSE through 12/31/21, for which it paid FSE $28,000. Effective April, 2021, the Center purchased the leased building and adjacent properties from FSE for $1,515,800."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 8,
+        "total_award_amount_sampled_usd": 5814821.37,
+        "awarding_agencies": [
+          "Department of Health and Human Services"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 99628236,
+            "Award ID": "H80CS28980",
+            "Recipient Name": "HARMONY HEALTH MEDICAL CLINIC AND FAMILY RESOURCE CENTER",
+            "Award Amount": 3228584.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2015-08-01",
+            "End Date": "2021-05-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H80CS28980_075"
+          },
+          {
+            "internal_id": 99635162,
+            "Award ID": "H8F41264",
+            "Recipient Name": "HARMONY HEALTH MEDICAL CLINIC AND FAMILY RESOURCE CENTER",
+            "Award Amount": 1172750.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2021-04-01",
+            "End Date": "2024-03-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8F41264_075"
+          },
+          {
+            "internal_id": 99631874,
+            "Award ID": "H8D35755",
+            "Recipient Name": "HARMONY HEALTH MEDICAL CLINIC AND FAMILY RESOURCE CENTER",
+            "Award Amount": 567485.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2020-04-01",
+            "End Date": "2023-03-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8D35755_075"
+          },
+          {
+            "internal_id": 91574208,
+            "Award ID": "C8E43750",
+            "Recipient Name": "HARMONY HEALTH MEDICAL CLINIC AND FAMILY RESOURCE CENTER",
+            "Award Amount": 551612.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2021-09-15",
+            "End Date": "2024-09-14",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_C8E43750_075"
+          },
+          {
+            "internal_id": 99633542,
+            "Award ID": "H8E38314",
+            "Recipient Name": "HARMONY HEALTH MEDICAL CLINIC AND FAMILY RESOURCE CENTER",
+            "Award Amount": 168709.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2020-05-01",
+            "End Date": "2021-04-30",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8E38314_075"
+          }
+        ]
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Harmony Health Medical Clinic\" \"Rachel Farrell\" \"1,515,800\" OR \"1,543,800\" OR \"land\" OR \"building\" OR \"purchase\" OR conflict OR investigation"
+        ],
+        "finding": "Zero local (Yuba-Sutter) or national news articles found examining Harmony Health Medical Clinic's $1,515,800 clinic property purchase and $28,000 lease payments to CEO Rachel Farrell's entity Farrell Social Enterprise while receiving $5.81M in direct HHS/HRSA grants."
+      },
+      "defamation_safety_note": "Reports verbatim TY 2021 Form 990 Schedule L Part IV and Part V disclosures of related-party clinic lease and real-estate purchase transactions alongside USASpending.gov HHS/HRSA grant records without alleging unlawful self-dealing or below/above-market valuation."
+    },
+    {
+      "id": "w20-irs-05",
+      "category": "extreme_insider_business_transactions",
+      "ein": "93-1220467",
+      "org_name": "CALIFORNIA DEER ASSOCIATION",
+      "city": "REDDING",
+      "state": "CA",
+      "domain": "Natural Resources & Environment",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2020",
+      "tax_period_begin": "2020-08-01",
+      "tax_period_end": "2021-07-31",
+      "return_ts": "2022-11-16T10:56:14-07:00",
+      "irs_provenance": {
+        "object_id": "202223209349300537",
+        "xml_filename": "202223209349300537_public.xml",
+        "zip_filename": "2022_TEOS_XML_02A.zip",
+        "zip_member": "Cycles_202242_202252/202223209349300537_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2022/2022_TEOS_XML_02A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/931220467"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1379244,
+        "CYTotalRevenueAmt": 2678758,
+        "CYTotalExpensesAmt": 2771591,
+        "NetAssetsOrFundBalancesEOYAmt": 2550908,
+        "MaterialDiversionOrMisuseInd": "0",
+        "VotingMembersGoverningBodyCnt": 8,
+        "VotingMembersIndependentCnt": 8,
+        "PartVII_KeyProjectManagers": [
+          {
+            "name": "James McDougall",
+            "title": "Project Manager",
+            "comp": 100000,
+            "other_comp": 0
+          },
+          {
+            "name": "Jeffrey Barlow",
+            "title": "Project Manager",
+            "comp": 78000,
+            "other_comp": 0
+          }
+        ],
+        "ScheduleL_PartIV_TotalTransactionAmt": 1008396,
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "person_or_entity": "PATRIOT RESTORATION SYSTEMS",
+            "relationship": "EMPLOYEE OWNED",
+            "transaction_amt": 1008396,
+            "description": "HABITAT RENEWAL AND RESTORATION",
+            "sharing_of_revenues_ind": "0"
+          }
+        ]
+      },
+      "headline_metric_usd": 1008396,
+      "headline_metric_basis": "Single-year TY 2020 (FYE 2021-07-31) Schedule L Part IV payment of $1,008,396—representing 37.6% of California Deer Association's entire $2,678,758 annual revenue—to employee-owned contractor Patriot Restoration Systems for habitat renewal and restoration while 51.5% of revenue came from government grants ($1,379,244 GovernmentGrantsAmt; $517,000 across 9 direct USDA/DOI awards on USASpending.gov). Public federal court dockets (E.D. Cal. 2:2026cv01186, filed March 27, 2026) show California Deer Association later sued Patriot Restoration Systems, Inc., Patriot Restoration Ops, and Part VII project managers James Dale MacDougall and Jeffrey Jake Barlow. Strictly single-filing Schedule L Part IV payment.",
+      "corroborating_public_docket": {
+        "case_name": "California Deer Assoc. v. MacDougall et al.",
+        "court": "U.S. District Court for the Eastern District of California",
+        "docket_number": "2:2026cv01186",
+        "filed_date": "2026-03-27",
+        "docket_url": "https://dockets.justia.com/docket/california/caedce/2:2026cv01186/485821",
+        "note": "Public PACER/Justia contract-case docket naming Patriot Restoration Systems, Inc., Patriot Restoration Ops, James Dale MacDougall, and Jeffrey Jake Barlow as defendants; later voluntary dismissal noted on PacerMonitor."
+      },
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 9,
+        "total_award_amount_sampled_usd": 517000.0,
+        "awarding_agencies": [
+          "Department of Agriculture",
+          "Department of the Interior"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 100792817,
+            "Award ID": "NR209104XXXXG001",
+            "Recipient Name": "CALIFORNIA DEER ASSOCIATION",
+            "Award Amount": 297000.0,
+            "Awarding Agency": "Department of Agriculture",
+            "Start Date": "2020-09-30",
+            "End Date": "2023-05-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 95,
+            "agency_slug": "department-of-agriculture",
+            "generated_internal_id": "ASST_NON_NR209104XXXXG001_012"
+          },
+          {
+            "internal_id": 99980429,
+            "Award ID": "L19AC00330",
+            "Recipient Name": "CALIFORNIA DEER ASSOCIATION",
+            "Award Amount": 100000.0,
+            "Awarding Agency": "Department of the Interior",
+            "Start Date": "2019-10-01",
+            "End Date": "2024-09-30",
+            "Award Type": "COOPERATIVE AGREEMENT (B)",
+            "awarding_agency_id": 209,
+            "agency_slug": "department-of-the-interior",
+            "generated_internal_id": "ASST_NON_L19AC00330_014"
+          },
+          {
+            "internal_id": 98339628,
+            "Award ID": "F21AC03143",
+            "Recipient Name": "CALIFORNIA DEER ASSOCIATION",
+            "Award Amount": 25000.0,
+            "Awarding Agency": "Department of the Interior",
+            "Start Date": "2021-07-15",
+            "End Date": "2026-07-15",
+            "Award Type": "COOPERATIVE AGREEMENT (B)",
+            "awarding_agency_id": 209,
+            "agency_slug": "department-of-the-interior",
+            "generated_internal_id": "ASST_NON_F21AC03143_014"
+          },
+          {
+            "internal_id": 98339627,
+            "Award ID": "F21AC03141",
+            "Recipient Name": "CALIFORNIA DEER ASSOCIATION",
+            "Award Amount": 25000.0,
+            "Awarding Agency": "Department of the Interior",
+            "Start Date": "2021-07-15",
+            "End Date": "2026-07-14",
+            "Award Type": "COOPERATIVE AGREEMENT (B)",
+            "awarding_agency_id": 209,
+            "agency_slug": "department-of-the-interior",
+            "generated_internal_id": "ASST_NON_F21AC03141_014"
+          },
+          {
+            "internal_id": 98333163,
+            "Award ID": "F19AC00505",
+            "Recipient Name": "CALIFORNIA DEER ASSOCIATION",
+            "Award Amount": 25000.0,
+            "Awarding Agency": "Department of the Interior",
+            "Start Date": "2019-08-01",
+            "End Date": "2022-09-30",
+            "Award Type": "COOPERATIVE AGREEMENT (B)",
+            "awarding_agency_id": 209,
+            "agency_slug": "department-of-the-interior",
+            "generated_internal_id": "ASST_NON_F19AC00505_014"
+          }
+        ]
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"California Deer Association\" \"Patriot Restoration\" OR \"1,008,396\" OR conflict OR investigation OR fraud",
+          "\"California Deer Association\" \"Patriot Restoration\" news OR article OR fraud OR embezzlement OR lawsuit"
+        ],
+        "finding": "Zero news articles found reporting that 37.6% ($1,008,396) of California Deer Association's 51.5%-government-funded TY 2020 revenue went to employee-owned Patriot Restoration Systems, or covering the subsequent March 2026 federal contract lawsuit between CDA and Patriot Restoration Systems."
+      },
+      "defamation_safety_note": "Reports verbatim TY 2020 Form 990 Schedule L Part IV disclosures ('PATRIOT RESTORATION SYSTEMS', 'EMPLOYEE OWNED', $1,008,396, 'HABITAT RENEWAL AND RESTORATION') and public federal docket metadata without alleging fraud, embezzlement, or liability in the civil contract dispute."
+    },
+    {
+      "id": "w20-irs-06",
+      "category": "extreme_insider_loan",
+      "ein": "04-3686610",
+      "org_name": "NEW HORIZON FOSTER CARE AGENCY INC",
+      "city": "WEST SACRAMENTO",
+      "state": "CA",
+      "domain": "Human Services & Child Welfare",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2021",
+      "tax_period_begin": "2021-01-01",
+      "tax_period_end": "2021-12-31",
+      "return_ts": "2022-10-26T08:04:42-00:00",
+      "irs_provenance": {
+        "object_id": "202222999349302272",
+        "xml_filename": "202222999349302272_public.xml",
+        "zip_filename": "2022_TEOS_XML_02A.zip",
+        "zip_member": "Cycles_202242_202252/202222999349302272_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2022/2022_TEOS_XML_02A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/043686610"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 872653,
+        "CYTotalRevenueAmt": 872653,
+        "CYTotalExpensesAmt": 812097,
+        "NetAssetsOrFundBalancesEOYAmt": 65957,
+        "MaterialDiversionOrMisuseInd": "false",
+        "FamilyOrBusinessRlnInd": "true",
+        "VotingMembersGoverningBodyCnt": 5,
+        "VotingMembersIndependentCnt": 3,
+        "PartVII_RelatedOfficers": [
+          {
+            "name": "DENISE LOWERY",
+            "title": "BOARD MEMBER/SECTY/ADMINISTRATOR",
+            "comp": 99000,
+            "other_comp": 0
+          },
+          {
+            "name": "TERRELL LOWERY",
+            "title": "BOARD MEMBER/CEO/CFO",
+            "comp": 96200,
+            "other_comp": 0
+          }
+        ],
+        "ScheduleL_PartII_Loans": [
+          {
+            "person": "TERRELL LOWERY",
+            "relationship": "CEO",
+            "purpose": "OPERATING CAPITAL",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 165000,
+            "balance_due_amt": 165000,
+            "default_ind": "false",
+            "board_approval_ind": "true",
+            "written_agreement_ind": "false"
+          }
+        ]
+      },
+      "headline_metric_usd": 165000,
+      "headline_metric_basis": "Sworn TY 2021 Schedule L Part II BalanceDueAmt of $165,000 (OriginalPrincipalAmt $165,000) on a loan FROM 100.0%-government-funded West Sacramento foster care agency New Horizon Foster Care Agency Inc. ($872,653 GovernmentGrantsAmt out of $872,653 total revenue) to Board Member/CEO/CFO Terrell Lowery without a written agreement (WrittenAgreementInd=false)—equal to 250.2% of total year-end net assets ($65,957) and 18.9% of annual taxpayer revenue, alongside disclosed officer family ties (FamilyOrBusinessRlnInd=true; Denise Lowery and Terrell Lowery both compensated board/officers). Strictly single-filing Schedule L Part II insider loan balance.",
+      "verbatim_schedule_l": [
+        {
+          "person": "TERRELL LOWERY",
+          "relationship": "CEO",
+          "purpose": "OPERATING CAPITAL",
+          "loan_to_org": null,
+          "loan_from_org": "X",
+          "original_principal_amt": 165000,
+          "balance_due_amt": 165000,
+          "default_ind": "false",
+          "board_approval_ind": "true",
+          "written_agreement_ind": "false"
+        }
+      ],
+      "usaspending_verification": {
+        "verified": false,
+        "award_count_2018_2026": 0,
+        "total_award_amount_sampled_usd": 0.0,
+        "note": "USASpending.gov shows 0 direct federal prime awards; the sworn $872,653 TY 2021 GovernmentGrantsAmt (100.0% of $872,653 total revenue) reflects California state/county foster-care and Title IV-E pass-through public funding."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"New Horizon Foster Care\" \"Terrell Lowery\" loan OR \"165,000\" OR fraud OR audit OR investigation"
+        ],
+        "finding": "Literally zero web or news results found covering New Horizon Foster Care Agency Inc.'s $165,000 unwritten loan to CEO/CFO Terrell Lowery equal to 250.2% of net assets at a 100%-government-funded foster agency."
+      },
+      "defamation_safety_note": "Reports verbatim TY 2021 Form 990 Schedule L Part II fields (LoanFromOrganizationInd='X', OriginalPrincipalAmt=165000, BalanceDueAmt=165000, DefaultInd='false', BoardOrCommitteeApprovalInd='true', WrittenAgreementInd='false') and Part VI/VII governance disclosures without alleging unlawful self-dealing."
+    }
+  ]
+}

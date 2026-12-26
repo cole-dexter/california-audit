@@ -1,0 +1,440 @@
+{
+  "metadata": {
+    "script": "scripts/forensic_wave20_breakthroughs.py",
+    "wave": 20,
+    "as_of_date": "2026-12-26",
+    "generated_utc": "2026-12-26T13:23:55Z",
+    "aggregation_policy": "non_additive",
+    "skeptic_verdict_summary": {
+      "total_audited": 24,
+      "confirmed_unreported_breakthrough": 11,
+      "confirmed_with_caveat": 13,
+      "rejected": 0,
+      "dataset_overlaps_found": 0,
+      "oig_leie_exclusions_among_16_cms_labs": 0
+    },
+    "skeptic_caveats_enforced": [
+      "Sacramento Alpha Renovation LLC's 8 same-day July POs explicitly noted as annual 'On-Call [Trade] Services as ordered through 06/30/YYYY' blanket POs across 8 trades (statistical threshold-clustering anomaly, NEVER framed as illegal bid-splitting).",
+      "San Diego Uptown Partnership ($6.56M) explicitly notes Community Parking District pass-through budgets under Council Policy 100-18 and Form RRF-1 registration delinquency.",
+      "CA Grants Portal (AB 132) timing & conditions enforced: CVEA ($2.0M) awarded Aug. 2025 & Jan. 2026 BEFORE May 15 / Aug. 11, 2026 IRS auto-revocation; Magnolia CSFA Res. 26-26 ($2.0M) conditional on Program Agreement by Mar. 24, 2027 & bond issuance; BABY & Inter-City Services framed strictly as paperwork/scale compliance flags.",
+      "FAC caveats enforced: El Dorado Irrigation District ($484K duplicate FEMA/Cal-OES) CURED in FY2025 Single Audit (2025-12-GSAFAC-0000431036, 0 findings); Central California Irrigation District has $0 formal QC & legacy 2018 procurement.",
+      "IRS 2022 XML caveats enforced: Inner City Law Center ($413.4K) framed as external spear-phishing victimhood with $281.4K insurance recovery ($132K net), NOT insider embezzlement; Harmony Health ($1.54M) framed as lawful disclosed 12/12-independent-board facility buyout.",
+      "CMS caveats enforced: All 16 clinical labs are uncharged statistical anomalies (0 criminal charges, 0 OIG LEIE exclusions); Ameri Labpro & Apex Labs are independent unlinked Feb. 2023 cohort labs; SNF chains reflect official civil CMPs/DPNAs only."
+    ]
+  },
+  "headline_discoveries": [
+    {
+      "id": "fd-wave20-cms-lab-clusters-and-snf-cmps",
+      "module": "hidden_blindspots",
+      "kicker": "Wave 20 · Live CMS Medicare Part B Clinical Labs (16 NPIs) & SNF Chains (61 Facilities)",
+      "stat_display": "$16.61M NoHo 9-Lab Cluster · $9.31M Baseer Pair · $2.57M SNF CMPs / $795.8M Medicare",
+      "title": "CMS Clinical Lab Clusters & Repeat-CMP SNF Chains: North Hollywood 91606 9-Lab Surge ($16.61M CY24), Ahsan Baseer Dual-NPI Pair ($9.31M), High-Velocity SoCal Labs & 3 Penalized SNF Chains ($795.8M Medicare)",
+      "summary": "Live CMS Medicare Part B CY 2023–2024, NPPES v2.1, HHS OIG LEIE, and CMS Care Compare SNF mining surfaced 6 previously unreported California statistical clusters (strictly uncharged anomalies: 0 criminal charges, 0 OIG LEIE exclusions across all 16 clinical labs): (1) Nine North Hollywood ZIP 91606 labs across three buildings (12444 Victory Blvd, 6450 Bellingham Ave, 11755 Victory Blvd) surged +162.1% YoY to $16.61M CY24 — all #1 in HCPCS 87798 — with shared Authorized Official Gevorg Stepanyan across adjacent Suites D & F (Titan $2.08M, Patex $249K) and shared surname Shirinyan inside 12444 Victory Blvd; (2) Ahsan Baseer is Authorized Official for two labs enumerated 29 days apart (Nbio Lab $6.15M, L&g Laboratory $3.16M = $9.31M CY24, +436.5% YoY); (3) Three independent, unlinked SoCal labs — mid-2024 launch Bio Medical Labs ($5.63M in ~6.5 mos), Daylight RCFE Inc ($4.55M), and Diagnostic Relief ($3.37M, 79.2x YoY) — plus independent Feb. 2023 labs Ameri Labpro ($4.59M) & Apex Labs ($4.11M) hit extreme per-beneficiary billing; and (4) Three distinct repeat-CMP SNF chains — Corporate Interface Services (Chain 863, 40 CA SNFs, $1.27M CMPs, 14 DPNAs, 7 abuse icons / $475.6M CY22–24 Medicare), Pursue Health (Chain 878, $558K CMPs / $86.3M), and Pacific Healthcare Holdings (Chain 792, $746K CMPs / $233.9M) — reflect official civil quality penalties with zero prior press linking CMPs to their $795.8M Medicare SNF utilization. Strictly non-additive.",
+      "ethics_tag": "Uncharged Statistical Anomalies & Civil CMPs Only · 0 Criminal Charges · 0 OIG LEIE Exclusions",
+      "source_url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider",
+      "source_label": "CMS Medicare Part B CY23–24, NPPES v2.1, Care Compare SNF 4pq5-n9py & HHS OIG LEIE"
+    },
+    {
+      "id": "fd-wave20-irs-2022-unauthorized-loans-and-lawsuit",
+      "module": "nonprofit_990",
+      "kicker": "Wave 20 · Untouched 2022 IRS TEOS Form 990 XML Archive (222,974 Returns)",
+      "stat_display": "$1.01M CDA + E.D. Cal. Suit · $1.09M + $520K Homestead · $55K Bayberry Default",
+      "title": "2022 IRS 990 XML Scan: California Deer Assoc. $1.01M Employee-Owned Contractor & 2026 Federal Suit, Homestead Schools $1.09M/$520K Insider Ties, Bayberry Defaulted 'Unauthorized Advance' & New Horizon Unwritten Loan",
+      "summary": "Bulk-parsing untouched 2022 IRS TEOS archive 2022_TEOS_XML_02A.zip (222,974 XMLs; 1,049 CA 501(c)(3)s with GovGrants >= $500K) uncovered 6 raw-XML-verified, zero-prior-press disclosures: (1) California Deer Association (Redding, EIN 93-1220467; 51.5% gov-funded) paid $1,008,396 (37.6% of total revenue) to employee-owned Patriot Restoration Systems and later sued Patriot & its own project managers in E.D. Cal. (2:2026cv01186, Mar. 27, 2026; civil contract dispute with subsequent voluntary dismissal); (2) Homestead Schools Inc. (Torrance, EIN 33-0499514; $1.97M ED HEERF grants; 1 of 3 independent directors) paid $1,085,000 (19.3% of rev) to CEO-related publishers alongside a $520,425 board-unapproved, non-defaulted loan to Pres/CEO Vijay Fadia; (3) Bayberry Inc. (Napa, EIN 94-2780251; $1.07M gov grants) swore to a defaulted, board-unapproved $55,329 ($22,884 balance) 'Unauthorized advance' to Former CEO Cris Hangman; (4) New Horizon Foster Care (West Sacramento, EIN 04-3686610; 100%-gov-funded) reported a board-approved $165,000 unwritten CEO loan (WrittenAgreementInd=false) = 250.2% of net assets; (5) Inner City Law Center (EIN 95-3697572) disclosed external spear-phishing victimhood of $413,447 with $281,444 insurance recovery ($132,003 net; NOT insider embezzlement); and (6) Harmony Health (EIN 57-1195947) transparently disclosed a lawful $1,543,800 facility buyout/lease under a 12-of-12 independent board. Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · Raw 2022 IRS TEOS XML Verified (Victimhood & Lawful Buyouts Distinguished)",
+      "source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2022/2022_TEOS_XML_02A.zip",
+      "source_label": "IRS 2022 TEOS Form 990 XML (02A), USASpending.gov, ProPublica & E.D. Cal. Docket"
+    },
+    {
+      "id": "fd-wave20-ca-grants-portal-and-sacramento-po-cliffs",
+      "module": "payroll_it",
+      "kicker": "Wave 20 · AB 132 CA Grants Portal, Sacramento ArcGIS POs & San Diego Checkbook",
+      "stat_display": "6.58:1 & 5.07:1 Sac PO Cliffs · $6.56M Uptown CPD · $8.85M AB 132 Sanctioned Grantees",
+      "title": "Sacramento Multi-Tier PO Cliffs (6.58:1 at $100K / 5.07:1 at $50K), San Diego $6.56M Uptown Parking District & CA Grants Portal (AB 132) IRS-Revoked and OAG-Delinquent Grantees",
+      "summary": "Live mining of untapped California procurement and AB 132 grant portals (40,753 awards) surfaced 6 unreported compliance and threshold anomalies with strict skeptic caveats: (1) City of Sacramento's 23,479 POs (2022–Nov. 2026; 1,390 POs >$260K prove non-truncation) show 6.58:1 ($100K), 5.07:1 ($50K), and 2.75:1 ($25K) cliffs; Alpha Renovation LLC's 8 same-day exact-cap July POs ($950K over 3 FYs) are explicitly 'On-Call [Trade] Services as ordered through 06/30/YYYY' annual blanket POs across 8 trades (statistical clustering anomaly only, NEVER proven bid-splitting); (2) San Diego encumbered $6.56M (2022–2024) to Uptown Partnership Inc. (CT 114190, CA OAG Delinquent Dec. 2026) as Community Parking District pass-through budgets under Council Policy 100-18; and (3) Four AB 132 grantees flagged on IRS/OAG sanctions: Central Valley Empowerment Alliance ($2.00M DIR/DHCS awarded Aug. 2025 & Jan. 2026 BEFORE May 15 / Aug. 11, 2026 IRS auto-revocation, running through 2028 with 0 Form 990s), Magnolia Properties ($2.90M CSFA + conditional $2.0M Res. 26-26 requiring Program Agreement by Mar. 24, 2027 & bond issuance, OAG Delinquent), BABY ($2.08M BSCC = 36.4x prior 990 rev, OAG Delinquent), and Inter-City Services ($1.87M EDD, OAG Delinquent). Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · Live ArcGIS, San Diego Open Data, AB 132 CSVs, CA OAG & IRS",
+      "source_url": "https://data.ca.gov/@california-state-library/california-grants-portal",
+      "source_label": "CA Grants Portal (AB 132), Sacramento ArcGIS, San Diego Open Data, CA OAG & IRS"
+    },
+    {
+      "id": "fd-wave20-fac-caltrans-sanction-and-special-districts",
+      "module": "nonprofit_990",
+      "kicker": "Wave 20 · GSA FAC 2025–2026 Transit, School, Irrigation & Tribal Health Single Audits",
+      "stat_display": "$300K Caltrans Sanction (YSTA) · $553K Petaluma · $419K Hope Builders · $225K BAIHP",
+      "title": "GSA FAC Special District & School Audits: Yuba-Sutter Transit Dec. 9, 2025 Caltrans $300K Sanction, Petaluma $553K IDEA QC, Taller San Jose $419K SLFRF, Bakersfield Indian Health Qualified GAAP & Two Irrigation Districts",
+      "summary": "Scanning 6,111 California FY2024–FY2026 GSA FAC Single Audits surfaced 6 unreported school, special-district, workforce, and tribal-health findings (0 criminal allegations): (1) Yuba-Sutter Transit Authority (FY25, 2025-06-GSAFAC-0000403799) received a Dec. 9, 2025 Caltrans sanction letter halting work and demanding $300,000 repayment over sole-source AECOM/LeFlore contracts — 4 days after touting a $12.71M FTA grant (mitigating note: Caltrans FTA branch had approved while FHWA branch had jurisdiction; Board updated Chapter 12 rules May 21, 2026); (2) Petaluma City Schools drew $553,091 exact known IDEA procurement QC on one sampled contract >$250K (reclassified to state funds / SELPA Master Contract for FY25–26); (3) Taller San Jose Hope Builders drew $419,226 non-overlapping SLFRF cutoff QC ($283,416 + $135,810) across 3 Material Weaknesses; (4) El Dorado Irrigation District drew $484,041 duplicate FEMA/Cal-OES QC in FY24, subsequently CURED in FY25 (2025-12-GSAFAC-0000431036, 0 findings); (5) Central California Irrigation District logged 3 Modified Opinions & $1.26M SEFA omission ($0 formal QC; legacy 2018 procurement); and (6) Bakersfield American Indian Health Project escalated to a Qualified GAAP Opinion + $224,506 IHS QC for booking estimated costs before incurred. Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · Live GSA FAC Single Audits, Auditor PDFs & USASpending Verified",
+      "source_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000403799",
+      "source_label": "GSA Federal Audit Clearinghouse (FAC), USASpending.gov API & Agency Audit PDFs"
+    }
+  ],
+  "cms_lab_clusters_and_snf_cmps": {
+    "aggregation_policy": "non_additive",
+    "clinical_lab_npi_count": 16,
+    "snf_chain_count": 3,
+    "snf_facility_count": 61,
+    "oig_leie_exclusions_count": 0,
+    "criminal_charges_count": 0,
+    "clinical_lab_clusters": {
+      "north_hollywood_91606_three_building_cluster": {
+        "npi_count": 9,
+        "buildings": [
+          {
+            "address": "12444 Victory Blvd, North Hollywood, CA 91606",
+            "lab_count": 4,
+            "cy2024_medicare_payment_usd": 7927504.46
+          },
+          {
+            "address": "6450 Bellingham Ave, North Hollywood, CA 91606",
+            "lab_count": 3,
+            "cy2024_medicare_payment_usd": 5050824.47
+          },
+          {
+            "address": "11755 Victory Blvd, North Hollywood, CA 91606",
+            "lab_count": 2,
+            "cy2024_medicare_payment_usd": 3634074.54
+          }
+        ],
+        "cy2024_medicare_payment_usd": 16612403.47,
+        "cy2023_medicare_payment_usd": 6337229.18,
+        "yoy_growth_pct": 162.1,
+        "shared_official_and_surname_links": [
+          "Gevorg Stepanyan is Authorized Official for both Titan Labs (1699485789, Ste F, $2.08M CY24) and Patex Labs (1316551229, Ste D, $249K CY24) at 6450 Bellingham Ave.",
+          "Karen Shirinyan (Rapid Pax Labs, 1548032907, Ste 503A, $3.30M CY24) and Tsaghik Shirinyan (Sarzan Lab, 1235987132, Ste 406, $232K CY24) share a surname inside 12444 Victory Blvd."
+        ],
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      "ahsan_baseer_dual_npi_pair": {
+        "npi_count": 2,
+        "shared_authorized_official": "AHSAN BASEER",
+        "cy2024_medicare_payment_usd": 9309984.54,
+        "cy2023_medicare_payment_usd": 1735423.44,
+        "yoy_growth_pct": 436.5,
+        "providers": [
+          {
+            "npi": "1275319196",
+            "name": "Nbio Lab Inc",
+            "enum_date": "2023-09-06",
+            "cy2024_usd": 6151335.17,
+            "cy2023_usd": 1725598.1
+          },
+          {
+            "npi": "1447933312",
+            "name": "L&g Laboratory Inc",
+            "enum_date": "2023-08-08",
+            "cy2024_usd": 3158649.37,
+            "cy2023_usd": 9825.34
+          }
+        ],
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      "high_velocity_socal_lab_trio": {
+        "npi_count": 3,
+        "independent_unlinked_entities": true,
+        "cy2024_medicare_payment_usd": 13549109.1,
+        "cy2023_medicare_payment_usd": 608296.91,
+        "yoy_growth_pct": 2127.4,
+        "providers": [
+          {
+            "npi": "1750124756",
+            "name": "Bio Medical Laboratories Incorporated",
+            "enum_date": "2024-06-17",
+            "cy2024_usd": 5630888.13,
+            "cy2023_usd": 0.0
+          },
+          {
+            "npi": "1013615665",
+            "name": "Daylight Rcfe Inc",
+            "enum_date": "2023-02-22",
+            "cy2024_usd": 4545862.29,
+            "cy2023_usd": 565727.43
+          },
+          {
+            "npi": "1174284483",
+            "name": "Diagnostic Relief Inc",
+            "enum_date": "2022-01-07",
+            "cy2024_usd": 3372358.68,
+            "cy2023_usd": 42569.48
+          }
+        ],
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      "feb2023_independent_cohort_pair": {
+        "npi_count": 2,
+        "independent_unlinked_entities": true,
+        "caveat": "Ameri Labpro (Torrance, AO Karine Sargsyan) and Apex Labs (Valley Village, AO Raisa Aytayan) share no address or authorized official; grouped solely by Feb. 2023 enumeration cohort and extreme per-beneficiary HCPCS 87798 billing ($1,220 / $1,300 per beneficiary).",
+        "cy2024_medicare_payment_usd": 8691350.23,
+        "cy2023_medicare_payment_usd": 276607.98,
+        "yoy_growth_pct": 3042.1,
+        "providers": [
+          {
+            "npi": "1568169266",
+            "name": "Ameri Labpro Inc",
+            "enum_date": "2023-02-13",
+            "cy2024_usd": 4586041.79,
+            "cy2023_usd": 111267.74,
+            "per_bene_usd": 1220.34
+          },
+          {
+            "npi": "1770289456",
+            "name": "Apex Labs Inc",
+            "enum_date": "2023-02-03",
+            "cy2024_usd": 4105308.44,
+            "cy2023_usd": 165340.24,
+            "per_bene_usd": 1299.56
+          }
+        ],
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      }
+    },
+    "snf_repeat_cmp_chains": {
+      "corporate_interface_services_chain_863": {
+        "cms_chain_id": "863",
+        "california_facility_count": 40,
+        "one_star_facility_count": 9,
+        "federal_abuse_icon_count": 7,
+        "total_federal_cmp_usd": 1267153.0,
+        "total_cmp_fine_count": 42,
+        "total_dpna_count": 14,
+        "cy2022_2024_medicare_snf_payment_usd": 475584475.0,
+        "cmp_share_of_3yr_medicare_pct": 0.27,
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      "pursue_health_chain_878": {
+        "cms_chain_id": "878",
+        "california_facility_count": 6,
+        "one_star_facility_count": 3,
+        "federal_abuse_icon_count": 0,
+        "total_federal_cmp_usd": 557725.0,
+        "mean_cmp_per_facility_usd": 92954.17,
+        "total_cmp_fine_count": 10,
+        "total_dpna_count": 5,
+        "cy2022_2024_medicare_snf_payment_usd": 86303033.0,
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      "pacific_healthcare_holdings_chain_792": {
+        "cms_chain_id": "792",
+        "california_facility_count": 15,
+        "one_star_facility_count": 5,
+        "federal_abuse_icon_count": 3,
+        "total_federal_cmp_usd": 745798.0,
+        "mean_cmp_per_facility_usd": 49719.87,
+        "total_cmp_fine_count": 23,
+        "total_dpna_count": 11,
+        "cy2022_2024_medicare_snf_payment_usd": 233862857.0,
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      "administrative_penalty_caveat": "Official CMS administrative civil money penalties (CMPs) and denials of payment for new admissions (DPNAs) only — NOT allegations of criminal Medicare fraud. Pursue Health (Chain 878) and Pacific Healthcare Holdings (Chain 792) are two distinct ownership chains. Automated attorney/consumer sites mirror Care Compare CMPs, but zero prior press links these chains' CMPs to their $795.8M combined CY 2022–2024 Medicare SNF payments."
+    },
+    "ethics_disclaimer": "All 16 CMS Clinical Laboratory NPIs are strictly uncharged statistical billing anomalies with 0 criminal charges and 0 HHS OIG LEIE exclusions. All 3 SNF chains reflect official administrative civil quality penalties alongside Medicare utilization, never criminal fraud allegations."
+  },
+  "irs_2022_xml_unauthorized_loans_and_lawsuit": {
+    "aggregation_policy": "non_additive",
+    "corpus_scanned": {
+      "archive": "2022_TEOS_XML_02A.zip",
+      "total_xml_returns_scanned": 222974,
+      "ca_501c3_gov_grants_ge_500k": 1049,
+      "excluded_existing_eins": 518,
+      "verified_discoveries_count": 6
+    },
+    "discoveries": {
+      "california_deer_association": {
+        "ein": "93-1220467",
+        "tax_year": "2020 (FYE 2021-07-31)",
+        "government_grants_usd": 1379244,
+        "total_revenue_usd": 2678758,
+        "schedule_l_patriot_restoration_usd": 1008396,
+        "share_of_revenue_pct": 37.6,
+        "federal_docket": "California Deer Assoc. v. MacDougall et al., E.D. Cal. 2:2026cv01186 (filed 2026-03-27; Notice of Voluntary Dismissal)",
+        "caveat": "Civil contract dispute with subsequent Notice of Voluntary Dismissal; no allegation of criminal fraud or legal liability.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      "homestead_schools": {
+        "ein": "33-0499514",
+        "tax_year": "2021",
+        "government_grants_usd": 964895,
+        "usaspending_ed_heerf_usd": 1972801.0,
+        "schedule_l_publishers_usd": 1085000,
+        "unapproved_ceo_loan_balance_usd": 520425,
+        "independent_board_ratio": "1 of 3",
+        "caveat": "Disclosed Schedule L Part II/IV transactions; loan reported not in default (DefaultInd=false) though lacking board approval (BoardOrCommitteeApprovalInd=false).",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      "bayberry_inc": {
+        "ein": "94-2780251",
+        "tax_year": "2021",
+        "government_grants_usd": 1072696,
+        "defaulted_unauthorized_advance_principal_usd": 55329,
+        "balance_due_usd": 22884,
+        "default_ind": true,
+        "board_approval_ind": false,
+        "caveat": "Historical TY 2021 sworn Form 990 Schedule L Part II disclosure regarding Former CEO Cris Hangman; reported verbatim without alleging criminal charges.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      "new_horizon_foster_care": {
+        "ein": "04-3686610",
+        "tax_year": "2021",
+        "government_grants_usd": 872653,
+        "total_revenue_usd": 872653,
+        "net_assets_eoy_usd": 65957,
+        "unwritten_ceo_loan_usd": 165000,
+        "loan_to_net_assets_pct": 250.2,
+        "written_agreement_ind": false,
+        "board_approval_ind": true,
+        "caveat": "Disclosed non-defaulted, board-approved loan lacking a written agreement (WrittenAgreementInd=false); framed strictly on verbatim Schedule L fields.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      "inner_city_law_center": {
+        "ein": "95-3697572",
+        "tax_year": "2021",
+        "government_grants_usd": 13755983,
+        "gross_spear_phishing_loss_usd": 413447,
+        "insurance_recovery_usd": 281444,
+        "net_unrecovered_loss_usd": 132003,
+        "caveat": "External spear-phishing victimhood impersonating subcontractors (Feb. 9, 2021) — NOT insider embezzlement; 68.1% ($281,444) recovered via insurance.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      "harmony_health_medical_clinic": {
+        "ein": "57-1195947",
+        "tax_year": "2021",
+        "government_grants_usd": 2509946,
+        "usaspending_hhs_hrsa_usd": 5814821.37,
+        "schedule_l_facility_buyout_and_lease_usd": 1543800,
+        "independent_board_ratio": "12 of 12",
+        "caveat": "Lawful, transparently disclosed facility buyout ($1,515,800 purchase + $28,000 lease) under a 12-of-12 independent board; no evidence of above-market valuation or misconduct.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      }
+    }
+  },
+  "ca_grants_portal_and_sacramento_po_cliffs": {
+    "aggregation_policy": "non_additive",
+    "sacramento_multi_tier_po_cliffs": {
+      "unique_pos_2022_2026": 23479,
+      "pos_above_260k_count": 1390,
+      "truncation_artifact_ruled_out": true,
+      "ratio_100k_cliff": 6.58,
+      "ratio_50k_cliff": 5.07,
+      "ratio_25k_cliff": 2.75,
+      "alpha_renovation_24_same_day_pos_usd": 950000.0,
+      "blanket_po_caveat": "Alpha Renovation LLC's 8 same-day exact-cap POs every July ($50K/$25K/$100K) carry verbatim ITEM_DESCRIPTION strings reading 'On-Call [Trade] Services as ordered through 06/30/YYYY' across 8 distinct building trades — annual fiscal-year blanket maintenance POs. Framed strictly as a statistical threshold-clustering anomaly warranting solicitation-file review, NEVER illegal bid-splitting.",
+      "verdict": "CONFIRMED_WITH_CAVEAT"
+    },
+    "san_diego_uptown_partnership": {
+      "ein": "33-0845585",
+      "ca_oag_ct_number": "114190",
+      "po_total_2022_2024_usd": 6558548.37,
+      "po_line_items": 28,
+      "ty2024_form_990_revenue_usd": 289635,
+      "parking_district_caveat": "Uptown Partnership Inc. manages the Uptown Community Parking District (UCPD) under San Diego City Council Policy 100-18; municipal POs reflect encumbered parking-district pass-through project budgets rather than retained nonprofit operating revenue. Dec. 2026 CA OAG Delinquency reflects unfiled/incomplete Form RRF-1 registration renewals, not proof of fund misuse.",
+      "verdict": "CONFIRMED_WITH_CAVEAT"
+    },
+    "ca_grants_portal_ab132_grantees": {
+      "central_valley_empowerment_alliance": {
+        "ein": "85-0572401",
+        "dir_grant_usd": 1100000.0,
+        "dhcs_grant_usd": 900000.0,
+        "combined_active_grants_usd": 2000000.0,
+        "irs_revocation_effective": "2026-05-15",
+        "irs_revocation_posted": "2026-08-11",
+        "timing_caveat": "Both DIR (Aug. 14, 2025) and DHCS (Jan. 1, 2026) grants were awarded BEFORE the May 15, 2026 IRS auto-revocation effective date and Aug. 11, 2026 public posting date; the verified compliance gap is active multi-year grants running through 2027–2028 without active 501(c)(3) status or Form 990s.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      "magnolia_properties_management": {
+        "ein": "45-4683724",
+        "ca_oag_ct_number": "CT0249724",
+        "ab132_csfa_grants_usd": 2896237.0,
+        "csfa_res_26_26_conditional_usd": 2000000.0,
+        "conditional_caveat": "Per Sections 5–6 of CSFA Resolution No. 26-26 (Sept. 24, 2026), the $2.0M authorization is conditional on executing a Program Agreement by March 24, 2027 and bond issuance; CA OAG Delinquency reflects Registry renewal paperwork, not fund misuse.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      "brothers_against_banging_youth": {
+        "ein": "26-4019285",
+        "ca_oag_ct_number": "CT0150466",
+        "bscc_grant_usd": 2079033.0,
+        "latest_bmf_revenue_usd": 57141,
+        "grant_to_revenue_multiple": 36.4,
+        "caveat": "Both prior IRS auto-revocations (2012, 2020) were retroactively reinstated; BSCC performance period ended Dec. 31, 2025 prior to the Dec. 2026 CA OAG delinquency snapshot. Strictly a paperwork/scale compliance flag, not proof of misappropriation.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      "inter_city_services_berkeley": {
+        "ein": "94-2947930",
+        "ca_oag_ct_number": "056528",
+        "edd_grant_usd": 1874000.0,
+        "ty2025_bmf_revenue_usd": 800671,
+        "caveat": "Active IRS 501(c)(3) status and TY2025 Form 990 ($800,671 revenue); strictly a state charity registration-renewal compliance flag while holding an active EDD grant through March 2027.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      }
+    }
+  },
+  "fac_caltrans_sanction_and_special_districts": {
+    "aggregation_policy": "non_additive",
+    "audits_verified_count": 8,
+    "entities_count": 6,
+    "audits": {
+      "yuba_sutter_transit_authority": {
+        "report_id": "2025-06-GSAFAC-0000403799",
+        "uei": "GKBMSWZ6WK19",
+        "sefa_usd": 3038105.0,
+        "known_qc_and_caltrans_repayment_usd": 300000,
+        "caltrans_sanction_date": "2025-12-09",
+        "fta_grant_press_release_date": "2025-12-05",
+        "fta_obligated_between_sanction_and_fac_usd": 3355500,
+        "caveat": "Pass-through mitigating context: Caltrans's FTA branch approved the procurement while Caltrans's FHWA branch had jurisdiction and neither Caltrans nor SACOG communicated FHWA LAPM requirements; Board updated Chapter 12 procurement rules on May 21, 2026.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      "petaluma_city_schools": {
+        "report_id": "2025-06-GSAFAC-0000396250",
+        "uei": "JGGUYTBSEET1",
+        "sefa_usd": 6274567.0,
+        "known_qc_usd": 553091,
+        "qc_share_of_sefa_pct": 8.81,
+        "caveat": "Deficiency isolated to one sampled IDEA contract above $250K; management reclassified vendor contracts to state funds and used the SELPA Master Contract for FY25–26.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      "taller_san_jose_hope_builders": {
+        "report_id": "2025-06-GSAFAC-0000414263",
+        "uei": "SYUWJWBCZKU3",
+        "sefa_usd": 2194044.0,
+        "known_qc_usd": 419226,
+        "finding_2025_001_qc_usd": 283416,
+        "finding_2025_002_qc_usd": 135810,
+        "qc_share_of_sefa_pct": 19.11,
+        "caveat": "Accrual cutoff/timing accounting errors (recording SLFRF expenses when invoiced rather than incurred) plus missing City of Anaheim report review controls; not misappropriation.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      "el_dorado_irrigation_district": {
+        "fy2024_report_id": "2024-12-GSAFAC-0000387857",
+        "fy2025_cure_report_id": "2025-12-GSAFAC-0000431036",
+        "uei": "MDSQGH8NTC51",
+        "fy2024_sefa_usd": 4452943.0,
+        "fy2024_known_qc_usd": 484041,
+        "fy2025_findings_count": 0,
+        "cured_in_fy2025": true,
+        "caveat": "CURED / REMEDIATED IN FY2025: Subsequent FY2025 Single Audit (2025-12-GSAFAC-0000431036, accepted Sept. 30, 2026) reported 0 federal findings, unmodified opinion, and cleared going-concern flag.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      "central_california_irrigation_district": {
+        "report_id": "2024-12-GSAFAC-0000376210",
+        "uei": "CXJNCZKDTLF7",
+        "sefa_usd": 2717331.0,
+        "known_qc_usd": 0,
+        "sefa_omitted_amendment_usd": 1262928,
+        "sefa_unapproved_amendment_removed_usd": 30335,
+        "modified_opinions_count": 3,
+        "caveat": "$0 formal questioned costs asserted; Mendota Pool Fish Screen sole-source procurement occurred in Sept.–Oct. 2018 (legacy procurement preceding current staff) and $1,262,928 SEFA omission was authorized federal funding with eligible expenses.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      "bakersfield_american_indian_health_project": {
+        "report_id": "2024-12-GSAFAC-0000427799",
+        "uei": "KTV2FNPR2BR7",
+        "sefa_usd": 3277672.0,
+        "gaap_results": "qualified_opinion",
+        "known_qc_usd": 224506,
+        "ihs_contract_obligated_after_fy23_audit_usd": 2971030,
+        "caveat": "Official Price, Paige, & Company CPA FY2024 Single Audit findings (accepted Sept. 1, 2026); no allegation of criminal fraud.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      }
+    }
+  },
+  "methodology_and_ethics_disclaimer": "All 24 Wave 20 discoveries were independently re-verified against live CMS Part B CY23/CY24, NPPES v2.1, HHS OIG LEIE, CMS Care Compare SNF 4pq5-n9py & SNF Utilization CY22–24, raw 2022 IRS TEOS XML archive 2022_TEOS_XML_02A.zip, ProPublica API v2, Sacramento ArcGIS purchaseorder/FeatureServer/1, San Diego purchase_order_vendors_datasd.csv, CA Grants Portal AB 132 CSVs, CA OAG Registry, IRS Auto-Revocation list, and GSA FAC live summary endpoints by breakthrough-skeptic-20. Strict non-additive discipline applies across all tracks and measure types. All 12 integrated Wave 20 cases are classified strictly as improper_payments or unverified_spending (0 confirmed_fraud). All 16 CMS clinical labs have 0 criminal charges and 0 OIG LEIE exclusions."
+}
