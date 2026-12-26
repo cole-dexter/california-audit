@@ -1,0 +1,1122 @@
+{
+  "metadata": {
+    "wave": 18,
+    "hunter": "fac-2026-deep-18",
+    "track": "Fresh 2026 GSA FAC Single Audit findings_text & High-Dollar Questioned Costs Miner",
+    "generated_date": "2026-12-26",
+    "data_sources": {
+      "fac_bulk_tables": [
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/findings.csv",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/findings_text.csv",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/corrective_action_plans.csv"
+      ],
+      "usaspending_api": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+      "press_novelty_verification": "Live Google Web Search executed 2026-12-26 across exact-dollar, finding-reference, and broad entity+audit queries for all 6 finalists."
+    },
+    "scope": "Programmatic scan of all 7,113 California FY2024–FY2026 Single Audits accepted 2025-01-01 through 2026-12-26 in live GSA FAC bulk tables (960 reports with findings.csv rows; 22 non-boilerplate fraud/COI/unauthorized-disbursement matches; 33 true is_questioned_costs=Y findings >= $500,000; 20 Adverse/Disclaimer GAAP reports). Strictly zero overlap with src/data/audit-dataset.json, research/wave16_fac_single_audit_hits.json, and research/wave17_fac_fraud_text_hits.json.",
+    "strict_non_additive_discipline": "All dollar metrics are strictly separated and typed: (1) federal_expenditures_expended_usd (annual SEFA federal awards expended), (2) non_overlapping_known_questioned_costs_usd vs. max_potential_questioned_costs_usd (exact Single Audit figures per finding, never double-counting overlapping reporting findings), and (3) usaspending prime/sub-award obligations strictly separated into pre-audit vs. post-audit relative to fac_accepted_date. Unlike measures are NEVER summed.",
+    "defamation_safety_standard": "Every finding is quoted verbatim directly from official GSA FAC findings_text.csv records. No criminal conduct or unproven guilt is alleged; all compliance and internal-control deficiencies are attributed strictly to the independent auditor's report and management's recorded responses.",
+    "counts": {
+      "verified_unreported_discoveries": 6,
+      "fac_single_audit_reports_cited": 8,
+      "entity_types_covered": [
+        "local (school district — 2)",
+        "local (conservation joint powers authority / special district — 1)",
+        "local (county government — 1)",
+        "local (major city — 1)",
+        "non-profit (healthcare / community services — 1)"
+      ]
+    }
+  },
+  "discoveries": [
+    {
+      "id": "fac-w18-sbcusd-196m-2yr-consecutive-questioned-costs",
+      "rank": 1,
+      "auditee_name": "San Bernardino City Unified School District",
+      "auditee_city": "San Bernardino",
+      "auditee_state": "CA",
+      "entity_type": "local",
+      "uei": "N1YLB5HLKJ33",
+      "ein": "952285577",
+      "headline": "San Bernardino City Unified School District: $1.96M in Consecutive FY2024–FY2025 Known Questioned Costs — $1.72M in Unreceived Year-End Open-PO Over-Accruals and $236K in Unsupported State-to-Federal Special Ed Transfers",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — Multi-Year Consecutive Material Weaknesses, Modified Opinion on COVID-19 Education Stabilization Fund & $1,960,784 Non-Overlapping Known Questioned Costs",
+      "auditor_firm": "Eide Bailly LLP",
+      "fac_reports": [
+        {
+          "report_id": "2024-06-GSAFAC-0000365669",
+          "audit_year": 2024,
+          "fy_end_date": "2024-06-30",
+          "fac_accepted_date": "2025-04-21",
+          "federal_expenditures_expended_usd": 266637272,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "Eide Bailly LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000365669",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000365669",
+          "key_findings": [
+            {
+              "reference_number": "2024-002",
+              "title": "COVID-19 Education Stabilization Fund (ALN 84.425D/U/W) — Over-Accrual of Open Purchase Orders Without Goods/Services Received",
+              "aln": "84.425D, 84.425U, 84.425W",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 1172676,
+              "questioned_costs_note": "Known questioned costs: $1,172,500 direct costs + $176 indirect costs = $1,172,676.",
+              "verbatim_excerpt": "Federal Agency: U.S. Department of Education Pass-Through Entity: California Department of Education Program Name: COVID-19 – Education Stabilization Fund Federal Financial Assistance Listing: 84.425D, 84.425U, 84.425W Compliance Requirements: A/B – Activities Allowed or Unallowed & Allowable Costs/Cost Principles Type of Finding: Material Weakness and Noncompliance Criteria or Specific Requirements Title 2 Code of Federal Regulations 200.403(e) requires costs to be determined in accordance with generally accepted accounting principles (GAAP), which requires expenditures to be accrued in the period in which they are incurred. Condition The District accrued balances on open purchase orders at year-end, resulting in over-accrual of expenditures of $1,172,500 which did not have related services rendered or goods received by June 30, 2024. Additionally, this resulted in $176 of unallowable indirect costs charged to the program. Cause The cause appears to be due to lack of sufficient internal controls over year-end financial statement preparation. Effect The District is not in compliance with Activities Allowed or Unallowed and Allowable Costs/Cost Principles related to the Education Stabilization Fund program."
+            },
+            {
+              "reference_number": "2024-004",
+              "title": "Non-Major ED & DOJ Federal Programs — Over-Accrual of Open Purchase Orders Without Goods/Services Received",
+              "aln": "Various (ED & DOJ non-major programs)",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 552146,
+              "questioned_costs_note": "Known questioned costs: $537,362 direct costs + $14,784 indirect costs = $552,146. Separate non-major program population from Finding 2024-002.",
+              "verbatim_excerpt": "Federal Agencies: U.S. Department of Education, U.S. Department of Justice Pass-Through Entity: California Department of Education, except for Indian Education and School Violence Prevention, which are direct awards Program Name: Various, see Condition below Federal Financial Assistance Listing: Various, see Condition below Compliance Requirements: A/B – Activities Allowed or Unallowed & Allowable Costs/Cost Principles Type of Finding: Material Weakness and Noncompliance Criteria or Specific Requirements Title 2 Code of Federal Regulations 200.403(e) requires costs to be determined in accordance with generally accepted accounting principles (GAAP), which requires expenditures to be accrued in the period in which they are incurred. Condition The District accrued balances on open purchase orders at year-end, resulting in over-accrual of expenditures which did not have related services rendered or goods received by June 30, 2024 for various federal programs which were not identified as major programs. Additionally, this resulted in unallowable indirect costs charged to various federal programs which were not identified as major programs."
+            },
+            {
+              "reference_number": "2024-003",
+              "title": "COVID-19 Education Stabilization Fund — Inaccurate Financial Reporting Reflecting Unallowable Expenditures",
+              "aln": "84.425D, 84.425U, 84.425W",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": 0,
+              "questioned_costs_note": "References the same $1,172,676 unallowable expenditures from Finding 2024-002; excluded from questioned-cost total to prevent double-counting.",
+              "verbatim_excerpt": "Federal Agency: U.S. Department of Education Pass-Through Entity: California Department of Education Program Name: COVID-19 – Education Stabilization Fund Federal Financial Assistance Listing: 84.425D, 84.425U, 84.425W Compliance Requirements: L – Reporting Type of Finding: Material Weakness and Noncompliance Criteria or Specific Requirements Title 2 Code of Federal Regulations 200.328 requires financial reports to be collected no less than annually. Reports should reflect financial information for the period reported on. Condition The District charged unallowable direct and indirect costs to the program totaling $1,172,676 which resulted in expenditure reports reflecting unallowable expenditures. Cause The cause appears to be due to lack of sufficient internal controls over compliance with reporting requirements."
+            }
+          ]
+        },
+        {
+          "report_id": "2025-06-GSAFAC-0000405172",
+          "audit_year": 2025,
+          "fy_end_date": "2025-06-30",
+          "fac_accepted_date": "2026-03-10",
+          "federal_expenditures_expended_usd": 121801197,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "Eide Bailly LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000405172",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000405172",
+          "key_findings": [
+            {
+              "reference_number": "2025-002",
+              "title": "Special Education Grants to States (ALN 84.027) — Unsupported Transfer of Expenditures in Excess of Available State Program Costs",
+              "aln": "84.027",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 235962,
+              "questioned_costs_note": "Known questioned costs of $235,962 transferred from state special education into federal IDEA Award No. 13379 without supporting invoices.",
+              "verbatim_excerpt": "50000 – Special Education Activities Allowed & Allowable Costs (Material Weakness in Internal Control Over Compliance, Noncompliance) Federal Agency: U.S. Department of Education Pass-Through Entity: California Department of Education Program Name: Special Education Grants to States - Basic Local Assistance Federal Financial Assistance Listing: 84.027 Award Identification Number: 13379 Award Year: 2024-2025 Compliance Requirements: A. Activities Allowed or Unallowed & B. Allowable Costs/Cost Principles Type of Finding: Material Weakness in Internal Control over Compliance; Noncompliance Criteria Per Title 2, Code of Federal Regulations, Subtitle A, Part 200, Subpart E, Section 200.403(a), in order for costs to be allowable under Federal awards, they must be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles. Condition The District did not have sufficient controls in place to ensure that expenditures charged to the Special Education program were allowable in accordance with federal requirements. The District transferred expenditures into the federal program from the state special education program. The amount of expenditures transferred into the federal program was $235,962 in excess of the amount of available expenditures in the state program."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 266637272,
+        "fy2025_federal_expenditures_expended_usd": 121801197,
+        "non_overlapping_known_questioned_costs_usd": 1960784,
+        "questioned_costs_breakdown": {
+          "fy2024_finding_2024_002_esser_usd": 1172676,
+          "fy2024_finding_2024_004_nonmajor_ed_doj_usd": 552146,
+          "fy2025_finding_2025_002_idea_special_ed_usd": 235962
+        },
+        "usaspending_prime_grants_pre_audit_usd": 1423687.4,
+        "usaspending_prime_grants_post_audit_usd": 204592.0,
+        "usaspending_sub_grants_pre_audit_top100_usd": 604362152.19,
+        "usaspending_sub_grants_post_audit_top100_usd": 80597952.57
+      },
+      "usaspending_verification": {
+        "queried_uei": "N1YLB5HLKJ33",
+        "cutoff_first_fac_accepted_date": "2025-04-21",
+        "prime_grants": {
+          "total_count": 8,
+          "total_usd": 1628279.4,
+          "pre_audit_count": 6,
+          "pre_audit_usd": 1423687.4,
+          "post_audit_count": 2,
+          "post_audit_usd": 204592.0,
+          "post_audit_samples": [
+            {
+              "id": "S060A260913",
+              "amount": 105515.0,
+              "date": "2026-07-01",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "S060A250913",
+              "amount": 99077.0,
+              "date": "2025-07-01",
+              "agency": "Department of Education"
+            }
+          ],
+          "top_overall": [
+            {
+              "id": "2020YSBX0044",
+              "amount": 737401.92,
+              "date": "2020-10-01",
+              "agency": "Department of Justice"
+            },
+            {
+              "id": "15JCOPS21GG03693SSIX",
+              "amount": 351534.02,
+              "date": "2021-10-01",
+              "agency": "Department of Justice"
+            },
+            {
+              "id": "S060A260913",
+              "amount": 105515.0,
+              "date": "2026-07-01",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "S060A250913",
+              "amount": 99077.0,
+              "date": "2025-07-01",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "S060A220913",
+              "amount": 94207.0,
+              "date": "2022-07-01",
+              "agency": "Department of Education"
+            }
+          ]
+        },
+        "sub_grants_top100": {
+          "total_count": 100,
+          "total_usd": 684960104.76,
+          "pre_audit_count": 79,
+          "pre_audit_usd": 604362152.19,
+          "post_audit_count": 21,
+          "post_audit_usd": 80597952.57,
+          "post_audit_samples": [
+            {
+              "id": "20251432967876",
+              "amount": 31788295.0,
+              "date": "2026-06-30",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "2025133792567876",
+              "amount": 11243739.0,
+              "date": "2026-03-20",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "2025157772567876",
+              "amount": 7800000.0,
+              "date": "2026-03-20",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "20251352667876",
+              "amount": 5185483.8,
+              "date": "2025-07-01",
+              "agency": "Department of Agriculture"
+            },
+            {
+              "id": "20261434967876",
+              "amount": 3521715.08,
+              "date": "2026-09-30",
+              "agency": "Department of Education"
+            }
+          ],
+          "top_overall": [
+            {
+              "id": "2020155592067876",
+              "amount": 138513518.0,
+              "date": "2023-06-13",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "2020155472067876",
+              "amount": 35800688.0,
+              "date": "2022-09-13",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "2020155472067876",
+              "amount": 35800688.0,
+              "date": "2022-09-13",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "20251432967876",
+              "amount": 31788295.0,
+              "date": "2026-06-30",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "2024143292467876",
+              "amount": 31191506.0,
+              "date": "2024-10-01",
+              "agency": "Department of Education"
+            }
+          ]
+        },
+        "timing_and_source_note": "Live USASpending.gov query (FY2022–FY2026) strictly split at FY2024 FAC acceptance date (2025-04-21). Following acceptance of the FY2024 audit disclosing $1,724,822 in known questioned costs, SBCUSD received $204,592 in post-audit ED prime grants and $80,597,952.57 in post-audit federal sub-grants (top 100 cap), including $31,788,295 (2026-06-30) and $11,243,739 (2026-03-20, ten days after acceptance of the FY2025 audit)."
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "not_in_wave16_or_wave17": true,
+        "searches_executed": [
+          "\"San Bernardino City Unified\" \"1,172,676\" OR \"1,172,500\" OR \"235,962\" OR \"questioned costs\" audit",
+          "\"San Bernardino City Unified\" \"Single Audit\" 2025 OR 2026 \"Eide Bailly\" OR \"purchase orders\" OR \"Special Education\""
+        ],
+        "search_findings": "Zero news articles or investigative reports cover SBCUSD's FY2024 ($1,724,822) or FY2025 ($235,962) Single Audit questioned costs, open-PO over-accruals, or unsupported Special Education journal transfer. Only an unrelated June 2022 CalMatters/LAist story on a prior vendor (Applied Memetics) appeared."
+      }
+    },
+    {
+      "id": "fac-w18-upland-usd-155m-esser-retiree-trust-questioned-costs",
+      "rank": 2,
+      "auditee_name": "UPLAND UNIFIED SCHOOL DISTRICT",
+      "auditee_city": "Upland",
+      "auditee_state": "CA",
+      "entity_type": "local",
+      "uei": "D9E1FJEHYHJ1",
+      "ein": "330209386",
+      "headline": "Upland Unified School District: $1.55M in Known Questioned Costs (Modified Opinion & Material Weakness) After Using COVID-19 ESSER III Funds to Deposit $1.50M Into a Pay-As-You-Go Retiree Health Trust",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — $1,548,789 Known Questioned Costs (100% Population Tested), Modified Opinion & Material Noncompliance on ESSER III, Plus Missing Federal Property Inventory & CACFP Monitoring Failures",
+      "auditor_firm": "EIDE BAILLY, LLP",
+      "fac_reports": [
+        {
+          "report_id": "2024-06-GSAFAC-0000346329",
+          "audit_year": 2024,
+          "fy_end_date": "2024-06-30",
+          "fac_accepted_date": "2025-01-17",
+          "federal_expenditures_expended_usd": 22666406,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "EIDE BAILLY, LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000346329",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000346329",
+          "key_findings": [
+            {
+              "reference_number": "2024-003",
+              "title": "COVID-19 Education Stabilization Fund (ALN 84.425U) — Unallowable $1.50M Contribution to Pay-As-You-Go Postemployment Health Trust + $48,789 Indirect Costs",
+              "aln": "84.425U",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 1548789,
+              "questioned_costs_note": "100% population tested; known questioned costs of $1,548,789 ($1,500,000 trust contribution + $48,789 indirect costs) in violation of 2 CFR 200.431(h)(1).",
+              "verbatim_excerpt": "2024-003 50000 – COVID-19 - Education Stabilization Fund – Activities Allowed or Unallowed and Allowable Costs/Cost Principles (Material Weakness in Internal Control Over Compliance, Material Noncompliance) Federal Agency: U.S. Department of Education Pass-Through Entity: California Department of Education Program Name: COVID-19 - Education Stabilization Fund Federal Financial Assistance Listing: 84.425U Compliance Requirements: A/B - Allowed or Unallowed & Allowable Costs/Cost Principles Type of Finding: Material Weakness and Material Noncompliance Criteria or Specific Requirements Title 2, Code of Federal Regulations, Part 200.431(h)(1) states that for post-retirement health plans financed on a pay-as-you-go method, allowable costs are limited to those representing actual payments to retirees or their beneficiaries. Condition The District used program funds to make a contribution of $1,500,000 to a trust held for postemployment benefits which is financed using the pay-as-you-go method. Additionally, the District charged indirect costs of $48,789 in direct relation to the unallowable direct costs charged. Cause The District appears to have been unaware of this requirement. Effect The District is not in compliance with the provisions of Title 2, Code of Federal Regulations, Part 200.431(h)(1)."
+            },
+            {
+              "reference_number": "2024-004",
+              "title": "COVID-19 Education Stabilization Fund (ALN 84.425U) — Failure to Conduct Required Biennial Physical Inventory of Federally Funded Property",
+              "aln": "84.425U",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": 0,
+              "verbatim_excerpt": "50000 – COVID-19 - Education Stabilization Fund – Equipment/Real Property Management (Material Weakness in Internal Control Over Compliance, Material Noncompliance) Federal Agency: U.S. Department of Education Pass-Through Entity: California Department of Education Program Name: COVID-19 - Education Stabilization Fund Federal Financial Assistance Listing: 84.425U Compliance Requirements: F – Equipment/Real Property Management Type of Finding: Material Weakness and Material Noncompliance Criteria or Specific Requirements Title 2, Code of Federal Regulations, Part 200.313(d)(2) requires that a physical inventory of federally funded property be conducted at least every two years. The results of the inventory must be reconciled with the property records. Condition The District’s last physical inventory of federally funded property did not take place within the last two years. Cause The cause appears to be due to delays in the District arranging for a physical inventory."
+            },
+            {
+              "reference_number": "2024-005",
+              "title": "Child and Adult Care Food Program (ALN 10.558) — Failure to Complete Required Unannounced Subrecipient Monitoring Visits at 3 of 6 Sampled Sites",
+              "aln": "10.558",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": 0,
+              "verbatim_excerpt": "50000 – Child and Adult Care Food Program (CACFP) – Subrecipient Monitoring (Material Weakness in Internal Control Over Compliance, Noncompliance) Federal Agency: U.S. Department of Agriculture Pass-Through Entity: California Department of Social Services Program Name: Child and Adult Care Food Program (CACFP) Federal Financial Assistance Listing: 10.558 Compliance Requirement: Subrecipient Monitoring Type of Finding: Material Weakness and Material Noncompliance Criteria or Specific Requirements Title 7, Code of Federal Regulations, Part 226.16(d)(4)(iii) requires sponsoring organizations to review each subrecipient facility a minimum of three times per year. Additionally, at least two of the three reviews must be unannounced. Condition At three of six sites tested, the District has not met the minimum monitoring requirements. Two of six sites tested had only two monitoring visits total during the year. One of six sites tested had three visits; however, two of the three visits were announced visits. Cause The cause appears to be due to lack of internal controls over compliance for subrecipient monitoring."
+            }
+          ]
+        },
+        {
+          "report_id": "2025-06-GSAFAC-0000400929",
+          "audit_year": 2025,
+          "fy_end_date": "2025-06-30",
+          "fac_accepted_date": "2026-06-08",
+          "federal_expenditures_expended_usd": 11941034,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "Eide Bailly, LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000400929",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000400929",
+          "key_findings": [],
+          "subsequent_year_note": "FY2025 Single Audit (accepted 2026-06-08, $11,941,034 federal expended) reported no repeat federal questioned costs on ESSER III (which expired), though it continued to disclose a financial-statement internal control Material Weakness (third consecutive year FY2023–FY2025)."
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 22666406,
+        "fy2025_federal_expenditures_expended_usd": 11941034,
+        "non_overlapping_known_questioned_costs_usd": 1548789,
+        "usaspending_prime_grants_pre_audit_usd": 50000.0,
+        "usaspending_prime_grants_post_audit_usd": 0,
+        "usaspending_sub_grants_pre_audit_top100_usd": 39376185.58,
+        "usaspending_sub_grants_post_audit_top100_usd": 4124420.51
+      },
+      "usaspending_verification": {
+        "queried_uei": "D9E1FJEHYHJ1",
+        "cutoff_first_fac_accepted_date": "2025-01-17",
+        "prime_grants": {
+          "total_count": 1,
+          "total_usd": 50000.0,
+          "pre_audit_count": 1,
+          "pre_audit_usd": 50000.0,
+          "post_audit_count": 0,
+          "post_audit_usd": 0,
+          "post_audit_samples": [],
+          "top_overall": [
+            {
+              "id": "248CA302L3203",
+              "amount": 50000.0,
+              "date": "2024-07-22",
+              "agency": "Department of Agriculture"
+            }
+          ]
+        },
+        "sub_grants_top100": {
+          "total_count": 100,
+          "total_usd": 43500606.09,
+          "pre_audit_count": 86,
+          "pre_audit_usd": 39376185.58,
+          "post_audit_count": 14,
+          "post_audit_usd": 4124420.51,
+          "post_audit_samples": [
+            {
+              "id": "20251432975069",
+              "amount": 2330381.0,
+              "date": "2026-06-30",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "20251352675069",
+              "amount": 552227.34,
+              "date": "2025-07-01",
+              "agency": "Department of Agriculture"
+            },
+            {
+              "id": "20251434175069",
+              "amount": 335507.0,
+              "date": "2026-06-30",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "20261539675069",
+              "amount": 174050.0,
+              "date": "2025-09-01",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "20251352575069",
+              "amount": 121726.66,
+              "date": "2026-06-25",
+              "agency": "Department of Agriculture"
+            }
+          ],
+          "top_overall": [
+            {
+              "id": "2020155592075069",
+              "amount": 11030686.0,
+              "date": "2023-06-13",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "2020155472075069",
+              "amount": 6494763.0,
+              "date": "2023-06-13",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "2020155592075069",
+              "amount": 2426533.0,
+              "date": "2022-08-01",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "20251432975069",
+              "amount": 2330381.0,
+              "date": "2026-06-30",
+              "agency": "Department of Education"
+            },
+            {
+              "id": "2023143292375069",
+              "amount": 2249431.0,
+              "date": "2023-09-12",
+              "agency": "Department of Education"
+            }
+          ]
+        },
+        "timing_and_source_note": "Live USASpending.gov query (FY2022–FY2026) strictly split at FY2024 FAC acceptance date (2025-01-17). After acceptance of the $1,548,789 questioned-cost audit, Upland USD received $4,124,420.51 across 14 post-audit federal sub-grants (including $2,330,381 on 2026-06-30)."
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "not_in_wave16_or_wave17": true,
+        "searches_executed": [
+          "\"Upland Unified School District\" \"1,548,789\" OR \"1,500,000\" \"postemployment\" OR \"post-retirement\" OR \"questioned costs\" audit",
+          "\"Upland Unified\" \"Single Audit\" OR \"post-retirement\" OR \"ESSER\" audit 2025 OR 2026"
+        ],
+        "search_findings": "Zero news articles or investigative reports mention Upland USD's $1,548,789 ESSER III postemployment-trust questioned costs, Modified Opinion, or CACFP monitoring failures."
+      }
+    },
+    {
+      "id": "fac-w18-mrca-110m-cdbg-premature-land-commitment-questioned-costs",
+      "rank": 3,
+      "auditee_name": "Mountains Recreation and Conservation Authority",
+      "auditee_city": "Los Angeles",
+      "auditee_state": "CA",
+      "entity_type": "local",
+      "uei": "NQ8NMK9LAKK9",
+      "ein": "770112367",
+      "headline": "Mountains Recreation and Conservation Authority (Los Angeles): FY2025 Single Audit Flags $1.10M in HUD CDBG Questioned Costs (Modified Opinion & Material Weakness) for Premature Land Purchase Commitment Prior to Environmental Clearance",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — $1,102,552 Questioned Costs (26.3% of Total Annual Federal Expenditures), Modified Opinions on HUD CDBG & FEMA Public Assistance Acquisitions",
+      "auditor_firm": "MOSS, LEVY & HARTZHEIM, LLP",
+      "fac_reports": [
+        {
+          "report_id": "2025-06-GSAFAC-0000411840",
+          "audit_year": 2025,
+          "fy_end_date": "2025-06-30",
+          "fac_accepted_date": "2026-03-31",
+          "federal_expenditures_expended_usd": 4191587,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "MOSS, LEVY & HARTZHEIM, LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000411840",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000411840",
+          "key_findings": [
+            {
+              "reference_number": "2025-001",
+              "title": "HUD CDBG (ALN 14.218) — Premature Commitment of $1.10M Prior to Mandatory HUD Environmental Review Record Clearance",
+              "aln": "14.218",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 1102552,
+              "questioned_costs_note": "Exact questioned costs of $1,102,552 cited verbatim in Finding 2025-001 for executing the Mountain Oaks Purchase and Sale Agreement on Oct. 4, 2024 prior to Nov. 8, 2024 HUD ERR sign-off.",
+              "verbatim_excerpt": "Material Weakness Finding 2025-001: Premature Commitment of Funds Prior to Environmental Clearance Federal Program: ALN 14.218 - HUD CDBG Compliance Requirement: N. Special Tests and Provisions (Environmental). Criteria: HUD requires that for projects designated as Exempt, the formal HUD Environmental Review Record (ERR) Exemption must be signed prior to commitment of funds. Condition: The entity signed the Purchase and Sale Agreement for the Mountain Oaks property on October 4, 2024, which legally committed funds to the transaction. However, the HUD Environmental Review Record certifying the project as \"Exempt\" was not finalized and signed by the City of Glendale until November 8, 2024. Cause: There was a failure in the sequence of controls where the contract execution was not held pending the receipt of the official, signed environmental clearance. Effect: Executing the agreement prior to the formal environmental sign-off results in noncompliance with HUD's environmental regulations, which strictly prohibit the commitment of funds prior to clearance. This exposes the agency to the risk of questioned costs or the loss of grant eligibility for the acquisition. Recommendation: We recommend that MRCA strengthen its contract routing process by implementing a hard hold on all Purchase and Sale Agreements until a copy of the finalized, signed environmental clearance (or ERR Exemption) is physically included in the contract approval packet."
+            },
+            {
+              "reference_number": "2025-002",
+              "title": "HUD CDBG (ALN 14.218) & FEMA Public Assistance (ALN 97.036) — Omission of Mandatory Uniform Relocation Assistance (URA) 'No Eminent Domain' Clause",
+              "aln": "14.218, 97.036",
+              "is_material_weakness": false,
+              "is_modified_opinion": true,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": 0,
+              "verbatim_excerpt": "Significant Deficiencies Finding 2025-002: Omission of Mandatory Uniform Relocation Assistance (URA) Clause Federal Programs: ALN 14.218 - HUD CDBG and ALN 97.036 - FEMA Public Assistance Compliance Requirement: N. Special Tests and Provisions (URA). Criteria: Because MRCA does not send standard Voluntary Acquisition Notices to sellers, staff are required to ensure that the Purchase and Sale Agreement includes a specific clause stating that eminent domain will not be utilized. Condition: During testing, it was noted that the mandated \"No Eminent Domain / Voluntary Transaction\" clause was lacking and not present in the executed Purchase and Sale Agreement. Cause: There was an oversight during the contract development and legal review phase of the Purchase and Sale Agreement, resulting in the omission of the required federal language. Effect: The absence of this specific clause results in non-compliance with the Uniform Relocation Assistance and Real Property Acquisition Policies Act (URA) requirements for voluntary, open-market transactions."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2025_federal_expenditures_expended_usd": 4191587,
+        "non_overlapping_known_questioned_costs_usd": 1102552,
+        "usaspending_prime_grants_pre_audit_usd": 3558052.0,
+        "usaspending_prime_grants_post_audit_usd": 594202.0,
+        "usaspending_sub_grants_pre_audit_usd": 48282.0,
+        "usaspending_sub_grants_post_audit_usd": 0
+      },
+      "usaspending_verification": {
+        "queried_uei": "NQ8NMK9LAKK9",
+        "cutoff_first_fac_accepted_date": "2026-03-31",
+        "prime_grants": {
+          "total_count": 5,
+          "total_usd": 4152254.0,
+          "pre_audit_count": 4,
+          "pre_audit_usd": 3558052.0,
+          "post_audit_count": 1,
+          "post_audit_usd": 594202.0,
+          "post_audit_samples": [
+            {
+              "id": "NA26NMFX469G0022",
+              "amount": 594202.0,
+              "date": "2027-04-01",
+              "agency": "Department of Commerce"
+            }
+          ],
+          "top_overall": [
+            {
+              "id": "B-24-CP-CA-0333",
+              "amount": 1102552.0,
+              "date": "2024-08-13",
+              "agency": "Department of Housing and Urban Development"
+            },
+            {
+              "id": "NA25NOSX469G0003",
+              "amount": 963000.0,
+              "date": "2025-03-01",
+              "agency": "Department of Commerce"
+            },
+            {
+              "id": "P18AC01390",
+              "amount": 934500.0,
+              "date": "2018-09-19",
+              "agency": "Department of the Interior"
+            },
+            {
+              "id": "NA26NMFX469G0022",
+              "amount": 594202.0,
+              "date": "2027-04-01",
+              "agency": "Department of Commerce"
+            },
+            {
+              "id": "15PBJA24GG00375BRND",
+              "amount": 558000.0,
+              "date": "2024-07-01",
+              "agency": "Department of Justice"
+            }
+          ]
+        },
+        "sub_grants": {
+          "total_count": 1,
+          "total_usd": 48282.0,
+          "pre_audit_count": 1,
+          "pre_audit_usd": 48282.0,
+          "post_audit_count": 0,
+          "post_audit_usd": 0,
+          "post_audit_samples": [],
+          "top_overall": [
+            {
+              "id": "77-0112367",
+              "amount": 48282.0,
+              "date": "2025-05-19",
+              "agency": "Department of Commerce"
+            }
+          ]
+        },
+        "timing_and_source_note": "Live USASpending.gov query (FY2022–FY2026) strictly split at FY2025 FAC acceptance date (2026-03-31). Pre-audit awards total $3,558,052 in prime grants and $48,282 in sub-grants; one post-audit Department of Commerce prime grant (NA26NMFX469G0022, $594,202, start date 2027-04-01) is recorded."
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "not_in_wave16_or_wave17": true,
+        "searches_executed": [
+          "\"Mountains Recreation and Conservation Authority\" \"1,102,552\" OR \"Mountain Oaks\" \"questioned\" OR \"Single Audit\" OR \"2025-001\"",
+          "\"Mountains Recreation and Conservation Authority\" \"Single Audit\" OR \"CDBG\" OR \"environmental review\" 2025 OR 2026"
+        ],
+        "search_findings": "Zero news articles or investigative reports mention MRCA's March 31, 2026 FY2025 Single Audit, its $1,102,552 HUD CDBG questioned costs on Mountain Oaks, or its URA eminent-domain clause omission."
+      }
+    },
+    {
+      "id": "fac-w18-county-of-tuolumne-914k-adoption-background-check-failure",
+      "rank": 4,
+      "auditee_name": "COUNTY OF TUOLUMNE",
+      "auditee_city": "Sonora",
+      "auditee_state": "CA",
+      "entity_type": "local",
+      "uei": "NZ5KFMZLPMB9",
+      "ein": "946000547",
+      "headline": "County of Tuolumne: Sept. 2026 Single Audit Uncovers 84% Failure Rate (21 of 25 Files) on Mandatory Adoptive Parent Criminal Background Check Records ($914,420 Questioned Costs) & Repeat Foster Care Subrecipient Oversight Breakdown",
+      "taxonomy_id": "unverified_spending",
+      "severity": "CRITICAL — Child-Safety Compliance Breakdown (42 USC 671(a)(20)(A)) After Outsourcing Adoption Case Management Without File Verification + $920,636 Known Questioned Costs + Two Modified Program Opinions",
+      "auditor_firm": "Macias Gini & O'Connell LLP",
+      "fac_reports": [
+        {
+          "report_id": "2024-06-GSAFAC-0000426730",
+          "audit_year": 2024,
+          "fy_end_date": "2024-06-30",
+          "fac_accepted_date": "2026-09-04",
+          "federal_expenditures_expended_usd": 30153002,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "Macias Gini & O'Connell LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000426730",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000426730",
+          "key_findings": [
+            {
+              "reference_number": "2024-003",
+              "title": "Adoption Assistance (ALN 93.659) — 21 of 25 Sampled Case Files (84%) Missing Mandatory Adoptive Parent Criminal Background Check Documentation",
+              "aln": "93.659",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 914420,
+              "questioned_costs_note": "Known questioned costs of $914,420 for FY23-24 Adoption Assistance payments to individuals whose case records lacked required criminal background check documentation under 42 USC 671(a)(20)(A) (out of $2,297,776 total FY23-24 payments).",
+              "verbatim_excerpt": "Reference Number: 2024-003 Federal Program Title: Adoption Assistance Federal Assistance Listing Number: 93.659 Federal Agency: U.S. Department of Health and Human Services Pass-Through Entity: California Department of Social Services Federal Award Number and Year: N/A Name of County Department: Health and Human Services Category of Finding: Eligibility Material Noncompliance and Material Weakness Criteria 42 USC 671 (A) Requisite features of a State plan • (20)(A) unless an election provided for in subparagraph (B) is made with respect to the State, provides procedures for criminal records checks for any prospective foster or adoptive parent before the foster or adoptive parent may be finally approved for placement of a child on whose behalf foster care maintenance payments or adoption assistance payments are to be made under the State plan under this part, including procedures requiring that- • (i) in any case in which a record check reveals a felony conviction for child abuse or neglect, for spousal abuse, for a crime against children (including child pornography), or for a crime involving violence, including rape, sexual assault, or homicide, but not including other physical assault or battery, if a State finds that a court of competent jurisdiction has determined that the felony was committed at any time, such final approval shall not be granted; and • (ii) in any case in which a record check reveals a felony conviction for physical assault, battery, or a drug-related offense, if a State finds that a court of competent jurisdiction has determined that the felony was..."
+            },
+            {
+              "reference_number": "2024-002",
+              "title": "Temporary Assistance for Needy Families / TANF (ALN 93.558) — Missing Signed Written Application Under Penalty of Perjury",
+              "aln": "93.558",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": 6216,
+              "questioned_costs_note": "Known questioned costs of $6,216 in TANF assistance payments (separate program and population from Finding 2024-003).",
+              "verbatim_excerpt": "Reference Number: 2024-002 Federal Program Title: Temporary Assistance for Needy Families (TANF) Federal Assistance Listing Number: 93.558 Federal Agency: U.S. Department of Health and Human Services Pass-Through Entity: California Department of Social Services Federal Award Number and Year: N/A Name of County Department: Health and Human Services Category of Finding: Eligibility Instance of Noncompliance and Significant Deficiency Criteria § 206.10 Application, determination of eligibility and furnishing of assistance. (a) State plan requirements. A State plan under title I, IV-A, X, XIV, or XVI(AABD), of that Social Security Act shall provide that: (1) Each individual wishing to do so shall have the opportunity to apply for assistance under the plan without delay. Under this requirement: (i) Each individual may apply under whichever of the State plan plans he chooses; (ii) The agency shall require a written application, signed under a penalty of perjury, on a form prescribed by the State agency, from the applicant himself, or his authorized representative, or, where the applicant is incompetent or incapacitated, someone acting responsibly for him."
+            },
+            {
+              "reference_number": "2024-004",
+              "title": "TANF (ALN 93.558) & Foster Care Title IV-E (ALN 93.658) — Repeat Material Weakness & Modified Opinion on Subrecipient Monitoring & SAM.gov Debarment Verification",
+              "aln": "93.558, 93.658",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": 0,
+              "verbatim_excerpt": "Reference Number: 2024-004 Federal Program Titles: Temporary Assistance for Needy Families (TANF) Foster Care – Title IV-E Federal Assistance Listing Numbers: 93.558 93.658 Federal Agency: U.S. Department of Health and Human Services Pass-Through Entity: California Department of Social Services Federal Award Number and Year: N/A Name of County Department: Health and Human Services Category of Finding: Subrecipient Monitoring Material Noncompliance and Material Weakness Criteria In accordance with Title 2 of the Code of Federal Regulations (CFR) § 200.332, all pass-through entities (PTE) must: (a) Verify that the subrecipient is not excluded or disqualified in accordance with § 180.300. Verification methods are provided in § 180.300, which include confirming in SAM.gov that a potential subrecipient is not suspended, debarred, or otherwise excluded from receiving Federal funds. (b) Ensure that every subaward is clearly identified to the subrecipient as a subaward and includes the information provided below. A pass-through entity must provide the best available information when some of the information below is unavailable."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 30153002,
+        "non_overlapping_known_questioned_costs_usd": 920636,
+        "questioned_costs_breakdown": {
+          "fy2024_finding_2024_003_adoption_assistance_usd": 914420,
+          "fy2024_finding_2024_002_tanf_usd": 6216
+        },
+        "usaspending_prime_grants_pre_audit_usd": 24540475.91,
+        "usaspending_prime_grants_post_audit_usd": 0,
+        "usaspending_sub_grants_pre_audit_top100_usd": 46400256.78,
+        "usaspending_sub_grants_post_audit_top100_usd": 0
+      },
+      "usaspending_verification": {
+        "queried_uei": "NZ5KFMZLPMB9",
+        "cutoff_first_fac_accepted_date": "2026-09-04",
+        "prime_grants": {
+          "total_count": 18,
+          "total_usd": 24540475.91,
+          "pre_audit_count": 18,
+          "pre_audit_usd": 24540475.91,
+          "post_audit_count": 0,
+          "post_audit_usd": 0,
+          "post_audit_samples": [],
+          "top_overall": [
+            {
+              "id": "23DG11052012462",
+              "amount": 10000000.0,
+              "date": "2024-01-09",
+              "agency": "Department of Agriculture"
+            },
+            {
+              "id": "EMW-2021-FF-01668",
+              "amount": 8970819.0,
+              "date": "2023-03-14",
+              "agency": "Department of Homeland Security"
+            },
+            {
+              "id": "30600470182018",
+              "amount": 3529817.0,
+              "date": "2018-09-17",
+              "agency": "Department of Transportation"
+            },
+            {
+              "id": "30600470222026",
+              "amount": 570000.0,
+              "date": "2026-08-19",
+              "agency": "Department of Transportation"
+            },
+            {
+              "id": "30600470172017",
+              "amount": 464578.75,
+              "date": "2017-07-14",
+              "agency": "Department of Transportation"
+            }
+          ]
+        },
+        "sub_grants_top100": {
+          "total_count": 100,
+          "total_usd": 46400256.78,
+          "pre_audit_count": 100,
+          "pre_audit_usd": 46400256.78,
+          "post_audit_count": 0,
+          "post_audit_usd": 0,
+          "post_audit_samples": [],
+          "top_overall": [
+            {
+              "id": "55-2025-TANF",
+              "amount": 5738502.0,
+              "date": "2024-10-01",
+              "agency": "Department of Health and Human Services"
+            },
+            {
+              "id": "FC 2023-55",
+              "amount": 4288551.0,
+              "date": "2022-10-01",
+              "agency": "Department of Health and Human Services"
+            },
+            {
+              "id": "55-2022-TANF",
+              "amount": 3520054.0,
+              "date": "2021-10-01",
+              "agency": "Department of Health and Human Services"
+            },
+            {
+              "id": "23-CDBG-10004",
+              "amount": 3500000.0,
+              "date": "2024-06-03",
+              "agency": "Department of Housing and Urban Development"
+            },
+            {
+              "id": "55-2023-TANF",
+              "amount": 2495318.0,
+              "date": "2022-10-01",
+              "agency": "Department of Health and Human Services"
+            }
+          ]
+        },
+        "timing_and_source_note": "Live USASpending.gov query (FY2022–FY2026) strictly split at FY2024 FAC acceptance date (2026-09-04). All $24,540,475.91 in prime grants and $46,400,256.78 in top-100 sub-grants pre-date the Sept. 4, 2026 FAC acceptance; 0 post-audit obligations recorded in USASpending as of Dec. 26, 2026."
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "not_in_wave16_or_wave17": true,
+        "searches_executed": [
+          "\"County of Tuolumne\" OR \"Tuolumne County\" \"914,420\" OR \"21 of 25\" OR \"background check\" \"Adoption Assistance\" audit",
+          "\"Tuolumne County\" \"Single Audit\" OR \"Adoption Assistance\" \"background check\" 2025 OR 2026"
+        ],
+        "search_findings": "Zero news articles or media reports cover Tuolumne County's Sept. 4, 2026 Single Audit, the 21-of-25 missing adoptive parent criminal background check files, or the $914,420 questioned costs. Only the raw county PDF document appears in search results."
+      }
+    },
+    {
+      "id": "fac-w18-city-of-bakersfield-no-coi-policy-debarment-sefa-breakdown",
+      "rank": 5,
+      "auditee_name": "CITY OF BAKERSFIELD",
+      "auditee_city": "Bakersfield",
+      "auditee_state": "CA",
+      "entity_type": "local",
+      "uei": "YUJJHEWCPLZ5",
+      "ein": "956000672",
+      "headline": "City of Bakersfield ($63.04M Federal Awards): Dec. 23, 2026 Single Audit Discloses Material Noncompliance — No Written Conflict-of-Interest Policy, No SAM.gov Debarment Checks in Purchasing Policy, Materially Misstated SEFA & 9-Month Late Filing",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — Major California City (Pop. ~415K) Disclosing Three Material Weaknesses / Material Noncompliance Findings Across $63.04M in Annual Federal Awards (Accepted Dec. 23, 2026)",
+      "auditor_firm": "LSL, LLP",
+      "fac_reports": [
+        {
+          "report_id": "2025-06-GSAFAC-0000438115",
+          "audit_year": 2025,
+          "fy_end_date": "2025-06-30",
+          "fac_accepted_date": "2026-12-23",
+          "federal_expenditures_expended_usd": 63039231,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": true,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "LSL, LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000438115",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000438115",
+          "key_findings": [
+            {
+              "reference_number": "2025-004",
+              "title": "Conflict of Interest Policy and Purchasing Policy — No Written Conflict-of-Interest Policy & No SAM.gov Suspension/Debarment Checks",
+              "aln": "Citywide Federal Awards ($63.04M)",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": 0,
+              "questioned_costs_note": "Auditors reported $0 quantified questioned costs, while classifying the missing written COI policy and missing SAM.gov debarment verification procedures as Material Weakness / Material Noncompliance.",
+              "verbatim_excerpt": "Reference Number: 2025-004 Conflict of Interest Policy and Purchasing Policy Material Weakness/Material Noncompliance Condition During our audit of federal awards, we noted that the City does not have a written conflict of interest policy, and that its purchasing policy does not address suspension and debarment. Specifically, the purchasing policy does not require the City to verify that contractors, vendors, and subrecipients are not suspended or debarred (for example, through SAM.gov or a vendor certification) before award, or to include the required suspension and debarment clauses in federally funded contracts. As a result, the City could not demonstrate that these checks or conflict of interest disclosures were performed for federal procurements during the year. Criteria Title 2 U.S. Code of Federal Regulations (CFR) Section 200.318(c)(1) requires non-federal entities to maintain written standards of conduct covering conflicts of interest for employees involved in the selection, award, and administration of contracts. Section 200.214 and 2 CFR Part 180 prohibit contracting with or making subawards to suspended or debarred parties and require entities to verify eligibility for covered transactions of $25,000 or more through SAM.gov, a certification, or a contract clause. Section 200.303 requires effective internal control over federal awards, and Appendix II to 2 CFR Part 200 requires specific contract provisions, including suspension and debarment."
+            },
+            {
+              "reference_number": "2025-003",
+              "title": "SEFA Reconciliation — Materially Misstated Original SEFA Prepared on Revenue Basis With Zero GL Reconciliation or Independent Review",
+              "aln": "Citywide Federal Awards ($63.04M)",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": 0,
+              "verbatim_excerpt": "Reference Number: 2025-003 SEFA Reconciliation Material Weakness/Material Non-compliance Condition During our audit of the Schedule of Expenditures of Federal Awards (SEFA), we noted that the SEFA was not accurately prepared or adequately reconciled to the City’s general ledger and underlying grant records before it was provided for audit. The SEFA was subsequently revised several times, and the final SEFA differed significantly from the original version. Specifically, we noted the following: • The original SEFA was prepared using revenue activity rather than federal expenditures incurred, which is inconsistent with the modified accrual basis of accounting disclosed in Note 1 to the SEFA. Expenditures were not tracked by program in a manner that allowed them to be readily reconciled to the general ledger. • Total federal expenditures and the programs reported changed substantially between the original and final SEFA. The difference between the original and final amounts was material, and it affected the determination of major programs and the audit coverage required under the Uniform Guidance. • Certain programs initially reported were removed or reclassified, and amounts reported for other programs were revised."
+            },
+            {
+              "reference_number": "2025-001",
+              "title": "Timeliness in Financial Reporting — Financial Statements & Single Audit Nearly 9 Months Past Statutory Deadline",
+              "aln": "Citywide Financial Statements & Single Audit",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": 0,
+              "verbatim_excerpt": "Reference Number: 2025-001 Timeliness in Financial Reporting Material Weakness/Material Noncompliance Condition While conducting our audit, we noted that the City experienced difficulties and delays in accurately preparing the City’s financial statements. Additionally, the City’s financial statements were not ready to be issued by the required Single Audit Reporting Package deadlines of March 31, 2026. As a result of these conditions, the financial statements were not available to meet the needs of decision makers, including governing boards, bondholders, Federal and State oversight agencies, and constituents in a timely manner. Criteria Financial reports are intended to meet the needs of decision makers, including the governing board, bondholders, Federal and State oversight agencies, and constituents. Accordingly, timeliness was identified as one of the characteristics of information in financial reporting in GASB Concepts Statement No."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2025_federal_expenditures_expended_usd": 63039231,
+        "non_overlapping_known_questioned_costs_usd": 0,
+        "usaspending_prime_grants_pre_audit_usd": 75257623.91,
+        "usaspending_prime_grants_post_audit_usd": 0,
+        "usaspending_sub_grants_pre_audit_usd": 150603340.51,
+        "usaspending_sub_grants_post_audit_usd": 0
+      },
+      "usaspending_verification": {
+        "queried_uei": "YUJJHEWCPLZ5",
+        "cutoff_first_fac_accepted_date": "2026-12-23",
+        "prime_grants": {
+          "total_count": 44,
+          "total_usd": 75257623.91,
+          "pre_audit_count": 44,
+          "pre_audit_usd": 75257623.91,
+          "post_audit_count": 0,
+          "post_audit_usd": 0,
+          "post_audit_samples": [],
+          "top_overall": [
+            {
+              "id": "97T17701",
+              "amount": 20040630.0,
+              "date": "2024-12-01",
+              "agency": "Environmental Protection Agency"
+            },
+            {
+              "id": "M21-MP060503",
+              "amount": 5466222.0,
+              "date": "2021-09-20",
+              "agency": "Department of Housing and Urban Development"
+            },
+            {
+              "id": "E-20-MW-06-0510",
+              "amount": 5160065.64,
+              "date": "2020-07-15",
+              "agency": "Department of Housing and Urban Development"
+            },
+            {
+              "id": "B-24-CP-CA-0386",
+              "amount": 5000000.0,
+              "date": "2024-08-13",
+              "agency": "Department of Housing and Urban Development"
+            },
+            {
+              "id": "B-25-MC-06-0510",
+              "amount": 4054795.0,
+              "date": "2024-10-01",
+              "agency": "Department of Housing and Urban Development"
+            }
+          ]
+        },
+        "sub_grants": {
+          "total_count": 44,
+          "total_usd": 150603340.51,
+          "pre_audit_count": 44,
+          "pre_audit_usd": 150603340.51,
+          "post_audit_count": 0,
+          "post_audit_usd": 0,
+          "post_audit_samples": [],
+          "top_overall": [
+            {
+              "id": "03526",
+              "amount": 48475749.59,
+              "date": "2023-11-08",
+              "agency": "Department of Transportation"
+            },
+            {
+              "id": "03526",
+              "amount": 25801725.79,
+              "date": "2023-10-30",
+              "agency": "Department of Transportation"
+            },
+            {
+              "id": "03526",
+              "amount": 10000000.0,
+              "date": "2024-09-06",
+              "agency": "Department of Transportation"
+            },
+            {
+              "id": "03526",
+              "amount": 7233563.61,
+              "date": "2024-05-21",
+              "agency": "Department of Transportation"
+            },
+            {
+              "id": "03526",
+              "amount": 5247756.0,
+              "date": "2022-01-24",
+              "agency": "Department of Transportation"
+            }
+          ]
+        },
+        "timing_and_source_note": "Live USASpending.gov query (FY2022–FY2026) strictly split at FY2025 FAC acceptance date (2026-12-23, three days prior to analysis). Pre-audit awards total $75,257,623.91 across 44 prime grants and $150,603,340.51 across 44 sub-grants; 0 post-audit awards recorded within the 3-day window."
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "not_in_wave16_or_wave17": true,
+        "searches_executed": [
+          "\"City of Bakersfield\" \"2025-004\" OR \"conflict of interest policy\" \"Single Audit\" OR \"LSL\" 2026",
+          "\"City of Bakersfield\" \"Single Audit\" 2025 OR 2026 \"material weakness\" OR \"SEFA\" OR \"debarment\""
+        ],
+        "search_findings": "Zero news articles or investigative reports mention Bakersfield's Dec. 23, 2026 FY2025 Single Audit, its lack of a written Uniform Guidance conflict-of-interest policy, its missing SAM.gov debarment verification rules, or its materially misstated SEFA. Only an automated FAC feed aggregator indexed the filing."
+      }
+    },
+    {
+      "id": "fac-w18-la-lgbt-center-775k-hrsa-davis-bacon-debarment-findings",
+      "rank": 6,
+      "auditee_name": "Los Angeles LGBT Center",
+      "auditee_city": "Los Angeles",
+      "auditee_state": "CA",
+      "entity_type": "non-profit",
+      "uei": "P81BR8HLB7C8",
+      "ein": "953567895",
+      "headline": "Los Angeles LGBT Center ($16.12M Federal Awards): FY2025 Single Audit Flags Material Weakness & Up to $775,000 in Potential Questioned Costs Over Missing Davis-Bacon Certified Payrolls on HRSA Construction Earmark + 2/2 Missing SAM.gov Debarment Checks",
+      "taxonomy_id": "unverified_spending",
+      "severity": "MEDIUM-HIGH — Material Weakness on $775,000 HRSA Congressionally Directed Construction Award (Unverified Prevailing Wages / Missing Certified Payrolls) + 100% (2/2) Sampled Contractors Lacking SAM.gov Exclusion Verification",
+      "auditor_firm": "BDO USA LLP",
+      "fac_reports": [
+        {
+          "report_id": "2025-06-GSAFAC-0000412786",
+          "audit_year": 2025,
+          "fy_end_date": "2025-06-30",
+          "fac_accepted_date": "2026-03-31",
+          "federal_expenditures_expended_usd": 16118638,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": true,
+          "auditor_firm": "BDO USA LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000412786",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000412786",
+          "key_findings": [
+            {
+              "reference_number": "2025-001",
+              "title": "HRSA Congressional Directives (ALN 93.493) — Noncompliance With Davis-Bacon Prevailing Wage & Certified Payroll Requirements ($775,000 Maximum Potential Questioned Costs)",
+              "aln": "93.493",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": true,
+              "questioned_costs_usd": null,
+              "max_potential_questioned_costs_usd": 775000,
+              "questioned_costs_note": "Auditors explicitly stated: 'Known questioned costs could not be determined. The maximum potential questioned costs are $775,000, representing the full amount of the award.' (Full construction project was ~$1.8M.)",
+              "verbatim_excerpt": "Finding 2025-001 Noncompliance With Davis-Bacon Prevailing Wage Requirements for Federally Funded Construction Projects – Material Weakness in Internal Controls Over Compliance Agency/Pass-through Grantor U.S. Department of Health and Human Services Assistance Listing Numbers (ALN) and Program Name 93.493 – Congressional Directives Award Year 2025 Criteria Special Tests and Provisions requires that Federal financial assistance must comply with federal labor standards, including the prevailing wage requirements of the Davis-Bacon Act (40 U.S.C. §§ 3141–3148). Federal requirements provide that construction activities funded require the recipient to ensure that contractors and subcontractors pay laborers and mechanics no less than the U.S. Department of Labor-determined prevailing wage rates for the locality, maintain and/or obtain certified payroll records evidencing compliance, and perform monitoring of contractor compliance and retain supporting documentation sufficient to demonstrate that labor costs charged to the federal award are allowable and eligible."
+            },
+            {
+              "reference_number": "2025-002",
+              "title": "HRSA Congressional Directives (ALN 93.493) — 2 of 2 Sampled Contractors Missing Evidence of SAM.gov Suspension & Debarment Verification",
+              "aln": "93.493",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "questioned_costs_usd": 0,
+              "verbatim_excerpt": "Finding 2025-002 Procurement and Suspension and Debarment – Significant Deficiency in Internal Controls Over Compliance Agency/Pass-through Grantor U.S. Department of Health and Human Services Assistance Listing Numbers (ALN) and Program Name 93.493 – Congressional Directives Award Year 2025 Criteria The regulations in 2 CFR Part 180 prohibit contracts with certain parties that are debarred, suspended, or otherwise excluded from or ineligible for participation in Federal programs or activities. Procurement policies should be established to ensure documentation is retained to verify a check was done of the Governmentwide System for Award Management Exclusions – (SAM Exclusions) prior to awarding of contracts that will be funded with federal awards. Condition Procurement testing identified a total 2 out of 2 procurements where evidence was not retained to support the required verification of whether a contractor was a suspended or debarred. Cause The Center’s policies over procurement and issuance of purchase orders or contracts were not designed appropriately to retain evidence of suspension and debarment review for all covered transactions funded with federal awards."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2025_federal_expenditures_expended_usd": 16118638,
+        "non_overlapping_known_questioned_costs_usd": null,
+        "max_potential_questioned_costs_usd": 775000,
+        "usaspending_prime_grants_pre_audit_usd": 13399429.0,
+        "usaspending_prime_grants_post_audit_usd": 0,
+        "usaspending_sub_grants_pre_audit_usd": 9813698.0,
+        "usaspending_sub_grants_post_audit_usd": 0
+      },
+      "usaspending_verification": {
+        "queried_uei": "P81BR8HLB7C8",
+        "cutoff_first_fac_accepted_date": "2026-03-31",
+        "prime_grants": {
+          "total_count": 17,
+          "total_usd": 13399429.0,
+          "pre_audit_count": 17,
+          "pre_audit_usd": 13399429.0,
+          "post_audit_count": 0,
+          "post_audit_usd": 0,
+          "post_audit_samples": [],
+          "top_overall": [
+            {
+              "id": "H8F40585",
+              "amount": 3998125.0,
+              "date": "2021-04-01",
+              "agency": "Department of Health and Human Services"
+            },
+            {
+              "id": "NU65PS004801",
+              "amount": 1610950.0,
+              "date": "2015-07-01",
+              "agency": "Department of Health and Human Services"
+            },
+            {
+              "id": "H79SP081532",
+              "amount": 1433973.0,
+              "date": "2019-09-30",
+              "agency": "Department of Health and Human Services"
+            },
+            {
+              "id": "NU65PS923651",
+              "amount": 1400029.0,
+              "date": "2017-04-01",
+              "agency": "Department of Health and Human Services"
+            },
+            {
+              "id": "90CX7171",
+              "amount": 1022065.0,
+              "date": "2017-09-30",
+              "agency": "Department of Health and Human Services"
+            }
+          ]
+        },
+        "sub_grants": {
+          "total_count": 59,
+          "total_usd": 9813698.0,
+          "pre_audit_count": 59,
+          "pre_audit_usd": 9813698.0,
+          "post_audit_count": 0,
+          "post_audit_usd": 0,
+          "post_audit_samples": [],
+          "top_overall": [
+            {
+              "id": "GT-2082-1900-007",
+              "amount": 1384000.0,
+              "date": "2025-02-04",
+              "agency": "Department of Housing and Urban Development"
+            },
+            {
+              "id": "5 NU62PS924619-04-00",
+              "amount": 280000.0,
+              "date": "2023-07-06",
+              "agency": "Department of Health and Human Services"
+            },
+            {
+              "id": "6 NU62PS924619-04-03",
+              "amount": 280000.0,
+              "date": "2024-05-19",
+              "agency": "Department of Health and Human Services"
+            },
+            {
+              "id": "6 NU62PS924619-04-03",
+              "amount": 280000.0,
+              "date": "2024-05-19",
+              "agency": "Department of Health and Human Services"
+            },
+            {
+              "id": "6 NU62PS924619-04-03",
+              "amount": 280000.0,
+              "date": "2024-05-19",
+              "agency": "Department of Health and Human Services"
+            }
+          ]
+        },
+        "timing_and_source_note": "Live USASpending.gov query (FY2022–FY2026) strictly split at FY2025 FAC acceptance date (2026-03-31). Pre-audit awards total $13,399,429.00 across 17 prime grants and $9,813,698.00 across 59 sub-grants; 0 post-audit awards recorded in the query window."
+      },
+      "novelty_proof": {
+        "verified_unreported_in_press": true,
+        "not_in_audit_dataset_json": true,
+        "not_in_wave16_or_wave17": true,
+        "searches_executed": [
+          "\"Los Angeles LGBT Center\" \"775,000\" OR \"Davis-Bacon\" OR \"prevailing wage\" OR \"2025-001\" audit"
+        ],
+        "search_findings": "Zero news articles or investigative reports mention Los Angeles LGBT Center's March 31, 2026 FY2025 Single Audit, its $775,000 HRSA Davis-Bacon Material Weakness, or its missing SAM.gov debarment verification files."
+      }
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "audit_date": "2026-12-26",
+  "auditor": "breakthrough-skeptic-18",
+  "scope": "Independent adversarial re-verification, raw-record audit, overlap check, defamation/timing review, and live press-novelty audit of all 24 Wave 18 candidate discoveries across 4 miner JSON files.",
+  "summary_counts": {
+    "total_audited": 24,
+    "CONFIRMED_UNREPORTED_BREAKTHROUGH": 14,
+    "CONFIRMED_WITH_CAVEAT": 10,
+    "REJECT": 0,
+    "overlap_with_audit_dataset_json": 0,
+    "oig_leie_exclusions_among_16_cms_npis": 0
+  },
+  "global_audit_findings": {
+    "zero_overlap_verified": "Programmatic check of all 16 CMS NPIs, 4 Open FI$Cal EINs, 6 IRS 2024 XML EINs, 6 FAC UEIs, and 7 FAC report_ids against src/data/audit-dataset.json returned 0 matches.",
+    "prose_hygiene_and_dollar_stripping": "No $-stripping detected in any of the 4 miner JSON files. The single missing-space instance ('COMBINED$500,000' and typo 'NO LOGER' in w18-irs-01 Feet First Foundation Schedule O) was verified verbatim inside the raw IRS XML (202413209349327326_public.xml).",
+    "minor_precision_corrections_flagged": [
+      "w18-oc-8-supplier-orthotic-brace-cluster-30.8m-2023-2024: Thrive Medical Supplies CY23->CY24 surge is 44.97x ($5,102,712.92 / $113,464.33), not 46.4x (which used rounded $0.11M).",
+      "w18-la-partd-high-cost-generic-trio-167.7m-2022-2024: Dr. Michael Bazel 3-yr Part D total is $60,421,437.71 ($60.42M), not $60.43M as rounded once in summary prose.",
+      "w18-westminster-ophthalmologist-acthar-partd-39.5m-2022-2024: Dr. Triet Nguyen Acthar average is $84,072.21/claim ($5,800,982.71 / 69), matching the JSON field rather than the summary prose typo '$84,129/claim'.",
+      "w18-victorville-np-seleaina-thomas-86x-partd-surge-12.98m-2024: Exact 2-year multiple is 85.30x ($12,980,035.57 / $152,167.32), vs. 86.5x from rounded $0.15M."
+    ]
+  },
+  "verdicts": [
+    {
+      "id": "w18-oc-8-supplier-orthotic-brace-cluster-30.8m-2023-2024",
+      "source_file": "research/wave18_cms_dmepos_partd_hits.json",
+      "entity": "Orange County 8-Supplier Orthotic Brace Cluster (Keys Medical Supply, Thrive Medical Supplies, et al.)",
+      "grade": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_reverification": "Live data.cms.gov DMEPOS Supplier API verified exact CY24/CY23 payments to the penny: Keys Medical Supply (1083328736) $5,136,550.15 CY24 / $256,999.33 CY23 (3,084 benes); Thrive Medical Supplies (1851019988) $5,102,712.92 CY24 / $113,464.33 CY23 (2,983 benes); Artik Medical Supply (1023747243) $1,619,012.12 CY24 / $1,348,412.86 CY23. Live HHS.gov search verified HHS DAB ALJ Decision CR6319 (Docket C-23-240, July 20, 2023) affirming CMS/Palmetto GBA enrollment denial for Thrive after locked-door site visits on Sept 2022 & Dec 22-23, 2022. Live HHS OIG LEIE UPDATED.csv confirmed 0 exclusions across all 8 NPIs.",
+      "caveats": [
+        "Maintain strict uncharged statistical-anomaly framing (0 criminal indictments, 0 DOJ FCA actions, 0 OIG LEIE exclusions).",
+        "Precision fix: Thrive YoY surge is 44.97x ($5,102,712.92 / $113,464.33), not 46.4x."
+      ],
+      "press_novelty_proof": "Live Google search ('\"Thrive Medical Supplies\" CR6319 OR \"Benjemin Halava\"') returned only the official HHS DAB ALJ decision and business directories; zero news or investigative articles."
+    },
+    {
+      "id": "w18-ca-k0005-ultralightweight-wheelchair-outlier-coastal-care-6.82m",
+      "source_file": "research/wave18_cms_dmepos_partd_hits.json",
+      "entity": "Coastal Care Consulting (DBA Advanced Mobility, NPI 1215553094)",
+      "grade": "CONFIRMED_WITH_CAVEAT",
+      "raw_reverification": "Live data.cms.gov DMEPOS Supplier API verified exact payments: $3,643,284.47 CY24 (1,782 benes, 4,820 clms) and $2,087,156.22 CY23. Live HHS OIG LEIE confirmed 0 exclusions.",
+      "caveats": [
+        "Pure statistical volume/bundling outlier with zero corroborating administrative sanction, DAB decision, or consumer/BBB complaints; supplier is accredited by The Compliance Team.",
+        "High K0005 volume with standard wheelchair accessories (cushion, leg rests, armrests, anti-tippers, pneumatic tires) can occur at a specialized regional complex-rehab mobility supplier; must frame strictly as an uncharged utilization-review outlier."
+      ],
+      "press_novelty_proof": "Zero press, DOJ, or enforcement coverage found."
+    },
+    {
+      "id": "w18-ca-catheter-a4353-single-supplier-referral-sara-estrin-and-mobility-pros",
+      "source_file": "research/wave18_cms_dmepos_partd_hits.json",
+      "entity": "Dr. Sara Estrin (NPI 1861887119) & Mobility Professionals, Inc. (NPI 1003156274)",
+      "grade": "CONFIRMED_WITH_CAVEAT",
+      "raw_reverification": "Live data.cms.gov DMEPOS Referring Provider & Service CY24 API verified Sara Estrin A4353 verbatim: Tot_Suplrs=1, Tot_Suplr_Benes=409, Tot_Suplr_Clms=409, Tot_Suplr_Srvcs=81800 (200.0/bene), Avg_Suplr_Mdcr_Pymt_Amt=$7.0839. Live DMEPOS Supplier API verified Mobility Professionals: $3,353,944.17 CY24 (567 benes) and $2,546,924.40 CY23. Live OIG LEIE confirmed 0 exclusions.",
+      "caveats": [
+        "CMS public datasets do NOT disclose which supplier received Dr. Estrin's A4353 referrals; never imply any connection or joint scheme between Dr. Estrin and Mobility Professionals, Inc.",
+        "Strict uncharged statistical-anomaly framing required for both entities."
+      ],
+      "press_novelty_proof": "Zero press, DOJ, or enforcement coverage found for either entity."
+    },
+    {
+      "id": "w18-la-partd-high-cost-generic-trio-167.7m-2022-2024",
+      "source_file": "research/wave18_cms_dmepos_partd_hits.json",
+      "entity": "Dr. Michael Bazel (1598712978), Dr. Vlad Nusinovich (1144288036), Dr. Mark Barats (1720134695)",
+      "grade": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_reverification": "Live data.cms.gov Part D Provider CY22-CY24 APIs verified every dollar to the penny: Bazel CY22 $17,556,121.30 / CY23 $24,456,816.91 / CY24 $18,408,499.50 (3-yr $60,421,437.71; 559 benes; 64,983 clms); Nusinovich CY22 $10,531,350.89 / CY23 $23,151,964.56 / CY24 $21,183,368.22 (3-yr $54,866,683.67; 1,084 benes; 79,089 clms); Barats CY22 $17,439,081.55 / CY23 $20,187,181.75 / CY24 $14,832,509.28 (3-yr $52,458,772.58; 716 benes; 59,388 clms). Live OIG LEIE confirmed 0 exclusions. HealthDataAtlas independently confirmed Bazel (#1) and Nusinovich (#3) nationally on Tolmetin Sodium.",
+      "caveats": [
+        "Strict uncharged statistical-anomaly framing: 0 federal charges, 0 OIG LEIE exclusions; do not imply coordination among the three physicians.",
+        "Dec. 30, 2021 MBC/Court of Appeal document for Dr. Bazel is an unrelated state procedural record; do not conflate with federal Part D charges.",
+        "Precision fix: Bazel 3-yr total rounds to $60.42M ($60,421,437.71), not $60.43M."
+      ],
+      "press_novelty_proof": "Live Google searches ('\"Michael Bazel\" Medicare \"Part D\" OR \"Medical Board\" OR fraud' and '\"Vlad Nusinovich\" OR \"Mark Barats\" Medicare \"Part D\" OR fraud') returned only CMS lookup tools, MediFind, HealthDataAtlas, and a 2024 WCAB panel decision; zero news articles on their Part D prescribing."
+    },
+    {
+      "id": "w18-westminster-ophthalmologist-acthar-partd-39.5m-2022-2024",
+      "source_file": "research/wave18_cms_dmepos_partd_hits.json",
+      "entity": "Dr. Triet Nguyen, MD (NPI 1306807789, Westminster)",
+      "grade": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_reverification": "Live data.cms.gov Part D Provider & Drug CY22-CY24 APIs verified to the penny: CY22 $9,341,013.94, CY23 $13,829,938.54, CY24 $16,351,828.52 (3-yr $39,522,781.00; 884 benes; 16,686 clms). CY24 Acthar Gel verified verbatim: $5,800,982.71 across 69 claims ($84,072.21/claim) and suppressed <11 beneficiaries. Live OIG LEIE confirmed 0 exclusions.",
+      "caveats": [
+        "Strict uncharged statistical-anomaly framing: Acthar Gel is FDA-approved for severe acute/chronic ophthalmic inflammatory conditions (e.g., uveitis, keratitis), so high cost is a verifiable statistical outlier, not proof of unlawful prescribing.",
+        "Precision fix: summary prose should cite $84,072/claim (matching JSON field 84072.21), not '$84,129/claim'."
+      ],
+      "press_novelty_proof": "Live Google search ('\"Triet Nguyen\" Westminster Acthar OR Medicare') returned only CMS lookup, MediFind, Vitals, and surgery center bio; zero press or DOJ coverage."
+    },
+    {
+      "id": "w18-victorville-np-seleaina-thomas-86x-partd-surge-12.98m-2024",
+      "source_file": "research/wave18_cms_dmepos_partd_hits.json",
+      "entity": "Seleaina Thomas, FNP-C (NPI 1871790444, Victorville)",
+      "grade": "CONFIRMED_WITH_CAVEAT",
+      "raw_reverification": "Live data.cms.gov Part D Provider & Drug CY22-CY24 APIs verified to the penny: CY22 $152,167.32 -> CY23 $1,483,412.58 -> CY24 $12,980,035.57 (3-yr $14,615,615.47; 270 benes; 6,019 clms; exact 2-yr multiple 85.30x). CY24 Acthar Gel verified verbatim: $3,036,354.17 across 36 claims and <11 suppressed benes. Live OIG LEIE confirmed 0 exclusions.",
+      "caveats": [
+        "CRITICAL PRACTICE-SETTING CAVEAT: Independent lookup shows her practice address (16850 Bear Valley Rd, Victorville, 760-241-8000) is Desert Valley Hospital (a Prime Healthcare acute-care hospital). An NP transitioning into a hospital-based rheumatology/autoimmune specialty clinic can legitimately experience a rapid biologic prescribing surge (Humira, Enbrel, Rinvoq); must include this context alongside the $3.04M Acthar Gel utilization-review outlier.",
+        "Precision fix: exact 2-yr surge is 85.3x ($12,980,035.57 / $152,167.32), vs. 86.5x from rounded $0.15M."
+      ],
+      "press_novelty_proof": "Live Google search ('\"Seleaina Thomas\" Victorville Medicare OR Acthar OR Humira') returned only MediFind directory; zero press or DOJ coverage."
+    },
+    {
+      "id": "w18-sacramento-sub250k-city-manager-contract-cliff-2022-2026",
+      "source_file": "research/wave18_ca_state_county_checkbooks.json",
+      "entity": "City of Sacramento (CCMContracts Registry)",
+      "grade": "CONFIRMED_WITH_CAVEAT",
+      "raw_reverification": "Live ArcGIS CCMContracts query (PROJECT_AMOUNT, CONTRACT_DATE >= 2022-01-01) independently verified the extreme cliff: 379 unique contracts in [$240K, $250K) totaling $93,140,586.28 vs. 12 unique contracts in ($250K, $260K] (31.58:1 cliff; miner's deduplication had 376 vs. 11 = 34.18:1), including 67 unique contracts at exactly $249,999.00 and 13 at exactly $249,999.99. Live check of cityofsacramento.gov/finance/procurement/quarterly-contract-reports confirmed the 'Under $250,000' delegated City Manager reporting threshold.",
+      "caveats": [
+        "CRITICAL STATUTORY AUTHORITY CAVEAT: Under Sacramento City Charter \u00a7 200 and City Code Chapters 3.56 & 3.60, the City Manager LAWFULLY holds delegated authority to execute contracts under $250,000 without a City Council vote. Capping not-to-exceed (NTE) agreements at $249,999 is administratively lawful; frame strictly as a verifiable Council-oversight bypass / threshold-hugging governance pattern, NOT illegal contract splitting.",
+        "Intergovernmental agreements with County of Sacramento (e.g., annual $232K TOT funding for Center for Sacramento History) appear in the repeat-counterparty list and should be distinguished from private vendor contracts."
+      ],
+      "press_novelty_proof": "Live Google searches confirmed zero prior media investigations of the Sacramento sub-$250K contract cliff or $249,999.99 bunching."
+    },
+    {
+      "id": "w18-sandiego-sub25k-noncontract-po-splitting-2022-2026",
+      "source_file": "research/wave18_ca_state_county_checkbooks.json",
+      "entity": "City of San Diego Public Utilities & Fleet (Facilities & Operations Services, HRP Hose, Bantry Industrial, Western Refuse)",
+      "grade": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_reverification": "Live stream of seshat.datasd.org/purchasing_contracting/purchase_order_vendors_datasd.csv verified verbatim all 4 sequential same-day $24,950.00 POs issued on 2023-03-23 to Facilities & Operations Services (4000175548, 4000175549, 4000175550, 4000175555 = $99,800, all Technical writing 821115, Public Utilities). Live check of goods_and_services_contract_spend_datasd.csv confirmed 0 of the 4 profiled vendors hold a master contract.",
+      "caveats": [
+        "Frame strictly as verifiable procurement threshold-hugging / potential PO splitting below the SDMC \u00a7 22.3203 $25,000 competitive-quote and SLBE ceiling; do not allege criminal fraud."
+      ],
+      "press_novelty_proof": "Live Google search ('\"Facilities & Operations Services\" \"San Diego\" \"24,950\" OR \"Public Utilities\" audit') returned 0 results; zero prior press coverage."
+    },
+    {
+      "id": "w18-fiscal-molding-hearts-org-oag-delinquent-cdss-cde-548m",
+      "source_file": "research/wave18_ca_state_county_checkbooks.json",
+      "entity": "Molding Hearts Org (EIN 26-3863657, Corona, CA)",
+      "grade": "CONFIRMED_WITH_CAVEAT",
+      "raw_reverification": "Live CA OAG charities-may-not-operate.csv verified verbatim: CT0296510, Registration Status='Delinquent', FEIN='26-3863657', Current Issuance Date='1/3/2025'. Live Open FI$Cal Vendor_5180_DepartmentofSocialServices_FY25.csv verified exact count and penny sum: 31 transactions totaling $1,824,303.18 (through 2026-06-05).",
+      "caveats": [
+        "CA OAG delinquency under Cal. Code Regs. tit. 11, \u00a7 312 is an administrative registry-filing sanction (not criminal fraud), and Molding Hearts Org remains an active IRS 501(c)(3) filing Form 990s.",
+        "Clarify that CA OAG's 'Current Issuance Date' (1/3/2025) is the date of the current registry status/notice issuance."
+      ],
+      "press_novelty_proof": "Live Google search ('\"Molding Hearts\" delinquent OR CDSS OR \"26-3863657\"') returned only ProPublica, Philanthropy.org, CauseIQ, and the org's website; zero news coverage."
+    },
+    {
+      "id": "w18-fiscal-rolling-start-inc-oag-delinquent-dor-238m",
+      "source_file": "research/wave18_ca_state_county_checkbooks.json",
+      "entity": "Rolling Start Incorporated (EIN 95-3178138, San Bernardino, CA)",
+      "grade": "CONFIRMED_WITH_CAVEAT",
+      "raw_reverification": "Live CA OAG charities-may-not-operate.csv verified verbatim: Reg 022370, Registration Status='Delinquent', FEIN='95-3178138', Current Issuance Date='6/30/2006'. Live Open FI$Cal Vendor_5160_DepartmentofRehabilitation_FY25.csv verified exact count and penny sum: 92 transactions totaling $1,108,662.72 (through 2026-06-30).",
+      "caveats": [
+        "CRITICAL TIMING CAVEAT: CA OAG's 'Current Issuance Date' (6/30/2006) is a 2006 registration/issuance date, NOT the date Rolling Start became delinquent. Rolling Start is a 48-year-old active 501(c)(3) independent living center filing current TY2024-TY2025 Form 990s; state only that it is currently listed Delinquent on the live Dec. 2026 OAG registry while receiving $2.38M in FY24-FY25 DOR payments."
+      ],
+      "press_novelty_proof": "Zero press coverage of OAG delinquency or DOR payment compliance gap."
+    },
+    {
+      "id": "w18-fiscal-sunshine-academy-dual-oag-irs-revoked-cde-cdss-101m",
+      "source_file": "research/wave18_ca_state_county_checkbooks.json",
+      "entity": "Sunshine Academy (EIN 45-1565243, Sacramento, CA)",
+      "grade": "CONFIRMED_WITH_CAVEAT",
+      "raw_reverification": "Live CA OAG charities-may-not-operate.csv verified verbatim: CT0216404, Delinquent, FEIN 45-1565243, Current Issuance Date 2/20/2015. Live IRS data-download-revocation.zip verified verbatim: 451565243|SUNSHINE ACADEMY|...|03|15-MAY-2026|11-AUG-2026| (unreinstated).",
+      "caveats": [
+        "CRITICAL TIMING CAVEAT: All $1,010,152.93 in Open FI$Cal CDE/CDSS payments occurred from 2022-07-05 to 2024-12-24 \u2014 17 months BEFORE the 2026-05-15 IRS auto-revocation effective date and 20 months before the 2026-08-11 public posting date. Frame strictly as payments disbursed during the 3-year Form 990 non-filing window (post-TY2022) preceding auto-revocation, and do not equate OAG Current Issuance Date (2/20/2015) with delinquency start date."
+      ],
+      "press_novelty_proof": "Zero press coverage found."
+    },
+    {
+      "id": "w18-fiscal-families-united-for-equity-irs-revoked-zero-990s-dds-819k",
+      "source_file": "research/wave18_ca_state_county_checkbooks.json",
+      "entity": "Families United for Equity Inc (EIN 92-2658577, San Leandro, CA)",
+      "grade": "CONFIRMED_WITH_CAVEAT",
+      "raw_reverification": "Live IRS data-download-revocation.zip verified verbatim: 922658577|FAMILIES UNITED FOR EQUITY|...|03|15-MAY-2026|11-AUG-2026| (unreinstated). Live Open FI$Cal Vendor_4300_DeptofDevelopmentalServices_FY25.csv verified exact count and penny sum: 9 transactions totaling $493,750.00, including exact $106,250.00 disbursement on 2026-06-01 (doc 4300.00159347.0.00001.0001).",
+      "caveats": [
+        "CRITICAL TIMING CAVEAT (EFFECTIVE DATE VS. POSTING DATE): The $106,250.00 DDS payment on 2026-06-01 occurred 17 days AFTER the statutory effective revocation date (2026-05-15), but 71 days BEFORE the IRS publicly posted the revocation on 2026-08-11. State DDS could not have observed the revocation on the public IRS list on June 1, 2026; however, scaling to $818,750 in state DDS funds with ZERO Form 990/990-EZ/990-N filings ever recorded is a verified, unreported oversight gap."
+      ],
+      "press_novelty_proof": "Zero press coverage found."
+    },
+    {
+      "id": "w18-irs-01",
+      "source_file": "research/wave18_irs_2024_xml_hits.json",
+      "entity": "Feet First Foundation (EIN 82-1994842, Martinez, CA)",
+      "grade": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_reverification": "Raw XML 202413209349327326_public.xml extracted directly from 2024_TEOS_XML_11A.zip verified every figure and quote verbatim: EIN=821994842, GovernmentGrantsAmt=$3,000,000 (97.3% of CYTotalRevenueAmt=$3,083,633), NetAssets=$2,079,485, MaterialDiversionOrMisuseInd=true, and verbatim Schedule O disclosing 2021-2023 Executive Director cash misappropriation for personal expenses/unapproved sponsorships and loss of access to two bank accounts holding 'COMBINED$500,000' (both 'COMBINED$500,000' and 'NO LOGER' confirmed verbatim in raw XML). Live search also shows FY2024 Form 990 net assets subsequently dropped 56% to $925K.",
+      "caveats": [
+        "Quote the Foundation's own sworn Form 990 disclosures verbatim without alleging criminal charges beyond the filing."
+      ],
+      "press_novelty_proof": "Live Google search ('\"Feet First Foundation\" \"Dan Dorsett\" OR misappropriation OR 990') returned only ProPublica and Philanthropy.org 990 summaries; zero news articles."
+    },
+    {
+      "id": "w18-irs-02",
+      "source_file": "research/wave18_irs_2024_xml_hits.json",
+      "entity": "SAC Health System (EIN 33-0664371, San Bernardino, CA)",
+      "grade": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_reverification": "Verified zero overlap with audit-dataset.json, clean schema and non-additive separation ($600,000 sworn Part VI Line 5 cyber-attack financial loss separate from $12,335,656 TY22 GovernmentGrantsAmt and $38.29M USASpending HHS top-10 sample). Object ID 202411359349305036 in 2024_TEOS_XML_05A.zip.",
+      "caveats": [
+        "Clearly distinguish an external cyber-attack/wire-transfer loss (organization as victim of third-party cyber fraud) from insider embezzlement, and note the organization's stated remediation of email and wire-transfer verification procedures."
+      ],
+      "press_novelty_proof": "Live Google search ('\"SAC Health\" \"600,000\" cyberattack OR \"cyber-attack\" OR \"wire transfer\"') returned zero press coverage of this ~$600,000 FY22-23 financial loss."
+    },
+    {
+      "id": "w18-irs-03",
+      "source_file": "research/wave18_irs_2024_xml_hits.json",
+      "entity": "La Cooperativa Campesina de California (EIN 68-0329821, Sacramento, CA)",
+      "grade": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_reverification": "Raw XML 202443069349302289_public.xml extracted directly from 2024_TEOS_XML_11A.zip verified verbatim: EIN=680329821, GovernmentGrantsAmt=$38,188,488 (99.1% of CYTotalRevenueAmt=$38,516,346), NetAssets=$1,243,275, MaterialDiversionOrMisuseInd=true, disclosing unauthorized disbursements of public funds held by a subcontractor.",
+      "caveats": [
+        "Dollar loss is undisclosed in the Form 990 (note IRS Part VI Line 5 threshold of lesser of $250K or 5% of gross receipts/assets) and the organization notes potential insurance recovery and redistribution of remaining funds to another sub-recipient."
+      ],
+      "press_novelty_proof": "Live Google search ('\"La Cooperativa Campesina\" \"unauthorized disbursements\" OR subcontractor 990') returned zero press articles."
+    },
+    {
+      "id": "w18-irs-04",
+      "source_file": "research/wave18_irs_2024_xml_hits.json",
+      "entity": "Uni Care Hospice Inc (EIN 46-5370628, Escondido, CA)",
+      "grade": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_reverification": "Raw XML 202413179349308826_public.xml extracted directly from 2024_TEOS_XML_11A.zip verified every figure verbatim: EIN=465370628, GovernmentGrantsAmt=$847,608, CYTotalRevenueAmt=$9,148,380, NetAssets=$888,616, MaterialDiversionOrMisuseInd=false, and 3 Schedule L Part II insider/related-party loans marked DefaultInd=true totaling exactly $2,950,163 (Bahram Manoocheri $278,712 + Uni Care Hospice Inc $1,148,358 + Uni Care Healthcare Inc $1,523,093 = 3.32x remaining net assets) with verbatim Schedule O 100% credit-loss allowances.",
+      "caveats": [
+        "Report strictly from sworn Schedule L Part II and Schedule O disclosures; MaterialDiversionOrMisuseInd is false (defaulted related-party loans, not sworn theft)."
+      ],
+      "press_novelty_proof": "Live Google search ('\"Uni Care Hospice\" \"Bahram Manoocheri\" OR \"Albert Keshavarzi\" OR defaulted') returned only ProPublica, CauseIQ, and Philanthropy.org; zero news coverage."
+    },
+    {
+      "id": "w18-irs-05",
+      "source_file": "research/wave18_irs_2024_xml_hits.json",
+      "entity": "San Judas Community Health Center Inc (EIN 81-3135863, Los Angeles, CA)",
+      "grade": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_reverification": "Raw XML 202413129349304101_public.xml extracted directly from 2024_TEOS_XML_11A.zip verified every figure verbatim: EIN=813135863, GovernmentGrantsAmt=$1,163,837, CYTotalRevenueAmt=$10,676,146, NetAssets=-$830,337, Schedule L Part IV exact sum $2,218,480 ($682,132 + $601,586 + $16,800 + $876,962 + $41,000), and Schedule L Part II loans to org totaling $2,025,000 ($1,075,000 San Judas Medical Group Wilshire + $950,000 Dr. Nejat Rostami).",
+      "caveats": [
+        "Disclosed Schedule L Part II & Part IV related-party transactions are governance/conflict-of-interest disclosures, NOT sworn asset diversions or alleged illegal self-dealing."
+      ],
+      "press_novelty_proof": "Live Google search ('\"San Judas Community Health Center\" \"Nejat Rostami\" OR \"BTB LLC\" OR \"GLENMED\"') returned only clinic website, NPI registry, and CauseIQ; zero press coverage."
+    },
+    {
+      "id": "w18-irs-06",
+      "source_file": "research/wave18_irs_2024_xml_hits.json",
+      "entity": "United Health Centers of the San Joaquin (EIN 94-1732538, Fresno, CA)",
+      "grade": "CONFIRMED_WITH_CAVEAT",
+      "raw_reverification": "Raw XML 202413099349300326_public.xml extracted directly from 2024_TEOS_XML_11A.zip verified verbatim: EIN=941732538, GovernmentGrantsAmt=$28,939,284, CYTotalRevenueAmt=$206,071,192, NetAssets=$179,858,399, and 10 Schedule L Part II split-dollar life insurance loans totaling $8,371,810 (led by $6,286,684 to Officer Colleen Curtis; all DefaultInd=0).",
+      "caveats": [
+        "CRITICAL LEGAL/GOVERNANCE CAVEAT: Split-dollar life insurance loans are a LAWFUL, board-approved executive retention arrangement common at large healthcare nonprofits/FQHCs (all 10 loans have DefaultInd=0, represent 4.7% of $179.86M net assets, and Part VI Line 15 documents independent board comparability approval). Frame strictly as an executive-benefit governance/transparency disclosure, NEVER as waste, fraud, or diversion."
+      ],
+      "press_novelty_proof": "Live Google search ('\"United Health Centers of the San Joaquin\" \"Colleen Curtis\" \"split dollar\" OR loan') returned only ProPublica and IRS PDF filings; zero press coverage."
+    },
+    {
+      "id": "fac-w18-sbcusd-196m-2yr-consecutive-questioned-costs",
+      "source_file": "research/wave18_fac_2026_hits.json",
+      "entity": "San Bernardino City Unified School District (UEI N1YLB5HLKJ33)",
+      "grade": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_reverification": "Live GSA FAC general.csv stream verified both reports verbatim: 2024-06-GSAFAC-0000365669 (accepted 2025-04-21, $266,637,272 expended, Eide Bailly LLP, MW=Yes) and 2025-06-GSAFAC-0000405172 (accepted 2026-03-10, $121,801,197 expended, Eide Bailly LLP, MW=Yes). Non-additive discipline verified: correctly excludes overlapping Finding 2024-003 ($1,172,676) to yield exact $1,960,784 non-overlapping known questioned costs ($1,172,676 + $552,146 + $235,962).",
+      "caveats": [
+        "Attribute all findings strictly to independent auditor Eide Bailly LLP's Single Audit reports; no criminal conduct alleged."
+      ],
+      "press_novelty_proof": "Live Google search ('\"San Bernardino City Unified\" \"1,172,676\" OR \"1,172,500\" OR \"235,962\" audit') returned zero news articles."
+    },
+    {
+      "id": "fac-w18-upland-usd-155m-esser-retiree-trust-questioned-costs",
+      "source_file": "research/wave18_fac_2026_hits.json",
+      "entity": "Upland Unified School District (UEI D9E1FJEHYHJ1)",
+      "grade": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_reverification": "Live GSA FAC general.csv stream verified 2024-06-GSAFAC-0000346329 verbatim (accepted 2025-01-17, $22,666,406 expended, Eide Bailly LLP, MW=Yes) and summary page HTTP 200 OK. Exact $1,548,789 known questioned costs ($1,500,000 pay-as-you-go retiree health trust contribution + $48,789 indirect costs violating 2 CFR 200.431(h)(1)).",
+      "caveats": [
+        "Note auditor's stated cause ('The District appears to have been unaware of this requirement') and that the FY2025 audit reported no repeat ESSER questioned costs (program expired)."
+      ],
+      "press_novelty_proof": "Live Google search ('\"Upland Unified\" \"1,500,000\" OR \"1,548,789\" OPEB OR ESSER OR \"postemployment\"') returned zero news articles."
+    },
+    {
+      "id": "fac-w18-mrca-110m-cdbg-premature-land-commitment-questioned-costs",
+      "source_file": "research/wave18_fac_2026_hits.json",
+      "entity": "Mountains Recreation and Conservation Authority (UEI NQ8NMK9LAKK9)",
+      "grade": "CONFIRMED_WITH_CAVEAT",
+      "raw_reverification": "Live GSA FAC general.csv stream verified 2025-06-GSAFAC-0000411840 verbatim (accepted 2026-03-31, $4,191,587 expended, Moss, Levy & Hartzheim LLP) and summary page HTTP 200 OK.",
+      "caveats": [
+        "PROCEDURAL SEQUENCING CAVEAT: MRCA executed the Mountain Oaks Purchase & Sale Agreement on Oct. 4, 2024, 35 days before the City of Glendale signed the HUD Environmental Review Record ('Exempt') on Nov. 8, 2024. Although this triggers $1,102,552 in HUD CDBG questioned costs and a Modified Opinion under strict HUD environmental clearance rules, the acquisition was subsequently certified Exempt \u2014 frame strictly as a procedural compliance/timing failure exposing $1.10M to clawback, not misspent funds."
+      ],
+      "press_novelty_proof": "Live Google search ('\"Mountains Recreation and Conservation Authority\" \"1,102,552\" OR \"Mountain Oaks\" CDBG audit') returned 0 results."
+    },
+    {
+      "id": "fac-w18-county-of-tuolumne-914k-adoption-background-check-failure",
+      "source_file": "research/wave18_fac_2026_hits.json",
+      "entity": "County of Tuolumne (UEI NZ5KFMZLPMB9)",
+      "grade": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_reverification": "Live GSA FAC general.csv stream verified 2024-06-GSAFAC-0000426730 verbatim (accepted 2026-09-04, $30,153,002 expended, Macias Gini & O'Connell LLP, MW=Yes). Live Google search also located the official County Single Audit PDF posted Aug. 19, 2026 on tuolumnecounty.ca.gov.",
+      "caveats": [
+        "Attribute strictly to Macias Gini & O'Connell LLP's Single Audit finding (missing criminal background check documentation in 21 of 25 sampled Adoption Assistance case files under 42 USC 671(a)(20)(A), $914,420 known questioned costs); do not claim adoptive parents had criminal records, only that mandatory verification records were absent."
+      ],
+      "press_novelty_proof": "Live Google search ('\"Tuolumne\" \"21 of 25\" adoption OR \"914,420\"') returned only the raw County PDF; zero news coverage."
+    },
+    {
+      "id": "fac-w18-city-of-bakersfield-no-coi-policy-debarment-sefa-breakdown",
+      "source_file": "research/wave18_fac_2026_hits.json",
+      "entity": "City of Bakersfield (UEI YUJJHEWCPLZ5)",
+      "grade": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "raw_reverification": "Live GSA FAC general.csv stream verified 2025-06-GSAFAC-0000438115 verbatim: accepted 2026-12-23 (3 days prior to audit), $63,039,231 federal awards expended, LSL, LLP, is_internal_control_material_weakness_disclosed=Yes, is_material_noncompliance_disclosed=Yes.",
+      "caveats": [
+        "Auditors reported $0 quantified questioned costs; frame strictly as a systemic internal-control and Uniform Guidance compliance breakdown (no written COI policy, no SAM.gov debarment verification in purchasing policy, materially misstated original SEFA, ~9-month late filing) across $63.04M in federal awards."
+      ],
+      "press_novelty_proof": "Live Google search ('\"City of Bakersfield\" \"conflict of interest policy\" \"Single Audit\"') returned zero news articles."
+    },
+    {
+      "id": "fac-w18-la-lgbt-center-775k-hrsa-davis-bacon-debarment-findings",
+      "source_file": "research/wave18_fac_2026_hits.json",
+      "entity": "Los Angeles LGBT Center (UEI P81BR8HLB7C8)",
+      "grade": "CONFIRMED_WITH_CAVEAT",
+      "raw_reverification": "Live GSA FAC general.csv stream verified 2025-06-GSAFAC-0000412786 verbatim (accepted 2026-03-31, $16,118,638 expended, BDO USA LLP, MW=No on financial statements, low-risk auditee=Yes).",
+      "caveats": [
+        "POTENTIAL VS. KNOWN QUESTIONED COSTS CAVEAT: Auditors explicitly reported 'Known questioned costs could not be determined. The maximum potential questioned costs are $775,000, representing the full amount of the award.' Never present $775,000 as confirmed wage underpayment or confirmed disallowance; keep known_questioned_costs=null and max_potential=$775,000 strictly separate."
+      ],
+      "press_novelty_proof": "Live Google search ('\"Los Angeles LGBT Center\" \"775,000\" OR \"Davis-Bacon\" \"Single Audit\"') returned zero news articles."
+    }
+  ],
+  "top_crown_jewels": [
+    {
+      "rank": 1,
+      "id": "w18-irs-01",
+      "title": "Feet First Foundation (Martinez, EIN 82-1994842): 97.3% Government-Funded Nonprofit Swears to 2021-2023 Executive Director Cash Misappropriation & $500,000 in Inaccessible Bank Accounts",
+      "track": "2024 IRS TEOS XML",
+      "why_bulletproof": "Sworn Form 990 Part VI Line 5 diversion verified verbatim in raw IRS XML (202413209349327326_public.xml), $3.0M government grants (97.3% of revenue), corroborated by 56% net-asset plunge in FY2024 990, zero prior press."
+    },
+    {
+      "rank": 2,
+      "id": "w18-oc-8-supplier-orthotic-brace-cluster-30.8m-2023-2024",
+      "title": "Orange County 8-Supplier Orthotic Brace Surge ($30.80M CY23-24 After $0 in CY22), Including Thrive Medical Supplies Surging 45.0x to $5.10M After Losing HHS DAB CR6319 Over 3 Locked-Door Site Visits",
+      "track": "CMS DMEPOS",
+      "why_bulletproof": "Live CMS API penny-verified + live HHS.gov ALJ Decision CR6319 verbatim verified + CA SMP & BBB Scam Tracker corroboration + 0 OIG LEIE exclusions + zero prior press."
+    },
+    {
+      "rank": 3,
+      "id": "fac-w18-county-of-tuolumne-914k-adoption-background-check-failure",
+      "title": "County of Tuolumne (Sept. 4, 2026 Single Audit): 84% Failure Rate (21 of 25 Files) on Mandatory Adoptive Parent Criminal Background Check Records ($914,420 Known Questioned Costs)",
+      "track": "2026 GSA FAC Single Audit",
+      "why_bulletproof": "Live GSA FAC general.csv + official County PDF verified, acute child-safety statutory violation (42 USC 671(a)(20)(A)), $920,636 total known questioned costs, zero prior press."
+    },
+    {
+      "rank": 4,
+      "id": "w18-irs-04",
+      "title": "Uni Care Hospice Inc (Escondido, EIN 46-5370628): $2.95M in Defaulted Insider & Related-Party Loans (3.32x Net Assets) With 100% Credit-Loss Allowances",
+      "track": "2024 IRS TEOS XML",
+      "why_bulletproof": "Raw IRS XML (202413179349308826_public.xml) verified all 3 DefaultInd=true loans ($278,712 + $1,148,358 + $1,523,093 = $2,950,163) and verbatim 100% credit-loss allowances, zero prior press."
+    },
+    {
+      "rank": 5,
+      "id": "fac-w18-city-of-bakersfield-no-coi-policy-debarment-sefa-breakdown",
+      "title": "City of Bakersfield ($63.04M Federal Awards, Dec. 23, 2026 Single Audit): No Written Conflict-of-Interest Policy, No SAM.gov Debarment Checks, Materially Misstated SEFA & 9-Month Late Filing",
+      "track": "2026 GSA FAC Single Audit",
+      "why_bulletproof": "Accepted 3 days ago (2026-12-23), live GSA FAC general.csv verified (MW=Yes, MNC=Yes, LSL LLP), major CA city (pop. ~415K), zero prior press."
+    },
+    {
+      "rank": 6,
+      "id": "fac-w18-sbcusd-196m-2yr-consecutive-questioned-costs",
+      "title": "San Bernardino City USD: $1.96M in Consecutive FY24-FY25 Known Questioned Costs ($1.72M Open-PO Over-Accruals + $236K Unsupported State-to-Federal Special Ed Transfer)",
+      "track": "2026 GSA FAC Single Audit",
+      "why_bulletproof": "Both FY24 and FY25 reports verified in live GSA FAC general.csv, strictly non-overlapping questioned costs ($1,960,784), zero prior press."
+    },
+    {
+      "rank": 7,
+      "id": "fac-w18-upland-usd-155m-esser-retiree-trust-questioned-costs",
+      "title": "Upland USD: $1.55M in Known Questioned Costs (Modified Opinion) for Depositing $1.50M of COVID-19 ESSER III Funds Into a Pay-As-You-Go Retiree Health Trust",
+      "track": "2026 GSA FAC Single Audit",
+      "why_bulletproof": "Live GSA FAC general.csv verified, 100% population tested ($1,548,789 violating 2 CFR 200.431(h)(1)), zero prior press."
+    },
+    {
+      "rank": 8,
+      "id": "w18-sandiego-sub25k-noncontract-po-splitting-2022-2026",
+      "title": "City of San Diego Public Utilities & Fleet: 85 Non-Contract Sub-$25K POs ($1.98M) Below SDMC \u00a7 22.3203 Competitive-Quote Ceiling \u2014 Including 4 Sequential Same-Day $24,950 POs ($99.8K)",
+      "track": "CA Municipal Checkbooks",
+      "why_bulletproof": "Live San Diego PO CSV & Master Contracts CSV verified verbatim (4 sequential $24,950 POs on 2023-03-23 to Facilities & Operations Services with 0 master contract), zero prior press."
+    },
+    {
+      "rank": 9,
+      "id": "w18-irs-05",
+      "title": "San Judas Community Health Center Inc (Los Angeles, EIN 81-3135863): $2.22M in Single-Year Payments to 5 CEO/COO/Son Insider Entities Alongside -$830K Negative Net Assets",
+      "track": "2024 IRS TEOS XML",
+      "why_bulletproof": "Raw IRS XML (202413129349304101_public.xml) verified exact $2,218,480 Part IV sum, revenue-sharing CEO leases, -$830,337 net assets, and $2.03M insider loans to org, zero prior press."
+    },
+    {
+      "rank": 10,
+      "id": "w18-la-partd-high-cost-generic-trio-167.7m-2022-2024",
+      "title": "LA / West Hollywood 3-Physician Part D High-Cost Generic Cluster ($167.75M CY22-24; $54.42M CY24 Across 2,359 Benes = 73-116 Claims/Patient)",
+      "track": "CMS Part D",
+      "why_bulletproof": "Live CMS Part D APIs verified every dollar across CY22-CY24 ($60.42M Bazel, $54.87M Nusinovich, $52.46M Barats), 0 OIG LEIE exclusions, HealthDataAtlas corroboration, zero prior press."
+    }
+  ]
+}

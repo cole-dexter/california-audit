@@ -2,14 +2,14 @@
   "name": "California Public Spending Audit (2000–2026)",
   "canonical_url": "https://california.co-dex.io/",
   "repository_url": "https://github.com/cole-dexter/california-audit",
-  "as_of_date": "December 24, 2026",
+  "as_of_date": "December 26, 2026",
   "coverage_span": "2000–2026 (26-Year Audit)",
   "license": "CC-BY-4.0 (data) / MIT (code)",
   "non_additive_warning": "DO NOT sum dollar figures across categories, eras, regions, or cases into a single headline total. Specifically: (1) EDD prison-inmate claims ($400M–$810M) are a subset of EDD pandemic UI fraud ($20.0B–$32.6B); (2) Private-insurer fraud schemes (e.g., $1.6B EKRA portion of the Oct 2026 LA healthcare takedown; private/employer-insured workers' comp lien rings) are explicitly separated from California public-program totals; (3) High-Speed Rail ($126.1B–$231.3B), Delta Conveyance ($20.1B), and pre-AB 182 school CAB repayment schedules ($1.405B) are multi-decade capital/debt figures rather than single-year stolen funds; (4) Regional & local audits (LAHSA, SF HSH, CalOptima, Sacramento/San Diego homelessness) include state/federal pass-through grants counted in statewide portfolios; (5) Improper payment rates (CMS PERM, CalFresh PER) and unverified outcomes are not equivalent to proven criminal theft; and (6) Historical 2000–2017 cases are reported in nominal dollars of their respective eras alongside 2018–2026 audits.",
   "stats": {
-    "total_cases": 306,
+    "total_cases": 318,
     "regions": 8,
-    "timeline_events": 277,
+    "timeline_events": 285,
     "corruption_cases": 135,
     "statement_checks": 78,
     "fiscal_years_tracked": 27,
@@ -23,7 +23,7 @@
     "network_edges": 68,
     "high_risk_areas": 8,
     "reforms": 11,
-    "forensic_discoveries": 98,
+    "forensic_discoveries": 102,
     "cab_districts_analyzed": 8,
     "healthcare_fraud_waves": 5,
     "nonprofit_990_orgs": 16,
@@ -31,7 +31,7 @@
     "overtime_outliers": 14,
     "behested_overlaps": 14,
     "multi_domain_actors": 16,
-    "unique_sources": 1548
+    "unique_sources": 1571
   },
   "headline_metrics": [
     {
@@ -146,7 +146,7 @@
     },
     {
       "url": "https://california.co-dex.io/forensics",
-      "description": "Original Forensic Discoveries Lab — 98 Discoveries & 78 Statement Cross-Checks Across 15 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks, Wave 15 Six-Track Audit, Wave 16 Original Breakthroughs & Wave 17 Deep Breakthroughs)"
+      "description": "Original Forensic Discoveries Lab — 102 Discoveries & 78 Statement Cross-Checks Across 16 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks, Wave 15 Six-Track Audit, Wave 16 Original Breakthroughs, Wave 17 Deep Breakthroughs & Wave 18 Breakthroughs)"
     },
     {
       "url": "https://california.co-dex.io/money",
@@ -154,19 +154,19 @@
     },
     {
       "url": "https://california.co-dex.io/cases",
-      "description": "Cases & Ledger — 306 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
+      "description": "Cases & Ledger — 318 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
     },
     {
       "url": "https://california.co-dex.io/regions",
-      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 277-Milestone Chronology (1999–2026)"
+      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 285-Milestone Chronology (1999–2026)"
     },
     {
       "url": "https://california.co-dex.io/politics",
-      "description": "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 327 Entities"
+      "description": "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 343 Entities"
     },
     {
       "url": "https://california.co-dex.io/oversight",
-      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,548 Verified Primary Source URLs"
+      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,571 Verified Primary Source URLs"
     }
   ],
   "cases_index": [
@@ -4147,6 +4147,162 @@
       "amount_high_usd": 999553061,
       "is_subset": false,
       "url": "https://california.co-dex.io/cases?case=w17-ca-cms-q4xxx-surge-and-suppression-blindspot-2024"
+    },
+    {
+      "id": "w18-oc-8-supplier-orthotic-brace-cluster-2023-2024",
+      "title": "Orange County 8-Supplier Orthotic Brace Cluster ($30.80M CY23–24 After $0 in CY22), Including Thrive Medical Supplies Surging 45.0× After HHS DAB CR6319 Locked-Door Denial",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "CMS Medicare DMEPOS — 8 Newly Enumerated Orange County Suppliers (Keys Medical Supply, Thrive Medical Supplies, et al.)",
+      "amount_display": "$23.06M CY24 / $30.80M CY23–24",
+      "amount_low_usd": 23055870,
+      "amount_high_usd": 30797477,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w18-oc-8-supplier-orthotic-brace-cluster-2023-2024"
+    },
+    {
+      "id": "w18-la-partd-high-cost-generic-trio-and-acthar-outliers-2022-2024",
+      "title": "California Part D Statistical Outliers: LA/West Hollywood 3-Physician High-Cost Generic Cluster ($167.75M CY22–24), Dr. Triet Nguyen ($39.52M / $84,072/Claim Acthar) & NP Seleaina Thomas (85.3× Surge at Desert Valley Hospital)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "CMS Medicare Part D — 5 Unreported California Prescribers (Bazel, Nusinovich, Barats, Nguyen, Thomas)",
+      "amount_display": "$54.42M CY24 / $167.75M 3-Yr (LA Trio)",
+      "amount_low_usd": 54424377,
+      "amount_high_usd": 167746894,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w18-la-partd-high-cost-generic-trio-and-acthar-outliers-2022-2024"
+    },
+    {
+      "id": "w18-ca-catheter-a4353-and-wheelchair-k0005-dmepos-outliers-2022-2024",
+      "title": "California DMEPOS Category Outliers: A4353 Catheter Single-Supplier Referral (Dr. Sara Estrin, Tot_Suplrs=1) & Mobility Professionals ($7.34M) Plus K0005 Wheelchair Outlier Coastal Care Consulting ($6.82M)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "CMS Medicare DMEPOS — Dr. Sara Estrin (1861887119), Mobility Professionals (1003156274) & Coastal Care Consulting (1215553094)",
+      "amount_display": "$6.82M K0005 · $7.34M Mobility Pros · $579.5K A4353 Ref",
+      "amount_low_usd": 6824837,
+      "amount_high_usd": 7341900,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w18-ca-catheter-a4353-and-wheelchair-k0005-dmepos-outliers-2022-2024"
+    },
+    {
+      "id": "w18-feet-first-foundation-ed-misappropriation-inaccessible-accounts-2021-2024",
+      "title": "Feet First Foundation (Martinez, 97.3% Government-Funded): Sworn Form 990 Disclosure of 2021–2023 Executive Director Cash Misappropriation & $500,000 in Inaccessible Bank Accounts",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "Feet First Foundation (EIN 82-1994842, Martinez, CA)",
+      "amount_display": "$500,000 inaccessible cash",
+      "amount_low_usd": 500000,
+      "amount_high_usd": 500000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w18-feet-first-foundation-ed-misappropriation-inaccessible-accounts-2021-2024"
+    },
+    {
+      "id": "w18-uni-care-hospice-and-san-judas-chc-insider-loans-transactions-2023",
+      "title": "2024 IRS 990 Schedule L Insider Finance: Uni Care Hospice ($2.95M Defaulted Insider Loans = 3.32× Net Assets) & San Judas Community Health Center ($2.22M CEO/COO/Son Payments Amid -$830K Net Assets)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Uni Care Hospice Inc (EIN 46-5370628, Escondido) & San Judas Community Health Center Inc (EIN 81-3135863, Los Angeles)",
+      "amount_display": "$2.95M defaulted loans · $2.22M Sch L Part IV",
+      "amount_low_usd": 2218480,
+      "amount_high_usd": 2950163,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w18-uni-care-hospice-and-san-judas-chc-insider-loans-transactions-2023"
+    },
+    {
+      "id": "w18-la-cooperativa-sac-health-and-uhc-irs-2024-xml-disclosures-2022-2024",
+      "title": "2024 IRS 990 XML Disclosures: La Cooperativa Campesina Subcontractor Diversion, SAC Health $600K External Cyber-Attack Loss & United Health Centers $8.37M Lawful Executive Split-Dollar Loans",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "La Cooperativa Campesina (68-0329821), SAC Health System (33-0664371) & United Health Centers of the San Joaquin (94-1732538)",
+      "amount_display": "$600K cyber loss · $8.37M lawful retention loans",
+      "amount_low_usd": 600000,
+      "amount_high_usd": 8371810,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w18-la-cooperativa-sac-health-and-uhc-irs-2024-xml-disclosures-2022-2024"
+    },
+    {
+      "id": "w18-sacramento-sub250k-cliff-and-sandiego-sub25k-po-splitting-2022-2026",
+      "title": "Municipal Threshold-Hugging Checkbooks: City of Sacramento 31.6:1 Sub-$250K City Manager Cliff (379 vs 12; $93.14M) & City of San Diego Sub-$25K Non-Contract PO Splitting ($1.98M Across 85 POs)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "City of Sacramento (CCMContracts) & City of San Diego (Public Utilities & Fleet)",
+      "amount_display": "$93.14M Sac (31.6:1) · $1.98M SD (85 POs)",
+      "amount_low_usd": 1975990,
+      "amount_high_usd": 93140586,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w18-sacramento-sub250k-cliff-and-sandiego-sub25k-po-splitting-2022-2026"
+    },
+    {
+      "id": "w18-ca-open-fiscal-sanctioned-nonprofit-payees-2022-2026",
+      "title": "California Open FI$Cal Cross-Match: $9.69M Disbursed by CDSS, CDE, DOR & DDS to Four CA OAG 'May Not Operate' Delinquent or IRS Auto-Revoked Nonprofits (Molding Hearts, Rolling Start, Sunshine Academy, Families United)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "California Open FI$Cal (CDSS, CDE, DOR, DDS) — 4 Sanctioned Nonprofit Payees",
+      "amount_display": "$9.69M across 4 grantees",
+      "amount_low_usd": 2587640,
+      "amount_high_usd": 9687428,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w18-ca-open-fiscal-sanctioned-nonprofit-payees-2022-2026"
+    },
+    {
+      "id": "w18-san-bernardino-city-usd-consecutive-questioned-costs-2024-2025",
+      "title": "San Bernardino City Unified School District: $1.96M in Consecutive FY2024–FY2025 Known Single Audit Questioned Costs ($1.72M Unreceived Open-PO Over-Accruals + $236K Unsupported Special Ed Transfer)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "San Bernardino City Unified School District (UEI N1YLB5HLKJ33; Auditor: Eide Bailly LLP)",
+      "amount_display": "$1,960,784 known QC",
+      "amount_low_usd": 1960784,
+      "amount_high_usd": 1960784,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w18-san-bernardino-city-usd-consecutive-questioned-costs-2024-2025"
+    },
+    {
+      "id": "w18-upland-usd-esser-opeb-retiree-trust-questioned-costs-2024",
+      "title": "Upland Unified School District: $1.55M in Known Single Audit Questioned Costs (Modified Opinion) for Depositing $1.50M of COVID-19 ESSER III Funds Into a Pay-As-You-Go Retiree Health Trust",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "Upland Unified School District (UEI D9E1FJEHYHJ1; Auditor: Eide Bailly LLP)",
+      "amount_display": "$1,548,789 known QC",
+      "amount_low_usd": 1548789,
+      "amount_high_usd": 1548789,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w18-upland-usd-esser-opeb-retiree-trust-questioned-costs-2024"
+    },
+    {
+      "id": "w18-county-of-tuolumne-adoption-background-check-failure-2024-2026",
+      "title": "County of Tuolumne (Sept. 2026 Single Audit): 84% Failure Rate (21 of 25 Files) on Mandatory Adoptive Parent Criminal Background Check Records ($914,420 Known Questioned Costs)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "improper_payments",
+      "agency": "County of Tuolumne Health & Human Services (UEI NZ5KFMZLPMB9; Auditor: Macias Gini & O'Connell LLP)",
+      "amount_display": "$914,420 Adoption ($920.6K total QC)",
+      "amount_low_usd": 914420,
+      "amount_high_usd": 920636,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w18-county-of-tuolumne-adoption-background-check-failure-2024-2026"
+    },
+    {
+      "id": "w18-city-of-bakersfield-mrca-and-la-lgbt-center-fac-audits-2025-2026",
+      "title": "2026 FAC Compliance & Procedural Audits: City of Bakersfield Dec. 23 Breakdown ($63.04M SEFA, No COI/SAM.gov Policy), MRCA ($1.10M 35-Day ERR Timing Error) & LA LGBT Center ($775K Max Potential Davis-Bacon QC)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "City of Bakersfield (YUJJHEWCPLZ5), MRCA (NQ8NMK9LAKK9) & Los Angeles LGBT Center (P81BR8HLB7C8)",
+      "amount_display": "$0 Bakersfield QC · $1.10M MRCA ERR · $775K max pot. LA LGBT",
+      "amount_low_usd": 775000,
+      "amount_high_usd": 1102552,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w18-city-of-bakersfield-mrca-and-la-lgbt-center-fac-audits-2025-2026"
     }
   ],
   "corruption_cases_index": [

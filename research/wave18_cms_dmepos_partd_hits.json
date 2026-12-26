@@ -1,0 +1,1649 @@
+{
+  "metadata": {
+    "wave": "wave18",
+    "hunter": "cms-dmepos-partd-18",
+    "title": "California Medicare DMEPOS & Part D CY 2022\u20132024 Live-API Statistical Billing Outliers (Zero-Overlap Expansion: Orange County 8-Supplier Orthotic Brace Cluster, K0005 Wheelchair Concentration, A4353 Catheter Single-Supplier Referral & LA/OC/Inland Part D High-Cost Generic and Acthar Outliers)",
+    "query_date_utc": "2026-12-26",
+    "non_overlap_verification": {
+      "checked_against_file_count": 66,
+      "checked_against_key_files": [
+        "src/data/audit-dataset.json",
+        "research/wave10_healthcare_billing.json",
+        "research/wave11_cms_dme_labs.json",
+        "research/wave17_cms_medicare_outliers.json"
+      ],
+      "existing_npis_excluded_count": 214,
+      "new_npis_in_this_file": [
+        "1083328736",
+        "1851019988",
+        "1144948209",
+        "1184323743",
+        "1245006535",
+        "1023723905",
+        "1861270894",
+        "1023747243",
+        "1215553094",
+        "1861887119",
+        "1003156274",
+        "1598712978",
+        "1144288036",
+        "1720134695",
+        "1306807789",
+        "1871790444"
+      ],
+      "overlapping_npis_in_this_file": 0
+    },
+    "defamation_and_evidentiary_guardrail": "STRICT STATISTICAL-ANOMALY FRAMING: None of the 16 California DMEPOS suppliers or clinicians profiled in this file have been criminally indicted, convicted, named in a federal False Claims Act settlement, or excluded on the HHS OIG LEIE as of December 26, 2026. All figures are extracted verbatim from live CMS open data APIs (CY 2022\u20132024) and NPPES v2.1. Extreme Medicare payments, per-beneficiary costs, or claims-per-beneficiary ratios are verifiable public-record statistical outliers and are NOT proof of criminal fraud.",
+    "live_cms_and_federal_endpoints": {
+      "cms_dmepos_supplier_cy2024": "https://data.cms.gov/data-api/v1/dataset/a2d56d3f-3531-4315-9d87-e29986516b41/data",
+      "cms_dmepos_supplier_cy2023": "https://data.cms.gov/data-api/v1/dataset/7bb52a09-9eba-43f9-b7ec-57f65fbbc86c/data",
+      "cms_dmepos_supplier_cy2022": "https://data.cms.gov/data-api/v1/dataset/471f9c0d-12c4-4601-a547-559dcfa2d0e2/data",
+      "cms_dmepos_supplier_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/1746a83e-bb65-4300-8e02-21edbab77c6b/data",
+      "cms_dmepos_supplier_service_cy2023": "https://data.cms.gov/data-api/v1/dataset/44235fd3-6cf9-487f-928d-12998cd84071/data",
+      "cms_dmepos_referring_cy2024": "https://data.cms.gov/data-api/v1/dataset/f8603e5b-9c47-4c52-9b47-a4ef92dfada4/data",
+      "cms_dmepos_referring_cy2023": "https://data.cms.gov/data-api/v1/dataset/88810e12-f700-4c5f-ac3a-a71db686c454/data",
+      "cms_dmepos_referring_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/86b4807a-d63a-44be-bfdf-ffd398d5e623/data",
+      "cms_partd_provider_cy2024": "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data",
+      "cms_partd_provider_cy2023": "https://data.cms.gov/data-api/v1/dataset/42888afe-3b85-4a61-a4ee-091f00bd62bc/data",
+      "cms_partd_provider_cy2022": "https://data.cms.gov/data-api/v1/dataset/adcdaca6-0c9c-485f-af21-1abc16104d6c/data",
+      "cms_partd_provider_drug_cy2024": "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data",
+      "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1",
+      "hhs_oig_leie_csv": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv"
+    }
+  },
+  "california_peer_benchmarks_cy2024": {
+    "ca_dmepos_suppliers_cy2024": {
+      "total_ca_suppliers": 5172,
+      "median_pymt_all_ca": 5904.7,
+      "mean_pymt_all_ca": 246690.42,
+      "other_medical_supply_company_count": 435,
+      "median_pymt_other_medical_supply_company": 282784.71,
+      "median_per_bene_other_medical_supply_company": 754.89
+    },
+    "ca_partd_prescribers_cy2024_by_specialty": {
+      "Internal Medicine": {
+        "provider_count": 16107,
+        "median_drug_cost": 78197.3,
+        "median_claims": 649,
+        "median_cost_per_bene": 570.6,
+        "median_claims_per_bene": 5.92
+      },
+      "Emergency Medicine": {
+        "provider_count": 6135,
+        "median_drug_cost": 3304.49,
+        "median_claims": 159,
+        "median_cost_per_bene": 28.59,
+        "median_claims_per_bene": 1.46
+      },
+      "Nephrology": {
+        "provider_count": 999,
+        "median_drug_cost": 244624.27,
+        "median_claims": 1358,
+        "median_cost_per_bene": 1333.07,
+        "median_claims_per_bene": 6.51
+      },
+      "Ophthalmology": {
+        "provider_count": 2538,
+        "median_drug_cost": 83142.48,
+        "median_claims": 877.0,
+        "median_cost_per_bene": 350.22,
+        "median_claims_per_bene": 3.7
+      },
+      "Nurse Practitioner": {
+        "provider_count": 17506,
+        "median_drug_cost": 23143.83,
+        "median_claims": 299.0,
+        "median_cost_per_bene": 345.49,
+        "median_claims_per_bene": 3.52
+      }
+    },
+    "ca_dmepos_referring_cy2024_family_practice": {
+      "provider_count": 6651,
+      "median_pymt": 7173.62
+    }
+  },
+  "discoveries": [
+    {
+      "id": "w18-oc-8-supplier-orthotic-brace-cluster-30.8m-2023-2024",
+      "program": "CMS Medicare DMEPOS (by Supplier & by Supplier and Service)",
+      "category": "Verifiable CMS Medicare Statistical Billing Anomaly \u2014 Newly Enumerated Orthotic Brace Cluster",
+      "region": "Orange County (Tustin, Costa Mesa, Irvine, Huntington Beach, Santa Ana, Fountain Valley)",
+      "title": "Orange County 8-Supplier Orthotic Brace Surge ($30.80M Over CY 2023\u20132024 After $0.00 in CY 2022): Newly Enumerated Office-Suite Suppliers Include One Denied Enrollment After 3 Locked-Door Site Visits (HHS DAB CR6319) and One Now Deactivated",
+      "summary": "Eight newly enumerated Orange County 'Other Medical Supply Company' DMEPOS suppliers \u2014 all enumerated between August 2022 and November 2023 with $0.00 in CY 2022 Medicare payments \u2014 surged from $7.74M in CY 2023 to $23.06M in CY 2024 ($30.80M combined over CY 2023\u20132024; 13,755 CY 2024 supplier-beneficiary counts). All eight concentrate on the same 7-code knee/back orthotic brace basket (L1852, L1845, L1843, L0456, L0639, L0637, L0651), routinely billing ~1.95 bilateral knee braces per patient and individually out-billing national manufacturer DJO, LLC ($0.67M on those 7 codes in CA) by 3x to 6x. Two Fountain Valley suppliers (FV Medical Supplies, Inc. NPI 1023723905 and Exomed, Inc. NPI 1861270894) share the exact same building (10061 Talbert Ave, Suites 236 and 380). Thrive Medical Supplies, Inc. (NPI 1851019988, enumerated Aug 15, 2022 \u2014 one day before Perforce Medical Supplies, Inc. NPI 1144948209) lost an HHS Departmental Appeals Board ALJ decision (CR6319, July 20, 2023) affirming CMS's denial of its enrollment after Palmetto GBA inspectors found its Costa Mesa office locked with no staff on three site visits (Sept\u2013Dec 2022), yet subsequently surged 46.4x from $0.11M (CY 2023) to $5.10M (CY 2024). Keys Medical Supply, Inc. (NPI 1083328736, $5.14M in CY 2024, 19.8x YoY) was flagged in a Nov 21, 2024 California Senior Medicare Patrol presentation and three 2025 BBB Scam Tracker reports alleging unsolicited bilateral knee braces. Artik Medical Supply LLC (NPI 1023747243, $2.97M over CY 2023\u20132024) no longer appears in active NPPES records.",
+      "defamation_guardrail_status": "UNCHARGED STATISTICAL ANOMALY: None of the 8 suppliers or their authorized officials have been criminally indicted, convicted, named in a DOJ False Claims Act action, or excluded on the HHS OIG LEIE as of December 26, 2026. Findings reflect verifiable CMS Medicare DMEPOS payment records, public HHS DAB decision CR6319, and public consumer/SMP complaints, and do not constitute proof of criminal fraud.",
+      "novelty_and_press_check": {
+        "prior_news_or_doj_coverage": false,
+        "queries_run": [
+          "\"Keys Medical Supply\" Tustin OR \"Ruslan Kipnis\" Medicare OR fraud",
+          "\"Thrive Medical Supplies\" \"Costa Mesa\" OR \"Benjemin Halava\" Medicare OR fraud",
+          "\"Perforce Medical Supplies\" Irvine OR \"Kostadin Bagrenski\" Medicare OR fraud",
+          "\"Seaside Health Solutions\" \"Huntington Beach\" Medicare OR fraud OR BBB",
+          "\"Vivital, Inc.\" \"Santa Ana\" OR \"Fv Medical Supplies\" \"Fountain Valley\" Medicare OR fraud OR BBB",
+          "\"Exomed, Inc.\" \"Fountain Valley\" OR \"Artik Medical Supply\" \"Santa Ana\" Medicare OR fraud OR BBB",
+          "\"Keys Medical Supply\" OR \"Thrive Medical Supplies\" OR \"Perforce Medical Supplies\" indictment OR DOJ OR \"Justice Department\""
+        ],
+        "web_search_findings": "Zero news articles, zero DOJ press releases or indictments, and zero HHS OIG LEIE exclusions across all 8 suppliers. Public administrative/consumer records corroborate the CMS anomaly: HHS DAB ALJ Decision CR6319 (July 20, 2023) on Thrive Medical Supplies; California Health Advocates SMP presentation (Nov 21, 2024) naming Keys Medical Supply; and BBB Scam Tracker reports #951377, #963365, #1014501 (Keys) and #1149630 (Thrive)."
+      },
+      "corroborating_public_records": [
+        {
+          "source": "HHS Departmental Appeals Board ALJ Decision CR6319 (July 20, 2023)",
+          "url": "https://www.hhs.gov/about/agencies/dab/decisions/alj-decisions/2023/alj-cr6319/index.html",
+          "detail": "Affirmed CMS/Palmetto GBA denial of Thrive Medical Supplies, Inc. enrollment after three site visits (Sept 2022, Dec 22\u201323, 2022) found 185 Paularino Ave Ste D-104 locked with no employees present."
+        },
+        {
+          "source": "California Health Advocates Senior Medicare Patrol Presentation (Nov 21, 2024)",
+          "url": "https://cahealthadvocates.org/wp-content/uploads/2024/11/SMP-Presentation-for-11.21.2024.pdf",
+          "detail": "Listed Keys Medical Supply Inc (17461 Irvine Blvd Ste B, Tustin, CA 92780) as a suspected unsolicited-DME company."
+        },
+        {
+          "source": "BBB Scam Tracker Reports (#951377, #963365, #1014501, #1149630)",
+          "url": "https://www.bbb.org/scamtracker/lookupscam/1014501",
+          "detail": "Beneficiary complaints in 2025\u20132026 alleging unsolicited shipments of bilateral knee braces, back braces, and sleeves from Keys Medical Supply and Thrive Medical Supplies."
+        }
+      ],
+      "cluster_totals": {
+        "supplier_count": 8,
+        "cy2022_total_mdcr_pymt": 0.0,
+        "cy2023_total_mdcr_pymt": 7741607.06,
+        "cy2024_total_mdcr_pymt": 23055869.66,
+        "combined_cy2023_2024_mdcr_pymt": 30797476.72,
+        "cy2024_sum_supplier_benes": 13755
+      },
+      "suppliers": [
+        {
+          "npi": "1083328736",
+          "supplier_name": "KEYS MEDICAL SUPPLY, INC.",
+          "specialty_desc": "Other Medical Supply Company",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2023-01-09",
+          "nppes_last_updated": "2025-07-16",
+          "authorized_official": "RUSLAN KIPNIS (CEO)",
+          "practice_address": "17461 IRVINE BLVD STE B, TUSTIN, CA 927803026",
+          "telephone": "714-584-8013",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_mdcr_pymt_amt": 0.0,
+          "cy2023_mdcr_pymt_amt": 256999.33,
+          "cy2024_mdcr_pymt_amt": 5136550.15,
+          "combined_cy2023_2024_pymt_amt": 5393549.48,
+          "combined_cy2022_2024_pymt_amt": 5393549.48,
+          "cy2024_tot_suplr_benes": 3084,
+          "cy2024_tot_suplr_clms": 3097,
+          "cy2024_tot_suplr_srvcs": 11165,
+          "cy2024_pymt_per_bene": 1665.55,
+          "peer_comparison_ca_cy2024": {
+            "peer_group": "CA Other Medical Supply Company",
+            "ca_all_suppliers_median_pymt": 5904.7,
+            "ca_other_med_supply_median_pymt": 282784.71,
+            "ca_other_med_supply_median_per_bene": 754.89,
+            "multiple_of_ca_all_suppliers_median": 869.9,
+            "multiple_of_ca_other_med_supply_median": 18.2
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "L1852",
+              "hcpcs_desc": "Knee orthosis (ko), double upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated, off-the-shelf",
+              "tot_suplr_benes": 1259,
+              "tot_suplr_clms": 1260,
+              "tot_suplr_srvcs": 2457.0,
+              "avg_suplr_mdcr_pymt_amt": 457.8403,
+              "computed_total_mdcr_pymt": 1124913.51,
+              "srvcs_per_bene": 1.95
+            },
+            {
+              "hcpcs_cd": "L1845",
+              "hcpcs_desc": "Knee orthosis, double upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 473,
+              "tot_suplr_clms": 477,
+              "tot_suplr_srvcs": 919.0,
+              "avg_suplr_mdcr_pymt_amt": 784.6798,
+              "computed_total_mdcr_pymt": 721120.76,
+              "srvcs_per_bene": 1.94
+            },
+            {
+              "hcpcs_cd": "L0456",
+              "hcpcs_desc": "Tlso, flexible, provides trunk support, thoracic region, rigid posterior panel and soft anterior apron, extends from the sacrococcygeal junction and terminates just inferior to the scapular spine, restricts gross trunk motion in the sagittal plane, produces intracavitary pressure to reduce load on the intervertebral disks, includes straps and closures, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 796,
+              "tot_suplr_clms": 796,
+              "tot_suplr_srvcs": 796.0,
+              "avg_suplr_mdcr_pymt_amt": 900.3519,
+              "computed_total_mdcr_pymt": 716680.13,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L1843",
+              "hcpcs_desc": "Knee orthosis, single upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 297,
+              "tot_suplr_clms": 297,
+              "tot_suplr_srvcs": 585.0,
+              "avg_suplr_mdcr_pymt_amt": 815.5332,
+              "computed_total_mdcr_pymt": 477086.94,
+              "srvcs_per_bene": 1.97
+            },
+            {
+              "hcpcs_cd": "L0637",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, with rigid anterior and posterior frame/panels, posterior extends from sacrococcygeal junction to t-9 vertebra, lateral strength provided by rigid lateral frame/panels, produces intracavitary pressure to reduce load on intervertebral discs, includes straps, closures, may include padding, shoulder straps, pendulous abdomen design, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 464,
+              "tot_suplr_clms": 464,
+              "tot_suplr_srvcs": 464.0,
+              "avg_suplr_mdcr_pymt_amt": 1018.975,
+              "computed_total_mdcr_pymt": 472804.4,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L0639",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, rigid shell(s)/panel(s), posterior extends from sacrococcygeal junction to t-9 vertebra, anterior extends from symphysis pubis to xyphoid, produces intracavitary pressure to reduce load on the intervertebral discs, overall strength is provided by overlapping rigid material and stabilizing closures, includes straps, closures, may include soft interface, pendulous abdomen design, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 416,
+              "tot_suplr_clms": 416,
+              "tot_suplr_srvcs": 416.0,
+              "avg_suplr_mdcr_pymt_amt": 1050.4079,
+              "computed_total_mdcr_pymt": 436969.69,
+              "srvcs_per_bene": 1.0
+            }
+          ]
+        },
+        {
+          "npi": "1851019988",
+          "supplier_name": "THRIVE MEDICAL SUPPLIES, INC.",
+          "specialty_desc": "Other Medical Supply Company",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2022-08-15",
+          "nppes_last_updated": "2023-11-27",
+          "authorized_official": "BENJEMIN HALAVA (CEO)",
+          "practice_address": "185 PAULARINO AVE STE D-104, COSTA MESA, CA 926263324",
+          "telephone": "949-287-3399",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_mdcr_pymt_amt": 0.0,
+          "cy2023_mdcr_pymt_amt": 113464.33,
+          "cy2024_mdcr_pymt_amt": 5102712.92,
+          "combined_cy2023_2024_pymt_amt": 5216177.25,
+          "combined_cy2022_2024_pymt_amt": 5216177.25,
+          "cy2024_tot_suplr_benes": 2983,
+          "cy2024_tot_suplr_clms": 2987,
+          "cy2024_tot_suplr_srvcs": 11124,
+          "cy2024_pymt_per_bene": 1710.6,
+          "peer_comparison_ca_cy2024": {
+            "peer_group": "CA Other Medical Supply Company",
+            "ca_all_suppliers_median_pymt": 5904.7,
+            "ca_other_med_supply_median_pymt": 282784.71,
+            "ca_other_med_supply_median_per_bene": 754.89,
+            "multiple_of_ca_all_suppliers_median": 864.2,
+            "multiple_of_ca_other_med_supply_median": 18.0
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "L1852",
+              "hcpcs_desc": "Knee orthosis (ko), double upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated, off-the-shelf",
+              "tot_suplr_benes": 1274,
+              "tot_suplr_clms": 1275,
+              "tot_suplr_srvcs": 2495.0,
+              "avg_suplr_mdcr_pymt_amt": 464.4665,
+              "computed_total_mdcr_pymt": 1158843.85,
+              "srvcs_per_bene": 1.96
+            },
+            {
+              "hcpcs_cd": "L1845",
+              "hcpcs_desc": "Knee orthosis, double upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 762,
+              "tot_suplr_clms": 763,
+              "tot_suplr_srvcs": 1481.0,
+              "avg_suplr_mdcr_pymt_amt": 779.8214,
+              "computed_total_mdcr_pymt": 1154915.52,
+              "srvcs_per_bene": 1.94
+            },
+            {
+              "hcpcs_cd": "L0637",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, with rigid anterior and posterior frame/panels, posterior extends from sacrococcygeal junction to t-9 vertebra, lateral strength provided by rigid lateral frame/panels, produces intracavitary pressure to reduce load on intervertebral discs, includes straps, closures, may include padding, shoulder straps, pendulous abdomen design, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 667,
+              "tot_suplr_clms": 667,
+              "tot_suplr_srvcs": 667.0,
+              "avg_suplr_mdcr_pymt_amt": 1062.1467,
+              "computed_total_mdcr_pymt": 708451.87,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L0456",
+              "hcpcs_desc": "Tlso, flexible, provides trunk support, thoracic region, rigid posterior panel and soft anterior apron, extends from the sacrococcygeal junction and terminates just inferior to the scapular spine, restricts gross trunk motion in the sagittal plane, produces intracavitary pressure to reduce load on the intervertebral disks, includes straps and closures, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 696,
+              "tot_suplr_clms": 696,
+              "tot_suplr_srvcs": 696.0,
+              "avg_suplr_mdcr_pymt_amt": 898.3233,
+              "computed_total_mdcr_pymt": 625233.01,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L2397",
+              "hcpcs_desc": "Addition to lower extremity orthosis, suspension sleeve",
+              "tot_suplr_benes": 2084,
+              "tot_suplr_clms": 2085,
+              "tot_suplr_srvcs": 4068.0,
+              "avg_suplr_mdcr_pymt_amt": 107.5101,
+              "computed_total_mdcr_pymt": 437351.14,
+              "srvcs_per_bene": 1.95
+            },
+            {
+              "hcpcs_cd": "L0651",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, rigid shell(s)/panel(s), posterior extends from sacrococcygeal junction to t-9 vertebra, anterior extends from symphysis pubis to xyphoid, produces intracavitary pressure to reduce load on the intervertebral discs, overall strength is provided by overlapping rigid material and stabilizing closures, includes straps, closures, may include soft interface, pendulous abdomen design, prefabricated, off-the-shelf",
+              "tot_suplr_benes": 633,
+              "tot_suplr_clms": 633,
+              "tot_suplr_srvcs": 633.0,
+              "avg_suplr_mdcr_pymt_amt": 665.1962,
+              "computed_total_mdcr_pymt": 421069.22,
+              "srvcs_per_bene": 1.0
+            }
+          ]
+        },
+        {
+          "npi": "1144948209",
+          "supplier_name": "PERFORCE MEDICAL SUPPLIES, INC.",
+          "specialty_desc": "Other Medical Supply Company",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2022-08-16",
+          "nppes_last_updated": "2023-01-31",
+          "authorized_official": "KOSTADIN BAGRENSKI (CEO)",
+          "practice_address": "2062 BUSINESS CENTER DR STE 125, IRVINE, CA 926121109",
+          "telephone": "949-345-0174",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_mdcr_pymt_amt": 0.0,
+          "cy2023_mdcr_pymt_amt": 4330880.47,
+          "cy2024_mdcr_pymt_amt": 3245472.45,
+          "combined_cy2023_2024_pymt_amt": 7576352.92,
+          "combined_cy2022_2024_pymt_amt": 7576352.92,
+          "cy2024_tot_suplr_benes": 1536,
+          "cy2024_tot_suplr_clms": 1539,
+          "cy2024_tot_suplr_srvcs": 5548,
+          "cy2024_pymt_per_bene": 2112.94,
+          "peer_comparison_ca_cy2024": {
+            "peer_group": "CA Other Medical Supply Company",
+            "ca_all_suppliers_median_pymt": 5904.7,
+            "ca_other_med_supply_median_pymt": 282784.71,
+            "ca_other_med_supply_median_per_bene": 754.89,
+            "multiple_of_ca_all_suppliers_median": 549.6,
+            "multiple_of_ca_other_med_supply_median": 11.5
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "L1843",
+              "hcpcs_desc": "Knee orthosis, single upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 838,
+              "tot_suplr_clms": 840,
+              "tot_suplr_srvcs": 1643.0,
+              "avg_suplr_mdcr_pymt_amt": 823.1524,
+              "computed_total_mdcr_pymt": 1352439.42,
+              "srvcs_per_bene": 1.96
+            },
+            {
+              "hcpcs_cd": "L0639",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, rigid shell(s)/panel(s), posterior extends from sacrococcygeal junction to t-9 vertebra, anterior extends from symphysis pubis to xyphoid, produces intracavitary pressure to reduce load on the intervertebral discs, overall strength is provided by overlapping rigid material and stabilizing closures, includes straps, closures, may include soft interface, pendulous abdomen design, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 1038,
+              "tot_suplr_clms": 1038,
+              "tot_suplr_srvcs": 1038.0,
+              "avg_suplr_mdcr_pymt_amt": 1091.6252,
+              "computed_total_mdcr_pymt": 1133106.98,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L1845",
+              "hcpcs_desc": "Knee orthosis, double upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 183,
+              "tot_suplr_clms": 183,
+              "tot_suplr_srvcs": 356.0,
+              "avg_suplr_mdcr_pymt_amt": 736.199,
+              "computed_total_mdcr_pymt": 262086.85,
+              "srvcs_per_bene": 1.95
+            },
+            {
+              "hcpcs_cd": "L2397",
+              "hcpcs_desc": "Addition to lower extremity orthosis, suspension sleeve",
+              "tot_suplr_benes": 1032,
+              "tot_suplr_clms": 1032,
+              "tot_suplr_srvcs": 2020.0,
+              "avg_suplr_mdcr_pymt_amt": 103.817,
+              "computed_total_mdcr_pymt": 209710.32,
+              "srvcs_per_bene": 1.96
+            },
+            {
+              "hcpcs_cd": "L0637",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, with rigid anterior and posterior frame/panels, posterior extends from sacrococcygeal junction to t-9 vertebra, lateral strength provided by rigid lateral frame/panels, produces intracavitary pressure to reduce load on intervertebral discs, includes straps, closures, may include padding, shoulder straps, pendulous abdomen design, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 124,
+              "tot_suplr_clms": 124,
+              "tot_suplr_srvcs": 124.0,
+              "avg_suplr_mdcr_pymt_amt": 930.991,
+              "computed_total_mdcr_pymt": 115442.88,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L1971",
+              "hcpcs_desc": "Ankle foot orthosis, plastic or other material with ankle joint, prefabricated, includes fitting and adjustment",
+              "tot_suplr_benes": 99,
+              "tot_suplr_clms": 99,
+              "tot_suplr_srvcs": 192.0,
+              "avg_suplr_mdcr_pymt_amt": 416.1545,
+              "computed_total_mdcr_pymt": 79901.66,
+              "srvcs_per_bene": 1.94
+            }
+          ]
+        },
+        {
+          "npi": "1184323743",
+          "supplier_name": "SEASIDE HEALTH SOLUTIONS INC",
+          "specialty_desc": "Other Medical Supply Company",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2023-03-02",
+          "nppes_last_updated": "2023-03-02",
+          "authorized_official": "MARY MULDOWNEY (President)",
+          "practice_address": "16882 BOLSA CHICA ST STE 106, HUNTINGTON BEACH, CA 926493592",
+          "telephone": "909-248-3842",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_mdcr_pymt_amt": 0.0,
+          "cy2023_mdcr_pymt_amt": 0.0,
+          "cy2024_mdcr_pymt_amt": 2937004.69,
+          "combined_cy2023_2024_pymt_amt": 2937004.69,
+          "combined_cy2022_2024_pymt_amt": 2937004.69,
+          "cy2024_tot_suplr_benes": 1712,
+          "cy2024_tot_suplr_clms": 1720,
+          "cy2024_tot_suplr_srvcs": 8042,
+          "cy2024_pymt_per_bene": 1715.54,
+          "peer_comparison_ca_cy2024": {
+            "peer_group": "CA Other Medical Supply Company",
+            "ca_all_suppliers_median_pymt": 5904.7,
+            "ca_other_med_supply_median_pymt": 282784.71,
+            "ca_other_med_supply_median_per_bene": 754.89,
+            "multiple_of_ca_all_suppliers_median": 497.4,
+            "multiple_of_ca_other_med_supply_median": 10.4
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "L1852",
+              "hcpcs_desc": "Knee orthosis (ko), double upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated, off-the-shelf",
+              "tot_suplr_benes": 1550,
+              "tot_suplr_clms": 1553,
+              "tot_suplr_srvcs": 3071.0,
+              "avg_suplr_mdcr_pymt_amt": 491.0238,
+              "computed_total_mdcr_pymt": 1507934.12,
+              "srvcs_per_bene": 1.98
+            },
+            {
+              "hcpcs_cd": "L0651",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, rigid shell(s)/panel(s), posterior extends from sacrococcygeal junction to t-9 vertebra, anterior extends from symphysis pubis to xyphoid, produces intracavitary pressure to reduce load on the intervertebral discs, overall strength is provided by overlapping rigid material and stabilizing closures, includes straps, closures, may include soft interface, pendulous abdomen design, prefabricated, off-the-shelf",
+              "tot_suplr_benes": 1512,
+              "tot_suplr_clms": 1512,
+              "tot_suplr_srvcs": 1512.0,
+              "avg_suplr_mdcr_pymt_amt": 619.4195,
+              "computed_total_mdcr_pymt": 936562.35,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L2397",
+              "hcpcs_desc": "Addition to lower extremity orthosis, suspension sleeve",
+              "tot_suplr_benes": 1549,
+              "tot_suplr_clms": 1551,
+              "tot_suplr_srvcs": 3069.0,
+              "avg_suplr_mdcr_pymt_amt": 105.5651,
+              "computed_total_mdcr_pymt": 323979.41,
+              "srvcs_per_bene": 1.98
+            },
+            {
+              "hcpcs_cd": "L3916",
+              "hcpcs_desc": "Wrist hand orthosis, includes one or more nontorsion joint(s), elastic bands, turnbuckles, may include soft interface, straps, prefabricated, off-the-shelf",
+              "tot_suplr_benes": 247,
+              "tot_suplr_clms": 247,
+              "tot_suplr_srvcs": 387.0,
+              "avg_suplr_mdcr_pymt_amt": 430.9597,
+              "computed_total_mdcr_pymt": 166781.42,
+              "srvcs_per_bene": 1.57
+            }
+          ]
+        },
+        {
+          "npi": "1245006535",
+          "supplier_name": "VIVITAL, INC.",
+          "specialty_desc": "Other Medical Supply Company",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2023-11-28",
+          "nppes_last_updated": "2026-04-02",
+          "authorized_official": "KAREIM IQNAIBI (CEO)",
+          "practice_address": "1450 N TUSTIN AVE STE 150, SANTA ANA, CA 927058653",
+          "telephone": "657-235-8255",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_mdcr_pymt_amt": 0.0,
+          "cy2023_mdcr_pymt_amt": 0.0,
+          "cy2024_mdcr_pymt_amt": 2396716.42,
+          "combined_cy2023_2024_pymt_amt": 2396716.42,
+          "combined_cy2022_2024_pymt_amt": 2396716.42,
+          "cy2024_tot_suplr_benes": 1611,
+          "cy2024_tot_suplr_clms": 1613,
+          "cy2024_tot_suplr_srvcs": 5690,
+          "cy2024_pymt_per_bene": 1487.72,
+          "peer_comparison_ca_cy2024": {
+            "peer_group": "CA Other Medical Supply Company",
+            "ca_all_suppliers_median_pymt": 5904.7,
+            "ca_other_med_supply_median_pymt": 282784.71,
+            "ca_other_med_supply_median_per_bene": 754.89,
+            "multiple_of_ca_all_suppliers_median": 405.9,
+            "multiple_of_ca_other_med_supply_median": 8.5
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "L1852",
+              "hcpcs_desc": "Knee orthosis (ko), double upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated, off-the-shelf",
+              "tot_suplr_benes": 832,
+              "tot_suplr_clms": 832,
+              "tot_suplr_srvcs": 1579.0,
+              "avg_suplr_mdcr_pymt_amt": 452.0887,
+              "computed_total_mdcr_pymt": 713848.06,
+              "srvcs_per_bene": 1.9
+            },
+            {
+              "hcpcs_cd": "L0456",
+              "hcpcs_desc": "Tlso, flexible, provides trunk support, thoracic region, rigid posterior panel and soft anterior apron, extends from the sacrococcygeal junction and terminates just inferior to the scapular spine, restricts gross trunk motion in the sagittal plane, produces intracavitary pressure to reduce load on the intervertebral disks, includes straps and closures, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 598,
+              "tot_suplr_clms": 598,
+              "tot_suplr_srvcs": 598.0,
+              "avg_suplr_mdcr_pymt_amt": 899.0274,
+              "computed_total_mdcr_pymt": 537618.36,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L0651",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, rigid shell(s)/panel(s), posterior extends from sacrococcygeal junction to t-9 vertebra, anterior extends from symphysis pubis to xyphoid, produces intracavitary pressure to reduce load on the intervertebral discs, overall strength is provided by overlapping rigid material and stabilizing closures, includes straps, closures, may include soft interface, pendulous abdomen design, prefabricated, off-the-shelf",
+              "tot_suplr_benes": 404,
+              "tot_suplr_clms": 404,
+              "tot_suplr_srvcs": 404.0,
+              "avg_suplr_mdcr_pymt_amt": 623.251,
+              "computed_total_mdcr_pymt": 251793.41,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L2397",
+              "hcpcs_desc": "Addition to lower extremity orthosis, suspension sleeve",
+              "tot_suplr_benes": 1052,
+              "tot_suplr_clms": 1052,
+              "tot_suplr_srvcs": 1996.0,
+              "avg_suplr_mdcr_pymt_amt": 107.7922,
+              "computed_total_mdcr_pymt": 215153.33,
+              "srvcs_per_bene": 1.9
+            },
+            {
+              "hcpcs_cd": "L1845",
+              "hcpcs_desc": "Knee orthosis, double upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 137,
+              "tot_suplr_clms": 137,
+              "tot_suplr_srvcs": 265.0,
+              "avg_suplr_mdcr_pymt_amt": 776.6775,
+              "computed_total_mdcr_pymt": 205819.54,
+              "srvcs_per_bene": 1.93
+            },
+            {
+              "hcpcs_cd": "L0637",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, with rigid anterior and posterior frame/panels, posterior extends from sacrococcygeal junction to t-9 vertebra, lateral strength provided by rigid lateral frame/panels, produces intracavitary pressure to reduce load on intervertebral discs, includes straps, closures, may include padding, shoulder straps, pendulous abdomen design, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 141,
+              "tot_suplr_clms": 141,
+              "tot_suplr_srvcs": 141.0,
+              "avg_suplr_mdcr_pymt_amt": 1035.8079,
+              "computed_total_mdcr_pymt": 146048.92,
+              "srvcs_per_bene": 1.0
+            }
+          ]
+        },
+        {
+          "npi": "1023723905",
+          "supplier_name": "FV MEDICAL SUPPLIES, INC.",
+          "specialty_desc": "Other Medical Supply Company",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2023-01-16",
+          "nppes_last_updated": "2023-08-03",
+          "authorized_official": "CLARENCE BLAYLOCK (CEO)",
+          "practice_address": "10061 TALBERT AVE STE 236, FOUNTAIN VALLEY, CA 927085159",
+          "telephone": "714-485-5019",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_mdcr_pymt_amt": 0.0,
+          "cy2023_mdcr_pymt_amt": 1691850.07,
+          "cy2024_mdcr_pymt_amt": 1866197.51,
+          "combined_cy2023_2024_pymt_amt": 3558047.58,
+          "combined_cy2022_2024_pymt_amt": 3558047.58,
+          "cy2024_tot_suplr_benes": 979,
+          "cy2024_tot_suplr_clms": 980,
+          "cy2024_tot_suplr_srvcs": 3452,
+          "cy2024_pymt_per_bene": 1906.23,
+          "peer_comparison_ca_cy2024": {
+            "peer_group": "CA Other Medical Supply Company",
+            "ca_all_suppliers_median_pymt": 5904.7,
+            "ca_other_med_supply_median_pymt": 282784.71,
+            "ca_other_med_supply_median_per_bene": 754.89,
+            "multiple_of_ca_all_suppliers_median": 316.1,
+            "multiple_of_ca_other_med_supply_median": 6.6
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "L1845",
+              "hcpcs_desc": "Knee orthosis, double upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 486,
+              "tot_suplr_clms": 486,
+              "tot_suplr_srvcs": 944.0,
+              "avg_suplr_mdcr_pymt_amt": 725.9639,
+              "computed_total_mdcr_pymt": 685309.93,
+              "srvcs_per_bene": 1.94
+            },
+            {
+              "hcpcs_cd": "L0637",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, with rigid anterior and posterior frame/panels, posterior extends from sacrococcygeal junction to t-9 vertebra, lateral strength provided by rigid lateral frame/panels, produces intracavitary pressure to reduce load on intervertebral discs, includes straps, closures, may include padding, shoulder straps, pendulous abdomen design, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 474,
+              "tot_suplr_clms": 474,
+              "tot_suplr_srvcs": 474.0,
+              "avg_suplr_mdcr_pymt_amt": 1053.5298,
+              "computed_total_mdcr_pymt": 499373.12,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L0639",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, rigid shell(s)/panel(s), posterior extends from sacrococcygeal junction to t-9 vertebra, anterior extends from symphysis pubis to xyphoid, produces intracavitary pressure to reduce load on the intervertebral discs, overall strength is provided by overlapping rigid material and stabilizing closures, includes straps, closures, may include soft interface, pendulous abdomen design, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 139,
+              "tot_suplr_clms": 139,
+              "tot_suplr_srvcs": 139.0,
+              "avg_suplr_mdcr_pymt_amt": 1124.3639,
+              "computed_total_mdcr_pymt": 156286.58,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L2397",
+              "hcpcs_desc": "Addition to lower extremity orthosis, suspension sleeve",
+              "tot_suplr_benes": 652,
+              "tot_suplr_clms": 652,
+              "tot_suplr_srvcs": 1254.0,
+              "avg_suplr_mdcr_pymt_amt": 112.0041,
+              "computed_total_mdcr_pymt": 140453.1,
+              "srvcs_per_bene": 1.92
+            },
+            {
+              "hcpcs_cd": "L1843",
+              "hcpcs_desc": "Knee orthosis, single upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 86,
+              "tot_suplr_clms": 86,
+              "tot_suplr_srvcs": 169.0,
+              "avg_suplr_mdcr_pymt_amt": 820.4751,
+              "computed_total_mdcr_pymt": 138660.29,
+              "srvcs_per_bene": 1.97
+            },
+            {
+              "hcpcs_cd": "L1852",
+              "hcpcs_desc": "Knee orthosis (ko), double upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated, off-the-shelf",
+              "tot_suplr_benes": 81,
+              "tot_suplr_clms": 81,
+              "tot_suplr_srvcs": 141.0,
+              "avg_suplr_mdcr_pymt_amt": 508.5496,
+              "computed_total_mdcr_pymt": 71705.49,
+              "srvcs_per_bene": 1.74
+            }
+          ]
+        },
+        {
+          "npi": "1861270894",
+          "supplier_name": "EXOMED, INC.",
+          "specialty_desc": "Other Medical Supply Company",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2023-09-20",
+          "nppes_last_updated": "2024-01-31",
+          "authorized_official": "LINSY ENRIQUEZ (CEO)",
+          "practice_address": "10061 TALBERT AVE STE 380, FOUNTAIN VALLEY, CA 927085159",
+          "telephone": "714-248-5482",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_mdcr_pymt_amt": 0.0,
+          "cy2023_mdcr_pymt_amt": 0.0,
+          "cy2024_mdcr_pymt_amt": 752203.4,
+          "combined_cy2023_2024_pymt_amt": 752203.4,
+          "combined_cy2022_2024_pymt_amt": 752203.4,
+          "cy2024_tot_suplr_benes": 370,
+          "cy2024_tot_suplr_clms": 375,
+          "cy2024_tot_suplr_srvcs": 1299,
+          "cy2024_pymt_per_bene": 2032.98,
+          "peer_comparison_ca_cy2024": {
+            "peer_group": "CA Other Medical Supply Company",
+            "ca_all_suppliers_median_pymt": 5904.7,
+            "ca_other_med_supply_median_pymt": 282784.71,
+            "ca_other_med_supply_median_per_bene": 754.89,
+            "multiple_of_ca_all_suppliers_median": 127.4,
+            "multiple_of_ca_other_med_supply_median": 2.7
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "L1845",
+              "hcpcs_desc": "Knee orthosis, double upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 240,
+              "tot_suplr_clms": 241,
+              "tot_suplr_srvcs": 455.0,
+              "avg_suplr_mdcr_pymt_amt": 768.4424,
+              "computed_total_mdcr_pymt": 349641.27,
+              "srvcs_per_bene": 1.9
+            },
+            {
+              "hcpcs_cd": "L0637",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, with rigid anterior and posterior frame/panels, posterior extends from sacrococcygeal junction to t-9 vertebra, lateral strength provided by rigid lateral frame/panels, produces intracavitary pressure to reduce load on intervertebral discs, includes straps, closures, may include padding, shoulder straps, pendulous abdomen design, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 258,
+              "tot_suplr_clms": 258,
+              "tot_suplr_srvcs": 258.0,
+              "avg_suplr_mdcr_pymt_amt": 1082.3938,
+              "computed_total_mdcr_pymt": 279257.61,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L2397",
+              "hcpcs_desc": "Addition to lower extremity orthosis, suspension sleeve",
+              "tot_suplr_benes": 246,
+              "tot_suplr_clms": 247,
+              "tot_suplr_srvcs": 466.0,
+              "avg_suplr_mdcr_pymt_amt": 108.6505,
+              "computed_total_mdcr_pymt": 50631.12,
+              "srvcs_per_bene": 1.89
+            },
+            {
+              "hcpcs_cd": "L0639",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, rigid shell(s)/panel(s), posterior extends from sacrococcygeal junction to t-9 vertebra, anterior extends from symphysis pubis to xyphoid, produces intracavitary pressure to reduce load on the intervertebral discs, overall strength is provided by overlapping rigid material and stabilizing closures, includes straps, closures, may include soft interface, pendulous abdomen design, prefabricated item that has been trimmed, bent, molded, assembled, or otherwise customized to fit a specific patient by an individual with expertise",
+              "tot_suplr_benes": 20,
+              "tot_suplr_clms": 20,
+              "tot_suplr_srvcs": 20.0,
+              "avg_suplr_mdcr_pymt_amt": 1058.149,
+              "computed_total_mdcr_pymt": 21162.98,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L3916",
+              "hcpcs_desc": "Wrist hand orthosis, includes one or more nontorsion joint(s), elastic bands, turnbuckles, may include soft interface, straps, prefabricated, off-the-shelf",
+              "tot_suplr_benes": 26,
+              "tot_suplr_clms": 26,
+              "tot_suplr_srvcs": 46.0,
+              "avg_suplr_mdcr_pymt_amt": 432.688,
+              "computed_total_mdcr_pymt": 19903.65,
+              "srvcs_per_bene": 1.77
+            },
+            {
+              "hcpcs_cd": "L3960",
+              "hcpcs_desc": "Shoulder elbow wrist hand orthosis, abduction positioning, airplane design, prefabricated, includes fitting and adjustment",
+              "tot_suplr_benes": 17,
+              "tot_suplr_clms": 17,
+              "tot_suplr_srvcs": 17.0,
+              "avg_suplr_mdcr_pymt_amt": 757.7229,
+              "computed_total_mdcr_pymt": 12881.29,
+              "srvcs_per_bene": 1.0
+            }
+          ]
+        },
+        {
+          "npi": "1023747243",
+          "supplier_name": "Artik Medical Supply Llc",
+          "specialty_desc": "Medical Supply Company with Orthotist",
+          "nppes_status": "DEACTIVATED_OR_NOT_IN_ACTIVE_NPPES",
+          "nppes_enumeration_date": null,
+          "nppes_last_updated": null,
+          "authorized_official": null,
+          "practice_address": "901 W Civic Center Dr Ste 200u1, Santa Ana, CA 92703",
+          "telephone": null,
+          "hhs_oig_leie_excluded": false,
+          "cy2022_mdcr_pymt_amt": 0.0,
+          "cy2023_mdcr_pymt_amt": 1348412.86,
+          "cy2024_mdcr_pymt_amt": 1619012.12,
+          "combined_cy2023_2024_pymt_amt": 2967424.98,
+          "combined_cy2022_2024_pymt_amt": 2967424.98,
+          "cy2024_tot_suplr_benes": 1480,
+          "cy2024_tot_suplr_clms": 2337,
+          "cy2024_tot_suplr_srvcs": 3564,
+          "cy2024_pymt_per_bene": 1093.93,
+          "peer_comparison_ca_cy2024": {
+            "peer_group": "All CA DMEPOS Suppliers",
+            "ca_all_suppliers_median_pymt": 5904.7,
+            "ca_other_med_supply_median_pymt": 282784.71,
+            "ca_other_med_supply_median_per_bene": 754.89,
+            "multiple_of_ca_all_suppliers_median": 274.2,
+            "multiple_of_ca_other_med_supply_median": 5.7
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "L0651",
+              "hcpcs_desc": "Lumbar-sacral orthosis, sagittal-coronal control, rigid shell(s)/panel(s), posterior extends from sacrococcygeal junction to t-9 vertebra, anterior extends from symphysis pubis to xyphoid, produces intracavitary pressure to reduce load on the intervertebral discs, overall strength is provided by overlapping rigid material and stabilizing closures, includes straps, closures, may include soft interface, pendulous abdomen design, prefabricated, off-the-shelf",
+              "tot_suplr_benes": 627,
+              "tot_suplr_clms": 627,
+              "tot_suplr_srvcs": 627.0,
+              "avg_suplr_mdcr_pymt_amt": 665.9333,
+              "computed_total_mdcr_pymt": 417540.2,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "L3916",
+              "hcpcs_desc": "Wrist hand orthosis, includes one or more nontorsion joint(s), elastic bands, turnbuckles, may include soft interface, straps, prefabricated, off-the-shelf",
+              "tot_suplr_benes": 478,
+              "tot_suplr_clms": 479,
+              "tot_suplr_srvcs": 859.0,
+              "avg_suplr_mdcr_pymt_amt": 434.7878,
+              "computed_total_mdcr_pymt": 373482.73,
+              "srvcs_per_bene": 1.8
+            },
+            {
+              "hcpcs_cd": "L1971",
+              "hcpcs_desc": "Ankle foot orthosis, plastic or other material with ankle joint, prefabricated, includes fitting and adjustment",
+              "tot_suplr_benes": 345,
+              "tot_suplr_clms": 347,
+              "tot_suplr_srvcs": 643.0,
+              "avg_suplr_mdcr_pymt_amt": 421.2361,
+              "computed_total_mdcr_pymt": 270854.83,
+              "srvcs_per_bene": 1.86
+            },
+            {
+              "hcpcs_cd": "L1852",
+              "hcpcs_desc": "Knee orthosis (ko), double upright, thigh and calf, with adjustable flexion and extension joint (unicentric or polycentric), medial-lateral and rotation control, with or without varus/valgus adjustment, prefabricated, off-the-shelf",
+              "tot_suplr_benes": 248,
+              "tot_suplr_clms": 475,
+              "tot_suplr_srvcs": 475.0,
+              "avg_suplr_mdcr_pymt_amt": 481.8,
+              "computed_total_mdcr_pymt": 228854.98,
+              "srvcs_per_bene": 1.92
+            },
+            {
+              "hcpcs_cd": "L3960",
+              "hcpcs_desc": "Shoulder elbow wrist hand orthosis, abduction positioning, airplane design, prefabricated, includes fitting and adjustment",
+              "tot_suplr_benes": 134,
+              "tot_suplr_clms": 134,
+              "tot_suplr_srvcs": 134.0,
+              "avg_suplr_mdcr_pymt_amt": 748.7855,
+              "computed_total_mdcr_pymt": 100337.26,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "E0691",
+              "hcpcs_desc": "Ultraviolet light therapy system, includes bulbs/lamps, timer and eye protection; treatment area 2 square feet or less",
+              "tot_suplr_benes": 94,
+              "tot_suplr_clms": 94,
+              "tot_suplr_srvcs": 94.0,
+              "avg_suplr_mdcr_pymt_amt": 959.9681,
+              "computed_total_mdcr_pymt": 90237.0,
+              "srvcs_per_bene": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w18-ca-k0005-ultralightweight-wheelchair-outlier-coastal-care-6.82m",
+      "program": "CMS Medicare DMEPOS (by Supplier & by Supplier and Service)",
+      "category": "Verifiable CMS Medicare Statistical Billing Anomaly \u2014 Ultralightweight Wheelchair (K0005) Concentration",
+      "region": "Orange County (Orange, CA)",
+      "title": "Orange County Ultralightweight Wheelchair (K0005) Outlier: Coastal Care Consulting (DBA Advanced Mobility) Collects $6.82M Over CY 2022\u20132024 ($3.64M in CY 2024) \u2014 3.4x Larger Than #2 California K0005 Supplier",
+      "summary": "Coastal Care Consulting (NPI 1215553094, DBA Advanced Mobility, Orange, CA; AO: Bret Parker, CEO; enumerated June 17, 2020) grew Medicare DMEPOS receipts +234% over two years from $1.09M (CY 2022) to $2.09M (CY 2023) to $3.64M in CY 2024 ($6.82M combined, 12.9x the CA Other Medical Supply Company median). In CY 2024, Coastal Care Consulting ranked #1 in California on HCPCS K0005 (ultralightweight wheelchair) at $2.34M across 1,225 beneficiaries \u2014 3.4x the #2 California K0005 supplier ($0.69M, 383 benes) \u2014 while billing nearly every K0005 beneficiary an identical 5-code accessory bundle (E2611 back cushion 1,103 benes; E0990 elevating leg rests 1,223 benes / 2,450 units; E0973 adjustable armrests 1,224 benes / 2,454 units; E0971 anti-tipping devices 1,226 benes / 2,458 units; E2211 pneumatic tires 1,219 benes / 2,443 units).",
+      "defamation_guardrail_status": "UNCHARGED STATISTICAL ANOMALY: Coastal Care Consulting (DBA Advanced Mobility) is accredited by The Compliance Team, has zero DOJ charges, zero civil settlements, and zero HHS OIG LEIE exclusions as of December 26, 2026. The 3.4x market concentration and near-100% accessory-bundling rate on K0005 represent verifiable CMS statistical outliers warranting medical-necessity documentation review, not proof of fraud.",
+      "novelty_and_press_check": {
+        "prior_news_or_doj_coverage": false,
+        "queries_run": [
+          "\"Coastal Care Consulting\" Orange California wheelchair OR Medicare OR fraud"
+        ],
+        "web_search_findings": "Zero news articles, zero DOJ actions, zero BBB complaints, and zero HHS OIG LEIE exclusions; only NPI directory listings and Compliance Team accreditation directory appear."
+      },
+      "suppliers": [
+        {
+          "npi": "1215553094",
+          "supplier_name": "COASTAL CARE CONSULTING",
+          "specialty_desc": "Other Medical Supply Company",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2020-06-17",
+          "nppes_last_updated": "2026-06-26",
+          "authorized_official": "BRET PARKER (CEO)",
+          "practice_address": "1938 N BATAVIA ST STE G, ORANGE, CA 928654140",
+          "telephone": "657-224-9183",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_mdcr_pymt_amt": 1094395.89,
+          "cy2023_mdcr_pymt_amt": 2087156.22,
+          "cy2024_mdcr_pymt_amt": 3643284.47,
+          "combined_cy2023_2024_pymt_amt": 5730440.69,
+          "combined_cy2022_2024_pymt_amt": 6824836.58,
+          "cy2024_tot_suplr_benes": 1782,
+          "cy2024_tot_suplr_clms": 4820,
+          "cy2024_tot_suplr_srvcs": 18232,
+          "cy2024_pymt_per_bene": 2044.49,
+          "peer_comparison_ca_cy2024": {
+            "peer_group": "CA Other Medical Supply Company",
+            "ca_all_suppliers_median_pymt": 5904.7,
+            "ca_other_med_supply_median_pymt": 282784.71,
+            "ca_other_med_supply_median_per_bene": 754.89,
+            "multiple_of_ca_all_suppliers_median": 617.0,
+            "multiple_of_ca_other_med_supply_median": 12.9
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "K0005",
+              "hcpcs_desc": "Ultralightweight wheelchair",
+              "tot_suplr_benes": 1225,
+              "tot_suplr_clms": 1225,
+              "tot_suplr_srvcs": 1225.0,
+              "avg_suplr_mdcr_pymt_amt": 1910.3403,
+              "computed_total_mdcr_pymt": 2340166.81,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "E2611",
+              "hcpcs_desc": "General use wheelchair back cushion, width less than 22 inches, any height, including any type mounting hardware",
+              "tot_suplr_benes": 1103,
+              "tot_suplr_clms": 1103,
+              "tot_suplr_srvcs": 1103.0,
+              "avg_suplr_mdcr_pymt_amt": 282.894,
+              "computed_total_mdcr_pymt": 312032.11,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "E0990",
+              "hcpcs_desc": "Wheelchair accessory, elevating leg rest, complete assembly, each",
+              "tot_suplr_benes": 1223,
+              "tot_suplr_clms": 1226,
+              "tot_suplr_srvcs": 2450.0,
+              "avg_suplr_mdcr_pymt_amt": 99.1563,
+              "computed_total_mdcr_pymt": 242932.94,
+              "srvcs_per_bene": 2.0
+            },
+            {
+              "hcpcs_cd": "E0973",
+              "hcpcs_desc": "Wheelchair accessory, adjustable height, detachable armrest, complete assembly, each",
+              "tot_suplr_benes": 1224,
+              "tot_suplr_clms": 1227,
+              "tot_suplr_srvcs": 2454.0,
+              "avg_suplr_mdcr_pymt_amt": 89.1241,
+              "computed_total_mdcr_pymt": 218710.43,
+              "srvcs_per_bene": 2.0
+            },
+            {
+              "hcpcs_cd": "E0971",
+              "hcpcs_desc": "Manual wheelchair accessory, anti-tipping device, each",
+              "tot_suplr_benes": 1226,
+              "tot_suplr_clms": 1229,
+              "tot_suplr_srvcs": 2458.0,
+              "avg_suplr_mdcr_pymt_amt": 45.644,
+              "computed_total_mdcr_pymt": 112192.99,
+              "srvcs_per_bene": 2.0
+            },
+            {
+              "hcpcs_cd": "E2211",
+              "hcpcs_desc": "Manual wheelchair accessory, pneumatic propulsion tire, any size, each",
+              "tot_suplr_benes": 1219,
+              "tot_suplr_clms": 1222,
+              "tot_suplr_srvcs": 2443.0,
+              "avg_suplr_mdcr_pymt_amt": 42.5401,
+              "computed_total_mdcr_pymt": 103925.41,
+              "srvcs_per_bene": 2.0
+            },
+            {
+              "hcpcs_cd": "E0261",
+              "hcpcs_desc": "Hospital bed, semi-electric (head and foot adjustment), with any type side rails, without mattress",
+              "tot_suplr_benes": 446,
+              "tot_suplr_clms": 1965,
+              "tot_suplr_srvcs": 2175.0,
+              "avg_suplr_mdcr_pymt_amt": 44.6387,
+              "computed_total_mdcr_pymt": 97089.11,
+              "srvcs_per_bene": 4.88
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w18-ca-catheter-a4353-single-supplier-referral-sara-estrin-and-mobility-pros",
+      "program": "CMS Medicare DMEPOS (by Referring Provider & Service and by Supplier & Service)",
+      "category": "Verifiable CMS Medicare Statistical Billing Anomaly \u2014 Intermittent Urinary Catheter (A4353) Referral & Utilization Outliers",
+      "region": "Los Angeles County (Beverly Hills) & Orange County (Lake Forest)",
+      "title": "California Intermittent Urinary Catheter (A4353) Dual Outlier: Beverly Hills Family Practitioner Refers 81,800 Catheters ($579.5K, 409 Benes) to a Single Supplier (Tot_Suplrs=1) While Lake Forest Supplier Bills $1.61M Across 142 Patients (1,528 Catheters & $11,335/Patient)",
+      "summary": "Amid federal CMS/OIG scrutiny of intermittent urinary catheter (A4352/A4353) billing surges nationwide, live CY 2024 CMS DMEPOS Referring Provider & Service data show Beverly Hills Family Practice clinician Sara Estrin (NPI 1861887119) ranked #1 in California for A4353 catheter referrals ($579,534 across 409 beneficiaries and 81,800 catheters = 200.0 catheters/patient), routing 100% of those 409 catheter patients to a SINGLE supplier (Tot_Suplrs=1; 83.1x the CA Family Practice DMEPOS referring median; $1.37M total referred over CY 2023\u20132024). Separately, on the supplier side, Lake Forest-based Mobility Professionals, Inc. (NPI 1003156274; AO: Donald Woods) ranked #1 in California on A4353 in CY 2024 at $1.61M across just 142 beneficiaries \u2014 averaging 1,527.7 catheters and $11,335 per beneficiary (out of $3.35M CY 2024 total, $7.34M over CY 2022\u20132024, 11.9x CA peer median).",
+      "defamation_guardrail_status": "UNCHARGED STATISTICAL ANOMALY: Neither Dr. Sara Estrin nor Mobility Professionals, Inc. (nor any link between them \u2014 CMS public data do not disclose which single supplier received Dr. Estrin's referrals) has been criminally charged, named in a DOJ action, or excluded on the HHS OIG LEIE as of December 26, 2026. Both represent verifiable CMS statistical outliers in a CMS-designated high-risk catheter category.",
+      "novelty_and_press_check": {
+        "prior_news_or_doj_coverage": false,
+        "queries_run": [
+          "\"Sara Estrin\" Beverly Hills catheter OR Medicare OR fraud",
+          "\"Mobility Professionals\" \"Lake Forest\" catheter OR Medicare OR fraud"
+        ],
+        "web_search_findings": "Zero news articles, zero DOJ actions, and zero HHS OIG LEIE exclusions for either Dr. Sara Estrin or Mobility Professionals, Inc."
+      },
+      "referring_providers": [
+        {
+          "npi": "1861887119",
+          "provider_name": "SARA ESTRIN",
+          "credentials": "",
+          "specialty_desc": "Family Practice",
+          "ca_state_license": "A196378",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2015-04-03",
+          "practice_address": "8767 WILSHIRE BLVD, BEVERLY HILLS, CA 902112714",
+          "telephone": "310-385-6031",
+          "hhs_oig_leie_excluded": false,
+          "cy2023_referred_mdcr_pymt_amt": 772482.16,
+          "cy2024_referred_mdcr_pymt_amt": 595871.41,
+          "combined_cy2023_2024_referred_pymt_amt": 1368353.57,
+          "cy2024_tot_suplrs": 2,
+          "cy2024_tot_suplr_benes": 434,
+          "cy2024_tot_suplr_clms": 434,
+          "cy2024_tot_suplr_srvcs": 81873,
+          "cy2024_pymt_per_bene": 1372.98,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Family Practice",
+            "ca_peer_count": 6651,
+            "ca_peer_median_referred_pymt": 7173.62,
+            "multiple_of_ca_peer_median": 83.1
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "A4353",
+              "hcpcs_desc": "Intermittent urinary catheter, with insertion supplies",
+              "tot_suplrs": 1,
+              "tot_suplr_benes": 409,
+              "tot_suplr_clms": 409,
+              "tot_suplr_srvcs": 81800.0,
+              "avg_suplr_mdcr_pymt_amt": 7.0839,
+              "computed_total_mdcr_pymt": 579466.23,
+              "srvcs_per_bene": 200.0
+            },
+            {
+              "hcpcs_cd": "A4239",
+              "hcpcs_desc": "Supply allowance for non-adjunctive, non-implanted continuous glucose monitor (cgm), includes all supplies and accessories, 1 month supply = 1 unit of service",
+              "tot_suplrs": 2,
+              "tot_suplr_benes": 25,
+              "tot_suplr_clms": 25,
+              "tot_suplr_srvcs": 73.0,
+              "avg_suplr_mdcr_pymt_amt": 224.7285,
+              "computed_total_mdcr_pymt": 16405.18,
+              "srvcs_per_bene": 2.92
+            }
+          ]
+        }
+      ],
+      "suppliers": [
+        {
+          "npi": "1003156274",
+          "supplier_name": "MOBILITY PROFESSIONALS, INC.",
+          "specialty_desc": "Other Medical Supply Company",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2013-02-25",
+          "nppes_last_updated": "2017-05-12",
+          "authorized_official": "DONALD WOODS (President)",
+          "practice_address": "12 RANCHO CIR, LAKE FOREST, CA 926308325",
+          "telephone": "949-716-3694",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_mdcr_pymt_amt": 1441031.52,
+          "cy2023_mdcr_pymt_amt": 2546924.4,
+          "cy2024_mdcr_pymt_amt": 3353944.17,
+          "combined_cy2023_2024_pymt_amt": 5900868.57,
+          "combined_cy2022_2024_pymt_amt": 7341900.09,
+          "cy2024_tot_suplr_benes": 567,
+          "cy2024_tot_suplr_clms": 3318,
+          "cy2024_tot_suplr_srvcs": 329617,
+          "cy2024_pymt_per_bene": 5915.25,
+          "peer_comparison_ca_cy2024": {
+            "peer_group": "CA Other Medical Supply Company",
+            "ca_all_suppliers_median_pymt": 5904.7,
+            "ca_other_med_supply_median_pymt": 282784.71,
+            "ca_other_med_supply_median_per_bene": 754.89,
+            "multiple_of_ca_all_suppliers_median": 568.0,
+            "multiple_of_ca_other_med_supply_median": 11.9
+          },
+          "top_cy2024_hcpcs_codes": [
+            {
+              "hcpcs_cd": "A4353",
+              "hcpcs_desc": "Intermittent urinary catheter, with insertion supplies",
+              "tot_suplr_benes": 142,
+              "tot_suplr_clms": 1135,
+              "tot_suplr_srvcs": 216928.0,
+              "avg_suplr_mdcr_pymt_amt": 7.42,
+              "computed_total_mdcr_pymt": 1609599.48,
+              "srvcs_per_bene": 1527.66
+            },
+            {
+              "hcpcs_cd": "E1007",
+              "hcpcs_desc": "Wheelchair accessory, power seating system, combination tilt and recline, with mechanical shear reduction",
+              "tot_suplr_benes": 38,
+              "tot_suplr_clms": 38,
+              "tot_suplr_srvcs": 38.0,
+              "avg_suplr_mdcr_pymt_amt": 8007.3121,
+              "computed_total_mdcr_pymt": 304277.86,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "K0861",
+              "hcpcs_desc": "Power wheelchair, group 3 standard, multiple power option, sling/solid seat/back, patient weight capacity up to and including 300 pounds",
+              "tot_suplr_benes": 33,
+              "tot_suplr_clms": 33,
+              "tot_suplr_srvcs": 33.0,
+              "avg_suplr_mdcr_pymt_amt": 5231.083,
+              "computed_total_mdcr_pymt": 172625.74,
+              "srvcs_per_bene": 1.0
+            },
+            {
+              "hcpcs_cd": "E0986",
+              "hcpcs_desc": "Manual wheelchair accessory, push-rim activated power assist system",
+              "tot_suplr_benes": 40,
+              "tot_suplr_clms": 282,
+              "tot_suplr_srvcs": 282.0,
+              "avg_suplr_mdcr_pymt_amt": 410.4283,
+              "computed_total_mdcr_pymt": 115740.78,
+              "srvcs_per_bene": 7.05
+            },
+            {
+              "hcpcs_cd": "A4352",
+              "hcpcs_desc": "Intermittent urinary catheter; coude (curved) tip, with or without coating (teflon, silicone, silicone elastomeric, or hydrophilic, etc.), each",
+              "tot_suplr_benes": 14,
+              "tot_suplr_clms": 58,
+              "tot_suplr_srvcs": 14000.0,
+              "avg_suplr_mdcr_pymt_amt": 6.8048,
+              "computed_total_mdcr_pymt": 95267.84,
+              "srvcs_per_bene": 1000.0
+            },
+            {
+              "hcpcs_cd": "E2311",
+              "hcpcs_desc": "Power wheelchair accessory, electronic connection between wheelchair controller and two or more power seating system motors, including all related electronics, indicator feature, mechanical function selection switch, and fixed mounting hardware",
+              "tot_suplr_benes": 44,
+              "tot_suplr_clms": 44,
+              "tot_suplr_srvcs": 44.0,
+              "avg_suplr_mdcr_pymt_amt": 2133.6123,
+              "computed_total_mdcr_pymt": 93878.94,
+              "srvcs_per_bene": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w18-la-partd-high-cost-generic-trio-167.7m-2022-2024",
+      "program": "CMS Medicare Part D Prescribers (by Provider & by Provider and Drug)",
+      "category": "Verifiable CMS Medicare Statistical Billing Anomaly \u2014 High-Reimbursement Generic Drug Cluster",
+      "region": "Los Angeles County (Bell & West Hollywood)",
+      "title": "Los Angeles / West Hollywood 3-Physician Part D High-Cost Generic Cluster ($167.75M Over CY 2022\u20132024; $54.42M in CY 2024 Across Only 2,359 Beneficiaries = 73 to 116 Claims/Patient)",
+      "summary": "Three Los Angeles-area physicians \u2014 Bell Emergency Medicine physician Dr. Michael Bazel, MD (NPI 1598712978; $60.43M over CY 2022\u20132024; $18.41M in CY 2024 across 559 patients = 116.2 claims/bene & $32,931/bene), West Hollywood Internist Dr. Vlad Nusinovich, MD (NPI 1144288036; $54.86M over CY 2022\u20132024; $21.18M in CY 2024 across 1,084 patients = 73.0 claims/bene & $19,542/bene), and West Hollywood Nephrologist Dr. Mark Barats, MD (NPI 1720134695; $52.46M over CY 2022\u20132024; $14.83M in CY 2024 across 716 patients = 82.9 claims/bene & $20,716/bene) \u2014 generated $167.75M in combined Medicare Part D drug costs over CY 2022\u20132024 ($54.42M and 203,460 claims in CY 2024 alone). All three independently prescribe an identical basket of ultra-high-reimbursement generic/reformulated drugs where inexpensive first-line alternatives exist: Omeprazole-Sodium Bicarbonate ($6.05M combined in CY 2024 across the three), Zileuton ER ($3.94M across Bazel & Nusinovich), Metformin ER Gastric ($2.55M across Bazel & Nusinovich), Diclofenac Sodium/Lofena ($3.53M combined), and Tolmetin Sodium (where Dr. Bazel ranks #1 nationally and Dr. Nusinovich ranks #3 nationally). All three exceed their California specialty median Part D drug cost by 60.6x to 5570.8x and exceed specialty median claims-per-beneficiary by 12.3x to 79.6x.",
+      "defamation_guardrail_status": "UNCHARGED STATISTICAL ANOMALY: None of the three physicians are excluded on the HHS OIG LEIE or have been federally charged or named in a DOJ Part D action as of December 26, 2026. Public Medical Board of California records include a December 30, 2021 California Court of Appeal order involving Dr. Michael Bazel and a pending state insurance-fraud matter, but his NPPES status remains Active ('A') and his $60.43M CY 2022\u20132024 Part D prescribing has never been reported in press or DOJ releases. Statistical Part D prescribing outliers are not proof of criminal fraud.",
+      "novelty_and_press_check": {
+        "prior_news_or_doj_coverage": false,
+        "queries_run": [
+          "\"Michael Bazel\" Medicare OR fraud OR Part D OR Bell California",
+          "\"Michael Bazel\" \"Medical Board\" OR \"insurance fraud\" OR \"conviction\" OR \"dismissed\"",
+          "\"Vlad Nusinovich\" Medicare OR fraud OR Part D OR \"West Hollywood\"",
+          "\"Mark Barats\" Medicare OR fraud OR Part D OR \"West Hollywood\""
+        ],
+        "web_search_findings": "Zero news articles, zero DOJ press releases, and zero HHS OIG LEIE exclusions for all three physicians' Part D prescribing. HealthDataAtlas confirms Dr. Bazel (#1) and Dr. Nusinovich (#3) as top U.S. Tolmetin Sodium prescribers in 2024. Public MBC record shows a Dec 30, 2021 Court of Appeal procedural order involving Dr. Bazel; zero disciplinary or fraud coverage found for Dr. Nusinovich or Dr. Barats."
+      },
+      "cluster_totals": {
+        "prescriber_count": 3,
+        "cy2024_total_drug_cst": 54424377.0,
+        "combined_cy2022_2024_drug_cst": 167746893.96,
+        "cy2024_total_benes": 2359,
+        "cy2024_total_clms": 203460
+      },
+      "providers": [
+        {
+          "npi": "1598712978",
+          "provider_name": "MICHAEL BAZEL",
+          "credentials": "MD",
+          "specialty_desc": "Emergency Medicine",
+          "ca_state_license": "G78177",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2006-05-30",
+          "practice_address": "4001 FLORENCE AVE, BELL, CA 902013403",
+          "telephone": "323-562-0595",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_tot_drug_cst": 17556121.3,
+          "cy2023_tot_drug_cst": 24456816.91,
+          "cy2024_tot_drug_cst": 18408499.5,
+          "combined_cy2022_2024_drug_cst": 60421437.71,
+          "cy2024_tot_benes": 559,
+          "cy2024_tot_clms": 64983,
+          "cy2024_tot_30day_fills": 67354.5,
+          "cy2024_cost_per_bene": 32931.13,
+          "cy2024_claims_per_bene": 116.25,
+          "cy2024_bene_avg_risk_score": 1.4547,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Emergency Medicine",
+            "ca_peer_count": 6135,
+            "ca_peer_median_drug_cost": 3304.49,
+            "ca_peer_median_cost_per_bene": 28.59,
+            "ca_peer_median_claims_per_bene": 1.46,
+            "multiple_of_ca_peer_median_drug_cost": 5570.8,
+            "multiple_of_ca_peer_median_cost_per_bene": 1151.8,
+            "multiple_of_ca_peer_median_claims_per_bene": 79.6
+          },
+          "top_cy2024_drugs": [
+            {
+              "brnd_name": "Omeprazole-Sodium Bicarbonate",
+              "gnrc_name": "Omeprazole/Sodium Bicarbonate",
+              "tot_drug_cst": 2728298.54,
+              "tot_clms": 2548,
+              "tot_benes": 262,
+              "cost_per_claim": 1070.76,
+              "min_cost_per_bene_if_suppressed": 10413.35
+            },
+            {
+              "brnd_name": "Zileuton Er",
+              "gnrc_name": "Zileuton",
+              "tot_drug_cst": 2658887.81,
+              "tot_clms": 915,
+              "tot_benes": 97,
+              "cost_per_claim": 2905.89,
+              "min_cost_per_bene_if_suppressed": 27411.21
+            },
+            {
+              "brnd_name": "Metformin Er Gastric",
+              "gnrc_name": "Metformin Hcl",
+              "tot_drug_cst": 1605960.71,
+              "tot_clms": 1034,
+              "tot_benes": 105,
+              "cost_per_claim": 1553.15,
+              "min_cost_per_bene_if_suppressed": 15294.86
+            },
+            {
+              "brnd_name": "Lofena",
+              "gnrc_name": "Diclofenac Potassium",
+              "tot_drug_cst": 1113495.99,
+              "tot_clms": 650,
+              "tot_benes": 80,
+              "cost_per_claim": 1713.07,
+              "min_cost_per_bene_if_suppressed": 13918.7
+            },
+            {
+              "brnd_name": "Lactulose",
+              "gnrc_name": "Lactulose",
+              "tot_drug_cst": 809868.65,
+              "tot_clms": 563,
+              "tot_benes": 67,
+              "cost_per_claim": 1438.49,
+              "min_cost_per_bene_if_suppressed": 12087.59
+            },
+            {
+              "brnd_name": "Diflorasone Diacetate",
+              "gnrc_name": "Diflorasone Diacetate",
+              "tot_drug_cst": 712361.33,
+              "tot_clms": 1189,
+              "tot_benes": 121,
+              "cost_per_claim": 599.13,
+              "min_cost_per_bene_if_suppressed": 5887.28
+            }
+          ]
+        },
+        {
+          "npi": "1144288036",
+          "provider_name": "VLAD NUSINOVICH",
+          "credentials": "M.D.",
+          "specialty_desc": "Internal Medicine",
+          "ca_state_license": "A92996",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2006-05-02",
+          "practice_address": "7855 SANTA MONICA BLVD, WEST HOLLYWOOD, CA 900465344",
+          "telephone": "310-623-9222",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_tot_drug_cst": 10531350.89,
+          "cy2023_tot_drug_cst": 23151964.56,
+          "cy2024_tot_drug_cst": 21183368.22,
+          "combined_cy2022_2024_drug_cst": 54866683.67,
+          "cy2024_tot_benes": 1084,
+          "cy2024_tot_clms": 79089,
+          "cy2024_tot_30day_fills": 82533.9,
+          "cy2024_cost_per_bene": 19541.85,
+          "cy2024_claims_per_bene": 72.96,
+          "cy2024_bene_avg_risk_score": 1.6721,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Internal Medicine",
+            "ca_peer_count": 16107,
+            "ca_peer_median_drug_cost": 78197.3,
+            "ca_peer_median_cost_per_bene": 570.6,
+            "ca_peer_median_claims_per_bene": 5.92,
+            "multiple_of_ca_peer_median_drug_cost": 270.9,
+            "multiple_of_ca_peer_median_cost_per_bene": 34.2,
+            "multiple_of_ca_peer_median_claims_per_bene": 12.3
+          },
+          "top_cy2024_drugs": [
+            {
+              "brnd_name": "Omeprazole-Sodium Bicarbonate",
+              "gnrc_name": "Omeprazole/Sodium Bicarbonate",
+              "tot_drug_cst": 2327076.12,
+              "tot_clms": 2406,
+              "tot_benes": 244,
+              "cost_per_claim": 967.2,
+              "min_cost_per_bene_if_suppressed": 9537.2
+            },
+            {
+              "brnd_name": "Zileuton Er",
+              "gnrc_name": "Zileuton",
+              "tot_drug_cst": 1275495.63,
+              "tot_clms": 449,
+              "tot_benes": 51,
+              "cost_per_claim": 2840.75,
+              "min_cost_per_bene_if_suppressed": 25009.72
+            },
+            {
+              "brnd_name": "Diclofenac Sodium",
+              "gnrc_name": "Diclofenac Sodium",
+              "tot_drug_cst": 1210925.93,
+              "tot_clms": 2097,
+              "tot_benes": 267,
+              "cost_per_claim": 577.46,
+              "min_cost_per_bene_if_suppressed": 4535.3
+            },
+            {
+              "brnd_name": "Metformin Er Gastric",
+              "gnrc_name": "Metformin Hcl",
+              "tot_drug_cst": 938987.71,
+              "tot_clms": 736,
+              "tot_benes": 74,
+              "cost_per_claim": 1275.8,
+              "min_cost_per_bene_if_suppressed": 12689.02
+            },
+            {
+              "brnd_name": "Creon",
+              "gnrc_name": "Lipase/Protease/Amylase",
+              "tot_drug_cst": 920839.33,
+              "tot_clms": 999,
+              "tot_benes": 131,
+              "cost_per_claim": 921.76,
+              "min_cost_per_bene_if_suppressed": 7029.31
+            },
+            {
+              "brnd_name": "Dihydroergotamine Mesylate",
+              "gnrc_name": "Dihydroergotamine Mesylate",
+              "tot_drug_cst": 905909.02,
+              "tot_clms": 758,
+              "tot_benes": 78,
+              "cost_per_claim": 1195.13,
+              "min_cost_per_bene_if_suppressed": 11614.22
+            }
+          ]
+        },
+        {
+          "npi": "1720134695",
+          "provider_name": "MARK BARATS",
+          "credentials": "M.D.",
+          "specialty_desc": "Nephrology",
+          "ca_state_license": "A56228",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2007-01-25",
+          "practice_address": "948 N FAIRFAX AVE # 201, WEST HOLLYWOOD, CA 900467204",
+          "telephone": "323-654-2020",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_tot_drug_cst": 17439081.55,
+          "cy2023_tot_drug_cst": 20187181.75,
+          "cy2024_tot_drug_cst": 14832509.28,
+          "combined_cy2022_2024_drug_cst": 52458772.58,
+          "cy2024_tot_benes": 716,
+          "cy2024_tot_clms": 59388,
+          "cy2024_tot_30day_fills": 62899.1,
+          "cy2024_cost_per_bene": 20715.8,
+          "cy2024_claims_per_bene": 82.94,
+          "cy2024_bene_avg_risk_score": 1.8617,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Nephrology",
+            "ca_peer_count": 999,
+            "ca_peer_median_drug_cost": 244624.27,
+            "ca_peer_median_cost_per_bene": 1333.07,
+            "ca_peer_median_claims_per_bene": 6.51,
+            "multiple_of_ca_peer_median_drug_cost": 60.6,
+            "multiple_of_ca_peer_median_cost_per_bene": 15.5,
+            "multiple_of_ca_peer_median_claims_per_bene": 12.7
+          },
+          "top_cy2024_drugs": [
+            {
+              "brnd_name": "Diclofenac Sodium",
+              "gnrc_name": "Diclofenac Sodium",
+              "tot_drug_cst": 1207177.23,
+              "tot_clms": 1711,
+              "tot_benes": 206,
+              "cost_per_claim": 705.54,
+              "min_cost_per_bene_if_suppressed": 5860.08
+            },
+            {
+              "brnd_name": "Omeprazole-Sodium Bicarbonate",
+              "gnrc_name": "Omeprazole/Sodium Bicarbonate",
+              "tot_drug_cst": 990065.82,
+              "tot_clms": 1023,
+              "tot_benes": 106,
+              "cost_per_claim": 967.81,
+              "min_cost_per_bene_if_suppressed": 9340.24
+            },
+            {
+              "brnd_name": "Creon",
+              "gnrc_name": "Lipase/Protease/Amylase",
+              "tot_drug_cst": 688099.36,
+              "tot_clms": 714,
+              "tot_benes": 90,
+              "cost_per_claim": 963.72,
+              "min_cost_per_bene_if_suppressed": 7645.55
+            },
+            {
+              "brnd_name": "Krystexxa",
+              "gnrc_name": "Pegloticase",
+              "tot_drug_cst": 628679.33,
+              "tot_clms": 21,
+              "tot_benes": "<11 (CMS suppressed)",
+              "cost_per_claim": 29937.11,
+              "min_cost_per_bene_if_suppressed": 62867.93
+            },
+            {
+              "brnd_name": "Repatha Sureclick",
+              "gnrc_name": "Evolocumab",
+              "tot_drug_cst": 567512.31,
+              "tot_clms": 1003,
+              "tot_benes": 105,
+              "cost_per_claim": 565.81,
+              "min_cost_per_bene_if_suppressed": 5404.88
+            },
+            {
+              "brnd_name": "Mounjaro",
+              "gnrc_name": "Tirzepatide",
+              "tot_drug_cst": 528417.41,
+              "tot_clms": 498,
+              "tot_benes": 62,
+              "cost_per_claim": 1061.08,
+              "min_cost_per_bene_if_suppressed": 8522.86
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w18-westminster-ophthalmologist-acthar-partd-39.5m-2022-2024",
+      "program": "CMS Medicare Part D Prescribers (by Provider & by Provider and Drug)",
+      "category": "Verifiable CMS Medicare Statistical Billing Anomaly \u2014 Ophthalmologist Acthar Gel & Brand Dry-Eye Outlier",
+      "region": "Orange County (Westminster, CA)",
+      "title": "Westminster Solo Ophthalmologist Dr. Triet Nguyen, MD Generates $39.52M in Medicare Part D Drug Costs Over CY 2022\u20132024 ($16.35M in CY 2024) \u2014 Driven by $5.80M in Acthar Gel Across Fewer Than 11 Suppressed Patients",
+      "summary": "Westminster solo ophthalmologist Dr. Triet Nguyen, MD (NPI 1306807789; 14501 Magnolia St Ste 103, Westminster, CA) grew Medicare Part D drug costs +75% over two years from $9.34M (CY 2022) to $13.83M (CY 2023) to $16.35M in CY 2024 ($39.52M combined; 196.7x the CA Ophthalmology median Part D drug cost and 52.8x the CA Ophthalmology median cost per beneficiary). Dr. Nguyen's #1 drug by dollar value in CY 2024 was Acthar Gel (Corticotropin) at $5.80M across 69 claims ($84,129/claim) for fewer than 11 CMS-suppressed beneficiaries \u2014 implying at least $580,000+ per Acthar patient \u2014 alongside $2.00M in Miebo, $1.84M in Xiidra, $1.60M in Cequa, and $0.63M in Tyrvaya.",
+      "defamation_guardrail_status": "UNCHARGED STATISTICAL ANOMALY: Dr. Triet Nguyen has zero criminal charges, zero DOJ or False Claims Act actions, and zero HHS OIG LEIE exclusions as of December 26, 2026. High Part D drug costs driven by Acthar Gel and branded ophthalmic therapies are verifiable CMS statistical outliers and are not proof of unlawful prescribing.",
+      "novelty_and_press_check": {
+        "prior_news_or_doj_coverage": false,
+        "queries_run": [
+          "\"Triet Nguyen\" Westminster Acthar OR Medicare OR fraud"
+        ],
+        "web_search_findings": "Zero news articles, zero DOJ actions, and zero HHS OIG LEIE exclusions; search returns only CMS lookup tool and MediFind directory pages."
+      },
+      "providers": [
+        {
+          "npi": "1306807789",
+          "provider_name": "TRIET NGUYEN",
+          "credentials": "M.D.",
+          "specialty_desc": "Ophthalmology",
+          "ca_state_license": "G76262",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2006-03-28",
+          "practice_address": "14501 MAGNOLIA ST STE 103, WESTMINSTER, CA 926831307",
+          "telephone": "714-899-0054",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_tot_drug_cst": 9341013.94,
+          "cy2023_tot_drug_cst": 13829938.54,
+          "cy2024_tot_drug_cst": 16351828.52,
+          "combined_cy2022_2024_drug_cst": 39522781.0,
+          "cy2024_tot_benes": 884,
+          "cy2024_tot_clms": 16686,
+          "cy2024_tot_30day_fills": 20363.0,
+          "cy2024_cost_per_bene": 18497.54,
+          "cy2024_claims_per_bene": 18.88,
+          "cy2024_bene_avg_risk_score": 1.3685,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Ophthalmology",
+            "ca_peer_count": 2538,
+            "ca_peer_median_drug_cost": 83142.48,
+            "ca_peer_median_cost_per_bene": 350.22,
+            "ca_peer_median_claims_per_bene": 3.7,
+            "multiple_of_ca_peer_median_drug_cost": 196.7,
+            "multiple_of_ca_peer_median_cost_per_bene": 52.8,
+            "multiple_of_ca_peer_median_claims_per_bene": 5.1
+          },
+          "top_cy2024_drugs": [
+            {
+              "brnd_name": "Acthar",
+              "gnrc_name": "Corticotropin",
+              "tot_drug_cst": 5800982.71,
+              "tot_clms": 69,
+              "tot_benes": "<11 (CMS suppressed)",
+              "cost_per_claim": 84072.21,
+              "min_cost_per_bene_if_suppressed": 580098.27
+            },
+            {
+              "brnd_name": "Miebo",
+              "gnrc_name": "Perfluorohexyloctane/Pf",
+              "tot_drug_cst": 2004078.65,
+              "tot_clms": 2576,
+              "tot_benes": 567,
+              "cost_per_claim": 777.98,
+              "min_cost_per_bene_if_suppressed": 3534.53
+            },
+            {
+              "brnd_name": "Xiidra",
+              "gnrc_name": "Lifitegrast",
+              "tot_drug_cst": 1842462.21,
+              "tot_clms": 1976,
+              "tot_benes": 451,
+              "cost_per_claim": 932.42,
+              "min_cost_per_bene_if_suppressed": 4085.28
+            },
+            {
+              "brnd_name": "Cequa",
+              "gnrc_name": "Cyclosporine",
+              "tot_drug_cst": 1602155.85,
+              "tot_clms": 2122,
+              "tot_benes": 483,
+              "cost_per_claim": 755.02,
+              "min_cost_per_bene_if_suppressed": 3317.09
+            },
+            {
+              "brnd_name": "Tyrvaya",
+              "gnrc_name": "Varenicline Tartrate",
+              "tot_drug_cst": 627847.39,
+              "tot_clms": 869,
+              "tot_benes": 179,
+              "cost_per_claim": 722.49,
+              "min_cost_per_bene_if_suppressed": 3507.53
+            },
+            {
+              "brnd_name": "Prolensa",
+              "gnrc_name": "Bromfenac Sodium",
+              "tot_drug_cst": 485500.58,
+              "tot_clms": 1372,
+              "tot_benes": 234,
+              "cost_per_claim": 353.86,
+              "min_cost_per_bene_if_suppressed": 2074.79
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w18-victorville-np-seleaina-thomas-86x-partd-surge-12.98m-2024",
+      "program": "CMS Medicare Part D Prescribers (by Provider & by Provider and Drug)",
+      "category": "Verifiable CMS Medicare Statistical Billing Anomaly \u2014 86.5x Two-Year Nurse Practitioner Biologic & Acthar Surge",
+      "region": "San Bernardino County (Victorville, CA)",
+      "title": "Victorville Nurse Practitioner Seleaina Thomas, FNP-C Surges 86.5x in Two Years ($0.15M -> $1.48M -> $12.98M in CY 2024 Across 270 Patients = $48,074/Beneficiary) Driven by Humira ($3.26M) & Acthar Gel ($3.04M Across <11 Patients)",
+      "summary": "Victorville Nurse Practitioner Seleaina Thomas, FNP-C (NPI 1871790444; 16850 Bear Valley Rd, Victorville, CA) saw Medicare Part D drug costs explode 86.5x in two years \u2014 from $0.15M (CY 2022) to $1.48M (CY 2023) to $12.98M in CY 2024 ($14.62M combined) across just 270 beneficiaries ($48,074/beneficiary; 560.8x the CA Nurse Practitioner median Part D drug cost and 139.1x the CA NP median cost per beneficiary). Her CY 2024 prescribing was dominated by high-cost rheumatology/autoimmune biologics and specialty therapies: Humira(CF) Pen ($3.26M across 53 benes), Acthar Gel ($3.04M across 36 claims and <11 CMS-suppressed beneficiaries = >$304,000/patient), Enbrel Sureclick ($1.31M across 24 benes), and Rinvoq ($1.08M across 28 benes).",
+      "defamation_guardrail_status": "UNCHARGED STATISTICAL ANOMALY: Seleaina Thomas, FNP-C has zero criminal charges, zero DOJ or False Claims Act actions, and zero HHS OIG LEIE exclusions as of December 26, 2026. An 86.5x two-year surge into specialty biologics and Acthar Gel may reflect a practice transition into a rheumatology/specialty clinic, and is presented strictly as a verifiable CMS Part D statistical outlier warranting standard utilization review.",
+      "novelty_and_press_check": {
+        "prior_news_or_doj_coverage": false,
+        "queries_run": [
+          "\"Seleaina Thomas\" Victorville Medicare OR Acthar OR fraud"
+        ],
+        "web_search_findings": "Zero news articles, zero DOJ actions, and zero HHS OIG LEIE exclusions; search returns only MediFind provider directory listing."
+      },
+      "providers": [
+        {
+          "npi": "1871790444",
+          "provider_name": "SELEAINA THOMAS",
+          "credentials": "FNP-C",
+          "specialty_desc": "Nurse Practitioner",
+          "ca_state_license": "16191",
+          "nppes_status": "A",
+          "nppes_enumeration_date": "2007-06-28",
+          "practice_address": "16850 BEAR VALLEY RD, VICTORVILLE, CA 923955794",
+          "telephone": "760-241-8000",
+          "hhs_oig_leie_excluded": false,
+          "cy2022_tot_drug_cst": 152167.32,
+          "cy2023_tot_drug_cst": 1483412.58,
+          "cy2024_tot_drug_cst": 12980035.57,
+          "combined_cy2022_2024_drug_cst": 14615615.47,
+          "cy2024_tot_benes": 270,
+          "cy2024_tot_clms": 6019,
+          "cy2024_tot_30day_fills": 6738.2,
+          "cy2024_cost_per_bene": 48074.21,
+          "cy2024_claims_per_bene": 22.29,
+          "cy2024_bene_avg_risk_score": 1.7303,
+          "peer_comparison_ca_cy2024": {
+            "specialty": "Nurse Practitioner",
+            "ca_peer_count": 17506,
+            "ca_peer_median_drug_cost": 23143.83,
+            "ca_peer_median_cost_per_bene": 345.49,
+            "ca_peer_median_claims_per_bene": 3.52,
+            "multiple_of_ca_peer_median_drug_cost": 560.8,
+            "multiple_of_ca_peer_median_cost_per_bene": 139.1,
+            "multiple_of_ca_peer_median_claims_per_bene": 6.3
+          },
+          "top_cy2024_drugs": [
+            {
+              "brnd_name": "Humira(Cf) Pen",
+              "gnrc_name": "Adalimumab",
+              "tot_drug_cst": 3262791.51,
+              "tot_clms": 454,
+              "tot_benes": 53,
+              "cost_per_claim": 7186.77,
+              "min_cost_per_bene_if_suppressed": 61562.1
+            },
+            {
+              "brnd_name": "Acthar",
+              "gnrc_name": "Corticotropin",
+              "tot_drug_cst": 3036354.17,
+              "tot_clms": 36,
+              "tot_benes": "<11 (CMS suppressed)",
+              "cost_per_claim": 84343.17,
+              "min_cost_per_bene_if_suppressed": 303635.42
+            },
+            {
+              "brnd_name": "Enbrel Sureclick",
+              "gnrc_name": "Etanercept",
+              "tot_drug_cst": 1311907.12,
+              "tot_clms": 173,
+              "tot_benes": 24,
+              "cost_per_claim": 7583.28,
+              "min_cost_per_bene_if_suppressed": 54662.8
+            },
+            {
+              "brnd_name": "Rinvoq",
+              "gnrc_name": "Upadacitinib",
+              "tot_drug_cst": 1081910.05,
+              "tot_clms": 167,
+              "tot_benes": 28,
+              "cost_per_claim": 6478.5,
+              "min_cost_per_bene_if_suppressed": 38639.64
+            },
+            {
+              "brnd_name": "Cosentyx Sensoready Pen",
+              "gnrc_name": "Secukinumab",
+              "tot_drug_cst": 458377.08,
+              "tot_clms": 31,
+              "tot_benes": "<11 (CMS suppressed)",
+              "cost_per_claim": 14786.36,
+              "min_cost_per_bene_if_suppressed": 45837.71
+            },
+            {
+              "brnd_name": "Privigen",
+              "gnrc_name": "Immun Glob G(Igg)/Pro/Iga 0-50",
+              "tot_drug_cst": 458336.3,
+              "tot_clms": 17,
+              "tot_benes": "<11 (CMS suppressed)",
+              "cost_per_claim": 26960.96,
+              "min_cost_per_bene_if_suppressed": 45833.63
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

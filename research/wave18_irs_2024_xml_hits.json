@@ -1,0 +1,737 @@
+{
+  "metadata": {
+    "hunter": "irs-2024-xml-miner-18",
+    "wave": 18,
+    "date": "2026-12-26",
+    "track": "Wave 18 Hunter 3 — Untouched 2024 IRS TEOS Form 990 XML Bulk Miner (Sworn Asset Diversions & Defaulted/Extreme Insider Loans & Self-Dealing)",
+    "corpus_scanned": "All 12 live 2024 IRS TEOS Form 990 XML ZIP batches (2024_TEOS_XML_01A.zip through 2024_TEOS_XML_12A.zip; 728,719 total XML returns scanned; 4,295 California-domiciled 501(c)(3) Form 990s with GovernmentGrantsAmt >= $500,000) with zero EIN overlap against src/data/audit-dataset.json, Wave 16, Wave 17, and all prior research/*.json files.",
+    "summary": "Programmatic bulk mining of all 12 untouched 2024 IRS TEOS Form 990 XML ZIP batches surfaced 6 provable, 100% raw-XML-verified, previously unreported California taxpayer-funded nonprofit discoveries (all verified zero_prior_press_coverage: true via live Google searches; candidates with prior press such as Mojave Desert Land Trust and New Way Homes were rejected): 3 sworn Part VI Line 5 MaterialDiversionOrMisuseInd=1/true disclosures (Feet First Foundation's 97.3% government-grant-funded TY23 disclosure of 2021-2023 Executive Director cash misappropriation and loss of access to two bank accounts holding ~$500,000; SAC Health System's $600,000 cyber-attack financial loss; and La Cooperativa Campesina de California's 99.1% government-funded disclosure of unauthorized disbursements of public funds by a subcontractor) plus 3 extreme Schedule L Part II/IV insider-finance disclosures (Uni Care Hospice Inc.'s $2,950,163 across three defaulted insider loans—3.32x its remaining net assets—with 100% credit-loss allowances; San Judas Community Health Center Inc.'s $2,218,480 in single-year payments to 5 CEO/COO/son insider entities alongside negative -$830,337 net assets; and United Health Centers of the San Joaquin Valley's $8,371,810 in outstanding TY23 split-dollar life insurance loans across 10 officers and highest-paid employees, led by $6,286,684 to officer Colleen Curtis).",
+    "non_additive_policy": "Strictly non-additive: never sums unlike measures across filings or categories (GovernmentGrantsAmt, CYTotalRevenueAmt, diversion losses, defaulted loan balances, non-defaulted insider loans, and Schedule L Part IV business transactions are reported strictly separately as single-filing primary-record figures). Neutral, defamation-safe prose quoting each organization's own sworn IRS Form 990 / Schedule O / Schedule L disclosures verbatim and clearly distinguishing lawful disclosed Schedule L transactions from sworn Part VI Line 5 asset diversions."
+  },
+  "discoveries": [
+    {
+      "id": "w18-irs-01",
+      "category": "primary_material_diversion",
+      "ein": "82-1994842",
+      "org_name": "FEET FIRST FOUNDATION",
+      "city": "MARTINEZ",
+      "state": "CA",
+      "domain": "Education & Youth Services",
+      "taxonomy_id": "verified_fraud",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-01-01",
+      "tax_period_end": "2023-12-31",
+      "return_ts": "2024-11-15T17:20:59-08:00",
+      "irs_provenance": {
+        "object_id": "202413209349327326",
+        "xml_filename": "202413209349327326_public.xml",
+        "zip_filename": "2024_TEOS_XML_11A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2024/2024_TEOS_XML_11A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/821994842"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 3000000,
+        "CYTotalRevenueAmt": 3083633,
+        "CYTotalExpensesAmt": 938142,
+        "NetAssetsOrFundBalancesEOYAmt": 2079485,
+        "MaterialDiversionOrMisuseInd": "true"
+      },
+      "headline_metric_usd": 500000,
+      "headline_metric_basis": "Combined $500,000 reported cash balance in two bank accounts to which the organization lost access and could not substantiate due to the 2021-2023 Executive Director asset misappropriation sworn under Form 990 Part VI Line 5 and Part X Schedule O. Strictly single-filing figure; does not add GovernmentGrantsAmt ($3,000,000, representing 97.3% of TY23 total revenue) or CYTotalRevenueAmt ($3,083,633).",
+      "verbatim_schedule_o": [
+        {
+          "ref": "Pt VI, Line 5",
+          "text": "IN 2024, THE BOARD BECAME AWARE THAT THE EXECUTIVE DIRECTOR DURING 2021-2023, HAD USED THE ORGANIZATIONS CASH ASSETS TO PAY PERSONAL EXPENSES AND MAKE UNAPPROVED SPONSORSHIPS AND GIFTS. UPON BECOMING AWARE OF THE MISAPPROPRIATION, THE BOARD IMMEDIATELY TOOK STEPS TO SAFE GUARD THE ORGANIZATIONS ASSETS. SUCH MEASURES INCLUDED DISENGAGING WITH THE EXECUTIVE DIRECTOR, TERMINATING HIS ACCESS TO ORGANIZATIONAL ASSETS AND SYSTEMS, AND IMPLEMENTING STRONGER INTERNAL CONTROLS AROUND ALL ASSETS."
+        },
+        {
+          "ref": "Other",
+          "text": "Pt VI, Line 9: THE EXECUTIVE DIRECTOR DURING 2023, HAS BEEN SEPARATED FROM THE ORGANIZATION DUE TO THE REASONS PROVIDED ABOVE AND CAN NO LONGER BE CONTACTED AT THE ORGANIZATIONS ADDRESS."
+        },
+        {
+          "ref": "Pt X",
+          "text": "THE BALANCE SHEET INCLUDES TWO BANK ACCOUNTS FOR WHICH THE ORGANIZATION NO LOGER HAS ACCESS AND IS UNABLE TO SUBSTANTIATE THE CURRENT BALANCES DUE TO MATTERS RELATED TO THE ASSET MISAPPROPRIATION DISCLOSED ABOVE). WHILE THE ORGANIZATION IS REASONABLY CERTAIN THAT THE COMBINED$500,000 REPORTED BALANCES IN THESE CASH ACCOUNTS IS ACCURATE, THESE BALANCES ARE SUBJECT TO CHANGE ONCE THE ORGANIZATION GAINS ACCESS TO THESE ACCOUNTS AGAIN. ADDITIONALLY, THE ORGANIZATION IS IN THE PROCESS OF IDENTIFYING MISAPPROPRIATED CASH TRANSACTIONS AND SEGREGATING THOSE TRANSACTIONS INTO A BALANCE SHEET ACCOUNT SO THAT THOSE AMOUNTS CAN POTENTIALLY BE RECOVERED AT A LATER DATE. THIS INVESTIGATION IS ONGOING AT THE TIME THE 990 IS BEING FILED. ACCORDINGLY, ADJUSTMENTS TO THE OTHER ASSETS, UNRESTRICTED NET ASSETS AND FUNCTION EXPENSES MAY BE NECESSARY AS THE INVESTIGATION DEVELOPS."
+        },
+        {
+          "ref": "Form 990, Part VI, Line 9",
+          "text": "DAN DORSETT 1919 YGNACIO VALLEY RD WALNUT CREEK CA 94596"
+        }
+      ],
+      "usaspending_verification": {
+        "verified": false,
+        "award_count_2018_2026": 0,
+        "total_award_amount_sampled_usd": 0.0,
+        "note": "USASpending.gov shows 0 direct federal prime awards; the sworn $3,000,000 TY23 GovernmentGrantsAmt (97.3% of total revenue of $3,083,633) reflects state/local California public funding supporting its 22-public-school youth program."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Feet First Foundation\" Martinez \"misappropriation\" OR \"diversion\" OR \"executive director\" OR \"500,000\" OR \"embezzlement\"",
+          "\"Feet First Foundation\" \"Steve Peterson\" OR \"Steven Peterson\" OR \"Executive Director\" \"fired\" OR \"lawsuit\" OR \"investigation\" OR \"fraud\"",
+          "\"Dan Dorsett\" \"Feet First Foundation\" \"misappropriation\" OR \"diversion\" OR \"fraud\" OR \"fired\" OR \"lawsuit\""
+        ],
+        "finding": "Zero local (Contra Costa / Bay Area) or national news articles found covering the Executive Director asset misappropriation, separation, or inaccessible $500,000 bank accounts; only automated Form 990 aggregators (ProPublica, CauseIQ, Philanthropy.org) index the filing."
+      },
+      "defamation_safety_note": "Quotes the Foundation's own sworn TY 2023 Form 990 Part VI Line 5, Line 9, and Part X Schedule O disclosures verbatim without alleging criminal charges or adjudication beyond the organization's own filing."
+    },
+    {
+      "id": "w18-irs-02",
+      "category": "primary_material_diversion",
+      "ein": "33-0664371",
+      "org_name": "SAC HEALTH SYSTEM",
+      "dba": "Social Action Community Health System (SAC Health)",
+      "city": "SAN BERNARDINO",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "verified_fraud",
+      "tax_yr": "2022",
+      "tax_period_begin": "2022-07-01",
+      "tax_period_end": "2023-06-30",
+      "return_ts": "2024-05-14T11:27:25-05:00",
+      "irs_provenance": {
+        "object_id": "202411359349305036",
+        "xml_filename": "202411359349305036_public.xml",
+        "zip_filename": "2024_TEOS_XML_05A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2024/2024_TEOS_XML_05A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/330664371"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 12335656,
+        "CYTotalRevenueAmt": 110819273,
+        "CYTotalExpensesAmt": 102235102,
+        "NetAssetsOrFundBalancesEOYAmt": 61991546,
+        "MaterialDiversionOrMisuseInd": "1"
+      },
+      "headline_metric_usd": 600000,
+      "headline_metric_basis": "Approximate $600,000 financial loss from a cyber-attack sworn under Form 990 Part VI Line 5 / Schedule O. Strictly single-filing diversion loss; does not add GovernmentGrantsAmt ($12,335,656) or CYTotalRevenueAmt ($110,819,273).",
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 5",
+          "text": "DURING THE FISCAL YEAR, THE ORGANIZATION SUFFERED A CYBER-ATTACK THAT RESULTED IN THE LOSS OF APPROXIMATELY $600,000. IN RESPONSE, THE ORGANIZATION STRENGTHENED OUR EMAIL VERIFICATION AND WIRE TRANSFER VERIFICATION TOOLS AND PROCEDURES."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 10,
+        "total_award_amount_sampled_usd": 38285337.0,
+        "awarding_agencies": [
+          "Department of Health and Human Services"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 103472548,
+            "Award ID": "T91HP25791",
+            "Recipient Name": "SAC HEALTH SYSTEM",
+            "Award Amount": 8462198.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2013-07-01",
+            "End Date": "2019-06-30",
+            "Award Type": "FORMULA GRANT (A)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_T91HP25791_075"
+          },
+          {
+            "internal_id": 99634745,
+            "Award ID": "H8F40847",
+            "Recipient Name": "SAC HEALTH SYSTEM",
+            "Award Amount": 5976626.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2021-04-01",
+            "End Date": "2023-03-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8F40847_075"
+          },
+          {
+            "internal_id": 103472554,
+            "Award ID": "T91HP26184",
+            "Recipient Name": "SAC HEALTH SYSTEM",
+            "Award Amount": 5742582.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2013-07-01",
+            "End Date": "2019-06-30",
+            "Award Type": "FORMULA GRANT (A)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_T91HP26184_075"
+          }
+        ],
+        "note": "USASpending.gov confirms 10+ direct HHS prime awards totaling $38,285,337 in the top-10 sample (including $5,976,626 HRSA award H8F40847 active 2021-2023), corroborating federal FQHC funding alongside $12,335,656 sworn TY22 GovernmentGrantsAmt."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"SAC Health System\" OR \"SAC Health\" \"600,000\" OR \"cyber-attack\" OR \"cyberattack\" OR \"wire transfer\" OR \"diversion\""
+        ],
+        "finding": "Zero press articles found reporting the ~$600,000 FY22-23 cyber-attack financial loss or wire-transfer control failure. Prior cybersecurity press (TechTarget 2021, SC Media May 2022) covered only a 2020-2021 Netgain vendor ransomware breach and a separate 2022 off-site paper-records burglary."
+      },
+      "defamation_safety_note": "Quotes SAC Health System's own sworn TY 2022 Form 990 Part VI Line 5 / Schedule O disclosure verbatim, noting the organization's stated remediation of email and wire transfer verification procedures."
+    },
+    {
+      "id": "w18-irs-03",
+      "category": "primary_material_diversion",
+      "ein": "68-0329821",
+      "org_name": "La Cooperativa Campesina de California",
+      "city": "Sacramento",
+      "state": "CA",
+      "domain": "Workforce & Public Benefits",
+      "taxonomy_id": "verified_fraud",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-01-01",
+      "tax_period_end": "2023-12-31",
+      "return_ts": "2024-11-01T17:43:20-07:00",
+      "irs_provenance": {
+        "object_id": "202443069349302289",
+        "xml_filename": "202443069349302289_public.xml",
+        "zip_filename": "2024_TEOS_XML_11A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2024/2024_TEOS_XML_11A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/680329821"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 38188488,
+        "CYTotalRevenueAmt": 38516346,
+        "CYTotalExpensesAmt": 38421853,
+        "NetAssetsOrFundBalancesEOYAmt": 1243275,
+        "MaterialDiversionOrMisuseInd": "true"
+      },
+      "headline_metric_usd": null,
+      "headline_metric_basis": "Undisclosed dollar amount of unauthorized disbursements of public funds held by a subcontractor sworn under Form 990 Part VI Line 5 / Schedule O (IRS threshold for Part VI Line 5 reporting is the lesser of $250,000 or 5% of gross receipts/assets). Organization received $38,188,488 in TY23 GovernmentGrantsAmt (99.1% of $38,516,346 total revenue), reported separately and not added.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Section A, Line 5",
+          "text": "During the year end the Organization became aware of certain unauthorized disbursements of public funds that one of its subcontractors held in accordance with contractual terms and conditions which may be recoverable under existing insurance coverages. The matter is currently in review and the remaining funds were redistributed to another sub-recipient."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 9,
+        "total_award_amount_sampled_usd": 42898701.47,
+        "awarding_agencies": [
+          "Department of Agriculture",
+          "Department of Labor"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 91050616,
+            "Award ID": "AM22FFWCA0001",
+            "Recipient Name": "LA COOPERATIVA CAMPESINA DE CALIFORNIA",
+            "Award Amount": 36000000.0,
+            "Awarding Agency": "Department of Agriculture",
+            "Start Date": "2022-10-04",
+            "End Date": "2024-10-04",
+            "Award Type": "BLOCK GRANT (A)",
+            "awarding_agency_id": 95,
+            "agency_slug": "department-of-agriculture",
+            "generated_internal_id": "ASST_NON_AM22FFWCA0001_012"
+          },
+          {
+            "internal_id": 66895008,
+            "Award ID": "23A60MH000002",
+            "Recipient Name": "LA COOPERATIVA CAMPESINA DE CALIFORNIA",
+            "Award Amount": 937381.0,
+            "Awarding Agency": "Department of Labor",
+            "Start Date": "2023-07-01",
+            "End Date": "2024-09-30",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 267,
+            "agency_slug": "department-of-labor",
+            "generated_internal_id": "ASST_NON_23A60MH000002_1601"
+          },
+          {
+            "internal_id": 100248428,
+            "Award ID": "MH381552260A6",
+            "Recipient Name": "LA COOPERATIVA CAMPESINA DE CALIFORNIA",
+            "Award Amount": 917954.0,
+            "Awarding Agency": "Department of Labor",
+            "Start Date": "2022-07-01",
+            "End Date": "2023-09-30",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 267,
+            "agency_slug": "department-of-labor",
+            "generated_internal_id": "ASST_NON_MH381552260A6_1601"
+          }
+        ],
+        "note": "USASpending.gov confirms 9 direct federal prime awards totaling $42,898,701.47 (including $36,000,000 USDA Farm and Food Workers Relief Grant AM22FFWCA0001 active Oct 2022-Oct 2024 and DOL workforce grants), plus $7M CA EDD state grant announced in 2024."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"La Cooperativa Campesina\" \"unauthorized disbursements\" OR \"diversion\" OR \"subcontractor\" OR \"embezzlement\" OR \"fraud\""
+        ],
+        "finding": "Zero press articles found covering the subcontractor unauthorized disbursement of public funds sworn in TY 2023 Form 990 Part VI Line 5. Prior search results cover only a March 2023 warning about external scammers impersonating workers and a March 2024 $7M California EDD grant award."
+      },
+      "defamation_safety_note": "Quotes La Cooperativa Campesina de California's own sworn TY 2023 Form 990 Part VI Line 5 / Schedule O text verbatim, noting that the organization states the unauthorized disbursements were made by a subcontractor, that insurance recovery is being evaluated, and that remaining funds were redistributed to another sub-recipient."
+    },
+    {
+      "id": "w18-irs-04",
+      "category": "defaulted_insider_loans",
+      "ein": "46-5370628",
+      "org_name": "UNI CARE HOSPICE INC",
+      "city": "ESCONDIDO",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "governance_and_conflicts",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-01-01",
+      "tax_period_end": "2023-12-31",
+      "return_ts": "2024-11-12T16:03:53-08:00",
+      "irs_provenance": {
+        "object_id": "202413179349308826",
+        "xml_filename": "202413179349308826_public.xml",
+        "zip_filename": "2024_TEOS_XML_11A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2024/2024_TEOS_XML_11A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/465370628"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 847608,
+        "CYTotalRevenueAmt": 9148380,
+        "CYTotalExpensesAmt": 12319024,
+        "NetAssetsOrFundBalancesEOYAmt": 888616,
+        "MaterialDiversionOrMisuseInd": "false",
+        "ScheduleL_PartII_DefaultedLoansBalanceSum": 2950163,
+        "ScheduleL_PartII_AllLoans": [
+          {
+            "person": "Albert Keshavarzi",
+            "relationship": "CEO",
+            "purpose": "Personal",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 661034,
+            "balance_due": 34100,
+            "default_ind": "false"
+          },
+          {
+            "person": "Bahram Manoocheri",
+            "relationship": "Former CFO",
+            "purpose": "Personal",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 799352,
+            "balance_due": 278712,
+            "default_ind": "true"
+          },
+          {
+            "person": "Uni Care Hospice Inc",
+            "relationship": "Related Pty",
+            "purpose": "Business",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 0,
+            "balance_due": 1148358,
+            "default_ind": "true"
+          },
+          {
+            "person": "Uni Care Healthcare Inc",
+            "relationship": "Related Pty",
+            "purpose": "Business",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 0,
+            "balance_due": 1523093,
+            "default_ind": "true"
+          }
+        ],
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "person": "Uni Care Hospice Inc",
+            "relationship": "Related Pty",
+            "amount": 13079,
+            "description": "Vehicle Leasing",
+            "sharing_of_revenues": "false"
+          },
+          {
+            "person": "Uni Care Healthcare Inc",
+            "relationship": "Related Pty",
+            "amount": 9192,
+            "description": "Vehicle Leasing",
+            "sharing_of_revenues": "false"
+          }
+        ]
+      },
+      "headline_metric_usd": 2950163,
+      "headline_metric_basis": "Sum of year-end BalanceDueAmt across three Schedule L Part II insider loans marked DefaultInd=true ($278,712 personal loan to Former CFO Bahram Manoocheri on $799,352 original principal; $1,148,358 business loan to related party Uni Care Hospice Inc; and $1,523,093 business loan to related party Uni Care Healthcare Inc). Represents 3.32x the organization's remaining $888,616 year-end net assets amid a $3.17M TY23 operating deficit. Strictly homogeneous defaulted-loan balance sum; does not add GovernmentGrantsAmt ($847,608) or CYTotalRevenueAmt ($9,148,380).",
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Section A, Line 2",
+          "text": "ALBERT KESHAVARZI, PRESIDENT & CEO AND SARA KESHAVARZI, HAVE A FAMILY RELATIONSHIP. BAHARM MANOOCHERI, CFO AND MICHAEL MANOOCHERI, HAVE A FAMILY RELATIONSHIP. ALBERT KESHAVARZI AND BAHRAM MANOOCHERI HAVE A BUSINESS RELATIONSHIP"
+        },
+        {
+          "ref": "SCHEDULE L, PART II, LINE 2",
+          "text": "THE LOAN BALANCE OF $278,712 IS CORRECT AT DECEMBER 31, 2023. THE ORGANIZATION HAS ESTABLISHED AN ALLOWANCE FOR EXPECTED CREDIT LOSSES IN THE FULL AMOUNT OF THIS LOAN RECEIVABLE AS THE BORROWER IS IN DEFAULT."
+        },
+        {
+          "ref": "SCHEDULE L, PART II, LINE 3",
+          "text": "THE LOAN BALANCE OF $1,148,358 IS CORRECT AT DECEMBER 31, 2023. THE ORGANIZATION HAS ESTABLISHED AN ALLOWANCE FOR EXPECTED CREDIT LOSSES IN THE FULL AMOUNT OF THIS LOAN RECEIVABLE AS THE BORROWER IS IN DEFAULT."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": false,
+        "award_count_2018_2026": 0,
+        "total_award_amount_sampled_usd": 0.0,
+        "note": "USASpending.gov shows 0 direct federal prime grants; sworn TY23 Form 990 reports $847,608 in GovernmentGrantsAmt, and CMS/hospice directories confirm Uni Care Hospice (Escondido, CA) is a Medicare-certified hospice provider."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Uni Care Hospice\" Escondido \"Manoocheri\" OR \"Keshavarzi\" OR \"default\" OR \"loan\" OR \"fraud\""
+        ],
+        "finding": "Zero local (San Diego / North County) or national press articles found covering the $2,950,163 in defaulted insider/related-party loans or the 100% credit-loss allowances; only ProPublica and Medicare hospice directories list the organization."
+      },
+      "defamation_safety_note": "Reports only the organization's own sworn TY 2023 Form 990 Schedule L Part II (DefaultInd=true) and verbatim Schedule O disclosures establishing full allowances for expected credit losses on defaulted loans and disclosing family/business relationships among officers."
+    },
+    {
+      "id": "w18-irs-05",
+      "category": "insider_business_transactions",
+      "ein": "81-3135863",
+      "org_name": "SAN JUDAS COMMUNITY HEALTH CENTER INC",
+      "city": "LOS ANGELES",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "governance_and_conflicts",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-01-01",
+      "tax_period_end": "2023-12-31",
+      "return_ts": "2024-11-07T15:03:01-06:00",
+      "irs_provenance": {
+        "object_id": "202413129349304101",
+        "xml_filename": "202413129349304101_public.xml",
+        "zip_filename": "2024_TEOS_XML_11A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2024/2024_TEOS_XML_11A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/813135863"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1163837,
+        "CYTotalRevenueAmt": 10676146,
+        "CYTotalExpensesAmt": 10357040,
+        "NetAssetsOrFundBalancesEOYAmt": -830337,
+        "MaterialDiversionOrMisuseInd": "0",
+        "ScheduleL_PartIV_TotalTransactionAmt": 2218480,
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "person": "BTB LLC",
+            "relationship": "100% OWNED BY CEO",
+            "amount": 682132,
+            "description": "RENT EXPENSES",
+            "sharing_of_revenues": "1"
+          },
+          {
+            "person": "ELAL LLC",
+            "relationship": "100% OWNED BY CEO",
+            "amount": 601586,
+            "description": "RENT EXPENSES",
+            "sharing_of_revenues": "1"
+          },
+          {
+            "person": "SHOSHO LLC",
+            "relationship": "100% OWNED BY CEO",
+            "amount": 16800,
+            "description": "RENT EXPENSES",
+            "sharing_of_revenues": "0"
+          },
+          {
+            "person": "GLENMED",
+            "relationship": "OWNED BY COO",
+            "amount": 876962,
+            "description": "BILLING AND REVENUE CYCLE MANAGEMENT SERVICES",
+            "sharing_of_revenues": "0"
+          },
+          {
+            "person": "DR BENJAMIN ROSTAMI",
+            "relationship": "SON OF CEO",
+            "amount": 41000,
+            "description": "MEDICAL SERVICES",
+            "sharing_of_revenues": "0"
+          }
+        ],
+        "ScheduleL_PartII_LoansToOrg": [
+          {
+            "person": "SAN JUDAS MEDICAL GROUP WILSHIRE",
+            "relationship": "THE CEO OF THE ORGANIZAITON, IS ALSO THE OWNER OF SAN JUDAS MEDICAL GROUP",
+            "purpose": "OPERATIONAL EXPENSES",
+            "loan_to_org": "X",
+            "loan_from_org": "",
+            "original_principal": 1075000,
+            "balance_due": 1075000,
+            "default_ind": "0"
+          },
+          {
+            "person": "DR NEJAT ROSTAMI",
+            "relationship": "CEO",
+            "purpose": "OPERATIONAL EXPENSES",
+            "loan_to_org": "X",
+            "loan_from_org": "",
+            "original_principal": 2120000,
+            "balance_due": 950000,
+            "default_ind": "0"
+          }
+        ]
+      },
+      "headline_metric_usd": 2218480,
+      "headline_metric_basis": "Single-year TY 2023 sum of Schedule L Part IV business transactions with 5 interested parties ($682,132 rent with SharingOfRevenuesInd=1 to CEO's 100%-owned BTB LLC; $601,586 rent with SharingOfRevenuesInd=1 to CEO's 100%-owned ELAL LLC; $16,800 rent to CEO's 100%-owned SHOSHO LLC; $876,962 billing/RCM to COO-owned GLENMED; and $41,000 medical services to CEO's son/CFO Dr. Benjamin Rostami), representing 20.8% of total revenue while the clinic carried -$830,337 in negative net assets and $2,025,000 in Schedule L Part II loans owed to the CEO and his for-profit medical group. Strictly homogeneous Part IV sum; does not add Part II loans or GovernmentGrantsAmt.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 2",
+          "text": "DR. BENJAMIN ROSTAMI, CFO, IS THE SON OF NEJAT ROSTAMI, CEO."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 4,
+        "total_award_amount_sampled_usd": 702064.0,
+        "awarding_agencies": [
+          "Department of Health and Human Services"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 99983692,
+            "Award ID": "L2C42342",
+            "Recipient Name": "SAN JUDAS COMMUNITY HEALTH CENTER INC",
+            "Award Amount": 565500.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2021-07-01",
+            "End Date": "2023-06-30",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_L2C42342_075"
+          },
+          {
+            "internal_id": 99980467,
+            "Award ID": "L1C39372",
+            "Recipient Name": "SAN JUDAS COMMUNITY HEALTH CENTER INC",
+            "Award Amount": 114452.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2020-07-01",
+            "End Date": "2021-06-30",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_L1C39372_075"
+          },
+          {
+            "internal_id": 99637769,
+            "Award ID": "H8L50654",
+            "Recipient Name": "SAN JUDAS COMMUNITY HEALTH CENTER INC",
+            "Award Amount": 22112.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2023-09-01",
+            "End Date": "2024-12-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8L50654_075"
+          }
+        ],
+        "note": "USASpending.gov confirms 4 direct HHS prime awards totaling $702,064 (L2C42342 $565,500; L1C39372 $114,452; H8L50654 $22,112), corroborating federal health funding alongside $1,163,837 in sworn TY23 Form 990 GovernmentGrantsAmt."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"San Judas Community Health Center\" \"BTB LLC\" OR \"ELAL LLC\" OR \"GLENMED\" OR \"Rostami\" OR \"self-dealing\" OR \"rent\""
+        ],
+        "finding": "Zero local (Los Angeles) or national press articles found covering the $2,218,480 in single-year CEO/COO/family related-party payments, revenue-sharing leases, or negative net assets; only NPI registry, CauseIQ, and clinic website appear."
+      },
+      "defamation_safety_note": "Disclosed Schedule L Part II and Part IV transactions are not alleged to be illegal; figures and relationships are quoted directly from the clinic's own sworn TY 2023 Form 990 Schedule L and Schedule O."
+    },
+    {
+      "id": "w18-irs-06",
+      "category": "large_insider_loans",
+      "ein": "94-1732538",
+      "org_name": "UNITED HEALTH CENTERS OF THE SAN JOAQUIN",
+      "dba": "United Health Centers of the San Joaquin Valley",
+      "city": "FRESNO",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "governance_and_conflicts",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-01-01",
+      "tax_period_end": "2023-12-31",
+      "return_ts": "2024-11-04T10:57:21-06:00",
+      "irs_provenance": {
+        "object_id": "202413099349300326",
+        "xml_filename": "202413099349300326_public.xml",
+        "zip_filename": "2024_TEOS_XML_11A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2024/2024_TEOS_XML_11A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/941732538"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 28939284,
+        "CYTotalRevenueAmt": 206071192,
+        "CYTotalExpensesAmt": 180842264,
+        "NetAssetsOrFundBalancesEOYAmt": 179858399,
+        "MaterialDiversionOrMisuseInd": "0",
+        "ScheduleL_PartII_TotalBalanceDueAmt": 8371810,
+        "ScheduleL_PartII_LoanCount": 10,
+        "ScheduleL_PartII_AllLoans": [
+          {
+            "person": "COLLEEN CURTIS",
+            "relationship": "OFFICER",
+            "purpose": "SPLIT DOLLAR LIFE INSURANCE",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 703258,
+            "balance_due": 6286684,
+            "default_ind": "0"
+          },
+          {
+            "person": "JESUS MALDONADO",
+            "relationship": "OFFICER",
+            "purpose": "SPLIT DOLLAR LIFE INSURANCE",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 26763,
+            "balance_due": 384216,
+            "default_ind": "0"
+          },
+          {
+            "person": "BEATRICE PEREZ",
+            "relationship": "HIGHEST PAID EMPLOYEE",
+            "purpose": "SPLIT DOLLAR LIFE INSURANCE",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 37170,
+            "balance_due": 256854,
+            "default_ind": "0"
+          },
+          {
+            "person": "JUSTIN PREAS",
+            "relationship": "OFFICER",
+            "purpose": "SPLIT DOLLAR LIFE INSURANCE",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 29127,
+            "balance_due": 480218,
+            "default_ind": "0"
+          },
+          {
+            "person": "MIGUEL RODRIGUEZ",
+            "relationship": "HIGHEST PAID EMPLOYEE",
+            "purpose": "SPLIT DOLLAR LIFE INSURANCE",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 8888,
+            "balance_due": 142304,
+            "default_ind": "0"
+          },
+          {
+            "person": "RICARDO VIVEROS",
+            "relationship": "HIGHEST PAID EMPLOYEE",
+            "purpose": "SPLIT DOLLAR LIFE INSURANCE",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 4804,
+            "balance_due": 97938,
+            "default_ind": "0"
+          },
+          {
+            "person": "RAUL VENEGAS",
+            "relationship": "HIGHEST PAID EMPLOYEE",
+            "purpose": "SPLIT DOLLAR LIFE INSURANCE",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 17909,
+            "balance_due": 172444,
+            "default_ind": "0"
+          },
+          {
+            "person": "MABODAWILAGE HEMATILLAKE",
+            "relationship": "HIGHEST PAID EMPLOYEE",
+            "purpose": "SPLIT DOLLAR LIFE INSURANCE",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 148652,
+            "balance_due": 305371,
+            "default_ind": "0"
+          },
+          {
+            "person": "ANTHONY OLIVARES",
+            "relationship": "HIGHEST PAID EMPLOYEE",
+            "purpose": "SPLIT DOLLAR LIFE INSURANCE",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 38960,
+            "balance_due": 99956,
+            "default_ind": "0"
+          },
+          {
+            "person": "GREG WILLIAMS",
+            "relationship": "HIGHEST PAID EMPLOYEE",
+            "purpose": "SPLIT DOLLAR LIFE INSURANCE",
+            "loan_to_org": "",
+            "loan_from_org": "X",
+            "original_principal": 71078,
+            "balance_due": 145825,
+            "default_ind": "0"
+          }
+        ]
+      },
+      "headline_metric_usd": 8371810,
+      "headline_metric_basis": "Total year-end BalanceDueAmt ($8,371,810) across 10 Schedule L Part II split-dollar life insurance loans from the federally funded community health center to officers and highest-paid employees (led by $6,286,684 outstanding balance due from Officer Colleen Curtis, plus 9 additional executives ranging from $97,938 to $480,218). Strictly homogeneous year-end loan balance sum; does not add GovernmentGrantsAmt ($28,939,284) or CYTotalRevenueAmt ($206,071,192).",
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 15",
+          "text": "UNITED HEALTH CENTERS OF THE SAN JOAQUIN VALLEY'S BOARD OF DIRECTORS HAS A PROCESS FOR REVIEWING AND APPROVING THE COMPENSATION OF THE CHIEF EXECUTIVE OFFICER, OTHER OFFICER, AND KEY EMPLOYEES ON A REGULAR BASIS TO DETERMINE IT IS FAIR AND REASONABLE WITH THE GOAL OF RETAINING EMPLOYEES AT COMPENSATION LEVELS WITHIN APPROPRIATE MARKET RANGE. THE PROCESS FOR DETERMINING THE COMPENSATION PAID TO THE CEO, OTHER OFFICERS, AND KEY EMPLOYEES INCLUDES THE APPROVAL OF THE COMPENSATION ARRANGEMENT IN ADVANCE, BY BOARD THE BOARD OF DIRECTORS, WITH ALL PERSONS WITH A CONFLICT OF INTEREST ABSTAINING FROM THE BOARD'S DELIBERATION AND DISCUSSION. THE BOARD REVIEWS DATA OF COMPARABLE COMPENSATION FOR SIMILARLY QUALIFIED NONPROFIT EXECUTIVES AT SIMILARLY SITUATED ENTITIES. THE DOCUMENTATION OF THE BOARD INCLUDES THE TERMS OF THE TRANSACTION AND THE DATE OF APPROVAL, THE MEMBERS WHO WERE PRESENT DURING THE DEBATE AND VOTE ON THE TRANSACTION, A DESCRIPTION OF THE COMPARABLE DATA AND HOW IT WAS OBTAINED, AND DOCUMENTATION OF THE BASIS FOR THE DETERMINATION."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 10,
+        "total_award_amount_sampled_usd": 120064724.0,
+        "awarding_agencies": [
+          "Department of Health and Human Services"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 99626936,
+            "Award ID": "H80CS00137",
+            "Recipient Name": "UNITED HEALTH CENTERS OF THE SAN JOAQUIN VALLEY",
+            "Award Amount": 91360505.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2001-12-01",
+            "End Date": "2018-12-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H80CS00137_075"
+          },
+          {
+            "internal_id": 99634699,
+            "Award ID": "H8F40801",
+            "Recipient Name": "UNITED HEALTH CENTERS OF THE SAN JOAQUIN VALLEY",
+            "Award Amount": 18142125.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2021-04-01",
+            "End Date": "2023-03-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8F40801_075"
+          },
+          {
+            "internal_id": 99631699,
+            "Award ID": "H8D35580",
+            "Recipient Name": "UNITED HEALTH CENTERS OF THE SAN JOAQUIN VALLEY",
+            "Award Amount": 2372195.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2020-04-01",
+            "End Date": "2021-01-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8D35580_075"
+          }
+        ],
+        "note": "USASpending.gov confirms 10+ direct HHS/HRSA prime awards totaling $120,064,724 in the top-10 sample (including $91,360,505 H80CS00137 and $18,142,125 H8F40801), corroborating heavy federal FQHC taxpayer funding alongside $28,939,284 sworn TY23 GovernmentGrantsAmt."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"United Health Centers of the San Joaquin\" \"Colleen Curtis\" \"8,600,000\" OR \"6,137,719\" OR \"split dollar\" OR \"loan\""
+        ],
+        "finding": "Zero local (Fresno / Central Valley) or national press articles found reporting the $8,371,810 in executive split-dollar life insurance loans ($6,286,684 to officer Colleen Curtis alone) at this heavily federally funded FQHC; only ProPublica/IRS Form 990 PDFs appear."
+      },
+      "defamation_safety_note": "Disclosed Schedule L Part II split-dollar life insurance loans are a lawful, board-approved executive retention mechanism when properly structured and are not alleged to be unlawful or in default (DefaultInd=0); all figures are reported strictly from the organization's own sworn TY 2023 Form 990."
+    }
+  ]
+}
