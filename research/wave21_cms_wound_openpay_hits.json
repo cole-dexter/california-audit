@@ -1,0 +1,810 @@
+{
+  "metadata": {
+    "wave": 21,
+    "hunter": "cms-wound-openpay-21",
+    "generated_utc": "2026-12-26T13:50:39Z",
+    "scope": "Untapped California CMS Open Payments (2023-2025) x Medicare Part D/Part B (CY2024) cross-references, extreme single-drug Part D/SNF outlier, and newly-enumerated residential-address NP non-Q4 biologic infusion surge",
+    "cms_datasets_queried": {
+      "open_payments_general_2025": "fb0b1734-1410-429d-92f6-3f4b35218e5e",
+      "open_payments_general_2024": "e6b17c6a-2534-4207-a4a1-6746a14911ff",
+      "open_payments_general_2023": "fb3a65aa-c901-4a38-a813-b04b00dfa2a9",
+      "part_b_provider_cy2024": "8889d81e-2ee7-448f-8713-f071038289b5",
+      "part_b_provider_cy2023": "8ba584c6-a43a-4b0b-a35a-eb9a59e3a571",
+      "part_b_provider_service_cy2024": "92396110-2aed-4d63-a6a2-5d6207d46a29",
+      "part_d_provider_cy2024": "14d8e8a9-7e9b-4370-a044-bf97c46b4b44",
+      "part_d_provider_cy2023": "42888afe-3b85-4a61-a4ee-091f00bd62bc",
+      "part_d_provider_drug_cy2024": "9552739e-3d05-4c1b-8eff-ecabf391e2e5",
+      "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1",
+      "hhs_oig_leie_csv": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv"
+    },
+    "audit_dataset_overlap_check": {
+      "checked_against": "/home/antigravity/cole-dexter/california-audit/src/data/audit-dataset.json",
+      "existing_cases_checked": 342,
+      "overlaps_found": 0
+    },
+    "defamation_guardrail_notice": "All six entries document verifiable statistical outliers and public Sunshine Act (Open Payments) / Medicare utilization overlaps from official CMS APIs. None of the six practitioners is excluded on HHS OIG LEIE or charged with fraud; no allegation of unlawful conduct is made.",
+    "combined_totals": {
+      "open_payments_2023_2025_top4_usd": 2509092.94,
+      "cy2024_medicare_part_b_and_d_all6_usd": 49669336.34
+    }
+  },
+  "california_peer_benchmarks_cy2024": {
+    "PartD_Ingrezza": {
+      "ca_prescribers": 703,
+      "ca_total_usd": 125111300.66,
+      "ca_median_usd": 117834.65,
+      "ca_mean_usd": 177967.71
+    },
+    "PartD_Nuplazid": {
+      "ca_prescribers": 319,
+      "ca_total_usd": 51308805.82,
+      "ca_median_usd": 85520.9,
+      "ca_mean_usd": 160842.65
+    },
+    "PartD_Skyrizi Pen": {
+      "ca_prescribers": 181,
+      "ca_total_usd": 64007989.82,
+      "ca_median_usd": 299697.24,
+      "ca_mean_usd": 353635.3
+    },
+    "PartD_Taltz Autoinjector": {
+      "ca_prescribers": 223,
+      "ca_total_usd": 33706549.35,
+      "ca_median_usd": 115129.27,
+      "ca_mean_usd": 151150.45
+    },
+    "PartB_J2777": {
+      "ca_providers": 244,
+      "ca_total_usd": 137161771.63,
+      "ca_median_usd": 344417.03,
+      "ca_mean_usd": 562138.41
+    },
+    "PartB_J2781": {
+      "ca_providers": 86,
+      "ca_total_usd": 29772321.69,
+      "ca_median_usd": 216746.63,
+      "ca_mean_usd": 346189.79
+    },
+    "PartB_J1306": {
+      "ca_providers": 80,
+      "ca_total_usd": 17043836.86,
+      "ca_median_usd": 116912.55,
+      "ca_mean_usd": 213047.96
+    },
+    "PartB_J1561": {
+      "ca_providers": 35,
+      "ca_total_usd": 5597434.79,
+      "ca_median_usd": 112760.23,
+      "ca_mean_usd": 159926.71
+    },
+    "PartB_J2350": {
+      "ca_providers": 3,
+      "ca_total_usd": 1849861.88,
+      "ca_median_usd": 546350.2,
+      "ca_mean_usd": 616620.63
+    }
+  },
+  "discoveries": [
+    {
+      "id": "w21-cms-01",
+      "program": "CMS Open Payments (2023-2025) x Medicare Part D & Part B (CY2024)",
+      "category": "Industry-Payment & Prescribing Concentration Anomaly",
+      "region": "Orange County (Fountain Valley)",
+      "npi": "1396741351",
+      "entity_name": "Tien Q. Nguyen, MD (First OC Dermatology)",
+      "specialty": "Dermatology",
+      "city": "Fountain Valley",
+      "address": "17271 BROOKHURST ST, FOUNTAIN VALLEY, CA 92708",
+      "nppes_enumeration_date": "2005-06-24",
+      "title": "Fountain Valley Dermatologist Dr. Tien Q. Nguyen: $811.2K in 2023-2025 Open Payments (79.3% Non-CE Speaking) While Ranking #1 in CA for Skyrizi Pen ($1.20M) & Dupixent Pen ($1.10M) Amid $7.95M CY2024 Medicare Spend",
+      "summary": "Live cross-reference of CMS Open Payments (2023-2025) and CMS Medicare Part D/Part B (CY2024) shows Dr. Tien Q. Nguyen (NPI 1396741351) received $811,231.50 across 1,346 industry transfers ($246,716.44 in 2023; $267,815.56 in 2024; $296,699.50 in 2025), of which $643,494.97 (79.3%) was non-CE promotional speaking/faculty compensation and $95,872.56 was consulting fees. Concurrently, Dr. Nguyen generated $7,244,213 in CY2024 Medicare Part D drug costs ($7,854,923 in CY2023; $15.10M two-year Part D) plus $709,364 in CY2024 Part B payments ($7,953,577 combined CY2024), ranking #1 in California for both AbbVie Skyrizi Pen ($1,202,861.86; 4.01x CA median of $299,697) and Sanofi/Regeneron Dupixent Pen ($1,102,300.81), alongside $1,557,964.05 in Eli Lilly Taltz Autoinjector (13.53x CA median) and $396,599.43 in Amgen Otezla\u2014directly overlapping his top Open Payments sponsors (AbbVie $127,874.44; Dupixent-linked transfers $104,998.13; Amgen/Otezla $54,170.04).",
+      "defamation_guardrail_status": "Uncharged statistical outlier and Sunshine Act transparency overlap; no allegation of unlawful conduct or False Claims Act violation.",
+      "novelty_and_press_check": {
+        "audit_dataset_overlap": false,
+        "oig_leie_excluded": false,
+        "prior_investigative_press_or_doj": false,
+        "notes": "Zero overlap with existing 342 cases; clean on HHS OIG LEIE UPDATED.csv; web search shows only routine clinical directory/aggregator profiles and zero investigative press or DOJ/OIG actions."
+      },
+      "metrics": {
+        "open_payments_2023_2025_usd": 811231.5,
+        "open_payments_by_year": {
+          "2023": {
+            "amount": 246716.44,
+            "count": 451
+          },
+          "2024": {
+            "amount": 267815.56,
+            "count": 488
+          },
+          "2025": {
+            "amount": 296699.5,
+            "count": 407
+          }
+        },
+        "open_payments_tx_count_2023_2025": 1346,
+        "open_payments_non_ce_speaker_usd": 643494.97,
+        "open_payments_consulting_usd": 95872.56,
+        "open_payments_top_manufacturers_2023_2025": {
+          "ABBVIE INC.": 127874.43999999996,
+          "LEO Pharma Inc.": 78798.39000000003,
+          "Arcutis Biotherapeutics, Inc.": 70084.65,
+          "GENZYME CORPORATION": 70017.44999999998,
+          "UCB, Inc.": 68254.17000000001,
+          "Janssen Biotech, Inc.": 67342.78,
+          "E.R. Squibb & Sons, L.L.C.": 60424.78000000001,
+          "Amgen Inc.": 54170.03999999999,
+          "Galderma Laboratories, L.P.": 43937.55,
+          "PFIZER INC.": 42757.95
+        },
+        "open_payments_top_drugs_2023_2025": {
+          "DUPIXENT": 104998.13000000002,
+          "RINVOQ": 87737.35999999999,
+          "TREMFYA": 67498.63,
+          "BIMZELX": 65250.90000000001,
+          "SOTYKTU": 60396.42000000001,
+          "OTEZLA": 54170.03999999999,
+          "ZORYVE": 51910.62000000001,
+          "ADBRY": 48752.94000000002,
+          "VTAMA": 46727.92999999999,
+          "OPZELURA": 40757.619999999995
+        },
+        "partd_cy2024_total_drug_cost_usd": 7244212.78,
+        "partd_cy2023_total_drug_cost_usd": 7854922.57,
+        "partd_cy2024_beneficiaries": 1216,
+        "partd_cy2024_claims": 4181,
+        "partb_cy2024_medicare_payment_usd": 709363.57,
+        "combined_cy2024_medicare_usd": 7953576.35,
+        "partd_top_drugs_cy2024": [
+          {
+            "brnd": "Taltz Autoinjector",
+            "gnrc": "Ixekizumab",
+            "cst": 1557964.05,
+            "clms": 234,
+            "benes": "27"
+          },
+          {
+            "brnd": "Skyrizi Pen",
+            "gnrc": "Risankizumab-Rzaa",
+            "cst": 1202861.86,
+            "clms": 58,
+            "benes": "24"
+          },
+          {
+            "brnd": "Dupixent Pen",
+            "gnrc": "Dupilumab",
+            "cst": 1102300.81,
+            "clms": 298,
+            "benes": "41"
+          },
+          {
+            "brnd": "Cosentyx Sensoready (2 Pens)",
+            "gnrc": "Secukinumab",
+            "cst": 766208.37,
+            "clms": 105,
+            "benes": "14"
+          },
+          {
+            "brnd": "Ilumya",
+            "gnrc": "Tildrakizumab-Asmn",
+            "cst": 411522.04,
+            "clms": 25,
+            "benes": ""
+          },
+          {
+            "brnd": "Otezla",
+            "gnrc": "Apremilast",
+            "cst": 396599.43,
+            "clms": 85,
+            "benes": "18"
+          },
+          {
+            "brnd": "Cosentyx Unoready Pen",
+            "gnrc": "Secukinumab",
+            "cst": 328864.89,
+            "clms": 43,
+            "benes": ""
+          },
+          {
+            "brnd": "Tremfya",
+            "gnrc": "Guselkumab",
+            "cst": 241002.81,
+            "clms": 18,
+            "benes": ""
+          }
+        ],
+        "ca_peer_multiples": {
+          "skyrizi_pen_rank_ca": 1,
+          "skyrizi_pen_vs_ca_median": 4.01,
+          "taltz_vs_ca_median": 13.53,
+          "dupixent_pen_rank_ca": 1
+        }
+      },
+      "primary_api_urls": {
+        "open_payments_2025": "https://openpaymentsdata.cms.gov/api/1/datastore/query/fb0b1734-1410-429d-92f6-3f4b35218e5e/0",
+        "open_payments_2024": "https://openpaymentsdata.cms.gov/api/1/datastore/query/e6b17c6a-2534-4207-a4a1-6746a14911ff/0",
+        "open_payments_2023": "https://openpaymentsdata.cms.gov/api/1/datastore/query/fb3a65aa-c901-4a38-a813-b04b00dfa2a9/0",
+        "partd_provider_cy2024": "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1396741351",
+        "partd_drug_cy2024": "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1396741351",
+        "partb_provider_cy2024": "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1396741351",
+        "nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1396741351"
+      }
+    },
+    {
+      "id": "w21-cms-02",
+      "program": "CMS Open Payments (2023-2025) x Medicare Part D & Part B (CY2024)",
+      "category": "Industry-Payment & Prescribing Concentration Anomaly",
+      "region": "Orange County (Irvine)",
+      "npi": "1740454586",
+      "entity_name": "Sandeep K. Thakkar, DO",
+      "specialty": "Neurology (Movement Disorders)",
+      "city": "Irvine",
+      "address": "15775 LAGUNA CANYON RD STE 190, IRVINE, CA 92618",
+      "nppes_enumeration_date": "2008-04-14",
+      "title": "Irvine Neurologist Dr. Sandeep K. Thakkar: $868.4K in 2023-2025 Open Payments (+58.8% to $370.2K in 2025) While Generating $7.07M CY2024 Medicare Spend (#2 in CA for Nuplazid at $1.97M / 23.1x Median)",
+      "summary": "Live cross-reference of CMS Open Payments (2023-2025) and CMS Medicare Part D/Part B (CY2024) shows Dr. Sandeep K. Thakkar (NPI 1740454586) received $868,354.40 across 1,398 industry transfers, rising 58.8% over three years ($233,212.55 in 2023; $264,903.91 in 2024; $370,237.94 in 2025), including $571,461.30 (65.8%) in non-CE promotional speaking/faculty fees and $128,944.90 in consulting fees. Top sponsors include Neurocrine Biosciences ($280,279.95 combined across two CMS entity-name spellings; $264,025.21 tied to Ingrezza), Medtronic ($147,049.16), AbbVie ($143,383.04; $127,781.94 tied to Botox), ACADIA Pharmaceuticals ($45,879.05 tied to Nuplazid), and Teva ($42,725.02). Concurrently, Dr. Thakkar generated $5,559,945 in CY2024 Part D drug costs ($5,359,330 in CY2023) plus $1,511,114 in CY2024 Part B ($7,071,059 combined CY2024), ranking #2 in California for ACADIA Nuplazid ($1,971,159.77 across 46 beneficiaries = $42,851/beneficiary, 23.05x CA median of $85,521) alongside $631,888.43 in Ingrezza (5.36x CA median) and $323,838.81 in Teva Austedo.",
+      "defamation_guardrail_status": "Uncharged statistical outlier and Sunshine Act transparency overlap; no allegation of unlawful conduct or False Claims Act violation.",
+      "novelty_and_press_check": {
+        "audit_dataset_overlap": false,
+        "oig_leie_excluded": false,
+        "prior_investigative_press_or_doj": false,
+        "notes": "Zero overlap with existing 342 cases; clean on HHS OIG LEIE UPDATED.csv; web search shows only routine clinical directory profiles and zero investigative press or DOJ/OIG actions."
+      },
+      "metrics": {
+        "open_payments_2023_2025_usd": 868354.4,
+        "open_payments_by_year": {
+          "2023": {
+            "amount": 233212.55,
+            "count": 431
+          },
+          "2024": {
+            "amount": 264903.91,
+            "count": 472
+          },
+          "2025": {
+            "amount": 370237.94,
+            "count": 495
+          }
+        },
+        "open_payments_tx_count_2023_2025": 1398,
+        "open_payments_non_ce_speaker_usd": 571461.3,
+        "open_payments_consulting_usd": 128944.9,
+        "open_payments_neurocrine_combined_usd": 280279.95,
+        "open_payments_top_manufacturers_2023_2025": {
+          "Neurocrine Biosciences, Inc.": 189747.51999999996,
+          "Medtronic, Inc.": 147049.16000000006,
+          "ABBVIE INC.": 143383.03999999998,
+          "Neurocrine BioSciences, Inc.": 90532.43,
+          "Amneal Pharmaceuticals LLC": 54196.81,
+          "MDD US Operations, LLC": 52476.41999999999,
+          "ACADIA Pharmaceuticals Inc": 45879.04999999999,
+          "Teva Pharmaceuticals USA, Inc.": 42725.02,
+          "AbbVie Inc.": 37105.539999999986,
+          "Merz Pharmaceuticals, LLC": 29399.78999999999
+        },
+        "open_payments_top_drugs_2023_2025": {
+          "INGREZZA": 264025.20999999996,
+          "PERCEPT PC BRAINSENSE": 138027.59000000003,
+          "BOTOX": 127781.93999999994,
+          "CREXONT": 48774.39000000001,
+          "NUPLAZID": 45879.04999999999,
+          "GOCOVRI": 44957.149999999994,
+          "AUSTEDO XR": 42203.48,
+          "INBRIJA": 27646.899999999994,
+          "NOURIANZ": 25958.489999999998,
+          "VYALEV": 24030.22
+        },
+        "partd_cy2024_total_drug_cost_usd": 5559944.76,
+        "partd_cy2023_total_drug_cost_usd": 5359330.34,
+        "partd_cy2024_beneficiaries": 1414,
+        "partd_cy2024_claims": 10107,
+        "partb_cy2024_medicare_payment_usd": 1511113.93,
+        "combined_cy2024_medicare_usd": 7071058.69,
+        "partd_top_drugs_cy2024": [
+          {
+            "brnd": "Nuplazid",
+            "gnrc": "Pimavanserin Tartrate",
+            "cst": 1971159.77,
+            "clms": 341,
+            "benes": "46"
+          },
+          {
+            "brnd": "Ingrezza",
+            "gnrc": "Valbenazine Tosylate",
+            "cst": 631888.43,
+            "clms": 75,
+            "benes": ""
+          },
+          {
+            "brnd": "Rytary",
+            "gnrc": "Carbidopa/Levodopa",
+            "cst": 555542.94,
+            "clms": 681,
+            "benes": "173"
+          },
+          {
+            "brnd": "Nourianz",
+            "gnrc": "Istradefylline",
+            "cst": 371945.2,
+            "clms": 109,
+            "benes": "25"
+          },
+          {
+            "brnd": "Gocovri",
+            "gnrc": "Amantadine Hcl",
+            "cst": 345212.8,
+            "clms": 107,
+            "benes": "20"
+          },
+          {
+            "brnd": "Austedo",
+            "gnrc": "Deutetrabenazine",
+            "cst": 323838.81,
+            "clms": 36,
+            "benes": ""
+          },
+          {
+            "brnd": "Ongentys",
+            "gnrc": "Opicapone",
+            "cst": 166865.85,
+            "clms": 173,
+            "benes": "35"
+          },
+          {
+            "brnd": "Botox",
+            "gnrc": "Onabotulinumtoxina",
+            "cst": 151477.96,
+            "clms": 115,
+            "benes": "46"
+          }
+        ],
+        "ca_peer_multiples": {
+          "nuplazid_rank_ca": 2,
+          "nuplazid_per_bene_usd": 42851.3,
+          "nuplazid_vs_ca_median": 23.05,
+          "ingrezza_vs_ca_median": 5.36
+        }
+      },
+      "primary_api_urls": {
+        "open_payments_2025": "https://openpaymentsdata.cms.gov/api/1/datastore/query/fb0b1734-1410-429d-92f6-3f4b35218e5e/0",
+        "open_payments_2024": "https://openpaymentsdata.cms.gov/api/1/datastore/query/e6b17c6a-2534-4207-a4a1-6746a14911ff/0",
+        "open_payments_2023": "https://openpaymentsdata.cms.gov/api/1/datastore/query/fb3a65aa-c901-4a38-a813-b04b00dfa2a9/0",
+        "partd_provider_cy2024": "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1740454586",
+        "partd_drug_cy2024": "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1740454586",
+        "partb_provider_cy2024": "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1740454586",
+        "nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1740454586"
+      }
+    },
+    {
+      "id": "w21-cms-03",
+      "program": "CMS Open Payments (2023-2025) x Medicare Part D (CY2024)",
+      "category": "Direct 1-to-1 Manufacturer Payment & Prescribing Overlap",
+      "region": "Los Angeles County (Glendora)",
+      "npi": "1528128949",
+      "entity_name": "Said I. Jacob, MD",
+      "specialty": "Psychiatry",
+      "city": "Glendora",
+      "address": "415 W ROUTE 66 STE 202, GLENDORA, CA 91740",
+      "nppes_enumeration_date": "2006-12-08",
+      "title": "Glendora Psychiatrist Dr. Said I. Jacob: $594.9K in 2023-2025 Open Payments (83.2% Non-CE Speaking) Directly Matching 77.3% ($2.45M) of His CY2024 Part D Prescribing (#2 in CA for Ingrezza at $1.82M / 15.4x Median)",
+      "summary": "Live cross-reference of CMS Open Payments (2023-2025) and CMS Medicare Part D (CY2024) reveals an unusually tight 1-to-1 product overlap for Glendora psychiatrist Dr. Said I. Jacob (NPI 1528128949). Between 2023 and 2025, Dr. Jacob received $594,880.05 across 1,294 industry transactions ($206,351.18 in 2023; $190,936.49 in 2024; $197,592.38 in 2025), of which $495,124.40 (83.2%) was non-CE promotional speaking/faculty fees\u2014led by Neurocrine Biosciences ($193,050.39 combined across two spellings, 100% tied to Ingrezza), Teva Pharmaceuticals USA ($148,520.76, including $90,972.90 tied to Austedo XR), Otsuka America ($113,589.05; $92,043.59 tied to Rexulti), and AbbVie ($33,115.82 tied to Vraylar). In CY2024 Part D, Dr. Jacob's total prescribing rose 46.7% YoY to $3,166,410 (from $2,159,011 in CY2023; plus $275,415 Part B = $3,441,825 combined), ranking #2 in California for Ingrezza ($1,815,787.02 across 45 beneficiaries = $40,351/beneficiary, 15.41x CA median of $117,835), with $2,447,329.81 (77.3% of his entire Part D volume) concentrated in the exact five sponsored drugs (Ingrezza, Austedo XR, Austedo, Vraylar, Rexulti).",
+      "defamation_guardrail_status": "Uncharged statistical outlier and Sunshine Act transparency overlap; no allegation of unlawful conduct or False Claims Act violation.",
+      "novelty_and_press_check": {
+        "audit_dataset_overlap": false,
+        "oig_leie_excluded": false,
+        "prior_investigative_press_or_doj": false,
+        "notes": "Zero overlap with existing 342 cases; clean on HHS OIG LEIE UPDATED.csv; zero prior investigative press or DOJ/OIG actions on Medicare/Open Payments (unrelated 1993 Medical Board probation stipulation noted in historical public records)."
+      },
+      "metrics": {
+        "open_payments_2023_2025_usd": 594880.05,
+        "open_payments_by_year": {
+          "2023": {
+            "amount": 206351.18,
+            "count": 425
+          },
+          "2024": {
+            "amount": 190936.49,
+            "count": 431
+          },
+          "2025": {
+            "amount": 197592.38,
+            "count": 438
+          }
+        },
+        "open_payments_tx_count_2023_2025": 1294,
+        "open_payments_non_ce_speaker_usd": 495124.4,
+        "open_payments_neurocrine_combined_usd": 193050.39,
+        "open_payments_top_manufacturers_2023_2025": {
+          "Teva Pharmaceuticals USA, Inc.": 148520.75999999992,
+          "Neurocrine Biosciences, Inc.": 145249.6999999999,
+          "Otsuka America Pharmaceutical, Inc.": 113589.04999999999,
+          "Alkermes, Inc.": 60703.49,
+          "Neurocrine BioSciences, Inc.": 47800.68999999998,
+          "ABBVIE INC.": 33115.81999999999,
+          "IDORSIA PHARMACEUTICALS US INC": 17084.74,
+          "ITI, Inc. (d/b/a Intra-Cellular Therapies, Inc.)": 14365.65,
+          "Lundbeck LLC": 4671.5599999999995,
+          "E.R. Squibb & Sons, L.L.C.": 4112.920000000001
+        },
+        "open_payments_top_drugs_2023_2025": {
+          "INGREZZA": 193050.38999999993,
+          "REXULTI": 92043.58999999998,
+          "AUSTEDO XR": 90972.9,
+          "LYBALVI": 48804.86999999998,
+          "UZEDY": 43984.04,
+          "VRAYLAR": 33115.81999999999,
+          "ABILIFY MAINTENA": 21058.62,
+          "QUVIVIQ": 16959.74,
+          "CAPLYTA": 14498.78,
+          "ARISTADA": 11898.62
+        },
+        "partd_cy2024_total_drug_cost_usd": 3166410.27,
+        "partd_cy2023_total_drug_cost_usd": 2159011.16,
+        "partd_yoy_growth_pct": 46.7,
+        "partd_cy2024_beneficiaries": 621,
+        "partd_cy2024_claims": 8131,
+        "partb_cy2024_medicare_payment_usd": 275414.53,
+        "combined_cy2024_medicare_usd": 3441824.8,
+        "matched_sponsored_drugs_partd_cy2024_usd": 2447329.81,
+        "matched_sponsored_drugs_share_pct": 77.3,
+        "partd_top_drugs_cy2024": [
+          {
+            "brnd": "Ingrezza",
+            "gnrc": "Valbenazine Tosylate",
+            "cst": 1815787.02,
+            "clms": 271,
+            "benes": "45"
+          },
+          {
+            "brnd": "Austedo Xr",
+            "gnrc": "Deutetrabenazine",
+            "cst": 261853.91,
+            "clms": 37,
+            "benes": ""
+          },
+          {
+            "brnd": "Aristada",
+            "gnrc": "Aripiprazole Lauroxil",
+            "cst": 154826.37,
+            "clms": 60,
+            "benes": ""
+          },
+          {
+            "brnd": "Vraylar",
+            "gnrc": "Cariprazine Hcl",
+            "cst": 141213.61,
+            "clms": 83,
+            "benes": "15"
+          },
+          {
+            "brnd": "Austedo",
+            "gnrc": "Deutetrabenazine",
+            "cst": 124708.48,
+            "clms": 26,
+            "benes": ""
+          },
+          {
+            "brnd": "Rexulti",
+            "gnrc": "Brexpiprazole",
+            "cst": 103766.79,
+            "clms": 94,
+            "benes": "24"
+          },
+          {
+            "brnd": "Uzedy",
+            "gnrc": "Risperidone",
+            "cst": 83518.54,
+            "clms": 20,
+            "benes": ""
+          },
+          {
+            "brnd": "Fanapt",
+            "gnrc": "Iloperidone",
+            "cst": 83145.46,
+            "clms": 33,
+            "benes": ""
+          }
+        ],
+        "ca_peer_multiples": {
+          "ingrezza_rank_ca": 2,
+          "ingrezza_per_bene_usd": 40350.82,
+          "ingrezza_vs_ca_median": 15.41
+        }
+      },
+      "primary_api_urls": {
+        "open_payments_2025": "https://openpaymentsdata.cms.gov/api/1/datastore/query/fb0b1734-1410-429d-92f6-3f4b35218e5e/0",
+        "open_payments_2024": "https://openpaymentsdata.cms.gov/api/1/datastore/query/e6b17c6a-2534-4207-a4a1-6746a14911ff/0",
+        "open_payments_2023": "https://openpaymentsdata.cms.gov/api/1/datastore/query/fb3a65aa-c901-4a38-a813-b04b00dfa2a9/0",
+        "partd_provider_cy2024": "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1528128949",
+        "partd_drug_cy2024": "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1528128949",
+        "nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1528128949"
+      }
+    },
+    {
+      "id": "w21-cms-04",
+      "program": "CMS Open Payments (2023-2025) x Medicare Part B Biologics (CY2024)",
+      "category": "Part B Intravitreal Biologic & Open Payments 3-for-3 Manufacturer Overlap",
+      "region": "San Diego County (San Diego / La Jolla)",
+      "npi": "1730418849",
+      "entity_name": "Nikolas J. London, MD (Retina Consultants San Diego)",
+      "specialty": "Ophthalmology",
+      "city": "San Diego",
+      "address": "12475 CAMARERO CT, SAN DIEGO, CA 92130",
+      "nppes_enumeration_date": "2009-12-18",
+      "title": "San Diego Ophthalmologist Dr. Nikolas J. London: $234.6K in 2023-2025 Open Payments (94.8% from Roche/Genentech, Apellis & Astellas) While Billing $6.37M in CY2024 Part B for Their Exact Three Eye Biologics (#1 CA Vabysmo $4.46M; #2 CA Syfovre $1.62M)",
+      "summary": "Live cross-reference of CMS Open Payments (2023-2025) and CMS Medicare Part B Provider-and-Service (CY2024) shows San Diego retina specialist Dr. Nikolas J. London (NPI 1730418849) received $234,626.99 across 138 transfers ($118,945.87 in 2023; $46,888.30 in 2024; $68,792.82 in 2025), including $90,068.76 in consulting fees and $75,283.00 in non-CE speaking fees. Exactly 94.8% ($222,411.25) came from three intravitreal biologic manufacturers: Roche/Genentech ($109,619.13 combined across F. Hoffmann-La Roche AG $40,590.55, Genentech USA $38,926.15, and Hoffmann-La Roche Ltd. $30,102.43), Apellis Pharmaceuticals ($71,722.92), and Astellas Pharma US ($41,069.20). In CY2024 Part B, Dr. London billed $8,315,598 total (+28.6% YoY from $6,464,596 in CY2023; $7,119,883 in Part B drugs), ranking #1 in California for Roche/Genentech J2777 Vabysmo ($4,455,327.70 across 428 beneficiaries = $10,410/beneficiary, 12.94x CA median of $344,417), #2 in California for Apellis J2781 Syfovre ($1,619,294.12 across 117 beneficiaries = $13,840/beneficiary, 7.47x CA median of $216,747), and $291,307.16 for Astellas J2782 Izervay\u2014a 3-for-3 exact manufacturer match covering $6,365,928.98 (89.4%) of his CY2024 Part B drug payments.",
+      "defamation_guardrail_status": "Uncharged statistical outlier and Sunshine Act transparency overlap; no allegation of unlawful conduct or False Claims Act violation.",
+      "novelty_and_press_check": {
+        "audit_dataset_overlap": false,
+        "oig_leie_excluded": false,
+        "prior_investigative_press_or_doj": false,
+        "notes": "Zero overlap with existing 342 cases; clean on HHS OIG LEIE UPDATED.csv; web search shows only routine Scripps/Top Doctors/TCOYD promotional profiles and zero investigative press or DOJ/OIG actions."
+      },
+      "metrics": {
+        "open_payments_2023_2025_usd": 234626.99,
+        "open_payments_by_year": {
+          "2023": {
+            "amount": 118945.87,
+            "count": 70
+          },
+          "2024": {
+            "amount": 46888.3,
+            "count": 30
+          },
+          "2025": {
+            "amount": 68792.82,
+            "count": 38
+          }
+        },
+        "open_payments_tx_count_2023_2025": 138,
+        "open_payments_roche_genentech_combined_usd": 109619.13,
+        "open_payments_apellis_usd": 71722.92,
+        "open_payments_astellas_usd": 41069.2,
+        "open_payments_top3_mfg_share_pct": 94.8,
+        "open_payments_top_manufacturers_2023_2025": {
+          "Apellis Pharmaceuticals, Inc.": 71722.91999999998,
+          "Astellas Pharma US Inc": 41069.200000000004,
+          "F. Hoffmann-La Roche AG": 40590.549999999996,
+          "Genentech USA, Inc.": 38926.149999999994,
+          "Hoffmann-La Roche Limited": 30102.430000000004,
+          "US Retina LLC": 5543.0,
+          "Regeneron Pharmaceuticals, Inc.": 4253.28,
+          "Alcon Vision LLC": 1701.5900000000001,
+          "Regeneron Healthcare Solutions, Inc.": 491.47999999999996,
+          "ABBVIE INC.": 148.21
+        },
+        "open_payments_top_drugs_2023_2025": {
+          "IZERVAY": 41045.55,
+          "SYFOVRE": 37248.15000000001,
+          "VABYSMO": 36985.32,
+          "SUSVIMO": 8724.259999999998,
+          "EYLEA HD": 4574.47,
+          "UNITY": 1300.0,
+          "CLAREON": 195.81,
+          "EYLEA": 170.29,
+          "OZURDEX": 148.21,
+          "CONSTELLATION": 132.25
+        },
+        "partb_cy2024_total_medicare_payment_usd": 8315598.27,
+        "partb_cy2023_total_medicare_payment_usd": 6464595.91,
+        "partb_cy2024_drug_payment_usd": 7119883.0,
+        "partb_cy2024_beneficiaries": 1592,
+        "partb_matched_hcpcs_cy2024": [
+          {
+            "hcpcs": "J2777",
+            "drug": "Vabysmo (faricimab-svoa)",
+            "mfg": "Roche/Genentech",
+            "pymt_usd": 4455327.7,
+            "benes": 428,
+            "per_bene_usd": 10409.64,
+            "ca_rank": 1,
+            "vs_ca_median": 12.94
+          },
+          {
+            "hcpcs": "J2781",
+            "drug": "Syfovre (pegcetacoplan)",
+            "mfg": "Apellis",
+            "pymt_usd": 1619294.12,
+            "benes": 117,
+            "per_bene_usd": 13840.12,
+            "ca_rank": 2,
+            "vs_ca_median": 7.47
+          },
+          {
+            "hcpcs": "J2782",
+            "drug": "Izervay (avacincaptad pegol)",
+            "mfg": "Astellas",
+            "pymt_usd": 291307.16,
+            "benes": 26,
+            "per_bene_usd": 11204.12
+          }
+        ],
+        "matched_3_biologics_total_usd": 6365928.98
+      },
+      "primary_api_urls": {
+        "open_payments_2025": "https://openpaymentsdata.cms.gov/api/1/datastore/query/fb0b1734-1410-429d-92f6-3f4b35218e5e/0",
+        "open_payments_2024": "https://openpaymentsdata.cms.gov/api/1/datastore/query/e6b17c6a-2534-4207-a4a1-6746a14911ff/0",
+        "open_payments_2023": "https://openpaymentsdata.cms.gov/api/1/datastore/query/fb3a65aa-c901-4a38-a813-b04b00dfa2a9/0",
+        "partb_provider_cy2024": "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1730418849",
+        "partb_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1730418849",
+        "nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1730418849"
+      }
+    },
+    {
+      "id": "w21-cms-05",
+      "program": "CMS Medicare Part D & Part B (CY2023-CY2024)",
+      "category": "Extreme Single-Drug Part D Outlier & High-Velocity SNF Visit Anomaly",
+      "region": "Los Angeles County (Lynwood)",
+      "npi": "1558648550",
+      "entity_name": "Shane Manalang, PA",
+      "specialty": "Physician Assistant",
+      "city": "Lynwood",
+      "address": "3625 MARTIN LUTHER KING JR BLVD STE 5, LYNWOOD, CA 90262",
+      "nppes_enumeration_date": "2011-11-04",
+      "title": "Lynwood Physician Assistant Shane Manalang: 3.88x Part D Surge to $8.83M (#1 Ingrezza Prescriber in CA at $7.04M = 59.8x CA Median) Alongside 24,003 CY2024 Nursing-Facility Visits (65.8 Visits/Day)",
+      "summary": "Live CMS Medicare Part D and Part B CY2024 records identify Lynwood Physician Assistant Shane Manalang (NPI 1558648550) as an extreme dual-program outlier totaling $10,449,807 in combined CY2024 Medicare drug and Part B activity. In Part D, Manalang's total drug cost surged 3.88x YoY from $2,274,248 (CY2023) to $8,830,470 (CY2024), with $7,043,532.00 (79.8% of total spend; 903 claims across 119 beneficiaries = $59,189/beneficiary) concentrated in a single tardive-dyskinesia drug, Ingrezza\u2014ranking #1 in California at 59.77x the CA prescriber median ($117,835), 3.88x the #2 CA prescriber ($1.82M), and 5.63% of California's entire $125.11M Part D Ingrezza expenditure. Simultaneously, in CY2024 Part B, Manalang billed $1,619,337 across 24,003 skilled-nursing-facility (SNF) E&M encounters (13,174 CPT 99308; 7,713 CPT 99309; 2,435 CPT 99305; 1,138 CPT 99310\u2014averaging 65.8 nursing-home visits every calendar day of the year).",
+      "defamation_guardrail_status": "Uncharged statistical utilization outlier; no allegation of unlawful conduct or False Claims Act violation.",
+      "novelty_and_press_check": {
+        "audit_dataset_overlap": false,
+        "oig_leie_excluded": false,
+        "prior_investigative_press_or_doj": false,
+        "notes": "Zero overlap with existing 342 cases; clean on HHS OIG LEIE UPDATED.csv; zero prior investigative press or DOJ/OIG actions."
+      },
+      "metrics": {
+        "partd_cy2024_total_drug_cost_usd": 8830469.51,
+        "partd_cy2023_total_drug_cost_usd": 2274247.6,
+        "partd_yoy_multiple": 3.88,
+        "ingrezza_cy2024_usd": 7043532.0,
+        "ingrezza_cy2024_claims": 903,
+        "ingrezza_cy2024_beneficiaries": 119,
+        "ingrezza_per_bene_usd": 59189.34,
+        "ingrezza_share_of_partd_pct": 79.8,
+        "ingrezza_ca_rank": 1,
+        "ingrezza_vs_ca_median": 59.77,
+        "ingrezza_share_of_ca_total_pct": 5.63,
+        "partb_cy2024_medicare_payment_usd": 1619336.59,
+        "combined_cy2024_medicare_usd": 10449806.1,
+        "partb_snf_visits_cy2024_total": 24003,
+        "partb_snf_visits_per_calendar_day": 65.8,
+        "partb_snf_breakdown_cy2024": [
+          {
+            "hcpcs": "99308",
+            "srvcs": 13174,
+            "benes": 2491,
+            "pymt_usd": 615519.32
+          },
+          {
+            "hcpcs": "99309",
+            "srvcs": 7713,
+            "benes": 1200,
+            "pymt_usd": 536590.97
+          },
+          {
+            "hcpcs": "99305",
+            "srvcs": 2435,
+            "benes": 2326,
+            "pymt_usd": 202906.42
+          },
+          {
+            "hcpcs": "99310",
+            "srvcs": 1138,
+            "benes": 562,
+            "pymt_usd": 112689.51
+          }
+        ],
+        "open_payments_2023_2025_usd": 740.34
+      },
+      "primary_api_urls": {
+        "partd_provider_cy2024": "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1558648550",
+        "partd_drug_cy2024": "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1558648550",
+        "partb_provider_cy2024": "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1558648550",
+        "partb_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1558648550",
+        "nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1558648550"
+      }
+    },
+    {
+      "id": "w21-cms-06",
+      "program": "CMS Medicare Part B Biologics (CY2023-CY2024) x NPPES Registry",
+      "category": "Newly-Enumerated Residential-Address NP Multi-Specialty Biologic Surge",
+      "region": "Ventura County (Thousand Oaks)",
+      "npi": "1952181596",
+      "entity_name": "Ilze Mungovan, NP",
+      "specialty": "Nurse Practitioner",
+      "city": "Thousand Oaks",
+      "address": "159 GREENMEADOW DR, THOUSAND OAKS, CA 91320",
+      "nppes_enumeration_date": "2023-10-02",
+      "title": "Thousand Oaks Residential-Condo Nurse Practitioner Ilze Mungovan (Enumerated Oct. 2, 2023): 5.34x Surge to $12.44M CY2024 Part B ($14.77M in 15 Mos) Across 26 Multi-Specialty Biologics \u2014 #1 in CA in Leqvio, Gamunex-C IVIG & Ocrevus",
+      "summary": "Live CMS Medicare Part B and NPPES records show Nurse Practitioner Ilze Mungovan (NPI 1952181596)\u2014enumerated October 2, 2023 and registered at 159 Greenmeadow Dr, Thousand Oaks, CA 91320 (a 2,210 sq. ft. 3-bedroom residential condo in the gated Lynn Meadows subdivision, listed for residential rent in Sept. 2023 and Sept. 2025, with a Long Island, NY 631-area phone number)\u2014billed $2,329,569 in Medicare Part B during her first ~3 months (Oct-Dec CY2023) and surged 5.34x to $12,437,472 in CY2024 ($14,767,041 cumulative over 15 months). Exactly $12,293,621 (98.8%) of CY2024 payments came from 26 high-cost Part B biologics spanning six distinct specialties (cardiology, dermatology, immunology/IVIG, neurology, pulmonology, gastroenterology) billed under a single NP NPI\u2014making Mungovan #1 in California for J1306 Leqvio ($1,657,423.91; 14.18x CA median), #1 in California for J1561 Gamunex-C IVIG ($1,050,973.60; 9.32x CA median; 18.78% of all CA J1561), #1 in California for J2350 Ocrevus ($967,094.31; 52.28% of all CA J2350), and #2 in California for J3245 Ilumya ($1,128,543.63).",
+      "defamation_guardrail_status": "Uncharged statistical utilization and NPPES practice-location anomaly (consistent with potential incident-to or third-party infusion billing concentration); no allegation of unlawful conduct.",
+      "novelty_and_press_check": {
+        "audit_dataset_overlap": false,
+        "oig_leie_excluded": false,
+        "prior_investigative_press_or_doj": false,
+        "notes": "Zero overlap with existing 342 cases; clean on HHS OIG LEIE UPDATED.csv; zero prior investigative press or DOJ/OIG actions; residential condo status verified via Redfin/Zillow/Homes.com public property listings."
+      },
+      "metrics": {
+        "nppes_enumeration_date": "2023-10-02",
+        "nppes_practice_phone": "631-662-8402",
+        "partb_cy2023_medicare_payment_usd": 2329569.11,
+        "partb_cy2024_medicare_payment_usd": 12437472.13,
+        "partb_15mo_cumulative_usd": 14767041.24,
+        "partb_yoy_multiple": 5.34,
+        "partb_cy2024_drug_payment_usd": 12293621.0,
+        "partb_cy2024_drug_share_pct": 98.8,
+        "partb_cy2024_beneficiaries": 1317,
+        "partb_top_biologics_cy2024": [
+          {
+            "hcpcs": "J1306",
+            "drug": "Leqvio (inclisiran)",
+            "pymt_usd": 1657423.91,
+            "benes": 322,
+            "per_bene_usd": 5147.28,
+            "ca_rank": 1,
+            "vs_ca_median": 14.18
+          },
+          {
+            "hcpcs": "J0897",
+            "drug": "Prolia/Xgeva (denosumab)",
+            "pymt_usd": 1364821.38,
+            "benes": 654,
+            "per_bene_usd": 2086.88
+          },
+          {
+            "hcpcs": "J3245",
+            "drug": "Ilumya (tildrakizumab)",
+            "pymt_usd": 1128543.63,
+            "benes": 30,
+            "per_bene_usd": 37618.12,
+            "ca_rank": 2
+          },
+          {
+            "hcpcs": "J1561",
+            "drug": "Gamunex-C/Gammaked IVIG",
+            "pymt_usd": 1050973.6,
+            "benes": 27,
+            "per_bene_usd": 38924.95,
+            "ca_rank": 1,
+            "vs_ca_median": 9.32,
+            "share_of_ca_pct": 18.78
+          },
+          {
+            "hcpcs": "J2350",
+            "drug": "Ocrevus (ocrelizumab)",
+            "pymt_usd": 967094.31,
+            "benes": 22,
+            "per_bene_usd": 43958.83,
+            "ca_rank": 1,
+            "share_of_ca_pct": 52.28
+          },
+          {
+            "hcpcs": "J2182",
+            "drug": "Nucala (mepolizumab)",
+            "pymt_usd": 664230.78,
+            "benes": 28,
+            "per_bene_usd": 23722.53
+          },
+          {
+            "hcpcs": "J2356",
+            "drug": "Tezspire (tezepelumab)",
+            "pymt_usd": 516493.37,
+            "benes": 27,
+            "per_bene_usd": 19129.38
+          },
+          {
+            "hcpcs": "J3380",
+            "drug": "Entyvio (vedolizumab)",
+            "pymt_usd": 486320.74,
+            "benes": 17,
+            "per_bene_usd": 28607.1
+          }
+        ],
+        "open_payments_2023_2025_usd": 553.87
+      },
+      "primary_api_urls": {
+        "partb_provider_cy2024": "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1952181596",
+        "partb_provider_cy2023": "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1952181596",
+        "partb_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1952181596",
+        "nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1952181596"
+      }
+    }
+  ]
+}

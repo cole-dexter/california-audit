@@ -1,0 +1,907 @@
+{
+  "metadata": {
+    "hunter": "irs-xml-batch-miner-21",
+    "wave": 21,
+    "date": "2026-12-26",
+    "track": "Wave 21 Miner 2 \u2014 Untapped 2022_TEOS_XML_01A & 2021_TEOS_XML_01A IRS Form 990 XML Bulk Miner (Sworn Asset Diversions, Unwritten/Massive Insider Loans & Related-Party Self-Dealing)",
+    "corpus_scanned": "Two previously untapped IRS TEOS Form 990 XML bulk archives: 2022_TEOS_XML_01A.zip (433,529 XML returns; 7,506 CA government-funded 501(c)(3)/501(c)(4) filings; previously skipped in Wave 20) and 2021_TEOS_XML_01A.zip (589,904 XML returns; 8,725 CA government-funded filings) \u2014 1,023,433 total XML returns and 16,231 CA government-funded nonprofit filings scanned with 0 EIN/entity overlap against src/data/audit-dataset.json and all prior research/wave*.json files.",
+    "rejected_candidates": [
+      "Southern California Medical Center Inc (26-2602821, Van Nuys): rejected due to extensive December 2024 DOJ/CA OAG/LA Times press coverage of $15M False Claims Act settlement.",
+      "Complete Care Community Health Center (73-1663091, Los Angeles): rejected because Schedule L Part IV $7.81M figure was HRSA-approved 340B pharmacy revenue received by the clinic rather than insider outflows.",
+      "La Jolla Music Society (23-7148171) & Santa Clara Swim Club (94-1432138) & Cabrillo Music Theatre (77-0115718): deprioritized/excluded due to prior local press/criminal-case coverage."
+    ],
+    "summary": "Programmatic bulk mining of 1,023,433 XML filings across two untapped IRS TEOS archives (2022_TEOS_XML_01A.zip and 2021_TEOS_XML_01A.zip) surfaced 6 provable, 100% raw-XML-verified, previously unreported California government-funded nonprofit discoveries (all verified zero_prior_press_coverage=true and 0 overlap with all existing cases/entities): (1) International Institute of Los Angeles's sworn Part VI Line 5 disclosure of ~$1,190,000 in unauthorized disbursements of contractually held public funds (88.8% government-funded; $12.80M GovGrants); (2) California Western School of Law's sworn Part VI Line 5 disclosure of a $299,000 wire fraud loss ($218,000 insurance recovery; $81,000 net unrecovered loss; $2.06M GovGrants; $13.52M USAspending); (3) ICOHS College's $1,650,030 ($1,446,442 balance due; 71.7% of net assets) building-financing loan to its Executive Director plus $312,000/yr building lease under a 0/3 independent board with no COI policy ($422K GovGrants; $829K ED grants); (4) Kyjo Enterprises Inc.'s $87,600 in two unwritten (WrittenAgreementInd=false) insider cash-flow loans to Executive Director's relative and LLC (2,053.4% of $4,266 net assets) plus $22,200 home rent to Executive Director ($1.73M GovGrants); (5) Christ-Centered Ministries' $3,096,900 (23.0% of revenue) paid to CEO Troy Vaughn and his 100%/50%-owned LLCs (Arise Global LLC, Manna Feast LLC) during a -$1.26M deficit / negative -$39,291 net-assets year ($2.18M GovGrants; plus May 2024 IRS auto-revocation and retroactive reinstatement); and (6) CADS Inc.'s $444,408 (17.5% of revenue; 176x net assets) building rent to President Robert Norton's BDN Properties LLC at a 97.5%-government-funded ($2.47M) rehab nonprofit with a 2/5 non-independent board majority and no COI policy.",
+    "non_additive_policy": "Strictly non-additive: never sums unlike measures across filings or categories. Each headline_metric_usd represents a single-filing primary-record figure directly verified from raw IRS Form 990 XML."
+  },
+  "discoveries": [
+    {
+      "id": "w21-irs-01",
+      "category": "primary_material_diversion",
+      "ein": "95-1641446",
+      "org_name": "International Institute of Los Angeles",
+      "city": "Los Angeles",
+      "state": "CA",
+      "domain": "Social Services & Immigration",
+      "taxonomy_id": "verified_fraud",
+      "tax_yr": "2020",
+      "tax_period_begin": "2020-07-01",
+      "tax_period_end": "2021-06-30",
+      "return_ts": "2022-04-25T16:44:59-07:00",
+      "irs_provenance": {
+        "object_id": "202211159349302081",
+        "xml_filename": "202211159349302081_public.xml",
+        "zip_filename": "2022_TEOS_XML_01A.zip",
+        "zip_member": "2022Redo_cycle01_41/202211159349302081_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2022/2022_TEOS_XML_01A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/951641446"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 12803623,
+        "CYTotalRevenueAmt": 14413283,
+        "CYTotalExpensesAmt": 14850164,
+        "NetAssetsOrFundBalancesEOYAmt": 4654299,
+        "MaterialDiversionOrMisuseInd": "true",
+        "VotingMembersGoverningBodyCnt": 9,
+        "VotingMembersIndependentCnt": 9,
+        "ConflictOfInterestPolicyInd": "true"
+      },
+      "headline_metric_usd": 1190000,
+      "headline_metric_basis": "Sworn TY 2020 (FYE 2021-06-30) Form 990 Part VI Line 5 (MaterialDiversionOrMisuseInd=true) and verbatim Schedule O disclosure of approximately $1,190,000 in 'unauthorized disbursements of public funds that IILA held in accordance with contractual terms and conditions' at an 88.8%-government-funded Los Angeles refugee, preschool, and legal services nonprofit ($12,803,623 GovernmentGrantsAmt out of $14,413,283 total revenue; -$436,881 operating deficit). Strictly single-filing gross diverted amount.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Line 5: Description of Material Diversion of Assets",
+          "text": "During the year ended June 30 2021, Management became aware of certain unauthorized disbursements of public funds that IILA held in accordance with contractual terms and conditions totaling approximately $1,190,000 which may be recoverable under existing insurance coverages."
+        }
+      ],
+      "oag_and_irs_status": {
+        "ca_oag_may_not_operate": false,
+        "irs_auto_revocation": "Not revoked (active 501(c)(3))",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "total_revenue": 24236353,
+            "total_expenses": 23288622,
+            "net_assets_eoy": 8939141
+          },
+          {
+            "tax_yr": 2023,
+            "total_revenue": 21474492,
+            "total_expenses": 20945148,
+            "net_assets_eoy": 7582119
+          },
+          {
+            "tax_yr": 2022,
+            "total_revenue": 21718932,
+            "total_expenses": 18632075,
+            "net_assets_eoy": 7082949
+          },
+          {
+            "tax_yr": 2021,
+            "total_revenue": 14413283,
+            "total_expenses": 14850164,
+            "net_assets_eoy": 4654299
+          },
+          {
+            "tax_yr": 2020,
+            "total_revenue": 14456488,
+            "total_expenses": 14578931,
+            "net_assets_eoy": 5086027
+          }
+        ]
+      },
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 2,
+        "total_award_amount_sampled_usd": 645298.23,
+        "awarding_agencies": [
+          "Department of Health and Human Services"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 88195474,
+            "Award ID": "90RG0096",
+            "Recipient Name": "INTERNATIONAL INSTITUTE OF LOS ANGELES",
+            "Award Amount": 350000.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2011-09-30",
+            "End Date": "2013-09-29",
+            "Award Type": null,
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_90RG0096_075"
+          },
+          {
+            "internal_id": 88195518,
+            "Award ID": "90RG0140",
+            "Recipient Name": "INTERNATIONAL INSTITUTE OF LOS ANGELES",
+            "Award Amount": 295298.23,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2013-09-30",
+            "End Date": "2015-09-29",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_90RG0140_075"
+          }
+        ],
+        "note": "Direct HHS grants confirmed ($645,298.23 across 2 awards); majority of $12.80M GovernmentGrantsAmt derives from California state/local CDE and CDSS child development and social services contracts."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"International Institute of Los Angeles\" \"1,190,000\" OR \"unauthorized disbursements\" OR \"diversion\" OR \"embezzlement\" OR \"fraud\""
+        ],
+        "finding": "Zero local or national investigative press reporting found on International Institute of Los Angeles's sworn $1,190,000 unauthorized disbursement of public funds disclosed in its TY 2020 Form 990 Part VI Line 5 and Schedule O."
+      },
+      "defamation_safety_note": "Quotes IILA's own sworn TY 2020 Form 990 Part VI Line 5 and Schedule O disclosure verbatim, noting that management stated the approximately $1,190,000 in unauthorized disbursements of contractually held public funds 'may be recoverable under existing insurance coverages'; makes no allegation regarding specific perpetrators."
+    },
+    {
+      "id": "w21-irs-02",
+      "category": "primary_material_diversion",
+      "ein": "95-2944594",
+      "org_name": "CALIFORNIA WESTERN SCHOOL OF LAW",
+      "city": "SAN DIEGO",
+      "state": "CA",
+      "domain": "Higher Education",
+      "taxonomy_id": "verified_fraud",
+      "tax_yr": "2020",
+      "tax_period_begin": "2020-08-01",
+      "tax_period_end": "2021-07-31",
+      "return_ts": "2022-06-02T14:40:26-07:00",
+      "irs_provenance": {
+        "object_id": "202211539349300741",
+        "xml_filename": "202211539349300741_public.xml",
+        "zip_filename": "2022_TEOS_XML_01A.zip",
+        "zip_member": "2022Redo_cycle01_41/202211539349300741_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2022/2022_TEOS_XML_01A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/952944594"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 2058886,
+        "CYTotalRevenueAmt": 51339100,
+        "CYTotalExpensesAmt": 45990365,
+        "NetAssetsOrFundBalancesEOYAmt": 58089743,
+        "MaterialDiversionOrMisuseInd": "true",
+        "VotingMembersGoverningBodyCnt": 17,
+        "VotingMembersIndependentCnt": 16,
+        "ConflictOfInterestPolicyInd": "true"
+      },
+      "headline_metric_usd": 299000,
+      "headline_metric_basis": "Sworn TY 2020 (FYE 2021-07-31) Form 990 Part VI Line 5 (MaterialDiversionOrMisuseInd=true) and verbatim Schedule O disclosure of a $299,000 wire fraud loss in September 2020 ($218,000 recovered via insurance claims; $81,000 net unrecovered loss) at San Diego's California Western School of Law alongside $2,058,886 in TY 2020 GovernmentGrantsAmt and $13,516,274.09 in direct federal grants on USAspending.gov (ED, DOJ, State). Strictly single-filing gross diverted amount (does not add insurance recovery or grants).",
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Line 5: Description of Material Diversion of Assets",
+          "text": "The School was a victim of a single instance of wire fraud in the amount of $299,000 in September 2020. The School hired an outside firm to conduct a thorough investigation and corrective action was taken. We were unable to recover the funds through our financial institution, however we did receive $218,000 from insurance claims."
+        }
+      ],
+      "oag_and_irs_status": {
+        "ca_oag_may_not_operate": false,
+        "irs_auto_revocation": "Not revoked (active 501(c)(3))",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "total_revenue": 46171819,
+            "total_expenses": 41949225,
+            "net_assets_eoy": 64753872
+          },
+          {
+            "tax_yr": 2023,
+            "total_revenue": 47305666,
+            "total_expenses": 41888161,
+            "net_assets_eoy": 60011319
+          },
+          {
+            "tax_yr": 2022,
+            "total_revenue": 48863777,
+            "total_expenses": 45628034,
+            "net_assets_eoy": 53814738
+          },
+          {
+            "tax_yr": 2021,
+            "total_revenue": 51339100,
+            "total_expenses": 45990365,
+            "net_assets_eoy": 58089743
+          },
+          {
+            "tax_yr": 2020,
+            "total_revenue": 46796179,
+            "total_expenses": 47456853,
+            "net_assets_eoy": 46990288
+          }
+        ]
+      },
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 10,
+        "total_award_amount_sampled_usd": 13516274.09,
+        "awarding_agencies": [
+          "Department of Education",
+          "Department of Justice",
+          "Department of State"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 102968261,
+            "Award ID": "SINLEC17GR2037",
+            "Recipient Name": "CALIFORNIA WESTERN SCHOOL OF LAW",
+            "Award Amount": 7538812.09,
+            "Awarding Agency": "Department of State",
+            "Start Date": "2017-09-26",
+            "End Date": "2022-11-01",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 315,
+            "agency_slug": "department-of-state",
+            "generated_internal_id": "ASST_NON_SINLEC17GR2037_019"
+          },
+          {
+            "internal_id": 102967798,
+            "Award ID": "SINLEC13GR0064",
+            "Recipient Name": "CALIFORNIA WESTERN SCHOOL OF LAW",
+            "Award Amount": 3227059.0,
+            "Awarding Agency": "Department of State",
+            "Start Date": "2013-08-26",
+            "End Date": "2017-08-31",
+            "Award Type": null,
+            "awarding_agency_id": 315,
+            "agency_slug": "department-of-state",
+            "generated_internal_id": "ASST_NON_SINLEC13GR0064_019"
+          },
+          {
+            "internal_id": 101826238,
+            "Award ID": "P425F202834",
+            "Recipient Name": "CALIFORNIA WESTERN SCHOOL OF LAW",
+            "Award Amount": 493963.0,
+            "Awarding Agency": "Department of Education",
+            "Start Date": "2020-05-12",
+            "End Date": "2022-01-18",
+            "Award Type": "FORMULA GRANT (A)",
+            "awarding_agency_id": 1068,
+            "agency_slug": "department-of-education",
+            "generated_internal_id": "ASST_NON_P425F202834_091"
+          }
+        ],
+        "note": "Direct federal grants confirmed on USAspending.gov totaling $13,516,274.09 across 10 sampled awards from Dept. of Education, Dept. of Justice, and Dept. of State."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"California Western School of Law\" \"wire fraud\" OR \"299,000\" OR \"218,000\""
+        ],
+        "finding": "Zero press reporting found on California Western School of Law's September 2020 $299,000 wire fraud diversion ($81,000 net unrecovered loss) disclosed in its TY 2020 Form 990 Part VI Line 5 and Schedule O."
+      },
+      "defamation_safety_note": "Quotes the school's own sworn TY 2020 Form 990 Part VI Line 5 and Schedule O disclosure verbatim, explicitly stating that the school reported being a victim of external wire fraud, hired an outside firm to investigate, took corrective action, and recovered $218,000 from insurance; makes no allegation of insider wrongdoing."
+    },
+    {
+      "id": "w21-irs-03",
+      "category": "extreme_insider_loan_and_self_dealing",
+      "ein": "27-2176329",
+      "org_name": "ICOHS COLLEGE",
+      "city": "SAN DIEGO",
+      "state": "CA",
+      "domain": "Higher Education & Vocational Training",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2021",
+      "tax_period_begin": "2021-01-01",
+      "tax_period_end": "2021-12-31",
+      "return_ts": "2022-09-01T16:21:28-07:00",
+      "irs_provenance": {
+        "object_id": "202212449349301681",
+        "xml_filename": "202212449349301681_public.xml",
+        "zip_filename": "2022_TEOS_XML_01A.zip",
+        "zip_member": "2022Redo_cycle01_41/202212449349301681_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2022/2022_TEOS_XML_01A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/272176329"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 422467,
+        "CYTotalRevenueAmt": 2009309,
+        "CYTotalExpensesAmt": 1791731,
+        "NetAssetsOrFundBalancesEOYAmt": 2016211,
+        "MaterialDiversionOrMisuseInd": "false",
+        "VotingMembersGoverningBodyCnt": 3,
+        "VotingMembersIndependentCnt": 0,
+        "ConflictOfInterestPolicyInd": "false",
+        "ScheduleL_PartII_Loans": [
+          {
+            "person": "LOAN RECEIVABLE",
+            "relationship": "EXE DIR",
+            "purpose": "FINANCE BLD",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 1650030,
+            "balance_due_amt": 1446442,
+            "default_ind": "false",
+            "board_approval_ind": "true",
+            "written_agreement_ind": "true"
+          }
+        ],
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "person_or_entity": "BUILDING LEASE",
+            "relationship": "EXEC DIR",
+            "transaction_amt": 312000,
+            "description": "BUILDING LEASE",
+            "sharing_of_revenues_ind": "false"
+          }
+        ]
+      },
+      "headline_metric_usd": 1650030,
+      "headline_metric_basis": "Sworn TY 2021 Schedule L Part II loan FROM San Diego vocational college ICOHS College to its Executive Director (Part VII Executive Director: Kieu L. Vo) with OriginalPrincipalAmt of $1,650,030 (BalanceDueAmt $1,446,442, equal to 71.7% of the college's $2,016,211 ending net assets) for 'FINANCE BLD', paired with a separate $312,000 Schedule L Part IV 'BUILDING LEASE' paid to the Executive Director (15.5% of $2,009,309 total revenue), under a 3-member board with ZERO independent voting members (VotingMembersIndependentCnt=0) and NO written conflict-of-interest policy (ConflictOfInterestPolicyInd=false), while receiving $422,467 in TY 2021 GovernmentGrantsAmt ($829,428.00 direct U.S. Dept. of Education grants on USAspending.gov). Strictly single-filing original loan principal (does not add the separate $312,000 annual lease).",
+      "verbatim_schedule_l": {
+        "part_ii_loans": [
+          {
+            "person": "LOAN RECEIVABLE",
+            "relationship": "EXE DIR",
+            "purpose": "FINANCE BLD",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 1650030,
+            "balance_due_amt": 1446442,
+            "default_ind": "false",
+            "board_approval_ind": "true",
+            "written_agreement_ind": "true"
+          }
+        ],
+        "part_iv_transactions": [
+          {
+            "person_or_entity": "BUILDING LEASE",
+            "relationship": "EXEC DIR",
+            "transaction_amt": 312000,
+            "description": "BUILDING LEASE",
+            "sharing_of_revenues_ind": "false"
+          }
+        ],
+        "part_v_supplemental": []
+      },
+      "oag_and_irs_status": {
+        "ca_oag_may_not_operate": false,
+        "irs_auto_revocation": "Not revoked (active 501(c)(3))",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "total_revenue": 3327662,
+            "total_expenses": 2959143,
+            "net_assets_eoy": 2553530
+          },
+          {
+            "tax_yr": 2023,
+            "total_revenue": 3816662,
+            "total_expenses": 3320240,
+            "net_assets_eoy": 2175377
+          },
+          {
+            "tax_yr": 2022,
+            "total_revenue": 2387510,
+            "total_expenses": 2493842,
+            "net_assets_eoy": 1678955
+          },
+          {
+            "tax_yr": 2021,
+            "total_revenue": 2009309,
+            "total_expenses": 1791731,
+            "net_assets_eoy": 2016211
+          },
+          {
+            "tax_yr": 2020,
+            "total_revenue": 1667567,
+            "total_expenses": 1307498,
+            "net_assets_eoy": 2254021
+          }
+        ]
+      },
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 3,
+        "total_award_amount_sampled_usd": 829428.0,
+        "awarding_agencies": [
+          "Department of Education"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 101830501,
+            "Award ID": "P425N200458",
+            "Recipient Name": "ICOHS COLLEGE INC",
+            "Award Amount": 458072.0,
+            "Awarding Agency": "Department of Education",
+            "Start Date": "2020-10-19",
+            "End Date": "2021-10-18",
+            "Award Type": "FORMULA GRANT (A)",
+            "awarding_agency_id": 1068,
+            "agency_slug": "department-of-education",
+            "generated_internal_id": "ASST_NON_P425N200458_091"
+          },
+          {
+            "internal_id": 101827193,
+            "Award ID": "P425F203865",
+            "Recipient Name": "ICOHS COLLEGE INC",
+            "Award Amount": 224531.0,
+            "Awarding Agency": "Department of Education",
+            "Start Date": "2020-06-09",
+            "End Date": "2022-05-12",
+            "Award Type": "FORMULA GRANT (A)",
+            "awarding_agency_id": 1068,
+            "agency_slug": "department-of-education",
+            "generated_internal_id": "ASST_NON_P425F203865_091"
+          },
+          {
+            "internal_id": 101822970,
+            "Award ID": "P425E204977",
+            "Recipient Name": "ICOHS COLLEGE INC",
+            "Award Amount": 146825.0,
+            "Awarding Agency": "Department of Education",
+            "Start Date": "2020-06-09",
+            "End Date": "2022-05-12",
+            "Award Type": "FORMULA GRANT (A)",
+            "awarding_agency_id": 1068,
+            "agency_slug": "department-of-education",
+            "generated_internal_id": "ASST_NON_P425E204977_091"
+          }
+        ],
+        "note": "Direct U.S. Dept. of Education grants confirmed on USAspending.gov totaling $829,428.00 across 3 awards (plus active Title IV Federal Student Aid Program Participation Agreement)."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"ICOHS College\" \"1,650,030\" OR \"1,446,442\" OR \"loan\" OR \"executive director\"",
+          "\"Kieu Vo\" OR \"Kieu L. Vo\" \"ICOHS\" \"loan\" OR \"lease\" OR \"fraud\" OR \"audit\""
+        ],
+        "finding": "Zero press reporting found on ICOHS College's $1,650,030 building-financing loan to its Executive Director, $312,000 annual building lease to its Executive Director, 0/3 independent board, or absence of a conflict-of-interest policy."
+      },
+      "defamation_safety_note": "Reports strictly the college's own sworn TY 2021 Form 990 Part VI and Schedule L disclosures (noting the loan was reported as board-approved, written, and not in default) alongside the college's sworn disclosure of 0/3 independent voting directors and no conflict-of-interest policy; makes no allegation of illegality."
+    },
+    {
+      "id": "w21-irs-04",
+      "category": "unwritten_insider_loans",
+      "ein": "16-1772058",
+      "org_name": "KYJO ENTERPRISES INC",
+      "city": "FRESNO",
+      "state": "CA",
+      "domain": "Child Welfare & Foster Care",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2021",
+      "tax_period_begin": "2021-01-01",
+      "tax_period_end": "2021-12-31",
+      "return_ts": "2022-08-30T11:42:53-07:00",
+      "irs_provenance": {
+        "object_id": "202232429349301563",
+        "xml_filename": "202232429349301563_public.xml",
+        "zip_filename": "2022_TEOS_XML_01A.zip",
+        "zip_member": "2022Redo_cycle01_41/202232429349301563_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2022/2022_TEOS_XML_01A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/161772058"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1731809,
+        "CYTotalRevenueAmt": 4243331,
+        "CYTotalExpensesAmt": 4137979,
+        "NetAssetsOrFundBalancesEOYAmt": 4266,
+        "MaterialDiversionOrMisuseInd": "false",
+        "VotingMembersGoverningBodyCnt": 5,
+        "VotingMembersIndependentCnt": 5,
+        "ConflictOfInterestPolicyInd": "true",
+        "ScheduleL_PartII_Loans": [
+          {
+            "person": "Shirley Jordan",
+            "relationship": "Relative of Exec Dir",
+            "purpose": "Cash Flow",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 65000,
+            "balance_due_amt": 65000,
+            "default_ind": "false",
+            "board_approval_ind": "true",
+            "written_agreement_ind": "false"
+          },
+          {
+            "person": "Believe Inspre Gr",
+            "relationship": "Own by Exec Dir",
+            "purpose": "Cash Flow",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 22600,
+            "balance_due_amt": 22600,
+            "default_ind": "false",
+            "board_approval_ind": "true",
+            "written_agreement_ind": "false"
+          }
+        ],
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "person_or_entity": "Kevin Jordan",
+            "relationship": "Executive Director",
+            "transaction_amt": 22200,
+            "description": "Organization Rent",
+            "sharing_of_revenues_ind": "false"
+          }
+        ]
+      },
+      "headline_metric_usd": 87600,
+      "headline_metric_basis": "Sworn TY 2021 Schedule L Part II total of $87,600 in two UNWRITTEN (WrittenAgreementInd=false) 'Cash Flow' loans FROM Fresno residential child-care nonprofit Kyjo Enterprises Inc. to insiders: $65,000 to Shirley Jordan ('Relative of Exec Dir') and $22,600 to 'Believe Inspre Gr' ('Own by Exec Dir') \u2014 together equal to 2,053.4% of the nonprofit's $4,266 ending net assets \u2014 alongside a separate $22,200 Schedule L Part IV rent payment to Executive Director Kevin Jordan (who owns 2 of the 4 homes KYJO operates out of) and $1,731,809 in TY 2021 GovernmentGrantsAmt (40.8% of $4,243,331 total revenue). ProPublica filings show KYJO ended TY 2020 with -$101,086 net assets and TY 2023 with -$52,698 net assets as revenue fell from $4.24M to $761K in TY 2024. Strictly single-filing sum of the two unwritten Schedule L Part II insider loans (does not add the separate $22,200 Part IV rent).",
+      "verbatim_schedule_l": {
+        "part_ii_loans": [
+          {
+            "person": "Shirley Jordan",
+            "relationship": "Relative of Exec Dir",
+            "purpose": "Cash Flow",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 65000,
+            "balance_due_amt": 65000,
+            "default_ind": "false",
+            "board_approval_ind": "true",
+            "written_agreement_ind": "false"
+          },
+          {
+            "person": "Believe Inspre Gr",
+            "relationship": "Own by Exec Dir",
+            "purpose": "Cash Flow",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 22600,
+            "balance_due_amt": 22600,
+            "default_ind": "false",
+            "board_approval_ind": "true",
+            "written_agreement_ind": "false"
+          }
+        ],
+        "part_iv_transactions": [
+          {
+            "person_or_entity": "Kevin Jordan",
+            "relationship": "Executive Director",
+            "transaction_amt": 22200,
+            "description": "Organization Rent",
+            "sharing_of_revenues_ind": "false"
+          }
+        ],
+        "part_v_supplemental": [
+          {
+            "ref": "Part IV, Line 1",
+            "text": "KYJO operates out of 4 rental homes. Kevin Jordan owns two of them and gets paid rent for the homes."
+          }
+        ]
+      },
+      "oag_and_irs_status": {
+        "ca_oag_may_not_operate": false,
+        "irs_auto_revocation": "Not revoked (active 501(c)(3))",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "total_revenue": 761797,
+            "total_expenses": 715753,
+            "net_assets_eoy": 60341
+          },
+          {
+            "tax_yr": 2023,
+            "total_revenue": 1527034,
+            "total_expenses": 1845683,
+            "net_assets_eoy": -52698
+          },
+          {
+            "tax_yr": 2022,
+            "total_revenue": 4035079,
+            "total_expenses": 3777274,
+            "net_assets_eoy": 259681
+          },
+          {
+            "tax_yr": 2021,
+            "total_revenue": 4243331,
+            "total_expenses": 4137979,
+            "net_assets_eoy": 4266
+          },
+          {
+            "tax_yr": 2020,
+            "total_revenue": 3441458,
+            "total_expenses": 3369881,
+            "net_assets_eoy": -101086
+          }
+        ]
+      },
+      "usaspending_verification": {
+        "verified": false,
+        "award_count_sampled": 0,
+        "total_award_amount_sampled_usd": 0.0,
+        "awarding_agencies": [],
+        "top_awards": [],
+        "note": "USAspending.gov query timed out / no direct federal awards identified; $1,731,809 TY 2021 GovernmentGrantsAmt reflects California county/state residential child-care foster/STRTP placements."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Kyjo Enterprises\" Fresno \"Shirley Jordan\" OR \"loan\" OR \"65,000\" OR \"audit\" OR \"fraud\"",
+          "\"Kyjo Enterprises\" \"Kevin Jordan\" \"rent\" OR \"loan\" OR \"audit\" OR \"fraud\""
+        ],
+        "finding": "Zero press reporting found on Kyjo Enterprises Inc.'s $87,600 in unwritten insider loans (2,053.4% of net assets) or Executive Director residential rent payments."
+      },
+      "defamation_safety_note": "Reports strictly KYJO's own sworn TY 2021 Form 990 Schedule L Part II, IV, and V disclosures (noting both loans were marked board-approved and not in default, while explicitly marked WrittenAgreementInd=false); makes no allegation of illegality."
+    },
+    {
+      "id": "w21-irs-05",
+      "category": "extreme_insider_self_dealing",
+      "ein": "95-4712641",
+      "org_name": "CHRIST-CENTERED MINISTRIES",
+      "city": "INGLEWOOD",
+      "state": "CA",
+      "domain": "Housing & Homelessness",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2020",
+      "tax_period_begin": "2020-01-01",
+      "tax_period_end": "2020-12-31",
+      "return_ts": "2021-11-15T17:08:39-06:00",
+      "irs_provenance": {
+        "object_id": "202123199349324137",
+        "xml_filename": "202123199349324137_public.xml",
+        "zip_filename": "2021_TEOS_XML_01A.zip",
+        "zip_member": "2021Redo_allCycles/202123199349324137_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2021/2021_TEOS_XML_01A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/954712641"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 2175000,
+        "CYTotalRevenueAmt": 13458260,
+        "CYTotalExpensesAmt": 14722810,
+        "NetAssetsOrFundBalancesEOYAmt": -39291,
+        "MaterialDiversionOrMisuseInd": "0",
+        "VotingMembersGoverningBodyCnt": 7,
+        "VotingMembersIndependentCnt": 4,
+        "ConflictOfInterestPolicyInd": "1",
+        "FamilyOrBusinessRlnInd": "1",
+        "ScheduleL_PartII_Loans": [
+          {
+            "person": "JAMES PHILLIPS",
+            "relationship": "CHIEF FINANCIAL OFFICER",
+            "purpose": "PAYROLL ADVANCE ON SAME TERMS AS ALL EMPLOYEES",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 4000,
+            "balance_due_amt": 4000,
+            "default_ind": "0",
+            "board_approval_ind": "0",
+            "written_agreement_ind": "1"
+          }
+        ],
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "person_or_entity": "MANNA FEAST LLC",
+            "relationship": "ENTITY OWNED 50% BY TROY VAUGHN, PRESIDENT/CEO",
+            "transaction_amt": 1186000,
+            "description": "FOOD AND KITCHEN SUPPLIES",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "person_or_entity": "ARISE GLOBAL LLC",
+            "relationship": "100% OWNED BY TROY VAUGHN, PRESIDENT/CEO",
+            "transaction_amt": 1517000,
+            "description": "RENT PAYMENTS",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "person_or_entity": "TROY VAUGHN",
+            "relationship": "TROY IS AN OFFICER AND A FAMILY MEMBER OF DARLENE VAUGHN, OFFICER",
+            "transaction_amt": 54000,
+            "description": "ADMINISTRATION OFFICE SPACE RENTAL",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "person_or_entity": "ARISE GLOBAL LLC",
+            "relationship": "100% OWNED BY TROY VAUGHN, PRESIDENT/CEO",
+            "transaction_amt": 339900,
+            "description": "CONSTRUCTION WORK ON PERMANENT HOUSING COLLABORATION.",
+            "sharing_of_revenues_ind": "0"
+          }
+        ]
+      },
+      "headline_metric_usd": 3096900,
+      "headline_metric_basis": "Sworn TY 2020 Schedule L Part IV total of $3,096,900 (23.0% of $13,458,260 total revenue) across four related-party transactions paid by Inglewood reentry/homelessness nonprofit Christ-Centered Ministries to President/CEO Troy Vaughn and his 100%- and 50%-owned LLCs \u2014 Arise Global LLC ($1,517,000 rent + $339,900 construction; 100% owned by Troy Vaughn), Manna Feast LLC ($1,186,000 food and kitchen supplies; 50% owned by Troy Vaughn), and Troy Vaughn directly ($54,000 admin office space rental) \u2014 during a year in which the nonprofit ran a -$1,264,550 deficit, ended with NEGATIVE -$39,291 net assets, had only 4 of 7 independent voting board members (with spouse Darlene Vaughn serving as Vice President), and received $2,175,000 in GovernmentGrantsAmt. Separate IRS Auto-Revocation records also show CCM's 501(c)(3) status was auto-revoked effective May 15, 2024 (posted Aug. 12, 2024) and subsequently reinstated retroactive to May 15, 2024. Strictly single-filing sum of TY 2020 Schedule L Part IV transactions.",
+      "verbatim_schedule_l": {
+        "part_ii_loans": [
+          {
+            "person": "JAMES PHILLIPS",
+            "relationship": "CHIEF FINANCIAL OFFICER",
+            "purpose": "PAYROLL ADVANCE ON SAME TERMS AS ALL EMPLOYEES",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 4000,
+            "balance_due_amt": 4000,
+            "default_ind": "0",
+            "board_approval_ind": "0",
+            "written_agreement_ind": "1"
+          }
+        ],
+        "part_iv_transactions": [
+          {
+            "person_or_entity": "MANNA FEAST LLC",
+            "relationship": "ENTITY OWNED 50% BY TROY VAUGHN, PRESIDENT/CEO",
+            "transaction_amt": 1186000,
+            "description": "FOOD AND KITCHEN SUPPLIES",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "person_or_entity": "ARISE GLOBAL LLC",
+            "relationship": "100% OWNED BY TROY VAUGHN, PRESIDENT/CEO",
+            "transaction_amt": 1517000,
+            "description": "RENT PAYMENTS",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "person_or_entity": "TROY VAUGHN",
+            "relationship": "TROY IS AN OFFICER AND A FAMILY MEMBER OF DARLENE VAUGHN, OFFICER",
+            "transaction_amt": 54000,
+            "description": "ADMINISTRATION OFFICE SPACE RENTAL",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "person_or_entity": "ARISE GLOBAL LLC",
+            "relationship": "100% OWNED BY TROY VAUGHN, PRESIDENT/CEO",
+            "transaction_amt": 339900,
+            "description": "CONSTRUCTION WORK ON PERMANENT HOUSING COLLABORATION.",
+            "sharing_of_revenues_ind": "0"
+          }
+        ],
+        "part_v_supplemental": []
+      },
+      "oag_and_irs_status": {
+        "ca_oag_may_not_operate": false,
+        "irs_auto_revocation": "AUTO-REVOKED effective 15-MAY-2024 (posted 12-AUG-2024) and subsequently reinstated retroactive to 15-MAY-2024 per IRS data-download-revocation.zip (954712641|CHRIST-CENTERED MINISTRIES|...|03|15-MAY-2024|12-AUG-2024|15-MAY-2024)",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "total_revenue": 26155943,
+            "total_expenses": 26067850,
+            "net_assets_eoy": 1204977
+          },
+          {
+            "tax_yr": 2023,
+            "total_revenue": 20443688,
+            "total_expenses": 20812737,
+            "net_assets_eoy": 823718
+          },
+          {
+            "tax_yr": 2022,
+            "total_revenue": 15528030,
+            "total_expenses": 17044443,
+            "net_assets_eoy": 1981564
+          },
+          {
+            "tax_yr": 2021,
+            "total_revenue": 16436315,
+            "total_expenses": 13586122,
+            "net_assets_eoy": 3099955
+          },
+          {
+            "tax_yr": 2020,
+            "total_revenue": 13458260,
+            "total_expenses": 14722810,
+            "net_assets_eoy": -39291
+          }
+        ]
+      },
+      "usaspending_verification": {
+        "verified": false,
+        "award_count_sampled": 0,
+        "total_award_amount_sampled_usd": 0.0,
+        "awarding_agencies": [],
+        "top_awards": [],
+        "note": "Zero direct federal grants found on USAspending.gov; $2,175,000 TY 2020 GovernmentGrantsAmt reflects local/county/state homelessness and reentry contracts (e.g., Los Angeles County / LAHSA)."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Christ-Centered Ministries\" \"Troy Vaughn\" \"Manna Feast\" OR \"audit\" OR \"fraud\" OR \"self-dealing\"",
+          "\"Christ-Centered Ministries\" \"Arise Global\" OR \"Manna Feast\" OR \"revoked\" OR \"auto-revocation\""
+        ],
+        "finding": "Zero investigative press coverage found on Christ-Centered Ministries' $3,096,900 in TY 2020 related-party payments to CEO Troy Vaughn's LLCs (Arise Global LLC and Manna Feast LLC) during a -$1.26M deficit / negative-net-assets year or its May 2024 IRS auto-revocation and retroactive reinstatement (prior coverage consists solely of laudatory human-interest profiles)."
+      },
+      "defamation_safety_note": "Reports strictly CCM's own sworn TY 2020 Form 990 Schedule L Part IV disclosures and official IRS Auto-Revocation List entries, explicitly noting that the transactions were disclosed on Schedule L, that Manna Feast describes itself as a connected social enterprise, and that the May 15, 2024 IRS auto-revocation was retroactively reinstated; makes no allegation of illegality."
+    },
+    {
+      "id": "w21-irs-06",
+      "category": "extreme_insider_self_dealing",
+      "ein": "77-0426004",
+      "org_name": "CADS INC",
+      "city": "SAN JOSE",
+      "state": "CA",
+      "domain": "Healthcare & Behavioral Health",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2020",
+      "tax_period_begin": "2020-01-01",
+      "tax_period_end": "2020-12-31",
+      "return_ts": "2021-11-08T20:19:31-06:00",
+      "irs_provenance": {
+        "object_id": "202123129349305152",
+        "xml_filename": "202123129349305152_public.xml",
+        "zip_filename": "2021_TEOS_XML_01A.zip",
+        "zip_member": "2021Redo_allCycles/202123129349305152_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2021/2021_TEOS_XML_01A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/770426004"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 2473030,
+        "CYTotalRevenueAmt": 2535824,
+        "CYTotalExpensesAmt": 2839912,
+        "NetAssetsOrFundBalancesEOYAmt": 2525,
+        "MaterialDiversionOrMisuseInd": "0",
+        "VotingMembersGoverningBodyCnt": 5,
+        "VotingMembersIndependentCnt": 2,
+        "ConflictOfInterestPolicyInd": "0",
+        "FamilyOrBusinessRlnInd": "0",
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "person_or_entity": "BDN PROPERTIES LLC",
+            "relationship": "ENTITY OWNED BY THE CURRENT OFFICER ROBERT NORTON",
+            "transaction_amt": 444408,
+            "description": "RENT BUILDINGS USED FOR PROVIDING RESIDENTIAL AND SOBER LIVING PROGRAMS.",
+            "sharing_of_revenues_ind": "0"
+          }
+        ]
+      },
+      "headline_metric_usd": 444408,
+      "headline_metric_basis": "Sworn TY 2020 (FYE 2021-06-30) Schedule L Part IV payment of $444,408 (17.5% of $2,535,824 total revenue \u2014 and 176.0x the nonprofit's $2,525 ending net assets) in building rent to BDN Properties LLC ('ENTITY OWNED BY THE CURRENT OFFICER ROBERT NORTON', CADS Inc.'s President) at a 97.5%-government-funded ($2,473,030 GovernmentGrantsAmt) San Jose drug and alcohol rehabilitation nonprofit with a NON-INDEPENDENT BOARD MAJORITY (only 2 of 5 independent voting directors; VotingMembersIndependentCnt=2) and NO written conflict-of-interest policy (ConflictOfInterestPolicyInd=0). CADS ran a -$304,088 deficit in TY 2020 and slid to -$100,473 negative net assets in TY 2021 per ProPublica. Strictly single-filing Schedule L Part IV transaction amount.",
+      "verbatim_schedule_l": {
+        "part_ii_loans": [],
+        "part_iv_transactions": [
+          {
+            "person_or_entity": "BDN PROPERTIES LLC",
+            "relationship": "ENTITY OWNED BY THE CURRENT OFFICER ROBERT NORTON",
+            "transaction_amt": 444408,
+            "description": "RENT BUILDINGS USED FOR PROVIDING RESIDENTIAL AND SOBER LIVING PROGRAMS.",
+            "sharing_of_revenues_ind": "0"
+          }
+        ],
+        "part_v_supplemental": []
+      },
+      "oag_and_irs_status": {
+        "ca_oag_may_not_operate": false,
+        "irs_auto_revocation": "Not revoked (active 501(c)(3))",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "total_revenue": 2310206,
+            "total_expenses": 2246424,
+            "net_assets_eoy": 88372
+          },
+          {
+            "tax_yr": 2023,
+            "total_revenue": 3297565,
+            "total_expenses": 3280052,
+            "net_assets_eoy": 24590
+          },
+          {
+            "tax_yr": 2022,
+            "total_revenue": 3164732,
+            "total_expenses": 3057178,
+            "net_assets_eoy": 7081
+          },
+          {
+            "tax_yr": 2021,
+            "total_revenue": 3028479,
+            "total_expenses": 3131477,
+            "net_assets_eoy": -100473
+          },
+          {
+            "tax_yr": 2020,
+            "total_revenue": 2535824,
+            "total_expenses": 2839912,
+            "net_assets_eoy": 2525
+          }
+        ]
+      },
+      "usaspending_verification": {
+        "verified": false,
+        "award_count_sampled": 0,
+        "total_award_amount_sampled_usd": 0.0,
+        "awarding_agencies": [],
+        "top_awards": [],
+        "note": "Zero direct federal grants found on USAspending.gov; $2,473,030 TY 2020 GovernmentGrantsAmt (97.5% of revenue) reflects Santa Clara County / California behavioral health and sober-living contracts."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"CADS Inc\" \"BDN Properties\" OR \"Robert Norton\" \"San Jose\" \"rent\" OR \"audit\" OR \"fraud\"",
+          "\"Robert Norton\" \"BDN Properties\" OR \"CADS Inc\" \"San Jose\""
+        ],
+        "finding": "Zero press reporting found on CADS Inc.'s $444,408 related-party building rent to President Robert Norton's BDN Properties LLC under a 2/5 non-independent board with no conflict-of-interest policy."
+      },
+      "defamation_safety_note": "Reports strictly CADS Inc.'s own sworn TY 2020 Form 990 Part VI and Schedule L Part IV disclosures; clearly identifies the lease as a disclosed related-party transaction for residential and sober-living program buildings and makes no allegation of illegality."
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "metadata": {
+    "wave": 21,
+    "hunter": "ca-local-fac-21",
+    "generated_at": "2026-12-26",
+    "mission": "Discover 6 significant, provable, previously UNREPORTED California local-government, special-district, and GSA FAC untapped-sector spending/audit anomalies with zero overlap against all 342 existing cases in src/data/audit-dataset.json.",
+    "dedup_baseline": {
+      "audit_dataset_cases": 342,
+      "audit_dataset_entities": 379,
+      "overlap_count": 0
+    },
+    "sources_mined": [
+      "City of Los Angeles Controller Checkbook Socrata API (controllerdata.lacity.org/resource/pggv-e4fn.json, updated 2026-12-25)",
+      "California Attorney General Registry of Charitable Trusts 'May Not Operate or Solicit' CSV (oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv)",
+      "IRS Exempt Organizations Automatic Revocation of Exemption Bulk List (apps.irs.gov/pub/epostcard/data-download-revocation.zip)",
+      "ProPublica Nonprofit Explorer API v2 (projects.propublica.org/nonprofits/api/v2)",
+      "GSA Federal Audit Clearinghouse Dissemination API (api.fac.gov/general & api.fac.gov/findings) and Official Single Audit PDFs (app.fac.gov/dissemination/report/pdf/<report_id>)"
+    ],
+    "disqualified_candidates_audit_trail": [
+      "Clinica Sierra Vista (2025-03-GSAFAC-0000419570, $34.92M): DISQUALIFIED because newer FY2026 Single Audit (2026-03-GSAFAC-0000429095, accepted 2026-10-28) cured financial-statement material weaknesses and noncompliance (MW=No, NC=No).",
+      "City of Desert Hot Springs (2025-06-GSAFAC-0000431840, $88,374 duplicate FEMA/HPC claim): DISQUALIFIED because local site DHSed.com published a write-up on Dec. 19, 2026.",
+      "City of Los Angeles Inside Safe Private Motel Concentration (98ve-cuf5): DISQUALIFIED because ProPublica & Capital & Main published an investigative report on Inside Safe residential hotels (incl. Shivay Hospitality) on Nov. 14, 2023.",
+      "Housing Authority of the City of Orange (2025-09-GSAFAC-0000423237, $10.58M): DISQUALIFIED after reading primary PDF \u2014 entity is Housing Authority of the City of Orange, TEXAS, miscoded as auditee_state=CA in FAC.",
+      "CA State Controller FY2024-25 Cities & Transit Retirement Inversion (bythenumbers.sco.ca.gov 83vk-3ee7 / eg9e-7at9 / ceh6-m57y): DISQUALIFIED to avoid overlap with existing cases ca-483-cities-fy25-retirement-inversion-csa-blindspot and ca-public-retirement-9yr-chronic-adc-deficiency-ucrp-jrs-ggt."
+    ]
+  },
+  "discoveries": [
+    {
+      "id": "w21-la-checkbook-oag-delinquent-suspended-revoked-charities-2018-2026",
+      "rank": 1,
+      "track": "Local Checkbook x CA OAG & IRS Auto-Revocation",
+      "category": "Municipal Checkbook x CA OAG 'May Not Operate' & IRS Revoked Charities",
+      "title": "City of Los Angeles Disbursed $1.51M Across 95 Payments (FY2018\u2013FY2027 Through Oct. 22, 2026) to Nine CA OAG Delinquent, Suspended & Revoked Charities \u2014 Including an IRS-Revoked & OAG-Suspended Nonprofit Paid $286.1K by Council District 14",
+      "agency": "City of Los Angeles (City Council Districts 9, 12, 13, 14, 15; City Clerk; Economic & Workforce Development Dept.; Non-Departmental)",
+      "region": "Los Angeles",
+      "timeframe": "FY2018\u2013FY2027 (Nov. 15, 2017 \u2013 Oct. 22, 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "headline_metric": "$1,507,402.96 in strictly post-delinquency, post-suspension, or post-revocation City of Los Angeles disbursements across 95 transactions (FY2018\u2013FY2027, continuing through Oct. 22, 2026) to 9 ZIP-verified nonprofits listed on the California Attorney General's 'May Not Operate or Solicit' Registry \u2014 led by Hurting and Hungry Charity ($480,000 from CD9/City Clerk after June 2021 OAG delinquency), Holman Community Development Corp ($342,409.87 from EWDD after Dec. 2005 OAG delinquency), and Antioch Mentor Program ($286,093.43 total / $281,093.43 post-OAG suspension from CD14, despite BOTH unreinstated April 15, 2019 IRS 501(c)(3) auto-revocation AND Oct. 12, 2021 CA OAG suspension).",
+      "amount_low_usd": 1507403,
+      "amount_high_usd": 1512403,
+      "amount_basis": "Exact sum of 95 Checkbook L.A. (pggv-e4fn) disbursements made strictly AFTER each charity's CA OAG 'May Not Operate' issuance date ($1,507,402.96; $1,512,402.96 including one $5,000 Apr. 25, 2019 payment to Antioch Mentor Program made 10 days after its Apr. 15, 2019 IRS auto-revocation and prior to its Oct. 12, 2021 OAG suspension). Three additional matches where City payments preceded the OAG delinquency date (FAME Assistance Corp., Historic Italian Hall Foundation, Beauty Behind the Bricks) were strictly excluded.",
+      "cohort_entities": [
+        {
+          "vendor_name": "HURTING AND HUNGRY CHARITY",
+          "fein": "83-4040063",
+          "oag_reg_number": "CT0275020",
+          "oag_status": "Delinquent",
+          "oag_issuance_date": "2021-06-21",
+          "irs_revoked": false,
+          "propublica_latest_990": "TY2022 ($179,662 revenue; zero 990s on record for TY2023\u2013TY2025 despite $300K in LA payments Dec. 2023\u2013Oct. 2026)",
+          "city_zip_verified": "Beverly Hills / Los Angeles 90035, 90044, 90045",
+          "post_sanction_usd": 480000.0,
+          "post_sanction_txns": 7,
+          "payment_window": "2021-10-08 to 2026-10-22",
+          "departments_and_funds": "COUNCIL (CD 9 Redevelopment Fund), NON_DEPARTMENTAL (Community Services District 9), CITY CLERK (Contract C-200923 & CD 9 Homeless Prevention \u2014 $100,000 paid Oct. 22, 2026)"
+        },
+        {
+          "vendor_name": "HOLMAN COMMUNITY DEVELOPMENT CORP",
+          "fein": "36-4504046",
+          "oag_reg_number": "126547",
+          "oag_status": "Delinquent",
+          "oag_issuance_date": "2005-12-31",
+          "irs_revoked": false,
+          "propublica_latest_990": "TY2023 ($23,892 revenue)",
+          "city_zip_verified": "Los Angeles 90018",
+          "post_sanction_usd": 342409.87,
+          "post_sanction_txns": 53,
+          "payment_window": "2017-08-22 to 2024-04-10",
+          "departments_and_funds": "ECONOMIC AND WORKFORCE DEVELOPMENT DEPARTMENT (City SYEP / Hire LA / LA County Youth@Work CalWORKs contracts CO129870, CO134245, CO138803, CO138847)"
+        },
+        {
+          "vendor_name": "ANTIOCH MENTOR PROGRAM",
+          "fein": "47-2266265",
+          "oag_reg_number": "CT0276723",
+          "oag_status": "Suspended",
+          "oag_issuance_date": "2021-10-12",
+          "irs_revoked": true,
+          "irs_revocation_date": "2019-04-15",
+          "irs_revocation_posted": "2019-08-12",
+          "irs_reinstated": false,
+          "propublica_latest_990": "404 Not Found (no Form 990s on record; DBA AMP Los Angeles)",
+          "city_zip_verified": "Los Angeles 90042",
+          "post_sanction_usd": 281093.43,
+          "all_post_irs_revocation_usd": 286093.43,
+          "post_sanction_txns": 10,
+          "all_post_irs_revocation_txns": 11,
+          "payment_window": "2019-04-25 to 2024-10-29",
+          "departments_and_funds": "COUNCIL (CD 14 Redevelopment Fund & Contract C-144985 / AMP \u2014 incl. $99,516.81 single payment on Apr. 26, 2024, $483.19 under $100K) & NON_DEPARTMENTAL (CD 14 Neighborhood Service Enhancements)"
+        },
+        {
+          "vendor_name": "GRANADA HILLS COMMUNITY FOUNDATION",
+          "fein": "46-3612720",
+          "oag_reg_number": "CT0230537",
+          "oag_status": "Delinquent",
+          "oag_issuance_date": "2016-02-09",
+          "irs_revoked": false,
+          "propublica_latest_990": "TY2024 ($69,033 revenue vs. $121,000 paid by LA in FY2026)",
+          "city_zip_verified": "Granada Hills 91344",
+          "post_sanction_usd": 158400.0,
+          "post_sanction_txns": 16,
+          "payment_window": "2017-11-15 to 2026-04-08",
+          "departments_and_funds": "CITY CLERK (Contract C-202436 \u2014 $140,000 in FY25\u2013FY26 through Apr. 8, 2026) & NON_DEPARTMENTAL (Community Services District 12)"
+        },
+        {
+          "vendor_name": "BASTA UNIVERSAL INC",
+          "fein": "Not listed in OAG CSV",
+          "oag_reg_number": "CT0293401",
+          "oag_status": "Delinquent",
+          "oag_issuance_date": "2024-07-03",
+          "irs_revoked": false,
+          "city_zip_verified": "Los Angeles 90017",
+          "post_sanction_usd": 100000.0,
+          "post_sanction_txns": 1,
+          "payment_window": "2024-12-09",
+          "departments_and_funds": "COUNCIL (CD 13 Redevelopment Fund \u2014 paid 5 months after July 3, 2024 OAG delinquency)"
+        },
+        {
+          "vendor_name": "PEOPLE FOR COMMUNITY IMPROVEMENT",
+          "fein": "95-3993429",
+          "oag_reg_number": "CT0180421",
+          "oag_status": "Delinquent",
+          "oag_issuance_date": "2012-04-02",
+          "irs_revoked": false,
+          "irs_note": "Previously IRS auto-revoked and reinstated May 15, 2010; remains CA OAG Delinquent since Apr. 2, 2012.",
+          "propublica_latest_990": "TY2023 ($166,630 revenue)",
+          "city_zip_verified": "Los Angeles 90061",
+          "post_sanction_usd": 76500.0,
+          "post_sanction_txns": 4,
+          "payment_window": "2022-02-01 to 2022-11-08",
+          "departments_and_funds": "NON_DEPARTMENTAL (CD 15 / Reimagining Public Safety \u2014 net $76,500 after $38,500 fund reclassification)"
+        },
+        {
+          "vendor_name": "VETERAN SOCIAL SERVICES INC.",
+          "fein": "Not listed in OAG CSV",
+          "oag_reg_number": "CT0265609",
+          "oag_status": "Delinquent",
+          "oag_issuance_date": "2019-10-11",
+          "irs_revoked": false,
+          "city_zip_verified": "Los Angeles 90011",
+          "post_sanction_usd": 24999.66,
+          "post_sanction_txns": 1,
+          "payment_window": "2024-10-22",
+          "departments_and_funds": "COUNCIL (CD 9 Redevelopment Fund \u2014 $24,999.66, $0.34 below $25K threshold)"
+        },
+        {
+          "vendor_name": "UNION DE VECINOS",
+          "fein": "52-2076978",
+          "oag_reg_number": "125285",
+          "oag_status": "Revoked",
+          "oag_issuance_date": "2004-12-31",
+          "irs_revoked": false,
+          "propublica_latest_990": "TY2024 ($336,433 revenue under Union De Vecinos De Pico Aliso)",
+          "city_zip_verified": "Los Angeles 90033",
+          "post_sanction_usd": 24000.0,
+          "post_sanction_txns": 1,
+          "payment_window": "2026-04-08",
+          "departments_and_funds": "NON_DEPARTMENTAL (Additional Homeless Services \u2014 CD 14)"
+        },
+        {
+          "vendor_name": "JUST WHO I AM",
+          "fein": "82-3110266",
+          "oag_reg_number": "CT0286620",
+          "oag_status": "Delinquent",
+          "oag_issuance_date": "2023-06-20",
+          "irs_revoked": false,
+          "propublica_latest_990": "Zero Form 990s on record",
+          "city_zip_verified": "Los Angeles 90011",
+          "post_sanction_usd": 20000.0,
+          "post_sanction_txns": 1,
+          "payment_window": "2026-08-07",
+          "departments_and_funds": "COUNCIL (CD 9 Redevelopment Fund)"
+        }
+      ],
+      "framing_and_caveats": "California Government Code \u00a7 12599.6 and 11 CCR \u00a7 300 prohibit charities listed as Delinquent, Suspended, or Revoked on the CA OAG Registry of Charitable Trusts from operating or soliciting charitable assets in California. Delinquency reflects unfiled RRF-1/Form 990 annual reports or unpaid fees and does not by itself prove fraud or non-delivery of services; however, disbursing $1.51M in Council District discretionary funds and EWDD contracts without automated pre-payment OAG/IRS standing checks \u2014 including $286.1K to an IRS-revoked and OAG-suspended charity (Antioch Mentor Program) and $100K as recently as Oct. 22, 2026 to Hurting and Hungry Charity \u2014 exposes a systemic vendor-vetting gap.",
+      "novelty_verification": "Live Google searches for '\"Hurting and Hungry Charity\" OR \"Antioch Mentor Program\" OR \"Basta Universal\" \"Los Angeles\" delinquent OR suspended OR audit' returned zero prior press coverage of these City of LA payments or OAG/IRS compliance failures.",
+      "provenance_urls": [
+        "https://controllerdata.lacity.org/resource/pggv-e4fn.json",
+        "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+        "https://projects.propublica.org/nonprofits/api/v2/organizations/834040063.json"
+      ]
+    },
+    {
+      "id": "w21-fac-laccd-fy25-297k-extrapolated-qc-100pct-missing-time-effort",
+      "rank": 2,
+      "track": "GSA FAC Untapped Sector \u2014 Community College District",
+      "category": "GSA FAC Single Audit \u2014 Community College District Questioned Costs",
+      "auditee_name": "Los Angeles Community College District",
+      "fac_legal_name": "Los Angeles Community College Ditrict (sic \u2014 misspelled in FAC filing)",
+      "auditee_city": "Los Angeles",
+      "auditee_state": "CA",
+      "entity_type": "higher-ed",
+      "uei": "Y9SWL6BWDM85",
+      "ein": "95-2587353",
+      "region": "Los Angeles",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; FAC Accepted March 17, 2026)",
+      "taxonomy_id": "improper_payments",
+      "severity": "high",
+      "title": "Los Angeles Community College District (FY2025 Single Audit, $279.51M Federal SEFA): $296,741 in Extrapolated Questioned Costs Across 3 Federal Programs \u2014 Including 100% Missing Time-and-Effort Certifications (22 of 22 Sampled) at LA Southwest College ($201,014) and 3rd Consecutive Year of Title IV Return Errors",
+      "headline_metric": "$296,741 in combined extrapolated/projected federal questioned costs across three U.S. Department of Education programs in California's largest community college district ($279,506,130 FY2025 federal expenditures, 8 federal findings FA 2025-001 through FA 2025-008): $201,014 extrapolated ($81,659 known) in FA 2025-007 where 100% of 22 sampled time-and-effort reports for 7 employees were missing at LA Southwest College (ALN 84.116 FIPSE); $65,782 total ($4,211 known + $61,571 extrapolated) in FA 2025-004 for TRIO Cluster salary allocation errors (ALN 84.042/84.044); and $29,945 projected Pell Return of Title IV Funds understatement ($913 known across 7 of 75 sampled students at East, Harbor, Mission, and Pierce Colleges) in FA 2025-002 (3rd consecutive repeat finding from FA 2023-002 and FA 2024-002).",
+      "amount_low_usd": 86783,
+      "amount_high_usd": 296741,
+      "amount_basis": "Low = $86,783 known sampled questioned costs ($81,659 FA 2025-007 + $4,211 FA 2025-004 + $913 FA 2025-002); High = $296,741 extrapolated/projected questioned costs ($201,014 FA 2025-007 + $65,782 FA 2025-004 + $29,945 FA 2025-002) per official FY2025 Single Audit PDF (Vasquez & Company, LLP).",
+      "auditor_firm": "Vasquez & Company, LLP",
+      "fac_reports": [
+        {
+          "report_id": "2025-06-GSAFAC-0000405185",
+          "audit_year": 2025,
+          "fac_accepted_date": "2026-03-17",
+          "total_amount_expended": 279506130,
+          "gaap_results": "unmodified_opinion",
+          "is_low_risk_auditee": "No",
+          "findings_count": 8,
+          "questioned_cost_findings": [
+            "FA 2025-002 ($29,945 projected / $913 known)",
+            "FA 2025-004 ($65,782 total / $4,211 known)",
+            "FA 2025-007 ($201,014 extrapolated / $81,659 known)"
+          ]
+        },
+        {
+          "report_id": "2024-06-GSAFAC-0000347490",
+          "audit_year": 2024,
+          "fac_accepted_date": "2025-06-09",
+          "total_amount_expended": 226281976,
+          "gaap_results": "unmodified_opinion"
+        }
+      ],
+      "follow_up_audit_status": "Verified via live api.fac.gov (UEI Y9SWL6BWDM85): FY2025 (accepted 2026-03-17) is the latest Single Audit on file; no FY2026 audit exists yet.",
+      "framing_and_caveats": "Critical verification note: While FAC metadata lists is_going_concern_included=Yes for 2025-06-GSAFAC-0000405185, verbatim review of the official FY2025 PDF confirms NO Going Concern emphasis-of-matter paragraph (only standard auditor-responsibility boilerplate) \u2014 this appears to be a FAC data-entry error and is NOT claimed as a going-concern warning. Also note the District misspelled its own name as 'Los Angeles Community College Ditrict' in FAC. Separate from LACCD's historical 2011 bond-construction case (laccd-5-7b-bond-construction-waste-overruns), this finding covers brand-new FY2025 federal Title IV, TRIO, and FIPSE grant compliance.",
+      "novelty_verification": "Live Google search for '\"Los Angeles Community College District\" \"201,014\" OR \"FA 2025-007\" OR \"Los Angeles Southwest College\" \"time and effort\" audit' returned zero press or oversight coverage.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000405185",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000405185",
+        "https://api.fac.gov/general?auditee_uei=eq.Y9SWL6BWDM85"
+      ]
+    },
+    {
+      "id": "w21-fac-el-bethel-terrace-sf-hud-260k-unauthorized-prepayments-fy25",
+      "rank": 3,
+      "track": "GSA FAC Untapped Sector \u2014 CBO Multifamily HUD Housing (San Francisco)",
+      "category": "GSA FAC Single Audit \u2014 Qualified Opinion & Unauthorized HUD Asset Distribution",
+      "auditee_name": "El Bethel Terrace, Inc.",
+      "fac_legal_name": "EL BETHEL TERRACE, INC.",
+      "auditee_city": "San Francisco",
+      "auditee_state": "CA",
+      "entity_type": "non-profit",
+      "uei": "JBBMWRJC25H4",
+      "ein": "94-2650714",
+      "region": "Bay Area",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; FAC Accepted March 9, 2026)",
+      "taxonomy_id": "improper_payments",
+      "severity": "high",
+      "title": "El Bethel Terrace, Inc. (San Francisco HUD Project No. 121-11095, FY2025 Single Audit): Qualified Opinion, Material Weakness & $220,000 FY25 Questioned Costs ($260,000 Cumulative) for Unauthorized Distribution of HUD Project Assets",
+      "headline_metric": "$220,000 in FY2025 federal questioned costs ($260,000 cumulative from Aug. 2024 to Aug. 2025) under Finding 2025-001 (Auditor Non-Compliance Code H \u2014 Unauthorized distribution of project assets), triggering a Qualified Opinion and Material Weakness on El Bethel Terrace's $5,363,063 HUD Section 223(f) Mortgage Insurance program (ALN 14.155; $8,962,507 total SEFA including $3,599,444 Section 8 PBRA ALN 14.195). Uncovered immediately after the nonprofit switched auditors from SND Partners LLP to Aprio LLP in FY2025.",
+      "amount_low_usd": 220000,
+      "amount_high_usd": 260000,
+      "amount_basis": "Low = $220,000 formal FY2025 Questioned Costs in Finding 2025-001; High = $260,000 cumulative unauthorized mortgage principal prepayments from Aug. 2024 through Aug. 2025 disclosed in auditee corrective action plan (per official FY2025 FAC PDF, Aprio LLP).",
+      "auditor_firm": "Aprio LLP (replaced SND Partners LLP in FY2025)",
+      "fac_reports": [
+        {
+          "report_id": "2025-06-GSAFAC-0000407210",
+          "audit_year": 2025,
+          "fac_accepted_date": "2026-03-09",
+          "total_amount_expended": 8962507,
+          "gaap_results": "unmodified_opinion",
+          "major_program_opinion": "Qualified Opinion on ALN 14.155 Section 223(f) Mortgage Insurance ($5,363,063)",
+          "material_weakness": true,
+          "questioned_costs_usd": 220000,
+          "finding_ref": "2025-001 (Code H \u2014 Unauthorized distribution of project assets)"
+        },
+        {
+          "report_id": "2024-06-GSAFAC-0000062520",
+          "audit_year": 2024,
+          "fac_accepted_date": "2024-10-28",
+          "total_amount_expended": 9275088,
+          "gaap_results": "unmodified_opinion",
+          "auditor_firm": "SND Partners LLP"
+        }
+      ],
+      "follow_up_audit_status": "Verified via live api.fac.gov (UEI JBBMWRJC25H4): FY2025 (accepted 2026-03-09) is the latest Single Audit on file; no FY2026 audit exists yet.",
+      "framing_and_caveats": "Management agreed with Finding 2025-001, ended the unauthorized additional mortgage principal payments effective August 2025, and stated it is requesting retroactive HUD authorization to disburse $260,000 from the Residual Receipts Fund to reimburse the project operating account. Prepaying mortgage principal without HUD approval prior to surplus-cash calculation is a regulatory noncompliance / unauthorized distribution of project assets, not an allegation of personal enrichment or fraud.",
+      "novelty_verification": "Live Google search for '\"El Bethel Terrace\" \"220,000\" OR \"260,000\" OR \"2025-001\" HUD audit' returned zero results.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000407210",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000407210",
+        "https://api.fac.gov/general?auditee_uei=eq.JBBMWRJC25H4"
+      ]
+    },
+    {
+      "id": "w21-fac-hollywood-west-tac-la-hud-5-mod-opinions-130k-qc-fy25",
+      "rank": 4,
+      "track": "GSA FAC Untapped Sector \u2014 CBO Multifamily HUD Housing (Los Angeles)",
+      "category": "GSA FAC Single Audit \u2014 Dual Qualified Opinions & Unauthorized HUD Reserve Withdrawal",
+      "auditee_name": "Hollywood West Tenant Action Committee",
+      "fac_legal_name": "HOLLYWOOD WEST TENANT ACTION COMMITTEE",
+      "auditee_city": "Los Angeles",
+      "auditee_state": "CA",
+      "entity_type": "non-profit",
+      "uei": "H6ESYY49HJ65",
+      "ein": "55-4516616",
+      "region": "Los Angeles",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; FAC Accepted Nov. 6, 2026)",
+      "taxonomy_id": "improper_payments",
+      "severity": "high",
+      "title": "Hollywood West Tenant Action Committee (Los Angeles, FY2025 Single Audit Accepted Nov. 6, 2026): Qualified Opinion Across BOTH Major HUD Programs (5 Modified-Opinion Findings), $130,300 Questioned Costs & Repeat Non-Filing Amid 3.08x Federal Surge to $9.92M",
+      "headline_metric": "$130,300 in FY2025 HUD questioned costs ($122,312 unauthorized withdrawal from Replacement Reserve without HUD written consent in Finding 2025-001 [Code A] + $7,988 unauthorized prepaid management fees in Finding 2025-002 [Code J]), alongside Qualified Opinions on BOTH major HUD programs (ALN 14.122 LIHPRHA Capital Grant & ALN 14.135 Section 221(d)(4) Mortgage Insurance) across 5 Modified-Opinion findings (2025-001 through 2025-005), a Material Weakness over books/records (2025-005), and repeat failure to file FAC and HUD annual financial reports (repeat of 2024-002 & 2024-003) as federal expenditures surged 3.08x from $3.22M (FY24) to $9,917,775 (FY25).",
+      "amount_low_usd": 130300,
+      "amount_high_usd": 130300,
+      "amount_basis": "Exact sum of FY2025 federal questioned costs in Finding 2025-001 ($122,312) and Finding 2025-002 ($7,988) per official FY2025 Single Audit PDF (Dauby O'Connor & Zaleski, LLC, accepted Nov. 6, 2026).",
+      "auditor_firm": "Dauby O'Connor & Zaleski, LLC",
+      "fac_reports": [
+        {
+          "report_id": "2025-06-GSAFAC-0000427905",
+          "audit_year": 2025,
+          "fac_accepted_date": "2026-11-06",
+          "total_amount_expended": 9917775,
+          "gaap_results": "unmodified_opinion",
+          "major_program_opinion": "Qualified Opinion on BOTH ALN 14.122 LIHPRHA Capital Grant & ALN 14.135 Mortgage Insurance",
+          "modified_opinion_findings": [
+            "2025-001 ($122,312 QC)",
+            "2025-002 ($7,988 QC)",
+            "2025-003 (late FAC filing, repeat 2024-002)",
+            "2025-004 (late HUD 90-day report, repeat 2024-003)",
+            "2025-005 (Material Weakness \u2014 accounting books/records)"
+          ]
+        },
+        {
+          "report_id": "2024-06-GSAFAC-0000383717",
+          "audit_year": 2024,
+          "fac_accepted_date": "2026-04-10",
+          "total_amount_expended": 3218635,
+          "gaap_results": "unmodified_opinion"
+        }
+      ],
+      "follow_up_audit_status": "Verified via live api.fac.gov (UEI H6ESYY49HJ65): FY2025 (accepted Nov. 6, 2026) is the latest Single Audit on file; no FY2026 audit exists yet.",
+      "framing_and_caveats": "Management formally disagreed with Finding 2025-001, arguing that following the Dec. 13, 2024 closing of a new $17.9M FHA-insured loan (which established a separate $84,000 replacement reserve with Lument Real Estate Capital, LLC), the $122,311/$122,312 transferred to the operating account on Feb. 4, 2025 came from a prior non-functioning reserve account. The independent auditor nonetheless maintained the Qualified Opinion and $122,312 questioned cost because management failed to produce signed written HUD consent.",
+      "novelty_verification": "Live Google search for '\"Hollywood West Tenant Action Committee\" \"122,312\" OR \"2025-001\" OR \"HUD\" audit' returned zero press or oversight coverage.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000427905",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000427905",
+        "https://api.fac.gov/general?auditee_uei=eq.H6ESYY49HJ65"
+      ]
+    },
+    {
+      "id": "w21-fac-mariposa-county-4yr-qualified-gaap-233m-sefa-error-fy22-25",
+      "rank": 5,
+      "track": "GSA FAC Untapped Sector \u2014 California County (4-Year Consecutive Qualified GAAP)",
+      "category": "GSA FAC Single Audit \u2014 4-Year Qualified GAAP Opinion & $2.33M SEFA Misstatement",
+      "auditee_name": "County of Mariposa",
+      "fac_legal_name": "COUNTY OF MARIPOSA",
+      "auditee_city": "Mariposa",
+      "auditee_state": "CA",
+      "entity_type": "local",
+      "uei": "PNG4LUYEKK53",
+      "ein": "94-6000880",
+      "region": "Central Valley / Sierra",
+      "timeframe": "FY2022\u2013FY2025 (4 Consecutive Audits; FY2025 Accepted May 11, 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "title": "County of Mariposa (FY2022\u2013FY2025 Single Audits, $60.73M 4-Yr Federal SEFA): Four Consecutive Years of Qualified GAAP Opinions, Material Weaknesses & $2.33M FY25 SEFA Misstatement (16.1% of Federal Expenditures) Across Highway & Medicaid Programs",
+      "headline_metric": "Four consecutive fiscal years (FY2022\u2013FY2025, $60,733,238 cumulative federal expenditures; $14,491,448 in FY2025) of Qualified GAAP Opinions (Fiduciary Funds), Material Weaknesses, and Material Noncompliance \u2014 culminating in FY2025 Finding 2025-001 (repeat of 2024-001) where the County's initial SEFA misstated federal expenditures by $2,330,246 (16.1% of total SEFA: DOT Highway Planning & Construction ALN 20.205 overreported by $521,254 and HHS Medicaid ALN 93.778 underreported by $1,808,992), plus repeat late filing of the State Controller Financial Transactions Report (2025-002, filed Mar. 25, 2026 past Jan. 31 statutory deadline), repeat unrecorded audit adjustments (2025-003), and an underfunded Liability Risk Management ISF (2025-004).",
+      "amount_low_usd": 2330246,
+      "amount_high_usd": 14491448,
+      "amount_basis": "Low = $2,330,246 gross FY2025 SEFA misstatement ($521,254 ALN 20.205 overstatement + $1,808,992 ALN 93.778 understatement in Finding 2025-001); High = $14,491,448 total FY2025 federal expenditures audited under 4th consecutive Qualified GAAP opinion ($60,733,238 4-year FY22\u2013FY25 total). Formal questioned costs = $0.",
+      "auditor_firm": "Smith & Newell, CPAs",
+      "fac_reports": [
+        {
+          "report_id": "2025-06-GSAFAC-0000418029",
+          "audit_year": 2025,
+          "fac_accepted_date": "2026-05-11",
+          "total_amount_expended": 14491448,
+          "gaap_results": "qualified_opinion",
+          "material_weakness": true,
+          "material_noncompliance": true
+        },
+        {
+          "report_id": "2024-06-GSAFAC-0000394401",
+          "audit_year": 2024,
+          "fac_accepted_date": "2026-01-05",
+          "total_amount_expended": 17485156,
+          "gaap_results": "qualified_opinion",
+          "material_weakness": true,
+          "material_noncompliance": true
+        },
+        {
+          "report_id": "2023-06-GSAFAC-0000373752",
+          "audit_year": 2023,
+          "fac_accepted_date": "2025-09-02",
+          "total_amount_expended": 16596949,
+          "gaap_results": "qualified_opinion",
+          "material_weakness": true,
+          "material_noncompliance": true
+        },
+        {
+          "report_id": "2023-06-GSAFAC-0000037865",
+          "audit_year": 2022,
+          "fac_accepted_date": "2025-02-07",
+          "total_amount_expended": 12159685,
+          "gaap_results": "qualified_opinion",
+          "material_weakness": true,
+          "material_noncompliance": true
+        }
+      ],
+      "follow_up_audit_status": "Verified via live api.fac.gov (UEI PNG4LUYEKK53): FY2025 (accepted May 11, 2026) is the latest Single Audit on file; no FY2026 audit exists yet. Note that the Liability Risk Management ISF deficit improved from -$679,224 to -$100,149 in FY2025, but all 4 findings remained uncured repeats.",
+      "framing_and_caveats": "Formal federal questioned costs are $0, and the County received Unmodified compliance opinions on major federal programs after auditor-assisted SEFA corrections. The Qualified GAAP opinion applies specifically to Aggregate Remaining Fund Information (Fiduciary Funds), while Governmental and Business-Type Activities received Unmodified opinions. Management attributed late SCO FTR filing to staff turnover.",
+      "novelty_verification": "Live Google search for '\"County of Mariposa\" \"qualified opinion\" \"2025-001\" OR \"2025-002\" OR \"2025-003\" OR \"2025-004\" audit' returned zero results.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000418029",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000418029",
+        "https://api.fac.gov/general?auditee_uei=eq.PNG4LUYEKK53"
+      ]
+    },
+    {
+      "id": "w21-fac-csula-uas-fy25-qualified-opinion-six-major-programs",
+      "rank": 6,
+      "track": "GSA FAC Untapped Sector \u2014 Higher Education Auxiliary (CSU System)",
+      "category": "GSA FAC Single Audit \u2014 Qualified GAAP & 6-Program Compliance Qualification",
+      "auditee_name": "Cal State L.A. University Auxiliary Services, Inc.",
+      "fac_legal_name": "CAL STATE L.A. UNIVERSITY AUXILIARY SERVICES, INC.",
+      "auditee_city": "Los Angeles",
+      "auditee_state": "CA",
+      "entity_type": "non-profit",
+      "uei": "C1ABLRAQTB48",
+      "ein": "95-4016653",
+      "region": "Los Angeles",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; FAC Accepted March 30, 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "title": "Cal State L.A. University Auxiliary Services, Inc. (FY2025 Single Audit, $25.62M Federal SEFA \u2014 +49.4% Surge): Degraded to Qualified GAAP Opinion & Simultaneous Qualified Compliance Opinions Across Six Major Federal Programs (SLFRF, AmeriCorps, Special Ed, Teacher Quality, Second Chance Act & R&D Cluster)",
+      "headline_metric": "Following a 49.4% surge in federal expenditures from $17,149,624 (FY24) to $25,624,193 (FY25), Cal State L.A. University Auxiliary Services, Inc. was degraded from an Unmodified to a Qualified GAAP Opinion and hit with simultaneous Qualified Compliance Opinions across SIX major federal programs (ALN 21.027 SLFRF, ALN 84.336 Teacher Quality Partnership, ALN 94.006 AmeriCorps, ALN 84.325 Special Education, ALN 16.812 Second Chance Act Reentry Initiative, and the Research & Development Cluster) for systemic failure to monitor subrecipients (Finding 2025-004), alongside 5 additional findings: Financial Close & Reporting Material Weakness (2025-001 \u2014 FY24 transactions recorded in FY25), Capitalization of Assets (2025-002), Incomplete/Inaccurate SEFA Cutoff Material Weakness (2025-003), Report Submission Delay (2025-005), and Level of Effort Failure (2025-006 \u2014 2 of 9 awards where project directors failed to meet required effort without notifying federal grantors).",
+      "amount_low_usd": 25624193,
+      "amount_high_usd": 25624193,
+      "amount_basis": "$25,624,193 total FY2025 federal award expenditures (SEFA) audited under Qualified GAAP and 6-program Qualified Compliance opinions (per official FY2025 Single Audit PDF, Aldrich CPAs + Advisors LLP, accepted March 30, 2026). Formal known questioned costs did not exceed the $25,000 reporting threshold, though auditors explicitly warned in Finding 2025-004 that 'as a result of the lack of monitoring, questioned costs may [exist].'",
+      "auditor_firm": "Aldrich CPAs + Advisors LLP",
+      "fac_reports": [
+        {
+          "report_id": "2025-06-GSAFAC-0000412057",
+          "audit_year": 2025,
+          "fac_accepted_date": "2026-03-30",
+          "total_amount_expended": 25624193,
+          "gaap_results": "unmodified_opinion,qualified_opinion",
+          "material_weakness": true,
+          "findings": [
+            "2025-001 Financial Close and Reporting (Material Weakness)",
+            "2025-002 Capitalization of Assets (Significant Deficiency)",
+            "2025-003 SEFA and Expenditure Identification (Material Weakness)",
+            "2025-004 Subrecipient Monitoring (Qualified Opinion across 6 major federal programs)",
+            "2025-005 Report Submission Delay",
+            "2025-006 Level of Effort (2 of 9 Special Education awards)"
+          ]
+        },
+        {
+          "report_id": "2024-06-GSAFAC-0000064368",
+          "audit_year": 2024,
+          "fac_accepted_date": "2024-11-12",
+          "total_amount_expended": 17149624,
+          "gaap_results": "unmodified_opinion",
+          "material_weakness": true
+        }
+      ],
+      "follow_up_audit_status": "Verified via live api.fac.gov (UEI C1ABLRAQTB48): FY2025 (accepted March 30, 2026) is the latest Single Audit on file; no FY2026 audit exists yet.",
+      "framing_and_caveats": "Formal known questioned costs did not exceed $25,000; findings reflect severe grant-administration, cutoff, and subrecipient-monitoring control breakdowns during a rapid +49.4% federal funding expansion, not confirmed fraud. Management agreed with all findings and committed to strengthening internal controls.",
+      "novelty_verification": "Live Google search for '\"Cal State L.A. University Auxiliary Services\" \"qualified opinion\" OR \"2025-001\" OR \"2025-004\" audit' returned zero press or oversight coverage.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000412057",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000412057",
+        "https://api.fac.gov/general?auditee_uei=eq.C1ABLRAQTB48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,452 @@
+{
+  "metadata": {
+    "script": "scripts/forensic_wave21_breakthroughs.py",
+    "wave": 21,
+    "as_of_date": "2026-12-26",
+    "generated_utc": "2026-12-26T14:19:34Z",
+    "aggregation_policy": "non_additive",
+    "skeptic_verdict_summary": {
+      "total_audited": 24,
+      "confirmed_unreported_breakthrough": 4,
+      "confirmed_with_caveat": 18,
+      "rejected_and_excluded": 2,
+      "approved_for_integration": 22,
+      "dataset_overlaps_found": 0,
+      "oig_leie_exclusions_among_6_cms_practitioners": 0,
+      "doj_charges_among_6_cms_practitioners": 0
+    },
+    "skeptic_caveats_enforced": [
+      "Two rejected 2023-award USAspending candidates (failed CA OAG Current Issuance Date timing premise) are STRICTLY EXCLUDED from all Wave 21 outputs, cases, entities, and timeline events.",
+      "CA OAG 'Current Issuance Date' Data Legend fix enforced: ZERO claims of multi-decade revocation/delinquency or 100% post-CA-OAG-sanction payouts; MBAO & CVCR framed as current Dec. 2026 CA OAG Revoked status overlapping active 2026 federal grants + federal-state screening gap; Sunrise anchored on verified FY24 Form 990 red flags (33% program ratio, 46% officer pay, 0/1 independent board, unaudited statements) + current Dec. 2026 CA OAG Delinquency; LA Checkbook distinguishes $286,093.43 proven post-IRS-auto-revocation (Antioch Mentor Program) from $1,512,402.96 cumulative to 9 currently CA OAG-listed charities.",
+      "CMS practice-arrangement & KOL context enforced: Ilze Mungovan, NP explicitly linked to Infusion4Health (NPI 1508262213) ambulatory infusion clinic (NOT a condo clinic); Shane Manalang, PA explicitly linked to Vortex Mental Health (12-provider multi-SNF psychiatric group); Nguyen, Thakkar, Jacob & London framed strictly as legal, disclosed Sunshine Act financial-relationship/prescribing-concentration correlations (0 OIG LEIE exclusions, 0 DOJ charges).",
+      "IRS 990, USAspending & FAC caveats enforced: One Nation Dream Makers distinguishes pre-revocation $2.0M HHS obligation (Aug. 2023) from mid-grant May 15, 2025 IRS revocation and exact $1,500 Sept. 9, 2025 Alameda County allocation; Cal Western framed as external wire-fraud victim ($299K gross / $218K insurance / $81K net, zero insider wrongdoing); Christ-Centered Ministries notes retroactive May 15, 2024 IRS reinstatement + TY24 growth ($26.16M rev / +$1.20M net assets); LACCD preserves GC=Yes FAC clerical artifact caveat and reuses existing entity ent-laccd-buildlaccd; El Bethel, Hollywood West, Mariposa (GASB 84 Fiduciary-Fund scope, $0 QC), and CSULA UAS (<$25K known QC) preserve all management responses and scope limits."
+    ]
+  },
+  "headline_discoveries": [
+    {
+      "id": "fd-wave21-cms-open-payments-and-biologic-outliers",
+      "module": "hidden_blindspots",
+      "kicker": "Wave 21 · CMS Open Payments (2023–2025) × Medicare Part D/B (CY24) & Group-Practice Outliers",
+      "stat_display": "$2.51M Open Payments (4 KOLs) · $7.04M Ingrezza (Vortex) · $12.44M Infusion4Health",
+      "title": "CMS Open Payments × Medicare Prescribing Concentration (4 Specialists, $2.51M), Vortex Mental Health PA ($7.04M Ingrezza / 24,003 SNF Visits) & Infusion4Health NP ($12.44M Part B)",
+      "summary": "Live cross-referencing of CMS Open Payments (2023–2025), Medicare Part D/B (CY2024), NPPES v2.1, and HHS OIG LEIE (0 exclusions, 0 DOJ/OIG charges) surfaced 6 unreported practitioner-level concentration patterns with full practice-arrangement context: (1) Four legitimate high-volume specialists and clinical-trial PIs — Dr. Tien Q. Nguyen ($811.2K Open Payments; #1 CA Skyrizi Pen $1.20M & Dupixent Pen $1.10M), Dr. Sandeep K. Thakkar ($868.4K; #2 CA Nuplazid $1.97M), Dr. Said I. Jacob ($594.9K; #2 CA Ingrezza $1.82M; 77.3% in 5 sponsored drugs), and Dr. Nikolas J. London ($234.6K; 3-for-3 match on $6.37M Vabysmo/Syfovre/Izervay) — illustrate legal, disclosed Sunshine Act financial-relationship and prescribing-concentration correlations (NOT kickbacks or fraud); (2) Lynwood PA Shane Manalang (practicing within 12-provider multi-SNF psychiatric group Vortex Mental Health) logged $8.83M Part D (#1 CA Ingrezza $7.04M = 59.8x median) and 24,003 CY24 SNF visits under one PA NPI; and (3) Thousand Oaks NP Ilze Mungovan (affiliated with multi-specialty ambulatory infusion clinic Infusion4Health, NPI 1508262213) billed $12.44M CY24 Part B ($14.77M over 15 mos) across 26 biologics while NPPES still listed her residential condo address (single-NPI infusion-center concentration and NPPES accuracy anomaly, NOT a condo clinic). Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · 0 OIG LEIE Exclusions · 0 DOJ Charges (Practice Context Disclosed)",
+      "source_url": "https://openpaymentsdata.cms.gov/",
+      "source_label": "CMS Open Payments (2023–2025), CMS Part D/B CY24 APIs, NPPES v2.1 & HHS OIG LEIE"
+    },
+    {
+      "id": "fd-wave21-irs-2021-2022-xml-diversions-and-self-dealing",
+      "module": "nonprofit_990",
+      "kicker": "Wave 21 · Untapped 2021 & 2022 IRS TEOS Form 990 XML Archives (1,023,433 Returns)",
+      "stat_display": "$1.19M IILA · $299K Cal Western (Victim) · $1.65M ICOHS · $3.10M CCM · $444K CADS",
+      "title": "Untapped 2021–2022 IRS 990 XMLs: IILA $1.19M Public-Funds Diversion, Cal Western $299K Wire-Fraud Victim, ICOHS $1.65M ED Loan (0/6 Indep. Board), Kyjo Unwritten Loans & CCM/CADS Related-Party LLCs",
+      "summary": "Bulk mining of 1,023,433 XML returns across previously untapped 2022_TEOS_XML_01A.zip and 2021_TEOS_XML_01A.zip (16,231 CA government-funded filings) surfaced 6 unreported sworn disclosures: (1) International Institute of Los Angeles (EIN 95-1641446; $12.80M GovGrants) disclosed ~$1,190,000 in unauthorized disbursements of contractually held public funds ('may be recoverable under existing insurance coverages'; recovered to $8.94M net assets by TY24); (2) California Western School of Law (EIN 95-2944594) was a VICTIM of external wire fraud ($299,000 gross, $218,000 insurance recovery, $81,000 net loss, zero insider wrongdoing); (3) ICOHS College (EIN 27-2176329) reported a $1,650,030 board-approved written loan ($1.45M balance = 71.7% of net assets) + $312K lease to its Executive Director under a 0/3 independent board (persisting at 0/6 through FY25 alongside FY24–FY25 FAC control findings); (4) Kyjo Enterprises (EIN 16-1772058) reported $87,600 in 2 unwritten insider cash-flow loans (2,053.4% of $4,266 net assets) before collapsing to $0 revenue in FY25; (5) Christ-Centered Ministries (EIN 95-4712641) disclosed $3,096,900 to CEO Troy Vaughn's LLCs during a -$39K net-assets year (May 15, 2024 IRS auto-revocation was retroactively reinstated to May 15, 2024; grew to $26.16M rev / +$1.20M net assets in TY24); and (6) CADS Inc. (EIN 77-0426004; 97.5% gov-funded) disclosed $444,408 rent to President Robert Norton's LLC under a 2/5 non-independent board with no COI policy. Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · Raw 2021–2022 IRS TEOS XML Verified (Victimhood & Reinstatement Noted)",
+      "source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2022/2022_TEOS_XML_01A.zip",
+      "source_label": "IRS 2021–2022 TEOS Form 990 XMLs, IRS Auto-Revocation Zip, ProPublica & USAspending.gov"
+    },
+    {
+      "id": "fd-wave21-usaspending-revocation-and-oag-screening-gap",
+      "module": "payroll_it",
+      "kicker": "Wave 21 · Live USAspending.gov (2021–2026) × IRS Auto-Revocation & CA OAG Screening Gap",
+      "stat_display": "$2.0M ONDM (Mid-Grant Revoked) · $225K MBAO · $315.5K CVCR · $2.99M Sunrise (33% Prog.)",
+      "title": "Federal-State Charity Oversight Gap: One Nation Dream Makers Mid-Grant IRS Revocation ($2.0M HHS + $1,500 Alameda Allocation), Revoked CA Charities Holding 2026 USDA/IRS Grants & Sunrise 33% Program Ratio",
+      "summary": "Cross-matching 5,000+ live USAspending.gov California awards against IRS Auto-Revocation and Dec. 2026 CA OAG May Not Operate records (strictly excluding 2 rejected 2023-award candidates whose CA OAG 'Current Issuance Date' reflected initial registration, not sanction start) verified 4 federal-state oversight gaps: (1) One Nation Dream Makers (EIN 82-2267805) received a $2,000,000 HHS/ACF earmark BEFORE revocation (signed Aug. 30, 2023; 100% outlaid), was IRS auto-revoked mid-grant on May 15, 2025 (unreinstated), and still appeared on the Sept. 9, 2025 Alameda County District 1 agenda for a $1,500 allocation; (2) Methyl Bromide Alternatives Outreach (EIN 77-0383997, active IRS 501(c)(3)) and (3) Central Valley Community Resources (EIN 45-4819445, active IRS 501(c)(3)) are CURRENTLY listed as 'Revoked' on CA OAG's Dec. 2026 registry while holding active 2026 federal grants (USDA $50K Apr. 29, 2026 / $225K total; IRS VITA $60K Mar. 18, 2026 / $315.5K across 6 years) — exposing that federal agencies screen SAM.gov/IRS rather than state charity registries; and (4) Sunrise Community Counseling Center (EIN 95-3128532, $2.99M SAMHSA, current Dec. 2026 CA OAG Delinquency) showed severe FY24 Form 990 red flags (33% program ratio, 46% officer pay, 0/1 independent board, unaudited statements, 75.5% asset drop). Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · Federal-State Screening Gap (No Illegal Federal Awarding Claimed)",
+      "source_url": "https://www.usaspending.gov/award/ASST_NON_90XP0592_075",
+      "source_label": "USAspending.gov API v2, IRS Auto-Revocation Zip, CA OAG Registry & Alameda County BOS"
+    },
+    {
+      "id": "fd-wave21-la-checkbook-and-fac-fy25-audits",
+      "module": "nonprofit_990",
+      "kicker": "Wave 21 · City of LA Checkbook & GSA FAC FY2025 Untapped-Sector Single Audits",
+      "stat_display": "$286K Post-IRS-Revocation LA · $297K LACCD · $220K/$130K HUD QC · $25.6M CSULA UAS",
+      "title": "City of LA Checkbook ($286K Proven Post-IRS-Revocation / $1.51M to 9 OAG-Listed Charities) & Five Unreported FY2025 GSA FAC Audits (LACCD, El Bethel, Hollywood West, Mariposa & CSULA UAS)",
+      "summary": "Live mining of Checkbook L.A. (pggv-e4fn) and FY2025 GSA FAC primary audit PDFs surfaced 6 unreported accountability findings with full skeptic caveats: (1) City of Los Angeles paid $286,093.43 (11 CD14 payments, Apr. 2019–Oct. 2024) to Antioch Mentor Program 100% AFTER its unreinstated Apr. 15, 2019 IRS auto-revocation (also currently CA OAG Suspended), and $1,512,402.96 cumulative (FY2018–FY2027 through Oct. 22, 2026) to 9 charities currently on CA OAG's Dec. 2026 May Not Operate list (incl. 2026 payments to Hurting & Hungry $100K Oct. 22, 2026, Granada Hills CF, Revoked Union de Vecinos, and Just Who I Am); (2) LACCD ($279.51M SEFA, linked to existing ent-laccd-buildlaccd) logged $296,741 extrapolated ($86,783 known) QC incl. 100% missing time-and-effort (22/22) at LA Southwest College (FAC GC=Yes flag confirmed clerical artifact — NO Going Concern in PDF); (3) SF HUD nonprofit El Bethel Terrace ($220K FY25 / $260K cumulative unauthorized mortgage prepayments, ended Aug. 2025) and (4) LA HUD nonprofit Hollywood West TAC ($130.3K QC, Qualified Opinions on both major HUD programs, management disagreed on 2025-001) drew Modified Opinions; (5) Mariposa County logged its 4th consecutive GASB 84 Fiduciary-Fund Qualified GAAP Opinion & $2.33M SEFA misstatement ($0 QC); and (6) Cal State L.A. UAS ($25.62M SEFA, +49.4%) drew Qualified GAAP + 6-program Qualified Compliance Opinions (known QC <$25K). Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · Live Checkbook L.A., IRS Revocation Zip & Verbatim FAC FY25 PDFs",
+      "source_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000405185",
+      "source_label": "Checkbook L.A. (Socrata pggv-e4fn), CA OAG, IRS & GSA Federal Audit Clearinghouse"
+    }
+  ],
+  "cms_open_payments_and_biologic_outliers": {
+    "aggregation_policy": "non_additive",
+    "practitioner_count": 6,
+    "oig_leie_exclusions_count": 0,
+    "doj_or_oig_charges_count": 0,
+    "open_payments_kol_specialists_2023_2025": {
+      "count": 4,
+      "combined_open_payments_2023_2025_usd": 2509092.94,
+      "framing_caveat": "All four physicians are legitimate high-volume specialists and clinical-trial investigators with 0 HHS OIG LEIE exclusions and 0 DOJ/OIG charges. Open Payments speaking and consulting compensation is legal when disclosed under the Sunshine Act; findings document verifiable financial-relationship and prescribing-concentration correlations, NOT kickbacks or fraud.",
+      "practitioners": [
+        {
+          "id": "w21-cms-01",
+          "npi": "1396741351",
+          "name": "Tien Q. Nguyen, MD (First OC Dermatology)",
+          "city": "Fountain Valley",
+          "specialty": "Dermatology",
+          "open_payments_2023_2025_usd": 811231.5,
+          "open_payments_tx_count": 1346,
+          "non_ce_speaker_usd": 643494.97,
+          "partd_cy2024_usd": 7244212.78,
+          "partb_cy2024_usd": 709363.57,
+          "key_overlap": "#1 CA Skyrizi Pen ($1.20M, 4.01x median) & Dupixent Pen ($1.10M); Taltz ($1.56M, 13.53x median)",
+          "clinical_context": "44-year board-certified dermatologist, active clinical-trial PI (5 trials incl. Dupilumab PROSE, Baricitinib, Tralokinumab TRACE), MediFind Distinguished expert for Plaque Psoriasis; OIG LEIE = 0.",
+          "verdict": "CONFIRMED_WITH_CAVEAT"
+        },
+        {
+          "id": "w21-cms-02",
+          "npi": "1740454586",
+          "name": "Sandeep K. Thakkar, DO",
+          "city": "Irvine",
+          "specialty": "Neurology (Movement Disorders)",
+          "open_payments_2023_2025_usd": 868354.4,
+          "open_payments_tx_count": 1398,
+          "non_ce_speaker_usd": 571461.3,
+          "partd_cy2024_usd": 5559944.76,
+          "partb_cy2024_usd": 1511113.93,
+          "key_overlap": "#2 CA Nuplazid ($1.97M, 23.05x median); Ingrezza ($632K, 5.36x median); Neurocrine $280K / Medtronic $147K / AbbVie $143K",
+          "clinical_context": "Movement-disorders neurologist at Parkinson's Disease and Movement Disorders Center of Orange County; active clinical-trial PI (incl. NCT08001721, Enroll-HD), 6 peer-reviewed articles, MediFind Distinguished expert; OIG LEIE = 0.",
+          "verdict": "CONFIRMED_WITH_CAVEAT"
+        },
+        {
+          "id": "w21-cms-03",
+          "npi": "1528128949",
+          "name": "Said I. Jacob, MD",
+          "city": "Glendora",
+          "specialty": "Psychiatry",
+          "open_payments_2023_2025_usd": 594880.05,
+          "open_payments_tx_count": 1294,
+          "non_ce_speaker_usd": 495124.4,
+          "partd_cy2024_usd": 3166410.27,
+          "partb_cy2024_usd": 275414.53,
+          "key_overlap": "#2 CA Ingrezza ($1.82M, 15.41x median); 77.3% ($2.45M) of Part D in 5 exact sponsored drugs (Ingrezza, Austedo XR, Austedo, Vraylar, Rexulti)",
+          "clinical_context": "Disclosed speaking/consulting is legal; OIG LEIE = 0, 0 DOJ/OIG charges. An unrelated 1993 Medical Board of California 3-year probation stipulation (license restored) is 33 years old and must not be conflated with current Medicare prescribing.",
+          "verdict": "CONFIRMED_WITH_CAVEAT"
+        },
+        {
+          "id": "w21-cms-04",
+          "npi": "1730418849",
+          "name": "Nikolas J. London, MD (Retina Consultants San Diego)",
+          "city": "San Diego",
+          "specialty": "Ophthalmology",
+          "open_payments_2023_2025_usd": 234626.99,
+          "open_payments_tx_count": 138,
+          "partb_cy2024_usd": 8315598.27,
+          "partb_cy2024_drugs_usd": 7119883.0,
+          "key_overlap": "3-for-3 manufacturer match (94.8% Open Payments from Roche/Genentech, Apellis & Astellas; $6.37M = 89.4% Part B drugs: #1 CA Vabysmo $4.46M, #2 CA Syfovre $1.62M, Izervay $291K)",
+          "clinical_context": "Vitreoretinal surgeon at Retina Consultants San Diego (Wills Eye fellowship) and PI on TENAYA/LUCERNE & AdaptDx Pro clinical trials; high intravitreal biologic spend is clinically expected for a major retina practice; OIG LEIE = 0.",
+          "verdict": "CONFIRMED_WITH_CAVEAT"
+        }
+      ]
+    },
+    "high_velocity_practice_context_outliers": {
+      "count": 2,
+      "practitioners": [
+        {
+          "id": "w21-cms-05",
+          "npi": "1558648550",
+          "name": "Shane Manalang, PA",
+          "practice_affiliation": "Vortex Mental Health (12-provider Southern California multi-SNF psychiatric group in Long Beach/Lynwood/Torrance)",
+          "city": "Lynwood",
+          "partd_cy2024_usd": 8830469.51,
+          "partd_cy2023_usd": 2274247.6,
+          "partd_yoy_multiple": 3.88,
+          "ingrezza_cy2024_usd": 7043532.0,
+          "ingrezza_vs_ca_median": 59.77,
+          "partb_cy2024_usd": 1619336.59,
+          "partb_snf_visits_cy2024": 24003,
+          "snf_visits_per_calendar_day": 65.8,
+          "open_payments_2023_2025_usd": 740.34,
+          "mandatory_context": "CMS Medicare Revalidation records show Manalang practices within Vortex Mental Health (a 12-provider Southern California multi-SNF psychiatric group). This multi-SNF group-practice context may reflect group-wide prescribing/billing concentration or supervisory billing under one PA NPI alongside the extreme 24,003 SNF-visit and $7.04M Ingrezza (#1 CA, 59.8x median) statistical outlier; OIG LEIE = 0 exclusions, no allegation of fraud.",
+          "verdict": "CONFIRMED_WITH_CAVEAT"
+        },
+        {
+          "id": "w21-cms-06",
+          "npi": "1952181596",
+          "name": "Ilze Mungovan, NP",
+          "practice_affiliation": "Infusion4Health (NPI 1508262213, Thousand Oaks multi-specialty ambulatory infusion therapy clinic)",
+          "city": "Thousand Oaks",
+          "nppes_enumeration_date": "2023-10-02",
+          "partb_cy2023_usd": 2329569.11,
+          "partb_cy2024_usd": 12437472.13,
+          "partb_15mo_cumulative_usd": 14767041.24,
+          "partb_yoy_multiple": 5.34,
+          "partb_cy2024_drugs_usd": 12293620.83,
+          "partb_cy2024_drug_share_pct": 98.8,
+          "biologic_count": 26,
+          "mandatory_context": "Live NPI cross-referencing links Ilze Mungovan, FNP-C directly to Infusion4Health (NPI 1508262213), a multi-specialty ambulatory infusion therapy clinic in Thousand Oaks, CA. This affiliation explains why 26 multi-specialty biologics across 6 specialties (incl. #1 CA Leqvio $1.66M, Gamunex-C IVIG $1.05M, Ocrevus $967K) are billed under a single NP NPI whose personal NPPES profile still lists her residential condo address (159 Greenmeadow Dr). Framed strictly as an extreme single-NPI infusion-center billing concentration and NPPES practice-location accuracy anomaly — NOT a solo NP operating out of a condo; OIG LEIE = 0, no allegation of fraud.",
+          "verdict": "CONFIRMED_WITH_CAVEAT"
+        }
+      ]
+    }
+  },
+  "irs_2021_2022_xml_diversions_and_self_dealing": {
+    "aggregation_policy": "non_additive",
+    "archives_scanned": [
+      "2022_TEOS_XML_01A.zip",
+      "2021_TEOS_XML_01A.zip"
+    ],
+    "total_xml_returns_scanned": 1023433,
+    "ca_gov_funded_filings_scanned": 16231,
+    "discoveries_count": 6,
+    "records": [
+      {
+        "id": "w21-irs-01",
+        "org_name": "International Institute of Los Angeles",
+        "ein": "95-1641446",
+        "tax_yr": "2020",
+        "xml_object_id": "202211159349302081",
+        "category": "Sworn Part VI Line 5 Material Diversion of Public Funds",
+        "diverted_amount_usd": 1190000,
+        "gov_grants_usd": 12803623,
+        "total_revenue_usd": 14413283,
+        "ty2024_recovery_note": "ProPublica TY2024 confirms recovery to $24.24M revenue and $8.94M ending net assets.",
+        "caveat": "Verbatim Schedule O notes management stated the ~$1,190,000 in unauthorized disbursements of contractually held public funds 'may be recoverable under existing insurance coverages'; no allegation regarding specific perpetrators.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      {
+        "id": "w21-irs-02",
+        "org_name": "California Western School of Law",
+        "ein": "95-2944594",
+        "tax_yr": "2020",
+        "xml_object_id": "202211539349300741",
+        "category": "Sworn Part VI Line 5 External Wire-Fraud Victimhood",
+        "gross_wire_fraud_usd": 299000,
+        "insurance_recovery_usd": 218000,
+        "net_unrecovered_loss_usd": 81000,
+        "gov_grants_usd": 2058886,
+        "usaspending_sampled_usd": 13516274.09,
+        "caveat": "VICTIM OF EXTERNAL WIRE FRAUD: The School reported a single Sept. 2020 external wire fraud of $299,000, hired an outside investigative firm, took corrective action, and recovered $218,000 (72.9%) via insurance leaving an $81,000 net unrecovered loss; zero insider wrongdoing.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w21-irs-03",
+        "org_name": "ICOHS College",
+        "ein": "27-2176329",
+        "tax_yr": "2021",
+        "xml_object_id": "202212449349301681",
+        "category": "Schedule L Part II/IV Insider Loan & Lease (0/3 -> 0/6 Independent Board)",
+        "loan_original_principal_usd": 1650030,
+        "loan_balance_due_usd": 1446442,
+        "annual_building_lease_usd": 312000,
+        "gov_grants_usd": 422467,
+        "usaspending_ed_grants_usd": 829428.0,
+        "board_independence_ty21": "0 of 3",
+        "board_independence_fy25": "0 of 6",
+        "coi_policy_ty21": false,
+        "caveat": "Sworn TY2021 Schedule L reported the $1,650,030 Executive Director building-financing loan as board-approved, written, and not in default. Follow-up IRS/FAC filings confirm 0/6 independent directors persisted through FY2025 alongside FY2024 (4 findings, material weakness) and FY2025 (2 findings) FAC Single Audit control weaknesses; no allegation of illegality.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      {
+        "id": "w21-irs-04",
+        "org_name": "Kyjo Enterprises Inc.",
+        "ein": "16-1772058",
+        "tax_yr": "2021",
+        "xml_object_id": "202232429349301563",
+        "category": "Unwritten Schedule L Part II Insider Loans (2,053.4% of Net Assets) & Operational Collapse",
+        "unwritten_insider_loans_usd": 87600,
+        "ed_home_rent_usd": 22200,
+        "gov_grants_usd": 1731809,
+        "net_assets_ty21_usd": 4266,
+        "fy2025_collapse_note": "Revenue fell from $4.24M (TY21) to $762K (TY24) and $0 revenue / $55K expenses in FY2025 (filed Nov. 16, 2026).",
+        "caveat": "Sworn TY2021 Schedule L marked both unwritten (WrittenAgreementInd=false) cash-flow loans ($65,000 to Shirley Jordan; $22,600 to Believe Inspre Gr) as board-approved and not in default; no allegation of illegality.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      {
+        "id": "w21-irs-05",
+        "org_name": "Christ-Centered Ministries",
+        "ein": "95-4712641",
+        "tax_yr": "2020",
+        "xml_object_id": "202123199349324137",
+        "category": "Schedule L Part IV Related-Party LLC Payments ($3.10M) & Retroactively Reinstated IRS Revocation",
+        "schedule_l_part_iv_usd": 3096900,
+        "gov_grants_usd": 2175000,
+        "net_assets_ty20_usd": -39291,
+        "ty2024_growth_note": "Revenue grew to $26.16M with +$1.20M net assets by TY2024.",
+        "irs_reinstatement_note": "May 15, 2024 IRS auto-revocation (posted Aug. 12, 2024) was RETROACTIVELY REINSTATED to May 15, 2024 (active 501(c)(3), ruling date Oct. 2024).",
+        "caveat": "All TY2020 related-party transactions to CEO Troy Vaughn / Arise Global LLC / Manna Feast LLC were disclosed on Schedule L, Manna Feast describes itself as a connected social enterprise, the May 15, 2024 IRS auto-revocation was retroactively reinstated to May 15, 2024, and no allegation of illegality is made.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w21-irs-06",
+        "org_name": "CADS Inc.",
+        "ein": "77-0426004",
+        "tax_yr": "2020",
+        "xml_object_id": "202123129349305152",
+        "category": "Schedule L Part IV Related-Party Rent (97.5% Gov-Funded, 2/5 Independent Board, No COI)",
+        "schedule_l_rent_usd": 444408,
+        "gov_grants_usd": 2473030,
+        "gov_grant_share_pct": 97.5,
+        "net_assets_ty20_usd": 2525,
+        "ty2021_trough_usd": -100473,
+        "ty2024_recovery_usd": 88372,
+        "caveat": "The $444,408 lease to President Robert Norton's BDN Properties LLC was disclosed on Schedule L for residential/sober-living program buildings; net assets recovered to +$88,372 by TY2024; no allegation of illegality.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      }
+    ]
+  },
+  "usaspending_revocation_and_oag_screening_gap": {
+    "aggregation_policy": "non_additive",
+    "approved_hit_count": 4,
+    "rejected_and_excluded_count": 2,
+    "ca_oag_data_legend_correction": "Per the California Attorney General's official Charity Registration Reports Data Legend (Aug. 25, 2026), 'Current Issuance Date' is the initial registration approval date, NOT the date a charity became Delinquent, Suspended, or Revoked. Two candidates whose latest obligations occurred in 2023 were therefore rejected and strictly excluded from Wave 21, and all remaining CA OAG x USAspending hits are framed strictly around CURRENT Dec. 2026 CA OAG registry status overlapping active 2025–2026 federal grants or verified FY2024 Form 990 governance anomalies, reflecting a federal-state screening gap (federal agencies check SAM.gov and IRS 501(c)(3) status, not CA OAG).",
+    "records": [
+      {
+        "id": "w21-usa-01",
+        "entity_name": "One Nation Dream Makers",
+        "ein": "82-2267805",
+        "uei": "PCRMBQJGZ186",
+        "city": "Livermore",
+        "fain": "90XP0592",
+        "obligated_usd": 2000000.0,
+        "outlaid_usd": 2000000.0,
+        "obligation_date": "2023-08-30",
+        "period_of_performance": "2023-08-31 to 2025-08-30",
+        "irs_auto_revocation_date": "2025-05-15",
+        "irs_revocation_posted_date": "2025-08-12",
+        "irs_reinstated": false,
+        "alameda_county_agenda_date": "2025-09-09",
+        "alameda_county_allocation_usd": 1500.0,
+        "caveat": "The $2,000,000 HHS/ACF Congressional Directive earmark was obligated Aug. 30, 2023 (PRE-revocation); IRS auto-revocation occurred mid-grant on May 15, 2025 (3.5 months before grant end) after 3 consecutive unfiled Form 990s (TY2022–TY2024). The subsequent Sept. 9, 2025 Alameda County District 1 agenda allocation was exactly $1,500; no allegation of fraud.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w21-usa-02",
+        "entity_name": "Methyl Bromide Alternatives Outreach",
+        "ein": "77-0383997",
+        "uei": "NDXNQPPT96S9",
+        "city": "Fresno",
+        "ca_oag_reg_number": "095515",
+        "ca_oag_current_status_dec_2026": "Revoked (May Not Operate or Solicit)",
+        "irs_501c3_status": "Active IRS 501(c)(3) (TY2024 Form 990 filed)",
+        "obligated_usd": 225000.0,
+        "outlaid_usd": 188302.5,
+        "latest_obligation_date": "2026-04-29",
+        "latest_obligation_usd": 50000.0,
+        "caveat": "Currently listed as 'Revoked' on the Dec. 2026 CA OAG May Not Operate CSV while receiving active 2023–2026 USDA/ARS conference grants (incl. $50,000 obligated Apr. 29, 2026). MBAO is an active IRS 501(c)(3), and federal agencies check SAM.gov/IRS standing rather than CA OAG — framed strictly as a federal-state charity oversight gap, NOT illegal federal awarding.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w21-usa-03",
+        "entity_name": "Central Valley Community Resources, Inc.",
+        "ein": "45-4819445",
+        "uei": "LG7LD2LLJLZ9",
+        "city": "Riverbank / Modesto",
+        "ca_oag_reg_number": "CT0202788",
+        "ca_oag_current_status_dec_2026": "Revoked (May Not Operate or Solicit)",
+        "irs_501c3_status": "Active IRS 501(c)(3)",
+        "obligated_usd": 315500.0,
+        "outlaid_usd": 315500.0,
+        "award_count": 6,
+        "latest_obligation_date": "2026-03-18",
+        "latest_obligation_usd": 60000.0,
+        "caveat": "Currently listed as 'Revoked' on the Dec. 2026 CA OAG May Not Operate CSV while receiving 6 consecutive annual IRS VITA grants (2021–2026, incl. $60,000 on Mar. 18, 2026). CVCR is an active IRS 501(c)(3), and IRS VITA checks federal SAM.gov/IRS status rather than state charity registries — framed strictly as a federal-state charity oversight gap, NOT illegal federal awarding.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w21-usa-05",
+        "entity_name": "Sunrise Community Counseling Center",
+        "ein": "95-3128532",
+        "uei": "RG9QDSH62131",
+        "city": "Los Angeles",
+        "ca_oag_reg_number": "020781",
+        "ca_oag_current_status_dec_2026": "Delinquent (May Not Operate or Solicit)",
+        "irs_501c3_status": "Active IRS 501(c)(3) (TY2024 Form 990 filed)",
+        "samhsa_obligated_usd": 2992750.0,
+        "samhsa_outlaid_usd": 1100000.0,
+        "fy2024_990_program_ratio_pct": 33,
+        "fy2024_990_officer_pay_pct": 46,
+        "fy2024_990_officer_pay_usd": 276000,
+        "fy2024_990_total_expenses_usd": 601689,
+        "fy2024_990_independent_board": "0 of 1",
+        "fy2024_990_unaudited_statements": true,
+        "asset_drop_ty22_to_ty24_pct": 75.5,
+        "caveat": "Anchored on verified FY2024 Form 990 governance/efficiency red flags (33% program-expense ratio, 46% officer/key-staff pay [$276K of $602K], 0/1 independent voting board member, unaudited financial statements, 75.5% asset drop from $357K to $87.4K) paired with current Dec. 2026 CA OAG Delinquency following $2.99M in SAMHSA awards (mod through June 2025). Active IRS 501(c)(3); federal agencies do not screen CA OAG.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      }
+    ]
+  },
+  "la_checkbook_and_fac_fy25_audits": {
+    "aggregation_policy": "non_additive",
+    "discoveries_count": 6,
+    "la_checkbook_sanctioned_charities": {
+      "id": "w21-la-checkbook-oag-delinquent-suspended-revoked-charities-2018-2026",
+      "charity_count": 9,
+      "proven_post_irs_revocation_usd": 286093.43,
+      "proven_post_irs_revocation_entity": "Antioch Mentor Program (EIN 47-2266265; IRS auto-revoked 2019-04-15, unreinstated; 11 CD14 payments Apr. 25, 2019–Oct. 29, 2024; also currently CA OAG Suspended)",
+      "cumulative_currently_oag_listed_usd": 1512402.96,
+      "payment_window": "FY2018–FY2027 (through Oct. 22, 2026)",
+      "contemporaneous_2026_disbursements": [
+        "Hurting and Hungry Charity (CT0275020, Delinquent): $100,000 paid Oct. 22, 2026 ($480,000 cumulative)",
+        "Granada Hills Community Foundation (CT0230537, Delinquent): paid through Apr. 8, 2026 ($158,400 cumulative)",
+        "Union de Vecinos (125285, Revoked): $24,000 paid Apr. 8, 2026",
+        "Just Who I Am (CT0286620, Delinquent): $20,000 paid Aug. 7, 2026"
+      ],
+      "caveat": "Because CA OAG 'Current Issuance Date' is the initial registration approval date (not the sanction start date), only the $286,093.43 paid to Antioch Mentor Program is 100% proven post-IRS-auto-revocation (revoked Apr. 15, 2019, unreinstated). The $1,512,402.96 cumulative total represents FY2018–FY2027 payments to 9 charities CURRENTLY listed on the Dec. 2026 CA OAG May Not Operate CSV (including contemporaneous 2026 disbursements). OAG delinquency does not by itself prove fraud or non-delivery of services.",
+      "verdict": "CONFIRMED_WITH_CAVEAT"
+    },
+    "fac_fy2025_single_audits": [
+      {
+        "id": "w21-fac-laccd-fy25-297k-extrapolated-qc-100pct-missing-time-effort",
+        "auditee_name": "Los Angeles Community College District",
+        "existing_entity_id": "ent-laccd-buildlaccd",
+        "report_id": "2025-06-GSAFAC-0000405185",
+        "fac_accepted_date": "2026-03-17",
+        "sefa_usd": 279506130,
+        "known_qc_usd": 86783,
+        "extrapolated_qc_usd": 296741,
+        "findings_count": 8,
+        "caveat": "GC=Yes FAC CLERICAL ARTIFACT: FAC metadata lists is_going_concern_included=Yes, but verbatim PDF review confirms NO Going Concern emphasis-of-matter paragraph exists (only standard boilerplate) — NOT claimed as a going-concern warning. Linked to existing entity ent-laccd-buildlaccd; distinct FY2025 federal grant audit vs. 2001–2017 bond case.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w21-fac-el-bethel-terrace-sf-hud-260k-unauthorized-prepayments-fy25",
+        "auditee_name": "El Bethel Terrace, Inc.",
+        "report_id": "2025-06-GSAFAC-0000407210",
+        "fac_accepted_date": "2026-03-09",
+        "sefa_usd": 8962507,
+        "fy25_qc_usd": 220000,
+        "cumulative_cap_usd": 260000,
+        "opinion": "Qualified Opinion + Material Weakness on ALN 14.155 ($5,363,063)",
+        "caveat": "Management agreed with Finding 2025-001 (Code H), ended the unauthorized mortgage principal prepayments in Aug. 2025, and is requesting retroactive HUD authorization to disburse $260,000 from Residual Receipts; regulatory noncompliance, NOT personal enrichment or fraud.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w21-fac-hollywood-west-tac-la-hud-5-mod-opinions-130k-qc-fy25",
+        "auditee_name": "Hollywood West Tenant Action Committee",
+        "report_id": "2025-06-GSAFAC-0000427905",
+        "fac_accepted_date": "2026-11-06",
+        "sefa_usd": 9917775,
+        "questioned_costs_usd": 130300,
+        "opinion": "Qualified Opinions on BOTH ALN 14.122 & 14.135 across 5 modified-opinion findings + Material Weakness",
+        "caveat": "Management formally disagreed with Finding 2025-001 (contending the $122,312 transfer followed a Dec. 2024 $17.9M FHA loan closing that established a separate $84,000 replacement reserve with Lument Real Estate Capital); the auditor maintained the Qualified Opinion because management failed to produce signed written HUD consent.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w21-fac-mariposa-county-4yr-qualified-gaap-233m-sefa-error-fy22-25",
+        "auditee_name": "County of Mariposa",
+        "report_id": "2025-06-GSAFAC-0000418029",
+        "fac_accepted_date": "2026-05-11",
+        "sefa_fy25_usd": 14491448,
+        "sefa_4yr_usd": 60733238,
+        "gross_sefa_misstatement_usd": 2330246,
+        "questioned_costs_usd": 0,
+        "caveat": "Formal questioned costs = $0, major federal programs received Unmodified compliance opinions after auditor-assisted SEFA corrections, and the 4th consecutive Qualified GAAP opinion applies specifically to Aggregate Remaining Fund Information (Fiduciary Funds — non-implementation of GASB Statement No. 84), while Governmental and Business-Type Activities received Unmodified opinions. Liability Risk Management ISF deficit improved to -$100,149.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w21-fac-csula-uas-fy25-qualified-opinion-six-major-programs",
+        "auditee_name": "Cal State L.A. University Auxiliary Services, Inc.",
+        "report_id": "2025-06-GSAFAC-0000412057",
+        "fac_accepted_date": "2026-03-30",
+        "sefa_fy25_usd": 25624193,
+        "sefa_yoy_growth_pct": 49.4,
+        "qualified_major_programs_count": 6,
+        "known_qc_threshold_note": "Formal known questioned costs did not exceed the $25,000 reporting threshold",
+        "caveat": "Formal known questioned costs did not exceed the $25,000 reporting threshold (though auditors warned questioned costs may exist due to lack of subrecipient monitoring); findings reflect grant-administration and internal-control breakdowns during a +49.4% federal funding surge, NOT confirmed fraud.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      }
+    ]
+  },
+  "methodology_and_ethics_disclaimer": "All 24 Wave 21 candidates were adversarially audited by breakthrough-skeptic-21 against live CMS Open Payments (2023–2025), CMS Part D/B CY23–CY24, NPPES v2.1, HHS OIG LEIE, raw 2021–2022 IRS TEOS XML archives (2022_TEOS_XML_01A.zip & 2021_TEOS_XML_01A.zip), IRS Auto-Revocation Zip, USAspending.gov API v2, CA OAG Registry of Charities CSV & Data Legend, Checkbook L.A. Socrata API (pggv-e4fn), and verbatim FY2025 GSA FAC Single Audit PDFs. Two candidates failed the CA OAG timing audit and were strictly excluded; all 22 approved discoveries are integrated across 12 cases classified strictly as improper_payments or unverified_spending (0 confirmed_fraud) under a strict non-additive policy."
+}
