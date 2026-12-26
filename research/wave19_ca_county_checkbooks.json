@@ -1,0 +1,1213 @@
+{
+  "metadata": {
+    "wave": 19,
+    "hunter": "Wave 19 Hunter 3 — Untapped CA County & City Open Checkbooks x CA OAG / IRS Sanctions & Non-Contract PO Splitting Miner (ca-county-checkbook-19)",
+    "module": "wave19_ca_county_checkbooks",
+    "generated_utc": "2026-12-26T11:57:36Z",
+    "non_overlap_verification": "Cross-checked against src/data/audit-dataset.json (113 EINs, 7 CT numbers) and research/wave16_revoked_excluded_hits.json, research/wave17_muni_checkbook_sanctions.json, and research/wave18_ca_state_county_checkbooks.json. Zero duplicate entities, EINs, CT numbers, or previously mined portals.",
+    "data_sources_mined": [
+      {
+        "portal": "County of Riverside Open Data — Check Book (Auditor-Controller)",
+        "portal_url": "https://data.countyofriverside.us/Administrative-and-Fiscal-Services/Check-Book/swwh-4ka9",
+        "api_url": "https://data.countyofriverside.us/resource/swwh-4ka9.json",
+        "scope": "2,370 vendors paid >= $250,000 across FY 2022–FY 2027 (updated Dec. 7, 2026; ~4.7M total checkbook rows)"
+      },
+      {
+        "portal": "City of Pasadena Open Data — Purchase Orders and Contracts (3 years) & FY2025/FY2026 All Payments",
+        "portal_url": "https://data.cityofpasadena.net/",
+        "api_urls": [
+          "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Purchase_Orders_and_Contracts_(3_years)/FeatureServer/0",
+          "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/All_Payments_from_July_2025_to_June_2026/FeatureServer/0",
+          "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/All_Payments_from_July_2024_to_June_2025/FeatureServer/0"
+        ],
+        "scope": "1,393 purchase orders & contracts (1,302 7-digit POs + 91 5-digit formal contracts, FY 2023–FY 2027) and 135,109 FY25–FY26 payment line items"
+      },
+      {
+        "portal": "County of Marin Open Data — Delegated Contracts",
+        "portal_url": "https://data.marincounty.gov/d/rp6f-b7dy",
+        "api_url": "https://data.marincounty.gov/resource/rp6f-b7dy.json",
+        "scope": "3,388 delegated contract rows (1,940 deduplicated unique contract numbers, 2022–2024)"
+      },
+      {
+        "portal": "California Attorney General Registry of Charities and Fundraisers — May Not Operate or Solicit List",
+        "url": "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+        "authority": "Cal. Code Regs., tit. 11, § 312",
+        "records_scanned": 49539
+      },
+      {
+        "portal": "IRS Auto-Revocation of Tax-Exempt Status List & IRS EO BMF (California)",
+        "urls": [
+          "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+          "https://www.irs.gov/pub/irs-soi/eo_ca.csv"
+        ],
+        "snapshot_date": "2026-12-08"
+      }
+    ],
+    "false_positives_and_prior_press_filtered_out": [
+      "Queer Works (EIN 83-2209563, $1.37M Riverside County) — dropped due to extensive prior press & Oct. 2024 53-count felony indictment of CEO Jacob Rostovsky.",
+      "Rainbow Pride Youth Alliance (EIN 52-2368217, $733K Riverside County) — dropped because entity operates as DBA of Divine Truth Unity Fellowship Church (EIN 33-0715010) and was covered by California Globe in Mar. 2024.",
+      "Sigma Beta XI Inc (EIN 30-0779014, $6.51M), The Heart Matters Foster Family Agency (EIN 46-4463807, $2.22M), Beloved Ones (EIN 27-2547368, $1.08M) — dropped after IRS EO BMF verification confirmed subsequent tax-exempt reinstatement (active status 01).",
+      "House Of Hope ($3.42M Riverside County) — dropped after identity verification confirmed county payee is Soroptimist House of Hope, Inc. (Banning/Desert Hot Springs), not IRS-revoked Rialto House of Hope (EIN 47-1845842).",
+      "Project TOUCH ($3.81M Riverside County) — dropped as geographic/entity mismatch vs. revoked Hermosa Beach Project Touch Corporation (EIN 23-7332857)."
+    ]
+  },
+  "discoveries": [
+    {
+      "id": "w19-pasadena-sub75k-sub25k-noncontract-po-splitting-2023-2027",
+      "rank": 1,
+      "category": "Procurement Threshold-Splitting & Competitive-Bid Cliff",
+      "title": "City of Pasadena 7-Digit Non-Contract Purchase Orders Show 23-to-0 Cliff Below the $75,000 Charter § 1002(D) Formal Competitive-Bid Ceiling and 5.5-to-1 Cliff Below $25,000 — Including Six Consecutive $24,999 POs to Robert Meyers Studio, Four Same-Day $24,999 POs to SupplyMates, and Stacked $74,900–$74,999 POs (FY 2023–FY 2027)",
+      "agency": "City of Pasadena (Finance, Public Works, Police, Fire, Housing, Water & Power, Library, HR, Rent Stabilization)",
+      "region": "Los Angeles County (City of Pasadena)",
+      "timeframe": "FY 2023–FY 2027 (Jan. 2023–Sept. 2026)",
+      "statutory_threshold_context": "Under Pasadena City Charter Section 1002(D) and Pasadena Municipal Code (PMC) Chapter 4.08, contracts for labor, material, supplies, or services exceeding $75,000 require formal competitive bidding and City Council authorization (PMC § 4.08.150 also requires Council reporting for emergency purchases exceeding $75,000). Under PMC Chapter 4.08 and the Pasadena Living Wage Ordinance, $25,000 is the informal competitive-selection and Living Wage threshold. In Pasadena's open procurement registry, 5-digit identifiers (e.g., 32xxx/33xxx) represent formal contracts (up to $10.97M), whereas 7-digit identifiers (123xxxx–127xxxx) represent standard non-contract purchase orders.",
+      "headline_metric": "23-to-0 cliff in 7-digit non-contract POs below $75,000 (23 in $70K–$75K, 18 in $74K–$75K totaling $1,347,736.58 vs. 0 in $75,000.01–$80K); 5.5-to-1 cliff below $25,000 (66 in $20K–$25K, 48 in $24K–$25K totaling $1,197,943.86 vs. 12 in $25,000.01–$30K); $1,424,211.54 across 33 near-ceiling POs to 7 repeat vendors.",
+      "amount_low_usd": 1424211.54,
+      "amount_high_usd": 2545680.44,
+      "amount_basis": "Low bound = sum of 7-digit non-contract POs in $24,000–$25,000 or $74,000–$75,000 issued to the 7 profiled repeat vendors; High bound = total of all 7-digit non-contract POs citywide in the $24,000–$25,000 ($1.19M) and $74,000–$75,000 ($1.35M) cliff bands (FY 2023–FY 2027). Does not assert criminal fraud; documents statistically extreme clustering $1–$100 below statutory bidding and Council-approval ceilings warranting procurement audit.",
+      "cliff_statistics_7digit_noncontract_pos": {
+        "total_dataset_rows": 1393,
+        "total_7digit_pos": 1302,
+        "total_5digit_formal_contracts": 91,
+        "max_record_amount_usd": 10967740.0,
+        "threshold_75000_charter_1002d": {
+          "pos_70000_to_75000": 23,
+          "pos_74000_to_75000": 18,
+          "pos_74000_to_75000_total_usd": 1347736.58,
+          "pos_75000_01_to_80000": 0,
+          "cliff_ratio_7digit_pos": "23-to-0 (infinite)",
+          "all_records_70000_to_75000_vs_75000_01_to_80000": "29-to-0"
+        },
+        "threshold_25000_pmc_408_living_wage": {
+          "pos_20000_to_25000": 66,
+          "pos_24000_to_25000": 48,
+          "pos_24000_to_25000_total_usd": 1197943.86,
+          "pos_25000_01_to_30000": 12,
+          "cliff_ratio_20k_25k_vs_25k_30k": 5.5
+        }
+      },
+      "repeat_vendors_subthreshold_pos": [
+        {
+          "vendor_name": "SUPPLYMATES LLC",
+          "sub_threshold_po_count": 10,
+          "sub_threshold_po_total_usd": 399990.08,
+          "departments": [
+            "EMERGENCY OPERATIONS CENTER",
+            "FIRE",
+            "HUMAN RESOURCES",
+            "LIBRARY",
+            "POWER & WATER",
+            "PUBLIC WORKS"
+          ],
+          "purchase_orders": [
+            {
+              "po_number": "1240125",
+              "date": "2023-07-01",
+              "fiscal_year": 2024,
+              "amount_usd": 24999.0,
+              "department": "HUMAN RESOURCES",
+              "status": "CLOSED",
+              "description": "Office Supplies, General"
+            },
+            {
+              "po_number": "1240159",
+              "date": "2023-07-01",
+              "fiscal_year": 2024,
+              "amount_usd": 24999.0,
+              "department": "LIBRARY",
+              "status": "CLOSED",
+              "description": "Office Supplies, General"
+            },
+            {
+              "po_number": "1240052",
+              "date": "2023-07-01",
+              "fiscal_year": 2024,
+              "amount_usd": 24999.0,
+              "department": "PUBLIC WORKS",
+              "status": "CLOSED",
+              "description": "PW Street Maintenance - Office Supplies"
+            },
+            {
+              "po_number": "1240077",
+              "date": "2023-07-01",
+              "fiscal_year": 2024,
+              "amount_usd": 24999.0,
+              "department": "POWER & WATER",
+              "status": "CLOSED",
+              "description": "Office Supplies for PWP through 6/30/2024"
+            },
+            {
+              "po_number": "1240449",
+              "date": "2023-07-20",
+              "fiscal_year": 2024,
+              "amount_usd": 24999.0,
+              "department": "FIRE",
+              "status": "CLOSED",
+              "description": "Various office supplies for Fire"
+            },
+            {
+              "po_number": "1240785",
+              "date": "2023-08-20",
+              "fiscal_year": 2024,
+              "amount_usd": 74999.0,
+              "department": "EMERGENCY OPERATIONS CENTER",
+              "status": "CLOSED",
+              "description": "EOC STORM REQUEST: BLANKETS & WATER"
+            },
+            {
+              "po_number": "1250394",
+              "date": "2024-07-22",
+              "fiscal_year": 2025,
+              "amount_usd": 24999.0,
+              "department": "PUBLIC WORKS",
+              "status": "CLOSED",
+              "description": "BLANKET OFFICE SUPPLIES"
+            },
+            {
+              "po_number": "1250592",
+              "date": "2024-08-06",
+              "fiscal_year": 2025,
+              "amount_usd": 24999.08,
+              "department": "FIRE",
+              "status": "CLOSED",
+              "description": "Various office supplies for Fire"
+            },
+            {
+              "po_number": "1260102",
+              "date": "2025-07-01",
+              "fiscal_year": 2026,
+              "amount_usd": 74999.0,
+              "department": "FIRE",
+              "status": "PRINTED",
+              "description": "Office Supplies for Fire Admin and Stations"
+            },
+            {
+              "po_number": "1270042",
+              "date": "2026-07-01",
+              "fiscal_year": 2027,
+              "amount_usd": 74999.0,
+              "department": "FIRE",
+              "status": "PRINTED",
+              "description": "Office Supplies for Fire Dept"
+            }
+          ]
+        },
+        {
+          "vendor_name": "ROBERT MEYERS STUDIO",
+          "sub_threshold_po_count": 6,
+          "sub_threshold_po_total_usd": 149994.0,
+          "departments": [
+            "FINANCE"
+          ],
+          "purchase_orders": [
+            {
+              "po_number": "1231726",
+              "date": "2023-02-08",
+              "fiscal_year": 2023,
+              "amount_usd": 24999.0,
+              "department": "FINANCE",
+              "status": "CLOSED",
+              "description": "Oversized Printing"
+            },
+            {
+              "po_number": "1232070",
+              "date": "2023-05-31",
+              "fiscal_year": 2023,
+              "amount_usd": 24999.0,
+              "department": "FINANCE",
+              "status": "CLOSED",
+              "description": "Oversized Printing"
+            },
+            {
+              "po_number": "1240475",
+              "date": "2023-07-24",
+              "fiscal_year": 2024,
+              "amount_usd": 24999.0,
+              "department": "FINANCE",
+              "status": "CLOSED",
+              "description": "Oversized Printing"
+            },
+            {
+              "po_number": "1241544",
+              "date": "2024-01-17",
+              "fiscal_year": 2024,
+              "amount_usd": 24999.0,
+              "department": "FINANCE",
+              "status": "CLOSED",
+              "description": "Oversized Printing"
+            },
+            {
+              "po_number": "1241811",
+              "date": "2024-04-09",
+              "fiscal_year": 2024,
+              "amount_usd": 24999.0,
+              "department": "FINANCE",
+              "status": "CLOSED",
+              "description": "Oversized Printing"
+            },
+            {
+              "po_number": "1250080",
+              "date": "2024-07-01",
+              "fiscal_year": 2025,
+              "amount_usd": 24999.0,
+              "department": "FINANCE",
+              "status": "CLOSED",
+              "description": "Oversized Printing"
+            }
+          ]
+        },
+        {
+          "vendor_name": "PRIME ELECTRIC WHOLESALE CORP",
+          "sub_threshold_po_count": 5,
+          "sub_threshold_po_total_usd": 124647.46,
+          "departments": [
+            "PUBLIC WORKS"
+          ],
+          "purchase_orders": [
+            {
+              "po_number": "1240503",
+              "date": "2023-07-26",
+              "fiscal_year": 2024,
+              "amount_usd": 24999.0,
+              "department": "PUBLIC WORKS",
+              "status": "CLOSED",
+              "description": "BLANKET: ELECTRICAL MATERIALS/SUPPLIES"
+            },
+            {
+              "po_number": "1241357",
+              "date": "2023-11-09",
+              "fiscal_year": 2024,
+              "amount_usd": 24651.46,
+              "department": "PUBLIC WORKS",
+              "status": "CLOSED",
+              "description": "CONFLICT MONITORS"
+            },
+            {
+              "po_number": "1241645",
+              "date": "2024-03-01",
+              "fiscal_year": 2024,
+              "amount_usd": 24999.0,
+              "department": "PUBLIC WORKS",
+              "status": "CLOSED",
+              "description": "BLANKET PO FOR ELECTRICAL MATERIALS"
+            },
+            {
+              "po_number": "1250139",
+              "date": "2024-07-01",
+              "fiscal_year": 2025,
+              "amount_usd": 24999.0,
+              "department": "PUBLIC WORKS",
+              "status": "CLOSED",
+              "description": "BLANKET: ELECTRICAL MATERIALS/SUPPLIES"
+            },
+            {
+              "po_number": "1250409",
+              "date": "2024-07-23",
+              "fiscal_year": 2025,
+              "amount_usd": 24999.0,
+              "department": "PUBLIC WORKS",
+              "status": "CLOSED",
+              "description": "ELECTRICAL MATERIALS"
+            }
+          ]
+        },
+        {
+          "vendor_name": "NATIONAL DAY LABORER ORGANIZING NETWORK",
+          "sub_threshold_po_count": 4,
+          "sub_threshold_po_total_usd": 299600.0,
+          "departments": [
+            "HOUSING"
+          ],
+          "purchase_orders": [
+            {
+              "po_number": "1241643",
+              "date": "2024-02-15",
+              "fiscal_year": 2024,
+              "amount_usd": 74900.0,
+              "department": "HOUSING",
+              "status": "CLOSED",
+              "description": "ADMINISTRATIVE FEE FOR SERVICES AT THE PASADENA JO"
+            },
+            {
+              "po_number": "1251893",
+              "date": "2025-04-11",
+              "fiscal_year": 2025,
+              "amount_usd": 74900.0,
+              "department": "HOUSING",
+              "status": "CLOSED",
+              "description": "ADMINISTRATIVE FEE FOR SERVICES AT THE PASADENA JO"
+            },
+            {
+              "po_number": "1260423",
+              "date": "2025-07-23",
+              "fiscal_year": 2026,
+              "amount_usd": 74900.0,
+              "department": "HOUSING",
+              "status": "CLOSED",
+              "description": "ADMINISTRATIVE FEE FOR SERVICES AT THE PASADENA JO"
+            },
+            {
+              "po_number": "1270616",
+              "date": "2026-08-04",
+              "fiscal_year": 2027,
+              "amount_usd": 74900.0,
+              "department": "HOUSING",
+              "status": "PRINTED",
+              "description": "ADMINISTRATIVE FEES"
+            }
+          ]
+        },
+        {
+          "vendor_name": "SPEAKEASY JIU JITSU",
+          "sub_threshold_po_count": 3,
+          "sub_threshold_po_total_usd": 224997.0,
+          "departments": [
+            "POLICE"
+          ],
+          "purchase_orders": [
+            {
+              "po_number": "1251821",
+              "date": "2025-03-19",
+              "fiscal_year": 2025,
+              "amount_usd": 74999.0,
+              "department": "POLICE",
+              "status": "CLOSED",
+              "description": "Rental of classroom/facility"
+            },
+            {
+              "po_number": "1260735",
+              "date": "2025-08-15",
+              "fiscal_year": 2026,
+              "amount_usd": 74999.0,
+              "department": "POLICE",
+              "status": "PRINTED",
+              "description": "Rental of classroom/facility"
+            },
+            {
+              "po_number": "1270589",
+              "date": "2026-08-03",
+              "fiscal_year": 2027,
+              "amount_usd": 74999.0,
+              "department": "POLICE",
+              "status": "PRINTED",
+              "description": "Rental of Classroom/Facility"
+            }
+          ]
+        },
+        {
+          "vendor_name": "ALLEGRA CONSULTING INC",
+          "sub_threshold_po_count": 2,
+          "sub_threshold_po_total_usd": 149998.0,
+          "departments": [
+            "FINANCE",
+            "RENT STABILIZATION DEPARTMENT"
+          ],
+          "purchase_orders": [
+            {
+              "po_number": "1240110",
+              "date": "2023-07-01",
+              "fiscal_year": 2024,
+              "amount_usd": 74999.0,
+              "department": "FINANCE",
+              "status": "CLOSED",
+              "description": "'Personnel, Temp (Employment)-Rental Housing Board"
+            },
+            {
+              "po_number": "1241876",
+              "date": "2024-05-01",
+              "fiscal_year": 2024,
+              "amount_usd": 74999.0,
+              "department": "RENT STABILIZATION DEPARTMENT",
+              "status": "CLOSED",
+              "description": "Marketing, Design and Communication Services"
+            }
+          ]
+        },
+        {
+          "vendor_name": "V & S PASADENA INC",
+          "sub_threshold_po_count": 3,
+          "sub_threshold_po_total_usd": 74985.0,
+          "departments": [
+            "PUBLIC WORKS"
+          ],
+          "purchase_orders": [
+            {
+              "po_number": "1232033",
+              "date": "2023-05-15",
+              "fiscal_year": 2023,
+              "amount_usd": 24995.0,
+              "department": "PUBLIC WORKS",
+              "status": "CLOSED",
+              "description": "AUTOMATIC TRANSMISSION REPAIR"
+            },
+            {
+              "po_number": "1241146",
+              "date": "2023-09-29",
+              "fiscal_year": 2024,
+              "amount_usd": 24995.0,
+              "department": "PUBLIC WORKS",
+              "status": "CLOSED",
+              "description": "OFFSITE LIGHT/MED VEHICLE TRANSMISSION SERVICE"
+            },
+            {
+              "po_number": "1250913",
+              "date": "2024-09-05",
+              "fiscal_year": 2025,
+              "amount_usd": 24995.0,
+              "department": "PUBLIC WORKS",
+              "status": "CLOSED",
+              "description": "LIGHT/MEDIUM VEHICLE TRANSMISSION SERV/REPAIR"
+            }
+          ]
+        }
+      ],
+      "framing_and_caveats": "Clustering immediately below $25,000 and $75,000 is an objective statistical procurement red flag (including same-day $24,999 splits across departments on July 1, 2023 and six sequential $24,999 POs to Robert Meyers Studio prior to a $554,500 formal contract). Some individual POs may reflect annual fiscal-year renewals or departmental budget caps rather than unlawful bid-splitting; formal review of requisition dates, sole-source justifications, and Charter § 1002(F) exemptions is required.",
+      "novelty_verification": {
+        "google_queries_checked": [
+          "\"Pasadena\" \"24,999\" OR \"74,999\" OR \"74,900\" \"purchase order\" OR \"SupplyMates\" OR \"Robert Meyers Studio\" OR \"Speakeasy Jiu Jitsu\""
+        ],
+        "prior_press_found": false,
+        "notes": "Zero prior media reports, audits, or public analyses covering City of Pasadena's $24,999 and $74,999 non-contract PO cliffs or the repeat-vendor stacking clusters."
+      },
+      "provenance_urls": [
+        "https://data.cityofpasadena.net/",
+        "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Purchase_Orders_and_Contracts_(3_years)/FeatureServer/0",
+        "https://cifac.org/city-of-pasadena-charter-information/"
+      ]
+    },
+    {
+      "id": "w19-marin-county-sub50k-delegated-contract-stacking-2022-2024",
+      "rank": 2,
+      "category": "Delegated-Authority Contract Stacking",
+      "title": "Marin County Departments Stacked 26 Unique $40,000–$50,000 Delegated Contracts ($1,196,040; $1,786,320 Total Delegated) to Six Repeat Vendors Below the $50,000 Board of Supervisors Ceiling — Including Four $50,000 HR Contracts to Liebert Cassidy Whitmore in 3 Months and Three HHS Contracts to Wayfinder Family Services in a Single Month (2022–2024)",
+      "agency": "County of Marin (Human Resources, Health & Human Services, Department of Public Works, Parks)",
+      "region": "Marin County",
+      "timeframe": "2022–2024 (prior to May 2026 threshold increase)",
+      "statutory_threshold_context": "During 2022–2024, Marin County's delegated contracting authority permitted the County Administrator to execute professional services and vendor agreements up to $50,000 without individual Board of Supervisors vote, subject to quarterly public reporting (in May 2026, the Board raised department-head authority to $50,000 and executive-level delegated review to $200,000). Across 1,940 deduplicated contract numbers in the 2022–2024 Delegated Contracts dataset (rp6f-b7dy), 309 contracts (15.9%) were priced in $45,000–$50,000 — including 157 at exactly $50,000.00 — vs. only 1 above $50,000.",
+      "headline_metric": "26 unique $40K–$50K delegated contracts ($1,196,040) across 6 repeat vendors (out of $1,786,320 total delegated to those 6 vendors), including 4× $50,000 HR contracts to Liebert Cassidy Whitmore in Feb–Apr 2024 ($200,000, two in April 2024) and 3 contracts to Wayfinder Family Services in August 2022 ($140,000).",
+      "amount_low_usd": 1196040.0,
+      "amount_high_usd": 1786320.0,
+      "amount_basis": "Deduplicated strictly by unique contract_number (excluding duplicate quarterly reporting rows in rp6f-b7dy). Low bound = sum of the 26 unique $40,000–$50,000 delegated contracts issued to the 6 profiled repeat vendors (2022–2024); High bound = total of all 62 unique delegated contracts issued to those same 6 vendors across 2022–2024.",
+      "dataset_summary_2022_2024": {
+        "raw_rows_2022_2024": 3388,
+        "unique_contract_numbers_2022_2024": 1940,
+        "contracts_45000_to_50000": 309,
+        "contracts_exactly_50000": 157,
+        "contracts_above_50000": 1
+      },
+      "repeat_vendors_same_month_and_quarter_stacks": [
+        {
+          "vendor_name": "LIEBERT CASSIDY WHITMORE",
+          "stacked_40k_50k_contract_count": 4,
+          "stacked_40k_50k_total_usd": 200000.0,
+          "all_delegated_contracts_2022_2024_count": 4,
+          "all_delegated_contracts_2022_2024_total_usd": 200000.0,
+          "contracts": [
+            {
+              "contract_number": "32201064",
+              "month_and_year": "2024-02-01",
+              "amount_usd": 50000.0,
+              "department": "HUMAN RESOURCES",
+              "review_document_url": "https://pav.marincounty.org/Publicaccess/index.html?MyQueryID=196&OBKey__657_1=32201064"
+            },
+            {
+              "contract_number": "32401561",
+              "month_and_year": "2024-03-01",
+              "amount_usd": 50000.0,
+              "department": "HUMAN RESOURCES",
+              "review_document_url": ""
+            },
+            {
+              "contract_number": "32401591",
+              "month_and_year": "2024-04-01",
+              "amount_usd": 50000.0,
+              "department": "HUMAN RESOURCES",
+              "review_document_url": ""
+            },
+            {
+              "contract_number": "32401789",
+              "month_and_year": "2024-04-01",
+              "amount_usd": 50000.0,
+              "department": "HUMAN RESOURCES",
+              "review_document_url": "https://pav.marincounty.org/Publicaccess/index.html?MyQueryID=196&OBKey__657_1=32401789"
+            }
+          ]
+        },
+        {
+          "vendor_name": "WAYFINDER FAMILY SERVICES",
+          "stacked_40k_50k_contract_count": 4,
+          "stacked_40k_50k_total_usd": 180000.0,
+          "all_delegated_contracts_2022_2024_count": 6,
+          "all_delegated_contracts_2022_2024_total_usd": 220000.0,
+          "contracts": [
+            {
+              "contract_number": "32201273",
+              "month_and_year": "2022-03-01",
+              "amount_usd": 40000.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": ""
+            },
+            {
+              "contract_number": "32200051",
+              "month_and_year": "2022-08-01",
+              "amount_usd": 50000.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": "https://pav.marincounty.org/Publicaccess/index.html?MyQueryID=196&OBKey__657_1=32200051"
+            },
+            {
+              "contract_number": "32300071",
+              "month_and_year": "2022-08-01",
+              "amount_usd": 40000.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": ""
+            },
+            {
+              "contract_number": "32300106",
+              "month_and_year": "2022-08-01",
+              "amount_usd": 50000.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": ""
+            }
+          ]
+        },
+        {
+          "vendor_name": "WEST MARIN SENIOR SERVICES",
+          "stacked_40k_50k_contract_count": 5,
+          "stacked_40k_50k_total_usd": 219840.0,
+          "all_delegated_contracts_2022_2024_count": 17,
+          "all_delegated_contracts_2022_2024_total_usd": 434832.0,
+          "contracts": [
+            {
+              "contract_number": "32200133",
+              "month_and_year": "2022-08-01",
+              "amount_usd": 44000.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": "https://pav.marincounty.org/Publicaccess/index.html?MyQueryID=196&OBKey__657_1=32200133"
+            },
+            {
+              "contract_number": "32300130",
+              "month_and_year": "2023-05-01",
+              "amount_usd": 50000.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": "https://pav.marincounty.org/Publicaccess/index.html?MyQueryID=196&OBKey__657_1=32300130"
+            },
+            {
+              "contract_number": "32300136",
+              "month_and_year": "2023-05-01",
+              "amount_usd": 40920.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": "https://pav.marincounty.org/Publicaccess/index.html?MyQueryID=196&OBKey__657_1=32300136"
+            },
+            {
+              "contract_number": "32400047",
+              "month_and_year": "2023-07-01",
+              "amount_usd": 40920.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": "https://pav.marincounty.org/Publicaccess/index.html?MyQueryID=196&OBKey__657_1=32400047"
+            },
+            {
+              "contract_number": "32400042",
+              "month_and_year": "2023-08-01",
+              "amount_usd": 44000.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": "https://pav.marincounty.org/Publicaccess/index.html?MyQueryID=196&OBKey__657_1=32400042"
+            }
+          ]
+        },
+        {
+          "vendor_name": "GOLDEN GATE PHARMACY SERVICES",
+          "stacked_40k_50k_contract_count": 5,
+          "stacked_40k_50k_total_usd": 218000.0,
+          "all_delegated_contracts_2022_2024_count": 7,
+          "all_delegated_contracts_2022_2024_total_usd": 268000.0,
+          "contracts": [
+            {
+              "contract_number": "32300086",
+              "month_and_year": "2022-07-01",
+              "amount_usd": 44500.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": ""
+            },
+            {
+              "contract_number": "32200482",
+              "month_and_year": "2022-08-01",
+              "amount_usd": 44500.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": ""
+            },
+            {
+              "contract_number": "32400451",
+              "month_and_year": "2023-09-01",
+              "amount_usd": 44500.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": ""
+            },
+            {
+              "contract_number": "32500209",
+              "month_and_year": "2024-08-01",
+              "amount_usd": 44500.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": ""
+            },
+            {
+              "contract_number": "32500480",
+              "month_and_year": "2024-08-01",
+              "amount_usd": 40000.0,
+              "department": "HEALTH AND HUMAN SERVICES",
+              "review_document_url": "https://pav.marincounty.org/Publicaccess/index.html?MyQueryID=196&OBKey__657_1=32500480"
+            }
+          ]
+        },
+        {
+          "vendor_name": "MILLER PACIFIC ENGINEERING GROUP",
+          "stacked_40k_50k_contract_count": 4,
+          "stacked_40k_50k_total_usd": 192700.0,
+          "all_delegated_contracts_2022_2024_count": 16,
+          "all_delegated_contracts_2022_2024_total_usd": 438238.0,
+          "contracts": [
+            {
+              "contract_number": "32301561",
+              "month_and_year": "2023-03-01",
+              "amount_usd": 50000.0,
+              "department": "DEPARTMENT OF PUBLIC WORKS",
+              "review_document_url": ""
+            },
+            {
+              "contract_number": "32301593",
+              "month_and_year": "2023-04-01",
+              "amount_usd": 50000.0,
+              "department": "DEPARTMENT OF PUBLIC WORKS",
+              "review_document_url": ""
+            },
+            {
+              "contract_number": "32401560",
+              "month_and_year": "2024-03-01",
+              "amount_usd": 50000.0,
+              "department": "DEPARTMENT OF PUBLIC WORKS",
+              "review_document_url": ""
+            },
+            {
+              "contract_number": "32101444",
+              "month_and_year": "2024-11-01",
+              "amount_usd": 42700.0,
+              "department": "MARIN COUNTY PARKS",
+              "review_document_url": "https://pav.marincounty.org/Publicaccess/index.html?MyQueryID=196&OBKey__657_1=32101444"
+            }
+          ]
+        },
+        {
+          "vendor_name": "450 ARCHITECTS INC",
+          "stacked_40k_50k_contract_count": 4,
+          "stacked_40k_50k_total_usd": 185500.0,
+          "all_delegated_contracts_2022_2024_count": 5,
+          "all_delegated_contracts_2022_2024_total_usd": 225250.0,
+          "contracts": [
+            {
+              "contract_number": "32201477",
+              "month_and_year": "2022-04-01",
+              "amount_usd": 45000.0,
+              "department": "DEPARTMENT OF PUBLIC WORKS",
+              "review_document_url": "https://pav.marincounty.org/Publicaccess/index.html?MyQueryID=196&OBKey__657_1=32201477"
+            },
+            {
+              "contract_number": "32301409",
+              "month_and_year": "2023-04-01",
+              "amount_usd": 48500.0,
+              "department": "DEPARTMENT OF PUBLIC WORKS",
+              "review_document_url": ""
+            },
+            {
+              "contract_number": "32301773",
+              "month_and_year": "2023-05-01",
+              "amount_usd": 45000.0,
+              "department": "DEPARTMENT OF PUBLIC WORKS",
+              "review_document_url": "https://pav.marincounty.org/Publicaccess/index.html?MyQueryID=196&OBKey__657_1=32301773"
+            },
+            {
+              "contract_number": "32400863",
+              "month_and_year": "2023-10-01",
+              "amount_usd": 47000.0,
+              "department": "DEPARTMENT OF PUBLIC WORKS",
+              "review_document_url": ""
+            }
+          ]
+        }
+      ],
+      "framing_and_caveats": "Delegated contracts up to $50,000 are individually lawful when covering genuinely distinct scopes of work or separate fiscal-year renewals; however, issuing four separate $50,000 Human Resources contracts to the same law firm (Liebert Cassidy Whitmore) within 90 days — including two in April 2024 — or three HHS contracts ($50K, $50K, $40K) to Wayfinder Family Services in a single month (August 2022) warrants Board of Supervisors review of anti-splitting controls, especially now that Marin raised its executive delegated threshold to $200,000 in May 2026.",
+      "novelty_verification": {
+        "google_queries_checked": [
+          "\"Marin County\" \"delegated contracts\" \"50,000\" \"Liebert Cassidy\" OR \"splitting\" OR \"audit\""
+        ],
+        "prior_press_found": false,
+        "notes": "Zero prior press or audit coverage of same-month/same-quarter $50,000 delegated contract stacking in Marin County's rp6f-b7dy registry."
+      },
+      "provenance_urls": [
+        "https://data.marincounty.gov/resource/rp6f-b7dy.json",
+        "https://data.marincounty.gov/d/rp6f-b7dy",
+        "https://citizenportal.ai/articles/12915778/california/marin-county/marin-county-raises-department-purchasing-authority-to-50000"
+      ]
+    },
+    {
+      "id": "w19-riverside-raincross-boxing-oag-delinquent-probation-928k",
+      "rank": 3,
+      "category": "County Payments to CA OAG 'May Not Operate or Solicit' Delinquent Nonprofit",
+      "entity_name": "Raincross Boxing Academy",
+      "ein": "47-1301237",
+      "ca_oag_ct_number": "CT0211146",
+      "riverside_vendor_ids": [
+        "0000201277",
+        "201277"
+      ],
+      "city_state_zip": "RIVERSIDE, CA 92517-3353",
+      "agency": "County of Riverside (Probation)",
+      "region": "Riverside County (Inland Empire)",
+      "timeframe": "FY 2022–FY 2027 (2021-07-09 to 2026-11-23)",
+      "amount_low_usd": 927586.58,
+      "amount_high_usd": 927586.58,
+      "amount_basis": "Low bound = exact Riverside County payments disbursed on or after the CA OAG Delinquency Issuance Date (2014-09-17) within FY22–FY27 ($927,586.58 across 120 transactions); High bound = total FY22–FY27 Riverside County checkbook disbursements ($927,586.58 across 120 transactions; all-years checkbook total = $1,035,637.14 across 153 transactions).",
+      "ca_oag_registry_record": {
+        "entity_name": "RAINCROSS BOXING ACADEMY",
+        "registration_number": "CT0211146",
+        "fein": "47-1301237",
+        "sos_entity_number": "3685611",
+        "entity_status": "Listed",
+        "registration_status": "Delinquent",
+        "current_issuance_date": "9/17/2014",
+        "city": "RIVERSIDE",
+        "state": "CA",
+        "zip_code": "92517",
+        "regulatory_authority": "Cal. Code Regs., tit. 11, § 312 (Delinquent status prohibits operating or soliciting charitable assets in California until filings/fees are cured; administrative delinquency does not by itself establish criminal fraud)."
+      },
+      "irs_eo_bmf_record": {
+        "ein": "47-1301237",
+        "name": "RAINCROSS BOXING ACADEMY",
+        "city": "RIVERSIDE",
+        "zip": "92517-3353",
+        "subsection": "03",
+        "status": "01",
+        "ruling_yyyymm": "201507",
+        "latest_tax_period_yyyymm": "202506",
+        "reported_revenue_usd": 204814,
+        "reported_assets_usd": 217886,
+        "irs_auto_revoked": false
+      },
+      "payment_summary_fy22_fy27": {
+        "total_usd": 927586.58,
+        "transaction_count": 120,
+        "post_delinquency_usd": 927586.58,
+        "post_delinquency_tx_count": 120,
+        "all_years_total_usd": 1035637.14,
+        "all_years_tx_count": 153,
+        "first_payment_date_fy22_plus": "2021-07-09",
+        "latest_payment_date": "2026-11-23",
+        "by_fiscal_year": {
+          "FY2022": {
+            "tx_count": 9,
+            "total_usd": 69554.44
+          },
+          "FY2023": {
+            "tx_count": 23,
+            "total_usd": 142190.75
+          },
+          "FY2024": {
+            "tx_count": 42,
+            "total_usd": 231056.95
+          },
+          "FY2025": {
+            "tx_count": 30,
+            "total_usd": 213173.41
+          },
+          "FY2026": {
+            "tx_count": 12,
+            "total_usd": 199648.03
+          },
+          "FY2027": {
+            "tx_count": 4,
+            "total_usd": 71963.0
+          }
+        },
+        "by_department": {
+          "Probation": {
+            "tx_count": 120,
+            "total_usd": 927586.58
+          }
+        }
+      },
+      "sample_largest_transactions": [
+        {
+          "date": "2025-11-13",
+          "fiscal_year": 2026,
+          "amount_usd": 20592.16,
+          "payment_id": "",
+          "invoice_id": "004",
+          "department": "Probation",
+          "account": "Client Services",
+          "description": ""
+        },
+        {
+          "date": "2026-10-19",
+          "fiscal_year": 2027,
+          "amount_usd": 20303.0,
+          "payment_id": "",
+          "invoice_id": "16",
+          "department": "Probation",
+          "account": "Client Services",
+          "description": ""
+        },
+        {
+          "date": "2025-11-13",
+          "fiscal_year": 2026,
+          "amount_usd": 17874.0,
+          "payment_id": "",
+          "invoice_id": "003",
+          "department": "Probation",
+          "account": "Client Services",
+          "description": ""
+        },
+        {
+          "date": "2025-12-19",
+          "fiscal_year": 2026,
+          "amount_usd": 17476.0,
+          "payment_id": "",
+          "invoice_id": "005",
+          "department": "Probation",
+          "account": "Client Services",
+          "description": ""
+        },
+        {
+          "date": "2026-05-11",
+          "fiscal_year": 2026,
+          "amount_usd": 17390.33,
+          "payment_id": "",
+          "invoice_id": "11",
+          "department": "Probation",
+          "account": "Client Services",
+          "description": ""
+        }
+      ],
+      "additional_forensic_context": "Raincross Boxing Academy (PO Box 52353, Riverside, CA 92517 — exact ZIP match to both CA OAG CT0211146 and IRS EO BMF 47-1301237) was founded by local law enforcement and probation personnel and is funded by Riverside County Probation Department Juvenile Justice Crime Prevention Act (JJCPA) contracts. Despite being listed 'Delinquent — May Not Operate or Solicit' by the CA OAG since September 17, 2014 (over 12 years), Riverside County Probation disbursed $927,586.58 across 120 transactions in FY 2022–FY 2027 (latest payment Nov. 23, 2026). Notably, IRS EO BMF (Tax Period 202506) records total annual revenue of $204,814 — closely tracking or slightly trailing its single-year FY2025 Riverside County Probation disbursements ($213,173.41 net).",
+      "framing_and_caveats": "CA OAG 'Delinquent — May Not Operate or Solicit' status under Cal. Code Regs., tit. 11, § 312 reflects an unresolved state charitable registration/reporting deficiency (e.g., overdue Form RRF-1 or IRS Form 990) and does NOT by itself establish theft, embezzlement, or criminal fraud. The entity retains active federal 501(c)(3) status in IRS EO BMF. The governance finding is that County of Riverside departments disbursed hundreds of thousands of taxpayer dollars without verifying active California Attorney General Registry standing.",
+      "novelty_verification": {
+        "google_queries_checked": [
+          "\"Raincross Boxing Academy\" \"Riverside County\" OR \"delinquent\" OR \"CT0211146\" OR \"Probation\""
+        ],
+        "prior_press_found": false,
+        "notes": "Zero prior media reports, audits, or public scrutiny connecting Riverside County checkbook disbursements to Raincross Boxing Academy's CA OAG 'CT0211146' Delinquent status."
+      },
+      "provenance_urls": [
+        "https://data.countyofriverside.us/Administrative-and-Fiscal-Services/Check-Book/swwh-4ka9",
+        "https://data.countyofriverside.us/resource/swwh-4ka9.json?vendor_name=Raincross%20Boxing%20Academy",
+        "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+        "https://projects.propublica.org/nonprofits/organizations/471301237",
+        "https://raincrossboxingacademy.org/"
+      ],
+      "title": "Riverside County Probation Paid $927,586.58 Across 120 Transactions (FY 2022–FY 2027) to Raincross Boxing Academy While Listed 'Delinquent — May Not Operate or Solicit' by the CA Attorney General for Over 12 Years (CT0211146, Since Sept. 2014)",
+      "headline_metric": "$927,586.58 (120 Probation transactions, 100% post-delinquency, latest 2026-11-23) while CA OAG Delinquent since 9/17/2014 (CT0211146; EIN 47-1301237)."
+    },
+    {
+      "id": "w19-riverside-open-arms-housing-oag-delinquent-bh-639k",
+      "rank": 4,
+      "category": "County Payments to CA OAG 'May Not Operate or Solicit' Delinquent Nonprofit",
+      "entity_name": "Open Arms Housing",
+      "ein": "93-1607479",
+      "ca_oag_ct_number": "CT0288740",
+      "riverside_vendor_ids": [
+        "0000260545",
+        "260545"
+      ],
+      "city_state_zip": "SN BERNRDNO, CA 92408-4201",
+      "agency": "County of Riverside (Behavioral Health, Mental Health)",
+      "region": "Riverside County (Inland Empire)",
+      "timeframe": "FY 2024–FY 2027 (2023-12-14 to 2026-11-18)",
+      "amount_low_usd": 638665.0,
+      "amount_high_usd": 638665.0,
+      "amount_basis": "Low bound = exact Riverside County payments disbursed on or after the CA OAG Delinquency Issuance Date (2023-09-27) within FY22–FY27 ($638,665.00 across 63 transactions); High bound = total FY22–FY27 Riverside County checkbook disbursements ($638,665.00 across 63 transactions; all-years checkbook total = $638,665.00 across 63 transactions).",
+      "ca_oag_registry_record": {
+        "entity_name": "OPEN ARMS HOUSING",
+        "registration_number": "CT0288740",
+        "fein": "93-1607479",
+        "sos_entity_number": "5713488",
+        "entity_status": "Listed",
+        "registration_status": "Delinquent",
+        "current_issuance_date": "9/27/2023",
+        "city": "SAN BERNARDINO",
+        "state": "CA",
+        "zip_code": "92408",
+        "regulatory_authority": "Cal. Code Regs., tit. 11, § 312 (Delinquent status prohibits operating or soliciting charitable assets in California until filings/fees are cured; administrative delinquency does not by itself establish criminal fraud)."
+      },
+      "irs_eo_bmf_record": {
+        "ein": "93-1607479",
+        "name": "OPEN ARMS HOUSING",
+        "city": "SN BERNRDNO",
+        "zip": "92408-4201",
+        "subsection": "03",
+        "status": "01",
+        "ruling_yyyymm": "202306",
+        "latest_tax_period_yyyymm": "202512",
+        "reported_revenue_usd": 237535,
+        "reported_assets_usd": 37381,
+        "irs_auto_revoked": false
+      },
+      "payment_summary_fy22_fy27": {
+        "total_usd": 638665.0,
+        "transaction_count": 63,
+        "post_delinquency_usd": 638665.0,
+        "post_delinquency_tx_count": 63,
+        "all_years_total_usd": 638665.0,
+        "all_years_tx_count": 63,
+        "first_payment_date_fy22_plus": "2023-12-14",
+        "latest_payment_date": "2026-11-18",
+        "by_fiscal_year": {
+          "FY2024": {
+            "tx_count": 7,
+            "total_usd": 107985.0
+          },
+          "FY2025": {
+            "tx_count": 22,
+            "total_usd": 197320.0
+          },
+          "FY2026": {
+            "tx_count": 22,
+            "total_usd": 203235.0
+          },
+          "FY2027": {
+            "tx_count": 12,
+            "total_usd": 130125.0
+          }
+        },
+        "by_department": {
+          "Mental Health": {
+            "tx_count": 40,
+            "total_usd": 401440.0
+          },
+          "Behavioral Health": {
+            "tx_count": 23,
+            "total_usd": 237225.0
+          }
+        }
+      },
+      "sample_largest_transactions": [
+        {
+          "date": "2024-03-06",
+          "fiscal_year": 2024,
+          "amount_usd": 31920.0,
+          "payment_id": "",
+          "invoice_id": "IEHP-24-23798",
+          "department": "Mental Health",
+          "account": "Client-Housing Support",
+          "description": ""
+        },
+        {
+          "date": "2025-06-01",
+          "fiscal_year": 2025,
+          "amount_usd": 28620.0,
+          "payment_id": "",
+          "invoice_id": "IEHP-25-27490",
+          "department": "Mental Health",
+          "account": "Client-Housing Support",
+          "description": ""
+        },
+        {
+          "date": "2025-06-16",
+          "fiscal_year": 2025,
+          "amount_usd": 25200.0,
+          "payment_id": "",
+          "invoice_id": "IEHP-25-27621",
+          "department": "Mental Health",
+          "account": "Client-Housing Support",
+          "description": ""
+        },
+        {
+          "date": "2025-04-17",
+          "fiscal_year": 2025,
+          "amount_usd": 23820.0,
+          "payment_id": "",
+          "invoice_id": "IEHP-25-27157",
+          "department": "Mental Health",
+          "account": "Client-Housing Support",
+          "description": ""
+        },
+        {
+          "date": "2024-06-11",
+          "fiscal_year": 2024,
+          "amount_usd": 21840.0,
+          "payment_id": "",
+          "invoice_id": "IEHP-24-24169",
+          "department": "Mental Health",
+          "account": "Client-Housing Support",
+          "description": ""
+        }
+      ],
+      "additional_forensic_context": "Open Arms Housing (EIN 93-1607479, San Bernardino, CA 92408 — exact EIN, legal name, city, and ZIP match between CA OAG CT0288740 and IRS EO BMF) received IRS 501(c)(3) recognition in June 2023 and fell onto the CA OAG 'Delinquent — May Not Operate or Solicit' list three months later on September 27, 2023. Every single dollar of its $638,665.00 in Riverside County Mental Health / Behavioral Health ('Client-Housing Support') payments across 63 transactions (Dec. 14, 2023 – Nov. 18, 2026) was disbursed AFTER its CA OAG delinquency date. Furthermore, its ProPublica FY2024 Form 990-EZ reported only $106,452 total revenue ($69,099 program services + $37,349 contributions) and $17,494 assets, and its FY2025 IRS EO BMF record shows $237,535 revenue and $37,381 assets — substantially below its cumulative county inflows.",
+      "framing_and_caveats": "CA OAG 'Delinquent — May Not Operate or Solicit' status under Cal. Code Regs., tit. 11, § 312 reflects an unresolved state charitable registration/reporting deficiency (e.g., overdue Form RRF-1 or IRS Form 990) and does NOT by itself establish theft, embezzlement, or criminal fraud. The entity retains active federal 501(c)(3) status in IRS EO BMF. The governance finding is that County of Riverside departments disbursed hundreds of thousands of taxpayer dollars without verifying active California Attorney General Registry standing.",
+      "novelty_verification": {
+        "google_queries_checked": [
+          "\"Open Arms Housing\" \"Riverside County\" OR \"San Bernardino\" \"delinquent\" OR \"93-1607479\""
+        ],
+        "prior_press_found": false,
+        "notes": "Zero prior media reports, audits, or public scrutiny connecting Riverside County checkbook disbursements to Open Arms Housing's CA OAG 'CT0288740' Delinquent status."
+      },
+      "provenance_urls": [
+        "https://data.countyofriverside.us/Administrative-and-Fiscal-Services/Check-Book/swwh-4ka9",
+        "https://data.countyofriverside.us/resource/swwh-4ka9.json?vendor_name=Open%20Arms%20Housing",
+        "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+        "https://projects.propublica.org/nonprofits/organizations/931607479"
+      ],
+      "title": "Riverside County Behavioral Health Paid $638,665.00 Across 63 Transactions (Dec. 2023–Nov. 2026) to Open Arms Housing — 100% Disbursed AFTER Its Sept. 27, 2023 CA OAG 'May Not Operate or Solicit' Delinquency Date (CT0288740)",
+      "headline_metric": "$638,665.00 (63 Behavioral/Mental Health Client-Housing Support transactions, 100% post-delinquency, latest 2026-11-18) to a 2023-formed nonprofit delinquent on CA OAG since 9/27/2023 (CT0288740; EIN 93-1607479)."
+    },
+    {
+      "id": "w19-riverside-immanuel-sobriety-oag-delinquent-bankruptcy-494k",
+      "rank": 5,
+      "category": "County Payments to CA OAG 'May Not Operate or Solicit' Delinquent Nonprofit",
+      "entity_name": "Immanuel Sobriety Inc",
+      "ein": "26-3480204",
+      "ca_oag_ct_number": "CT0294411",
+      "riverside_vendor_ids": [
+        "0000090367",
+        "0000269887"
+      ],
+      "city_state_zip": "MORENO VALLEY, CA 92552-0271",
+      "agency": "County of Riverside (Behavioral Health, Dept Of Public Social Service, Housing, Homeless, Wrkfrce Sol)",
+      "region": "Riverside County (Inland Empire)",
+      "timeframe": "FY 2025–FY 2027 (2024-12-30 to 2026-10-26)",
+      "amount_low_usd": 494016.67,
+      "amount_high_usd": 494016.67,
+      "amount_basis": "Low bound = exact Riverside County payments disbursed on or after the CA OAG Delinquency Issuance Date (2024-09-03) within FY22–FY27 ($494,016.67 across 34 transactions); High bound = total FY22–FY27 Riverside County checkbook disbursements ($494,016.67 across 34 transactions; all-years checkbook total = $552,681.67 across 121 transactions).",
+      "ca_oag_registry_record": {
+        "entity_name": "IMMANUEL SOBRIETY INC.",
+        "registration_number": "CT0294411",
+        "fein": "26-3480204",
+        "sos_entity_number": "3067942",
+        "entity_status": "Listed",
+        "registration_status": "Delinquent",
+        "current_issuance_date": "9/3/2024",
+        "city": "MORENO VALLEY",
+        "state": "CA",
+        "zip_code": "92552",
+        "regulatory_authority": "Cal. Code Regs., tit. 11, § 312 (Delinquent status prohibits operating or soliciting charitable assets in California until filings/fees are cured; administrative delinquency does not by itself establish criminal fraud)."
+      },
+      "irs_eo_bmf_record": {
+        "ein": "26-3480204",
+        "name": "IMMANUEL SOBRIETY",
+        "city": "MORENO VALLEY",
+        "zip": "92552-0271",
+        "subsection": "03",
+        "status": "01",
+        "ruling_yyyymm": "201001",
+        "latest_tax_period_yyyymm": "202406",
+        "reported_revenue_usd": 3125866,
+        "reported_assets_usd": 539045,
+        "irs_auto_revoked": false
+      },
+      "payment_summary_fy22_fy27": {
+        "total_usd": 494016.67,
+        "transaction_count": 34,
+        "post_delinquency_usd": 494016.67,
+        "post_delinquency_tx_count": 34,
+        "all_years_total_usd": 552681.67,
+        "all_years_tx_count": 121,
+        "first_payment_date_fy22_plus": "2024-12-30",
+        "latest_payment_date": "2026-10-26",
+        "by_fiscal_year": {
+          "FY2025": {
+            "tx_count": 15,
+            "total_usd": 11164.91
+          },
+          "FY2026": {
+            "tx_count": 7,
+            "total_usd": 218234.0
+          },
+          "FY2027": {
+            "tx_count": 12,
+            "total_usd": 264617.76
+          }
+        },
+        "by_department": {
+          "Behavioral Health": {
+            "tx_count": 18,
+            "total_usd": 482351.76
+          },
+          "Dept Of Public Social Service": {
+            "tx_count": 13,
+            "total_usd": 8664.91
+          },
+          "Housing, Homeless, Wrkfrce Sol": {
+            "tx_count": 3,
+            "total_usd": 3000.0
+          }
+        }
+      },
+      "sample_largest_transactions": [
+        {
+          "date": "2026-04-21",
+          "fiscal_year": 2026,
+          "amount_usd": 81694.0,
+          "payment_id": "",
+          "invoice_id": "3",
+          "department": "Behavioral Health",
+          "account": "Private Care Provider",
+          "description": ""
+        },
+        {
+          "date": "2026-06-10",
+          "fiscal_year": 2026,
+          "amount_usd": 68944.0,
+          "payment_id": "",
+          "invoice_id": "5",
+          "department": "Behavioral Health",
+          "account": "Private Care Provider",
+          "description": ""
+        },
+        {
+          "date": "2026-07-15",
+          "fiscal_year": 2027,
+          "amount_usd": 50596.0,
+          "payment_id": "",
+          "invoice_id": "7",
+          "department": "Behavioral Health",
+          "account": "Private Care Provider",
+          "description": ""
+        },
+        {
+          "date": "2026-10-26",
+          "fiscal_year": 2027,
+          "amount_usd": 39514.92,
+          "payment_id": "",
+          "invoice_id": "14",
+          "department": "Behavioral Health",
+          "account": "Private Care Provider",
+          "description": ""
+        },
+        {
+          "date": "2026-09-02",
+          "fiscal_year": 2027,
+          "amount_usd": 39288.0,
+          "payment_id": "",
+          "invoice_id": "8",
+          "department": "Behavioral Health",
+          "account": "Private Care Provider",
+          "description": ""
+        }
+      ],
+      "additional_forensic_context": "Immanuel Sobriety Inc (dba Immanuel House, EIN 26-3480204, Moreno Valley, CA 92552 — exact EIN, legal name, city, and ZIP match between CA OAG CT0294411 and IRS EO BMF) operates residential substance-use treatment facilities in Riverside County and filed for federal bankruptcy in the U.S. Bankruptcy Court, Central District of California, Riverside Division (Case No. 6:23-bk-10806-WJ, 2023). On September 3, 2024, it was listed 'Delinquent — May Not Operate or Solicit' on the CA OAG Registry (CT0294411). Despite both the federal bankruptcy history and active CA OAG delinquency prohibition, Riverside County Behavioral Health, DPSS, and Housing/Workforce Solutions disbursed $494,016.67 across 34 transactions between Dec. 30, 2024 and Oct. 26, 2026 — 100% AFTER its CA OAG delinquency date — ramping sharply in FY2026 ($218,234.00) and FY2027 ($264,617.76 in just four months). The organization also ran a public GoFundMe solicitation launched Nov. 7, 2024 while listed Delinquent.",
+      "framing_and_caveats": "CA OAG 'Delinquent — May Not Operate or Solicit' status under Cal. Code Regs., tit. 11, § 312 reflects an unresolved state charitable registration/reporting deficiency (e.g., overdue Form RRF-1 or IRS Form 990) and does NOT by itself establish theft, embezzlement, or criminal fraud. The entity retains active federal 501(c)(3) status in IRS EO BMF. The governance finding is that County of Riverside departments disbursed hundreds of thousands of taxpayer dollars without verifying active California Attorney General Registry standing.",
+      "novelty_verification": {
+        "google_queries_checked": [
+          "\"Immanuel Sobriety\" \"Riverside County\" OR \"delinquent\" OR \"CT0294411\" OR \"26-3480204\""
+        ],
+        "prior_press_found": false,
+        "notes": "Zero prior media reports, audits, or public scrutiny connecting Riverside County checkbook disbursements to Immanuel Sobriety Inc's CA OAG 'CT0294411' Delinquent status."
+      },
+      "provenance_urls": [
+        "https://data.countyofriverside.us/Administrative-and-Fiscal-Services/Check-Book/swwh-4ka9",
+        "https://data.countyofriverside.us/resource/swwh-4ka9.json?vendor_name=Immanuel%20Sobriety%20Inc",
+        "https://oag.ca.gov/sites/all/files/agweb/pdfs/charities/reports/charities-may-not-operate.csv",
+        "https://projects.propublica.org/nonprofits/organizations/263480204",
+        "https://www.bkalerts.com/recent-bankruptcy-cases/california-central-bankruptcy-court/6:23-bk-10806/bankruptcy-case-immanuel-sobriety-inc"
+      ],
+      "title": "Riverside County Paid $494,016.67 Across 34 Transactions (Dec. 2024–Oct. 2026) to Immanuel Sobriety Inc — 100% Disbursed AFTER Its Sept. 3, 2024 CA OAG 'May Not Operate or Solicit' Delinquency Date (CT0294411) and 2023 Federal Bankruptcy",
+      "headline_metric": "$494,016.67 (34 transactions, 100% post-delinquency, ramping to $264.6K in early FY2027 through 2026-10-26) to a Moreno Valley residential rehab operator with active CA OAG Delinquency (CT0294411, 9/3/2024) and 2023 bankruptcy (6:23-bk-10806-WJ)."
+    }
+  ]
+}

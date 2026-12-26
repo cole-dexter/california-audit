@@ -21,12 +21,12 @@ LASTMOD = "2026-12-26"
 
 ROUTES = [
     ("/", "1.0", "weekly", "Overview — Front-Page Broadsheet, 6 Non-Overlapping Benchmarks & Evidentiary Taxonomy"),
-    ("/forensics", "0.95", "weekly", "Original Forensic Discoveries Lab — 102 Discoveries & 78 Statement Cross-Checks Across 16 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks, Wave 15 Six-Track Audit, Wave 16 Original Breakthroughs, Wave 17 Deep Breakthroughs & Wave 18 Breakthroughs)"),
+    ("/forensics", "0.95", "weekly", "Original Forensic Discoveries Lab — 106 Discoveries & 78 Statement Cross-Checks Across 17 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks, Wave 15 Six-Track Audit, Wave 16 Original Breakthroughs, Wave 17 Deep Breakthroughs, Wave 18 Breakthroughs & Wave 19 Breakthroughs)"),
     ("/money", "0.9", "weekly", "Money & Budget — 4-View Interactive Sankey Flow Explorer & FY 2019–27 Macro Budget Scale"),
-    ("/cases", "0.95", "weekly", "Cases & Ledger — 318 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
-    ("/regions", "0.9", "weekly", "Regions & Timeline — 8-Region Interactive California Audit Map & 285-Milestone Chronology (1999–2026)"),
-    ("/politics", "0.9", "weekly", "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 343 Entities"),
-    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,571 Verified Primary Source URLs"),
+    ("/cases", "0.95", "weekly", "Cases & Ledger — 330 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
+    ("/regions", "0.9", "weekly", "Regions & Timeline — 8-Region Interactive California Audit Map & 293-Milestone Chronology (1999–2026)"),
+    ("/politics", "0.9", "weekly", "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 361 Entities"),
+    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,591 Verified Primary Source URLs"),
 ]
 
 

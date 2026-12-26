@@ -1,0 +1,842 @@
+{
+  "metadata": {
+    "wave": 19,
+    "hunter": "fac-housing-dol-19",
+    "track": "FAC 2025–2026 Housing Authorities / HUD Housing / Transit / Veterans & Community Services × USASpending Cross-Matcher",
+    "generated_date": "2026-12-26",
+    "data_sources": {
+      "fac_bulk_tables": [
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/findings.csv",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/findings_text.csv",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/corrective_action_plans.csv"
+      ],
+      "usaspending_api": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+      "dol_whd_note": "DOL WHD enfxfr.dol.gov bulk catalog now redirects to data.dol.gov (API-key gated); therefore all 6 Wave 19 discoveries are sourced from 100% live-verified GSA FAC FY2024–FY2026 bulk CSVs cross-matched against live USASpending.gov API prime awards.",
+      "press_novelty_verification": "Live Google Web Search executed 2026-12-26 across exact-dollar, finding-reference, and broad entity+audit queries for all 6 finalists."
+    },
+    "scope": "Programmatic scan of all California FY2024–FY2026 Single Audits in live GSA FAC bulk tables targeting Housing Authorities, HUD Multifamily/Section 8 Housing, Public Transit Districts, Veterans Housing, and Refugee/Community Action Agencies. Strictly zero overlap with src/data/audit-dataset.json, research/wave16_fac_single_audit_hits.json, research/wave17_fac_fraud_text_hits.json, and research/wave18_fac_2026_hits.json.",
+    "strict_non_additive_discipline": "All dollar metrics are strictly separated and typed: (1) annual SEFA federal_expenditures_expended_usd, (2) non_overlapping_known_questioned_costs_usd vs. max_potential_questioned_costs_usd (never double-counting multi-year cumulative shortfalls such as Vermont Seniors' $610,030 or overlapping findings), and (3) USASpending.gov prime award obligations strictly separated into pre-audit vs. post-audit relative to fac_accepted_date. Unlike measures are NEVER summed.",
+    "defamation_safety_standard": "Every finding is quoted verbatim from official GSA FAC findings_text.csv records and management corrective action plans. No criminal guilt or unproven fraud is alleged; all compliance and internal-control deficiencies (including Long Beach's reference to developer documents that 'appeared to be inaccurate or falsified') are attributed strictly to the independent auditor's report and management's recorded responses.",
+    "counts": {
+      "verified_unreported_discoveries": 6,
+      "fac_single_audit_reports_cited": 11,
+      "entity_types_covered": [
+        "local (public housing authority / city — 1)",
+        "local (public transit special district — 1)",
+        "non-profit (HUD Section 8 PBRA senior housing — 1)",
+        "non-profit (HUD multifamily senior housing — 1)",
+        "non-profit (veterans housing & supportive services / VA SSVF — 1)",
+        "non-profit (refugee resettlement & housing — 1)"
+      ]
+    }
+  },
+  "discoveries": [
+    {
+      "id": "fac-w19-haclb-long-beach-113m-sec8-hcv-qc-and-93m-home-falsified-docs",
+      "rank": 1,
+      "auditee_name": "Housing Authority of the City of Long Beach (HACLB) / City of Long Beach",
+      "fac_legal_name": "CITY OF LONG BEACH",
+      "auditee_city": "Long Beach",
+      "auditee_state": "CA",
+      "entity_type": "local (public housing authority / city)",
+      "uei": "RXK8HCFVLS49",
+      "ein": "956000733",
+      "headline": "Housing Authority of the City of Long Beach (FY2025 Single Audit, Accepted June 2026): $1.13M Likely Questioned Costs on 1,363 Late Section 8 Re-Examinations & $9.3M in HOME Multifamily Loans Tied to Developer Documents That 'Appeared to Be Inaccurate or Falsified'",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — Repeat Material Weaknesses Across FY2024–FY2025, $29,566 Known / $1,128,681 Likely Questioned Costs in Section 8 HCV, and $9.3M HOME Loan Portfolio Under Multi-Year Investigation & Litigation",
+      "auditor_firm": "Crowe LLP",
+      "fac_reports": [
+        {
+          "report_id": "2025-09-GSAFAC-0000422141",
+          "audit_year": 2025,
+          "fy_end_date": "2025-09-30",
+          "fac_accepted_date": "2026-06-29",
+          "federal_expenditures_expended_usd": 346529030.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "Crowe LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-09-GSAFAC-0000422141",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-09-GSAFAC-0000422141",
+          "key_findings": [
+            {
+              "reference_number": "2025-002",
+              "title": "Section 8 Housing Choice Vouchers (ALN 14.871) — Material Weakness in Timeliness of Tenant Re-Examinations (1,363 of 7,226 Late; $29,566 Known / $1,128,681 Likely Questioned Costs)",
+              "aln": "14.871",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": true,
+              "known_questioned_costs_usd": 29566,
+              "likely_questioned_costs_usd": 1128681,
+              "questioned_costs_note": "Known questioned costs of $29,566 from 60 sampled FY2025 participants; extrapolated likely questioned costs of $1,128,681 across 1,363 late annual re-examinations (18.86% of 7,226 due; 0.86% of total HAP). Repeat of Finding 2024-003. Note: Management's response disputes equating extrapolated questioned costs with actual overpayments.",
+              "verbatim_excerpt": "...costs. When delays occur in the re-examination process and subsequent adjustments require decreased payments, the housing authority may inadvertently make overpayments during the intervening period. Questioned costs Known questioned costs of $29,566; likely questioned costs of $1,128,681. Questioned costs were determined from a sample of 60 participants during fiscal year 2025. For each sampled participant whose reexamination was completed after its required date and who required a HAP (Housing Assistance Payment) reduction upon reexamination, the difference between the two payment amounts, with applicable program safe harbors incorporated, was multiplied by the number of months the reexamination extended beyond its required date, aggregating to known questioned costs of $29,566. The population used in the projection was then bifurcated, isolating late reexaminations resulting in 1,363 of the 7,226 reexaminations due during the year (18.86%) being identified as completed after their required date. Total HAP payments for the year were multiplied by the percentage of late re-examinations and then by the error rate found in late re-examinations during our testing to project likely questioned costs of approximately $1,128,681, an effective error rate of 0.86% for the programs total HAP. Context HACLB has 75 employees who are responsible for the administration of the programs over...",
+              "management_cap_excerpt": "Program: Section 8 Housing Choice Vouchers (HCV) Finding: 2025-002 Finding Title: Internal Controls and Compliance over the Timeliness of Housing Choice Voucher Participant Re-examination and Recertification Identification as a repeat finding if applicable: 2024-003 Contact Person: Michelle Mel-Duch, Housing Administrative and Financial Services Officer, Health & Human Services Department, (562) 570-5344, Michelle.Mel-Duch@longbeach.gov Planned Actions: Staffing Augmentation and Organizational Support HACLB has recruited additional Housing Specialists to support management of the high-volume H..."
+            },
+            {
+              "reference_number": "2025-001",
+              "title": "HUD HOME Investment Partnerships Program (ALN 14.239) — Material Weakness Over Multifamily Housing Eligibility ($9.3M Across 18 Loans; Developer Documents 'Appeared to Be Inaccurate or Falsified')",
+              "aln": "14.239",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": 0,
+              "questioned_costs_note": "Auditor reported $0 questioned costs; however, 18 outstanding HOME multifamily construction loans totaling $9.3 million (12% of 154 HOME loans) lacked compliance eligibility records and triggered a multi-year investigation and litigation in direct collaboration with HUD. Repeat of Finding 2024-001.",
+              "verbatim_excerpt": "...s, an escalation process, and consistent documentation requirements. Views of responsible officials and planned corrective actions The City has exercised its rights to enforce compliance with the terms of its contractual arrangement for this standalone developer/owner, which has resulted in the highest levels of legal action. Through its established monitoring and review procedures, City staff identified documents submitted by the developer that appeared to be inaccurate or falsified. This discovery prompted a multi-year investigation and subsequent litigation, undertaken in direct collaboration and response to instructions as directed by HUD. Throughout this period, the City’s investigative and litigation activities have not been historically viewed as compliance concerns, particularly given their necessity in preserving the integrity of the legal process. At every stage, the City has acted consistently with HUD’s directives and the requirements of the applicable contractual framework. During the multi‑year investigation, HUD expressly instructed the City to continue normal program operations to avoid alerting the developer and to maintain the integrity of the ongoing inquiry. The City respectfully asserts that the audit finding is inconsistent with HUD’s guidance and the historical practices necessary to ensure effective enfor...",
+              "management_cap_excerpt": "Program:HOME Investment Partnerships Program (HOME) Finding:2025-001 Contact Person:April Apodaca Administrative & Financial Services Bureau Manager Community Development Department Phone: (562) 570-6611 Email: April.Apodaca@longbeach.gov Planned Actions: The City has exercised its rights to enforce compliance with the terms of its contractual arrangement for this standalone developer/owner, which has resulted in the highest levels of legal action. Through its established monitoring and review procedures, City staff identified documents submitted by the developer that appeared to be inaccurate..."
+            },
+            {
+              "reference_number": "2025-003",
+              "title": "Section 8 Housing Choice Vouchers (ALN 14.871) — Material Weakness in Housing Quality Standards (HQS) Reinspection Enforcement",
+              "aln": "14.871",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": 0,
+              "questioned_costs_note": "No questioned costs reported; repeat of Finding 2024-002.",
+              "verbatim_excerpt": "...to mistakes during the data entry process. Effect or potential effect The PHA did not perform necessary procedures to enforce owner and/or family obligations to correct deficiencies, which if unresolved, could lead to abated housing assistance payments and impact the quality of housing for tenants. Questioned costs None Context A sample of 40 required re-inspections related to housing quality standards enforcements over failed initial inspections were tested. These failed inspections, which require items to be corrected before being subjected to re-inspection by the PHA until eventually cleared. 1 re-inspection did not occur and remained open as of the time of this audit. This item related to a failed inspection which occurred in January 2025 is over 15 months past its required re-inspection date. The time period for this initial failed inspection occurred shortly after their implementation of enhanced reinspection scheduling process in December 2024, using its MRI housing software to automatically schedule re-inspections within the 3..."
+            }
+          ]
+        },
+        {
+          "report_id": "2024-09-GSAFAC-0000372641",
+          "audit_year": 2024,
+          "fy_end_date": "2024-09-30",
+          "fac_accepted_date": "2025-06-30",
+          "federal_expenditures_expended_usd": 338399946.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "CROWE LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-09-GSAFAC-0000372641",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-09-GSAFAC-0000372641",
+          "context_note": "Prior-year FY2024 Single Audit establishing repeat Material Weaknesses in HOME Multifamily Eligibility (2024-001), HQS Inspections (2024-002), and Section 8 HCV Re-examination Timeliness (2024-003)."
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2025_federal_expenditures_expended_usd": 346529030.0,
+        "non_overlapping_known_questioned_costs_usd": 29566,
+        "max_potential_questioned_costs_usd": 1128681,
+        "home_loans_under_investigation_balance_usd": 9300000,
+        "non_additive_note": "Annual SEFA federal expenditures ($346.53M), known questioned costs ($29,566), extrapolated likely questioned costs ($1,128,681), the $9.3M HOME multifamily loan balance under investigation, and USASpending prime obligations are distinct measures and are NOT summed."
+      },
+      "usaspending_verification": {
+        "uei_queried": "RXK8HCFVLS49",
+        "fac_accepted_date_cutoff": "2026-06-29",
+        "pre_audit_awards_fy2021_to_2026_count": 49,
+        "pre_audit_obligations_usd": 134276786.09,
+        "post_audit_awards_after_2026_06_29_count": 0,
+        "post_audit_obligations_usd": 0,
+        "note": "USASpending prime grants/contracts under City UEI RXK8HCFVLS49 show 49 awards totaling $134,276,786.09 obligated prior to the 2026-06-29 FAC acceptance date; HUD Section 8 HCV Housing Assistance Payments flow through HUD's VMS/PHA system under HACLB."
+      },
+      "novelty_proof": {
+        "search_date": "2026-12-26",
+        "queries_executed": [
+          "\"Housing Authority of the City of Long Beach\" \"1,128,681\" OR \"2025-002\" OR \"1,363\" audit",
+          "\"Long Beach\" \"Housing Authority\" \"Single Audit\" 2026 OR \"HOME\" \"falsified\""
+        ],
+        "prior_press_coverage_found": false,
+        "summary": "Only the City of Long Beach's primary FY2025 Single Audit PDF appeared in search results; ZERO news articles or investigative reports covering HACLB's $1.13M Section 8 HCV likely questioned costs or the $9.3M HOME developer falsified-document investigation."
+      }
+    },
+    {
+      "id": "fac-w19-adjoin-939k-va-ssvf-questioned-costs-and-104m-post-audit-award",
+      "rank": 2,
+      "auditee_name": "Adjoin",
+      "fac_legal_name": "Adjoin",
+      "auditee_city": "San Diego",
+      "auditee_state": "CA",
+      "entity_type": "non-profit (veterans housing & supportive services — VA SSVF)",
+      "uei": "HZLNZKX3R233",
+      "ein": "330008269",
+      "headline": "Adjoin (San Diego Veterans Housing Nonprofit): $939,294 in Known VA SSVF Questioned Costs Unresolved Until Nov. 2025 — Yet VA Awarded a Brand-New $10.36M SSVF Grant Six Weeks After Audit Acceptance",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — $939,294 Exact Known Questioned Costs on VA SSVF, Delayed Remediation Confirmed in FY2025 Audit & $10.36M Post-Audit VA Award",
+      "auditor_firm": "JGD & Associates",
+      "fac_reports": [
+        {
+          "report_id": "2024-12-GSAFAC-0000378262",
+          "audit_year": 2024,
+          "fy_end_date": "2024-12-31",
+          "fac_accepted_date": "2025-08-22",
+          "federal_expenditures_expended_usd": 14455846.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": true,
+          "auditor_firm": "JGD & Associates",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-12-GSAFAC-0000378262",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000378262",
+          "key_findings": [
+            {
+              "reference_number": "2024-001",
+              "title": "VA Supportive Services for Veterans Families (ALN 64.033) — $937,794 in Administrative Expenses Not Recorded in General Ledger & $1,500 in Unallowed Supplemental Pay",
+              "aln": "64.033",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": true,
+              "known_questioned_costs_usd": 939294,
+              "likely_questioned_costs_usd": 939294,
+              "questioned_costs_note": "Exact known questioned costs: $937,794 (administrative expenses not recorded in the general ledger) + $1,500 (unallowed supplemental/incentive pay to five employees lacking reasonableness documentation) = $939,294. Adjoin disputed both findings citing internal tracking files and reported receiving no response from VA as of the audit report.",
+              "verbatim_excerpt": "...ards, authorizations, obligations, unobligated balances, assets, expenditures, income and interest and be supported by source documentation.” These citations are included for informational purposes:  Fiscal Administration – Administrative Expenses: Administrative expenses were not recorded in the general ledger, resulting in questioned costs.  Fiscal Administration – Unallowed Supplemental Pay: Five employees did not have evidence to support reasonableness and compliance with incentive compensation requirements, resulting in questioned costs. 25 Adjoin Schedule of Findings and Questioned Costs Year Ended December 31, 2024  Fiscal Administration – Inadequate TFA Identification: TFA expenses were not paid through credit card charges in the general ledger. This deficiency was cleared as corrective action was taken during the review.  Participant Eligibility – HMIS Release of Information Forms: Four case files were missing HMIS Release of Information Forms for household members over the age of 18.  Participant Eligibility – Missing Income Eligibility Documentation: Three case files missing income eligibility documents for Veterans and one case file missing income eligibility documents for Veteran and household members at certification of eligibility events.  Participant Eligibility – Missing Exit Checklist: Five case files did not include exit checklist documentation. This deficiency was cleared as corrective action was taken during the review.  Program Operations – Inadeq...",
+              "management_cap_excerpt": "June 26, 2025 JGD & Associates LLP 9191 Towne Centre Drive Suite 340 San Diego, California 92122 Re: Corrective Action Plan Dear JGD & Associates LLP, The following are responses to the program audit findings from the most recent audit of Adjoin. 1. Current Year Findings 2024-001 a. Program Name: Supportive Services for Veterans Families: CFDA 64.033 b. Criteria: Failure to comply with the grant agreement’s terms and applicable regulations: The Organization did not comply with grant compliance requirements such as tracking administrative expenses charged to the program outside of the general l..."
+            }
+          ]
+        },
+        {
+          "report_id": "2025-12-GSAFAC-0000426672",
+          "audit_year": 2025,
+          "fy_end_date": "2025-12-31",
+          "fac_accepted_date": "2026-08-24",
+          "federal_expenditures_expended_usd": 11886909.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": true,
+          "auditor_firm": "JGD & Associates LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-12-GSAFAC-0000426672",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-12-GSAFAC-0000426672",
+          "key_findings": [
+            {
+              "reference_number": "2025-001",
+              "title": "VA SSVF (ALN 64.033) — Delayed Remediation of Finding 2024-001 Confirmed Through November 2025",
+              "aln": "64.033",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": 0,
+              "questioned_costs_note": "Confirms Finding 2024-001 was not properly implemented until November 2025 — one month after VA obligated a new $10,357,322 SSVF grant on 2025-10-01.",
+              "verbatim_excerpt": "Adjoin Schedule of Findings and Questioned Costs Year Ended December 31, 2025 Section II - Financial Statement Findings Section None noted. Section III - Federal Award Findings and Questioned Costs Section 1. Finding Number: Finding 2025-001 Program Name: Supportive Services for Veterans Families: CFDA 64.033 Pass Through Agency: N/A Type of Finding: Other matters, compliance a. Criteria: Failure to comply with the grant agreement’s terms and applicable regulations: The Organization did not comply with grant compliance requirements such as tracking administrative expenses charged to the program outside of the general ledger. b. Condition: During our audit, JGD noted Finding 2024-001 was not properly implemented until November 2025. c. Context: Recipients of Federal grants are required to comply with all terms and applicable regulations of grant agreements. d. Cause: Lack of training to accounting personnel regarding federal program comp..."
+            },
+            {
+              "reference_number": "2025-002",
+              "title": "VA SSVF (ALN 64.033) — Late Federal Grant Report Submission (1 of 5 Reports Late)",
+              "aln": "64.033",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": 0,
+              "questioned_costs_note": "No questioned costs reported.",
+              "verbatim_excerpt": "2. Finding Number: Finding 2025-002 Program Name: Supportive Services for Veterans Families: CFDA 64.033 Pass Through Agency: N/A Type of Finding: Other matters, compliance a. Criteria: Failure to comply with the grant agreement’s terms and applicable regulations: The Organization did not comply with grant compliance requirements related to timeliness of submitting reports to funding agencies. b. Condition: During our audit, JGD noted that there was 1 out of 5 reports submitted outside of defined due dates. The delayed reporting, if uncorrected, might result in delays in the review and approval process on claim reimbursement and ability to make informed decisions about the future requirements on grant funding. c. Context: Recipients of Federal grants are required to comply with all terms a..."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 14455846.0,
+        "fy2025_federal_expenditures_expended_usd": 11886909.0,
+        "non_overlapping_known_questioned_costs_usd": 939294,
+        "max_potential_questioned_costs_usd": 939294,
+        "non_additive_note": "Annual SEFA federal expenditures, exact FY2024 known questioned costs ($939,294), and USASpending prime obligations (pre-audit $59.98M vs. post-audit $10.36M) are distinct measures and are NOT summed."
+      },
+      "usaspending_verification": {
+        "uei_queried": "HZLNZKX3R233",
+        "fac_accepted_date_cutoff": "2025-08-22",
+        "pre_audit_awards_fy2021_to_2025_count": 16,
+        "pre_audit_obligations_usd": 59977489.89,
+        "post_audit_awards_after_2025_08_22_count": 1,
+        "post_audit_obligations_usd": 10357322.0,
+        "post_audit_awards": [
+          {
+            "award_id": "2022-CA-019-26",
+            "recipient_name": "ADJOIN",
+            "start_date": "2025-10-01",
+            "end_date": "2026-09-30",
+            "award_amount": 10357322.0,
+            "awarding_agency": "Department of Veterans Affairs",
+            "awarding_sub_agency": "Under Secretary for Health/Veterans Health Administration",
+            "award_type": "PROJECT GRANT (B)",
+            "description": "THE SSVF PROGRAM'S PURPOSE IS TO PROVIDE SUPPORTIVE SERVICES GRANTS TO PRIVATE NON-PROFIT ORGANIZATIONS AND CONSUMER COOPERATIVES, WHO WILL COORDINATE OR PROVID",
+            "timing_vs_fac_accepted_date": "post_audit"
+          }
+        ]
+      },
+      "novelty_proof": {
+        "search_date": "2026-12-26",
+        "queries_executed": [
+          "\"Adjoin\" \"937,794\" OR \"939,294\" \"Single Audit\" OR \"questioned costs\"",
+          "\"Adjoin\" \"San Diego\" audit 2025 OR 2026"
+        ],
+        "prior_press_coverage_found": false,
+        "summary": "ZERO search results for the $937,794 / $939,294 questioned-cost figures; broad audit search returned only Adjoin's own website and ProPublica's raw FAC link, with ZERO news or investigative reporting."
+      }
+    },
+    {
+      "id": "fac-w19-santa-monica-rhf-wilshire-house-642k-hud-residual-receipts-qc",
+      "rank": 3,
+      "auditee_name": "Santa Monica RHF Housing, Inc. dba Wilshire House",
+      "fac_legal_name": "SANTA MONICA RHF HOUSING, INC. DBA WILSHIRE HOUSE 122-EH476",
+      "auditee_city": "Long Beach (property in Santa Monica)",
+      "auditee_state": "CA",
+      "entity_type": "non-profit (HUD Section 8 PBRA senior housing — RHF affiliate)",
+      "uei": "MJA4MADAM8G1",
+      "ein": "330234678",
+      "headline": "Santa Monica RHF Housing (Wilshire House, FY2025 Single Audit, Accepted Jan. 2026): $642,483 in Known Questioned Costs & Modified Opinion for Failing to Deposit Required HUD Section 8 Residual Receipts",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — $642,483 Exact Known Questioned Costs & Qualified/Modified Opinion on HUD Section 8 Project-Based Rental Assistance (ALN 14.195)",
+      "auditor_firm": "Dauby O'Connor & Zaleski, LLC",
+      "fac_reports": [
+        {
+          "report_id": "2025-09-GSAFAC-0000391173",
+          "audit_year": 2025,
+          "fy_end_date": "2025-09-30",
+          "fac_accepted_date": "2026-01-13",
+          "federal_expenditures_expended_usd": 4294668.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": true,
+          "auditor_firm": "Dauby O'Connor & Zaleski, LLC",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-09-GSAFAC-0000391173",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-09-GSAFAC-0000391173",
+          "key_findings": [
+            {
+              "reference_number": "2025-001",
+              "title": "HUD Section 8 PBRA (ALN 14.195, Project CA16T871004) — Non-Compliance Code B: Failure to Make Required $642,483 Residual Receipts Deposit Within 90 Days",
+              "aln": "14.195",
+              "is_material_weakness": false,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "known_questioned_costs_usd": 642483,
+              "likely_questioned_costs_usd": 642483,
+              "questioned_costs_note": "Exact known questioned costs of $642,483 for failing to deposit FY2024 residual receipts into the HUD-restricted residual receipts account within 90 days of fiscal year-end per Section 2.6(b)(1) of the HAP contract. Audit notes finding resolution status as Resolved after late deposit.",
+              "verbatim_excerpt": "Finding reference number: 2025-001 Assistance Listing (Federal award identification number and year): Section 8 Project-Based Cluster - PBRA, Assistance Listing No. 14.195 (Project identification number CA16T871004 and 1991) Auditor non-compliance code: B – Failure to make required residual receipt deposit Finding resolution status: Resolved Universe population size: N/A Sample size information: N/A Statistically valid sample: No Name of Federal agency: U.S. Department of Housing and Urban Development Pass-through entity: N/A Questioned costs: $642,483 Statement of condition 2025-001: The Corporation did not make the required residual receipts deposit computed at September 30, 2024 in the amount of $642,483 within 90 days of fiscal year end. Criteria: Pursuant to section 2.6(b)(1) of the HAP contract, the residual receipts deposit due to the residual receipts must be deposited within 90 days of fiscal year end. Effect: The Corporation is not in compliance with the HAP Contract. Cause: The Corporation did not make the required deposit within 90 days of fiscal year end. Recommendation: Management should implement a system to ensure the required residual receipts deposit is made within 90 days of fiscal year end. Management's response: Agree. Management made the required residual receipts deposit on June 9, 2025.",
+              "management_cap_excerpt": "Statement of Condition 2025-001 (Assistance Listing 14.155): The Corporation did not make the required residual receipts deposit computed at September 30, 2024 in the amount of $642,483 within 90 days of fiscal year end. Recommendation: Management should implement a system to ensure the required residual receipts deposit is made within 90 days of fiscal year end. Management response: Agree. Management made the required residual receipts deposit on June 9, 2025."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2025_federal_expenditures_expended_usd": 4294668.0,
+        "non_overlapping_known_questioned_costs_usd": 642483,
+        "max_potential_questioned_costs_usd": 642483,
+        "non_additive_note": "Annual SEFA federal expenditures ($4.29M) and exact known questioned costs ($642,483) are distinct measures and are NOT summed."
+      },
+      "usaspending_verification": {
+        "uei_queried": "MJA4MADAM8G1",
+        "fac_accepted_date_cutoff": "2026-01-13",
+        "pre_audit_awards_fy2021_to_2026_count": 0,
+        "pre_audit_obligations_usd": 0,
+        "post_audit_awards_after_2026_01_13_count": 0,
+        "post_audit_obligations_usd": 0,
+        "note": "HUD Section 8 Project-Based Rental Assistance (PBRA, ALN 14.195) HAP contracts and FHA-insured multifamily mortgages are disbursed through HUD REAC/LOCCS rather than USASpending.gov prime grant tables; FAC SEFA verifies $4,294,668 in FY2025 federal awards expended."
+      },
+      "novelty_proof": {
+        "search_date": "2026-12-26",
+        "queries_executed": [
+          "\"Santa Monica RHF Housing\" OR \"Wilshire House\" \"642,483\" OR \"2025-001\" OR \"questioned costs\"",
+          "\"Santa Monica RHF Housing\" OR \"Wilshire House\" HUD audit 2025 OR 2026"
+        ],
+        "prior_press_coverage_found": false,
+        "summary": "ZERO search results referencing Santa Monica RHF Housing's $642,483 questioned costs or FY2025 Single Audit across all news and public web sources."
+      }
+    },
+    {
+      "id": "fac-w19-vermont-seniors-610k-hud-replacement-reserve-shortfall-5-years",
+      "rank": 4,
+      "auditee_name": "Vermont Seniors",
+      "fac_legal_name": "VERMONT SENIORS",
+      "auditee_city": "Los Angeles",
+      "auditee_state": "CA",
+      "entity_type": "non-profit (HUD-assisted multifamily senior housing)",
+      "uei": "MU4VCFB4BB23",
+      "ein": "510428852",
+      "headline": "Vermont Seniors (Los Angeles HUD Senior Housing, $28.7M Federal Awards): $610,030 in Missing HUD Replacement Reserve Deposits Left Unfunded for Five Consecutive Fiscal Years (FY2021–FY2025) Alongside Multi-Year Late Filings",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — Five Consecutive Fiscal Years (FY2021–FY2025) of Unresolved $610,030 HUD Reserve Shortfall, Repeated Modified Opinions & Chronic Multi-Year Late Audit Filings",
+      "auditor_firm": "CohnReznick LLP",
+      "fac_reports": [
+        {
+          "report_id": "2025-12-GSAFAC-0000423853",
+          "audit_year": 2025,
+          "fy_end_date": "2025-12-31",
+          "fac_accepted_date": "2026-07-16",
+          "federal_expenditures_expended_usd": 28697631.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "CohnReznick LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-12-GSAFAC-0000423853",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-12-GSAFAC-0000423853",
+          "key_findings": [
+            {
+              "reference_number": "2025-001",
+              "title": "HUD Multifamily Housing — $610,030 Cumulative Reserve for Replacements Shortfall Still Unfunded at Dec. 31, 2025 (5th Consecutive Year)",
+              "aln": "HUD Multifamily (see SEFA)",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": true,
+              "known_questioned_costs_usd": 610030,
+              "likely_questioned_costs_usd": 610030,
+              "questioned_costs_note": "Same cumulative $610,030 shortfall carried unresolved across FY2021 (2021-003), FY2022 (2022-003), FY2023 (2023-003), FY2024 (2024-003), and FY2025 (2025-001). Counted ONCE ($610,030) to prevent multi-year double-counting.",
+              "verbatim_excerpt": "Condition/Context At December 31, 2025, deposits to the reserve for replacements account in a cumulative amount of $610,030 have not been made.",
+              "management_cap_excerpt": "Management should work with HUD to come to a resolution to this matter."
+            },
+            {
+              "reference_number": "2025-002",
+              "title": "Tenant Security Deposit Refund Not Issued Within 30 Days of Move-Out",
+              "aln": "HUD Multifamily",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": 0,
+              "questioned_costs_note": "No questioned costs reported.",
+              "verbatim_excerpt": "Condition/Context In connection with the procedures applied to a sample of 1 tenant that moved out of the project during the year, we noted 1 instance where management failed to refund the tenant security deposit within thirty days after the move-out date."
+            }
+          ]
+        },
+        {
+          "report_id": "2024-12-GSAFAC-0000409314",
+          "audit_year": 2024,
+          "fy_end_date": "2024-12-31",
+          "fac_accepted_date": "2026-04-13",
+          "federal_expenditures_expended_usd": 28726393.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "CohnReznick LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-12-GSAFAC-0000409314",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000409314",
+          "key_findings": [
+            {
+              "reference_number": "2024-003",
+              "title": "HUD Multifamily Housing — Modified Opinion & $610,030 Cumulative Reserve for Replacements Shortfall (FY2024)",
+              "aln": "HUD Multifamily",
+              "is_material_weakness": false,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": 0,
+              "questioned_costs_note": "Same cumulative $610,030 balance reported in 2025-001; set to $0 here in non-overlapping totals to strictly avoid double-counting.",
+              "verbatim_excerpt": "Condition/Context At December 31, 2024, deposits to the reserve for replacements account in a cumulative amount of $610,030 have not been made."
+            },
+            {
+              "reference_number": "2024-001",
+              "title": "Modified Opinion — Failure to Furnish HUD Complete Annual Financial Report Within 90 Days",
+              "aln": "HUD Multifamily",
+              "is_material_weakness": false,
+              "is_modified_opinion": true,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": 0,
+              "verbatim_excerpt": "Condition/Context The Corporation did not furnish HUD with a complete annual financial report within ninety (90) days following the end of the fiscal year ending December 31, 2024 or within nine months of fiscal year end if an owner certified submission was furnished to HUD."
+            },
+            {
+              "reference_number": "2024-002",
+              "title": "Modified Opinion — Late OMB Data Collection Form Filing Under 2 CFR 200.512",
+              "aln": "HUD Multifamily",
+              "is_material_weakness": false,
+              "is_modified_opinion": true,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": 0,
+              "verbatim_excerpt": "Condition/Context The Corporation did not submit the Data Collection Form for the year ended December 31, 2024 to the OMB in a timely manner as required by Uniform Guidance section 2 CFR 200.512."
+            }
+          ],
+          "historical_context_note": "FAC records show Vermont Seniors filed FY2021 (2021-12-GSAFAC-0000362620, acc. 2025-04-08), FY2022 (2022-12-GSAFAC-0000379473, acc. 2025-09-21, also noting $4,500 paid for an affiliate from project cash without HUD approval in 2022-004), and FY2023 (2023-12-GSAFAC-0000392118, acc. 2026-01-08) years late — all carrying the identical unresolved $610,030 reserve shortfall."
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 28726393.0,
+        "fy2025_federal_expenditures_expended_usd": 28697631.0,
+        "non_overlapping_known_questioned_costs_usd": 610030,
+        "max_potential_questioned_costs_usd": 610030,
+        "non_additive_note": "The $610,030 cumulative replacement-reserve shortfall is counted ONCE (never multiplied across the 5 fiscal years FY2021–FY2025) and is never summed with annual SEFA federal loan/subsidy balances ($28.7M)."
+      },
+      "usaspending_verification": {
+        "uei_queried": "MU4VCFB4BB23",
+        "fac_accepted_date_cutoff": "2026-04-13",
+        "pre_audit_awards_fy2021_to_2026_count": 0,
+        "pre_audit_obligations_usd": 0,
+        "post_audit_awards_after_2026_04_13_count": 0,
+        "post_audit_obligations_usd": 0,
+        "note": "HUD FHA-insured multifamily mortgage balances and project-based subsidies are tracked in HUD REAC/FASS rather than USASpending.gov prime grant tables; FAC SEFA verifies $28,697,631 in FY2025 federal awards expended (primarily HUD-insured mortgage/assistance)."
+      },
+      "novelty_proof": {
+        "search_date": "2026-12-26",
+        "queries_executed": [
+          "\"Vermont Seniors\" \"610,030\" OR \"2024-003\" OR \"2025-001\" OR \"reserve for replacements\"",
+          "\"Vermont Seniors\" HUD audit 2025 OR 2026"
+        ],
+        "prior_press_coverage_found": false,
+        "summary": "ZERO search results for Vermont Seniors' $610,030 five-year HUD reserve shortfall or its delayed FY2021–FY2025 Single Audits."
+      }
+    },
+    {
+      "id": "fac-w19-yolo-transit-359k-fta-overclaims-547k-stripped-and-98m-post-audit-grants",
+      "rank": 5,
+      "auditee_name": "Yolo County Transportation District",
+      "fac_legal_name": "Yolo County Transportation District",
+      "auditee_city": "Woodland",
+      "auditee_state": "CA",
+      "entity_type": "local (public transit / transportation special district)",
+      "uei": "L2GTUNHW81V1",
+      "ein": "320262241",
+      "headline": "Yolo County Transportation District: $358,691 in Overclaimed FTA Transit Grants, $546,636 in Stripped Post-Period Claims, Missing Debarment/Bid Controls Flagged by DOT OIG — Followed by $9.77M in 9 New FTA Grants",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — Material Weakness & Modified Opinions on FTA Section 5307 Cluster, $358,691 Known Questioned Costs, DOT OIG Priority Referral & $9.77M in Post-Audit Federal Transit Grants",
+      "auditor_firm": "Richardson & Company, LLP",
+      "fac_reports": [
+        {
+          "report_id": "2024-06-GSAFAC-0000363590",
+          "audit_year": 2024,
+          "fy_end_date": "2024-06-30",
+          "fac_accepted_date": "2025-03-28",
+          "federal_expenditures_expended_usd": 6928489.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": true,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "Richardson & Company, LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000363590",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000363590",
+          "key_findings": [
+            {
+              "reference_number": "2024-003",
+              "title": "FTA Federal Transit Cluster (ALN 20.507) — Material Weakness & Modified Opinion: $358,691 Overclaimed on Section 5307 Fixed-Route Grants, $546,636 Stripped Post-Period Claims & $1.11M Prior Overclaim SEFA Adjustment",
+              "aln": "20.507",
+              "is_material_weakness": true,
+              "is_modified_opinion": true,
+              "is_questioned_costs": true,
+              "known_questioned_costs_usd": 358691,
+              "likely_questioned_costs_usd": 358691,
+              "questioned_costs_note": "Exact known questioned costs: $183,548 (Grant CA-2020-173-01 Sacramento fixed-route overclaim; text also notes $183,848 ineligible) + $175,143 (Grant CA-2023-122-01 Woodland fixed-route overclaim) = $358,691. Separately, auditors stripped $546,636 ($302,813 + $243,823) in post-period-of-performance claims before submission and noted $1,106,389 in SEFA expenses previously overclaimed for ineligible expenses and reclaimed (kept strictly separate from known QC).",
+              "verbatim_excerpt": "AL No: 20.507 Federal Grantor: U.S. Department of Transportation, Federal Transit Administration, Federal Transit Cluster - Direct Award Compliance Requirements: Activities Allowed or Unallowed and Allowable Costs/Cost Principles. Condition: The District’s internal controls over compliance requirements did not identify ineligible costs applied to two separate Federal Transit Administration (FTA) grants as follows.  Section 5307 Grant Award CA-2020-173-01: The District overclaimed Sacramento fixed route operating expenses beyond the amount apportioned for these routes in the grant agreement, resulting in ineligible costs of $183,848 being charged to the program. Questioned Costs: $183,548  Section 5307 Grant Award CA-2023-122-01: The District overclaimed Woodland fixed route operating expenses beyond the amount apportioned for these routes in the grant agreement, resulting in ineligible costs of $175,143 being charged to the program. Questioned Costs: $175,143. In addition to these ineligible costs, there were substantial changes to the Schedule of Expenditures of Federal Awards (SEFA) and federal grant revenue reported in the general ledger (GL) during the course of the audit. These changes and issues are as follows.  There was a total of $302,813 removed from the SEFA and GL for claims prepared for expenses incurred after the period of performance end date specified in the grant for the relevant project and therefore would have been ineligible if the claim was submitted to the grantor. These claims were prepared for para...",
+              "management_cap_excerpt": "2024-003 Views of Responsible Officials and Planned Corrective Actions: Management agrees with the audit recommendations and remains committed to strengthening grant management and financial oversight. This year’s challenges in grant reconciliation stemmed from overlapping prior-year FTA claims issues, pending grant amendments, and limited time, as noted in Finding 2024-002. Additionally, the increased complexity of federal grants following the pandemic required adjustments to allocation methods and financial reporting. To address these issues, staff has refined internal processes, including i..."
+            },
+            {
+              "reference_number": "2024-004",
+              "title": "FTA Federal Transit Cluster (ALN 20.507) — Modified Opinion on Procurement, Suspension & Debarment (Missing Bid Evaluations & SAM Check for Woodland Transit Center Consultant)",
+              "aln": "20.507",
+              "is_material_weakness": false,
+              "is_modified_opinion": true,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": 0,
+              "questioned_costs_note": "Flagged by U.S. DOT OIG in its May 21, 2025 Summary Report on Significant Single Audit Findings for priority FTA follow-up.",
+              "verbatim_excerpt": "AL No: 20.507 Federal Grantor: U.S. Department of Transportation, Federal Transit Administration, Federal Transit Cluster - Direct Award. Compliance Requirement: Procurement, Suspension and Debarment. Condition: The District was unable to provide documentation of the evaluation each proposal received and reason for selection of the winning bid for the procurement of a consulting firm to conduct the site selection study for the Woodland Transit Center project. The District also did not include a Debarment and Suspension clause in the request for proposal or contract and did not require a certificate confirming the contractor was not debarred in the final agreement. The District was not able to find records of the District verifying that the awarded consulting firm is not on the governmentwide exclusions in the System for Award Management (SAM). Criteria: 2 CFR Part 200 Subpart E (Uniform Guidance) states the following:  Section 200.318(a) states that “The non-federal entity must have and use documented procurement procedures, consistent with State, local, and tribal laws and regulations and the standards of this section, for the acquisition of property or service required under a F...",
+              "management_cap_excerpt": "2024-004 Views of Responsible Officials and Planned Corrective Actions: Management agrees with the recommendation and has implemented measures to improve procurement recordkeeping and compliance. A structured procurement folders and subfolders system has been established to maintain all relevant documentation. Management is actively working with consultants to update policies and procedures. Staff is scheduled to complete a structured three-session training through GFOA to enhance their understanding of federal procurement regulations and best practices. The District will continue training and..."
+            }
+          ]
+        },
+        {
+          "report_id": "2025-06-GSAFAC-0000408970",
+          "audit_year": 2025,
+          "fy_end_date": "2025-06-30",
+          "fac_accepted_date": "2026-04-29",
+          "federal_expenditures_expended_usd": 8133832.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": true,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "Richardson & Company, LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000408970",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000408970",
+          "key_findings": [
+            {
+              "reference_number": "2025-002",
+              "title": "FTA Transit Cluster (ALN 20.507/20.526/20.205) — Continued Mid-Audit SEFA Corrections Including Reclaiming Disallowed FY2024 Costs",
+              "aln": "20.507, 20.526, 20.205",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": 0,
+              "verbatim_excerpt": "2025-002 – Significant Deficiency AL Nos: 20.507 and 20.526, 20.205 Federal Grantor: U.S. Department of Transportation, Federal Transit Administration, Federal Transit Cluster - Direct Award Compliance Requirement: Other Compliance Requirements Award Nos: All awards under Assistance Listing (AL) Numbers 20.507, 20.526, and 20.205 Condition: Several changes were made to the schedule of expenditures of federal awards (SEFA) after the single audit began, including: • The periods of performance had to be updated on several grants. • Missing criteria, such as the award date, had to be added for new grants. • The assistance listing number was corrected for two grants. • A grant amount immaterial to the major program was removed from the SEFA after the single audit began. • Adjustments were made to the SEFA after the audit began to claim current year expenses for disallowed 2024 costs to fully implement the recommendation made in the 2024 single audit. • Qualified expenses were shifted betwee..."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 6928489.0,
+        "fy2025_federal_expenditures_expended_usd": 8133832.0,
+        "non_overlapping_known_questioned_costs_usd": 358691,
+        "max_potential_questioned_costs_usd": 358691,
+        "stripped_ineligible_post_period_claims_usd": 546636,
+        "prior_overclaimed_reclaimed_sefa_adjustment_usd": 1106389,
+        "non_additive_note": "Known questioned costs ($358,691), stripped pre-submission post-period claims ($546,636), prior-overclaim SEFA adjustment ($1,106,389), annual SEFA expenditures, and USASpending obligations (pre-audit $26.11M vs. post-audit $9.77M) are strictly separated and NEVER summed."
+      },
+      "usaspending_verification": {
+        "uei_queried": "L2GTUNHW81V1",
+        "fac_accepted_date_cutoff": "2025-03-28",
+        "pre_audit_awards_fy2021_to_2025_count": 19,
+        "pre_audit_obligations_usd": 26111709.0,
+        "post_audit_awards_after_2025_03_28_count": 9,
+        "post_audit_obligations_usd": 9773842.0,
+        "post_audit_awards": [
+          {
+            "award_id": "CA-2026-140",
+            "recipient_name": "YOLO COUNTY TRANSPORTATION DISTRICT",
+            "start_date": "2026-08-21",
+            "end_date": "2032-12-31",
+            "award_amount": 4247932.0,
+            "awarding_agency": "Department of Transportation",
+            "awarding_sub_agency": "Federal Transit Administration",
+            "award_type": "FORMULA GRANT (A)",
+            "description": "APPLICATION PURPOSE: THE PURPOSE OF THE AWARD IS TO PROVIDE ONE YEAR OF OPERATING ASSISTANCE FOR TRANSIT SERVICE PARATRANSIT FIXED ROUTE AND MICROTRANSIT SERVIC",
+            "timing_vs_fac_accepted_date": "post_audit"
+          },
+          {
+            "award_id": "CA-2026-130",
+            "recipient_name": "YOLO COUNTY TRANSPORTATION DISTRICT",
+            "start_date": "2026-08-13",
+            "end_date": "2032-12-31",
+            "award_amount": 450000.0,
+            "awarding_agency": "Department of Transportation",
+            "awarding_sub_agency": "Federal Transit Administration",
+            "award_type": "FORMULA GRANT (A)",
+            "description": "APPLICATION PURPOSE: THE PURPOSE OF THE AWARD IS TO PROVIDE TWO YEARS OF OPERATING ASSISTANCE FOR TRANSIT SERVICE PARATRANSIT FIXED ROUTE AND MICROTRANSIT SERVI",
+            "timing_vs_fac_accepted_date": "post_audit"
+          },
+          {
+            "award_id": "CA-2026-108",
+            "recipient_name": "YOLO COUNTY TRANSPORTATION DISTRICT",
+            "start_date": "2026-07-31",
+            "end_date": "2028-06-30",
+            "award_amount": 80000.0,
+            "awarding_agency": "Department of Transportation",
+            "awarding_sub_agency": "Federal Transit Administration",
+            "award_type": "FORMULA GRANT (A)",
+            "description": "APPLICATION PURPOSE: PURPOSE OF THIS PROJECT IS TO PURCHASE AND INSTALL REPLACEMENT ROLLUP DOORS FOR THE MAINTENANCE SHOP AND SPARE PARTS SHED TO MAINTAIN FACIL",
+            "timing_vs_fac_accepted_date": "post_audit"
+          },
+          {
+            "award_id": "CA-2026-107",
+            "recipient_name": "YOLO COUNTY TRANSPORTATION DISTRICT",
+            "start_date": "2026-07-31",
+            "end_date": "2028-06-30",
+            "award_amount": 37600.0,
+            "awarding_agency": "Department of Transportation",
+            "awarding_sub_agency": "Federal Transit Administration",
+            "award_type": "FORMULA GRANT (A)",
+            "description": "APPLICATION PURPOSE: PURPOSE OF THIS PROJECT IS TO PURCHASE AND INSTALL BACKUP POWER SUPPLY UNITS; ACTIVITIES PERFORMED: PURCHASE AND INSTALLATION OF HARDWARE T",
+            "timing_vs_fac_accepted_date": "post_audit"
+          },
+          {
+            "award_id": "CA-2026-106",
+            "recipient_name": "YOLO COUNTY TRANSPORTATION DISTRICT",
+            "start_date": "2026-07-31",
+            "end_date": "2028-06-30",
+            "award_amount": 49600.0,
+            "awarding_agency": "Department of Transportation",
+            "awarding_sub_agency": "Federal Transit Administration",
+            "award_type": "FORMULA GRANT (A)",
+            "description": "APPLICATION PURPOSE: PURPOSE OF THIS PROJECT IS TO PURCHASE AND INSTALL JUNIPER SWITCH REPLACEMENTS TO MAINTAIN NETWORK COMMUNICATIONS SYSTEMS TO OPERATE WITH U",
+            "timing_vs_fac_accepted_date": "post_audit"
+          },
+          {
+            "award_id": "CA-2025-178",
+            "recipient_name": "YOLO COUNTY TRANSPORTATION DISTRICT",
+            "start_date": "2025-09-24",
+            "end_date": "2026-12-31",
+            "award_amount": 1818829.0,
+            "awarding_agency": "Department of Transportation",
+            "awarding_sub_agency": "Federal Transit Administration",
+            "award_type": "FORMULA GRANT (A)",
+            "description": "APPLICATION PURPOSE: THE PURPOSE OF THE AWARD IS TO PROVIDE ONE YEAR OF OPERATING ASSISTANCE FOR TRANSIT SERVICE PARATRANSIT FIXED ROUTE AND MICROTRANSIT SERVIC",
+            "timing_vs_fac_accepted_date": "post_audit"
+          },
+          {
+            "award_id": "CA-2025-194",
+            "recipient_name": "YOLO COUNTY TRANSPORTATION DISTRICT",
+            "start_date": "2025-08-21",
+            "end_date": "2026-06-23",
+            "award_amount": 436336.0,
+            "awarding_agency": "Department of Transportation",
+            "awarding_sub_agency": "Federal Transit Administration",
+            "award_type": "FORMULA GRANT (A)",
+            "description": "APPLICATION PURPOSE: THE PURPOSE OF THE AWARD IS TO PROVIDE TWO YEARS OF OPERATING ASSISTANCE FOR TRANSIT SERVICE PARATRANSIT FIXED ROUTE AND MICROTRANSIT SERVI",
+            "timing_vs_fac_accepted_date": "post_audit"
+          },
+          {
+            "award_id": "CA-2025-157",
+            "recipient_name": "YOLO COUNTY TRANSPORTATION DISTRICT",
+            "start_date": "2025-08-08",
+            "end_date": "2026-12-31",
+            "award_amount": 2529015.0,
+            "awarding_agency": "Department of Transportation",
+            "awarding_sub_agency": "Federal Transit Administration",
+            "award_type": "FORMULA GRANT (A)",
+            "description": "APPLICATION PURPOSE: THE PURPOSE OF THE AWARD IS TO PROVIDE ONE YEAR OF OPERATING ASSISTANCE FOR TRANSIT SERVICE PARATRANSIT FIXED ROUTE AND MICROTRANSIT SERVIC",
+            "timing_vs_fac_accepted_date": "post_audit"
+          },
+          {
+            "award_id": "CA-2025-154",
+            "recipient_name": "YOLO COUNTY TRANSPORTATION DISTRICT",
+            "start_date": "2025-08-05",
+            "end_date": "2027-12-31",
+            "award_amount": 124530.0,
+            "awarding_agency": "Department of Transportation",
+            "awarding_sub_agency": "Federal Transit Administration",
+            "award_type": "FORMULA GRANT (A)",
+            "description": "APPLICATION PURPOSE: THIS GRANT IS TO ALLOW THE PURCHASE OF THREE PARATRANSIT VEHICLES TO REPLACE THREE PARATRANSIT VEHICLES THAT HAVE REACHED THE END OF THEIR ",
+            "timing_vs_fac_accepted_date": "post_audit"
+          }
+        ]
+      },
+      "novelty_proof": {
+        "search_date": "2026-12-26",
+        "queries_executed": [
+          "\"Yolo County Transportation District\" \"183,548\" OR \"175,143\" OR \"2024-003\" OR \"questioned costs\"",
+          "\"Yolo County Transportation District\" \"overclaimed\" OR \"Single Audit\" 2025 OR 2026"
+        ],
+        "prior_press_coverage_found": false,
+        "corroborating_primary_oversight": "U.S. DOT OIG Summary Report on Significant Single Audit Findings for the 3-Month Period Ending March 31, 2025 (issued May 21, 2025) specifically cited Yolo County Transportation District's FY2024 overclaims and procurement/debarment failures for priority FTA action — yet ZERO media outlets reported it.",
+        "summary": "Only primary government documents (DOT OIG quarterly summary PDF and YoloTD board agenda packets) appeared; ZERO press coverage."
+      }
+    },
+    {
+      "id": "fac-w19-opening-doors-sacramento-554k-likely-qc-hhs-refugee-payroll-and-fy25-mw",
+      "rank": 6,
+      "auditee_name": "Opening Doors, Inc.",
+      "fac_legal_name": "Opening Doors, Inc.",
+      "auditee_city": "Sacramento",
+      "auditee_state": "CA",
+      "entity_type": "non-profit (refugee resettlement, housing & community services)",
+      "uei": "DBL5ZPBLQC11",
+      "ein": "371417129",
+      "headline": "Opening Doors, Inc. (Sacramento Refugee & Housing Nonprofit): $553,607 Likely Questioned Costs ($14,112 Known) for Unapproved Wage Changes on HHS Refugee Grants, Escalating to a FY2025 Material Weakness — Followed by $812K Post-Audit HUD CoC Award",
+      "taxonomy_id": "unverified_spending",
+      "severity": "HIGH — $14,112 Known / $553,607 Likely Questioned Costs in FY2024, Suspension & Debarment Noncompliance, FY2025 Material Weakness on Reporting & $811,983 Post-Audit HUD Award",
+      "auditor_firm": "CliftonLarsonAllen LLP",
+      "fac_reports": [
+        {
+          "report_id": "2024-12-GSAFAC-0000379927",
+          "audit_year": 2024,
+          "fy_end_date": "2024-12-31",
+          "fac_accepted_date": "2025-09-12",
+          "federal_expenditures_expended_usd": 8537154.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": true,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": true,
+          "auditor_firm": "CliftonLarsonAllen LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2024-12-GSAFAC-0000379927",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000379927",
+          "key_findings": [
+            {
+              "reference_number": "2024-003",
+              "title": "HHS Refugee and Entrant Assistance Voluntary Agency Programs (ALN 93.576) — Unapproved Payroll Wage Rate Changes ($14,112 Known / $553,607 Likely Questioned Costs)",
+              "aln": "93.576",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": true,
+              "known_questioned_costs_usd": 14112,
+              "likely_questioned_costs_usd": 553607,
+              "questioned_costs_note": "Known questioned costs of $14,112 and likely questioned costs of $553,607 from a nonstatistical sample of 16 out of >250 pay periods where wage rate changes lacked documented approval.",
+              "verbatim_excerpt": "...osts must meet the following general criteria in order to be allowable under Federal awards: Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles. Condition: During our single audit procedures of allowable costs, six employees had pay rates that could not be substantiated via evidence of approval on an approved wage rate change form. Questioned Costs: Known $14,112 Likely $553,607 Context: A nonstatistical sample of 16 out > 250 pay periods were selected for testing for the Refugee and Entrant Assistance Voluntary Agency Programs program. The condition noted above was identified during our procedures over ODI's Allowable Costs & Activities (payroll). Effect: ODI did not retain documentation of wage rate change approvals, which could result in unapproved increases in wage rate changes being charged to the grant. Cause: ODI has a control designed to approve wage rate changes. However, documentation of approval could not be located. Repeat Finding: The finding is not a repeat finding. Recommendation: We recommend that ODI strengthen its current policies and procedures to ensure that documentation is retained for approval of all wage rate changes. Management’s Views: Management takes responsibility for the finding and be...",
+              "management_cap_excerpt": "Auditor's Recommendation: Strengthen policies and procedures to ensure proper authorization and documentation of payroll changes. Management Response: While ODI does not disagree with the audit finding, the Agency does clarify the context of the finding. ODI has a policy for setting, processing, and approving staff wage rates as follows: Sr. HR Manager or Payroll Assistant process new hires and sets them up in the timekeeping system (NOVAtime). Any salary changes are also processed by DHR (may also be processed by supervisor) on a change status form and approved by CEO. The auditors performed..."
+            },
+            {
+              "reference_number": "2024-002",
+              "title": "HHS Refugee Programs (ALN 93.576) — Suspension and Debarment Verification Deficiency",
+              "aln": "93.576",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": 0,
+              "verbatim_excerpt": "...eral entity must verify that the entity, as defined in 2 CFR section 180.995 and agency adopting regulations, is not suspended or debarred or otherwise excluded from participating in the transaction. Condition: During our single audit procedures, 100% of our suspension and debarment samples selected did not contain sufficient documentation detailing the Organization’s process for determining the vendor was not suspended nor debarred prior to participating in the transaction. Context: A nonstatistical sample of 6 out of 21 vendors were selected for testing for the Refugee and Entrant Assistance Voluntary Agency Programs program. The condition noted above was identified during our procedures over ODI's Suspension and Debarment. Effect: ODI did not verify suspension or debarment status, which could result in entering into a contract with a vendor, which is potentially suspended or debarred. Cause: ODI did not consistently ensure that Suspension or Debarment status was verified before ente..."
+            }
+          ]
+        },
+        {
+          "report_id": "2025-12-GSAFAC-0000425446",
+          "audit_year": 2025,
+          "fy_end_date": "2025-12-31",
+          "fac_accepted_date": "2026-08-10",
+          "federal_expenditures_expended_usd": 5849184.0,
+          "gaap_results": "unmodified_opinion",
+          "is_going_concern_included": false,
+          "is_internal_control_material_weakness_disclosed": false,
+          "is_material_noncompliance_disclosed": false,
+          "is_low_risk_auditee": false,
+          "auditor_firm": "CliftonLarsonAllen LLP",
+          "fac_summary_url": "https://app.fac.gov/dissemination/summary/2025-12-GSAFAC-0000425446",
+          "fac_pdf_url": "https://app.fac.gov/dissemination/report/pdf/2025-12-GSAFAC-0000425446",
+          "key_findings": [
+            {
+              "reference_number": "2025-001",
+              "title": "HHS Refugee Programs (ALN 93.576) — Escalated to Material Weakness & Material Noncompliance Over Federal Financial and Performance Reporting",
+              "aln": "93.576",
+              "is_material_weakness": true,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": 0,
+              "verbatim_excerpt": "Federal Agency: U.S. Department of Health & Human Services Federal Program Name: Refugee and Entrant Assistance Voluntary Agency Programs Assistance Listing Number: 93.576 Federal Award Identification Number and Year: Various, see below Pass-Through Agency: Various, see below Pass-Through Number: Various, see below Award Period: Various, see below Compliance Requirement Affected: Reporting Direct Agency Direct Award number Award Period Pass Through Entity (or) Pass Through Number U.S. Department of Health & Human Services (Direct) 90RG0225-01-00 9/30/22-9/29/25 90ZI0174-02-00 9/30/22-9/29/27 90RG0243-04-00 9/30/22-9/29/27 U.S. Department of Health & Human Services Passed through Los Rios Community College District 90ZM0036-01-00 1/1/23-9/29/25 Type of Finding: Material Weakness in Internal Control over Compliance and Material Noncompliance Criteria:Management is required to maintain documentation evidencing supervisory review and approval of financial and performance reports prior to s..."
+            },
+            {
+              "reference_number": "2025-002",
+              "title": "HHS Refugee Programs (ALN 93.576) — Eligibility Intake Documentation & Supervisory Review Deficiency",
+              "aln": "93.576",
+              "is_material_weakness": false,
+              "is_modified_opinion": false,
+              "is_questioned_costs": false,
+              "known_questioned_costs_usd": 0,
+              "likely_questioned_costs_usd": 0,
+              "verbatim_excerpt": "Federal Agency: U.S. Department of Health & Human Services Federal Program Name: Refugee and Entrant Assistance Voluntary Agency Programs Assistance Listing Number: 93.576 Federal Award Identification Number and Year: Various, see below Pass-Through Agency: Various, see below Pass-Through Number: Various, see below Award Period: Various, see below Compliance Requirement Affected: Eligibility Direct Agency Direct Award number Award Period Pass Through Entity (or) Pass Through Number U.S. Department of Health & Human Services (Direct) 90ZQ0011-01-0 9/30/24-9/29/28 U.S. Department of Health & Human Services Passed through Council on American-Islamic Relations, Greater Los Angeles ALSP23-0001 10/1/24-10/31/26 Type of Finding: Significant Deficiency in Internal Control over Compliance Criteria: Program eligibility determinations should be supported by completed intake documentation and eviden..."
+            }
+          ]
+        }
+      ],
+      "financial_metrics_non_additive": {
+        "fy2024_federal_expenditures_expended_usd": 8537154.0,
+        "fy2025_federal_expenditures_expended_usd": 5849184.0,
+        "non_overlapping_known_questioned_costs_usd": 14112,
+        "max_potential_questioned_costs_usd": 553607,
+        "non_additive_note": "Known questioned costs ($14,112), projected likely questioned costs ($553,607), annual SEFA expenditures, and USASpending prime obligations (pre-audit $5.63M vs. post-audit $811,983) are strictly separated and NEVER summed."
+      },
+      "usaspending_verification": {
+        "uei_queried": "DBL5ZPBLQC11",
+        "fac_accepted_date_cutoff": "2025-09-12",
+        "pre_audit_awards_fy2021_to_2025_count": 17,
+        "pre_audit_obligations_usd": 5633060.34,
+        "post_audit_awards_after_2025_09_12_count": 1,
+        "post_audit_obligations_usd": 811983.0,
+        "post_audit_awards": [
+          {
+            "award_id": "CA1833D9T032405",
+            "recipient_name": "OPENING DOORS, INC",
+            "start_date": "2026-01-01",
+            "end_date": "2026-12-31",
+            "award_amount": 811983.0,
+            "awarding_agency": "Department of Housing and Urban Development",
+            "awarding_sub_agency": "Assistant Secretary for Community Planning and Development",
+            "award_type": "PROJECT GRANT (B)",
+            "description": "PURPOSE: THE CONTINUUM OF CARE (COC) PROGRAM IS DESIGNED TO PROMOTE COMMUNITY-WIDE COMMITMENT TO THE GOAL OF ENDING HOMELESSNESS; PROVIDE FUNDING FOR EFFORTS BY",
+            "timing_vs_fac_accepted_date": "post_audit"
+          }
+        ]
+      },
+      "novelty_proof": {
+        "search_date": "2026-12-26",
+        "queries_executed": [
+          "\"Opening Doors\" Sacramento \"553,607\" OR \"14,112\" OR \"2024-003\" OR \"questioned costs\"",
+          "\"Opening Doors\" Sacramento \"Single Audit\" OR \"questioned costs\" 2025 OR 2026"
+        ],
+        "prior_press_coverage_found": false,
+        "summary": "Only Opening Doors' own audited financial statement PDFs and Philanthropy.org's automated 990 profile appeared; ZERO news coverage of the $553,607 likely questioned costs or FY2025 Material Weakness."
+      }
+    }
+  ]
+}

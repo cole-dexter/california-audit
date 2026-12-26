@@ -1,0 +1,673 @@
+{
+  "metadata": {
+    "hunter": "irs-2023-xml-miner-19",
+    "wave": 19,
+    "date": "2026-12-26",
+    "track": "Wave 19 Hunter 2 \u2014 Untouched 2023 IRS TEOS Form 990 XML Bulk Miner (Sworn Asset Diversions, Defaulted Insider Loans & Extreme Insider Self-Dealing)",
+    "corpus_scanned": "All 12 live 2023 IRS TEOS Form 990 XML ZIP batches (2023_TEOS_XML_01A.zip through 2023_TEOS_XML_12A.zip; 705,154 total XML returns scanned; 4,190 California-domiciled 501(c)(3) Form 990s with GovernmentGrantsAmt >= $500,000) with zero EIN overlap against src/data/audit-dataset.json, Wave 16, Wave 17, Wave 18, and all prior research/*.json files (978 existing EINs excluded).",
+    "rejected_prior_press_candidates": [
+      "Individuals Now Inc. DBA Social Advocates for Youth (94-1711490, Santa Rosa): rejected due to extensive 2023 press coverage (SFGATE, Patch, KSRO) of former director Lisa Fatu's $53,482 embezzlement conviction.",
+      "Seneca Family of Agencies (94-2971761, Oakland): rejected due to extensive 2021 press coverage (CBS SF, HIPAA Journal, SF.gov, CA AG) of the August 2021 ransomware data breach.",
+      "Valley Children's Hospital (94-1294954, Madera): rejected due to prior 2024 press coverage of CEO Todd Suntrapak's insider loan.",
+      "La Jolla Music Society (23-7148171, La Jolla): rejected because former Finance Director Chris Benavides's $650,000 wire-fraud embezzlement guilty plea was publicly prosecuted and covered in 2022.",
+      "Long Beach Symphony Association (95-6004958, Long Beach): rejected because Schedule O contained no Line 5 diversion explanation (apparent checkbox artifact)."
+    ],
+    "summary": "Programmatic bulk mining of all 12 untouched 2023 IRS TEOS Form 990 XML ZIP batches (705,154 XML filings; 4,190 CA 501(c)(3)s with GovernmentGrantsAmt >= $500,000) surfaced 6 provable, 100% raw-XML-verified, previously unreported California taxpayer-funded nonprofit discoveries (all verified zero_prior_press_coverage: true via live Google searches and zero EIN overlap against 946 existing EINs): (1) Alzheimer's Services of the East Bay's sworn Part VI Line 5 MaterialDiversionOrMisuseInd=true disclosure of a 9-month payroll-to-PayPal siphoning by its accountant alongside 63.1% government-grant dependence ($713,293) and negative -$112,322 net assets prior to its Dec 2024 closure; (2) Burbank Housing Development Corporation's sworn Schedule L Part II defaulted $128,288 loan from the $35.64M government-funded housing nonprofit to officer Ben Wickham (DefaultInd=1); (3) Human BioMolecular Research Institute's $1,276,376 in outstanding loans to President John Cashman ($940,415 past Feb 2022 maturity) and his 50%-owned startup ChemRegen Inc. ($335,961)\u2014equal to 90.4% of net assets and 198.3% of annual revenue at a 94.5%-government-funded institute ($1.87M direct HHS/NIH grant); (4) The Caritas Corporation's $1,847,458 in single-year Schedule L Part IV payments across 6 CEO/officer/board/founder-owned firms alongside -$11.17M negative net assets; (5) Health Access for All Inc.'s $1,824,702 single-year clinic lease payments to 4 CEO/Dental-Director-owned LLCs plus a $41,412 loan to the CEO's medical group ($3.27M direct HHS/HRSA grants); and (6) St. Anthony Medical Centers' $1,169,585 (17.4% of revenue) paid to 2 entities 100%-owned by its CEO and the CEO's spouse ($6.16M direct HHS/HRSA grants).",
+    "non_additive_policy": "Strictly non-additive: never sums unlike measures across filings or categories (GovernmentGrantsAmt, CYTotalRevenueAmt, defaulted loan balances, non-defaulted insider loans, and Schedule L Part IV business transactions are reported strictly separately as single-filing primary-record figures). Neutral, defamation-safe prose quoting each organization's own sworn IRS Form 990 / Schedule O / Schedule L disclosures verbatim and clearly distinguishing lawful disclosed Schedule L transactions from sworn Part VI Line 5 asset diversions."
+  },
+  "discoveries": [
+    {
+      "id": "w19-irs-01",
+      "category": "primary_material_diversion",
+      "ein": "94-3081330",
+      "org_name": "Alzheimers Services of the East Bay",
+      "dba": "Alzheimer's Services of the East Bay (ASEB)",
+      "city": "Berkeley",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "verified_fraud",
+      "tax_yr": "2021",
+      "tax_period_begin": "2021-07-01",
+      "tax_period_end": "2022-06-30",
+      "return_ts": "2023-05-15T16:53:27-07:00",
+      "irs_provenance": {
+        "object_id": "202301359349318365",
+        "xml_filename": "202301359349318365_public.xml",
+        "zip_filename": "2023_TEOS_XML_05A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2023/2023_TEOS_XML_05A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/943081330"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 713293,
+        "CYTotalRevenueAmt": 1129816,
+        "CYTotalExpensesAmt": 1316908,
+        "NetAssetsOrFundBalancesEOYAmt": -112322,
+        "MaterialDiversionOrMisuseInd": "true"
+      },
+      "headline_metric_usd": 713293,
+      "headline_metric_basis": "Sworn TY 2021 (FYE 2022-06-30) GovernmentGrantsAmt of $713,293 (63.1% of $1,129,816 total revenue) alongside negative -$112,322 year-end net assets at a Berkeley dementia adult day care nonprofit that swore MaterialDiversionOrMisuseInd=true for a 9-month payroll-to-PayPal asset diversion by its accountant (July 2021\u2013March 2022; exact stolen dollar amount omitted from Schedule O while under ongoing investigation). Strictly single-filing primary-record figure.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Line 5: Description of Material Diversion of Assets",
+          "text": "Description of the event: PayPal was used to transfer funds out of ASEB Payroll Account on or around each payroll date. These transactions occurred regularly from on or around July 2021 until Accountant's departure from the organization in March 2022. These transactions were sent from ASEB Payroll Account to a PayPal account that is not identifiable through PayPal. The PayPal account used for these transactions was set up to go to the Accountant's home address.Board discussions/resolutions: Ongoing investigation."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": false,
+        "award_count_2018_2026": 0,
+        "total_award_amount_sampled_usd": 0.0,
+        "note": "USASpending.gov shows 0 direct federal prime awards; the sworn $713,293 TY 2021 GovernmentGrantsAmt (63.1% of $1,129,816 total revenue) reflects California state, county (Alameda County / Alameda CTC / Medi-Cal ADHC), and local public funding."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Alzheimer's Services of the East Bay\" OR \"Alzheimers Services of the East Bay\" PayPal OR embezzlement OR theft OR accountant OR diversion",
+          "\"Alzheimer's Services of the East Bay\" Berkeley fraud OR stolen OR police OR lawsuit OR investigation OR payroll",
+          "\"ASEB\" Berkeley PayPal OR embezzlement OR accountant OR payroll OR theft"
+        ],
+        "finding": "Zero local or national media coverage of the 9-month payroll-to-PayPal diversion by ASEB's accountant. Although local outlets (Berkeley High Jacket, Dec 2024; Richmondside, Feb 2026) reported ASEB's December 2024 closure citing general funding concerns, none reported the sworn Form 990 Part VI Line 5 asset diversion."
+      },
+      "defamation_safety_note": "Quotes the organization's own sworn TY 2021 Form 990 Part VI Line 5 and Schedule O disclosure verbatim without naming any uncharged individual or alleging criminal prosecution beyond the organization's own filing."
+    },
+    {
+      "id": "w19-irs-02",
+      "category": "defaulted_insider_loan",
+      "ein": "94-2837785",
+      "org_name": "BURBANK HOUSING DEVELOPMENT CORPORATION",
+      "city": "SANTA ROSA",
+      "state": "CA",
+      "domain": "Housing & Homelessness",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2022",
+      "tax_period_begin": "2022-01-01",
+      "tax_period_end": "2022-12-31",
+      "return_ts": "2023-11-15T01:41:14-06:00",
+      "irs_provenance": {
+        "object_id": "202303199349300430",
+        "xml_filename": "202303199349300430_public.xml",
+        "zip_filename": "2023_TEOS_XML_11A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2023/2023_TEOS_XML_11A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/942837785"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 35637007,
+        "CYTotalRevenueAmt": 69956590,
+        "CYTotalExpensesAmt": 18810477,
+        "NetAssetsOrFundBalancesEOYAmt": 90407095,
+        "MaterialDiversionOrMisuseInd": "0",
+        "ScheduleL_PartII_DefaultedLoans": [
+          {
+            "person": "BEN WICKHAM",
+            "relationship": "OFFICER",
+            "purpose": "LOAN TO OFFICER",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 125000,
+            "balance_due_amt": 128288,
+            "default_ind": "1",
+            "board_approval_ind": "1",
+            "written_agreement_ind": "1"
+          }
+        ]
+      },
+      "headline_metric_usd": 128288,
+      "headline_metric_basis": "Sworn TY 2022 Schedule L Part II BalanceDueAmt of $128,288 (OriginalPrincipalAmt $125,000) on a loan FROM Burbank Housing Development Corporation to officer Ben Wickham reported in default (DefaultInd=1). Strictly single-filing defaulted insider loan balance; does not add GovernmentGrantsAmt ($35,637,007, representing 50.9% of $69,956,590 total revenue).",
+      "verbatim_schedule_l": [
+        {
+          "person": "BEN WICKHAM",
+          "relationship": "OFFICER",
+          "purpose": "LOAN TO OFFICER",
+          "loan_to_org": null,
+          "loan_from_org": "X",
+          "original_principal_amt": 125000,
+          "balance_due_amt": 128288,
+          "default_ind": "1",
+          "board_approval_ind": "1",
+          "written_agreement_ind": "1"
+        }
+      ],
+      "usaspending_verification": {
+        "verified": false,
+        "award_count_2018_2026": 0,
+        "total_award_amount_sampled_usd": 0.0,
+        "note": "USASpending.gov shows 0 direct federal prime awards; the sworn $35,637,007 TY 2022 GovernmentGrantsAmt (50.9% of $69,956,590 total revenue) reflects California state (HCD), Sonoma County/Santa Rosa, and pass-through affordable housing public grants."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Burbank Housing\" \"Ben Wickham\" loan OR default OR \"125,000\" OR \"128,288\" OR investigation"
+        ],
+        "finding": "Zero local (Sonoma County / North Bay) or national news articles found covering the defaulted $128,288 insider loan from Burbank Housing Development Corporation to officer Ben Wickham."
+      },
+      "defamation_safety_note": "Reports verbatim TY 2022 Form 990 Schedule L Part II fields (LoanFromOrganizationInd=X, OriginalPrincipalAmt=$125,000, BalanceDueAmt=$128,288, DefaultInd=1, BoardOrCommitteeApprovalInd=1, WrittenAgreementInd=1) without alleging illegality or misconduct beyond the sworn IRS filing."
+    },
+    {
+      "id": "w19-irs-03",
+      "category": "extreme_insider_loan",
+      "ein": "91-1875177",
+      "org_name": "HUMAN BIOMOLECULAR RESEARCH INST",
+      "dba": "Human BioMolecular Research Institute (HBRI)",
+      "city": "SAN DIEGO",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2022",
+      "tax_period_begin": "2022-07-01",
+      "tax_period_end": "2023-06-30",
+      "return_ts": "2023-11-13T12:22:02-08:00",
+      "irs_provenance": {
+        "object_id": "202313179349308171",
+        "xml_filename": "202313179349308171_public.xml",
+        "zip_filename": "2023_TEOS_XML_11A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2023/2023_TEOS_XML_11A.zip",
+        "corroborating_ty2021_object_id": "202340549349301509",
+        "corroborating_ty2021_zip_filename": "2023_TEOS_XML_02A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/911875177"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 608341,
+        "CYTotalRevenueAmt": 643586,
+        "CYTotalExpensesAmt": 747140,
+        "NetAssetsOrFundBalancesEOYAmt": 1411655,
+        "MaterialDiversionOrMisuseInd": "false",
+        "ScheduleL_PartII_TotalBalanceDueAmt": 1276376,
+        "ScheduleL_PartII_Loans": [
+          {
+            "person": "JOHN CASHMAN",
+            "relationship": "OFFICER",
+            "purpose": "",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 912000,
+            "balance_due_amt": 940415,
+            "default_ind": "false",
+            "board_approval_ind": "true",
+            "written_agreement_ind": "true"
+          },
+          {
+            "person": "CHERMREGEN INC",
+            "relationship": "OFFICER",
+            "purpose": "",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 135130,
+            "balance_due_amt": 335961,
+            "default_ind": "false",
+            "board_approval_ind": "true",
+            "written_agreement_ind": "true"
+          }
+        ]
+      },
+      "headline_metric_usd": 1276376,
+      "headline_metric_basis": "Combined $1,276,376 in outstanding TY 2022 (FYE 2023-06-30) Schedule L Part II insider loans FROM the 94.5%-government-funded research institute ($608,341 GovernmentGrantsAmt out of $643,586 revenue) to President/Officer John Cashman ($940,415 balance due on $912,000 note that matured Feb 28, 2022) and his 50%-owned for-profit startup ChemRegen Inc. ($335,961 balance due on $135,130/$135,310 seed loan)\u2014equal to 90.4% of total year-end net assets ($1,411,655) and 198.3% of annual revenue. Strictly single-filing TY 2022 loan balance.",
+      "verbatim_schedule_l_supplemental_ty2021": [
+        {
+          "ref": "SCHEDULE L, PART V",
+          "text": "SCHEDULE L, PT II LOAN TO JOHN CASHMAN THE ORGANIZATION ENTERED INTO A NOTE RECEIVABLE ON MAR 28, 2017 WITH JOHN CASHMAN, PRESIDENT OF THE ORGANIZATION. THE NOTE WAS ORIGINALLY ISSUED FOR 912,000 AND MATURES ON FEB 28, 2022 WITH INTEREST ONLY DUE ON AN ANNUAL BASIS. INTEREST ACCRUES AT THE SHORT TERM APPLICABLE RATE PLUS 1% WITH ANNUAL COMPOUNDING. THE NOTE IS SECURED BY THE BALANCE IN JOHN CASHMAN'S DEFERRED COMPENSATION ARRANGEMENT. AS OF JUNE 30 2021 AND 2022, THE OUTSTANDING BALANCE WAS 940,415. LOAN TO CHEMREGEN, INC. CHEMREGEN, INC IS AN ENTITY WHICH IS 50% OWNED BY JOHN CASHMAN, PRESIDENT OF THE ORGANIZATION. THE PURPOSE OF THE LOAN WAS TO SEED THE START UP OF CHEMREGEN. THE BALANCE OF THE RECEIVABLE DUE FROM CHEMREGEN, INC AS OF JUNE 30, 2021 AND 2022 IS 336,101 AND 335,961 RESPECTIVELY."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 1,
+        "total_award_amount_sampled_usd": 1865800.0,
+        "awarding_agencies": [
+          "Department of Health and Human Services"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 103670968,
+            "Award ID": "U01NS112108",
+            "Recipient Name": "HUMAN BIOMOLECULAR RESEARCH INSTITUTE",
+            "Award Amount": 1865800.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2020-05-15",
+            "End Date": "2024-04-30",
+            "Award Type": "COOPERATIVE AGREEMENT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_U01NS112108_075"
+          }
+        ]
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Human Biomolecular Research Institute\" \"John Cashman\" loan OR \"ChemRegen\" OR \"912,000\" OR \"940,415\" OR audit OR fraud"
+        ],
+        "finding": "Zero news articles or public oversight reports found covering HBRI's $940,415 officer loan to President John Cashman (past its Feb 28, 2022 maturity date) or its $335,961 startup seed loan to Cashman's 50%-owned for-profit ChemRegen Inc. while receiving 94.5%\u201399.0% of its revenue from government grants (including $1,865,800 direct HHS/NIH U01NS112108)."
+      },
+      "defamation_safety_note": "Reports verbatim IRS Form 990 Schedule L Part II and Part V disclosures (which note board approval, written agreements, deferred-compensation security for the personal note, and DefaultInd=false) as a governance and taxpayer-stewardship concentration finding without alleging unlawful self-dealing."
+    },
+    {
+      "id": "w19-irs-04",
+      "category": "extreme_insider_business_transactions",
+      "ein": "33-0694603",
+      "org_name": "THE CARITAS CORPORATION",
+      "city": "IRVINE",
+      "state": "CA",
+      "domain": "Housing & Homelessness",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2022",
+      "tax_period_begin": "2022-01-01",
+      "tax_period_end": "2022-12-31",
+      "return_ts": "2023-11-15T10:52:04-06:00",
+      "irs_provenance": {
+        "object_id": "202313199349308866",
+        "xml_filename": "202313199349308866_public.xml",
+        "zip_filename": "2023_TEOS_XML_11A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2023/2023_TEOS_XML_11A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/330694603"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1443685,
+        "CYTotalRevenueAmt": 25570510,
+        "CYTotalExpensesAmt": 26051236,
+        "NetAssetsOrFundBalancesEOYAmt": -11168802,
+        "MaterialDiversionOrMisuseInd": "0",
+        "ScheduleL_PartIV_TotalTransactionAmt": 1847458,
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "interested_party": "REDWITZ INC",
+            "relationship": "ACCOUNTING SERVICES PROVIDED BY REDWITZ",
+            "transaction_amt": 837540,
+            "description": "ACCOUNTING AND MANAGEMENT SERVICES ARE PROVIDED BY REDWITZ INC. TWO OF THE OWNERS OF RRR ARE OFFICERS OF CARITAS; MR. ROBERT REDWITZ IS CEO/CHAIRMAN OF THE BOARD, AND MS. JENNIFER RIVA IS VP OF FINANCE.",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "interested_party": "THE GDR GROUP INC",
+            "relationship": "TECHNOLOGY SERVICES",
+            "transaction_amt": 70736,
+            "description": "TECHNOLOGY SERVICES ARE PROVIDED TO CARITAS BY THE GDR GROUP, INC. (\"GDR\"). THE GDR GROUP, INC. IS A WHOLLY OWNED SUBSIDIARY OF REDWITZ, INC.",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "interested_party": "ROBERT R REDWITZ",
+            "relationship": "CEO/BOARD CHAIRMAN",
+            "transaction_amt": 0,
+            "description": "IN ADDITION TO BEING CEO AND CHAIRMAN OF THE BOARD, MR. REDWITZ IS AN OWNER OF REDWITZ, INC., THE FIRM PROVIDING ACCOUNTING AND MANAGEMENT SERVICES TO CARITAS.",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "interested_party": "JENNIFER E RIVA",
+            "relationship": "VP OF FINANCE",
+            "transaction_amt": 0,
+            "description": "MS. RIVA IS AN OWNER OF REDWITZ, INC., THE FIRM PROVIDING ACCOUNTING AND MANAGEMENT SERVICES TO CARITAS.",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "interested_party": "PARTNERS BANK",
+            "relationship": "BANKING SERVICES",
+            "transaction_amt": 1720,
+            "description": "BANKING FEES PAID BY CARITAS' MOBILE HOME PARKS; ONE OF THE SHAREHOLDERS OF PARTNERS BANK IS MR. ROBERT REDWITZ, THE CEO/CHAIRMAN OF THE BOARD OF CARITAS.",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "interested_party": "REDWITZ INC",
+            "relationship": "RENT",
+            "transaction_amt": 127693,
+            "description": "RENT PAID BY CARITAS' MOBILE HOME PARKS; ONE OF THE SHAREHOLDERS OF REDWITZ, INC. IS MR. ROBERT REDWITZ, THE CEO/CHAIRMAN OF THE BOARD OF CARITAS. ONE OF THE SHAREHOLDERS OF REDWITZ, INC. IS AN OFFICER OF CARITAS; MS. JENNIFER RIVA IS VP OF FINANCE.",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "interested_party": "TRIDENT LTD",
+            "relationship": "SERVICES",
+            "transaction_amt": 33000,
+            "description": "SERVICES PERTAINING TO NEWSLETTER AND MEDIA ARTICLE PREPARATION. THE OWNER OF TRIDENT LTD, DR. MICHAEL HARRIS, IS ONE OF THE FOUNDERS OF THE CARITAS CORPORATION.",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "interested_party": "BIRTCHER ANDERSON",
+            "relationship": "PROPERTY MANAGEMENT SERVICES",
+            "transaction_amt": 776769,
+            "description": "BIRTCHER ANDERSON PROVIDES PROPERTY MANAGEMENT SERVICES; ONE OF THE OWNERS OF BIRTCHER ANDERSON, BOB THIERGARTNER, IS A BOARD MEMBER OF CARITAS.",
+            "sharing_of_revenues_ind": "0"
+          }
+        ]
+      },
+      "headline_metric_usd": 1847458,
+      "headline_metric_basis": "Combined $1,847,458 in single-year TY 2022 Schedule L Part IV payments across 6 insider-owned business transactions ($837,540 accounting/management + $127,693 rent to Redwitz Inc. owned by CEO/Chairman Robert R. Redwitz and VP of Finance Jennifer E. Riva; $70,736 tech services to Redwitz subsidiary The GDR Group Inc.; $776,769 property management to Birtcher Anderson co-owned by board member Bob Thiergartner; $33,000 to founder Dr. Michael Harris's Trident Ltd; and $1,720 banking fees to Partners Bank where Redwitz is a shareholder) alongside -$11,168,802 negative year-end net assets and $1,443,685 in GovernmentGrantsAmt. Strictly single-filing Schedule L Part IV sum.",
+      "usaspending_verification": {
+        "verified": false,
+        "award_count_2018_2026": 0,
+        "total_award_amount_sampled_usd": 0.0,
+        "note": "USASpending.gov shows 0 direct federal prime awards; the sworn $1,443,685 TY 2022 GovernmentGrantsAmt reflects state/local public housing assistance and government grants supporting its California affordable mobile home park portfolio."
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Caritas Corporation\" \"Redwitz\" OR \"Birtcher Anderson\" Irvine \"conflict\" OR \"self-dealing\" OR \"insider\" OR \"990\" OR investigation"
+        ],
+        "finding": "Zero news articles or investigative reports found examining The Caritas Corporation's $1,847,458 in single-year Schedule L Part IV payments to CEO/officer/director/founder-owned firms alongside -$11.17M negative net assets; only automated Form 990 aggregators (ProPublica, Philanthropy.org, Impala) index the filing."
+      },
+      "defamation_safety_note": "Reports verbatim TY 2022 Form 990 Schedule L Part IV disclosures of lawful related-party vendor and rent contracts alongside balance-sheet net assets without alleging unlawful self-dealing or fraud."
+    },
+    {
+      "id": "w19-irs-05",
+      "category": "extreme_insider_business_transactions",
+      "ein": "46-2972741",
+      "org_name": "HEALTH ACCESS FOR ALL INC",
+      "dba": "Angeles Community Health Center",
+      "city": "LOS ANGELES",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2022",
+      "tax_period_begin": "2022-01-01",
+      "tax_period_end": "2022-12-31",
+      "return_ts": "2023-11-15T17:21:19-06:00",
+      "irs_provenance": {
+        "object_id": "202323199349326237",
+        "xml_filename": "202323199349326237_public.xml",
+        "zip_filename": "2023_TEOS_XML_11A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2023/2023_TEOS_XML_11A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/462972741"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 3329587,
+        "CYTotalRevenueAmt": 18786731,
+        "CYTotalExpensesAmt": 17625367,
+        "NetAssetsOrFundBalancesEOYAmt": 7656199,
+        "MaterialDiversionOrMisuseInd": "0",
+        "ScheduleL_PartII_Loans": [
+          {
+            "person": "PEYMAN BANOONI MEDICAL GROUP",
+            "relationship": "CEO",
+            "purpose": "OPERATING EXPENSES",
+            "loan_to_org": null,
+            "loan_from_org": "X",
+            "original_principal_amt": 41412,
+            "balance_due_amt": 41412,
+            "default_ind": "0",
+            "board_approval_ind": "1",
+            "written_agreement_ind": "1"
+          }
+        ],
+        "ScheduleL_PartIV_TotalTransactionAmt": 1824702,
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "interested_party": "JB & CS 7TH ST LLC",
+            "relationship": "SEE SUPPLEMENTAL",
+            "transaction_amt": 678744,
+            "description": "RENT EXPENSE",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "interested_party": "SEVILLE 6208 LLC",
+            "relationship": "SEE SUPPLEMENTAL",
+            "transaction_amt": 376684,
+            "description": "RENT EXPENSE",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "interested_party": "1030 GARDENA LLC",
+            "relationship": "SEE SUPPLEMENTAL",
+            "transaction_amt": 469063,
+            "description": "RENT EXPENSE",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "interested_party": "6120 HP INVESTMENT LLC",
+            "relationship": "SEE SUPPLEMENTAL",
+            "transaction_amt": 300211,
+            "description": "RENT EXPENSE",
+            "sharing_of_revenues_ind": "0"
+          }
+        ]
+      },
+      "headline_metric_usd": 1824702,
+      "headline_metric_basis": "Combined $1,824,702 in single-year TY 2022 Schedule L Part IV clinic rent payments (9.7% of $18,786,731 total revenue) paid across 4 LLCs owned by the FQHC's CEO and Dental Director (JB & CS 7th St LLC $678,744; 1030 Gardena LLC $469,063; Seville 6208 LLC $376,684; 6120 HP Investment LLC $300,211) with annual incremental rent increases through February 2027, separate from a $41,412 Schedule L Part II loan FROM the nonprofit to Peyman Banooni Medical Group (CEO) and $3,329,587 in TY 2022 GovernmentGrantsAmt. Strictly single-filing Schedule L Part IV sum (does not add the $41,412 loan or $3.33M grants).",
+      "verbatim_schedule_l_supplemental": [
+        {
+          "ref": "SCHEDULE L, PART IV, LINE (1), LINE (2), LINE (3), LINE (4)",
+          "text": "THE ORGANIZATION MAINTAINS LEASE AGREEMENTS FOR THE CLINICS LOCATED IN LOS ANGELES, HUNTINGTON PARK, AND GARDEN WITH RELATED PARTIES. THE PROPERTIES ARE OWNED BY THE CHIEF EXECUTIVE OFFICER AND THE DENTAL DIRECTOR OF THE ORGANIZATION. AGGREGATE MONTHLY RENT UNDER THE LEASE IS APPROXIMATELY $137,578, WITH ANNUAL INCREMENTAL RENT INCREASES THROUGH FEBRUARY 2027. RENT EXPENSE TO THE RELATED PARTIES TOTALED $1,824,701 FOR THE YEAR ENDED DECEMBER 31, 2022."
+        }
+      ],
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 6,
+        "total_award_amount_sampled_usd": 3273397.0,
+        "awarding_agencies": [
+          "Department of Health and Human Services"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 99634431,
+            "Award ID": "H8F40526",
+            "Recipient Name": "HEALTH ACCESS FOR ALL INC.",
+            "Award Amount": 2075375.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2021-04-01",
+            "End Date": "2023-03-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8F40526_075"
+          },
+          {
+            "internal_id": 99631835,
+            "Award ID": "H8D35716",
+            "Recipient Name": "HEALTH ACCESS FOR ALL INC.",
+            "Award Amount": 649655.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2020-04-01",
+            "End Date": "2021-03-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8D35716_075"
+          },
+          {
+            "internal_id": 99633036,
+            "Award ID": "H8E37807",
+            "Recipient Name": "HEALTH ACCESS FOR ALL INC.",
+            "Award Amount": 259114.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2020-05-01",
+            "End Date": "2021-04-30",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8E37807_075"
+          },
+          {
+            "internal_id": 99636674,
+            "Award ID": "H8G48501",
+            "Recipient Name": "HEALTH ACCESS FOR ALL INC.",
+            "Award Amount": 198333.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2022-12-01",
+            "End Date": "2023-12-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8G48501_075"
+          },
+          {
+            "internal_id": 99630175,
+            "Award ID": "H8C34033",
+            "Recipient Name": "HEALTH ACCESS FOR ALL INC.",
+            "Award Amount": 55560.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2020-03-15",
+            "End Date": "2021-01-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8C34033_075"
+          }
+        ]
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"Health Access for All\" \"Peyman Banooni\" OR \"JB & CS 7th\" OR \"Seville 6208\" OR \"1030 Gardena\" rent OR lease OR conflict OR investigation"
+        ],
+        "finding": "Zero news articles or public investigations found covering Health Access for All Inc.'s $1,824,702 single-year clinic lease payments to 4 LLCs owned by its CEO and Dental Director or its $41,412 loan to the CEO's medical group; only ProPublica and Philanthropy.org index the raw 990."
+      },
+      "defamation_safety_note": "Reports verbatim TY 2022 Form 990 Schedule L Part II, Part IV, and Part V disclosures of related-party clinic leases and an operating loan alongside USASpending HHS/HRSA grant records without alleging unlawful conduct."
+    },
+    {
+      "id": "w19-irs-06",
+      "category": "extreme_insider_business_transactions",
+      "ein": "95-4764981",
+      "org_name": "ST ANTHONY MEDICAL CENTERS",
+      "city": "LOS ANGELES",
+      "state": "CA",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "governance_conflict",
+      "tax_yr": "2021",
+      "tax_period_begin": "2021-07-01",
+      "tax_period_end": "2022-06-30",
+      "return_ts": "2023-04-27T17:00:56-05:00",
+      "irs_provenance": {
+        "object_id": "202341179349300234",
+        "xml_filename": "202341179349300234_public.xml",
+        "zip_filename": "2023_TEOS_XML_05A.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2023/2023_TEOS_XML_05A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/954764981"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 2394902,
+        "CYTotalRevenueAmt": 6724599,
+        "CYTotalExpensesAmt": 6626640,
+        "NetAssetsOrFundBalancesEOYAmt": 2982874,
+        "MaterialDiversionOrMisuseInd": "0",
+        "ScheduleL_PartII_LoansToOrg": [
+          {
+            "person": "DR GIHAN ANTHONY",
+            "relationship": "SPOUSE OF CEO",
+            "purpose": "SUPPORT",
+            "loan_to_org": "X",
+            "loan_from_org": null,
+            "original_principal_amt": 75380,
+            "balance_due_amt": 75380,
+            "default_ind": "0",
+            "board_approval_ind": "1",
+            "written_agreement_ind": "1"
+          },
+          {
+            "person": "GAF MANAGEMENT",
+            "relationship": "100% OWNED BY CEO",
+            "purpose": "RENTAL FEES",
+            "loan_to_org": "X",
+            "loan_from_org": null,
+            "original_principal_amt": 250000,
+            "balance_due_amt": 250000,
+            "default_ind": "0",
+            "board_approval_ind": "1",
+            "written_agreement_ind": "1"
+          }
+        ],
+        "ScheduleL_PartIV_TotalTransactionAmt": 1169585,
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "interested_party": "DR GIHAN ANTHONY DDS",
+            "relationship": "SPOUSE OF CEO",
+            "transaction_amt": 295785,
+            "description": "DENTAL SVCS",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "interested_party": "GAF MANAGEMENT LLP",
+            "relationship": "100% OWNED BY CEO",
+            "transaction_amt": 764750,
+            "description": "RENTAL FEES",
+            "sharing_of_revenues_ind": "0"
+          },
+          {
+            "interested_party": "ST PAUL MANAGEMENT",
+            "relationship": "100% OWNED BY CEO",
+            "transaction_amt": 109050,
+            "description": "RENTAL FEES",
+            "sharing_of_revenues_ind": "0"
+          }
+        ]
+      },
+      "headline_metric_usd": 1169585,
+      "headline_metric_basis": "Combined $1,169,585 in single-year TY 2021 (FYE 2022-06-30) Schedule L Part IV payments (17.4% of $6,724,599 total revenue) from a 35.6%-government-funded Los Angeles community clinic ($2,394,902 GovernmentGrantsAmt; $6,164,763 in sampled direct HHS/HRSA awards on USASpending.gov) to two entities 100%-owned by its CEO (GAF Management LLP $764,750 rental fees; St Paul Management $109,050 rental fees) plus the CEO's spouse (Dr. Gihan Anthony DDS $295,785 dental services). Strictly single-filing Schedule L Part IV sum (does not add $325,380 in Schedule L Part II loans to org or $2.39M grants).",
+      "usaspending_verification": {
+        "verified": true,
+        "award_count_sampled": 7,
+        "total_award_amount_sampled_usd": 6164763.0,
+        "awarding_agencies": [
+          "Department of Health and Human Services"
+        ],
+        "top_awards": [
+          {
+            "internal_id": 99628205,
+            "Award ID": "H80CS28369",
+            "Recipient Name": "ST. ANTHONY MEDICAL CENTERS, A NONPROFIT CORPORATION",
+            "Award Amount": 3464158.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2015-05-01",
+            "End Date": "2020-05-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H80CS28369_075"
+          },
+          {
+            "internal_id": 99634546,
+            "Award ID": "H8F40648",
+            "Recipient Name": "ST. ANTHONY MEDICAL CENTERS, A NONPROFIT CORPORATION",
+            "Award Amount": 1640375.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2021-04-01",
+            "End Date": "2024-03-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8F40648_075"
+          },
+          {
+            "internal_id": 99631857,
+            "Award ID": "H8D35738",
+            "Recipient Name": "ST. ANTHONY MEDICAL CENTERS, A NONPROFIT CORPORATION",
+            "Award Amount": 638900.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2020-04-01",
+            "End Date": "2021-03-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8D35738_075"
+          },
+          {
+            "internal_id": 99633722,
+            "Award ID": "H8E38494",
+            "Recipient Name": "ST. ANTHONY MEDICAL CENTERS, A NONPROFIT CORPORATION",
+            "Award Amount": 209314.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2020-05-01",
+            "End Date": "2022-04-30",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8E38494_075"
+          },
+          {
+            "internal_id": 99636503,
+            "Award ID": "H8G48330",
+            "Recipient Name": "ST. ANTHONY MEDICAL CENTERS, A NONPROFIT CORPORATION",
+            "Award Amount": 140940.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Start Date": "2022-12-01",
+            "End Date": "2023-12-31",
+            "Award Type": "PROJECT GRANT (B)",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8G48330_075"
+          }
+        ]
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "queries_run": [
+          "\"St. Anthony Medical Centers\" OR \"St Anthony Medical Centers\" \"GAF Management\" OR \"Gihan Anthony\" OR \"St Paul Management\" rent OR conflict OR fraud OR investigation"
+        ],
+        "finding": "Literally zero search results found across news or web sources covering St. Anthony Medical Centers' $1,169,585 in single-year payments to CEO-owned rental management entities and the CEO's spouse."
+      },
+      "defamation_safety_note": "Reports verbatim TY 2021 Form 990 Schedule L Part IV disclosures alongside USASpending HHS/HRSA grant records as a related-party concentration finding without alleging unlawful self-dealing or fraud."
+    }
+  ]
+}

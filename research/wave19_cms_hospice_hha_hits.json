@@ -1,0 +1,1192 @@
+{
+  "metadata": {
+    "wave": 19,
+    "hunter": "cms-hospice-hha-19",
+    "generated_utc": "2026-12-26T11:56:50Z",
+    "scope": "California Medicare Hospice (FY 2022\u20132024 + CY 2024\u20132025 Care Compare HCI) & Home Health Agency (CY 2022\u20132024) Live-API Statistical Outliers, Shared-Owner Chains & Shared-Address Clusters",
+    "cms_datasets_queried": {
+      "hospice_utilization_fy2024": "a188cf07-b76b-4353-a75c-8fc48bb79655",
+      "hospice_utilization_fy2023": "f8fad9ec-84a0-4836-b96a-b37b9509a7e4",
+      "hospice_utilization_fy2022": "e50d8bd9-d955-4037-af58-d20f223128a3",
+      "hha_utilization_cy2024": "7013adbd-3cf9-4a64-a61f-d7d65a0eaa97",
+      "hha_utilization_cy2023": "51d84821-8fc0-45ce-820c-38be22d1736f",
+      "hha_utilization_cy2022": "672e81ea-f675-4f48-ae2e-e4492d996a3f",
+      "hospice_care_compare_hci_nov2026": "252m-zfp9",
+      "hospice_enrollments_2026q4": "70660a53-8dc0-43b3-bb34-262a68943309",
+      "hospice_all_owners_2026q4": "79b1d3bd-5780-44a0-b878-64183b18592c",
+      "hha_enrollments_2026q4": "bd36db5c-c05d-4f37-8ab6-e69fd0fcd21c",
+      "hha_all_owners_2026q4": "87e65a9e-3695-4b48-bd5c-4d5f4dfc7f08",
+      "hhs_oig_leie_csv": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv"
+    },
+    "audit_dataset_overlap_check": {
+      "existing_cases_checked": 318,
+      "duplicate_ccns_found": 0,
+      "duplicate_buildings_found": 0,
+      "total_ccns_in_deliverable": 17
+    },
+    "defamation_guardrail_notice": "All 6 discoveries document uncharged, verifiable CMS Medicare statistical anomalies and ownership/address clustering patterns. Statistical outliers are NOT proof of criminal fraud or False Claims Act liability without clinical/claims audit or enforcement action.",
+    "combined_2024_medicare_payments_usd": 61020113.0,
+    "combined_2022_2024_medicare_payments_usd": 117127953.0
+  },
+  "california_peer_benchmarks": {
+    "california_hospice_fy2024": {
+      "cms_dataset_uuid": "a188cf07-b76b-4353-a75c-8fc48bb79655",
+      "provider_count": 1819,
+      "median_medicare_payment_usd": 1199037.0,
+      "median_beneficiaries": 49.0,
+      "median_alos_days": 100.72,
+      "median_payment_per_beneficiary_usd": 22310.52,
+      "median_nursing_minutes_per_service_day": 12.06,
+      "care_compare_hci_dataset_id": "252m-zfp9",
+      "care_compare_measure_period": "01/01/2024 - 12/31/2025",
+      "median_live_discharge_rate_pct_n1223": 40.74,
+      "live_discharge_cohort_count": 1223
+    },
+    "california_hha_cy2024": {
+      "cms_dataset_uuid": "7013adbd-3cf9-4a64-a61f-d7d65a0eaa97",
+      "provider_count": 2240,
+      "median_medicare_payment_usd": 842740.0,
+      "median_beneficiaries": 92.5,
+      "median_episodes_per_beneficiary": 3.73,
+      "median_payment_per_beneficiary_usd": 8446.5,
+      "median_outlier_payment_usd": 24451.0,
+      "median_outlier_share_of_payment_pct": 3.15,
+      "statutory_medicare_hha_outlier_cap_pct": 10.0
+    }
+  },
+  "discoveries": [
+    {
+      "id": "w19-hha-gevorgyan-3ccn-outlier-cap-migration-chain",
+      "program": "Medicare Home Health Agency (Part A/B Post-Acute Care)",
+      "category": "Multi-CCN Shared-Owner HHA Outlier-Cap & Billing-Migration Anomaly",
+      "region": "Los Angeles County (Van Nuys & Panorama City, San Fernando Valley)",
+      "title": "Single-Owner 3-CCN Home Health Network (John H. Gevorgyan \u2014 On Call Home Care, Elevate Home Health & Ares Home Health): $20.98M CY 2024 ($51.40M CY 2022\u20132024), Two of California's Top 3 Outlier-Payment Agencies & 9.7%\u201310.1% Statutory Outlier-Cap Saturation",
+      "summary": "Live CMS PECOS ownership data (Q4 2026) linked to CY 2022\u20132024 Medicare Home Health Utilization shows that a single individual owner (John H. Gevorgyan, CMS Owner Associate ID 0547653560) indirectly owns 100% of three active San Fernando Valley Home Health Agencies via three holding companies (On Call Group Inc, Elevate Medical Management, and Ares Healthcare Group Inc) that collectively received $20,976,651 in CY 2024 ($51,401,564 over CY 2022\u20132024). All three separately-certified CCNs simultaneously sit at Medicare's statutory 10% HHA outlier payment ceiling (10.1%, 9.7%, and 9.8% \u2014 totaling $2,080,595 in CY 2024 outlier payments vs. the CA HHA median of $24,451), including California's #1 (559635 On Call Home Care, $1,003,367 outlier) and #3 (753116 Elevate Home Health, $823,453 outlier) agencies statewide. Across CY 2022\u20132024, Medicare revenue shifted sharply across the owner's three CCNs: Ares Home Health (14412 Friar St STE 202) fell from $10.35M (2022) and $9.73M (2023) to $2.59M (2024), while On Call Home Care one floor below (14412 Friar St STE 102) surged from $0.44M (2022) to $9.94M (2024, 6.57 episodes/bene) and newly-billing Elevate Home Health (14547 Titus St STE 110A, Panorama City) jumped from $0 (2023) to $8.45M in its first utilization year (2024).",
+      "defamation_guardrail_status": "UNCHARGED STATISTICAL CMS ANOMALY / AUDIT TARGET \u2014 NOT PROOF OF FRAUD. None of the three agencies or their owner appear on HHS OIG LEIE (checked Dec 26, 2026) or in DOJ/press enforcement records. High outlier payments and cross-CCN volume shifts can reflect specialized high-acuity nursing cohorts or corporate restructuring and require clinical/claims audit to determine medical necessity.",
+      "novelty_and_press_check": {
+        "checked_date": "2026-12-26",
+        "prior_press_or_doj_coverage": false,
+        "queries_run": [
+          "\"John Gevorgyan\" OR \"John H Gevorgyan\" (\"On Call Home Care\" OR \"Elevate Home Health\" OR \"Ares Home Health\" OR fraud OR indicted)",
+          "\"On Call Home Care\" Van Nuys Medicare OR fraud OR DOJ OR OIG",
+          "\"Elevate Home Health\" \"Panorama City\" OR \"14547 Titus\" Medicare OR fraud OR DOJ",
+          "\"Ares Home Health\" \"Van Nuys\" OR \"14412 Friar\" fraud OR DOJ OR OIG OR news"
+        ],
+        "finding": "Zero DOJ press releases, zero HHS-OIG LEIE exclusions, zero news articles; only generic Medicare Care Compare and CA HCAI directory pages exist."
+      },
+      "cms_dataset_uuids": {
+        "hha_utilization_cy2024": "7013adbd-3cf9-4a64-a61f-d7d65a0eaa97",
+        "hha_utilization_cy2023": "51d84821-8fc0-45ce-820c-38be22d1736f",
+        "hha_utilization_cy2022": "672e81ea-f675-4f48-ae2e-e4492d996a3f",
+        "hha_enrollments_2026q4": "bd36db5c-c05d-4f37-8ab6-e69fd0fcd21c",
+        "hha_all_owners_2026q4": "87e65a9e-3695-4b48-bd5c-4d5f4dfc7f08"
+      },
+      "cluster_totals": {
+        "ccn_count": 3,
+        "active_q4_2026_count": 3,
+        "cy2024_medicare_payment_usd": 20976651.0,
+        "cy2023_medicare_payment_usd": 17417816.0,
+        "cy2022_medicare_payment_usd": 10789944.0,
+        "cumulative_cy2022_2024_payment_usd": 49184411.0,
+        "cy2024_outlier_payment_usd": 2080595.0,
+        "cy2024_outlier_share_pct": 9.92,
+        "cy2024_beneficiaries_sum": 1803,
+        "cy2024_episodes_sum": 9018
+      },
+      "providers": [
+        {
+          "ccn": "559635",
+          "npi": "1639701790",
+          "enrollment_id": "O20210419000584",
+          "provider_name": "ON CALL HOME CARE INC",
+          "address": "14412 FRIAR ST STE 102",
+          "city": "VAN NUYS",
+          "state": "CA",
+          "zip": "914012124",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "cy2024_medicare_payment_usd": 9938009.0,
+          "cy2023_medicare_payment_usd": 7690682.0,
+          "cy2022_medicare_payment_usd": 444265.0,
+          "cumulative_cy2022_2024_payment_usd": 18072956.0,
+          "cy2024_beneficiaries": 660,
+          "cy2024_episodes": 4333,
+          "cy2024_episodes_per_beneficiary": 6.57,
+          "episodes_per_bene_vs_ca_median_ratio": 1.76,
+          "cy2024_payment_per_beneficiary_usd": 15057.59,
+          "payment_per_bene_vs_ca_median_ratio": 1.78,
+          "cy2024_outlier_payment_usd": 1003367.0,
+          "cy2024_outlier_share_pct": 10.1,
+          "outlier_payment_vs_ca_median_ratio": 41.04,
+          "cy2024_nursing_visits": 78137,
+          "cy2024_dual_eligible_pct": 96.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "0547653560",
+              "owner_type": "Individual",
+              "owner_name": "JOHN H GEVORGYAN",
+              "roles": [
+                "5% OR GREATER INDIRECT OWNERSHIP INTEREST",
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": "100"
+            },
+            {
+              "owner_associate_id": "9739597428",
+              "owner_type": "Organization",
+              "owner_name": "ON CALL GROUP INC",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST"
+              ],
+              "ownership_pct": "100"
+            }
+          ]
+        },
+        {
+          "ccn": "753116",
+          "npi": "1760076723",
+          "enrollment_id": "O20210720000013",
+          "provider_name": "ELEVATE HOME HEALTH INC",
+          "address": "14547 TITUS ST STE 110A",
+          "city": "PANORAMA CITY",
+          "state": "CA",
+          "zip": "914024919",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "cy2024_medicare_payment_usd": 8451103.0,
+          "cy2023_medicare_payment_usd": 0.0,
+          "cy2022_medicare_payment_usd": 0.0,
+          "cumulative_cy2022_2024_payment_usd": 8451103.0,
+          "cy2024_beneficiaries": 659,
+          "cy2024_episodes": 3498,
+          "cy2024_episodes_per_beneficiary": 5.31,
+          "episodes_per_bene_vs_ca_median_ratio": 1.42,
+          "cy2024_payment_per_beneficiary_usd": 12824.13,
+          "payment_per_bene_vs_ca_median_ratio": 1.52,
+          "cy2024_outlier_payment_usd": 823453.0,
+          "cy2024_outlier_share_pct": 9.74,
+          "outlier_payment_vs_ca_median_ratio": 33.68,
+          "cy2024_nursing_visits": 59427,
+          "cy2024_dual_eligible_pct": 95.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "0547653560",
+              "owner_type": "Individual",
+              "owner_name": "JOHN H GEVORGYAN",
+              "roles": [
+                "5% OR GREATER INDIRECT OWNERSHIP INTEREST",
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": null
+            },
+            {
+              "owner_associate_id": "8729481478",
+              "owner_type": "Organization",
+              "owner_name": "ELEVATE MEDICAL MANAGEMENT",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST"
+              ],
+              "ownership_pct": "100"
+            }
+          ]
+        },
+        {
+          "ccn": "559412",
+          "npi": "1528523669",
+          "enrollment_id": "O20200218001033",
+          "provider_name": "ARES HOME HEALTH INC",
+          "address": "14412 FRIAR ST STE 202",
+          "city": "VAN NUYS",
+          "state": "CA",
+          "zip": "914012124",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "cy2024_medicare_payment_usd": 2587539.0,
+          "cy2023_medicare_payment_usd": 9727134.0,
+          "cy2022_medicare_payment_usd": 10345679.0,
+          "cumulative_cy2022_2024_payment_usd": 22660352.0,
+          "cy2024_beneficiaries": 484,
+          "cy2024_episodes": 1187,
+          "cy2024_episodes_per_beneficiary": 2.45,
+          "episodes_per_bene_vs_ca_median_ratio": 0.66,
+          "cy2024_payment_per_beneficiary_usd": 5346.15,
+          "payment_per_bene_vs_ca_median_ratio": 0.63,
+          "cy2024_outlier_payment_usd": 253775.0,
+          "cy2024_outlier_share_pct": 9.81,
+          "outlier_payment_vs_ca_median_ratio": 10.38,
+          "cy2024_nursing_visits": 15753,
+          "cy2024_dual_eligible_pct": 97.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "0547653560",
+              "owner_type": "Individual",
+              "owner_name": "JOHN H GEVORGYAN",
+              "roles": [
+                "5% OR GREATER INDIRECT OWNERSHIP INTEREST",
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": "100"
+            },
+            {
+              "owner_associate_id": "5991132763",
+              "owner_type": "Organization",
+              "owner_name": "ARES HEALTHCARE GROUP, INC.",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST"
+              ],
+              "ownership_pct": "100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w19-hha-burbank-3800-w-burbank-4ccn-epb-outlier-cluster",
+      "program": "Medicare Home Health Agency (Part A/B Post-Acute Care)",
+      "category": "Shared-Address HHA Extreme Episodes-per-Beneficiary & Outlier-Cap Cluster",
+      "region": "Los Angeles County (Burbank)",
+      "title": "3800 W Burbank Blvd 4-HHA Shared-Address Cluster (GMM, M.A., Vida & MMA Home Health): #1 & #2 Highest Episodes-per-Beneficiary Agencies in California (8.17 & 8.12 Ep/Bene), $11.82M CY 2024 ($26.33M CY 2022\u20132024) & All Four at 9.6%\u201310.1% Outlier Cap",
+      "summary": "A single Burbank office building at 3800 W Burbank Blvd (Suites 100, 101, 103, and 105) houses four active, separately-certified Medicare Home Health Agencies that collectively billed $11,823,058 in CY 2024 ($26,332,855 over CY 2022\u20132024) across 750 beneficiaries and 5,660 episodes (7.55 weighted episodes/beneficiary \u2014 2.02x the California HHA median of 3.73). Remarkably, the building contains both the #1 (757029 GMM Home Health Care Inc, STE 103: 8.17 episodes/bene, $4.87M, up from $0 in CY 2022) and #2 (559156 M.A. Home Health Services Inc, STE 100: 8.12 episodes/bene, $3.28M) highest episodes-per-beneficiary Medicare HHAs (among agencies billing >=$3M) in all of California, alongside neighboring suites 059577 Vida Home Health Services (STE 101: 6.65 ep/b, $2.03M) and 559039 MMA Home Health Care (STE 105: 6.19 ep/b, $1.64M). Every single agency in the building simultaneously hits Medicare's ~10% statutory outlier cap (9.7%, 9.6%, 10.1%, and 9.9% \u2014 $1,156,071 combined CY 2024 outlier payments) and averages $15,764/beneficiary (1.87x CA median of $8,446.50). All four list distinct 100% individual owners in PECOS and remain Active in Q4 2026.",
+      "defamation_guardrail_status": "UNCHARGED STATISTICAL CMS ANOMALY / AUDIT TARGET \u2014 NOT PROOF OF FRAUD. None of the four agencies or their listed PECOS owners appear on HHS OIG LEIE (checked Dec 26, 2026) or in DOJ enforcement actions. Shared medical-office buildings and high episode counts are statistical risk indicators that require medical-record review rather than evidence of unlawful conduct.",
+      "novelty_and_press_check": {
+        "checked_date": "2026-12-26",
+        "prior_press_or_doj_coverage": false,
+        "queries_run": [
+          "\"3800 W Burbank\" (\"GMM Home Health\" OR \"M.A. Home Health\" OR \"MMA Home Health\" OR \"Vida Home Health\")"
+        ],
+        "finding": "Zero press articles, zero DOJ/OIG actions; only CA HCAI facility profiles, NPPES NPI records, and Medicare Care Compare directory listings."
+      },
+      "cms_dataset_uuids": {
+        "hha_utilization_cy2024": "7013adbd-3cf9-4a64-a61f-d7d65a0eaa97",
+        "hha_utilization_cy2023": "51d84821-8fc0-45ce-820c-38be22d1736f",
+        "hha_utilization_cy2022": "672e81ea-f675-4f48-ae2e-e4492d996a3f",
+        "hha_enrollments_2026q4": "bd36db5c-c05d-4f37-8ab6-e69fd0fcd21c",
+        "hha_all_owners_2026q4": "87e65a9e-3695-4b48-bd5c-4d5f4dfc7f08"
+      },
+      "cluster_totals": {
+        "ccn_count": 4,
+        "active_q4_2026_count": 4,
+        "cy2024_medicare_payment_usd": 11823058.0,
+        "cy2023_medicare_payment_usd": 8699596.0,
+        "cy2022_medicare_payment_usd": 5810201.0,
+        "cumulative_cy2022_2024_payment_usd": 26332855.0,
+        "cy2024_outlier_payment_usd": 1156071.0,
+        "cy2024_outlier_share_pct": 9.78,
+        "cy2024_beneficiaries_sum": 750,
+        "cy2024_episodes_sum": 5660,
+        "weighted_episodes_per_beneficiary": 7.55
+      },
+      "providers": [
+        {
+          "ccn": "757029",
+          "npi": "1497370340",
+          "enrollment_id": "O20201215000624",
+          "provider_name": "GMM HOME HEALTH CARE INC",
+          "address": "3800 W BURBANK BLVD STE 103",
+          "city": "BURBANK",
+          "state": "CA",
+          "zip": "915052148",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "cy2024_medicare_payment_usd": 4866892.0,
+          "cy2023_medicare_payment_usd": 2217019.0,
+          "cy2022_medicare_payment_usd": 0.0,
+          "cumulative_cy2022_2024_payment_usd": 7083911.0,
+          "cy2024_beneficiaries": 294,
+          "cy2024_episodes": 2402,
+          "cy2024_episodes_per_beneficiary": 8.17,
+          "episodes_per_bene_vs_ca_median_ratio": 2.19,
+          "cy2024_payment_per_beneficiary_usd": 16554.05,
+          "payment_per_bene_vs_ca_median_ratio": 1.96,
+          "cy2024_outlier_payment_usd": 473857.0,
+          "cy2024_outlier_share_pct": 9.74,
+          "outlier_payment_vs_ca_median_ratio": 19.38,
+          "cy2024_nursing_visits": 13451,
+          "cy2024_dual_eligible_pct": 42.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "2668714866",
+              "owner_type": "Individual",
+              "owner_name": "VARUJAN NAJARYAN",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST",
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": "100"
+            },
+            {
+              "owner_associate_id": "6709183585",
+              "owner_type": "Individual",
+              "owner_name": "VACHE KIRAKOSYAN",
+              "roles": [
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": null
+            }
+          ]
+        },
+        {
+          "ccn": "559156",
+          "npi": "1942693338",
+          "enrollment_id": "O20170915003320",
+          "provider_name": "M.A. HOME HEALTH SERVICES, INC.",
+          "address": "3800 W BURBANK BLVD STE 100",
+          "city": "BURBANK",
+          "state": "CA",
+          "zip": "915052147",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "cy2024_medicare_payment_usd": 3282193.0,
+          "cy2023_medicare_payment_usd": 2981855.0,
+          "cy2022_medicare_payment_usd": 2255250.0,
+          "cumulative_cy2022_2024_payment_usd": 8519298.0,
+          "cy2024_beneficiaries": 193,
+          "cy2024_episodes": 1567,
+          "cy2024_episodes_per_beneficiary": 8.12,
+          "episodes_per_bene_vs_ca_median_ratio": 2.18,
+          "cy2024_payment_per_beneficiary_usd": 17006.18,
+          "payment_per_bene_vs_ca_median_ratio": 2.01,
+          "cy2024_outlier_payment_usd": 314654.0,
+          "cy2024_outlier_share_pct": 9.59,
+          "outlier_payment_vs_ca_median_ratio": 12.87,
+          "cy2024_nursing_visits": 10014,
+          "cy2024_dual_eligible_pct": 48.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "2163991035",
+              "owner_type": "Individual",
+              "owner_name": "ALINA MKRTCHYAN",
+              "roles": [
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": null
+            },
+            {
+              "owner_associate_id": "8022387372",
+              "owner_type": "Individual",
+              "owner_name": "ZOGRAB NADZHARYAN",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST",
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": "100"
+            }
+          ]
+        },
+        {
+          "ccn": "059577",
+          "npi": "1942561071",
+          "enrollment_id": "O20121205000423",
+          "provider_name": "VIDA HOME HEALTH SERVICES., INC",
+          "address": "3800 W BURBANK BLVD STE 101",
+          "city": "BURBANK",
+          "state": "CA",
+          "zip": "915052148",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "cy2024_medicare_payment_usd": 2030332.0,
+          "cy2023_medicare_payment_usd": 1835487.0,
+          "cy2022_medicare_payment_usd": 2008342.0,
+          "cumulative_cy2022_2024_payment_usd": 5874161.0,
+          "cy2024_beneficiaries": 139,
+          "cy2024_episodes": 924,
+          "cy2024_episodes_per_beneficiary": 6.65,
+          "episodes_per_bene_vs_ca_median_ratio": 1.78,
+          "cy2024_payment_per_beneficiary_usd": 14606.71,
+          "payment_per_bene_vs_ca_median_ratio": 1.73,
+          "cy2024_outlier_payment_usd": 205490.0,
+          "cy2024_outlier_share_pct": 10.12,
+          "outlier_payment_vs_ca_median_ratio": 8.4,
+          "cy2024_nursing_visits": 6100,
+          "cy2024_dual_eligible_pct": 88.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "0042657959",
+              "owner_type": "Individual",
+              "owner_name": "MARINA TIFTIKCHYAN",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST",
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": "100"
+            },
+            {
+              "owner_associate_id": "5890264998",
+              "owner_type": "Individual",
+              "owner_name": "OGANES SARYAN",
+              "roles": [
+                "CONTRACTED MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": null
+            }
+          ]
+        },
+        {
+          "ccn": "559039",
+          "npi": "1063926830",
+          "enrollment_id": "O20190425002039",
+          "provider_name": "MMA HOME HEALTH CARE, INC",
+          "address": "3800 W BURBANK BLVD STE 105",
+          "city": "BURBANK",
+          "state": "CA",
+          "zip": "915052148",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "cy2024_medicare_payment_usd": 1643641.0,
+          "cy2023_medicare_payment_usd": 1665235.0,
+          "cy2022_medicare_payment_usd": 1546609.0,
+          "cumulative_cy2022_2024_payment_usd": 4855485.0,
+          "cy2024_beneficiaries": 124,
+          "cy2024_episodes": 767,
+          "cy2024_episodes_per_beneficiary": 6.19,
+          "episodes_per_bene_vs_ca_median_ratio": 1.66,
+          "cy2024_payment_per_beneficiary_usd": 13255.17,
+          "payment_per_bene_vs_ca_median_ratio": 1.57,
+          "cy2024_outlier_payment_usd": 162070.0,
+          "cy2024_outlier_share_pct": 9.86,
+          "outlier_payment_vs_ca_median_ratio": 6.63,
+          "cy2024_nursing_visits": 4610,
+          "cy2024_dual_eligible_pct": null,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "3476816505",
+              "owner_type": "Individual",
+              "owner_name": "MERRY AVETISYAN",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST",
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": "100"
+            },
+            {
+              "owner_associate_id": "4789153875",
+              "owner_type": "Individual",
+              "owner_name": "GAYANE BAGHDASARYAN",
+              "roles": [
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w19-hospice-tarzana-19634-ventura-4ccn-live-discharge-cluster",
+      "program": "Medicare Hospice (Part A Post-Acute Care)",
+      "category": "Shared-Address Active Hospice Extreme Live-Discharge Cluster",
+      "region": "Los Angeles County (Tarzana, San Fernando Valley)",
+      "title": "19634 Ventura Blvd (Tarzana) 4-Active-Hospice Cluster (Pro-Choice, Diamond Key, Bright Universe & Oak Hospice): $7.72M FY 2024 (+917% YoY) & Three Suites Posting 90.7%\u201395.1% Live-Discharge Rates While Active in Q4 2026",
+      "summary": "Live cross-matching of CMS FY 2024 Hospice Utilization, Q4 2026 Active Hospice Enrollments, and November 2026 Care Compare Hospice Care Index (HCI) data (CY 2024\u20132025) identifies an unreported four-hospice active cluster at 19634 Ventura Blvd in Tarzana (Suites 112, 208, 302, and 320) whose combined Medicare payments jumped +916.9% in a single year \u2014 from $0 in FY 2022 and $758,996 in FY 2023 to $7,718,431 in FY 2024 ($8,477,427 cumulative). The anchor agency, B31659 Pro-Choice Hospice Inc (STE 302, 100% owned by Ilita Tokova), surged from $0 in FY 2023 to $3,570,419 in FY 2024 while recording a 95.1% live-discharge rate (136 live discharges vs. 7 decedents, 2.34x CA median of 40.7%), 73.5% late live discharges (>180 days), 90.9% gaps in nursing visits, $57,367 CY 2024\u20132025 per-beneficiary spending, and an HCI score of 5.0/10. Two neighboring active suites \u2014 B41682 Oak Hospice and Palliative Care Inc (STE 208: 95.0% live discharge, 57/60) and B31614 Bright Universe Hospice Care Inc (STE 320: 90.7% live discharge, 68/75) \u2014 also exceed 90% live discharges, bringing the four-suite building total to 400 live discharges out of 519 total discharges (77.1%; 93.9% across the three >90% suites).",
+      "defamation_guardrail_status": "UNCHARGED STATISTICAL CMS ANOMALY / AUDIT TARGET \u2014 NOT PROOF OF FRAUD. All four agencies remain Active in CMS Q4 2026 Enrollments with zero HHS OIG LEIE exclusions and zero DOJ/press enforcement records. Extreme live-discharge rates and gaps in nursing visits are CMS Hospice Care Index (HCI) quality/oversight indicators requiring clinical chart audit.",
+      "novelty_and_press_check": {
+        "checked_date": "2026-12-26",
+        "prior_press_or_doj_coverage": false,
+        "queries_run": [
+          "\"Pro-Choice Hospice\" Tarzana OR \"Ilita Tokova\" Medicare OR fraud OR DOJ OR hospice",
+          "\"Oak Hospice\" OR \"Bright Universe Hospice\" OR \"Diamond Key Hospice\" \"19634 Ventura\" fraud OR DOJ OR OIG OR news"
+        ],
+        "finding": "Zero DOJ/OIG actions and zero news coverage; only public CA HCAI, NPPES, and National Hospice Analytics directory pages."
+      },
+      "cms_dataset_uuids": {
+        "hospice_utilization_fy2024": "a188cf07-b76b-4353-a75c-8fc48bb79655",
+        "hospice_utilization_fy2023": "f8fad9ec-84a0-4836-b96a-b37b9509a7e4",
+        "hospice_utilization_fy2022": "e50d8bd9-d955-4037-af58-d20f223128a3",
+        "hospice_care_compare_hci_2024_2025": "252m-zfp9",
+        "hospice_enrollments_2026q4": "70660a53-8dc0-43b3-bb34-262a68943309",
+        "hospice_all_owners_2026q4": "79b1d3bd-5780-44a0-b878-64183b18592c"
+      },
+      "cluster_totals": {
+        "ccn_count": 4,
+        "active_q4_2026_count": 4,
+        "fy2024_medicare_payment_usd": 7718431.0,
+        "fy2023_medicare_payment_usd": 758996.0,
+        "fy2022_medicare_payment_usd": 0.0,
+        "cumulative_fy2022_2024_payment_usd": 8477427.0,
+        "care_compare_live_discharges_sum": 400,
+        "care_compare_decedents_sum": 119,
+        "aggregate_live_discharge_rate_pct": 77.07
+      },
+      "providers": [
+        {
+          "ccn": "B31659",
+          "npi": "1689275430",
+          "enrollment_id": "O20211008001537",
+          "provider_name": "PRO-CHOICE HOSPICE INC",
+          "address": "19634 VENTURA BLVD STE 302",
+          "city": "TARZANA",
+          "state": "CA",
+          "zip": "913567140",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "fy2024_medicare_payment_usd": 3570419.0,
+          "fy2023_medicare_payment_usd": 0.0,
+          "fy2022_medicare_payment_usd": 0.0,
+          "cumulative_fy2022_2024_payment_usd": 3570419.0,
+          "fy2024_beneficiaries": 136,
+          "fy2024_service_days": 16025,
+          "fy2024_alos_days": 117.83,
+          "alos_vs_ca_median_ratio": 1.17,
+          "fy2024_payment_per_beneficiary_usd": 26253.08,
+          "payment_per_bene_vs_ca_median_ratio": 1.18,
+          "fy2024_nursing_minutes_per_service_day": 11.46,
+          "care_compare_2024_2025_hci_score_out_of_10": 5.0,
+          "care_compare_2024_2025_live_discharges": 136,
+          "care_compare_2024_2025_decedents": 7,
+          "care_compare_2024_2025_live_discharge_rate_pct": 95.1,
+          "live_discharge_rate_vs_ca_median_ratio": 2.33,
+          "care_compare_2024_2025_late_live_discharge_pct": 73.5,
+          "care_compare_2024_2025_gaps_in_nursing_visits_pct": 90.9,
+          "care_compare_2024_2025_per_bene_spending_usd": 57367.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "9931567435",
+              "owner_type": "Individual",
+              "owner_name": "ILITA TOKOVA",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST",
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE",
+                "OPERATIONAL/MANAGERIAL CONTROL"
+              ],
+              "ownership_pct": "100"
+            }
+          ]
+        },
+        {
+          "ccn": "B31573",
+          "npi": "1073120887",
+          "enrollment_id": "O20201026000016",
+          "provider_name": "DIAMOND KEY HOSPICE, INC.",
+          "address": "19634 VENTURA BLVD STE 112",
+          "city": "TARZANA",
+          "state": "CA",
+          "zip": "913562966",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "fy2024_medicare_payment_usd": 2326698.0,
+          "fy2023_medicare_payment_usd": 629390.0,
+          "fy2022_medicare_payment_usd": 0.0,
+          "cumulative_fy2022_2024_payment_usd": 2956088.0,
+          "fy2024_beneficiaries": 113,
+          "fy2024_service_days": 10471,
+          "fy2024_alos_days": 92.66,
+          "alos_vs_ca_median_ratio": 0.92,
+          "fy2024_payment_per_beneficiary_usd": 20590.25,
+          "payment_per_bene_vs_ca_median_ratio": 0.92,
+          "fy2024_nursing_minutes_per_service_day": 11.75,
+          "care_compare_2024_2025_hci_score_out_of_10": 10.0,
+          "care_compare_2024_2025_live_discharges": 139,
+          "care_compare_2024_2025_decedents": 102,
+          "care_compare_2024_2025_live_discharge_rate_pct": 57.68,
+          "live_discharge_rate_vs_ca_median_ratio": 1.42,
+          "care_compare_2024_2025_late_live_discharge_pct": 34.5,
+          "care_compare_2024_2025_gaps_in_nursing_visits_pct": 78.5,
+          "care_compare_2024_2025_per_bene_spending_usd": 26437.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "2668892068",
+              "owner_type": "Individual",
+              "owner_name": "VAHAN VAHANYAN",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST"
+              ],
+              "ownership_pct": "100"
+            },
+            {
+              "owner_associate_id": "3577983972",
+              "owner_type": "Individual",
+              "owner_name": "MANO AFRIKYAN",
+              "roles": [
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": null
+            },
+            {
+              "owner_associate_id": "3779749726",
+              "owner_type": "Individual",
+              "owner_name": "EDUARD BALAGULA",
+              "roles": [
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": "100"
+            },
+            {
+              "owner_associate_id": "8628255692",
+              "owner_type": "Individual",
+              "owner_name": "DUSHYANT ARUN VISWANATHAN",
+              "roles": [
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": null
+            }
+          ]
+        },
+        {
+          "ccn": "B31614",
+          "npi": "1629675038",
+          "enrollment_id": "O20210830000151",
+          "provider_name": "BRIGHT UNIVERSE HOSPICE CARE INC",
+          "address": "19634 VENTURA BLVD STE 320",
+          "city": "TARZANA",
+          "state": "CA",
+          "zip": "913562966",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "fy2024_medicare_payment_usd": 1204235.0,
+          "fy2023_medicare_payment_usd": 129606.0,
+          "fy2022_medicare_payment_usd": 0.0,
+          "cumulative_fy2022_2024_payment_usd": 1333841.0,
+          "fy2024_beneficiaries": 41,
+          "fy2024_service_days": 5341,
+          "fy2024_alos_days": 130.27,
+          "alos_vs_ca_median_ratio": 1.29,
+          "fy2024_payment_per_beneficiary_usd": 29371.59,
+          "payment_per_bene_vs_ca_median_ratio": 1.32,
+          "fy2024_nursing_minutes_per_service_day": 12.48,
+          "care_compare_2024_2025_hci_score_out_of_10": 9.0,
+          "care_compare_2024_2025_live_discharges": 68,
+          "care_compare_2024_2025_decedents": 7,
+          "care_compare_2024_2025_live_discharge_rate_pct": 90.67,
+          "live_discharge_rate_vs_ca_median_ratio": 2.23,
+          "care_compare_2024_2025_late_live_discharge_pct": 45.6,
+          "care_compare_2024_2025_gaps_in_nursing_visits_pct": 39.2,
+          "care_compare_2024_2025_per_bene_spending_usd": 31460.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "0840249553",
+              "owner_type": "Individual",
+              "owner_name": "LEE L NELSON",
+              "roles": [
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": null
+            },
+            {
+              "owner_associate_id": "2860808250",
+              "owner_type": "Individual",
+              "owner_name": "KRISTINA GRIGORIAN",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST",
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": "100"
+            }
+          ]
+        },
+        {
+          "ccn": "B41682",
+          "npi": "1992309819",
+          "enrollment_id": "O20211027000596",
+          "provider_name": "OAK HOSPICE AND PALLIATIVE CARE, INC",
+          "address": "19634 VENTURA BLVD STE 208",
+          "city": "TARZANA",
+          "state": "CA",
+          "zip": "913567139",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "fy2024_medicare_payment_usd": 617079.0,
+          "fy2023_medicare_payment_usd": 0.0,
+          "fy2022_medicare_payment_usd": 0.0,
+          "cumulative_fy2022_2024_payment_usd": 617079.0,
+          "fy2024_beneficiaries": 24,
+          "fy2024_service_days": 2785,
+          "fy2024_alos_days": 116.04,
+          "alos_vs_ca_median_ratio": 1.15,
+          "fy2024_payment_per_beneficiary_usd": 25711.62,
+          "payment_per_bene_vs_ca_median_ratio": 1.15,
+          "fy2024_nursing_minutes_per_service_day": 11.02,
+          "care_compare_2024_2025_hci_score_out_of_10": 9.0,
+          "care_compare_2024_2025_live_discharges": 57,
+          "care_compare_2024_2025_decedents": 3,
+          "care_compare_2024_2025_live_discharge_rate_pct": 95.0,
+          "live_discharge_rate_vs_ca_median_ratio": 2.33,
+          "care_compare_2024_2025_late_live_discharge_pct": 19.3,
+          "care_compare_2024_2025_gaps_in_nursing_visits_pct": 73.7,
+          "care_compare_2024_2025_per_bene_spending_usd": 26828.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "5496152720",
+              "owner_type": "Individual",
+              "owner_name": "SAM SANASAR",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": "100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w19-hospice-burbank-glendale-hp-dew-senior-95pct-ld",
+      "program": "Medicare Hospice (Part A Post-Acute Care)",
+      "category": "Active Hospice 95% Live-Discharge, Low-HCI (4.0/10) & Cross-Program Ownership Outliers",
+      "region": "Los Angeles County (Glendale & Burbank)",
+      "title": "Glendale & Burbank Active 95%-Live-Discharge Hospice Outliers (HP Hospice Care B31676 & Dew Senior Health B31737): $4.49M FY 2024 (+361% YoY), 267 Live Discharges vs. 14 Deaths (95.0%), HCI 4.0/10 & Cross-Owned Glendale HHA",
+      "summary": "Two still-active Q4 2026 Los Angeles County hospices in adjacent cities \u2014 HP Hospice Care Inc (CCN B31676, 427 W Colorado St STE 207, Glendale) and Dew Senior Health (CCN B31737, 201 N Hollywood Way STE 206, Burbank) \u2014 collectively surged +360.6% YoY from $974,908 in FY 2023 ($0 in FY 2022) to $4,491,037 in FY 2024 ($5,465,945 cumulative) while discharging 267 of 281 patients alive (95.02% combined live-discharge rate \u2014 2.33x the CA hospice median of 40.7%). Dew Senior Health (100% owned by Armen Aleksanyan, OID 0749666238) collected $2,084,261 in FY 2024 (68 beneficiaries, 145.6-day ALOS, $30,650.90/bene) while posting a 95.12% live-discharge rate (78 live discharges vs. 4 decedents), 59.0% late live discharges (>180 days), 85.2% gaps in nursing visits, $39,990 CY 2024\u20132025 per-beneficiary spending, and one of California's lowest Hospice Care Index scores among >$2M active agencies (HCI 4.0/10). HP Hospice Care Inc (100% owned by Liana Enfiajyan, OID 4587030838, who also holds active CMS PECOS ownership in Glendale Home Health Agency CCN 757581 A&E Home Health Care Inc at 535 N Brand Blvd) collected $2,406,776 in FY 2024 (95 beneficiaries, 8.50 nursing min/day) with 189 live discharges out of 199 total discharges (94.97%) and 81.2% gaps in nursing visits.",
+      "defamation_guardrail_status": "UNCHARGED STATISTICAL CMS ANOMALY / AUDIT TARGET \u2014 NOT PROOF OF FRAUD. Neither HP Hospice Care Inc, Dew Senior Health, nor their listed PECOS owners appear on HHS OIG LEIE (checked Dec 26, 2026) or in DOJ enforcement actions. Low HCI scores, high live-discharge rates, and cross-program Hospice/HHA ownership are verifiable CMS statistical risk indicators requiring clinical chart audit.",
+      "novelty_and_press_check": {
+        "checked_date": "2026-12-26",
+        "prior_press_or_doj_coverage": false,
+        "queries_run": [
+          "\"Dew Senior Health\" Burbank OR \"Armen Aleksanyan\" hospice OR Medicare OR fraud OR DOJ",
+          "\"HP Hospice Care\" Glendale OR \"Liana Enfiajyan\" OR \"A&E Home Health\" Medicare OR fraud OR DOJ"
+        ],
+        "finding": "Zero press articles, zero DOJ/OIG actions; only CA HCAI, Medicare Care Compare, and National Hospice Analytics directory pages."
+      },
+      "cms_dataset_uuids": {
+        "hospice_utilization_fy2024": "a188cf07-b76b-4353-a75c-8fc48bb79655",
+        "hospice_utilization_fy2023": "f8fad9ec-84a0-4836-b96a-b37b9509a7e4",
+        "hospice_utilization_fy2022": "e50d8bd9-d955-4037-af58-d20f223128a3",
+        "hospice_care_compare_hci_2024_2025": "252m-zfp9",
+        "hospice_enrollments_2026q4": "70660a53-8dc0-43b3-bb34-262a68943309",
+        "hospice_all_owners_2026q4": "79b1d3bd-5780-44a0-b878-64183b18592c",
+        "hha_all_owners_2026q4": "87e65a9e-3695-4b48-bd5c-4d5f4dfc7f08"
+      },
+      "cluster_totals": {
+        "ccn_count": 2,
+        "active_q4_2026_count": 2,
+        "fy2024_medicare_payment_usd": 4491037.0,
+        "fy2023_medicare_payment_usd": 974908.0,
+        "fy2022_medicare_payment_usd": 0.0,
+        "cumulative_fy2022_2024_payment_usd": 5465945.0,
+        "care_compare_live_discharges_sum": 267,
+        "care_compare_decedents_sum": 14,
+        "aggregate_live_discharge_rate_pct": 95.02
+      },
+      "providers": [
+        {
+          "ccn": "B31676",
+          "npi": "1821600628",
+          "enrollment_id": "O20211019000415",
+          "provider_name": "HP HOSPICE CARE INC",
+          "address": "427 W COLORADO ST STE 207",
+          "city": "GLENDALE",
+          "state": "CA",
+          "zip": "912043046",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "fy2024_medicare_payment_usd": 2406776.0,
+          "fy2023_medicare_payment_usd": 431532.0,
+          "fy2022_medicare_payment_usd": 0.0,
+          "cumulative_fy2022_2024_payment_usd": 2838308.0,
+          "fy2024_beneficiaries": 95,
+          "fy2024_service_days": 10661,
+          "fy2024_alos_days": 112.22,
+          "alos_vs_ca_median_ratio": 1.11,
+          "fy2024_payment_per_beneficiary_usd": 25334.48,
+          "payment_per_bene_vs_ca_median_ratio": 1.14,
+          "fy2024_nursing_minutes_per_service_day": 8.5,
+          "care_compare_2024_2025_hci_score_out_of_10": 8.0,
+          "care_compare_2024_2025_live_discharges": 189,
+          "care_compare_2024_2025_decedents": 10,
+          "care_compare_2024_2025_live_discharge_rate_pct": 94.97,
+          "live_discharge_rate_vs_ca_median_ratio": 2.33,
+          "care_compare_2024_2025_late_live_discharge_pct": 41.3,
+          "care_compare_2024_2025_gaps_in_nursing_visits_pct": 81.2,
+          "care_compare_2024_2025_per_bene_spending_usd": 31264.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "2668958448",
+              "owner_type": "Individual",
+              "owner_name": "RITA KROSKER",
+              "roles": [
+                "W-2 MANAGING EMPLOYEE",
+                "OPERATIONAL/MANAGERIAL CONTROL"
+              ],
+              "ownership_pct": null
+            },
+            {
+              "owner_associate_id": "4587030838",
+              "owner_type": "Individual",
+              "owner_name": "LIANA ENFIAJYAN",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST",
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE",
+                "OPERATIONAL/MANAGERIAL CONTROL"
+              ],
+              "ownership_pct": "100"
+            },
+            {
+              "owner_associate_id": "4981598257",
+              "owner_type": "Individual",
+              "owner_name": "VIOLETA B VICENCIO",
+              "roles": [
+                "CONTRACTED MANAGING EMPLOYEE",
+                "OPERATIONAL/MANAGERIAL CONTROL"
+              ],
+              "ownership_pct": null
+            },
+            {
+              "owner_associate_id": "8022514629",
+              "owner_type": "Individual",
+              "owner_name": "ANAHIT MIRZOYAN",
+              "roles": [
+                "W-2 MANAGING EMPLOYEE",
+                "OPERATIONAL/MANAGERIAL CONTROL"
+              ],
+              "ownership_pct": null
+            },
+            {
+              "owner_associate_id": "9032653506",
+              "owner_type": "Individual",
+              "owner_name": "ROMAN HERNAN FELIX",
+              "roles": [
+                "CONTRACTED MANAGING EMPLOYEE",
+                "OPERATIONAL/MANAGERIAL CONTROL"
+              ],
+              "ownership_pct": null
+            },
+            {
+              "owner_associate_id": "9931605532",
+              "owner_type": "Individual",
+              "owner_name": "YVONNE LUCERO",
+              "roles": [
+                "W-2 MANAGING EMPLOYEE",
+                "OPERATIONAL/MANAGERIAL CONTROL"
+              ],
+              "ownership_pct": null
+            }
+          ]
+        },
+        {
+          "ccn": "B31737",
+          "npi": "1376185405",
+          "enrollment_id": "O20210407000643",
+          "provider_name": "DEW SENIOR HEALTH",
+          "address": "201 N HOLLYWOOD WAY STE 206",
+          "city": "BURBANK",
+          "state": "CA",
+          "zip": "915053477",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "fy2024_medicare_payment_usd": 2084261.0,
+          "fy2023_medicare_payment_usd": 543376.0,
+          "fy2022_medicare_payment_usd": 0.0,
+          "cumulative_fy2022_2024_payment_usd": 2627637.0,
+          "fy2024_beneficiaries": 68,
+          "fy2024_service_days": 9900,
+          "fy2024_alos_days": 145.59,
+          "alos_vs_ca_median_ratio": 1.45,
+          "fy2024_payment_per_beneficiary_usd": 30650.9,
+          "payment_per_bene_vs_ca_median_ratio": 1.37,
+          "fy2024_nursing_minutes_per_service_day": 10.16,
+          "care_compare_2024_2025_hci_score_out_of_10": 4.0,
+          "care_compare_2024_2025_live_discharges": 78,
+          "care_compare_2024_2025_decedents": 4,
+          "care_compare_2024_2025_live_discharge_rate_pct": 95.12,
+          "live_discharge_rate_vs_ca_median_ratio": 2.33,
+          "care_compare_2024_2025_late_live_discharge_pct": 59.0,
+          "care_compare_2024_2025_gaps_in_nursing_visits_pct": 85.2,
+          "care_compare_2024_2025_per_bene_spending_usd": 39990.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "0749666238",
+              "owner_type": "Individual",
+              "owner_name": "ARMEN ALEKSANYAN",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST",
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": "100"
+            },
+            {
+              "owner_associate_id": "4385187590",
+              "owner_type": "Individual",
+              "owner_name": "MARY KELIAN",
+              "roles": [
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": "100"
+            },
+            {
+              "owner_associate_id": "8022055672",
+              "owner_type": "Individual",
+              "owner_name": "STEPHEN N PINE",
+              "roles": [
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w19-hospice-orange-county-garden-grove-95pct-ld-pair",
+      "program": "Medicare Hospice (Part A Post-Acute Care)",
+      "category": "Non-LA (Orange County) Active Hospice Extreme Live-Discharge & Low-HCI Outliers",
+      "region": "Orange County (Garden Grove)",
+      "title": "Orange County (Garden Grove) Active Hospice Live-Discharge Outliers (Warm Care Hospice A01692 & Compassionate Health Hospice 921526): 96.8% & 93.4% Live-Discharge Rates (173 of 183 Discharges), $4.46M FY 2024 ($10.12M FY 2022\u20132024)",
+      "summary": "Extending oversight beyond Los Angeles County, live CMS Care Compare HCI (CY 2024\u20132025) and FY 2022\u20132024 Utilization data reveal two still-active Q4 2026 Orange County hospices in Garden Grove that discharged 173 of 183 patients alive (94.54% combined live-discharge rate \u2014 only 10 decedents across two years) while collecting $4,461,859 in FY 2024 ($10,116,334 across FY 2022\u20132024). Warm Care Hospice and Palliative Care (CCN A01692, 12550 Brookhurst St STE C, 100% owned by Ana Nshanyan) posted California's #1 highest live-discharge rate among active hospices billing >=$1.5M at 96.77% (60 live discharges vs. 2 decedents), an FY 2024 ALOS of 188.8 days (1.87x CA median), $39,955.95/bene in FY 2024 ($60,332/bene in CY 2024\u20132025 HCI), 8.43 nursing min/day, and HCI 6.0/10. Nearby Compassionate Health Hospice Inc (CCN 921526, 9872 Chapman Ave STE 118, 100% owned by Xuan Trieu) logged a 93.39% live-discharge rate (113 live discharges vs. 8 decedents), 90.4% gaps in nursing visits, 8.91 nursing min/day, and HCI 5.0/10.",
+      "defamation_guardrail_status": "UNCHARGED STATISTICAL CMS ANOMALY / AUDIT TARGET \u2014 NOT PROOF OF FRAUD. Both agencies are Active in Q4 2026 CMS Enrollments with zero HHS OIG LEIE exclusions and zero DOJ/press enforcement records. Presented strictly as verifiable CMS Care Compare and Utilization statistical outliers.",
+      "novelty_and_press_check": {
+        "checked_date": "2026-12-26",
+        "prior_press_or_doj_coverage": false,
+        "queries_run": [
+          "\"Warm Care Hospice\" \"Garden Grove\" OR \"Ana Nshanyan\" Medicare OR fraud OR DOJ",
+          "\"Compassionate Health Hospice\" \"Garden Grove\" OR \"Xuan Trieu\" Medicare OR fraud OR DOJ OR OIG"
+        ],
+        "finding": "Zero news coverage, zero DOJ/OIG actions; only CA HCAI/LFIS and National Hospice Analytics directory pages."
+      },
+      "cms_dataset_uuids": {
+        "hospice_utilization_fy2024": "a188cf07-b76b-4353-a75c-8fc48bb79655",
+        "hospice_utilization_fy2023": "f8fad9ec-84a0-4836-b96a-b37b9509a7e4",
+        "hospice_utilization_fy2022": "e50d8bd9-d955-4037-af58-d20f223128a3",
+        "hospice_care_compare_hci_2024_2025": "252m-zfp9",
+        "hospice_enrollments_2026q4": "70660a53-8dc0-43b3-bb34-262a68943309",
+        "hospice_all_owners_2026q4": "79b1d3bd-5780-44a0-b878-64183b18592c"
+      },
+      "cluster_totals": {
+        "ccn_count": 2,
+        "active_q4_2026_count": 2,
+        "fy2024_medicare_payment_usd": 4461859.0,
+        "fy2023_medicare_payment_usd": 2784804.0,
+        "fy2022_medicare_payment_usd": 2869671.0,
+        "cumulative_fy2022_2024_payment_usd": 10116334.0,
+        "care_compare_live_discharges_sum": 173,
+        "care_compare_decedents_sum": 10,
+        "aggregate_live_discharge_rate_pct": 94.54
+      },
+      "providers": [
+        {
+          "ccn": "A01692",
+          "npi": "1053818062",
+          "enrollment_id": "O20180508001651",
+          "provider_name": "WARM CARE HOSPICE AND PALLIATIVE CARE",
+          "address": "12550 BROOKHURST ST STE C",
+          "city": "GARDEN GROVE",
+          "state": "CA",
+          "zip": "928404834",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "fy2024_medicare_payment_usd": 2597137.0,
+          "fy2023_medicare_payment_usd": 1750770.0,
+          "fy2022_medicare_payment_usd": 2052722.0,
+          "cumulative_fy2022_2024_payment_usd": 6400629.0,
+          "fy2024_beneficiaries": 65,
+          "fy2024_service_days": 12271,
+          "fy2024_alos_days": 188.78,
+          "alos_vs_ca_median_ratio": 1.87,
+          "fy2024_payment_per_beneficiary_usd": 39955.95,
+          "payment_per_bene_vs_ca_median_ratio": 1.79,
+          "fy2024_nursing_minutes_per_service_day": 8.44,
+          "care_compare_2024_2025_hci_score_out_of_10": 6.0,
+          "care_compare_2024_2025_live_discharges": 60,
+          "care_compare_2024_2025_decedents": 2,
+          "care_compare_2024_2025_live_discharge_rate_pct": 96.77,
+          "live_discharge_rate_vs_ca_median_ratio": 2.38,
+          "care_compare_2024_2025_late_live_discharge_pct": 58.3,
+          "care_compare_2024_2025_gaps_in_nursing_visits_pct": 74.2,
+          "care_compare_2024_2025_per_bene_spending_usd": 60332.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "0143234013",
+              "owner_type": "Individual",
+              "owner_name": "SIEGHART HANS PONHOLD",
+              "roles": [
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": null
+            },
+            {
+              "owner_associate_id": "7618489105",
+              "owner_type": "Individual",
+              "owner_name": "DIVINA DE GALA",
+              "roles": [
+                "W-2 MANAGING EMPLOYEE"
+              ],
+              "ownership_pct": null
+            },
+            {
+              "owner_associate_id": "9638564206",
+              "owner_type": "Individual",
+              "owner_name": "ANA NSHANYAN",
+              "roles": [
+                "CONTRACTED MANAGING EMPLOYEE",
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST",
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "W-2 MANAGING EMPLOYEE",
+                "OPERATIONAL/MANAGERIAL CONTROL"
+              ],
+              "ownership_pct": "100"
+            }
+          ]
+        },
+        {
+          "ccn": "921526",
+          "npi": "1518398221",
+          "enrollment_id": "O20141216002197",
+          "provider_name": "COMPASSIONATE HEALTH HOSPICE INC",
+          "address": "9872 CHAPMAN AVE STE 118",
+          "city": "GARDEN GROVE",
+          "state": "CA",
+          "zip": "928412718",
+          "active_q4_2026_cms_enrollment": true,
+          "oig_leie_excluded": false,
+          "fy2024_medicare_payment_usd": 1864722.0,
+          "fy2023_medicare_payment_usd": 1034034.0,
+          "fy2022_medicare_payment_usd": 816949.0,
+          "cumulative_fy2022_2024_payment_usd": 3715705.0,
+          "fy2024_beneficiaries": 70,
+          "fy2024_service_days": 9140,
+          "fy2024_alos_days": 130.57,
+          "alos_vs_ca_median_ratio": 1.3,
+          "fy2024_payment_per_beneficiary_usd": 26638.89,
+          "payment_per_bene_vs_ca_median_ratio": 1.19,
+          "fy2024_nursing_minutes_per_service_day": 8.9,
+          "care_compare_2024_2025_hci_score_out_of_10": 5.0,
+          "care_compare_2024_2025_live_discharges": 113,
+          "care_compare_2024_2025_decedents": 8,
+          "care_compare_2024_2025_live_discharge_rate_pct": 93.39,
+          "live_discharge_rate_vs_ca_median_ratio": 2.29,
+          "care_compare_2024_2025_late_live_discharge_pct": 42.5,
+          "care_compare_2024_2025_gaps_in_nursing_visits_pct": 90.4,
+          "care_compare_2024_2025_per_bene_spending_usd": 37364.0,
+          "pecos_owners_q4_2026": [
+            {
+              "owner_associate_id": "0042485062",
+              "owner_type": "Individual",
+              "owner_name": "XUAN TRIEU",
+              "roles": [
+                "5% OR GREATER DIRECT OWNERSHIP INTEREST",
+                "CORPORATE OFFICER",
+                "CORPORATE DIRECTOR",
+                "OPERATIONAL/MANAGERIAL CONTROL"
+              ],
+              "ownership_pct": "100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w19-hospice-north-hollywood-10999-riverside-98pct-ld-cluster",
+      "program": "Medicare Hospice (Part A Post-Acute Care)",
+      "category": "Shared-Address High-Dollar Hospice 98.4% Live-Discharge & Deactivation Anomaly",
+      "region": "Los Angeles County (North Hollywood)",
+      "title": "10999 Riverside Dr (North Hollywood) 98.4% Live-Discharge Building Pair (Provider Link Hospice B51601 & Trustbridge Hospice A11551): $11.55M FY 2024 ($17.55M FY 2022\u20132024), 371 Live Discharges vs. 6 Deaths, 98.7% Nursing Visit Gaps & Q4 2026 Disappearance Without OIG Exclusion",
+      "summary": "At a single North Hollywood office building (10999 Riverside Dr), two Medicare-certified hospices \u2014 B51601 Provider Link Hospice and Palliative Care Inc (STE 210) and A11551 Trustbridge Hospice Care LLC (STE 102) \u2014 collected $11,549,077 in FY 2024 ($17,550,981 across FY 2022\u20132024) before both disappeared from Q4 2026 active CMS Hospice Enrollments with zero HHS OIG LEIE exclusions and zero public enforcement coverage. Provider Link Hospice surged +312.6% from $1,834,290 (FY 2023) to $7,568,408 (FY 2024, 180 beneficiaries, 198.9-day ALOS, $42,046.71/bene, 6.90 nursing min/day) while recording a 98.86% live-discharge rate (261 live discharges vs. 3 decedents), 98.7% gaps in nursing visits, and an HCI score of 5.0/10. Downstairs in STE 102, Trustbridge Hospice Care LLC collected $3,980,669 in FY 2024 ($8,148,283 FY 2022\u20132024, 164.2-day ALOS) with a 97.35% live-discharge rate (110 live discharges vs. 3 decedents) and 70.9% late live discharges (>180 days). Combined, the two suites discharged 371 of 377 patients alive (98.41% live-discharge rate \u2014 2.42x CA median of 40.7%).",
+      "defamation_guardrail_status": "UNCHARGED STATISTICAL CMS ANOMALY / AUDIT TARGET \u2014 NOT PROOF OF FRAUD. Neither Provider Link Hospice nor Trustbridge Hospice Care LLC appear on HHS OIG LEIE (checked Dec 26, 2026) or in DOJ/press enforcement records. Absence from Q4 2026 CMS Enrollments may reflect voluntary closure, revocation, or ownership transfer and is not by itself proof of criminal fraud.",
+      "novelty_and_press_check": {
+        "checked_date": "2026-12-26",
+        "prior_press_or_doj_coverage": false,
+        "queries_run": [
+          "\"Provider Link Hospice\" OR \"Trustbridge Hospice\" \"North Hollywood\" OR \"10999 Riverside\" fraud OR DOJ OR OIG"
+        ],
+        "finding": "Zero DOJ/OIG actions and zero press coverage; only National Hospice Analytics directory pages."
+      },
+      "cms_dataset_uuids": {
+        "hospice_utilization_fy2024": "a188cf07-b76b-4353-a75c-8fc48bb79655",
+        "hospice_utilization_fy2023": "f8fad9ec-84a0-4836-b96a-b37b9509a7e4",
+        "hospice_utilization_fy2022": "e50d8bd9-d955-4037-af58-d20f223128a3",
+        "hospice_care_compare_hci_2024_2025": "252m-zfp9",
+        "hospice_enrollments_2026q4": "70660a53-8dc0-43b3-bb34-262a68943309"
+      },
+      "cluster_totals": {
+        "ccn_count": 2,
+        "active_q4_2026_count": 0,
+        "fy2024_medicare_payment_usd": 11549077.0,
+        "fy2023_medicare_payment_usd": 3598813.0,
+        "fy2022_medicare_payment_usd": 2403091.0,
+        "cumulative_fy2022_2024_payment_usd": 17550981.0,
+        "care_compare_live_discharges_sum": 371,
+        "care_compare_decedents_sum": 6,
+        "aggregate_live_discharge_rate_pct": 98.41
+      },
+      "providers": [
+        {
+          "ccn": "B51601",
+          "npi": null,
+          "enrollment_id": null,
+          "provider_name": "PROVIDER LINK HOSPICE AND PALLIATIVE CARE INC",
+          "address": "10999 RIVERSIDE DR SUITE 210",
+          "city": "NORTH HOLLYWOOD",
+          "state": "CA",
+          "zip": "91602",
+          "active_q4_2026_cms_enrollment": false,
+          "oig_leie_excluded": false,
+          "fy2024_medicare_payment_usd": 7568408.0,
+          "fy2023_medicare_payment_usd": 1834290.0,
+          "fy2022_medicare_payment_usd": 0.0,
+          "cumulative_fy2022_2024_payment_usd": 9402698.0,
+          "fy2024_beneficiaries": 180,
+          "fy2024_service_days": 35797,
+          "fy2024_alos_days": 198.87,
+          "alos_vs_ca_median_ratio": 1.97,
+          "fy2024_payment_per_beneficiary_usd": 42046.71,
+          "payment_per_bene_vs_ca_median_ratio": 1.88,
+          "fy2024_nursing_minutes_per_service_day": 6.9,
+          "care_compare_2024_2025_hci_score_out_of_10": 5.0,
+          "care_compare_2024_2025_live_discharges": 261,
+          "care_compare_2024_2025_decedents": 3,
+          "care_compare_2024_2025_live_discharge_rate_pct": 98.86,
+          "live_discharge_rate_vs_ca_median_ratio": 2.43,
+          "care_compare_2024_2025_late_live_discharge_pct": 60.5,
+          "care_compare_2024_2025_gaps_in_nursing_visits_pct": 98.7,
+          "care_compare_2024_2025_per_bene_spending_usd": 41876.0,
+          "pecos_owners_q4_2026": []
+        },
+        {
+          "ccn": "A11551",
+          "npi": null,
+          "enrollment_id": null,
+          "provider_name": "TRUSTBRIDGE HOSPICE CARE LLC",
+          "address": "10999 RIVERSIDE DR SUITE 102",
+          "city": "NORTH HOLLYWOOD",
+          "state": "CA",
+          "zip": "91602",
+          "active_q4_2026_cms_enrollment": false,
+          "oig_leie_excluded": false,
+          "fy2024_medicare_payment_usd": 3980669.0,
+          "fy2023_medicare_payment_usd": 1764523.0,
+          "fy2022_medicare_payment_usd": 2403091.0,
+          "cumulative_fy2022_2024_payment_usd": 8148283.0,
+          "fy2024_beneficiaries": 118,
+          "fy2024_service_days": 19378,
+          "fy2024_alos_days": 164.22,
+          "alos_vs_ca_median_ratio": 1.63,
+          "fy2024_payment_per_beneficiary_usd": 33734.48,
+          "payment_per_bene_vs_ca_median_ratio": 1.51,
+          "fy2024_nursing_minutes_per_service_day": 11.52,
+          "care_compare_2024_2025_hci_score_out_of_10": 7.0,
+          "care_compare_2024_2025_live_discharges": 110,
+          "care_compare_2024_2025_decedents": 3,
+          "care_compare_2024_2025_live_discharge_rate_pct": 97.35,
+          "live_discharge_rate_vs_ca_median_ratio": 2.39,
+          "care_compare_2024_2025_late_live_discharge_pct": 70.9,
+          "care_compare_2024_2025_gaps_in_nursing_visits_pct": 20.2,
+          "care_compare_2024_2025_per_bene_spending_usd": 31411.0,
+          "pecos_owners_q4_2026": []
+        }
+      ]
+    }
+  ]
+}

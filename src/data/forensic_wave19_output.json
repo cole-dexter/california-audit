@@ -1,0 +1,525 @@
+{
+  "metadata": {
+    "script": "scripts/forensic_wave19_breakthroughs.py",
+    "wave": 19,
+    "as_of_date": "2026-12-26",
+    "generated_utc": "2026-12-26T12:32:58Z",
+    "aggregation_policy": "non_additive",
+    "skeptic_verdict_summary": {
+      "total_audited": 23,
+      "confirmed_unreported_breakthrough": 13,
+      "confirmed_with_caveat": 10,
+      "rejected": 0,
+      "dataset_overlaps_found": 0,
+      "oig_leie_exclusions_among_17_cms_ccns": 0
+    },
+    "skeptic_fixes_applied": [
+      "CMS Gevorgyan 3-CCN HHA CY 2022–2024 sum verified at exact $49,184,411 ($49.18M), fixing a $2.22M prose arithmetic typo.",
+      "Marin County rp6f-b7dy truncation artifact stripped (dataset contains delegated contracts <= $50K by design); framed strictly on LCW's 3 brand-new $50K HR contracts in 60 days (Mar–Apr 2024) after amended 32201064 hit $50K cap.",
+      "Riverside County CA OAG Current Issuance Date fixed per Aug. 25, 2026 Data Legend (initial registration approval date, NOT delinquency start date); framed strictly as currently Delinquent in Dec. 2026 while receiving active late-2026 payments.",
+      "Wilshire House $642,483 late residual-receipts deposit explicitly marked cured June 9, 2025 (Resolved, not missing funds); Opening Doors $14,112 known QC strictly separated from $553,607 nonstatistical projection.",
+      "Lawful Schedule L caveats preserved for Caritas ($0 CEO/VP salary, depreciation-driven negative net assets), Health Access for All (clean FY22–FY25 Single Audits), and St. Anthony ($325,380 CEO/spouse loans TO clinic)."
+    ]
+  },
+  "headline_discoveries": [
+    {
+      "id": "fd-wave19-cms-hospice-hha-clusters",
+      "module": "hidden_blindspots",
+      "kicker": "Wave 19 · Live CMS Medicare Hospice & Home Health APIs (17 Unreported CCNs)",
+      "stat_display": "$11.55M Vanished 98.4% LD · $49.18M Gevorgyan 3-CCN · $11.82M Burbank 4-HHA",
+      "title": "CMS Hospice & Home Health Clusters: North Hollywood 98.4%-LD Vanished Pair ($11.55M), Gevorgyan 3-CCN HHA Chain ($49.18M CY22–24), 3800 W Burbank 4-HHA Cluster & 8 Active 94%–97%-LD Hospices ($16.67M)",
+      "summary": "Live CMS Hospice (FY22–24 + Nov. 2026 Care Compare HCI) and Home Health Agency (CY22–24 + Q4 2026 PECOS) mining across 17 previously unreported California CCNs (strictly uncharged statistical anomalies with 0 criminal charges and 0 HHS OIG LEIE exclusions) surfaced 6 clusters: (1) At 10999 Riverside Dr (North Hollywood), Provider Link Hospice (B51601, $7.57M FY24, 98.86% LD, 98.7% nursing gaps) and Trustbridge Hospice Care LLC (A11551, $3.98M FY24, 97.35% LD, also on CMS's FY24 Non-Compliant APU list; strictly distinct from Florida's Trustbridge / Empath Health) collected $11.55M FY24 ($17.55M FY22–24) with 371 live discharges vs. 6 total deaths (98.41%) before both vanished from Q4 2026 active enrollments; (2) Single owner John H. Gevorgyan controls 3 Van Nuys/Panorama City HHAs (559635 On Call, 753116 Elevate, 559412 Ares) totaling $20.98M CY24 ($49.18M [$49,184,411] CY22–24), all sitting at Medicare's 9.7%–10.1% statutory outlier cap ($2.08M outlier, incl. CA #1 & #3); (3) 3800 W Burbank Blvd houses 4 active HHAs ($11.82M CY24 / $26.33M CY22–24) including CA's #1 (757029 GMM, 8.17 ep/b) and #2 (559156 M.A., 8.12 ep/b) episodes-per-beneficiary agencies, all at 9.6%–10.1% outlier cap; and (4) 8 still-active Q4 2026 hospices across Tarzana 19634 Ventura Blvd ($7.72M; note B31573 Diamond Key holds HCI 10.0/10), Glendale/Burbank ($4.49M, Dew Senior HCI 4.0/10), and Garden Grove ($4.46M, Warm Care 96.8% LD) billed $16.67M FY24. Strictly non-additive.",
+      "ethics_tag": "Statistical Billing Anomalies Only · 0 Criminal Charges · 0 OIG LEIE Exclusions (17 CCNs)",
+      "source_url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-post-acute-care-and-hospice/medicare-post-acute-care-and-hospice-by-provider-and-service",
+      "source_label": "CMS Hospice & HHA Utilization APIs (2022–2024), Care Compare HCI, PECOS Q4 2026 & HHS OIG LEIE"
+    },
+    {
+      "id": "fd-wave19-irs-2023-diversions-and-insider-loans",
+      "module": "nonprofit_990",
+      "kicker": "Wave 19 · 2023 IRS TEOS Form 990 XML Bulk Scan (12 ZIPs, 705,154 Returns)",
+      "stat_display": "ASEB PayPal Diversion · $1.28M HBRI (90.4% Net Assets) · $128K Burbank Default",
+      "title": "2023 IRS 990 XML Scan: ASEB Sworn PayPal Payroll Diversion, HBRI $1.28M Insider Loans (90.4% Net Assets), Burbank Housing Defaulted Officer Loan & Caritas / Health Access / St. Anthony Schedule L Clusters",
+      "summary": "Bulk-parsing all 12 untouched 2023 IRS TEOS Form 990 XML batches (705,154 returns; 4,190 CA 501(c)(3)s with GovernmentGrantsAmt >= $500K) uncovered 6 raw-XML-verified, zero-prior-press California disclosures: (1) Alzheimer's Services of the East Bay (Berkeley, EIN 94-3081330; $713,293 state/county/local gov grants; -$112,322 net assets) swore under TY21 Part VI Line 5 to 9 months of PayPal transfers out of its payroll account to an unidentifiable PayPal account set up to its accountant's home address (exact loss omitted; local press covered its Dec. 2024 closure but missed the diversion); (2) Human BioMolecular Research Institute (San Diego, EIN 91-1875177; 94.5% gov-funded; $1.87M NIH grant) held $1,276,376 in Schedule L Part II loans to President John Cashman ($940,415 past Feb. 2022 maturity, secured by deferred comp) and his 50%-owned startup ChemRegen Inc. ($335,961) = 90.4% of net assets (ProPublica confirms FY25 revenue collapsed to $8,820 with unaudited statements); (3) Burbank Housing Development Corp. (Santa Rosa, EIN 94-2837785; $35.64M gov grants) reported a board-approved $128,288 loan to officer Ben Wickham in default (DefaultInd=1, TY22); and (4) Three lawfully disclosed Schedule L Part IV related-party clusters (NOT illegal self-dealing): Caritas Corp. ($1.85M; CEO/VP Finance take $0 Form 990 salary & -$11.17M net assets reflect non-cash real-estate depreciation), Health Access for All ($1.82M clinic leases; clean FY22–FY25 Single Audits with 0 findings), and St. Anthony Medical Centers ($1.17M rent/dental; CEO & spouse also loaned $325,380 TO the clinic). Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · Raw 2023 IRS TEOS XML Verified (Diversions vs. Lawful Schedule L Separated)",
+      "source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2023/2023_TEOS_XML_11A.zip",
+      "source_label": "IRS 2023 TEOS Form 990 XML Bulk Batches (05A, 11A), ProPublica & USASpending.gov"
+    },
+    {
+      "id": "fd-wave19-pasadena-marin-riverside-checkbooks",
+      "module": "payroll_it",
+      "kicker": "Wave 19 · Pasadena ArcGIS, Marin Socrata & Riverside County Checkbooks",
+      "stat_display": "23-to-0 & 5.5-to-1 Pasadena Cliffs · 3× $50K Marin LCW · $2.06M Riverside OAG-Delinquent",
+      "title": "Pasadena Dual PO Cliffs (23-to-0 Below $75K / 5.5-to-1 Below $25K), Marin County LCW 3× $50K HR Contracts in 60 Days & Active Late-2026 Riverside County Payments to CA OAG-Delinquent Nonprofits",
+      "summary": "Live mining of untapped California municipal/county open portals surfaced 5 unreported procurement and compliance findings with strict methodological caveats: (1) City of Pasadena's 1,302 7-digit non-contract POs (ArcGIS FeatureServer; 20 POs >$80K prove non-truncation) show a 23-to-0 cliff below the $75K Charter § 1002(D) threshold ($74K–$75K: 18 totaling $1.35M vs. 0 in $75K–$80K) and a 5.5-to-1 cliff below $25K ($24K–$25K: 48 totaling $1.20M vs. 12 in $25K–$30K), led by 6 consecutive $24,999 Finance POs ($149,994) to Robert Meyers Studio for 'Oversized Printing' right before formal contract 33054 ($554.5K) and 4 same-day July 1, 2023 $24,999 POs to SupplyMates (operational context: July 1 fiscal-year start for annual blanket POs); (2) Marin County HR issued 3 brand-new $50,000 delegated contracts (32401561, 32401591, 32401789) to Liebert Cassidy Whitmore in 60 days (Mar–Apr 2024) right after amended 2022 contract 32201064 hit the $50K cap (note: Socrata rp6f-b7dy only publishes delegated contracts <= $50K by design, and distinct legal matters can lawfully be contracted separately); and (3) Riverside County disbursed active late-2026 payments to 3 nonprofits currently listed Delinquent on the Dec. 2026 CA OAG 'May Not Operate or Solicit' registry: Raincross Boxing Academy ($927.6K FY22–FY27 Probation; blank FEIN in raw OAG CSV), Open Arms Housing ($638.7K FY24–FY27 Behavioral Health), and Immanuel Sobriety Inc. ($494.0K FY25–FY27, ramping to $264.6K early FY27 alongside 2023 bankruptcy). Note: CA OAG Current Issuance Date is initial registration approval date, NOT delinquency start date, and administrative Cal. Code Regs. tit. 11, § 312 delinquency != fraud. Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · Live ArcGIS, Socrata, Riverside Checkbook & CA OAG (All Caveats Enforced)",
+      "source_url": "https://data.countyofriverside.us/Administrative-and-Fiscal-Services/Check-Book/swwh-4ka9",
+      "source_label": "Pasadena ArcGIS, Marin Socrata (rp6f-b7dy), Riverside Checkbook (swwh-4ka9) & CA OAG"
+    },
+    {
+      "id": "fd-wave19-fac-housing-transit-post-audit-grants",
+      "module": "nonprofit_990",
+      "kicker": "Wave 19 · GSA FAC Housing, Veterans & Transit Single Audits × USASpending",
+      "stat_display": "$1.13M HACLB + $9.3M HOME · $939K Adjoin -> $10.36M VA · $359K YoloTD -> $9.77M FTA",
+      "title": "GSA FAC Housing & Transit Audits: Long Beach HACLB ($1.13M Likely QC & $9.3M HOME Falsified-Doc Litigation), Adjoin ($939K -> $10.36M VA Award), YoloTD ($359K -> $9.77M FTA), Vermont Seniors, Opening Doors & Wilshire House",
+      "summary": "Cross-matching live GSA FAC FY2024–FY2025 Single Audits (11 reports) against USASpending.gov prime awards surfaced 6 unreported California housing, veterans, and transit audit findings (0 criminal allegations): (1) Housing Authority of the City of Long Beach (FY25 Crowe LLP, $346.53M SEFA) logged repeat Material Weaknesses: 1,363 of 7,226 (18.86%) late Section 8 HCV re-examinations ($29,566 known / $1,128,681 likely QC; City disputes equating projection with actual overpayments) and 18 HOME loans ($9.3M, $0 QC) under multi-year HUD-coordinated litigation after City staff identified developer documents that 'appeared to be inaccurate or falsified'; (2) San Diego veterans grantee Adjoin drew $939,294 in exact known VA SSVF questioned costs (unremediated until Nov. 2025; disputed by Adjoin) yet received a brand-new $10,357,322 VA SSVF grant (2022-CA-019-26, Oct. 1, 2025) six weeks after audit acceptance; (3) Sacramento's Opening Doors had $14,112 exact known QC strictly separated from $553,607 nonstatistical projection of missing wage-rate approval forms (documentation failure, not proven overpayments) plus FY25 reporting Material Weakness and an $811,983 post-audit HUD CoC grant; (4) Yolo County Transportation District drew $358,691 known FTA overclaims (separate from $546,636 stripped post-period claims & $1.11M prior SEFA adjustment) and a May 21, 2025 U.S. DOT OIG priority referral for missing bid/debarment checks, followed by 9 Section 5307 formula grants ($9,773,842); (5) Vermont Seniors left a $610,030 HUD replacement-reserve shortfall unfunded for 5 consecutive years (FY21–FY25, counted once); and (6) Wilshire House's $642,483 late HUD residual-receipts deposit was cured June 9, 2025 (Resolved, NOT missing funds). Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · Live GSA FAC Bulk Tables, USASpending API & DOT OIG Verified",
+      "source_url": "https://app.fac.gov/dissemination/summary/2025-09-GSAFAC-0000422141",
+      "source_label": "GSA Federal Audit Clearinghouse (FAC), USASpending.gov API & U.S. DOT OIG"
+    }
+  ],
+  "cms_hospice_hha_clusters": {
+    "aggregation_policy": "non_additive",
+    "aggregation_note": "Strictly non-additive: Medicare Hospice (Part A, FY 2022–2024) and Medicare Home Health Agency (Part A/B, CY 2022–2024) are distinct CMS programs and reporting periods and are never summed across programs or into other Wave 19 tracks. All 17 CCNs have 0 criminal charges, 0 DOJ FCA actions, and 0 HHS OIG LEIE exclusions as of Dec. 26, 2026 and are framed strictly as verifiable statistical anomalies.",
+    "ccn_count": 17,
+    "oig_leie_exclusions_count": 0,
+    "criminal_charges_count": 0,
+    "precision_fixes_verified": {
+      "gevorgyan_3ccn_cy2022_2024_sum_usd": 49184411.0,
+      "gevorgyan_3ccn_cy2022_2024_display": "$49.18M",
+      "gevorgyan_3ccn_cy2024_sum_usd": 20976651.0,
+      "trustbridge_entity_distinction": "North Hollywood's Trustbridge Hospice Care LLC (CCN A11551) is strictly distinct from the unrelated Florida nonprofit Trustbridge / Empath Health."
+    },
+    "clusters": {
+      "north_hollywood_10999_riverside_vanished_pair": {
+        "ccns": [
+          "B51601",
+          "A11551"
+        ],
+        "fy2024_usd": 11549077.0,
+        "fy2022_2024_usd": 17550981.0,
+        "live_discharges": 371,
+        "decedents": 6,
+        "aggregate_live_discharge_rate_pct": 98.41,
+        "active_q4_2026_count": 0,
+        "cms_fy24_apu_noncompliant_ccn": "A11551",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      "gevorgyan_3ccn_hha_network": {
+        "owner": "John H. Gevorgyan (CMS PECOS OID 0547653560)",
+        "ccns": [
+          "559635",
+          "753116",
+          "559412"
+        ],
+        "cy2024_usd": 20976651.0,
+        "cy2022_2024_usd": 49184411.0,
+        "cy2024_outlier_usd": 2080595.0,
+        "cy2024_outlier_share_pct": 9.92,
+        "active_q4_2026_count": 3,
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      "burbank_3800_w_burbank_4hha_cluster": {
+        "ccns": [
+          "757029",
+          "559156",
+          "059577",
+          "559039"
+        ],
+        "cy2024_usd": 11823058.0,
+        "cy2022_2024_usd": 26332855.0,
+        "cy2024_outlier_usd": 1156071.0,
+        "weighted_episodes_per_beneficiary": 7.55,
+        "ca_rank_1_epb_ccn": "757029 (8.17 ep/b)",
+        "ca_rank_2_epb_ccn": "559156 (8.12 ep/b)",
+        "active_q4_2026_count": 4,
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      "active_94_97pct_ld_hospice_clusters_8ccn": {
+        "tarzana_19634_ventura_4ccn_fy24_usd": 7718431.0,
+        "tarzana_diamond_key_hci_note": "B31573 Diamond Key holds HCI 10.0/10 while the other three suites post 90.7%–95.1% live-discharge rates.",
+        "glendale_burbank_2ccn_fy24_usd": 4491037.0,
+        "garden_grove_oc_2ccn_fy24_usd": 4461859.0,
+        "combined_8_active_ccn_fy24_usd": 16671327.0,
+        "active_q4_2026_count": 8
+      }
+    },
+    "ccns_verified": [
+      {
+        "ccn": "559635",
+        "provider_name": "ON CALL HOME CARE INC",
+        "city": "VAN NUYS",
+        "cluster_id": "w19-hha-gevorgyan-3ccn-outlier-cap-migration-chain",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "753116",
+        "provider_name": "ELEVATE HOME HEALTH INC",
+        "city": "PANORAMA CITY",
+        "cluster_id": "w19-hha-gevorgyan-3ccn-outlier-cap-migration-chain",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "559412",
+        "provider_name": "ARES HOME HEALTH INC",
+        "city": "VAN NUYS",
+        "cluster_id": "w19-hha-gevorgyan-3ccn-outlier-cap-migration-chain",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "757029",
+        "provider_name": "GMM HOME HEALTH CARE INC",
+        "city": "BURBANK",
+        "cluster_id": "w19-hha-burbank-3800-w-burbank-4ccn-epb-outlier-cluster",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "559156",
+        "provider_name": "M.A. HOME HEALTH SERVICES, INC.",
+        "city": "BURBANK",
+        "cluster_id": "w19-hha-burbank-3800-w-burbank-4ccn-epb-outlier-cluster",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "059577",
+        "provider_name": "VIDA HOME HEALTH SERVICES., INC",
+        "city": "BURBANK",
+        "cluster_id": "w19-hha-burbank-3800-w-burbank-4ccn-epb-outlier-cluster",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "559039",
+        "provider_name": "MMA HOME HEALTH CARE, INC",
+        "city": "BURBANK",
+        "cluster_id": "w19-hha-burbank-3800-w-burbank-4ccn-epb-outlier-cluster",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "B31659",
+        "provider_name": "PRO-CHOICE HOSPICE INC",
+        "city": "TARZANA",
+        "cluster_id": "w19-hospice-tarzana-19634-ventura-4ccn-live-discharge-cluster",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "B31573",
+        "provider_name": "DIAMOND KEY HOSPICE, INC.",
+        "city": "TARZANA",
+        "cluster_id": "w19-hospice-tarzana-19634-ventura-4ccn-live-discharge-cluster",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "B31614",
+        "provider_name": "BRIGHT UNIVERSE HOSPICE CARE INC",
+        "city": "TARZANA",
+        "cluster_id": "w19-hospice-tarzana-19634-ventura-4ccn-live-discharge-cluster",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "B41682",
+        "provider_name": "OAK HOSPICE AND PALLIATIVE CARE, INC",
+        "city": "TARZANA",
+        "cluster_id": "w19-hospice-tarzana-19634-ventura-4ccn-live-discharge-cluster",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "B31676",
+        "provider_name": "HP HOSPICE CARE INC",
+        "city": "GLENDALE",
+        "cluster_id": "w19-hospice-burbank-glendale-hp-dew-senior-95pct-ld",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "B31737",
+        "provider_name": "DEW SENIOR HEALTH",
+        "city": "BURBANK",
+        "cluster_id": "w19-hospice-burbank-glendale-hp-dew-senior-95pct-ld",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "A01692",
+        "provider_name": "WARM CARE HOSPICE AND PALLIATIVE CARE",
+        "city": "GARDEN GROVE",
+        "cluster_id": "w19-hospice-orange-county-garden-grove-95pct-ld-pair",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "921526",
+        "provider_name": "COMPASSIONATE HEALTH HOSPICE INC",
+        "city": "GARDEN GROVE",
+        "cluster_id": "w19-hospice-orange-county-garden-grove-95pct-ld-pair",
+        "active_q4_2026": true,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "B51601",
+        "provider_name": "PROVIDER LINK HOSPICE AND PALLIATIVE CARE INC",
+        "city": "NORTH HOLLYWOOD",
+        "cluster_id": "w19-hospice-north-hollywood-10999-riverside-98pct-ld-cluster",
+        "active_q4_2026": false,
+        "oig_leie_excluded": false
+      },
+      {
+        "ccn": "A11551",
+        "provider_name": "TRUSTBRIDGE HOSPICE CARE LLC",
+        "city": "NORTH HOLLYWOOD",
+        "cluster_id": "w19-hospice-north-hollywood-10999-riverside-98pct-ld-cluster",
+        "active_q4_2026": false,
+        "oig_leie_excluded": false
+      }
+    ]
+  },
+  "irs_2023_xml_diversions_and_insider_loans": {
+    "aggregation_policy": "non_additive",
+    "aggregation_note": "Strictly non-additive: single-filing GovernmentGrantsAmt, sworn Part VI Line 5 asset diversions, Schedule L Part II insider loans, and lawful disclosed Schedule L Part IV related-party transactions are distinct accounting measures and are never summed.",
+    "corpus_scanned": {
+      "zip_batches": 12,
+      "total_xml_returns": 705154,
+      "ca_501c3_gov_grants_gte_500k": 4190,
+      "verified_unreported_hits": 6
+    },
+    "hits": [
+      {
+        "id": "w19-irs-01",
+        "ein": "94-3081330",
+        "org_name": "Alzheimer's Services of the East Bay (ASEB)",
+        "category": "Sworn Part VI Line 5 Material Diversion (PayPal Payroll Siphoning)",
+        "gov_grants_usd": 713293,
+        "net_assets_usd": -112322,
+        "material_diversion_ind": true,
+        "caveat": "Exact stolen dollar amount omitted from Schedule O ('Ongoing investigation'); $0 direct USASpending federal prime awards (state/county/local grants); no uncharged individual named.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      {
+        "id": "w19-irs-02",
+        "ein": "94-2837785",
+        "org_name": "Burbank Housing Development Corporation",
+        "category": "Schedule L Part II Defaulted Officer Loan (DefaultInd=1)",
+        "gov_grants_usd": 35637007,
+        "defaulted_loan_balance_usd": 128288,
+        "original_principal_usd": 125000,
+        "caveat": "Board-approved with written agreement; single-filing TY 2022 defaulted balance (subsequent post-TY 2022 repayment/cure status unverified from TY 2022 XML alone).",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      {
+        "id": "w19-irs-03",
+        "ein": "91-1875177",
+        "org_name": "Human BioMolecular Research Institute (HBRI)",
+        "category": "Schedule L Part II Insider Loans = 90.4% of Net Assets",
+        "gov_grants_usd": 608341,
+        "insider_loans_total_usd": 1276376,
+        "net_assets_usd": 1411655,
+        "loans_pct_of_net_assets": 90.4,
+        "caveat": "DefaultInd=false, board-approved with written agreements (Cashman note secured by deferred compensation); ProPublica confirms FY25 revenue collapsed to $8,820 with unaudited statements and persisting Schedule L flags.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      {
+        "id": "w19-irs-04",
+        "ein": "33-0694603",
+        "org_name": "The Caritas Corporation",
+        "category": "Lawful Disclosed Schedule L Part IV Related-Party Contracts",
+        "gov_grants_usd": 1443685,
+        "schedule_l_part_iv_usd": 1847458,
+        "net_assets_usd": -11168802,
+        "caveat": "Lawfully disclosed Schedule L (NOT illegal self-dealing): CEO Robert R. Redwitz & VP Finance Jennifer E. Riva take $0 direct Form 990 salary while Redwitz Inc. provides accounting/management; 6/7 board independent; independently audited; -$11.17M net assets reflect non-cash real-estate depreciation on $201M bond-financed mobile home parks.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w19-irs-05",
+        "ein": "46-2972741",
+        "org_name": "Health Access for All Inc. (Angeles Community Health Center)",
+        "category": "Lawful Disclosed Schedule L Part IV Clinic Leases",
+        "gov_grants_usd": 3329587,
+        "schedule_l_part_iv_usd": 1824702,
+        "schedule_l_part_ii_loan_usd": 41412,
+        "caveat": "Lawfully disclosed Schedule L (NOT illegal self-dealing); FAC/Philanthropy confirm clean Single Audits with ZERO findings across FY2022–FY2025.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w19-irs-06",
+        "ein": "95-4764981",
+        "org_name": "St. Anthony Medical Centers",
+        "category": "Lawful Disclosed Schedule L Part IV Rent & Dental Services",
+        "gov_grants_usd": 2394902,
+        "schedule_l_part_iv_usd": 1169585,
+        "loans_to_org_from_ceo_spouse_usd": 325380,
+        "caveat": "Lawfully disclosed Schedule L (NOT illegal self-dealing); CEO & spouse also provided $325,380 ($325K) in working-capital loans TO the clinic.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      }
+    ]
+  },
+  "ca_pasadena_marin_riverside_checkbooks": {
+    "aggregation_policy": "non_additive",
+    "aggregation_note": "Strictly non-additive: City of Pasadena purchase orders, Marin County delegated HR contracts, and Riverside County checkbook disbursements to CA OAG-delinquent nonprofits are distinct local procurement/compliance datasets and are never summed across jurisdictions.",
+    "pasadena_dual_po_cliffs": {
+      "total_rows": 1393,
+      "seven_digit_pos": 1302,
+      "five_digit_formal_contracts": 91,
+      "sub_75k_cliff": "23-to-0 ($70K–$75K: 23, $74K–$75K: 18 totaling $1,347,736.58 vs $75,000.01–$80K: 0; 20 POs >$80K prove non-truncation)",
+      "sub_25k_cliff": "5.5-to-1 ($20K–$25K: 66, $24K–$25K: 48 totaling $1,197,943.86 vs $25,000.01–$30K: 12)",
+      "robert_meyers_studio": "6 consecutive $24,999 Finance POs ($149,994) for 'Oversized Printing' (Feb 2023–Jul 2024) right before formal contract 33054 ($554,500 on 2024-08-26)",
+      "supplymates_llc": "4 same-day $24,999 POs on 2023-07-01 across 4 departments (operational context: July 1 fiscal-year start for annual blanket office-supply POs; SupplyMates also holds a Council-approved Police PO)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+    },
+    "marin_county_lcw_delegated_contracts": {
+      "dataset_id": "rp6f-b7dy",
+      "truncation_fix_applied": "Live Socrata metadata confirms rp6f-b7dy contains delegated contracts <= $50,000 by design; prior above-$50K cliff counts were stripped as a dataset-truncation artifact. Contract 32201064 (LCW) and Wayfinder 32200051 were earlier-year contracts amended/re-reported in later quarters.",
+      "verified_lcw_new_contracts_mar_apr_2024": [
+        {
+          "contract_number": "32401561",
+          "month": "2024-03",
+          "amount_usd": 50000.0,
+          "department": "HUMAN RESOURCES"
+        },
+        {
+          "contract_number": "32401591",
+          "month": "2024-04",
+          "amount_usd": 50000.0,
+          "department": "HUMAN RESOURCES"
+        },
+        {
+          "contract_number": "32401789",
+          "month": "2024-04",
+          "amount_usd": 50000.0,
+          "department": "HUMAN RESOURCES"
+        }
+      ],
+      "prior_amended_contract": "32201064 (originated $20K Jan 2022, amended to $40K Sep 2023 and $50K Feb 2024)",
+      "caveat": "Distinct legal matters can lawfully be contracted separately; warrants Board scope review.",
+      "verdict": "CONFIRMED_WITH_CAVEAT"
+    },
+    "riverside_county_currently_oag_delinquent_payees": {
+      "oag_data_legend_fix_applied": "Per the official Aug. 25, 2026 CA OAG Charity Registration Reports Data Legend, 'Current Issuance Date' is the initial registration approval date — NOT the delinquency start date. All three nonprofits are verified currently listed Delinquent on the Dec. 2026 CA OAG 'May Not Operate or Solicit' registry while receiving active late-2026 Riverside County payments (administrative Cal. Code Regs. tit. 11, § 312 delinquency != fraud; all three retain active federal 501(c)(3) status).",
+      "payees": [
+        {
+          "entity_name": "Raincross Boxing Academy",
+          "ein": "47-1301237",
+          "ca_oag_ct": "CT0211146",
+          "sos_entity_number": "3685611",
+          "fy22_fy27_total_usd": 927586.58,
+          "fy27_active_usd": 71963.0,
+          "latest_payment_date": "2026-11-23",
+          "tx_count": 120,
+          "department": "Probation",
+          "caveat": "Blank FEIN in raw CA OAG CSV (linked via exact legal name, Riverside ZIP 92517, and SOS #3685611); administrative § 312 delinquency != fraud.",
+          "verdict": "CONFIRMED_WITH_CAVEAT"
+        },
+        {
+          "entity_name": "Open Arms Housing",
+          "ein": "93-1607479",
+          "ca_oag_ct": "CT0288740",
+          "fy24_fy27_total_usd": 638665.0,
+          "fy27_active_usd": 130125.0,
+          "latest_payment_date": "2026-11-18",
+          "tx_count": 63,
+          "department": "Behavioral Health / Mental Health",
+          "caveat": "Currently Delinquent on Dec. 2026 CA OAG list while receiving active FY27 disbursements; administrative § 312 delinquency != fraud.",
+          "verdict": "CONFIRMED_WITH_CAVEAT"
+        },
+        {
+          "entity_name": "Immanuel Sobriety Inc.",
+          "ein": "26-3480204",
+          "ca_oag_ct": "CT0294411",
+          "fy25_fy27_total_usd": 494016.67,
+          "fy27_active_usd": 264617.76,
+          "latest_payment_date": "2026-10-26",
+          "tx_count": 34,
+          "department": "Behavioral Health / DPSS / Housing",
+          "bankruptcy_case": "6:23-bk-10806-WJ (2023)",
+          "caveat": "Currently Delinquent on Dec. 2026 CA OAG list alongside 2023 bankruptcy while ramping to $264.6K in early FY27; administrative § 312 delinquency != fraud.",
+          "verdict": "CONFIRMED_WITH_CAVEAT"
+        }
+      ]
+    }
+  },
+  "fac_housing_transit_post_audit_grants": {
+    "aggregation_policy": "non_additive",
+    "aggregation_note": "Strictly non-additive: SEFA annual federal expenditures, exact known questioned costs, projected/nonstatistical likely questioned costs, cured late deposits, HOME loan balances under litigation, and post-audit federal grant obligations are strictly separated and never summed.",
+    "audits": [
+      {
+        "id": "fac-w19-haclb-long-beach-113m-sec8-hcv-qc-and-93m-home-falsified-docs",
+        "auditee": "Housing Authority of the City of Long Beach (HACLB) / City of Long Beach",
+        "report_id": "2025-09-GSAFAC-0000422141",
+        "sefa_fy25_usd": 346529030.0,
+        "known_qc_usd": 29566,
+        "likely_qc_usd": 1128681,
+        "late_hcv_reexams": "1,363 of 7,226 (18.86%)",
+        "home_loans_under_litigation_usd": 9300000,
+        "home_loan_count": 18,
+        "caveat": "City disputes equating extrapolated likely QC ($1.13M) with actual overpayments and states it acted under HUD directives during the multi-year developer investigation/litigation.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      {
+        "id": "fac-w19-adjoin-939k-va-ssvf-questioned-costs-and-104m-post-audit-award",
+        "auditee": "Adjoin (San Diego)",
+        "report_ids": [
+          "2024-12-GSAFAC-0000378262",
+          "2025-12-GSAFAC-0000426672"
+        ],
+        "known_qc_usd": 939294,
+        "post_audit_va_award_id": "2022-CA-019-26",
+        "post_audit_va_award_usd": 10357322.0,
+        "remediation_date": "November 2025",
+        "caveat": "Adjoin disputed the $939,294 finding citing internal tracking files outside the general ledger and reported awaiting VA determination; no criminal wrongdoing alleged.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      {
+        "id": "fac-w19-opening-doors-sacramento-554k-likely-qc-hhs-refugee-payroll-and-fy25-mw",
+        "auditee": "Opening Doors, Inc. (Sacramento)",
+        "report_ids": [
+          "2024-12-GSAFAC-0000379927",
+          "2025-12-GSAFAC-0000425446"
+        ],
+        "known_qc_usd": 14112,
+        "nonstatistical_likely_qc_usd": 553607,
+        "post_audit_hud_award_id": "CA1833D9T032405",
+        "post_audit_hud_award_usd": 811983.0,
+        "caveat": "Exact known questioned costs are $14,112; $553,607 is strictly a nonstatistical projection of missing wage-rate-change approval forms (documentation control failure, NOT proven payroll overpayments).",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "fac-w19-yolo-transit-359k-fta-overclaims-547k-stripped-and-98m-post-audit-grants",
+        "auditee": "Yolo County Transportation District",
+        "report_ids": [
+          "2024-06-GSAFAC-0000363590",
+          "2025-06-GSAFAC-0000408970"
+        ],
+        "known_qc_usd": 358691,
+        "stripped_post_period_claims_usd": 546636,
+        "prior_overclaim_sefa_adjustment_usd": 1106389,
+        "post_audit_fta_grants_count": 9,
+        "post_audit_fta_grants_usd": 9773842.0,
+        "dot_oig_corroboration": "U.S. DOT OIG May 21, 2025 Summary Report on Significant Single Audit Findings",
+        "caveat": "The 9 post-audit FTA grants ($9.77M) are Section 5307 formula transit grants supporting routine public transit operations; FY2025 audit notes ongoing remediation.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      {
+        "id": "fac-w19-vermont-seniors-610k-hud-replacement-reserve-shortfall-5-years",
+        "auditee": "Vermont Seniors (Los Angeles)",
+        "report_ids": [
+          "2025-12-GSAFAC-0000423853",
+          "2024-12-GSAFAC-0000409314"
+        ],
+        "sefa_fy25_usd": 28697631.0,
+        "cumulative_reserve_shortfall_usd": 610030,
+        "consecutive_fiscal_years_unfunded": 5,
+        "caveat": "Cumulative $610,030 HUD replacement-reserve shortfall counted ONCE across FY2021–FY2025; chronic regulatory/cash-flow compliance failure, not proof of theft.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      {
+        "id": "fac-w19-santa-monica-rhf-wilshire-house-642k-hud-residual-receipts-qc",
+        "auditee": "Santa Monica RHF Housing, Inc. dba Wilshire House",
+        "report_id": "2025-09-GSAFAC-0000391173",
+        "known_qc_usd": 642483,
+        "resolution_status": "Resolved",
+        "cured_date": "2025-06-09",
+        "caveat": "Finding resolution status: Resolved — Management made the required $642,483 residual receipts deposit on June 9, 2025 (5-month late deposit beyond 90-day HAP deadline, NOT missing or diverted funds).",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      }
+    ]
+  },
+  "methodology_and_ethics_disclaimer": "All 23 Wave 19 discoveries were independently re-verified against live data.cms.gov Hospice/HHA/Care Compare/PECOS APIs + HHS OIG LEIE, raw 2023 IRS TEOS Form 990 XMLs + ProPublica API v2, live Pasadena ArcGIS, Marin Socrata rp6f-b7dy, Riverside County Check Book swwh-4ka9 + CA OAG Registry, and live GSA FAC bulk tables + USASpending.gov + U.S. DOT OIG by breakthrough-skeptic-19. Strict non-additive discipline applies across all tracks and measure types. All 12 integrated Wave 19 cases are classified strictly as improper_payments or unverified_spending (0 confirmed_fraud). All 17 CMS Medicare CCNs have 0 criminal charges and 0 OIG LEIE exclusions."
+}
