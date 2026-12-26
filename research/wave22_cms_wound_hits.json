@@ -11,7 +11,8 @@
       "part_b_provider_service_cy2023": "0e9f2f2b-7bf9-451a-912c-e02e654dd725",
       "part_b_provider_service_cy2022": "e650987d-01b7-4f09-b75e-b0b075afbf98",
       "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1",
-      "hhs_oig_leie_csv": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv"
+      "hhs_oig_leie_csv": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+      "part_b_provider_cy2023": "8ba584c6-a43a-4b0b-a35a-eb9a59e3a571"
     },
     "audit_dataset_overlap_check": {
       "checked_against": "/home/antigravity/cole-dexter/california-audit/src/data/audit-dataset.json",
@@ -29,6 +30,18 @@
     "combined_totals": {
       "cy2024_total_part_b_all6_usd": 88847622.42,
       "cy2024_target_q4_and_rpm_visible_all6_usd": 58910461.58
+    },
+    "part_b_growth_correction": {
+      "verified_on": "2026-12-26",
+      "dataset": "Medicare Physician & Other Practitioners - by Provider",
+      "dataset_versions": {
+        "2023": "8ba584c6-a43a-4b0b-a35a-eb9a59e3a571",
+        "2024": "4d0b2df0-1e99-4db7-a574-a571d99217f1"
+      },
+      "payment_field": "Tot_Mdcr_Pymt_Amt",
+      "comparison_scope": "same NPI, provider-level Medicare fee-for-service Part B payment amount, calendar years 2023 and 2024",
+      "source_documentation": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider/api-docs",
+      "methodology": "Provider totals are not comparable to totals of visible provider-and-service rows. Zero visible target-category dollars do not establish zero underlying payments. Current practice lookup affiliations are context, not proof of historical billing relationships."
     }
   },
   "california_peer_benchmarks_cy2024": {
@@ -115,9 +128,9 @@
           "license": null
         }
       ],
-      "verified_practice_affiliation_context": "CMS Medicare Revalidation records list Nicole Castillo, PA-C within Harbor Wound Care P.C. (Org NPI 1427922392, a 29-provider Southern California wound-care group operating in Colton/Banning/Pomona that includes other high-volume wound-care PAs such as Demijon Dicen, PA). Her individual NPI was enumerated on 2023-03-28 with Sole Proprietor = NO. This statistical anomaly reflects extreme single-NPI billing concentration and a 412.8x YoY surge in her first full calendar year after enumeration\u2014not an allegation of a solo residential clinic or unlawful conduct.",
-      "title": "Pomona PA Nicole Castillo (Harbor Wound Care PC): 412.8x YoY Surge to $22.61M CY2024 Part B ($128,483/Bene Across 176 Benes) & $13.97M Suppressed <11-Bene Gap",
-      "summary": "Enumerated in NPPES on March 28, 2023 and listed in CMS Medicare Revalidation within Harbor Wound Care P.C. (Org NPI 1427922392, 29 providers), Physician Assistant Nicole Castillo (NPI 1245934967) surged 412.83x YoY from $54,775.34 visible in CY2023 ($0 in Q4xxx) to $22,612,938.04 in CY2024 Medicare Part B payments across just 176 unique beneficiaries ($128,482.60/beneficiary). Visible CY2024 Q4xxx skin substitutes totaled $8,495,087.24 (Q4238 Derm-Maxx $5,971,800.50 across 17 benes; Q4191 Restorigin $2,523,286.74 across 14 benes), leaving $13,974,309.94 (61.8% of total Part B spend) in CMS <11-beneficiary suppressed service lines.",
+      "verified_practice_affiliation_context": "CMS Medicare Revalidation records list Nicole Castillo, PA-C within Harbor Wound Care P.C. (Org NPI 1427922392, a 29-provider Southern California wound-care group operating in Colton/Banning/Pomona that includes other high-volume wound-care PAs such as Demijon Dicen, PA). Her individual NPI was enumerated on 2023-03-28 with Sole Proprietor = YES. The 2023\u20132024 same-NPI provider-level payment ratio is 5.25x, comparing a partial calendar year after enumeration with a full calendar year\u2014not an allegation of a solo residential clinic or unlawful conduct. Affiliations reflect lookup context as of December 2026, not necessarily the CY2023\u20132024 billing relationships.",
+      "title": "Pomona PA Nicole Castillo (Harbor Wound Care PC): 5.25x Provider-Total Ratio to $22.61M CY2024 Part B ($128,483/Bene Across 176 Benes) & $13.97M Suppressed <11-Bene Gap",
+      "summary": "Enumerated in NPPES on March 28, 2023 and listed in CMS Medicare Revalidation within Harbor Wound Care P.C. (Org NPI 1427922392, 29 providers), Physician Assistant Nicole Castillo (NPI 1245934967) recorded 5.25x total provider-level Medicare Part B payments, from $4,304,239.24 in CY2023 to $22,612,938.04 in CY2024 Medicare Part B payments across just 176 unique beneficiaries ($128,482.60/beneficiary). Visible CY2024 Q4xxx skin substitutes totaled $8,495,087.24 (Q4238 Derm-Maxx $5,971,800.50 across 17 benes; Q4191 Restorigin $2,523,286.74 across 14 benes), leaving $13,974,309.94 (61.8% of total Part B spend) not represented in the published service-row sum. CY2023 published service rows totaled $54,775.34 (not a provider total). No Q4xxx rows were visible in CY2023; this does not establish zero payments.",
       "defamation_guardrail_status": "Strictly documented public-record statistical billing anomaly from official CMS data; 0 OIG LEIE exclusions, 0 DOJ/FCA actions, and no allegation of fraud or unlawful conduct.",
       "novelty_and_press_check": {
         "audit_dataset_overlap": false,
@@ -140,11 +153,12 @@
         "cy2024_target_category_min_beneficiaries": 17,
         "cy2024_target_category_paid_per_bene_usd": 499711.01,
         "cy2023_visible_total_part_b_paid_usd": 54775.34,
-        "cy2023_target_category_paid_usd": 0,
         "cy2022_summary_total_part_b_paid_usd": 0.0,
         "cy2022_visible_total_part_b_paid_usd": 0,
         "cy2022_target_category_paid_usd": 0,
-        "yoy_total_part_b_multiple_vs_cy23_visible": 412.83
+        "cy2023_total_part_b_paid_usd": 4304239.24,
+        "cy2023_visible_target_category_paid_usd": 0,
+        "yoy_provider_total_multiple": 5.25
       },
       "cy2024_target_hcpcs_breakdown": [
         {
@@ -173,7 +187,19 @@
         "cms_part_b_provider_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1245934967&size=200",
         "cms_part_b_provider_service_cy2023": "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1245934967&size=200",
         "cms_part_b_provider_service_cy2022": "https://data.cms.gov/data-api/v1/dataset/e650987d-01b7-4f09-b75e-b0b075afbf98/data?filter[Rndrng_NPI]=1245934967&size=200",
-        "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1245934967"
+        "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1245934967",
+        "cms_part_b_provider_cy2023_versioned": "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1245934967&column=Rndrng_NPI,Tot_Mdcr_Pymt_Amt",
+        "cms_part_b_provider_cy2024_versioned": "https://data.cms.gov/data-api/v1/dataset/4d0b2df0-1e99-4db7-a574-a571d99217f1/data?filter[Rndrng_NPI]=1245934967&column=Rndrng_NPI,Tot_Mdcr_Pymt_Amt"
+      },
+      "matched_provider_rows": {
+        "2023": {
+          "Rndrng_NPI": "1245934967",
+          "Tot_Mdcr_Pymt_Amt": "4304239.24"
+        },
+        "2024": {
+          "Rndrng_NPI": "1245934967",
+          "Tot_Mdcr_Pymt_Amt": "22612938.04"
+        }
       }
     },
     {
@@ -208,9 +234,9 @@
           "license": null
         }
       ],
-      "verified_practice_affiliation_context": "Dr. Jamison D. Feramisco, MD, PhD is an actively practicing physician in Internal Medicine, Dermatology, and Wound Care, healthcare-technology entrepreneur, and Authorized Official ('Practice Administrator') of Organization NPI 1396304986 (single-specialty dermatology group with listed locations in La Mesa, San Diego, and Sonora, CA). High Part B Q4xxx skin-substitute volume reflects multi-location wound-care/dermatology billing under his individual NPI; no allegation of unlawful conduct is made.",
-      "title": "San Diego Dermatologist Dr. Jamison Feramisco (San Diego Dermatology Partners APC): 5.17x YoY Q4xxx Surge to $16.43M Visible Skin Substitutes ($20.53M Total CY2024 Part B)",
-      "summary": "San Diego Dermatologist and wound-care physician Dr. Jamison D. Feramisco, MD, PhD (NPI 1043410871; Practice Administrator of SAN DIEGO DERMATOLOGY PARTNERS APC, Org NPI 1396304986) increased total Medicare Part B billing 3.37x YoY from $6,091,514.86 visible in CY2023 to $20,534,191.69 in CY2024 across 2,736 beneficiaries. Visible Q4xxx skin-substitute payouts jumped 5.17x YoY from $3,175,173.50 (CY2023) to $16,429,711.96 (CY2024; 80.0% of total Part B), led by Q4205 Membrane Graft ($14,084,900.78 across 82 benes = $171,767.08/bene), Q4180 Revita ($1,813,909.80 across 40 benes), and Q4248 Amniox ($530,901.38 across 11 benes).",
+      "verified_practice_affiliation_context": "Dr. Jamison D. Feramisco, MD, PhD is an actively practicing physician in Internal Medicine, Dermatology, and Wound Care, healthcare-technology entrepreneur, and Authorized Official ('Practice Administrator') of Organization NPI 1396304986 (single-specialty dermatology group with listed locations in La Mesa, San Diego, and Sonora, CA). High Part B Q4xxx skin-substitute volume reflects multi-location wound-care/dermatology billing under his individual NPI; no allegation of unlawful conduct is made. Affiliations reflect lookup context as of December 2026, not necessarily the CY2023\u20132024 billing relationships.",
+      "title": "San Diego Dermatologist Dr. Jamison Feramisco (San Diego Dermatology Partners APC): 5.17x Visible Q4xxx Service-Row Ratio to $16.43M Visible Skin Substitutes ($20.53M Total CY2024 Part B)",
+      "summary": "San Diego Dermatologist and wound-care physician Dr. Jamison D. Feramisco, MD, PhD (NPI 1043410871; Practice Administrator of SAN DIEGO DERMATOLOGY PARTNERS APC, Org NPI 1396304986) recorded 2.98x total provider-level Medicare Part B payments, from $6,882,789.76 in CY2023 to $20,534,191.69 in CY2024 across 2,736 beneficiaries. Published Q4xxx service-row payments were 5.17x as large from $3,175,173.50 (CY2023) to $16,429,711.96 (CY2024; 80.0% of total Part B), led by Q4205 Membrane Graft ($14,084,900.78 across 82 benes = $171,767.08/bene), Q4180 Revita ($1,813,909.80 across 40 benes), and Q4248 Amniox ($530,901.38 across 11 benes). CY2023 published service rows totaled $6,091,514.86 (not a provider total). Service-row coverage can change with suppression; this is not total category growth.",
       "defamation_guardrail_status": "Strictly documented public-record statistical billing anomaly from official CMS data; 0 OIG LEIE exclusions, 0 DOJ/FCA actions, and no allegation of fraud or unlawful conduct.",
       "novelty_and_press_check": {
         "audit_dataset_overlap": false,
@@ -233,11 +259,12 @@
         "cy2024_target_category_min_beneficiaries": 82,
         "cy2024_target_category_paid_per_bene_usd": 200362.34,
         "cy2023_visible_total_part_b_paid_usd": 6091514.86,
-        "cy2023_target_category_paid_usd": 3175173.5,
         "cy2022_summary_total_part_b_paid_usd": 4586556.49,
         "cy2022_visible_total_part_b_paid_usd": 4192488.56,
         "cy2022_target_category_paid_usd": 2777607.86,
-        "yoy_total_part_b_multiple_vs_cy23_visible": 3.37
+        "cy2023_total_part_b_paid_usd": 6882789.76,
+        "cy2023_visible_target_category_paid_usd": 3175173.5,
+        "yoy_provider_total_multiple": 2.98
       },
       "cy2024_target_hcpcs_breakdown": [
         {
@@ -276,7 +303,19 @@
         "cms_part_b_provider_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1043410871&size=200",
         "cms_part_b_provider_service_cy2023": "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1043410871&size=200",
         "cms_part_b_provider_service_cy2022": "https://data.cms.gov/data-api/v1/dataset/e650987d-01b7-4f09-b75e-b0b075afbf98/data?filter[Rndrng_NPI]=1043410871&size=200",
-        "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1043410871"
+        "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1043410871",
+        "cms_part_b_provider_cy2023_versioned": "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1043410871&column=Rndrng_NPI,Tot_Mdcr_Pymt_Amt",
+        "cms_part_b_provider_cy2024_versioned": "https://data.cms.gov/data-api/v1/dataset/4d0b2df0-1e99-4db7-a574-a571d99217f1/data?filter[Rndrng_NPI]=1043410871&column=Rndrng_NPI,Tot_Mdcr_Pymt_Amt"
+      },
+      "matched_provider_rows": {
+        "2023": {
+          "Rndrng_NPI": "1043410871",
+          "Tot_Mdcr_Pymt_Amt": "6882789.76"
+        },
+        "2024": {
+          "Rndrng_NPI": "1043410871",
+          "Tot_Mdcr_Pymt_Amt": "20534191.69"
+        }
       }
     },
     {
@@ -293,9 +332,9 @@
       "nppes_enumeration_date": "2005-09-07",
       "nppes_sole_proprietor": "NO",
       "linked_organization_npis": [],
-      "verified_practice_affiliation_context": "Dr. Khosrow (Mark) Mehrany, MD is a board-certified Micrographic Dermatologic (Mohs) Surgeon and transplant dermatology specialist operating Khosrow Mehrany MD Inc. with outpatient offices in Modesto (1729 Tully Rd Ste 9) and San Jose (219 Meridian Ave, affiliated with El Camino Health). While Mohs surgical reconstruction can involve complex wound closures, billing $16.02M (95.0% of total Part B revenue) in a single skin-substitute code (Q4164, Helicoll) across just 60 beneficiaries ($266,965/beneficiary) represents an extreme single-code statistical outlier warranting medical-necessity and utilization review. (An unrelated 2023 civil tax refund suit, Mehrany et al v. United States, 3:23-cv-02784, has no connection to Medicare or DOJ fraud enforcement.)",
+      "verified_practice_affiliation_context": "Dr. Khosrow (Mark) Mehrany, MD is a board-certified Micrographic Dermatologic (Mohs) Surgeon and transplant dermatology specialist operating Khosrow Mehrany MD Inc. with outpatient offices in Modesto (1729 Tully Rd Ste 9) and San Jose (219 Meridian Ave, affiliated with El Camino Health). While Mohs surgical reconstruction can involve complex wound closures, billing $16.02M (95.0% of total Part B revenue) in a single skin-substitute code (Q4164, Helicoll) across just 60 beneficiaries ($266,965/beneficiary) represents an extreme single-code statistical outlier warranting medical-necessity and utilization review. (An unrelated 2023 civil tax refund suit, Mehrany et al v. United States, 3:23-cv-02784, has no connection to Medicare or DOJ fraud enforcement.) Affiliations reflect lookup context as of December 2026, not necessarily the CY2023\u20132024 billing relationships.",
       "title": "Modesto Mohs Surgeon Dr. Khosrow Mehrany: $16.02M (95.0% of $16.86M CY2024 Part B) Concentrated in Single Code Q4164 (Helicoll) Across Just 60 Beneficiaries ($266,965/Bene)",
-      "summary": "Modesto/San Jose Micrographic Dermatologic (Mohs) Surgeon Dr. Khosrow (Mark) Mehrany, MD (NPI 1235123142; Khosrow Mehrany MD Inc.) more than doubled Medicare Part B payouts (2.20x YoY) from $7,653,641.10 visible in CY2023 ($6,433,093.18 Q4xxx) to $16,857,998.52 in CY2024 across 1,001 beneficiaries. Fully $16,017,922.46 (95.0% of his entire CY2024 Part B volume) was billed under a single skin-substitute code\u2014Q4164 (Helicoll)\u2014for just 60 Medicare beneficiaries ($266,965.37 per Q4164 beneficiary; 9.6x the California Q4164 provider median of $1,665,426.68).",
+      "summary": "Modesto/San Jose Micrographic Dermatologic (Mohs) Surgeon Dr. Khosrow (Mark) Mehrany, MD (NPI 1235123142; Khosrow Mehrany MD Inc.) recorded 1.87x total provider-level Medicare Part B payments, from $9,011,148.28 in CY2023 to $16,857,998.52 in CY2024 across 1,001 beneficiaries. Fully $16,017,922.46 (95.0% of his entire CY2024 Part B volume) was billed under a single skin-substitute code\u2014Q4164 (Helicoll)\u2014for just 60 Medicare beneficiaries ($266,965.37 per Q4164 beneficiary; 9.6x the California Q4164 provider median of $1,665,426.68). CY2023 published service rows totaled $7,653,641.10 (not a provider total).",
       "defamation_guardrail_status": "Strictly documented public-record statistical billing anomaly from official CMS data; 0 OIG LEIE exclusions, 0 DOJ/FCA actions, and no allegation of fraud or unlawful conduct.",
       "novelty_and_press_check": {
         "audit_dataset_overlap": false,
@@ -318,11 +357,12 @@
         "cy2024_target_category_min_beneficiaries": 60,
         "cy2024_target_category_paid_per_bene_usd": 266965.37,
         "cy2023_visible_total_part_b_paid_usd": 7653641.1,
-        "cy2023_target_category_paid_usd": 6433093.18,
         "cy2022_summary_total_part_b_paid_usd": 2423619.9,
         "cy2022_visible_total_part_b_paid_usd": 2387125.16,
         "cy2022_target_category_paid_usd": 1179294.87,
-        "yoy_total_part_b_multiple_vs_cy23_visible": 2.2
+        "cy2023_total_part_b_paid_usd": 9011148.28,
+        "cy2023_visible_target_category_paid_usd": 6433093.18,
+        "yoy_provider_total_multiple": 1.87
       },
       "cy2024_target_hcpcs_breakdown": [
         {
@@ -341,7 +381,19 @@
         "cms_part_b_provider_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1235123142&size=200",
         "cms_part_b_provider_service_cy2023": "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1235123142&size=200",
         "cms_part_b_provider_service_cy2022": "https://data.cms.gov/data-api/v1/dataset/e650987d-01b7-4f09-b75e-b0b075afbf98/data?filter[Rndrng_NPI]=1235123142&size=200",
-        "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1235123142"
+        "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1235123142",
+        "cms_part_b_provider_cy2023_versioned": "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1235123142&column=Rndrng_NPI,Tot_Mdcr_Pymt_Amt",
+        "cms_part_b_provider_cy2024_versioned": "https://data.cms.gov/data-api/v1/dataset/4d0b2df0-1e99-4db7-a574-a571d99217f1/data?filter[Rndrng_NPI]=1235123142&column=Rndrng_NPI,Tot_Mdcr_Pymt_Amt"
+      },
+      "matched_provider_rows": {
+        "2023": {
+          "Rndrng_NPI": "1235123142",
+          "Tot_Mdcr_Pymt_Amt": "9011148.28"
+        },
+        "2024": {
+          "Rndrng_NPI": "1235123142",
+          "Tot_Mdcr_Pymt_Amt": "16857998.52"
+        }
       }
     },
     {
@@ -376,9 +428,9 @@
           "license": null
         }
       ],
-      "verified_practice_affiliation_context": "Hardeep Mundh, FNP is co-owner and Authorized Official of Mundh NP & Garretson MD Medical Corporation (Org NPI 1013596683, a 6-clinician medical group per CMS Medicare Revalidation, DBA Feather River Health Solutions at 2794 Pennington Rd, Live Oak, CA, with hospital affiliation at Orchard Hospital). The 190.8x YoY surge from $67.5K visible in CY2023 ($0 in Q4xxx) to $12.88M in CY2024 occurred within a rural Sutter County primary-care/home-care medical corporation; disclosed strictly as a verifiable statistical billing outlier.",
-      "title": "Rural Live Oak NP Hardeep Mundh (Feather River Health Solutions): 190.8x YoY Surge From $67.5K to $12.88M CY2024 Part B ($7.13M Visible Q4xxx + $5.63M Suppressed)",
-      "summary": "In rural Sutter County (Live Oak, pop. ~9,400), Family Nurse Practitioner Hardeep Mundh (NPI 1982186508; co-owner/Authorized Official of 6-clinician Mundh NP & Garretson MD Medical Corp., Org NPI 1013596683, DBA Feather River Health Solutions) surged 190.84x YoY from $67,515.69 visible in CY2023 ($0 in Q4xxx) to $12,884,793.01 in CY2024 Medicare Part B across 914 beneficiaries. Visible CY2024 Q4xxx grafts totaled $7,133,070.84 (Q4303 $4,547,543.40 across 11 benes = $413,413.04/bene; Q4239 $2,068,589.72 across 17 benes; Q4205 $516,937.72 across 11 benes), while $5,625,053.81 (43.7%) sat in CMS <11-beneficiary suppressed lines.",
+      "verified_practice_affiliation_context": "Hardeep Mundh, FNP is co-owner and Authorized Official of Mundh NP & Garretson MD Medical Corporation (Org NPI 1013596683, a 6-clinician medical group per CMS Medicare Revalidation, DBA Feather River Health Solutions at 2794 Pennington Rd, Live Oak, CA, with hospital affiliation at Orchard Hospital). The 187.58x ratio compares $68,688.59 in CY2023 with $12.88M in CY2024 at the individual NPI; the current group lookup is contextual only; disclosed strictly as a verifiable statistical billing outlier. Affiliations reflect lookup context as of December 2026, not necessarily the CY2023\u20132024 billing relationships.",
+      "title": "Rural Live Oak NP Hardeep Mundh (Feather River Health Solutions): 187.58x Provider-Total Ratio From $68.69K to $12.88M CY2024 Part B ($7.13M Visible Q4xxx + $5.63M Suppressed)",
+      "summary": "In rural Sutter County (Live Oak, pop. ~9,400), Family Nurse Practitioner Hardeep Mundh (NPI 1982186508; co-owner/Authorized Official of 6-clinician Mundh NP & Garretson MD Medical Corp., Org NPI 1013596683, DBA Feather River Health Solutions) recorded 187.58x total provider-level Medicare Part B payments, from $68,688.59 in CY2023 to $12,884,793.01 in CY2024 Medicare Part B across 914 beneficiaries. Visible CY2024 Q4xxx grafts totaled $7,133,070.84 (Q4303 $4,547,543.40 across 11 benes = $413,413.04/bene; Q4239 $2,068,589.72 across 17 benes; Q4205 $516,937.72 across 11 benes), while $5,625,053.81 (43.7%) was not represented in the published service-row sum. CY2023 published service rows totaled $67,515.69 (not a provider total). No Q4xxx rows were visible in CY2023; this does not establish zero payments.",
       "defamation_guardrail_status": "Strictly documented public-record statistical billing anomaly from official CMS data; 0 OIG LEIE exclusions, 0 DOJ/FCA actions, and no allegation of fraud or unlawful conduct.",
       "novelty_and_press_check": {
         "audit_dataset_overlap": false,
@@ -401,11 +453,12 @@
         "cy2024_target_category_min_beneficiaries": 17,
         "cy2024_target_category_paid_per_bene_usd": 419592.4,
         "cy2023_visible_total_part_b_paid_usd": 67515.69,
-        "cy2023_target_category_paid_usd": 0,
         "cy2022_summary_total_part_b_paid_usd": 77148.91,
         "cy2022_visible_total_part_b_paid_usd": 75701.87,
         "cy2022_target_category_paid_usd": 0,
-        "yoy_total_part_b_multiple_vs_cy23_visible": 190.84
+        "cy2023_total_part_b_paid_usd": 68688.59,
+        "cy2023_visible_target_category_paid_usd": 0,
+        "yoy_provider_total_multiple": 187.58
       },
       "cy2024_target_hcpcs_breakdown": [
         {
@@ -444,7 +497,19 @@
         "cms_part_b_provider_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1982186508&size=200",
         "cms_part_b_provider_service_cy2023": "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1982186508&size=200",
         "cms_part_b_provider_service_cy2022": "https://data.cms.gov/data-api/v1/dataset/e650987d-01b7-4f09-b75e-b0b075afbf98/data?filter[Rndrng_NPI]=1982186508&size=200",
-        "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1982186508"
+        "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1982186508",
+        "cms_part_b_provider_cy2023_versioned": "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1982186508&column=Rndrng_NPI,Tot_Mdcr_Pymt_Amt",
+        "cms_part_b_provider_cy2024_versioned": "https://data.cms.gov/data-api/v1/dataset/4d0b2df0-1e99-4db7-a574-a571d99217f1/data?filter[Rndrng_NPI]=1982186508&column=Rndrng_NPI,Tot_Mdcr_Pymt_Amt"
+      },
+      "matched_provider_rows": {
+        "2023": {
+          "Rndrng_NPI": "1982186508",
+          "Tot_Mdcr_Pymt_Amt": "68688.59"
+        },
+        "2024": {
+          "Rndrng_NPI": "1982186508",
+          "Tot_Mdcr_Pymt_Amt": "12884793.01"
+        }
       }
     },
     {
@@ -496,9 +561,9 @@
           "license": null
         }
       ],
-      "verified_practice_affiliation_context": "Jenelyn Almonte, NP-C is a Family Nurse Practitioner in San Bernardino and Authorized Official ('Practice Owner') of two subsequently enumerated organization NPIs at 225 W Hospitality Ln, San Bernardino: Goldencrest Primary Care (Org NPI 1437025004, enumerated 2025-10-13) and Precision Mobile MD Inc. (Org NPI 1527963585, enumerated 2026-12-17). Her 576.8x YoY Part B jump from $21.0K visible in CY2023 ($0 in Q4xxx) to $12.09M across 257 beneficiaries in CY2024 is documented strictly as a statistical outlier with full practice-ownership context.",
-      "title": "San Bernardino NP Jenelyn Almonte (Goldencrest / Precision Mobile MD): 576.8x YoY Surge From $21.0K to $12.09M CY2024 Part B ($47,037/Bene Across 257 Benes)",
-      "summary": "San Bernardino Family Nurse Practitioner Jenelyn Almonte, NP-C (NPI 1194211151; Practice Owner of Goldencrest Primary Care, Org NPI 1437025004, and Precision Mobile MD Inc., Org NPI 1527963585) surged 576.76x YoY from $20,959.34 visible in CY2023 ($0 in Q4xxx) to $12,088,521.35 in CY2024 Medicare Part B across 257 beneficiaries ($47,037.05/beneficiary). Visible CY2024 Q4xxx skin substitutes totaled $7,972,819.65 across Q4294 ($3,727,131.36, 24 benes), Q4205 ($2,236,625.97, 28 benes), Q4250 ($1,025,487.68, 17 benes), and Q4161 ($983,574.64, 12 benes), with another $3,890,764.71 (32.2%) in CMS <11-beneficiary suppressed lines.",
+      "verified_practice_affiliation_context": "Jenelyn Almonte, NP-C is a Family Nurse Practitioner in San Bernardino and Authorized Official ('Practice Owner') of two subsequently enumerated organization NPIs at 225 W Hospitality Ln, San Bernardino: Goldencrest Primary Care (Org NPI 1437025004, enumerated 2025-10-13) and Precision Mobile MD Inc. (Org NPI 1527963585, enumerated 2026-12-17). Her 567.30x same-NPI provider-level payment ratio from $21,308.77 in CY2023 to $12.09M across 257 beneficiaries in CY2024 is documented strictly as a statistical outlier with full practice-ownership context. Affiliations reflect lookup context as of December 2026, not necessarily the CY2023\u20132024 billing relationships.",
+      "title": "San Bernardino NP Jenelyn Almonte (Goldencrest / Precision Mobile MD): 567.30x Provider-Total Ratio From $21.31K to $12.09M CY2024 Part B ($47,037/Bene Across 257 Benes)",
+      "summary": "San Bernardino Family Nurse Practitioner Jenelyn Almonte, NP-C (NPI 1194211151; Practice Owner of Goldencrest Primary Care, Org NPI 1437025004, and Precision Mobile MD Inc., Org NPI 1527963585) recorded 567.30x total provider-level Medicare Part B payments, from $21,308.77 in CY2023 to $12,088,521.35 in CY2024 Medicare Part B across 257 beneficiaries ($47,037.05/beneficiary). Visible CY2024 Q4xxx skin substitutes totaled $7,972,819.65 across Q4294 ($3,727,131.36, 24 benes), Q4205 ($2,236,625.97, 28 benes), Q4250 ($1,025,487.68, 17 benes), and Q4161 ($983,574.64, 12 benes), with another $3,890,764.71 (32.2%) not represented in the published service-row sum. CY2023 published service rows totaled $20,959.34 (not a provider total). No Q4xxx rows were visible in CY2023; this does not establish zero payments.",
       "defamation_guardrail_status": "Strictly documented public-record statistical billing anomaly from official CMS data; 0 OIG LEIE exclusions, 0 DOJ/FCA actions, and no allegation of fraud or unlawful conduct.",
       "novelty_and_press_check": {
         "audit_dataset_overlap": false,
@@ -521,11 +586,12 @@
         "cy2024_target_category_min_beneficiaries": 28,
         "cy2024_target_category_paid_per_bene_usd": 284743.56,
         "cy2023_visible_total_part_b_paid_usd": 20959.34,
-        "cy2023_target_category_paid_usd": 0,
         "cy2022_summary_total_part_b_paid_usd": 78601.58,
         "cy2022_visible_total_part_b_paid_usd": 77891.75,
         "cy2022_target_category_paid_usd": 0,
-        "yoy_total_part_b_multiple_vs_cy23_visible": 576.76
+        "cy2023_total_part_b_paid_usd": 21308.77,
+        "cy2023_visible_target_category_paid_usd": 0,
+        "yoy_provider_total_multiple": 567.3
       },
       "cy2024_target_hcpcs_breakdown": [
         {
@@ -574,7 +640,19 @@
         "cms_part_b_provider_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1194211151&size=200",
         "cms_part_b_provider_service_cy2023": "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1194211151&size=200",
         "cms_part_b_provider_service_cy2022": "https://data.cms.gov/data-api/v1/dataset/e650987d-01b7-4f09-b75e-b0b075afbf98/data?filter[Rndrng_NPI]=1194211151&size=200",
-        "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1194211151"
+        "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1194211151",
+        "cms_part_b_provider_cy2023_versioned": "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1194211151&column=Rndrng_NPI,Tot_Mdcr_Pymt_Amt",
+        "cms_part_b_provider_cy2024_versioned": "https://data.cms.gov/data-api/v1/dataset/4d0b2df0-1e99-4db7-a574-a571d99217f1/data?filter[Rndrng_NPI]=1194211151&column=Rndrng_NPI,Tot_Mdcr_Pymt_Amt"
+      },
+      "matched_provider_rows": {
+        "2023": {
+          "Rndrng_NPI": "1194211151",
+          "Tot_Mdcr_Pymt_Amt": "21308.77"
+        },
+        "2024": {
+          "Rndrng_NPI": "1194211151",
+          "Tot_Mdcr_Pymt_Amt": "12088521.35"
+        }
       }
     },
     {
@@ -591,9 +669,9 @@
       "nppes_enumeration_date": "2008-06-19",
       "nppes_sole_proprietor": "YES",
       "linked_organization_npis": [],
-      "verified_practice_affiliation_context": "Dr. David A. Portier, MD is an Internal Medicine physician and Hospitalist practicing at 1900 Sullivan Ave, Daly City (Seton Medical Center campus) who serves as Senior Medical Director of Post-Acute Care Services at Pacific Inpatient Medical Group (with Bay Area hospital/SNF affiliations including CPMC Van Ness and Victorian Post Acute). Ranking #1 in California for Medicare Remote Patient Monitoring (99453-99458) at $2.86M across 3,869+ beneficiaries (67,725 RPM services\u2014nearly 2.85x #2 in California) likely reflects multi-facility post-acute/SNF or group-wide RPM billing concentrated under a single Senior Medical Director NPI; framed strictly as a single-NPI RPM billing-concentration anomaly.",
+      "verified_practice_affiliation_context": "Dr. David A. Portier, MD is an Internal Medicine physician and Hospitalist practicing at 1900 Sullivan Ave, Daly City (Seton Medical Center campus) who serves as Senior Medical Director of Post-Acute Care Services at Pacific Inpatient Medical Group (with Bay Area hospital/SNF affiliations including CPMC Van Ness and Victorian Post Acute). Ranking #1 in California for Medicare Remote Patient Monitoring (99453-99458) at $2.86M across 3,869+ beneficiaries (67,725 RPM services\u2014nearly 2.85x #2 in California) likely reflects multi-facility post-acute/SNF or group-wide RPM billing concentrated under a single Senior Medical Director NPI; framed strictly as a single-NPI RPM billing-concentration anomaly. Affiliations reflect lookup context as of December 2026, not necessarily the CY2023\u20132024 billing relationships.",
       "title": "Daly City Hospitalist Dr. David Portier (Pacific Inpatient Medical Group): #1 California Remote Patient Monitoring (99453-99458) Biller at $2.86M (67,725 Services Across 3,869+ Benes)",
-      "summary": "Daly City Internal Medicine physician and Pacific Inpatient Medical Group Senior Medical Director of Post-Acute Care Services Dr. David A. Portier, MD (NPI 1417118639) ranked #1 in California among 989 RPM providers for Medicare Part B Remote Patient Monitoring (HCPCS 99454, 99457, 99458) in CY2024 with $2,861,849.43 across 67,725 RPM services and 3,869+ beneficiaries\u20142.46x his CY2023 RPM total ($1,163,375.10) and 127.2x the California RPM provider median ($22,492.62). Total Part B payments surged 2.11x YoY from $1,832,758.25 visible in CY2023 to $3,869,179.81 in CY2024, reflecting extreme single-NPI concentration of multi-facility/post-acute RPM billing.",
+      "summary": "Daly City Internal Medicine physician and Pacific Inpatient Medical Group Senior Medical Director of Post-Acute Care Services Dr. David A. Portier, MD (NPI 1417118639) ranked #1 in California among 989 RPM providers for Medicare Part B Remote Patient Monitoring (HCPCS 99454, 99457, 99458) in CY2024 with $2,861,849.43 across 67,725 RPM services and 3,869+ beneficiaries\u20142.46x his CY2023 published RPM service-row sum ($1,163,375.10) and 127.2x the California RPM provider median ($22,492.62). Total Part B payments were 2.11x at provider level, from $1,836,768.52 in CY2023 to $3,869,179.81 in CY2024, reflecting extreme single-NPI concentration of multi-facility/post-acute RPM billing. CY2023 published service rows totaled $1,832,758.25 (not a provider total). Service-row coverage can change with suppression; this is not total category growth.",
       "defamation_guardrail_status": "Strictly documented public-record statistical billing anomaly from official CMS data; 0 OIG LEIE exclusions, 0 DOJ/FCA actions, and no allegation of fraud or unlawful conduct.",
       "novelty_and_press_check": {
         "audit_dataset_overlap": false,
@@ -616,11 +694,12 @@
         "cy2024_target_category_min_beneficiaries": 3869,
         "cy2024_target_category_paid_per_bene_usd": 739.69,
         "cy2023_visible_total_part_b_paid_usd": 1832758.25,
-        "cy2023_target_category_paid_usd": 1163375.1,
         "cy2022_summary_total_part_b_paid_usd": 270122.66,
         "cy2022_visible_total_part_b_paid_usd": 265735.21,
         "cy2022_target_category_paid_usd": 98964.1,
-        "yoy_total_part_b_multiple_vs_cy23_visible": 2.11
+        "cy2023_total_part_b_paid_usd": 1836768.52,
+        "cy2023_visible_target_category_paid_usd": 1163375.1,
+        "yoy_provider_total_multiple": 2.11
       },
       "cy2024_target_hcpcs_breakdown": [
         {
@@ -659,7 +738,19 @@
         "cms_part_b_provider_service_cy2024": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1417118639&size=200",
         "cms_part_b_provider_service_cy2023": "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1417118639&size=200",
         "cms_part_b_provider_service_cy2022": "https://data.cms.gov/data-api/v1/dataset/e650987d-01b7-4f09-b75e-b0b075afbf98/data?filter[Rndrng_NPI]=1417118639&size=200",
-        "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1417118639"
+        "cms_nppes_v21": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1417118639",
+        "cms_part_b_provider_cy2023_versioned": "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1417118639&column=Rndrng_NPI,Tot_Mdcr_Pymt_Amt",
+        "cms_part_b_provider_cy2024_versioned": "https://data.cms.gov/data-api/v1/dataset/4d0b2df0-1e99-4db7-a574-a571d99217f1/data?filter[Rndrng_NPI]=1417118639&column=Rndrng_NPI,Tot_Mdcr_Pymt_Amt"
+      },
+      "matched_provider_rows": {
+        "2023": {
+          "Rndrng_NPI": "1417118639",
+          "Tot_Mdcr_Pymt_Amt": "1836768.52"
+        },
+        "2024": {
+          "Rndrng_NPI": "1417118639",
+          "Tot_Mdcr_Pymt_Amt": "3869179.81"
+        }
       }
     }
   ]

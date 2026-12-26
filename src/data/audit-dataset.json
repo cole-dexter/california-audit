@@ -31,7 +31,7 @@
       "overtime_outliers": 14,
       "behested_overlaps": 14,
       "multi_domain_actors": 16,
-      "unique_sources": 1643
+      "unique_sources": 1646
     }
   },
   "taxonomy": [
@@ -26821,7 +26821,7 @@
     },
     {
       "id": "w22-cms-partb-q4-skin-substitute-suppression-surge-castillo-mundh-almonte-2023-2024",
-      "title": "CMS Part B CY2024 Q4xxx Skin-Substitute & <11-Bene Suppression Surge (3 CA Clinicians): Castillo ($22.61M, Harbor Wound Care), Mundh ($12.88M, Feather River) & Almonte ($12.09M, Goldencrest)",
+      "title": "CMS Part B CY2024 Q4xxx Skin-Substitute & Published Service-Row Coverage (3 CA Clinicians): Castillo ($22.61M, Harbor Wound Care), Mundh ($12.88M, Feather River) & Almonte ($12.09M, Goldencrest)",
       "short_title": "Castillo, Mundh & Almonte: $47.59M CY24 Part B Outliers",
       "domain": "Healthcare & Public Benefits",
       "taxonomy_id": "unverified_spending",
@@ -26829,8 +26829,8 @@
       "agency": "CMS Medicare Part B (CY2022–CY2024) — Harbor Wound Care PC, Feather River Health Solutions & Goldencrest Primary Care",
       "amount_low_usd": 23490128,
       "amount_high_usd": 47586252,
-      "amount_display": "$47.59M CY24 Part B ($23.49M Suppressed)",
-      "amount_basis": "Low bound = combined CY2024 CMS <11-beneficiary suppressed service-line gap across the 3 NPIs ($13,974,309.94 Castillo + $5,625,053.81 Mundh + $3,890,764.71 Almonte = $23,490,128.46); High bound = combined CY2024 Medicare Part B payments across the 3 NPIs ($22,612,938.04 + $12,884,793.01 + $12,088,521.35 = $47,586,252.40). Strictly non-additive across practitioners.",
+      "amount_display": "$47.59M CY24 Part B ($23.49M provider-minus-visible gap)",
+      "amount_basis": "Low bound = combined CY2024 CMS provider-total minus published service-row sum across the 3 NPIs ($13,974,309.94 Castillo + $5,625,053.81 Mundh + $3,890,764.71 Almonte = $23,490,128.46); High bound = combined CY2024 Medicare Part B payments across the 3 NPIs ($22,612,938.04 + $12,884,793.01 + $12,088,521.35 = $47,586,252.40). Strictly non-additive across practitioners.",
       "original_estimate_usd": null,
       "recovered_usd": null,
       "timeframe": "2023–2024",
@@ -26840,31 +26840,31 @@
       "subset_of": null,
       "private_insurer_excluded": false,
       "private_insurer_excluded_note": null,
-      "overlap_note": "Strictly non-additive uncharged statistical billing-concentration outliers from official CMS Part B CY2022–CY2024 APIs (0 HHS OIG LEIE exclusions, 0 DOJ/FCA charges, no allegation of fraud or unlawful conduct). Full NPPES & CMS Revalidation group affiliations disclosed: Nicole Castillo, PA-C -> Harbor Wound Care P.C. (Org NPI 1427922392; NPPES Sole Proprietor = YES); Hardeep Mundh, FNP -> Mundh NP & Garretson MD Medical Corp. / Feather River Health Solutions (Org NPI 1013596683); Jenelyn Almonte, NP-C -> Goldencrest Primary Care (Org NPI 1437025004) & Precision Mobile MD Inc. (Org NPI 1527963585).",
+      "overlap_note": "Strictly non-additive uncharged statistical billing-concentration outliers from official CMS Part B CY2022–CY2024 APIs (0 HHS OIG LEIE exclusions, 0 DOJ/FCA charges, no allegation of fraud or unlawful conduct). December 2026 NPPES & CMS Revalidation lookup affiliations (not contemporaneous billing relationships): Nicole Castillo, PA-C -> Harbor Wound Care P.C. (Org NPI 1427922392; NPPES Sole Proprietor = YES); Hardeep Mundh, FNP -> Mundh NP & Garretson MD Medical Corp. / Feather River Health Solutions (Org NPI 1013596683); Jenelyn Almonte, NP-C -> Goldencrest Primary Care (Org NPI 1437025004) & Precision Mobile MD Inc. (Org NPI 1527963585).",
       "source_dossier": "wave22_breakthroughs",
-      "summary": "Live cross-referencing of CMS Medicare Part B CY2022–CY2024 Data APIs, NPPES v2.1, CMS Revalidation, and HHS OIG LEIE (0 exclusions, 0 DOJ/FCA actions) identifies three previously unreported California mid-level clinicians who recorded extreme single-NPI YoY surges in CY2024 skin-substitute billing with 32%–62% of total Medicare payments sitting in CMS <11-beneficiary suppressed lines: (1) Pomona PA-C Nicole Castillo (NPI 1245934967; enumerated March 28, 2023 with NPPES Sole Proprietor = YES; listed in CMS Revalidation within 29-provider Harbor Wound Care P.C., Org NPI 1427922392) surged 412.83x YoY from $54,775.34 visible in CY2023 to $22,612,938.04 across 176 beneficiaries ($128,482.60/bene; $8.50M visible Q4238/Q4191 + $13,974,309.94 suppressed gap); (2) rural Live Oak FNP Hardeep Mundh (NPI 1982186508; co-owner/Authorized Official of 6-clinician Mundh NP & Garretson MD Medical Corp., Org NPI 1013596683, DBA Feather River Health Solutions) surged 190.84x YoY from $67,515.69 to $12,884,793.01 across 914 beneficiaries ($7.13M visible Q4303/Q4239/Q4205 + $5,625,053.81 suppressed); and (3) San Bernardino NP-C Jenelyn Almonte (NPI 1194211151; Practice Owner of Goldencrest Primary Care Org NPI 1437025004 & Precision Mobile MD Inc. Org NPI 1527963585) surged 576.76x YoY from $20,959.34 to $12,088,521.35 across 257 beneficiaries ($7.97M visible Q4294/Q4205/Q4250/Q4161 + $3,890,764.71 suppressed). Documented strictly as uncharged statistical billing-concentration outliers.",
+      "summary": "Live cross-referencing of CMS Medicare Part B CY2022–CY2024 Data APIs, NPPES v2.1, CMS Revalidation, and HHS OIG LEIE (0 exclusions, 0 DOJ/FCA actions) identifies three previously unreported California clinicians with increased total CY2024 Medicare Part B provider payments and high visible skin-substitute billing, with 32%–62% of provider-level payments not represented in published service-row sums: (1) Pomona PA-C Nicole Castillo (NPI 1245934967; enumerated March 28, 2023 with NPPES Sole Proprietor = YES; listed in CMS Revalidation within 29-provider Harbor Wound Care P.C., Org NPI 1427922392) recorded 5.25x total provider-level Part B payments, from $4,304,239.24 in CY2023 (NPI enumerated March 28) to $22,612,938.04 across 176 beneficiaries ($128,482.60/bene; $8.50M visible Q4238/Q4191 + $13,974,309.94 provider-minus-visible gap); (2) rural Live Oak FNP Hardeep Mundh (NPI 1982186508; co-owner/Authorized Official of 6-clinician Mundh NP & Garretson MD Medical Corp., Org NPI 1013596683, DBA Feather River Health Solutions) recorded 187.58x total provider-level payments from $68,688.59 in CY2023 to $12,884,793.01 across 914 beneficiaries ($7.13M visible Q4303/Q4239/Q4205 + $5,625,053.81 provider-minus-visible gap); and (3) San Bernardino NP-C Jenelyn Almonte (NPI 1194211151; Practice Owner of Goldencrest Primary Care Org NPI 1437025004 & Precision Mobile MD Inc. Org NPI 1527963585) recorded 567.30x total provider-level payments from $21,308.77 in CY2023 to $12,088,521.35 across 257 beneficiaries ($7.97M visible Q4294/Q4205/Q4250/Q4161 + $3,890,764.71 not represented in published service rows). CY2023 visible-service sums for the three NPIs were $54,775.34, $67,515.69 and $20,959.34, respectively; no visible Q4xxx rows does not establish zero payments. Affiliations are December 2026 lookup context, not historical billing relationships. Documented strictly as uncharged statistical billing-concentration outliers.",
       "where_money_went": [
         {
           "entity": "Nicole Castillo, PA-C (Harbor Wound Care P.C., NPI 1245934967 / 1427922392)",
           "role": "Physician Assistant Affiliated with Harbor Wound Care P.C. (Sole Proprietor = YES; 0 OIG/DOJ)",
-          "amount_note": "$22,612,938.04 CY24 Part B (412.8x YoY; 176 benes; $8.50M visible Q4xxx + $13.97M <11-bene suppressed gap).",
+          "amount_note": "$22,612,938.04 CY24 Part B (5.25x provider-total ratio; 176 benes; $8.50M visible Q4xxx + $13.97M provider-minus-visible gap).",
           "entity_type": "Healthcare Provider"
         },
         {
           "entity": "Hardeep Mundh, FNP (Mundh NP & Garretson MD Medical Corp. / Feather River Health Solutions, NPI 1982186508)",
           "role": "FNP Co-Owner of 6-Clinician Rural Medical Corp. (0 OIG Exclusions / 0 DOJ Charges)",
-          "amount_note": "$12,884,793.01 CY24 Part B (190.8x YoY; 914 benes; $7.13M visible Q4xxx + $5.63M <11-bene suppressed gap).",
+          "amount_note": "$12,884,793.01 CY24 Part B (187.58x provider-total ratio; 914 benes; $7.13M visible Q4xxx + $5.63M provider-minus-visible gap).",
           "entity_type": "Healthcare Provider"
         },
         {
           "entity": "Jenelyn Almonte, NP-C (Goldencrest Primary Care / Precision Mobile MD Inc., NPI 1194211151)",
           "role": "NP Practice Owner (Org NPIs 1437025004 & 1527963585; 0 OIG Exclusions / 0 DOJ Charges)",
-          "amount_note": "$12,088,521.35 CY24 Part B (576.8x YoY; 257 benes; $7.97M visible Q4xxx + $3.89M <11-bene suppressed gap).",
+          "amount_note": "$12,088,521.35 CY24 Part B (567.30x provider-total ratio; 257 benes; $7.97M visible Q4xxx + $3.89M provider-minus-visible gap).",
           "entity_type": "Healthcare Provider"
         }
       ],
       "oversight_findings": [
-        "Live CMS Part B CY2024/CY2023 Data APIs verified all totals, visible lines, and <11-beneficiary suppressed gaps to $0.00 variance.",
+        "Matched CY2023/2024 by-Provider rows using NPI and Tot_Mdcr_Pymt_Amt (CMS API docs and exact row citations in Wave 22 research fixture); the published service-row sums and provider-minus-visible gaps are separate measures.",
         "Live HHS OIG LEIE check confirmed 0 exclusions and 0 DOJ/FCA actions across all 3 clinicians.",
         "CMS Medicare Revalidation and NPPES v2.1 disclosed full multi-provider group/practice-owner affiliations and confirmed Castillo Sole Proprietor = YES."
       ],
@@ -26908,20 +26908,20 @@
       "subset_of": null,
       "private_insurer_excluded": false,
       "private_insurer_excluded_note": null,
-      "overlap_note": "Strictly non-additive uncharged statistical billing outliers from official CMS Part B CY2022–CY2024 APIs (0 HHS OIG LEIE exclusions, 0 DOJ/FCA charges, no allegation of fraud). Full practice/group affiliations disclosed: Dr. Jamison Feramisco -> San Diego Dermatology Partners APC (Org NPI 1396304986); Dr. Khosrow Mehrany -> Khosrow Mehrany MD Inc. (Modesto & San Jose Mohs surgeon); Dr. David Portier -> Senior Medical Director of Post-Acute Care Services at Pacific Inpatient Medical Group (multi-facility SNF/post-acute RPM context).",
+      "overlap_note": "Strictly non-additive uncharged statistical billing outliers from official CMS Part B CY2022–CY2024 APIs (0 HHS OIG LEIE exclusions, 0 DOJ/FCA charges, no allegation of fraud). December 2026 practice/group lookup context (not contemporaneous billing relationships): Dr. Jamison Feramisco -> San Diego Dermatology Partners APC (Org NPI 1396304986); Dr. Khosrow Mehrany -> Khosrow Mehrany MD Inc. (Modesto & San Jose Mohs surgeon); Dr. David Portier -> Senior Medical Director of Post-Acute Care Services at Pacific Inpatient Medical Group (multi-facility SNF/post-acute RPM context).",
       "source_dossier": "wave22_breakthroughs",
-      "summary": "Live CMS Medicare Part B CY2022–CY2024 APIs and NPPES v2.1 identify three previously unreported California physician statistical billing-concentration outliers (0 OIG LEIE exclusions, 0 DOJ/FCA charges): (1) San Diego dermatologist Dr. Jamison Feramisco, MD, PhD (NPI 1043410871; Practice Administrator of multi-location San Diego Dermatology Partners APC, Org NPI 1396304986; NPPES Sole Proprietor = NO) rose 3.37x YoY from $6.09M to $20,534,191.69 across 2,736 beneficiaries, with visible Q4xxx skin substitutes jumping 5.17x to $16,429,711.96 ($14.08M Q4205 across 82 benes); (2) Modesto/San Jose board-certified Mohs surgeon Dr. Khosrow Mehrany, MD (NPI 1235123142; Khosrow Mehrany MD Inc.) doubled YoY from $7.65M to $16,857,998.52, with 95.0% ($16,017,922.46) concentrated in a single skin-substitute code (Q4164 Helicoll) across 60 beneficiaries ($266,965/bene; 9.6x CA Q4164 median); and (3) Daly City hospitalist Dr. David Portier, MD (NPI 1417118639; Senior Medical Director of Post-Acute Care Services at Pacific Inpatient Medical Group) ranked #1 in California among 989 RPM providers with $2,861,849.43 in Remote Patient Monitoring (99454/99457/99458; 67,725 services across 3,869+ beneficiaries; 127.2x CA RPM median) within $3,869,179.81 total Part B, reflecting single-NPI concentration of multi-facility post-acute/SNF RPM billing. Framed strictly as uncharged statistical billing outliers.",
+      "summary": "Live CMS Medicare Part B CY2022–CY2024 APIs and NPPES v2.1 identify three previously unreported California physician statistical billing-concentration outliers (0 OIG LEIE exclusions, 0 DOJ/FCA charges): (1) San Diego dermatologist Dr. Jamison Feramisco, MD, PhD (NPI 1043410871; Practice Administrator of multi-location San Diego Dermatology Partners APC, Org NPI 1396304986; NPPES Sole Proprietor = NO) recorded 2.98x total provider-level payments from $6,882,789.76 in CY2023 to $20,534,191.69 across 2,736 beneficiaries, with published Q4xxx service-row payments 5.17x the CY2023 visible sum to $16,429,711.96 ($14.08M Q4205 across 82 benes); (2) Modesto/San Jose board-certified Mohs surgeon Dr. Khosrow Mehrany, MD (NPI 1235123142; Khosrow Mehrany MD Inc.) recorded 1.87x total provider-level payments from $9,011,148.28 in CY2023 to $16,857,998.52, with 95.0% ($16,017,922.46) concentrated in a single skin-substitute code (Q4164 Helicoll) across 60 beneficiaries ($266,965/bene; 9.6x CA Q4164 median); and (3) Daly City hospitalist Dr. David Portier, MD (NPI 1417118639; Senior Medical Director of Post-Acute Care Services at Pacific Inpatient Medical Group) ranked #1 in California among 989 RPM providers with $2,861,849.43 in Remote Patient Monitoring (99454/99457/99458; 67,725 services across 3,869+ beneficiaries; 127.2x CA RPM median) within $3,869,179.81 total Part B, reflecting single-NPI concentration of RPM billing. Provider-total CY2023 payments were $1,836,768.52 (2.11x provider-total ratio). Category ratios are published service-row comparisons only, subject to suppression. Current affiliations are December 2026 lookup context. Framed strictly as uncharged statistical billing outliers.",
       "where_money_went": [
         {
           "entity": "Jamison Feramisco, MD, PhD (San Diego Dermatology Partners APC, NPI 1043410871 / 1396304986)",
           "role": "Dermatologist & Multi-Location Practice Administrator (0 OIG Exclusions / 0 DOJ Charges)",
-          "amount_note": "$20,534,191.69 CY24 Part B (3.37x YoY; $16.43M visible Q4xxx = 5.17x YoY; 2,736 benes).",
+          "amount_note": "$20,534,191.69 CY24 Part B (2.98x provider-total ratio; $16.43M visible Q4xxx = 5.17x CY2023 visible-service sum; 2,736 benes).",
           "entity_type": "Healthcare Provider"
         },
         {
           "entity": "Khosrow Mehrany, MD (Khosrow Mehrany MD Inc., NPI 1235123142)",
           "role": "Board-Certified Mohs Surgeon (Modesto & San Jose; 0 OIG Exclusions / 0 DOJ Charges)",
-          "amount_note": "$16,857,998.52 CY24 Part B (2.20x YoY; $16.02M = 95.0% in single code Q4164 Helicoll across 60 benes).",
+          "amount_note": "$16,857,998.52 CY24 Part B (1.87x provider-total ratio; $16.02M = 95.0% in single code Q4164 Helicoll across 60 benes).",
           "entity_type": "Healthcare Provider"
         },
         {
@@ -26932,7 +26932,7 @@
         }
       ],
       "oversight_findings": [
-        "Live CMS Part B CY2024/CY2023 Data APIs verified every dollar and peer benchmark to $0.00 variance.",
+        "Matched CY2023/2024 by-Provider rows using NPI and Tot_Mdcr_Pymt_Amt (CMS API docs and exact row citations in Wave 22 research fixture); category comparisons describe visible service rows only.",
         "Live HHS OIG LEIE check confirmed 0 exclusions and 0 DOJ/FCA actions across all 3 physicians.",
         "Multi-location dermatology, Mohs surgical, and multi-facility SNF/post-acute RPM practice contexts disclosed."
       ],
@@ -27261,7 +27261,7 @@
     },
     {
       "id": "w22-ca-portals-del-norte-senior-center-and-scott-valley-oag-delinquent-2022-2026",
-      "title": "Current Dec. 2026 CA OAG-Delinquent State Payees: Del Norte Senior Center ($3.30M CSD; FY24 MW Cured in FY25) & Scott Valley Indian Community ($946.5K CNRA; TY25 990 Filed)",
+      "title": "Current Dec. 2026 CA OAG-Delinquent State Payees: Del Norte Senior Center ($3.30M CSD; FY24 MW Cured in FY25) & Scott Valley Indian Community ($946.5K CNRA; Latest Return Period 202512)",
       "short_title": "Del Norte Senior Ctr ($3.30M) & Scott Valley ($947K) OAG",
       "domain": "Fraud & Improper Payments",
       "taxonomy_id": "unverified_spending",
@@ -27280,9 +27280,9 @@
       "subset_of": null,
       "private_insurer_excluded": false,
       "private_insurer_excluded_note": null,
-      "overlap_note": "Strictly non-additive. Mandatory #357 caveats: (1) Del Norte Senior Center (EIN 94-2321066, CT 024706) CURED its FY2024 Single Audit material weakness in FY2025 with zero findings and maintains active IRS 501(c)(3) status with current Form 990s (TAX_PRD=202506); (2) Scott Valley Indian Community (EIN 85-3218128, CT0289103) is an active IRS 501(c)(3) that DID file its TY2025 Form 990 (live Dec. 2026 IRS EO BMF confirms TAX_PRD=202512; ProPublica simply has not digitized it yet), and CNRA ancestral land/tribal stewardship grants may qualify tribal community entities independently of CA OAG charitable solicitation status; (3) CA OAG Delinquent is strictly current Dec. 2026 status (never backdated).",
+      "overlap_note": "Strictly non-additive. Mandatory #357 caveats: (1) Del Norte Senior Center (EIN 94-2321066, CT 024706) CURED its FY2024 Single Audit material weakness in FY2025 with zero findings and maintains active IRS 501(c)(3) status with latest recorded return period TAX_PRD=202506; (2) Scott Valley Indian Community (EIN 85-3218128, CT0289103) is an active IRS 501(c)(3) whose latest recorded return period is December 2025 (live Dec. 2026 IRS EO BMF confirms TAX_PRD=202512; the specific form and filing date remain unverified), and CNRA ancestral land/tribal stewardship grants may qualify tribal community entities independently of CA OAG charitable solicitation status; (3) CA OAG Delinquent is strictly current Dec. 2026 status (never backdated).",
       "source_dossier": "wave22_breakthroughs",
-      "summary": "Cross-referencing Open FI$Cal against the Dec. 2026 CA OAG Registry of Charities and live Dec. 2026 IRS CA EO BMF identifies two IRS-active Far North nonprofits currently listed as Delinquent with CA OAG while collecting active FY2025–26 state disbursements: (1) Del Norte Senior Center, Inc. (Crescent City, EIN 94-2321066, CT 024706; distinct legal entity from County of Del Norte) collected $3,295,735.66 across 372 CSD LIHEAP/CSBG transactions (FY22–FY26, incl. $583,454.62 in FY25–26 through June 12, 2026). Notably, its FY2024 Single Audit material weakness was CURED in FY2025 with zero findings and its IRS 501(c)(3) and Form 990 filings (TAX_PRD=202506) are current, leaving current Dec. 2026 CA OAG Delinquency as its sole active compliance flag; and (2) Scott Valley Indian Community (Woodland/Fort Jones, EIN 85-3218128, CT0289103) received $946,500.00 in CNRA General Fund grants ($857,500.00 in Feb.–Apr. 2026). Live Dec. 2026 IRS EO BMF proves Scott Valley Indian Community filed its TY2025 Form 990 (TAX_PRD=202512; ProPublica simply lacks digitized PDFs yet), and CNRA tribal stewardship grants may qualify tribal community entities independently of CA OAG charitable solicitation status.",
+      "summary": "Cross-referencing Open FI$Cal against the Dec. 2026 CA OAG Registry of Charities and live Dec. 2026 IRS CA EO BMF identifies two IRS-active Far North nonprofits currently listed as Delinquent with CA OAG while collecting active FY2025–26 state disbursements: (1) Del Norte Senior Center, Inc. (Crescent City, EIN 94-2321066, CT 024706; distinct legal entity from County of Del Norte) collected $3,295,735.66 across 372 CSD LIHEAP/CSBG transactions (FY22–FY26, incl. $583,454.62 in FY25–26 through June 12, 2026). Notably, its FY2024 Single Audit material weakness was CURED in FY2025 with zero findings and its IRS 501(c)(3) and latest recorded return period TAX_PRD=202506 is documented, leaving current Dec. 2026 CA OAG Delinquency as its sole active compliance flag; and (2) Scott Valley Indian Community (Woodland/Fort Jones, EIN 85-3218128, CT0289103) received $946,500.00 in CNRA General Fund grants ($857,500.00 in Feb.–Apr. 2026). Live Dec. 2026 IRS EO BMF records Scott Valley Indian Community’s latest return tax period as TAX_PRD=202512 (specific form and filing date unverified), and CNRA tribal stewardship grants may qualify tribal community entities independently of CA OAG charitable solicitation status.",
       "where_money_went": [
         {
           "entity": "Del Norte Senior Center, Inc. (EIN 94-2321066 / CT 024706)",
@@ -27292,13 +27292,13 @@
         },
         {
           "entity": "Scott Valley Indian Community (EIN 85-3218128 / CT0289103)",
-          "role": "Active IRS 501(c)(3) (TY2025 Form 990 Filed; Current Dec. 2026 CA OAG Delinquent)",
+          "role": "Active IRS 501(c)(3) (Latest Return Period 202512; Current Dec. 2026 CA OAG Delinquent)",
           "amount_note": "$946,500.00 CNRA General Fund grants ($857,500 Feb.–Apr. 2026); tribal/CNRA eligibility caveat noted.",
           "entity_type": "Nonprofit"
         }
       ],
       "oversight_findings": [
-        "Live Dec. 2026 IRS EO BMF confirmed active 501(c)(3) status and current 990s for both organizations (Del Norte TAX_PRD=202506; Scott Valley TAX_PRD=202512).",
+        "Live Dec. 2026 IRS EO BMF confirmed active 501(c)(3) status and latest recorded return periods for both organizations (Del Norte TAX_PRD=202506; Scott Valley TAX_PRD=202512). Source: https://www.irs.gov/pub/irs-soi/eo_ca.csv; field definitions: https://www.irs.gov/pub/irs-soi/eo-info.pdf.",
         "Verified Del Norte Senior Center cured its FY2024 Single Audit material weakness in FY2025 (0 findings).",
         "CA OAG Delinquent status framed strictly as current Dec. 2026 registry status without backdating delinquency start dates."
       ],
@@ -47673,7 +47673,7 @@
       "name": "Nicole Castillo, PA-C (Harbor Wound Care P.C. — NPI 1245934967)",
       "type": "Healthcare Provider",
       "role": "Pomona Physician Assistant in Harbor Wound Care P.C. (Sole Proprietor = YES; 0 OIG/DOJ)",
-      "exposure_spend_note": "$22.61M CY24 Part B (412.8x YoY; 176 benes; $8.50M visible Q4xxx + $13.97M <11-bene suppressed gap); uncharged statistical outlier.",
+      "exposure_spend_note": "$22.61M CY24 Part B (5.25x provider-total ratio; 176 benes; $8.50M visible Q4xxx + $13.97M provider-minus-visible gap); uncharged statistical outlier.",
       "political_activity_note": null,
       "case_ids": [
         "w22-cms-partb-q4-skin-substitute-suppression-surge-castillo-mundh-almonte-2023-2024"
@@ -47685,7 +47685,7 @@
       "name": "Hardeep Mundh, FNP (Feather River) & Jenelyn Almonte, NP-C (Goldencrest)",
       "type": "Healthcare Provider",
       "role": "NP Medical Corp. / Practice Owners (Org NPIs 1013596683, 1437025004 & 1527963585; 0 OIG/DOJ)",
-      "exposure_spend_note": "$12.88M (Mundh, 190.8x YoY, $5.63M suppressed) & $12.09M (Almonte, 576.8x YoY, $3.89M suppressed) CY24 Part B; uncharged statistical outliers.",
+      "exposure_spend_note": "$12.88M (Mundh, 187.58x provider-total ratio, $5.63M provider-minus-visible gap) & $12.09M (Almonte, 567.30x provider-total ratio, $3.89M provider-minus-visible gap) CY24 Part B; uncharged statistical outliers.",
       "political_activity_note": null,
       "case_ids": [
         "w22-cms-partb-q4-skin-substitute-suppression-surge-castillo-mundh-almonte-2023-2024"
@@ -47697,7 +47697,7 @@
       "name": "Jamison Feramisco, MD (SD Dermatology) & Khosrow Mehrany, MD (Mohs)",
       "type": "Healthcare Provider",
       "role": "Dermatology & Mohs Surgery Practice Leaders (0 OIG LEIE Exclusions / 0 DOJ Charges)",
-      "exposure_spend_note": "$20.53M (Feramisco; $16.43M Q4xxx, 5.17x YoY) & $16.86M (Mehrany; $16.02M = 95% Q4164 Helicoll / 60 benes) CY24 Part B; uncharged statistical outliers.",
+      "exposure_spend_note": "$20.53M (Feramisco; $16.43M visible Q4xxx, 5.17x CY2023 visible-service sum) & $16.86M (Mehrany; $16.02M = 95% Q4164 Helicoll / 60 benes) CY24 Part B; uncharged statistical outliers.",
       "political_activity_note": null,
       "case_ids": [
         "w22-cms-partb-dermatology-q4-and-rpm-outliers-feramisco-mehrany-portier-2023-2024"
@@ -47828,8 +47828,8 @@
       "id": "ent-w22-scott-valley-indian-community",
       "name": "Scott Valley Indian Community (EIN 85-3218128 / CT0289103)",
       "type": "Nonprofit",
-      "role": "Active IRS 501(c)(3) Tribal Community Entity (TY2025 990 Filed; Current Dec. 2026 OAG Delinquent)",
-      "exposure_spend_note": "$946.5K CNRA General Fund grants ($857.5K Feb.–Apr. 2026); live IRS EO BMF proves TY25 990 filed (TAX_PRD=202512); tribal/CNRA caveat.",
+      "role": "Active IRS 501(c)(3) Tribal Community Entity (Latest Return Period 202512; Current Dec. 2026 OAG Delinquent)",
+      "exposure_spend_note": "$946.5K CNRA General Fund grants ($857.5K Feb.–Apr. 2026); live IRS EO BMF records latest return period (TAX_PRD=202512; form unverified); tribal/CNRA caveat.",
       "political_activity_note": null,
       "case_ids": [
         "w22-ca-portals-del-norte-senior-center-and-scott-valley-oag-delinquent-2022-2026"
@@ -48285,9 +48285,9 @@
         "id": "fd-wave22-cms-partb-q4-wound-grafts-and-rpm-outliers",
         "module": "hidden_blindspots",
         "kicker": "Wave 22 · CMS Medicare Part B CY2024 Q4xxx Skin Substitutes & #1 CA RPM Outlier (6 NPIs)",
-        "stat_display": "$88.85M CY24 Part B (6 NPIs) · $23.5M Suppressed (<11 Benes) · #1 CA RPM ($2.86M)",
-        "title": "CMS Part B CY2024 Outliers: 5 California Q4xxx Wound-Graft Clinicians ($84.98M; Up to 577x YoY) & #1 California Remote Patient Monitoring Biller ($2.86M) With Full Group Affiliations",
-        "summary": "Live mining of CMS Medicare Part B CY2022–CY2024 APIs, NPPES v2.1, CMS Medicare Revalidation, and HHS OIG LEIE (0 exclusions, 0 DOJ/FCA charges) surfaced 6 unreported uncharged statistical billing outliers with full clinic/group context: (1) Pomona PA Nicole Castillo (Harbor Wound Care P.C., Org NPI 1427922392; NPPES Sole Proprietor = YES) surged 412.8x YoY to $22.61M across 176 benes ($13.97M in <11-bene suppressed lines); (2) San Diego dermatologist Dr. Jamison Feramisco (San Diego Dermatology Partners APC, Org NPI 1396304986) surged 5.17x in Q4xxx to $16.43M ($20.53M total); (3) Modesto Mohs surgeon Dr. Khosrow Mehrany (Khosrow Mehrany MD Inc.) billed $16.02M (95.0% of $16.86M) in single code Q4164 Helicoll across 60 benes; (4) Live Oak FNP Hardeep Mundh (Mundh NP & Garretson MD Medical Corp. / Feather River Health Solutions, Org NPI 1013596683) surged 190.8x to $12.88M ($5.63M suppressed); (5) San Bernardino NP-C Jenelyn Almonte (Goldencrest Primary Care & Precision Mobile MD Inc.) surged 576.8x to $12.09M ($3.89M suppressed); and (6) Daly City hospitalist Dr. David Portier (Senior Medical Director, Pacific Inpatient Medical Group) ranked #1 in California for RPM (99453–99458) at $2.86M (67,725 services; 127.2x CA median). Strictly non-additive; no fraud alleged.",
+        "stat_display": "$88.85M CY24 Part B (6 NPIs) · $23.5M Provider-minus-visible gap (3 NPIs) · #1 CA RPM ($2.86M)",
+        "title": "CMS Part B CY2024 Outliers: 5 California Q4xxx Wound-Graft Clinicians ($84.98M; Up to 567.30x provider-total ratio) & #1 California Remote Patient Monitoring Biller ($2.86M) With Full Group Affiliations",
+        "summary": "Live mining of CMS Medicare Part B CY2022–CY2024 APIs, NPPES v2.1, CMS Medicare Revalidation, and HHS OIG LEIE (0 exclusions, 0 DOJ/FCA charges) surfaced 6 unreported uncharged statistical billing outliers with clinic/group lookup context as of December 2026 (not historical affiliations): (1) Pomona PA Nicole Castillo (Harbor Wound Care P.C., Org NPI 1427922392; NPPES Sole Proprietor = YES) recorded a 5.25x provider-total ratio to $22.61M across 176 benes ($13.97M provider-minus-visible gap); (2) San Diego dermatologist Dr. Jamison Feramisco (San Diego Dermatology Partners APC, Org NPI 1396304986) recorded 5.17x the published CY2023 Q4xxx service-row sum to $16.43M ($20.53M total); (3) Modesto Mohs surgeon Dr. Khosrow Mehrany (Khosrow Mehrany MD Inc.) billed $16.02M (95.0% of $16.86M) in single code Q4164 Helicoll across 60 benes; (4) Live Oak FNP Hardeep Mundh (Mundh NP & Garretson MD Medical Corp. / Feather River Health Solutions, Org NPI 1013596683) recorded a 187.58x provider-total ratio to $12.88M ($5.63M provider-minus-visible gap); (5) San Bernardino NP-C Jenelyn Almonte (Goldencrest Primary Care & Precision Mobile MD Inc.) recorded a 567.30x provider-total ratio to $12.09M ($3.89M provider-minus-visible gap); and (6) Daly City hospitalist Dr. David Portier (Senior Medical Director, Pacific Inpatient Medical Group) ranked #1 in California for RPM (99453–99458) at $2.86M (67,725 services; 127.2x CA median). Strictly non-additive; no fraud alleged. Provider-total ratios use matched CMS by-Provider rows; visible category ratios are affected by suppression.",
         "ethics_tag": "Strictly Non-Additive · 0 OIG LEIE Exclusions · 0 DOJ/FCA Charges (Group Context Disclosed)",
         "source_url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners",
         "source_label": "CMS Part B CY22–CY24 APIs, NPPES v2.1, CMS Revalidation & HHS OIG LEIE"
@@ -48309,7 +48309,7 @@
         "kicker": "Wave 22 · Live CA Open FI$Cal & CA Grants Portal × IRS Auto-Revocation & CA OAG (6 Grantees)",
         "stat_display": "$1.05M Tamien (990 Gap) · $448K Shuvah Revoked · $862K CDCR Commit · $483K Pre-Rev CWDB",
         "title": "CA Open FI$Cal & Grants Portal Screening Gaps: Tamien Nation 990 Gap, Shuvah Israel Dual Non-Church Revocations, CDCR Revoked Commitment, Ready to Work 990 Lapse & Two Current OAG-Delinquent Payees",
-        "summary": "Cross-matching live California Open FI$Cal (FY22–FY26) and California Grants Portal (FY23–FY26) against the Dec. 2026 IRS Auto-Revocation List, IRS EO BMF, and CA OAG Registry surfaced 6 unreported state grant oversight gaps with full statutory caveats: (1) Tamien Nation (EIN 86-1578458, revoked May 15, 2025, 0 Form 990s) received $1.05M post-revocation cash ($4.89M awards) — NAHC-listed California Native American Tribe eligible for tribal grants AS A TRIBE independent of 501(c)(3) status (framed strictly as a 501(c)(3)/Form 990 transparency gap, NOT statutory ineligibility); (2) Shuvah Israel Network ($1.17M FY24–26 Cal OES CSNSGP across 4 entities) included $447,788 to unreinstated non-church revoked affiliates My Jewish Library (85-3854763, revoked 2023-05-15) and Kinder Shuvah (86-2328852, revoked 2026-05-15), while Shuvah Beverlywood (93-3659000) was retroactively reinstated effective 2026-05-15 (2026-08 ruling is reinstatement), parent synagogue 46-5755882 is automatically church-exempt under IRC § 508(c)(1)(A), and 8853 W. Pico awards spanned consecutive FYs; (3) Self Determination Initiative (20-0405916, revoked May 2020) holds $862,139 in CDCR Grants Portal commitments ($0 FI$Cal cash verified yet); (4) Ready to Work (81-4884512) drew $483,348.14 in strictly PRE-revocation CWDB cash during a 3-year 990 lapse preceding May 15, 2026 revocation; (5) Del Norte Senior Center (94-2321066, $3.30M CSD / $583K FY25-26) cured its FY24 Single Audit MW in FY25 (0 findings) and is IRS-active (TAX_PRD=202506) with current Dec. 2026 OAG Delinquency; and (6) Scott Valley Indian Community (85-3218128, $946.5K CNRA) filed TY2025 Form 990 (live EO BMF TAX_PRD=202512) with current Dec. 2026 OAG Delinquency and tribal/CNRA eligibility caveat.",
+        "summary": "Cross-matching live California Open FI$Cal (FY22–FY26) and California Grants Portal (FY23–FY26) against the Dec. 2026 IRS Auto-Revocation List, IRS EO BMF, and CA OAG Registry surfaced 6 unreported state grant oversight gaps with full statutory caveats: (1) Tamien Nation (EIN 86-1578458, revoked May 15, 2025, 0 Form 990s) received $1.05M post-revocation cash ($4.89M awards) — NAHC-listed California Native American Tribe eligible for tribal grants AS A TRIBE independent of 501(c)(3) status (framed strictly as a 501(c)(3)/Form 990 transparency gap, NOT statutory ineligibility); (2) Shuvah Israel Network ($1.17M FY24–26 Cal OES CSNSGP across 4 entities) included $447,788 to unreinstated non-church revoked affiliates My Jewish Library (85-3854763, revoked 2023-05-15) and Kinder Shuvah (86-2328852, revoked 2026-05-15), while Shuvah Beverlywood (93-3659000) was retroactively reinstated effective 2026-05-15 (2026-08 ruling is reinstatement), parent synagogue 46-5755882 is automatically church-exempt under IRC § 508(c)(1)(A), and 8853 W. Pico awards spanned consecutive FYs; (3) Self Determination Initiative (20-0405916, revoked May 2020) holds $862,139 in CDCR Grants Portal commitments ($0 FI$Cal cash verified yet); (4) Ready to Work (81-4884512) drew $483,348.14 in strictly PRE-revocation CWDB cash during a 3-year 990 lapse preceding May 15, 2026 revocation; (5) Del Norte Senior Center (94-2321066, $3.30M CSD / $583K FY25-26) cured its FY24 Single Audit MW in FY25 (0 findings) and is IRS-active (TAX_PRD=202506) with current Dec. 2026 OAG Delinquency; and (6) Scott Valley Indian Community (85-3218128, $946.5K CNRA) has latest recorded return period (live EO BMF TAX_PRD=202512; specific form unverified) with current Dec. 2026 OAG Delinquency and tribal/CNRA eligibility caveat.",
         "ethics_tag": "Strictly Non-Additive · Live Open FI$Cal, CA Grants Portal, IRS EO BMF & CA OAG Verified",
         "source_url": "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
         "source_label": "CA Open FI$Cal, CA Grants Portal, IRS Auto-Revocation & EO BMF, CA OAG Registry"
@@ -57335,7 +57335,7 @@
       "metadata": {
         "title": "Wave 8 Cross-Sector Forensic Discoveries (K–12, Energy/CPUC, Urban Rail, Housing Bonds & Municipal Justice)",
         "as_of_date": "2026-12-23",
-        "generated_at_utc": "2026-12-26T15:09:54Z",
+        "generated_at_utc": "2026-12-26T19:44:00Z",
         "generator_script": "scripts/forensic_wave8_discoveries.py",
         "counts": {
           "headline_discoveries": 8,
@@ -57786,7 +57786,7 @@
       "metadata": {
         "title": "Wave 9 Original Cross-Database Forensic Discoveries (Grants/Healthcare, Special Districts, 114-Nonprofit 990×USASpending & DGS NCB/FCA/DVBE)",
         "as_of_date": "2026-12-23",
-        "generated_at_utc": "2026-12-26T15:09:54Z",
+        "generated_at_utc": "2026-12-26T19:44:00Z",
         "generator_script": "scripts/forensic_wave9_original.py",
         "counts": {
           "headline_discoveries": 12,
@@ -58500,7 +58500,7 @@
       "metadata": {
         "title": "Wave 10 Breakthrough Unreported Forensic Discoveries (CMS/HHS-OIG, SCO FY25 483-City Inversion, SCPRS/CDIAC & IRS/USASpending Conduits)",
         "as_of_date": "2026-12-24",
-        "generated_at_utc": "2026-12-26T15:09:54Z",
+        "generated_at_utc": "2026-12-26T19:44:00Z",
         "generator_script": "scripts/forensic_wave10_breakthroughs.py",
         "counts": {
           "headline_discoveries": 13,
@@ -59052,7 +59052,7 @@
       "metadata": {
         "title": "Wave 11 Unreported Forensic Discoveries (CMS Q4xxx/Labs/DMEPOS, CTCAC $1M+/Unit LIHTC, SWRCB SAFER Bifurcation & OpenFEMA/USASpending Disaster Bottlenecks)",
         "as_of_date": "2026-12-24",
-        "generated_at_utc": "2026-12-26T15:09:54Z",
+        "generated_at_utc": "2026-12-26T19:44:00Z",
         "generator_script": "scripts/forensic_wave11_unreported.py",
         "counts": {
           "headline_discoveries": 10,
@@ -59371,7 +59371,7 @@
       "metadata": {
         "title": "Wave 12 Proven Criminal Convictions, CSA Whistleblower Attrition & FPPC Enforcement Deterrence Audit (2010–2026)",
         "as_of_date": "2026-12-24",
-        "generated_at_utc": "2026-12-26T15:09:54Z",
+        "generated_at_utc": "2026-12-26T19:44:00Z",
         "generator_script": "scripts/forensic_wave12_proven_fraud.py",
         "counts": {
           "headline_discoveries": 6,
@@ -59566,7 +59566,7 @@
       "metadata": {
         "title": "Wave 13 Complete 26-Year Coverage (2000–2026): Historical Era Shifts, Municipal/Tax Convictions & Healthcare/Benefit Criminal Migration",
         "as_of_date": "2026-12-24",
-        "generated_at_utc": "2026-12-26T15:09:54Z",
+        "generated_at_utc": "2026-12-26T19:44:00Z",
         "generator_script": "scripts/forensic_wave13_complete_coverage.py",
         "counts": {
           "headline_discoveries": 4,
@@ -59736,7 +59736,7 @@
       "metadata": {
         "title": "Wave 14 Public-Statement vs. Primary-Record Cross-Checks (2000–2026): NGOs, Agencies, Public Officials, Ballot Measures, Bonds & Contractors",
         "as_of_date": "2026-12-24",
-        "generated_at_utc": "2026-12-26T15:09:54Z",
+        "generated_at_utc": "2026-12-26T19:44:00Z",
         "generator_script": "scripts/forensic_wave14_statement_crosschecks.py",
         "counts": {
           "headline_discoveries": 4,
@@ -60432,7 +60432,7 @@
       "metadata": {
         "title": "Wave 15 Six-Track Deep Forensic Audit (2000–2026): IRS 990 Schedule L/R Insider Flows, Revolving-Door Lobbying, Special Districts & Conduit JPAs, No-Bid IT Change Orders, Four-Sector Statement Expansion & Pension Spiking",
         "as_of_date": "2026-12-24",
-        "generated_at_utc": "2026-12-26T15:09:54Z",
+        "generated_at_utc": "2026-12-26T19:44:00Z",
         "generator_script": "scripts/forensic_wave15_six_track_audit.py",
         "aggregation_policy": "non_additive",
         "counts": {
@@ -61936,7 +61936,7 @@
         "module_id": "wave16_original_breakthrough",
         "script": "scripts/forensic_wave16_original_breakthrough.py",
         "as_of_date": "2026-12-24",
-        "generated_at_utc": "2026-12-26T15:09:54Z",
+        "generated_at_utc": "2026-12-26T19:44:00Z",
         "aggregation_policy": "non_additive",
         "skeptic_verdict_summary": {
           "total_candidates_audited": 23,
@@ -62648,7 +62648,7 @@
         "script": "scripts/forensic_wave17_deep_breakthroughs.py",
         "wave": 17,
         "as_of_date": "2026-12-24",
-        "generated_utc": "2026-12-26T15:09:54Z",
+        "generated_utc": "2026-12-26T19:44:00Z",
         "aggregation_policy": "non_additive",
         "skeptic_verdict_summary": {
           "total_candidates_audited": 24,
@@ -63539,7 +63539,7 @@
         "script": "scripts/forensic_wave18_breakthroughs.py",
         "wave": 18,
         "as_of_date": "2026-12-26",
-        "generated_utc": "2026-12-26T15:09:54Z",
+        "generated_utc": "2026-12-26T19:44:00Z",
         "aggregation_policy": "non_additive",
         "skeptic_verdict_summary": {
           "total_audited": 24,
@@ -64401,7 +64401,7 @@
         "script": "scripts/forensic_wave19_breakthroughs.py",
         "wave": 19,
         "as_of_date": "2026-12-26",
-        "generated_utc": "2026-12-26T15:09:54Z",
+        "generated_utc": "2026-12-26T19:44:00Z",
         "aggregation_policy": "non_additive",
         "skeptic_verdict_summary": {
           "total_audited": 23,
@@ -64926,7 +64926,7 @@
         "script": "scripts/forensic_wave20_breakthroughs.py",
         "wave": 20,
         "as_of_date": "2026-12-26",
-        "generated_utc": "2026-12-26T15:09:54Z",
+        "generated_utc": "2026-12-26T19:44:00Z",
         "aggregation_policy": "non_additive",
         "skeptic_verdict_summary": {
           "total_audited": 24,
@@ -65366,7 +65366,7 @@
         "script": "scripts/forensic_wave21_breakthroughs.py",
         "wave": 21,
         "as_of_date": "2026-12-26",
-        "generated_utc": "2026-12-26T15:09:54Z",
+        "generated_utc": "2026-12-26T19:44:00Z",
         "aggregation_policy": "non_additive",
         "skeptic_verdict_summary": {
           "total_audited": 24,
@@ -65818,7 +65818,7 @@
         "script": "scripts/forensic_wave22_breakthroughs.py",
         "wave": 22,
         "as_of_date": "2026-12-26",
-        "generated_utc": "2026-12-26T15:09:54Z",
+        "generated_utc": "2026-12-26T19:44:00Z",
         "aggregation_policy": "non_additive",
         "skeptic_verdict_summary": {
           "total_audited": 24,
@@ -65834,7 +65834,7 @@
           "Two rejected IRS 990 Schedule L Part II candidates (proven Part X balance-sheet direction inversions) are STRICTLY EXCLUDED from all Wave 22 outputs, cases, entities, and timeline events.",
           "CMS Part B Q4 wound grafts & RPM (6 NPIs): uncharged statistical billing-outlier framing (0 OIG LEIE exclusions, 0 DOJ/FCA charges), full group/clinic affiliation disclosure for all 6, and Castillo Sole Proprietor = YES fix enforced.",
           "IRS 990 XMLs (4 approved): Congregational Homes framed as external cyber-incident victimhood ($498,465 gross / $250K insurance / $248,465 net, police/FBI & MFA, zero insider wrongdoing); Bradshaw notes sustained surpluses, active COI, no above-market rent alleged; ASSE notes 4/5 indep. board, annual COI approval, standard foreign exchange recruiters; Serve the People notes 11/11 indep. board, signed COI, no above-market rent alleged.",
-          "CA Portals (6 approved): Tamien Nation framed strictly as 501(c)(3)/990 transparency gap (NAHC-listed tribe eligible as a tribe independent of 501(c)(3)); Shuvah Beverlywood (93-3659000) corrected to retroactive 2026-05-15 reinstatement (2026-08 is reinstatement), CSNSGP church automatic-exemption caveat added for 46-5755882, 8853 W. Pico consecutive FYs noted, unreinstated non-church revocations (85-3854763 & 86-2328852) retained; Self Determination Initiative notes $862,139 are Grants Portal commitments ($0 FI$Cal cash verified yet); Del Norte Senior Center notes FY24 MW cured in FY25 (0 findings) & active IRS 501(c)(3) (TAX_PRD=202506); Scott Valley proves TY2025 990 filed (TAX_PRD=202512) + tribal/CNRA caveat; Ready to Work notes all $483,348.14 cash was strictly pre-revocation during 3-yr 990 lapse.",
+          "CA Portals (6 approved): Tamien Nation framed strictly as 501(c)(3)/990 transparency gap (NAHC-listed tribe eligible as a tribe independent of 501(c)(3)); Shuvah Beverlywood (93-3659000) corrected to retroactive 2026-05-15 reinstatement (2026-08 is reinstatement), CSNSGP church automatic-exemption caveat added for 46-5755882, 8853 W. Pico consecutive FYs noted, unreinstated non-church revocations (85-3854763 & 86-2328852) retained; Self Determination Initiative notes $862,139 are Grants Portal commitments ($0 FI$Cal cash verified yet); Del Norte Senior Center notes FY24 MW cured in FY25 (0 findings) & active IRS 501(c)(3) (TAX_PRD=202506); Scott Valley latest return period (TAX_PRD=202512; specific form unverified) + tribal/CNRA caveat; Ready to Work notes all $483,348.14 cash was strictly pre-revocation during 3-yr 990 lapse.",
           "FAC Single Audits (6 approved): Montebello (hotel-only GAAP qualification, $0 federal QC), South Gate ($47,299 known vs. $431,400 projected QC, Unmodified compliance), Baldwin Park USD (Governmental Activities-only Disclaimer, $0 federal QC), County of Del Norte ($24.76M is SEFA total not QC, $0 federal QC, ERP rollout), County of Mono ($657,152 known QC) & LYRIC ($219,656 known QC) scope caveats preserved."
         ]
       },
@@ -65843,9 +65843,9 @@
           "id": "fd-wave22-cms-partb-q4-wound-grafts-and-rpm-outliers",
           "module": "hidden_blindspots",
           "kicker": "Wave 22 · CMS Medicare Part B CY2024 Q4xxx Skin Substitutes & #1 CA RPM Outlier (6 NPIs)",
-          "stat_display": "$88.85M CY24 Part B (6 NPIs) · $23.5M Suppressed (<11 Benes) · #1 CA RPM ($2.86M)",
-          "title": "CMS Part B CY2024 Outliers: 5 California Q4xxx Wound-Graft Clinicians ($84.98M; Up to 577x YoY) & #1 California Remote Patient Monitoring Biller ($2.86M) With Full Group Affiliations",
-          "summary": "Live mining of CMS Medicare Part B CY2022–CY2024 APIs, NPPES v2.1, CMS Medicare Revalidation, and HHS OIG LEIE (0 exclusions, 0 DOJ/FCA charges) surfaced 6 unreported uncharged statistical billing outliers with full clinic/group context: (1) Pomona PA Nicole Castillo (Harbor Wound Care P.C., Org NPI 1427922392; NPPES Sole Proprietor = YES) surged 412.8x YoY to $22.61M across 176 benes ($13.97M in <11-bene suppressed lines); (2) San Diego dermatologist Dr. Jamison Feramisco (San Diego Dermatology Partners APC, Org NPI 1396304986) surged 5.17x in Q4xxx to $16.43M ($20.53M total); (3) Modesto Mohs surgeon Dr. Khosrow Mehrany (Khosrow Mehrany MD Inc.) billed $16.02M (95.0% of $16.86M) in single code Q4164 Helicoll across 60 benes; (4) Live Oak FNP Hardeep Mundh (Mundh NP & Garretson MD Medical Corp. / Feather River Health Solutions, Org NPI 1013596683) surged 190.8x to $12.88M ($5.63M suppressed); (5) San Bernardino NP-C Jenelyn Almonte (Goldencrest Primary Care & Precision Mobile MD Inc.) surged 576.8x to $12.09M ($3.89M suppressed); and (6) Daly City hospitalist Dr. David Portier (Senior Medical Director, Pacific Inpatient Medical Group) ranked #1 in California for RPM (99453–99458) at $2.86M (67,725 services; 127.2x CA median). Strictly non-additive; no fraud alleged.",
+          "stat_display": "$88.85M CY24 Part B (6 NPIs) · $23.5M Provider-minus-visible gap (3 NPIs) · #1 CA RPM ($2.86M)",
+          "title": "CMS Part B CY2024 Outliers: 5 California Q4xxx Wound-Graft Clinicians ($84.98M; Up to 567.30x provider-total ratio) & #1 California Remote Patient Monitoring Biller ($2.86M) With Full Group Affiliations",
+          "summary": "Live mining of CMS Medicare Part B CY2022–CY2024 APIs, NPPES v2.1, CMS Medicare Revalidation, and HHS OIG LEIE (0 exclusions, 0 DOJ/FCA charges) surfaced 6 unreported uncharged statistical billing outliers with clinic/group lookup context as of December 2026 (not historical affiliations): (1) Pomona PA Nicole Castillo (Harbor Wound Care P.C., Org NPI 1427922392; NPPES Sole Proprietor = YES) recorded a 5.25x provider-total ratio to $22.61M across 176 benes ($13.97M provider-minus-visible gap); (2) San Diego dermatologist Dr. Jamison Feramisco (San Diego Dermatology Partners APC, Org NPI 1396304986) recorded 5.17x the published CY2023 Q4xxx service-row sum to $16.43M ($20.53M total); (3) Modesto Mohs surgeon Dr. Khosrow Mehrany (Khosrow Mehrany MD Inc.) billed $16.02M (95.0% of $16.86M) in single code Q4164 Helicoll across 60 benes; (4) Live Oak FNP Hardeep Mundh (Mundh NP & Garretson MD Medical Corp. / Feather River Health Solutions, Org NPI 1013596683) recorded a 187.58x provider-total ratio to $12.88M ($5.63M provider-minus-visible gap); (5) San Bernardino NP-C Jenelyn Almonte (Goldencrest Primary Care & Precision Mobile MD Inc.) recorded a 567.30x provider-total ratio to $12.09M ($3.89M provider-minus-visible gap); and (6) Daly City hospitalist Dr. David Portier (Senior Medical Director, Pacific Inpatient Medical Group) ranked #1 in California for RPM (99453–99458) at $2.86M (67,725 services; 127.2x CA median). Strictly non-additive; no fraud alleged. Provider-total ratios use matched CMS by-Provider rows; visible category ratios are affected by suppression.",
           "ethics_tag": "Strictly Non-Additive · 0 OIG LEIE Exclusions · 0 DOJ/FCA Charges (Group Context Disclosed)",
           "source_url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners",
           "source_label": "CMS Part B CY22–CY24 APIs, NPPES v2.1, CMS Revalidation & HHS OIG LEIE"
@@ -65867,7 +65867,7 @@
           "kicker": "Wave 22 · Live CA Open FI$Cal & CA Grants Portal × IRS Auto-Revocation & CA OAG (6 Grantees)",
           "stat_display": "$1.05M Tamien (990 Gap) · $448K Shuvah Revoked · $862K CDCR Commit · $483K Pre-Rev CWDB",
           "title": "CA Open FI$Cal & Grants Portal Screening Gaps: Tamien Nation 990 Gap, Shuvah Israel Dual Non-Church Revocations, CDCR Revoked Commitment, Ready to Work 990 Lapse & Two Current OAG-Delinquent Payees",
-          "summary": "Cross-matching live California Open FI$Cal (FY22–FY26) and California Grants Portal (FY23–FY26) against the Dec. 2026 IRS Auto-Revocation List, IRS EO BMF, and CA OAG Registry surfaced 6 unreported state grant oversight gaps with full statutory caveats: (1) Tamien Nation (EIN 86-1578458, revoked May 15, 2025, 0 Form 990s) received $1.05M post-revocation cash ($4.89M awards) — NAHC-listed California Native American Tribe eligible for tribal grants AS A TRIBE independent of 501(c)(3) status (framed strictly as a 501(c)(3)/Form 990 transparency gap, NOT statutory ineligibility); (2) Shuvah Israel Network ($1.17M FY24–26 Cal OES CSNSGP across 4 entities) included $447,788 to unreinstated non-church revoked affiliates My Jewish Library (85-3854763, revoked 2023-05-15) and Kinder Shuvah (86-2328852, revoked 2026-05-15), while Shuvah Beverlywood (93-3659000) was retroactively reinstated effective 2026-05-15 (2026-08 ruling is reinstatement), parent synagogue 46-5755882 is automatically church-exempt under IRC § 508(c)(1)(A), and 8853 W. Pico awards spanned consecutive FYs; (3) Self Determination Initiative (20-0405916, revoked May 2020) holds $862,139 in CDCR Grants Portal commitments ($0 FI$Cal cash verified yet); (4) Ready to Work (81-4884512) drew $483,348.14 in strictly PRE-revocation CWDB cash during a 3-year 990 lapse preceding May 15, 2026 revocation; (5) Del Norte Senior Center (94-2321066, $3.30M CSD / $583K FY25-26) cured its FY24 Single Audit MW in FY25 (0 findings) and is IRS-active (TAX_PRD=202506) with current Dec. 2026 OAG Delinquency; and (6) Scott Valley Indian Community (85-3218128, $946.5K CNRA) filed TY2025 Form 990 (live EO BMF TAX_PRD=202512) with current Dec. 2026 OAG Delinquency and tribal/CNRA eligibility caveat.",
+          "summary": "Cross-matching live California Open FI$Cal (FY22–FY26) and California Grants Portal (FY23–FY26) against the Dec. 2026 IRS Auto-Revocation List, IRS EO BMF, and CA OAG Registry surfaced 6 unreported state grant oversight gaps with full statutory caveats: (1) Tamien Nation (EIN 86-1578458, revoked May 15, 2025, 0 Form 990s) received $1.05M post-revocation cash ($4.89M awards) — NAHC-listed California Native American Tribe eligible for tribal grants AS A TRIBE independent of 501(c)(3) status (framed strictly as a 501(c)(3)/Form 990 transparency gap, NOT statutory ineligibility); (2) Shuvah Israel Network ($1.17M FY24–26 Cal OES CSNSGP across 4 entities) included $447,788 to unreinstated non-church revoked affiliates My Jewish Library (85-3854763, revoked 2023-05-15) and Kinder Shuvah (86-2328852, revoked 2026-05-15), while Shuvah Beverlywood (93-3659000) was retroactively reinstated effective 2026-05-15 (2026-08 ruling is reinstatement), parent synagogue 46-5755882 is automatically church-exempt under IRC § 508(c)(1)(A), and 8853 W. Pico awards spanned consecutive FYs; (3) Self Determination Initiative (20-0405916, revoked May 2020) holds $862,139 in CDCR Grants Portal commitments ($0 FI$Cal cash verified yet); (4) Ready to Work (81-4884512) drew $483,348.14 in strictly PRE-revocation CWDB cash during a 3-year 990 lapse preceding May 15, 2026 revocation; (5) Del Norte Senior Center (94-2321066, $3.30M CSD / $583K FY25-26) cured its FY24 Single Audit MW in FY25 (0 findings) and is IRS-active (TAX_PRD=202506) with current Dec. 2026 OAG Delinquency; and (6) Scott Valley Indian Community (85-3218128, $946.5K CNRA) has latest recorded return period (live EO BMF TAX_PRD=202512; specific form unverified) with current Dec. 2026 OAG Delinquency and tribal/CNRA eligibility caveat.",
           "ethics_tag": "Strictly Non-Additive · Live Open FI$Cal, CA Grants Portal, IRS EO BMF & CA OAG Verified",
           "source_url": "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
           "source_label": "CA Open FI$Cal, CA Grants Portal, IRS Auto-Revocation & EO BMF, CA OAG Registry"
@@ -65890,8 +65890,20 @@
         "oig_leie_exclusions_count": 0,
         "doj_or_fca_charges_count": 0,
         "combined_cy2024_part_b_usd": 88847622.42,
+        "growth_comparison": {
+          "verified_on": "2026-12-26",
+          "dataset": "Medicare Physician & Other Practitioners - by Provider",
+          "dataset_versions": {
+            "2023": "8ba584c6-a43a-4b0b-a35a-eb9a59e3a571",
+            "2024": "4d0b2df0-1e99-4db7-a574-a571d99217f1"
+          },
+          "payment_field": "Tot_Mdcr_Pymt_Amt",
+          "comparison_scope": "same NPI, provider-level Medicare fee-for-service Part B payment amount, calendar years 2023 and 2024",
+          "source_documentation": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider/api-docs",
+          "methodology": "Provider totals are not comparable to totals of visible provider-and-service rows. Zero visible target-category dollars do not establish zero underlying payments. Current practice lookup affiliations are context, not proof of historical billing relationships."
+        },
         "combined_cy2024_visible_q4_and_rpm_usd": 58910461.58,
-        "framing_caveat": "All six clinicians document verifiable statistical billing outliers in official CMS Medicare Part B CY2022–CY2024 public datasets with full NPPES & CMS Revalidation group/clinic affiliation disclosure. All 6 have 0 HHS OIG LEIE exclusions and 0 DOJ/FCA criminal or civil charges; no allegation of fraud or unlawful conduct is made.",
+        "framing_caveat": "All six clinicians document verifiable statistical billing outliers in official CMS Medicare Part B CY2022–CY2024 public datasets with full NPPES & CMS Revalidation group/clinic affiliation disclosure as of December 2026 (not historical billing affiliation). Ratios compare same-NPI by-Provider total payments; visible service sums are partial and absent visible codes do not imply zero underlying payments. All 6 have 0 HHS OIG LEIE exclusions and 0 DOJ/FCA criminal or civil charges; no allegation of fraud or unlawful conduct is made.",
         "practitioners": [
           {
             "id": "w22-cms-01",
@@ -65906,7 +65918,8 @@
             "cy2024_visible_q4_usd": 8495087.24,
             "cy2024_suppressed_lt11_gap_usd": 13974309.94,
             "cy2023_visible_part_b_usd": 54775.34,
-            "yoy_multiple": 412.83,
+            "cy2023_part_b_usd": 4304239.24,
+            "yoy_multiple": 5.25,
             "caveat_note": "Uncharged statistical billing-concentration outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Live NPPES confirms Sole Proprietor = YES (enumerated 2023-03-28); CMS Revalidation links Castillo to Harbor Wound Care P.C. (Org NPI 1427922392).",
             "verdict": "CONFIRMED_WITH_CAVEAT"
           },
@@ -65923,7 +65936,8 @@
             "cy2024_visible_q4_usd": 16429711.96,
             "cy2024_suppressed_lt11_gap_usd": 628383.6,
             "cy2023_visible_part_b_usd": 6091514.86,
-            "yoy_multiple": 3.37,
+            "cy2023_part_b_usd": 6882789.76,
+            "yoy_multiple": 2.98,
             "caveat_note": "Uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Discloses multi-location dermatology/wound-care practice leadership at San Diego Dermatology Partners APC (Org NPI 1396304986); NPPES Sole Proprietor = NO.",
             "verdict": "CONFIRMED_WITH_CAVEAT"
           },
@@ -65940,7 +65954,8 @@
             "cy2024_visible_q4_usd": 16017922.46,
             "cy2024_suppressed_lt11_gap_usd": 19100.42,
             "cy2023_visible_part_b_usd": 7653641.1,
-            "yoy_multiple": 2.2,
+            "cy2023_part_b_usd": 9011148.28,
+            "yoy_multiple": 1.87,
             "caveat_note": "Uncharged single-code (Q4164 Helicoll: $16.02M across 60 benes = $266,965/bene; 95.0% of Part B) statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Board-certified Mohs surgeon operating Khosrow Mehrany MD Inc. (Modesto & San Jose).",
             "verdict": "CONFIRMED_WITH_CAVEAT"
           },
@@ -65957,7 +65972,8 @@
             "cy2024_visible_q4_usd": 7133070.84,
             "cy2024_suppressed_lt11_gap_usd": 5625053.81,
             "cy2023_visible_part_b_usd": 67515.69,
-            "yoy_multiple": 190.84,
+            "cy2023_part_b_usd": 68688.59,
+            "yoy_multiple": 187.58,
             "caveat_note": "Uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Co-owner/Authorized Official of 6-clinician rural medical group Mundh NP & Garretson MD Medical Corp. (Org NPI 1013596683, DBA Feather River Health Solutions, Live Oak).",
             "verdict": "CONFIRMED_WITH_CAVEAT"
           },
@@ -65974,7 +65990,8 @@
             "cy2024_visible_q4_usd": 7972819.65,
             "cy2024_suppressed_lt11_gap_usd": 3890764.71,
             "cy2023_visible_part_b_usd": 20959.34,
-            "yoy_multiple": 576.76,
+            "cy2023_part_b_usd": 21308.77,
+            "yoy_multiple": 567.3,
             "caveat_note": "Uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Practice Owner/Authorized Official of Goldencrest Primary Care (Org NPI 1437025004) and Precision Mobile MD Inc. (Org NPI 1527963585).",
             "verdict": "CONFIRMED_WITH_CAVEAT"
           },
@@ -65992,6 +66009,7 @@
             "cy2024_rpm_services": 67725,
             "cy2024_suppressed_lt11_gap_usd": 3967.05,
             "cy2023_visible_part_b_usd": 1832758.25,
+            "cy2023_part_b_usd": 1836768.52,
             "yoy_multiple": 2.11,
             "caveat_note": "Uncharged #1 California single-NPI RPM (99453–99458) billing-concentration outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges; 127.2x CA RPM median of $22,492.62). Senior Medical Director of Post-Acute Care Services at Pacific Inpatient Medical Group (multi-facility SNF/post-acute context).",
             "verdict": "CONFIRMED_WITH_CAVEAT"
@@ -66114,7 +66132,7 @@
             "ca_oag_ct_number": "024706",
             "fy25_26_fiscal_cash_usd": 583454.62,
             "fy22_26_fiscal_cash_usd": 3295735.66,
-            "mandatory_caveat": "FY2024 Single Audit material weakness was CURED in FY2025 (zero findings). Active IRS 501(c)(3) with current Form 990 filings (TAX_PRD=202506). CA OAG Delinquent is strictly current Dec. 2026 registry status overlapping FY25-26 CSD disbursements (delinquency start date not backdated).",
+            "mandatory_caveat": "FY2024 Single Audit material weakness was CURED in FY2025 (zero findings). Active IRS 501(c)(3) with latest recorded return period TAX_PRD=202506 (specific form unverified). CA OAG Delinquent is strictly current Dec. 2026 registry status overlapping FY25-26 CSD disbursements (delinquency start date not backdated).",
             "verdict": "CONFIRMED_WITH_CAVEAT"
           },
           {
@@ -66122,9 +66140,20 @@
             "entity_name": "Scott Valley Indian Community",
             "ein": "85-3218128",
             "ca_oag_ct_number": "CT0289103",
+            "irs_bmf_verification": {
+              "retrieved_on": "2026-12-26",
+              "EIN": "853218128",
+              "STATUS": "01",
+              "SUBSECTION": "03",
+              "TAX_PERIOD": "202512",
+              "FILING_REQ_CD": "01",
+              "REVENUE_AMT": "6556984",
+              "source": "https://www.irs.gov/pub/irs-soi/eo_ca.csv",
+              "dictionary": "https://www.irs.gov/pub/irs-soi/eo-info.pdf"
+            },
             "fy25_26_fiscal_cash_usd": 857500.0,
             "fy24_26_fiscal_cash_usd": 946500.0,
-            "mandatory_caveat": "Live Dec. 2026 IRS EO BMF proves active 501(c)(3) status AND that TY2025 Form 990 WAS filed (TAX_PRD=202512; ProPublica simply has not digitized it yet). CA OAG Delinquent is strictly current Dec. 2026 registry status; CNRA ancestral land acquisition/tribal stewardship grants may qualify tribal community entities independently of CA OAG charitable solicitation status.",
+            "mandatory_caveat": "Live Dec. 2026 IRS EO BMF records active 501(c)(3) status and the latest return tax period (TAX_PRD=202512); specific form and filing date are unverified. CA OAG Delinquent is strictly current Dec. 2026 registry status; CNRA ancestral land acquisition/tribal stewardship grants may qualify tribal community entities independently of CA OAG charitable solicitation status.",
             "verdict": "CONFIRMED_WITH_CAVEAT"
           },
           {
@@ -81825,6 +81854,24 @@
     },
     {
       "id": "src-1552",
+      "title": "Eo Info",
+      "publisher": "irs.gov",
+      "date": "",
+      "report_id": "",
+      "url": "https://www.irs.gov/pub/irs-soi/eo-info.pdf",
+      "category": "Forensic Lab"
+    },
+    {
+      "id": "src-1553",
+      "title": "Eo Ca.Csv",
+      "publisher": "irs.gov",
+      "date": "",
+      "report_id": "",
+      "url": "https://www.irs.gov/pub/irs-soi/eo_ca.csv",
+      "category": "Forensic Lab"
+    },
+    {
+      "id": "src-1554",
       "title": "PG&E Official Statement on Criminal Guilty Plea to 84 Felony Manslaughter Counts (June 16, 2020)",
       "publisher": "investor.pgecorp.com",
       "date": "",
@@ -81833,7 +81880,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1553",
+      "id": "src-1555",
       "title": "San Ysidro School District (Aggregate 2005-2012 CABs + 2041 Tranche)",
       "publisher": "inewsource.org",
       "date": "",
@@ -81842,7 +81889,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1554",
+      "id": "src-1556",
       "title": "grandjuryhub.org",
       "publisher": "grandjuryhub.org",
       "date": "",
@@ -81851,7 +81898,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1555",
+      "id": "src-1557",
       "title": "Vicenti, Lloyd & Stutzman (VLS) Forensic Audit Summary of WCCUSD $1.6B Bond Program (Sept. 2016)",
       "publisher": "Forensic Audit of WCCUSD's Construction Bond Program",
       "date": "",
@@ -81860,7 +81907,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1556",
+      "id": "src-1558",
       "title": "Public Overtime Benchmark: City of San Jose (SJPD & SJFD)",
       "publisher": "Firehouse",
       "date": "",
@@ -81869,7 +81916,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1557",
+      "id": "src-1559",
       "title": "Public Overtime Benchmark: California Department of Forestry and Fire Protection (CAL FIRE)",
       "publisher": "Firehouse",
       "date": "",
@@ -81878,7 +81925,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1558",
+      "id": "src-1560",
       "title": "FCMAT Reports Index: West Contra Costa USD Fiscal Health Risk Analysis (May 7, 2021)",
       "publisher": "FCMAT Reports Index",
       "date": "",
@@ -81887,7 +81934,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1559",
+      "id": "src-1561",
       "title": "FTA FFGA, VTA, TJPA/ENR, LA Metro, LAWA, SFMTA, OCTA & Caltrain Records (2012–2026): California's 7 Major Urban Rail Projects Escalated +$19.32B (+85.3%) Over Baseline — With Underground Lines Reaching $1.08B–$4.13B Per Mile",
       "publisher": "Engineering News-Record (ENR)",
       "date": "",
@@ -81896,7 +81943,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1560",
+      "id": "src-1562",
       "title": "Maricopa Unified School District Charter Oversight Profile",
       "publisher": "ed-data.org",
       "date": "",
@@ -81905,7 +81952,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1561",
+      "id": "src-1563",
       "title": "Caltrans / FTA PMOC Final Report: Best Practices in Project Delivery for Transit — Caltrain PCEP Case Study (June 2026)",
       "publisher": "dot.ca.gov",
       "date": "",
@@ -81914,7 +81961,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1562",
+      "id": "src-1564",
       "title": "DOJ USAO-CDCA: Southern California Edison Agrees to Pay U.S. $80 Million for 2017 Thomas Fire (Feb. 26, 2024)",
       "publisher": "DOJ USAO-CDCA",
       "date": "",
@@ -81923,7 +81970,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-1563",
+      "id": "src-1565",
       "title": "CA State Controller ByTheNumbers (FY22–23) & Little Hoover Commission #239: California's $92B Special District & JPA Sector Operates Under <0.5% Annual State Audit Coverage",
       "publisher": "districts.bythenumbers.sco.ca.gov",
       "date": "",
@@ -81932,7 +81979,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1564",
+      "id": "src-1566",
       "title": "DHCS — Executed Xerox Settlement Agreement (Contract No. 09-86210: No-Admission Release, Operations Scope Protection & $83.43→$100.00/hr Rate Hike, April 5, 2016)",
       "publisher": "DHCS",
       "date": "",
@@ -81941,7 +81988,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1565",
+      "id": "src-1567",
       "title": "DHCS — DHCS/Xerox Settlement Agreement Overview (March 18, 2010 Execution & April 2016 Discontinuation)",
       "publisher": "DHCS",
       "date": "",
@@ -81950,7 +81997,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1566",
+      "id": "src-1568",
       "title": "CMS Medicare Physician & Other Practitioners by Provider and Service API — CY 2024 A0428 (UUID 92396110-2aed-4d63-a6a2-5d6207d46a29)",
       "publisher": "data.cms.gov",
       "date": "",
@@ -81959,7 +82006,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1567",
+      "id": "src-1569",
       "title": "CMS Medicare Physician & Other Practitioners by Provider and Service API — CY 2024 (UUID 92396110-2aed-4d63-a6a2-5d6207d46a29)",
       "publisher": "data.cms.gov",
       "date": "",
@@ -81968,7 +82015,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1568",
+      "id": "src-1570",
       "title": "CMS Medicare Physician & Other Practitioners by Provider and Service API — CY 2024 (UUID 92396110-2aed-4d63-a6a2-5d6207d46a29)",
       "publisher": "data.cms.gov",
       "date": "",
@@ -81977,7 +82024,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1569",
+      "id": "src-1571",
       "title": "CMS Medicare Physician & Other Practitioners by Provider and Service API — CY 2023 (UUID 0e9f2f2b-7bf9-451a-912c-e02e654dd725)",
       "publisher": "data.cms.gov",
       "date": "",
@@ -81986,7 +82033,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1570",
+      "id": "src-1572",
       "title": "CMS Medicare DMEPOS by Supplier Dataset API (CY 2024, UUID a2d56d3f-3531-4315-9d87-e29986516b41, NPI 1063294221)",
       "publisher": "data.cms.gov",
       "date": "",
@@ -81995,7 +82042,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-1571",
+      "id": "src-1573",
       "title": "CMS Home Health Agency Enrollments Dataset API (2026-10-01 Release, UUID 15f64ab4-3172-4a27-b589-ebd67a6d28aa)",
       "publisher": "data.cms.gov",
       "date": "",
@@ -82004,7 +82051,16 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1572",
+      "id": "src-1574",
+      "title": "Api Docs",
+      "publisher": "data.cms.gov",
+      "date": "",
+      "report_id": "",
+      "url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider/api-docs",
+      "category": "Forensic Lab"
+    },
+    {
+      "id": "src-1575",
       "title": "Safer Failing And At Risk Drinking Water Systems",
       "publisher": "data.ca.gov",
       "date": "",
@@ -82013,7 +82069,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1573",
+      "id": "src-1576",
       "title": "CPUC SED Attachment A: SCE 2020 PSPS Notification Violations & $7M Resolution ALJ-440 Penalty (Sept. 2024)",
       "publisher": "CPUC SED Attachment A",
       "date": "",
@@ -82022,7 +82078,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-1574",
+      "id": "src-1577",
       "title": "CPUC 2026 SB 695 Report (Oct 2026): Electric Cost Drivers & $37B Wildfire Revenue",
       "publisher": "CPUC 2026 SB 695 Report (Oct 2026)",
       "date": "",
@@ -82031,7 +82087,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1575",
+      "id": "src-1578",
       "title": "Office of the Los Angeles City Controller — Homelessness Audit: Pathways to Permanent Housing (Dec. 2024)",
       "publisher": "controller.lacity.gov",
       "date": "",
@@ -82040,7 +82096,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1576",
+      "id": "src-1579",
       "title": "Bank of America (Federal Regulators Fine Bank Of America 5 Million Over Botched Disbursement Of State Unemployment Benefits At Height Of )",
       "publisher": "Consumer Financial Protection Bureau (CFPB)",
       "date": "",
@@ -82049,7 +82105,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1577",
+      "id": "src-1580",
       "title": "Computerworld — Judge Dismisses One Marin County Suit Versus Deloitte ($30M Initial Suit / $90M RICO Claims, April 12, 2012)",
       "publisher": "Computerworld",
       "date": "",
@@ -82058,7 +82114,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1578",
+      "id": "src-1581",
       "title": "CMS FY2026 Hospice Non-Compliant for Annual Payment Update (APU) List (includes CCN B31505)",
       "publisher": "cms.gov",
       "date": "",
@@ -82067,7 +82123,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-1579",
+      "id": "src-1582",
       "title": "CMS Medicare Post-Acute Care Utilization — Hospice by Geography and Provider (FY 2024, UUID 4e73f1b5-82cb-4682-8ad2-28493f0b6840)",
       "publisher": "CMS Medicare Post-Acute Care Utilization",
       "date": "",
@@ -82076,7 +82132,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-1580",
+      "id": "src-1583",
       "title": "CMS Medicare Post-Acute Care Utilization — Home Health Agency (CY 2024, UUID 43ef03ce-2b60-40a8-958e-146195b5fec7)",
       "publisher": "CMS Medicare Post-Acute Care Utilization",
       "date": "",
@@ -82085,7 +82141,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1581",
+      "id": "src-1584",
       "title": "CMS Medicare Physician & Other Practitioners by Provider API — CY 2024 Clinical Laboratories (UUID 8889d81e-2ee7-448f-8713-f071038289b5)",
       "publisher": "CMS Medicare Physician & Other Practitioners by Provider API",
       "date": "",
@@ -82094,7 +82150,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1582",
+      "id": "src-1585",
       "title": "CMS Medicare Physician & Other Practitioners by Provider API — CY 2024 (UUID 8889d81e-2ee7-448f-8713-f071038289b5)",
       "publisher": "CMS Medicare Physician & Other Practitioners by Provider API",
       "date": "",
@@ -82103,7 +82159,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1583",
+      "id": "src-1586",
       "title": "CMS Medicare Physician & Other Practitioners by Provider API — CY 2023 (UUID 8ba584c6-a43a-4b0b-a35a-eb9a59e3a571)",
       "publisher": "CMS Medicare Physician & Other Practitioners by Provider API",
       "date": "",
@@ -82112,7 +82168,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1584",
+      "id": "src-1587",
       "title": "CMS Medicare DMEPOS by Supplier API — CY 2024 (UUID a2d56d3f-3531-4315-9d87-e29986516b41)",
       "publisher": "CMS Medicare DMEPOS by Supplier API",
       "date": "",
@@ -82121,7 +82177,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1585",
+      "id": "src-1588",
       "title": "CMS Medicare DMEPOS by Supplier and Service API — CY 2023 (UUID 44235fd3-6cf9-487f-928d-12998cd84071)",
       "publisher": "CMS Medicare DMEPOS by Supplier and Service API",
       "date": "",
@@ -82130,7 +82186,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1586",
+      "id": "src-1589",
       "title": "Building Acquisition Process",
       "publisher": "City of San Diego",
       "date": "",
@@ -82139,7 +82195,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1587",
+      "id": "src-1590",
       "title": "Building Acquisition Process",
       "publisher": "City of San Diego",
       "date": "",
@@ -82148,7 +82204,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1588",
+      "id": "src-1591",
       "title": "SF Controller HSH-MOHCD HomeRise Audit Report (April 2, 2024) & Oct 1, 2026 Wind-Down Notice",
       "publisher": "City and County of San Francisco",
       "date": "",
@@ -82157,7 +82213,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1589",
+      "id": "src-1592",
       "title": "CDTFA/CEC Joint Report (May 2024): $8.8B State & Local Gasoline Tax Revenue",
       "publisher": "CDTFA/CEC Joint Report (May 2024)",
       "date": "",
@@ -82166,7 +82222,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1590",
+      "id": "src-1593",
       "title": "U.S. Court of Appeals for the Ninth Circuit, Coleman v. Newsom, No. 24-4023 (March 19, 2025)",
       "publisher": "cdn.ca9.uscourts.gov",
       "date": "",
@@ -82175,7 +82231,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1591",
+      "id": "src-1594",
       "title": "Recology SF Subsidiaries & Mohammed Nuru Ring (These Donors Gave Nearly 8 Million At Gavin Newsoms Request He Gave Them Access At His Inaugural Events)",
       "publisher": "CapRadio",
       "date": "",
@@ -82184,7 +82240,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1592",
+      "id": "src-1595",
       "title": "CalMatters Digital Democracy & CAL-ACCESS: CTA Political & Ballot Filings",
       "publisher": "CalMatters Digital Democracy & CAL-ACCESS",
       "date": "",
@@ -82193,7 +82249,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1593",
+      "id": "src-1596",
       "title": "CalMatters Digital Democracy: Gavin Newsom Form 803 Behests ($200K CTA Issues PAC)",
       "publisher": "CalMatters Digital Democracy",
       "date": "",
@@ -82202,7 +82258,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1594",
+      "id": "src-1597",
       "title": "CalMatters (Mar 27, 2026): Tech giants spend $39M+ to shape California politics",
       "publisher": "CalMatters (Mar 27, 2026)",
       "date": "",
@@ -82211,7 +82267,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1595",
+      "id": "src-1598",
       "title": "Form 803 Bipartisan Context (Former Gov. Jerry Brown (D), AG Rob Bonta (D), Former Asm. Chris Holden (D) & Evan Low (D))",
       "publisher": "CalMatters",
       "date": "",
@@ -82220,7 +82276,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1596",
+      "id": "src-1599",
       "title": "Dehesa Elementary School District Charter Oversight Profile",
       "publisher": "CalMatters",
       "date": "",
@@ -82229,7 +82285,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1597",
+      "id": "src-1600",
       "title": "CalMatters — 911 Debacle Is California's Latest Failed Tech Adoption ($450M Spent 2019–2025, Dec. 2, 2025)",
       "publisher": "CalMatters",
       "date": "",
@@ -82238,7 +82294,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1598",
+      "id": "src-1601",
       "title": "California Senate Budget & Fiscal Review Subcommittee No. 5 Agenda — Issue 2: Next Generation 9-1-1 Update & LAO Comments (March 5, 2026)",
       "publisher": "California State Senate Budget Committee",
       "date": "",
@@ -82247,7 +82303,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1599",
+      "id": "src-1602",
       "title": "California State Auditor Report 2019-112 — Summary: California State Lottery ($5.7M Unjustified NCBs, $720K Suppressed SCO Finding & $36M Education Shortfall, Feb. 25, 2020)",
       "publisher": "California State Auditor Report 2019-112",
       "date": "",
@@ -82256,7 +82312,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1600",
+      "id": "src-1603",
       "title": "California State Auditor Report 2019-112 — California State Lottery (Feb. 25, 2020)",
       "publisher": "California State Auditor Report 2019-112",
       "date": "",
@@ -82265,7 +82321,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1601",
+      "id": "src-1604",
       "title": "California State Auditor Report 2019-112 — All Recommendation Responses (1-Year Status & SB 891 Legislative Outcome)",
       "publisher": "California State Auditor Report 2019-112",
       "date": "",
@@ -82274,7 +82330,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1602",
+      "id": "src-1605",
       "title": "California State Auditor Report 2018-041 — Recommendations Not Fully Implemented After One Year (Table 2, DGS Rec. 3)",
       "publisher": "California State Auditor Report 2018-041",
       "date": "",
@@ -82283,7 +82339,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1603",
+      "id": "src-1606",
       "title": "New Jerusalem Elementary School District Charter Oversight Profile",
       "publisher": "California State Auditor",
       "date": "",
@@ -82292,7 +82348,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1604",
+      "id": "src-1607",
       "title": "California State Auditor — Report 2025-602: State High Risk: State of California's Late Financial Reporting (July 31, 2026)",
       "publisher": "California State Auditor",
       "date": "",
@@ -82301,7 +82357,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1605",
+      "id": "src-1608",
       "title": "California State Auditor Whistleblower Reports I2018-1 through I2026-1 (2018–Oct. 2026): The California Whistleblower Bottleneck: 71.8% of 13,193 State Allegations Die at Intake, Only 2.50% Are Independently Investigated, and Agency Referrals Collapsed 94.4% Since 2019",
       "publisher": "California State Auditor",
       "date": "",
@@ -82310,7 +82366,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1606",
+      "id": "src-1609",
       "title": "California State Auditor Report 2021-104: Metropolitan Water District of Southern California (April 21, 2022)",
       "publisher": "California State Auditor",
       "date": "",
@@ -82319,7 +82375,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1607",
+      "id": "src-1610",
       "title": "California State Auditor Fact Sheet — Report 2021-616: Board of State and Community Corrections (Oct. 21, 2021)",
       "publisher": "California State Auditor",
       "date": "",
@@ -82328,7 +82384,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1608",
+      "id": "src-1611",
       "title": "CA State Auditor Report 2021-123 & DOJ Operation Skip Trace (Apr 2026)",
       "publisher": "California State Auditor",
       "date": "",
@@ -82337,7 +82393,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1609",
+      "id": "src-1612",
       "title": "CA State Auditor Report 2015-102 (Dec 2015)",
       "publisher": "California State Auditor",
       "date": "",
@@ -82346,7 +82402,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1610",
+      "id": "src-1613",
       "title": "CA State Auditor Local High-Risk Dashboard & 26-Yr Playbook Synthesis: Six Repeat Failure Playbooks Explain 26 Years of Audits — While 60% of Local High-Risk Cities Remediated",
       "publisher": "California State Auditor",
       "date": "",
@@ -82355,7 +82411,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1611",
+      "id": "src-1614",
       "title": "3 41",
       "publisher": "California State Auditor",
       "date": "",
@@ -82364,7 +82420,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1612",
+      "id": "src-1615",
       "title": "CA Assembly Budget Subcommittee Hearing (Mar 17, 2025): MCO Tax & Prop 35",
       "publisher": "California State Assembly Budget Committee",
       "date": "",
@@ -82373,7 +82429,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1613",
+      "id": "src-1616",
       "title": "Public Overtime Benchmark: California Highway Patrol (CHP)",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "",
@@ -82382,7 +82438,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1614",
+      "id": "src-1617",
       "title": "Legislative Analyst's Office, The 2024–25 Spending Plan: Transportation (Sept. 10, 2024) & CAHSRA 2024 Business Plan (May 1, 2024)",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "",
@@ -82391,7 +82447,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1615",
+      "id": "src-1618",
       "title": "Legislative Analyst's Office — The 2025-26 California Spending Plan: Transportation (Report 5077, Oct. 16, 2025)",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "",
@@ -82400,7 +82456,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1616",
+      "id": "src-1619",
       "title": "Legislative Analyst's Office — The 2022 Scoping Plan Update (Report 4656, Jan. 4, 2023)",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "",
@@ -82409,7 +82465,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1617",
+      "id": "src-1620",
       "title": "LAO Report 5207 (Oct 2026), CARB 2025 CCI Annual Report & CEC FPIP Data: 76.1% of FY 2026–27 GGRF Auction Revenue Goes to CAL FIRE Backfill & Unfinished Rail While Quantified Programs Span <$10 to $110+/Ton",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "",
@@ -82418,7 +82474,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1618",
+      "id": "src-1621",
       "title": "California Legislative Analyst's Office — The Budget Package: 2009-10 California Spending Plan (Oct. 2009)",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "",
@@ -82427,7 +82483,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1619",
+      "id": "src-1622",
       "title": "California Legislative Analyst's Office — The 2024-25 Budget: Overview of the Governor's Budget (Jan. 13, 2024)",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "",
@@ -82436,7 +82492,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1620",
+      "id": "src-1623",
       "title": "5134",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "",
@@ -82445,7 +82501,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1621",
+      "id": "src-1624",
       "title": "5115",
       "publisher": "California Legislative Analyst's Office (LAO)",
       "date": "",
@@ -82454,7 +82510,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1622",
+      "id": "src-1625",
       "title": "Office of the Inspector General, California High-Speed Rail — Annual Report FY 2025-2026 (Sept. 25, 2026)",
       "publisher": "California High-Speed Rail Authority (CHSRA)",
       "date": "",
@@ -82463,7 +82519,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1623",
+      "id": "src-1626",
       "title": "California's Citizens Oversight Board, 7th Annual Report: Proposition 39 Clean Energy Jobs Act Report to the Legislature (March 2022)",
       "publisher": "California Energy Commission (CEC)",
       "date": "",
@@ -82472,7 +82528,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1624",
+      "id": "src-1627",
       "title": "California Workforce Development Board, Proposition 39 Job Creation & Quality, 2014–2017",
       "publisher": "California Energy Commission (CEC)",
       "date": "",
@@ -82481,7 +82537,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1625",
+      "id": "src-1628",
       "title": "California Energy Commission: Gasoline Data (13.4B Gallons Sold in 2024)",
       "publisher": "California Energy Commission",
       "date": "",
@@ -82490,7 +82546,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1626",
+      "id": "src-1629",
       "title": "California Energy Commission: Diesel Fuel Data (3.5B Gallons Sold in 2024)",
       "publisher": "California Energy Commission",
       "date": "",
@@ -82499,7 +82555,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1627",
+      "id": "src-1630",
       "title": "California Wildfire Fund 2026 Annual Report ($21B AB 1054 + $18B SB 254 Account)",
       "publisher": "California Earthquake Authority / CA Wildfire Fund",
       "date": "",
@@ -82508,7 +82564,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1628",
+      "id": "src-1631",
       "title": "Oversight Capacity & ROI (California State Auditor Org 8855)",
       "publisher": "California Department of Finance",
       "date": "",
@@ -82517,7 +82573,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1629",
+      "id": "src-1632",
       "title": "CA DOF Historical Budget Charts (FY 2000–27) & CSA Audits: California's Budget Tripled Over 26 Years — And Every Windfall Triggered a 1–3 Year Oversight Lag",
       "publisher": "California Department of Finance",
       "date": "",
@@ -82526,7 +82582,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1630",
+      "id": "src-1633",
       "title": "Cal OES — Next Generation 9-1-1 Fact Sheet (Regional Interoperability Failure & Pause)",
       "publisher": "Cal OES",
       "date": "",
@@ -82535,7 +82591,7 @@
       "category": "Waste & Cost Overruns"
     },
     {
-      "id": "src-1631",
+      "id": "src-1634",
       "title": "Dkt 991 Order On Settlement Compliance",
       "publisher": "cacd.uscourts.gov",
       "date": "",
@@ -82544,7 +82600,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1632",
+      "id": "src-1635",
       "title": "CA Secretary of State Official Voter Guide: Prop 40 Arguments & $100B Estimate",
       "publisher": "CA Secretary of State Official Voter Guide",
       "date": "",
@@ -82553,7 +82609,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1633",
+      "id": "src-1636",
       "title": "CA Secretary of State CAL-ACCESS: 2024 Proposition Campaign Disclosures",
       "publisher": "CA Secretary of State CAL-ACCESS",
       "date": "",
@@ -82562,7 +82618,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1634",
+      "id": "src-1637",
       "title": "CA Secretary of State CAL-ACCESS: 2023–2024 Lobbying Activity Reports",
       "publisher": "CA Secretary of State CAL-ACCESS",
       "date": "",
@@ -82571,7 +82627,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1635",
+      "id": "src-1638",
       "title": "California Office of the Attorney General, Attorney General Becerra Announces Settlement Against Cloud Software Manufacturer VMware for Overcharging California (Oct. 23, 2020)",
       "publisher": "CA OAG Press Release",
       "date": "",
@@ -82580,7 +82636,7 @@
       "category": "Fraud & Improper Payments"
     },
     {
-      "id": "src-1636",
+      "id": "src-1639",
       "title": "CA Legislative Analyst's Office (LAO): 2024 Ballot Proposition Analyses",
       "publisher": "CA Legislative Analyst's Office (LAO)",
       "date": "",
@@ -82589,7 +82645,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1637",
+      "id": "src-1640",
       "title": "CA Assembly Education Committee Analysis — SB 414 (Jul 16, 2025)",
       "publisher": "CA Assembly Education Committee Analysis",
       "date": "",
@@ -82598,7 +82654,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1638",
+      "id": "src-1641",
       "title": "Ballotpedia: California Proposition 35 (2024) Campaign Finance & Provisions",
       "publisher": "Ballotpedia",
       "date": "",
@@ -82607,7 +82663,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1639",
+      "id": "src-1642",
       "title": "IRS Tax Exempt Organization Search (TEOS) Bulk Form 990 XML Indices (2025–2026): Programmatic IRS TEOS 990 XML Scan Uncovers $6.16M in Single-Year Schedule L Insider Deals & $603.6M in Related-Party Affiliate Flows Across Taxpayer-Funded California Nonprofits",
       "publisher": "apps.irs.gov",
       "date": "",
@@ -82616,7 +82672,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1640",
+      "id": "src-1643",
       "title": "IRS 2024–2025 TEOS Form 990 XMLs, ProPublica Nonprofit Explorer & USAspending.gov: Untapped 2024–2025 IRS 990 XMLs: Congregational Homes External Cyber Victim ($498K / $250K Insured) & Three Disclosed Insider Leases/Recruiters (Bradshaw $2.33M, ASSE $2.17M, Serve the People $1.49M)",
       "publisher": "apps.irs.gov",
       "date": "",
@@ -82625,7 +82681,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1641",
+      "id": "src-1644",
       "title": "Index 5.Csv",
       "publisher": "apps.irs.gov",
       "date": "",
@@ -82634,7 +82690,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1642",
+      "id": "src-1645",
       "title": "USASpending.gov API v2 & ProPublica Nonprofit Explorer API v2 (FY2019–FY2026): Hyper-Growth California Pass-Through Conduits Show 4x–282x 5-Year Revenue Explosions and 2.3x USASpending-to-Form-990 Obligation Overhang",
       "publisher": "api.usaspending.gov",
       "date": "",
@@ -82643,7 +82699,7 @@
       "category": "Forensic Lab"
     },
     {
-      "id": "src-1643",
+      "id": "src-1646",
       "title": "Live USASpending.gov API v2 (Dec 23, 2026), CA DGS NCB File & DOJ/CA-AG FCA Releases: Four Major False Claims Act Vendors Paid $408.5M in Settlements — Then Won $1.20B in Subsequent California Federal & Sole-Source Contracts",
       "publisher": "api.usaspending.gov",
       "date": "",

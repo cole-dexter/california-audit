@@ -9,11 +9,12 @@ Bradshaw/ASSE/Serve the People governance/COI caveats; CA Portals Tamien Nation 
 tribal eligibility 990 transparency gap, Shuvah Beverlywood retroactive 2026-05-15
 reinstatement + CSNSGP church exemption + consecutive FYs + unreinstated non-church
 revocations, Self Determination Initiative Grants Portal commitments / $0 FI$Cal cash,
-Del Norte Senior Center FY25 cure + active IRS 501(c)(3), Scott Valley TY2025 990 filed
+Del Norte Senior Center FY25 cure + active IRS 501(c)(3), Scott Valley latest IRS return period
 per live EO BMF + tribal/CNRA caveat, Ready to Work strictly pre-revocation cash; FAC
 Montebello/Mono/South Gate/Baldwin Park USD/LYRIC/Del Norte County scope & QC caveats),
 non-additive policy across all 4 tracks, 0 Wave 22 cases tagged confirmed_fraud, 0
 duplicates, 0 dangling references, and src == public sync."""
+import copy
 import json
 import re
 import sys
@@ -25,6 +26,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from forensic_wave22_breakthroughs import (
     build_wave22_cases,
     build_wave22_forensics,
+    matched_provider_total_multiple,
 )
 
 
@@ -60,6 +62,56 @@ class Wave22BreakthroughsTests(unittest.TestCase):
         dof = self.src_dataset["budget_context"]["enacted_2026_27_dof"]
         self.assertAlmostEqual(dof["state_total_millions"], 351709.8, places=1)
         self.assertAlmostEqual(dof["all_funds_total_millions"], 538899.8, places=1)
+
+    def test_matched_provider_totals_and_public_surfaces(self):
+        cms = self.wave22_output["cms_partb_q4_wound_and_rpm_outliers"]
+        evidence = json.loads((ROOT / "research/wave22_cms_wound_hits.json").read_text())
+        expected = [
+            (4304239.24, 22612938.04, 54775.34, 5.25),
+            (6882789.76, 20534191.69, 6091514.86, 2.98),
+            (9011148.28, 16857998.52, 7653641.10, 1.87),
+            (68688.59, 12884793.01, 67515.69, 187.58),
+            (21308.77, 12088521.35, 20959.34, 567.30),
+            (1836768.52, 3869179.81, 1832758.25, 2.11),
+        ]
+        self.assertEqual(cms["growth_comparison"]["payment_field"], "Tot_Mdcr_Pymt_Amt")
+        for row, source, values in zip(cms["practitioners"], evidence["discoveries"], expected, strict=True):
+            self.assertEqual((row["cy2023_part_b_usd"], row["cy2024_part_b_usd"],
+                              row["cy2023_visible_part_b_usd"], row["yoy_multiple"]), values)
+            self.assertEqual(matched_provider_total_multiple(source), values[-1])
+        self.assertEqual(cms["combined_cy2024_part_b_usd"], 88847622.42)
+        self.assertEqual(cms["combined_cy2024_visible_q4_and_rpm_usd"], 58910461.58)
+        live_cms = self.src_dataset["forensic_lab"]["wave22_breakthroughs"]["cms_partb_q4_wound_and_rpm_outliers"]
+        self.assertEqual(live_cms, cms)
+        wave22_cases = [c for c in self.src_dataset["cases"] if c["id"] in self.wave22_case_ids]
+        for text in (json.dumps(wave22_cases), json.dumps(self.wave22_output),
+                     (ROOT / "public/llms-full.txt").read_text(), (ROOT / "src/data/SCHEMA.md").read_text()):
+            for obsolete in ("412.83x", "412.8x", "190.84x", "190.8x", "576.76x", "576.8x",
+                             "577x YoY", "TY2025 Form 990 Filed", "DID file its TY2025 Form 990"):
+                self.assertNotIn(obsolete, text)
+        public_text = (ROOT / "public/llms-full.txt").read_text()
+        self.assertIn("5.25x total provider-level", public_text)
+        self.assertIn("567.30x total provider-level", public_text)
+        self.assertIn("specific form and filing date unverified", public_text)
+
+    def test_ratio_rejects_missing_or_mismatched_provider_rows(self):
+        source = json.loads((ROOT / "research/wave22_cms_wound_hits.json").read_text())["discoveries"][0]
+        missing = copy.deepcopy(source)
+        del missing["matched_provider_rows"]["2023"]
+        with self.assertRaises(ValueError):
+            matched_provider_total_multiple(missing)
+        wrong_npi = copy.deepcopy(source)
+        wrong_npi["matched_provider_rows"]["2023"]["Rndrng_NPI"] = "wrong"
+        with self.assertRaises(ValueError):
+            matched_provider_total_multiple(wrong_npi)
+        zero = copy.deepcopy(source)
+        zero["matched_provider_rows"]["2023"]["Tot_Mdcr_Pymt_Amt"] = "0"
+        with self.assertRaises(ValueError):
+            matched_provider_total_multiple(zero)
+        mixed_scope = copy.deepcopy(source)
+        mixed_scope["metrics"]["cy2023_total_part_b_paid_usd"] = mixed_scope["metrics"]["cy2023_visible_total_part_b_paid_usd"]
+        with self.assertRaises(ValueError):
+            matched_provider_total_multiple(mixed_scope)
 
     def test_rejected_common_purpose_and_electric_lodge_strictly_excluded(self):
         ds_blob = json.dumps(self.src_dataset, ensure_ascii=False)
@@ -150,7 +202,7 @@ class Wave22BreakthroughsTests(unittest.TestCase):
 
         c_dn_sv = cases_by_id["w22-ca-portals-del-norte-senior-center-and-scott-valley-oag-delinquent-2022-2026"]
         dn_sv_text = c_dn_sv["summary"] + " " + (c_dn_sv.get("overlap_note") or "")
-        for token in ("CURED", "FY2025", "TAX_PRD=202506", "TAX_PRD=202512", "DID file its TY2025 Form 990", "current Dec. 2026"):
+        for token in ("CURED", "FY2025", "TAX_PRD=202506", "TAX_PRD=202512", "specific form and filing date remain unverified", "current Dec. 2026"):
             self.assertIn(token, dn_sv_text)
 
         # 4. FAC Single Audits (6 approved)

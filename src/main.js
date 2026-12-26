@@ -1148,7 +1148,7 @@ const SPA_ROUTES = [
     aliases: ['/overview'],
     title: 'The California Public Spending Audit (2000–2026) — Overview',
     description:
-      'Independent 26-year (2000–2026) primary-source audit of California public spending: 366 cases, 135 legal/FPPC cases, 118 forensic discoveries, 78 statement cross-checks, $538.9B FY 2026–27 budget context, and 1,643 sources.',
+      'Independent 26-year (2000–2026) primary-source audit of California public spending: 366 cases, 135 legal/FPPC cases, 118 forensic discoveries, 78 statement cross-checks, $538.9B FY 2026–27 budget context, and 1,646 sources.',
     primarySection: 'overview',
   },
   {
@@ -1194,9 +1194,9 @@ const SPA_ROUTES = [
   {
     id: 'oversight',
     path: '/oversight',
-    title: 'Oversight Ecosystem, Reforms & 1,643 Primary Sources | California Audit',
+    title: 'Oversight Ecosystem, Reforms & 1,646 Primary Sources | California Audit',
     description:
-      'California State Auditor High-Risk list, 7 oversight agencies, structural root causes, legislative reforms tracker, and searchable archive of all 1,643 verified primary source URLs.',
+      'California State Auditor High-Risk list, 7 oversight agencies, structural root causes, legislative reforms tracker, and searchable archive of all 1,646 verified primary source URLs.',
     primarySection: 'oversight',
   },
 ];
