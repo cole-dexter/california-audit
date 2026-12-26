@@ -1,0 +1,901 @@
+{
+  "metadata": {
+    "hunter": "irs-xml-miner-22",
+    "wave": 22,
+    "date": "2026-12-26",
+    "track": "Wave 22 Miner 2 \u2014 Untapped 2024 & 2025 IRS Form 990 TEOS Bulk XML Archives (Sworn Asset Diversions, Unwritten/Unapproved Insider Loans & Related-Party Self-Dealing)",
+    "corpus_scanned": "Ten previously untapped IRS TEOS Form 990 XML bulk archives (2024_TEOS_XML_02A.zip, 2024_TEOS_XML_03A.zip, 2025_TEOS_XML_02A.zip, 2025_TEOS_XML_03A.zip, 2025_TEOS_XML_04A.zip, 2025_TEOS_XML_06A.zip, 2025_TEOS_XML_11A.zip, 2025_TEOS_XML_05B.zip, 2024_TEOS_XML_08A.zip, 2025_TEOS_XML_08A.zip): 485,782 total XML returns and 5,969 California government-funded 501(c)(3)/501(c)(4) Form 990 filings scanned with 0 EIN/name overlap against src/data/audit-dataset.json (354 cases, 397 entities) and all prior research/wave*.json files.",
+    "batches_scanned": [
+      {
+        "zip_name": "2024_TEOS_XML_02A.zip",
+        "total_xml": 40284,
+        "ca_gov_990": 458
+      },
+      {
+        "zip_name": "2024_TEOS_XML_03A.zip",
+        "total_xml": 38418,
+        "ca_gov_990": 500
+      },
+      {
+        "zip_name": "2025_TEOS_XML_02A.zip",
+        "total_xml": 41855,
+        "ca_gov_990": 443
+      },
+      {
+        "zip_name": "2025_TEOS_XML_03A.zip",
+        "total_xml": 41570,
+        "ca_gov_990": 443
+      },
+      {
+        "zip_name": "2025_TEOS_XML_04A.zip",
+        "total_xml": 57595,
+        "ca_gov_990": 714
+      },
+      {
+        "zip_name": "2025_TEOS_XML_06A.zip",
+        "total_xml": 44824,
+        "ca_gov_990": 369
+      },
+      {
+        "zip_name": "2025_TEOS_XML_11A.zip",
+        "total_xml": 55488,
+        "ca_gov_990": 633
+      },
+      {
+        "zip_name": "2025_TEOS_XML_05B.zip",
+        "total_xml": 81770,
+        "ca_gov_990": 1457
+      },
+      {
+        "zip_name": "2024_TEOS_XML_08A.zip",
+        "total_xml": 41687,
+        "ca_gov_990": 514
+      },
+      {
+        "zip_name": "2025_TEOS_XML_08A.zip",
+        "total_xml": 42291,
+        "ca_gov_990": 438
+      }
+    ],
+    "rejected_candidates": [
+      "CALSTART Inc. (95-4375022, Pasadena): excluded due to existing name overlap in src/data/audit-dataset.json.",
+      "San Diego Biomedical Research Institute (46-3481092, San Diego): excluded due to existing name overlap in src/data/audit-dataset.json.",
+      "Kaiser Foundation Health Plan Inc. (94-1340523, Oakland): excluded as major national health system external billing fraud ($11.8M billing fraud with $13.3M restitution awarded) outside unreported local-nonprofit focus.",
+      "Armenian Cultural Foundation (93-0660517, Glendale): excluded because Part VI Line 5 was checked true with no Schedule O explanation narrative."
+    ],
+    "summary": "Programmatic bulk mining of 485,782 XML filings across 10 untapped 2024/2025 IRS TEOS archives surfaced 6 provable, 100% raw-XML-verified, previously unreported California government-funded nonprofit discoveries (all verified zero_prior_press_coverage=true and 0 EIN/name overlap with audit-dataset.json and Waves 16-21): (1) Congregational Homes Inc.'s sworn Part VI Line 5 disclosure of a $498,465 external cyber incident loss ($250,000 insurance recovery; $248,465 net loss) during a -$6.02M deficit; (2) Bradshaw Christian School's $2,331,180 annual facility rent (14.7% of revenue) to board-insider-linked BBC Enterprises LLC under a 1/7 independent board with family members as CFO and Principal; (3) ASSE International Inc.'s $2,168,250 (21.0% of revenue) paid to three board/officer-spouse-linked foreign recruitment entities during a -$3.11M deficit ($3.10M GovGrants; $33.12M State Dept awards); (4) Serve the People Inc.'s $1,492,018 annual facility rent (10.5% of revenue) to founder/Director Dr. Dimitri Sirakoff ($5.00M GovGrants; $14.36M HHS awards) alongside FY2024-FY2025 Single Audit internal-control findings; (5) Common Purpose Inc.'s $414,952 EOY balance ($460,560 original) on two loans FROM the 93.7%-government-funded clinic to family-insider Treasurer Joe Festersen (156.5% of net assets) with no COI policy; and (6) Electric Lodge's $238,846 EOY balance ($107,741 original) on an unwritten AND unapproved loan FROM the deeply insolvent (-$806,515 net assets) arts nonprofit to VP Joel Shapiro with no COI policy.",
+    "non_additive_policy": "Strictly non-additive: never sums unlike measures across filings or categories. Each headline_metric_usd represents a single-filing primary-record figure directly verified from raw IRS Form 990 XML."
+  },
+  "discoveries": [
+    {
+      "id": "w22-irs-01",
+      "category": "primary_material_diversion",
+      "ein": "95-2047121",
+      "org_name": "Congregational Homes Inc. (dba Mt. San Antonio Gardens)",
+      "city": "Pomona",
+      "state": "CA",
+      "domain": "Senior Living & Healthcare",
+      "taxonomy_id": "governance_and_control_failure",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-10-01",
+      "tax_period_end": "2024-09-30",
+      "return_ts": "2025-08-13T14:50:40-05:00",
+      "irs_provenance": {
+        "object_id": "202522259349302552",
+        "xml_filename": "202522259349302552_public.xml",
+        "zip_filename": "2025_TEOS_XML_08A.zip",
+        "zip_member": "202522259349302552_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_08A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/952047121"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 103779,
+        "CYTotalRevenueAmt": 33240288,
+        "CYTotalExpensesAmt": 39261196,
+        "OperatingSurplusOrDeficitAmt": -6020908,
+        "NetAssetsOrFundBalancesEOYAmt": 36661067,
+        "MaterialDiversionOrMisuseInd": "1",
+        "VotingMembersGoverningBodyCnt": 28,
+        "VotingMembersIndependentCnt": 27,
+        "ConflictOfInterestPolicyInd": "1"
+      },
+      "headline_metric_usd": 498465,
+      "headline_metric_basis": "Sworn TY 2023 (FYE 2024-09-30) Form 990 Part VI Line 5 (MaterialDiversionOrMisuseInd=true) and verbatim Schedule O disclosure of a $498,465 gross loss from an early-2024 external cyber incident ($250,000 recovered via insurance; $248,465 net unreimbursed loss) during a -$6,020,908 operating deficit year ($33,240,288 revenue vs. $39,261,196 expenses; $103,779 GovernmentGrantsAmt). Explicitly distinguished as external cyber incident victimhood promptly reported to police, FBI, and insurer\u2014not internal embezzlement.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 5",
+          "text": "IN EARLY 2024, THE ORGANIZATION WAS SUBJECT TO A CYBER INCIDENT AND AS A RESULT INCURRED A LOSS OF $498,465. THE ORGANIZATION PROMPTLY FILED A REPORT WITH THE POLICE AND FBI, AND THEIR INSURANCE COMPANY. THROUGH INSURANCE THEY WERE ABLE TO RECOVER $250,000 VIA INSURANCE PROCEEDS AND THE REMAINING UNREMIBURSED LOSS WAS $248,465. THE ORGANIZATION TOOK SEVERAL STEPS TO PREVENT FUTURE INCIDENTS INCLUDING SECURITY EVALUATION/TESTING FOR ALL NEW TECHNOLOGY AND SYSTEMS BEFORE USE IS ROLLED OUT, MULTIFACTOR AUTHENTICATION, AND ADOPTION OF NEW SOFTWARE AND PROCEDURES TO PROTECT SENSITIVE INFORMATION."
+        }
+      ],
+      "oag_and_irs_status": {
+        "irs_auto_revocation": "Not revoked (active 501(c)(3), ruling date 1964-03-01, deductibility code 1)",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "tax_prd": 202409,
+            "total_revenue": 33240288,
+            "total_expenses": 39261196,
+            "net_assets_eoy": 36661067,
+            "total_assets_eoy": 165233178
+          },
+          {
+            "tax_yr": 2023,
+            "tax_prd": 202309,
+            "total_revenue": 36480183,
+            "total_expenses": 37333380,
+            "net_assets_eoy": 36324728,
+            "total_assets_eoy": 163216964
+          },
+          {
+            "tax_yr": 2022,
+            "tax_prd": 202209,
+            "total_revenue": 30202381,
+            "total_expenses": 32145551,
+            "net_assets_eoy": 35448299,
+            "total_assets_eoy": 158268055
+          },
+          {
+            "tax_yr": 2021,
+            "tax_prd": 202109,
+            "total_revenue": 32927075,
+            "total_expenses": 32428160,
+            "net_assets_eoy": 45465782,
+            "total_assets_eoy": 121991966
+          },
+          {
+            "tax_yr": 2020,
+            "tax_prd": 202009,
+            "total_revenue": 31162085,
+            "total_expenses": 31736106,
+            "net_assets_eoy": 42186471,
+            "total_assets_eoy": 121754742
+          },
+          {
+            "tax_yr": 2019,
+            "tax_prd": 201909,
+            "total_revenue": 30211476,
+            "total_expenses": 30113557,
+            "net_assets_eoy": 40749568,
+            "total_assets_eoy": 118054112
+          }
+        ],
+        "subsequent_trajectory": "Operating deficit narrowed from -$6.02M in FYE 2024-09-30 to -$400K in FYE 2025-09-30 ($41.7M rev vs. $42.1M exp per ProPublica summary); net assets remained strong (~$36.7M-$39M)."
+      },
+      "usaspending_verification": {
+        "total_matched_awards_usd": 0,
+        "award_count": 0,
+        "note": "No direct federal grants on USAspending.gov; $103,779 GovernmentGrantsAmt on Form 990 reflects state/local or pass-through public grants.",
+        "api_url": "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "audit_dataset_overlap": false,
+        "search_summary": "Google search for '\"Congregational Homes\" Pomona \"cyber\" OR \"498,465\" OR \"diversion\"' returned zero investigative news articles; only ProPublica 990 profiles and a single generic senior-living review site bullet mentioning a recent cyberattack."
+      },
+      "defamation_safety_note": "Quotes Congregational Homes Inc.'s own sworn Form 990 Part VI Line 5 and Schedule O verbatim. Explicitly distinguishes external cyber incident victimhood (with prompt police/FBI reporting, $250,000 insurance recovery, and documented cybersecurity remediation including MFA) from internal embezzlement or misconduct."
+    },
+    {
+      "id": "w22-irs-02",
+      "category": "related_party_self_dealing",
+      "ein": "68-0238987",
+      "org_name": "Bradshaw Christian School",
+      "city": "Sacramento",
+      "state": "CA",
+      "domain": "Education & Private Schools",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-07-01",
+      "tax_period_end": "2024-06-30",
+      "return_ts": "2025-02-25T17:50:18-05:00",
+      "irs_provenance": {
+        "object_id": "202530569349301133",
+        "xml_filename": "202530569349301133_public.xml",
+        "zip_filename": "2025_TEOS_XML_03A.zip",
+        "zip_member": "202530569349301133_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_03A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/680238987"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 730300,
+        "CYTotalRevenueAmt": 15808435,
+        "CYTotalExpensesAmt": 14228919,
+        "OperatingSurplusOrDeficitAmt": 1579516,
+        "NetAssetsOrFundBalancesEOYAmt": 7453098,
+        "VotingMembersGoverningBodyCnt": 7,
+        "VotingMembersIndependentCnt": 1,
+        "ConflictOfInterestPolicyInd": "true",
+        "FamilyOrBusinessRlnInd": "true",
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "name": "BBC ENTERPRISES LLC",
+            "relationship": "RELATED PARTY (Board VP Brett Mowery & Board Member Carl Eastvold)",
+            "amount_usd": 2331180,
+            "description": "RENTAL EXPENSE"
+          },
+          {
+            "name": "KRISTEN HAGE",
+            "relationship": "RELATED FAMILY (Principal; daughter of Board Member Carl Eastvold)",
+            "amount_usd": 74146,
+            "description": "COMPENSATION"
+          },
+          {
+            "name": "KRISTY MOWERY",
+            "relationship": "RELATED FAMILY (CFO; spouse of Board VP Brett Mowery)",
+            "amount_usd": 69200,
+            "description": "COMPENSATION"
+          }
+        ]
+      },
+      "headline_metric_usd": 2331180,
+      "headline_metric_basis": "Sworn TY 2023 (FYE 2024-06-30) Form 990 Schedule L Part IV disclosure of $2,331,180 in annual facility rental expense (14.7% of $15,808,435 total revenue; 3.19x its $730,300 GovernmentGrantsAmt) paid to related party BBC ENTERPRISES LLC, which Schedule O Part VI Line 2 links to Board VP Brett Mowery ($85,089 comp) and Board Member Carl Eastvold ($75,737 comp). Simultaneously, only 1 of 7 voting board members is independent (VotingMembersIndependentCnt=1 / VotingMembersGoverningBodyCnt=7), Mowery's spouse Kristy Mowery serves as CFO ($69,200), Eastvold's daughter Kristen Hage serves as Principal ($74,146), and Maureen Eastvold serves as Board Treasurer ($32,288).",
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PAGE 6, PART VI, LINE 2",
+          "text": "BBC ENTERPRISES CARL EASTVOLD PRESIDENT BOARD MEMBER LEASE OF FACILITY TO ENTITY BBC ENTERPRISES BRETT MOWERY MEMBER BOARD MEMBER LEASE OF FACILITY TO ENTITY KRISTY MOWERY BRETT MOWERY CFO BOARD MEMBER SPOUSE OF BRETT MOWERY KRISTEN HAGE CARL EASTVOLD PRINCIPAL BOARD MEMBER DAUGHTER OF CARL EASTVOLD BUTCH HAGE CARL EASTVOLD DIRECTOR BOARD MEMBER SON IN LAW OF CARL EASTVOLD LEAH SARMIENTO BRETT MOWERY MANAGER BOARD MEMBER DAUGHTER OF BRETT MOWERY HENRY SARMIENTO BRETT MOWERY PRINCIPAL BOARD MEMBER SON IN LAW OF BRETT MOWERY"
+        },
+        {
+          "ref": "FORM 990, PAGE 6, PART VI, LINE 12C",
+          "text": "EMPLOYEES AND BOARD MEMBERS ARE ENCOURAGED TO REPORT ANY ACTIVITY THAT MAY POSE A CONFLICT OF INTEREST. OUR HANDBOOK SPELLS OUT CLEARLY THE TYPES OF ACTIVITIES WHICH WOULD CAUSE A POTENTIAL CONFLICT OF INTEREST. ANY OBSERVED CONFLICTS SHOULD BE REPORTED TO ONES SUPERVISOR AS SOON AS POSSIBLE FOR REVIEW AND INVESTIGATION."
+        }
+      ],
+      "oag_and_irs_status": {
+        "irs_auto_revocation": "Not revoked (active 501(c)(3) school, ruling date 1992-05-01, deductibility code 1)",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2025,
+            "tax_prd": 202506,
+            "total_revenue": 15595341,
+            "total_expenses": 14583770,
+            "net_assets_eoy": 8464169,
+            "total_assets_eoy": 36080970
+          },
+          {
+            "tax_yr": 2024,
+            "tax_prd": 202406,
+            "total_revenue": 15808435,
+            "total_expenses": 14228919,
+            "net_assets_eoy": 7453098,
+            "total_assets_eoy": 35570214
+          },
+          {
+            "tax_yr": 2023,
+            "tax_prd": 202306,
+            "total_revenue": 13562621,
+            "total_expenses": 13183550,
+            "net_assets_eoy": 5873582,
+            "total_assets_eoy": 35333752
+          },
+          {
+            "tax_yr": 2022,
+            "tax_prd": 202206,
+            "total_revenue": 13940017,
+            "total_expenses": 11701480,
+            "net_assets_eoy": 5494511,
+            "total_assets_eoy": 7998503
+          },
+          {
+            "tax_yr": 2021,
+            "tax_prd": 202106,
+            "total_revenue": 11170142,
+            "total_expenses": 10931598,
+            "net_assets_eoy": 3255975,
+            "total_assets_eoy": 6874144
+          },
+          {
+            "tax_yr": 2020,
+            "tax_prd": 202006,
+            "total_revenue": 11097731,
+            "total_expenses": 10958897,
+            "net_assets_eoy": 3017431,
+            "total_assets_eoy": 6410983
+          }
+        ],
+        "subsequent_trajectory": "Continued operating surpluses in FYE 2025-06-30 ($15.60M rev, $14.58M exp, $8.46M net assets; $36.08M total assets reflecting capitalized right-of-use lease assets from FY2023 onward)."
+      },
+      "usaspending_verification": {
+        "total_matched_awards_usd": 0,
+        "award_count": 0,
+        "note": "No direct federal grants on USAspending.gov; $730,300 GovernmentGrantsAmt reflects state/federal pass-through education/child-nutrition or COVID relief grants.",
+        "api_url": "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "audit_dataset_overlap": false,
+        "search_summary": "Google search for '\"Bradshaw Christian School\" \"BBC Enterprises\" OR \"rent\" OR \"conflict of interest\"' returned zero news or investigative reports; only ProPublica 990 profiles and the school's own 2017/2018 annual reports."
+      },
+      "defamation_safety_note": "Reports strictly factual figures and family/business relationships disclosed by Bradshaw Christian School on its own sworn Form 990 Part VI, Part VII, Schedule L Part IV, and Schedule O. Notes the school reports an active conflict-of-interest policy and positive net assets; flags structural board-independence concentration (1/7 independent) alongside multi-million-dollar insider facility lease."
+    },
+    {
+      "id": "w22-irs-03",
+      "category": "related_party_self_dealing",
+      "ein": "95-3034133",
+      "org_name": "ASSE International Inc.",
+      "city": "Laguna Beach",
+      "state": "CA",
+      "domain": "International Education & Exchange",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-09-01",
+      "tax_period_end": "2024-08-31",
+      "return_ts": "2025-06-04T15:32:52-04:00",
+      "irs_provenance": {
+        "object_id": "202531559349301503",
+        "xml_filename": "202531559349301503_public.xml",
+        "zip_filename": "2025_TEOS_XML_06A.zip",
+        "zip_member": "202531559349301503_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_06A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/953034133"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 3096210,
+        "CYTotalRevenueAmt": 10323050,
+        "CYTotalExpensesAmt": 13433500,
+        "OperatingSurplusOrDeficitAmt": -3110450,
+        "NetAssetsOrFundBalancesEOYAmt": 4800240,
+        "VotingMembersGoverningBodyCnt": 5,
+        "VotingMembersIndependentCnt": 4,
+        "ConflictOfInterestPolicyInd": "true",
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "name": "PROGRAMMES INTERNATIONAUX D'ECHANGE (PIE)",
+            "relationship": "PIE director is spouse of Vice Chair Susan Nowakowski Bachelot",
+            "amount_usd": 1226840,
+            "description": "RECRUITS STUDENTS FOR ASSE HIGH SCHOOL PROGRAMS"
+          },
+          {
+            "name": "MONDO INSIEME",
+            "relationship": "Mondo Insieme director is spouse of Executive VP Bodil Dencker",
+            "amount_usd": 825460,
+            "description": "RECRUITS STUDENTS FOR ASSE HIGH SCHOOL PROGRAMS"
+          },
+          {
+            "name": "CAMPUS CAREERS INTERNATIONAL INC",
+            "relationship": "Owner is Board Chair Philippe Kohn",
+            "amount_usd": 115950,
+            "description": "RECRUITS STUDENTS FOR ASSE HIGH SCHOOL PROGRAM"
+          }
+        ]
+      },
+      "headline_metric_usd": 2168250,
+      "headline_metric_basis": "Sworn TY 2023 (FYE 2024-08-31) Form 990 Schedule L Part IV sum of $2,168,250 (21.0% of $10,323,050 total revenue) paid to three foreign/international student-recruitment entities owned or directed by board leaders and officer spouses ($1,226,840 to Programmes Internationaux d'Echange [Vice Chair Susan Bachelot's spouse]; $825,460 to Mondo Insieme [Executive VP Bodil Dencker's spouse]; $115,950 to Campus Careers International Inc. [Board Chair Philippe Kohn]) during a -$3,110,450 operating deficit year that cut net assets 43.8% from $8,544,550 (TY2022) to $4,800,240 (TY2024), while receiving $3,096,210 in GovernmentGrantsAmt ($33.12M in U.S. Dept. of State grants on USAspending).",
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PAGE 6, PART VI, LINE 12C",
+          "text": "OFFICERS AND DIRECTORS DISCLOSE CONFLICTS OF INTEREST AT THE ANNUAL BOARD OF DIRECTORS MEETING. ONGOING CONFLICTS OF INTEREST ARE APPROVED BY THE BOARD OF DIRECTORS AT THE START OF EACH FISCAL YEAR."
+        }
+      ],
+      "oag_and_irs_status": {
+        "irs_auto_revocation": "Not revoked (active 501(c)(3), ruling date 1976-04-01, deductibility code 1)",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "tax_prd": 202408,
+            "total_revenue": 10323050,
+            "total_expenses": 13433500,
+            "net_assets_eoy": 4800240,
+            "total_assets_eoy": 8467460
+          },
+          {
+            "tax_yr": 2022,
+            "tax_prd": 202208,
+            "total_revenue": 17448840,
+            "total_expenses": 17006500,
+            "net_assets_eoy": 8544550,
+            "total_assets_eoy": 15433750
+          },
+          {
+            "tax_yr": 2021,
+            "tax_prd": 202108,
+            "total_revenue": 11394150,
+            "total_expenses": 9536510,
+            "net_assets_eoy": 8102210,
+            "total_assets_eoy": 13307680
+          },
+          {
+            "tax_yr": 2020,
+            "tax_prd": 202008,
+            "total_revenue": 8045330,
+            "total_expenses": 9007350,
+            "net_assets_eoy": 6244570,
+            "total_assets_eoy": 9084160
+          },
+          {
+            "tax_yr": 2019,
+            "tax_prd": 201908,
+            "total_revenue": 15303190,
+            "total_expenses": 14753480,
+            "net_assets_eoy": 7206590,
+            "total_assets_eoy": 12489700
+          },
+          {
+            "tax_yr": 2018,
+            "tax_prd": 201808,
+            "total_revenue": 15371940,
+            "total_expenses": 15134700,
+            "net_assets_eoy": 6656880,
+            "total_assets_eoy": 11936030
+          }
+        ],
+        "subsequent_trajectory": "Financial erosion continued in FYE 2025-08-31 per ProPublica summary: revenue dropped further to $7.98M against $8.70M in expenses (-$720K deficit), with total assets declining from $15.43M (TY2022) to $8.47M (TY2024) to $6.19M (TY2025)."
+      },
+      "usaspending_verification": {
+        "total_matched_awards_usd": 41567947.33,
+        "award_count": 20,
+        "top_awards": [
+          {
+            "award_id": "SECAGD22CA0038",
+            "recipient_name": "ASSE INTERNATIONAL, INC",
+            "amount_usd": 7275000.0,
+            "agency": "Department of State",
+            "type": "grant",
+            "start_date": "2022-07-21",
+            "end_date": "2025-09-30"
+          },
+          {
+            "award_id": "SECAGD19CA0067",
+            "recipient_name": "ASSE INTERNATIONAL, INC",
+            "amount_usd": 6021531.81,
+            "agency": "Department of State",
+            "type": "grant",
+            "start_date": "2019-05-20",
+            "end_date": "2022-08-31"
+          },
+          {
+            "award_id": "SECAGD25CA0029",
+            "recipient_name": "ASSE INTERNATIONAL, INC",
+            "amount_usd": 4638791.0,
+            "agency": "Department of State",
+            "type": "grant",
+            "start_date": "2025-06-23",
+            "end_date": "2027-09-30"
+          },
+          {
+            "award_id": "SECAGD13CA0076",
+            "recipient_name": "ASSE INTERNATIONAL, INC",
+            "amount_usd": 4059798.0,
+            "agency": "Department of State",
+            "type": "grant",
+            "start_date": "2013-04-17",
+            "end_date": "2016-08-31"
+          },
+          {
+            "award_id": "SECAGD13CA076",
+            "recipient_name": "ASSE INTERNATIONAL, INC",
+            "amount_usd": 2009485.0,
+            "agency": "Department of State",
+            "type": "grant",
+            "start_date": "2013-04-17",
+            "end_date": "2015-02-01"
+          }
+        ],
+        "api_url": "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "audit_dataset_overlap": false,
+        "search_summary": "Google search for '\"ASSE International\" \"Programmes Internationaux\" OR \"Mondo Insieme\" OR \"deficit\" OR \"audit\"' returned zero investigative press; only ASSE's website, Trustpilot reviews, and ProPublica 990 records."
+      },
+      "defamation_safety_note": "Cites ASSE International Inc.'s own sworn Schedule L Part IV and Schedule O disclosures verbatim. Notes that ASSE reports annual conflict-of-interest disclosure and board approval of ongoing conflicts at the start of each fiscal year, while documenting the scale of insider-linked recruitment payments ($2.17M; 21% of revenue) amid steep multi-year deficits."
+    },
+    {
+      "id": "w22-irs-04",
+      "category": "related_party_self_dealing",
+      "ein": "27-0421556",
+      "org_name": "Serve the People Inc.",
+      "city": "Santa Ana",
+      "state": "CA",
+      "domain": "Community Health Clinics (FQHC)",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-07-01",
+      "tax_period_end": "2024-06-30",
+      "return_ts": "2025-04-02T12:43:11-04:00",
+      "irs_provenance": {
+        "object_id": "202520929349301407",
+        "xml_filename": "202520929349301407_public.xml",
+        "zip_filename": "2025_TEOS_XML_04A.zip",
+        "zip_member": "202520929349301407_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_04A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/270421556"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 5003733,
+        "CYTotalRevenueAmt": 14236880,
+        "CYTotalExpensesAmt": 13274344,
+        "OperatingSurplusOrDeficitAmt": 962536,
+        "NetAssetsOrFundBalancesEOYAmt": 8932433,
+        "VotingMembersGoverningBodyCnt": 11,
+        "VotingMembersIndependentCnt": 11,
+        "ConflictOfInterestPolicyInd": "true",
+        "ScheduleL_PartIV_Transactions": [
+          {
+            "name": "DIMITRI SIRAKOFF",
+            "relationship": "DIRECTOR (Founder, Dr. Dimitri Sirakoff, DO)",
+            "amount_usd": 1492018,
+            "description": "RENTAL FACILITIES"
+          }
+        ]
+      },
+      "headline_metric_usd": 1492018,
+      "headline_metric_basis": "Sworn TY 2023 (FYE 2024-06-30) Form 990 Schedule L Part IV disclosure of $1,492,018 in annual facility rent (10.5% of $14,236,880 total revenue; 29.8% of its $5,003,733 GovernmentGrantsAmt) paid to founder and Director Dr. Dimitri Sirakoff at a federally funded Santa Ana community health center ($14.36M in HHS/HRSA federal awards on USAspending). Federal Audit Clearinghouse Single Audits for FY2024 ($4.6M federal spent) and FY2025 ($3.7M spent) subsequently flagged internal financial control deficiencies, while FY2025 flipped to a -$500K operating deficit.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "Conflict of interest policy compliance Part VI line 12c",
+          "text": "THE CONFLICT OF INTEREST POLICY IS SIGNED BY ALL BOARDMEMBERS AND AVAILABLE UPON REQUEST."
+        }
+      ],
+      "oag_and_irs_status": {
+        "irs_auto_revocation": "Not revoked (active 501(c)(3), ruling date 2009-09-01, deductibility code 1)",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "tax_prd": 202406,
+            "total_revenue": 14236880,
+            "total_expenses": 13274344,
+            "net_assets_eoy": 8932433,
+            "total_assets_eoy": 18322275
+          },
+          {
+            "tax_yr": 2023,
+            "tax_prd": 202306,
+            "total_revenue": 12456370,
+            "total_expenses": 10987806,
+            "net_assets_eoy": 7365075,
+            "total_assets_eoy": 12053936
+          },
+          {
+            "tax_yr": 2022,
+            "tax_prd": 202206,
+            "total_revenue": 10526252,
+            "total_expenses": 10298147,
+            "net_assets_eoy": 5937224,
+            "total_assets_eoy": 12775599
+          },
+          {
+            "tax_yr": 2021,
+            "tax_prd": 202106,
+            "total_revenue": 11465687,
+            "total_expenses": 8911573,
+            "net_assets_eoy": 5709119,
+            "total_assets_eoy": 14119324
+          },
+          {
+            "tax_yr": 2020,
+            "tax_prd": 202006,
+            "total_revenue": 9210977,
+            "total_expenses": 8738651,
+            "net_assets_eoy": 3155005,
+            "total_assets_eoy": 6068035
+          },
+          {
+            "tax_yr": 2019,
+            "tax_prd": 201906,
+            "total_revenue": 9162910,
+            "total_expenses": 9062117,
+            "net_assets_eoy": 2682679,
+            "total_assets_eoy": 3755857
+          }
+        ],
+        "subsequent_trajectory": "Per ProPublica/FAC summary, FYE 2025-06-30 revenue rose to $16.5M against $17.0M in expenses (-$500K deficit), with liabilities reaching 64% of assets and both FY2024 and FY2025 Single Audits identifying internal financial control deficiencies."
+      },
+      "usaspending_verification": {
+        "total_matched_awards_usd": 14355417.0,
+        "award_count": 9,
+        "top_awards": [
+          {
+            "award_id": "H80CS26627",
+            "recipient_name": "SERVE THE PEOPLE, INC",
+            "amount_usd": 8317797.0,
+            "agency": "Department of Health and Human Services",
+            "type": "grant",
+            "start_date": "2013-11-01",
+            "end_date": "2019-01-31"
+          },
+          {
+            "award_id": "H8F41676",
+            "recipient_name": "SERVE THE PEOPLE, INC",
+            "amount_usd": 3662250.0,
+            "agency": "Department of Health and Human Services",
+            "type": "grant",
+            "start_date": "2021-04-01",
+            "end_date": "2024-03-31"
+          },
+          {
+            "award_id": "C8DCS29796",
+            "recipient_name": "SERVE THE PEOPLE, INC",
+            "amount_usd": 1000000.0,
+            "agency": "Department of Health and Human Services",
+            "type": "grant",
+            "start_date": "2016-05-01",
+            "end_date": "2019-04-30"
+          },
+          {
+            "award_id": "H8D35774",
+            "recipient_name": "SERVE THE PEOPLE, INC",
+            "amount_usd": 824930.0,
+            "agency": "Department of Health and Human Services",
+            "type": "grant",
+            "start_date": "2020-04-01",
+            "end_date": "2021-06-30"
+          },
+          {
+            "award_id": "H8E37964",
+            "recipient_name": "SERVE THE PEOPLE, INC",
+            "amount_usd": 312529.0,
+            "agency": "Department of Health and Human Services",
+            "type": "grant",
+            "start_date": "2020-05-01",
+            "end_date": "2021-04-30"
+          }
+        ],
+        "api_url": "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "audit_dataset_overlap": false,
+        "search_summary": "Google search for '\"Serve the People\" \"Santa Ana\" \"Dimitri Sirakoff\" OR \"rent\" OR \"lease\" OR \"audit\"' returned zero news or investigative coverage; only ProPublica/Philanthropy.org 990 summaries, HRSA notices, and clinic websites."
+      },
+      "defamation_safety_note": "Reports strictly factual figures from Serve the People Inc.'s sworn TY 2023 Form 990 Schedule L Part IV, USAspending.gov HHS/HRSA grant records, and public Federal Audit Clearinghouse Single Audit summaries. Notes the clinic reports an 11/11 independent board and signed conflict-of-interest policy while documenting the $1.49M annual founder-director lease and subsequent FY2024-FY2025 Single Audit internal-control findings."
+    },
+    {
+      "id": "w22-irs-05",
+      "category": "insider_loan_anomaly",
+      "ein": "82-0851223",
+      "org_name": "Common Purpose Inc.",
+      "city": "Grass Valley",
+      "state": "CA",
+      "domain": "Behavioral Health & Substance Use Treatment",
+      "taxonomy_id": "insider_loan_anomaly",
+      "tax_yr": "2023",
+      "tax_period_begin": "2023-07-01",
+      "tax_period_end": "2024-06-30",
+      "return_ts": "2025-04-03T15:15:11-07:00",
+      "irs_provenance": {
+        "object_id": "202530939349301018",
+        "xml_filename": "202530939349301018_public.xml",
+        "zip_filename": "2025_TEOS_XML_04A.zip",
+        "zip_member": "202530939349301018_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_04A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/820851223"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1781451,
+        "CYTotalRevenueAmt": 1901160,
+        "CYTotalExpensesAmt": 1699697,
+        "OperatingSurplusOrDeficitAmt": 201463,
+        "NetAssetsOrFundBalancesEOYAmt": 265107,
+        "VotingMembersGoverningBodyCnt": 5,
+        "VotingMembersIndependentCnt": 5,
+        "ConflictOfInterestPolicyInd": "false",
+        "WhistleblowerPolicyInd": "false",
+        "DocumentRetentionPolicyInd": "false",
+        "FamilyOrBusinessRlnInd": "true",
+        "ScheduleL_PartII_Loans": [
+          {
+            "person": "Joe Festersen",
+            "relationship": "treasurer",
+            "direction": "LoanFromOrganization",
+            "purpose": "Acquisition",
+            "original_principal_usd": 420951,
+            "balance_due_usd": 408376,
+            "written_agreement": true,
+            "board_approved": true,
+            "in_default": false
+          },
+          {
+            "person": "Joe Festersen",
+            "relationship": "treasurer",
+            "direction": "LoanFromOrganization",
+            "purpose": "Cash flow",
+            "original_principal_usd": 39609,
+            "balance_due_usd": 6576,
+            "written_agreement": true,
+            "board_approved": true,
+            "in_default": false
+          }
+        ],
+        "TotalScheduleLBalanceDueAmt": 414952
+      },
+      "headline_metric_usd": 414952,
+      "headline_metric_basis": "Sworn TY 2023 (FYE 2024-06-30) Form 990 Schedule L Part II total balance due of $414,952 ($460,560 combined original principal: $420,951 'Acquisition' loan [$408,376 EOY balance] + $39,609 'Cash flow' loan [$6,576 EOY balance]) lent FROM the organization to Treasurer Joe Festersen \u2014 equal to 156.5% of the charity's entire $265,107 net assets. The organization is 93.7% government-funded ($1,781,451 GovernmentGrantsAmt out of $1,901,160 revenue for DHCS substance-use-disorder treatment), has NO conflict-of-interest policy (ConflictOfInterestPolicyInd=false), NO whistleblower policy, and NO document-retention policy, and discloses in Schedule O Part VI Line 2 that Officers Joe and Karen Festersen are married and Executive Director Gwen Festersen ($76,105 comp) is their daughter.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Section A, Line 2",
+          "text": "Officers Joe Festersen and Karen Festersen are married. Executive Director Gwen Festersen, is their daughter."
+        }
+      ],
+      "oag_and_irs_status": {
+        "irs_auto_revocation": "Not revoked (active 501(c)(3), ruling date 2022-02-01, deductibility code 1)",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "tax_prd": 202406,
+            "total_revenue": 1901160,
+            "total_expenses": 1699697,
+            "net_assets_eoy": 265107,
+            "total_assets_eoy": 1035844
+          },
+          {
+            "tax_yr": 2022,
+            "tax_prd": 202206,
+            "total_revenue": 188455,
+            "total_expenses": 206784,
+            "net_assets_eoy": 17669,
+            "total_assets_eoy": 55301
+          },
+          {
+            "tax_yr": 2021,
+            "tax_prd": 202106,
+            "total_revenue": 0,
+            "total_expenses": 0,
+            "net_assets_eoy": null,
+            "total_assets_eoy": 5000
+          },
+          {
+            "tax_yr": 2020,
+            "tax_prd": 202006,
+            "total_revenue": 0,
+            "total_expenses": 0,
+            "net_assets_eoy": null,
+            "total_assets_eoy": 1
+          },
+          {
+            "tax_yr": 2019,
+            "tax_prd": 201906,
+            "total_revenue": 0,
+            "total_expenses": 0,
+            "net_assets_eoy": null,
+            "total_assets_eoy": 1
+          },
+          {
+            "tax_yr": 2017,
+            "tax_prd": 201706,
+            "total_revenue": 0,
+            "total_expenses": 0,
+            "net_assets_eoy": null,
+            "total_assets_eoy": 1
+          }
+        ],
+        "subsequent_trajectory": "Revenue surged 10x from $188,455 in TY2022 (FYE 2022-06-30) to $1,901,160 in TY2023 (FYE 2024-06-30) driven by $1.78M in DHCS/county substance-use grants; ProPublica notes a June 2025 filing also carries Schedule L disclosures."
+      },
+      "usaspending_verification": {
+        "total_matched_awards_usd": 0,
+        "award_count": 0,
+        "note": "No direct federal grants on USAspending.gov (the $24,800 match for 'Common Purpose Asia-Pacific Limited' is an unrelated foreign entity); $1,781,451 GovernmentGrantsAmt reflects California DHCS / Nevada County Medi-Cal Drug Medi-Cal Organized Delivery System (DMC-ODS) public funding.",
+        "api_url": "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "audit_dataset_overlap": false,
+        "search_summary": "Google search for '\"Common Purpose\" \"Grass Valley\" \"Joe Festersen\" OR \"loan\" OR \"audit\"' returned zero news or investigative reports; only ProPublica, CitizenAudit, and Philanthropy.org 990 profiles."
+      },
+      "defamation_safety_note": "Reports strictly factual figures and verbatim family-relationship disclosures from Common Purpose Inc.'s sworn TY 2023 Form 990 Schedule L Part II, Part VI, Part VII, and Schedule O. Notes the loans are reported as written, board-approved, and not in default, while highlighting the severe governance gap of lending 156.5% of net assets to a family-insider treasurer at a 93.7%-government-funded clinic with no conflict-of-interest policy."
+    },
+    {
+      "id": "w22-irs-06",
+      "category": "insider_loan_anomaly",
+      "ein": "57-1151955",
+      "org_name": "Electric Lodge",
+      "city": "Venice",
+      "state": "CA",
+      "domain": "Arts, Culture & Community Space",
+      "taxonomy_id": "insider_loan_anomaly",
+      "tax_yr": "2024",
+      "tax_period_begin": "2024-01-01",
+      "tax_period_end": "2024-12-31",
+      "return_ts": "2025-11-06T08:06:24-08:00",
+      "irs_provenance": {
+        "object_id": "202503109349301725",
+        "xml_filename": "202503109349301725_public.xml",
+        "zip_filename": "2025_TEOS_XML_11A.zip",
+        "zip_member": "202503109349301725_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/571151955"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 29350,
+        "CYTotalRevenueAmt": 254353,
+        "CYTotalExpensesAmt": 387885,
+        "OperatingSurplusOrDeficitAmt": -133532,
+        "NetAssetsOrFundBalancesEOYAmt": -806515,
+        "VotingMembersGoverningBodyCnt": 6,
+        "VotingMembersIndependentCnt": 6,
+        "ConflictOfInterestPolicyInd": "false",
+        "WhistleblowerPolicyInd": "false",
+        "DocumentRetentionPolicyInd": "false",
+        "ScheduleL_PartII_Loans": [
+          {
+            "person": "JOEL SHAPIRO",
+            "relationship": "VICE PRESIDENT",
+            "direction": "LoanFromOrganization",
+            "purpose": "SHORT TERM LOAN",
+            "original_principal_usd": 107741,
+            "balance_due_usd": 238846,
+            "written_agreement": false,
+            "board_approved": false,
+            "in_default": false
+          }
+        ],
+        "TotalScheduleLBalanceDueAmt": 238846
+      },
+      "headline_metric_usd": 238846,
+      "headline_metric_basis": "Sworn TY 2024 (FYE 2024-12-31) Form 990 Schedule L Part II disclosure of a $238,846 year-end balance due (more than double the $107,741 original principal) on a 'SHORT TERM LOAN' lent FROM the organization to Vice President Joel Shapiro with NO written agreement (WrittenAgreementInd=false) and NO board or committee approval (BoardOrCommitteeApprovalInd=false), at a government-grant-funded Venice arts nonprofit ($29,350 GovernmentGrantsAmt; 11.5% of $254,353 revenue) with NO conflict-of-interest policy, NO whistleblower policy, NO document-retention policy, and deeply insolvent -$806,515 negative net assets following multi-year operating deficits.",
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Section B, Line 11b",
+          "text": "No review was or will be conducted."
+        },
+        {
+          "ref": "Form 990, Part VI, Section C, Line 19",
+          "text": "THE FINANCIAL STATEMENTS AND TAX RETURNS ARE AVAILABLE UPON REQUEST AND THE TAXRETURN IS AVAILABLE ON THE GUIDESTAR WEBSITE."
+        }
+      ],
+      "oag_and_irs_status": {
+        "irs_auto_revocation": "Not revoked (active 501(c)(3), ruling date 2004-01-01, deductibility code 1)",
+        "propublica_recent_filings": [
+          {
+            "tax_yr": 2024,
+            "tax_prd": 202412,
+            "total_revenue": 254353,
+            "total_expenses": 387885,
+            "net_assets_eoy": -806515,
+            "total_assets_eoy": 62685
+          },
+          {
+            "tax_yr": 2023,
+            "tax_prd": 202312,
+            "total_revenue": 210195,
+            "total_expenses": 368037,
+            "net_assets_eoy": -672983,
+            "total_assets_eoy": 74156
+          },
+          {
+            "tax_yr": 2022,
+            "tax_prd": 202212,
+            "total_revenue": 243037,
+            "total_expenses": 310035,
+            "net_assets_eoy": -522405,
+            "total_assets_eoy": 69300
+          },
+          {
+            "tax_yr": 2021,
+            "tax_prd": 202112,
+            "total_revenue": 171630,
+            "total_expenses": 226064,
+            "net_assets_eoy": null,
+            "total_assets_eoy": 83630
+          },
+          {
+            "tax_yr": 2020,
+            "tax_prd": 202012,
+            "total_revenue": 160615,
+            "total_expenses": 287538,
+            "net_assets_eoy": null,
+            "total_assets_eoy": 45873
+          },
+          {
+            "tax_yr": 2019,
+            "tax_prd": 201912,
+            "total_revenue": 416372,
+            "total_expenses": 493258,
+            "net_assets_eoy": -271549,
+            "total_assets_eoy": 52871
+          }
+        ],
+        "subsequent_trajectory": "Chronic multi-year insolvency deepening every year on ProPublica: net assets deteriorated from -$271,549 (TY2019) to -$522,405 (TY2022) to -$672,983 (TY2023) to -$806,515 (TY2024) on persistent annual deficits (-$133,532 in TY2024), while total assets fell to $62,685."
+      },
+      "usaspending_verification": {
+        "total_matched_awards_usd": 0,
+        "award_count": 0,
+        "note": "No direct federal awards on USAspending.gov; $29,350 GovernmentGrantsAmt reflects California/Los Angeles municipal or county arts grants.",
+        "api_url": "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+      },
+      "novelty_verification": {
+        "zero_prior_press_coverage": true,
+        "audit_dataset_overlap": false,
+        "search_summary": "Google search for '\"Electric Lodge\" Venice \"Joel Shapiro\" loan OR audit OR fraud' returned zero results."
+      },
+      "defamation_safety_note": "Reports strictly factual figures and checkboxes from Electric Lodge's own sworn TY 2024 Form 990 Schedule L Part II (LoanFromOrganizationInd=X, WrittenAgreementInd=false, BoardOrCommitteeApprovalInd=false) and Part VI/Part I balance sheet. Notes that in some small-nonprofit filings direction checkboxes can occasionally be inverted by preparers, so exact XML tags are quoted verbatim without alleging criminal intent."
+    }
+  ]
+}

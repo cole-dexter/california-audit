@@ -1,0 +1,291 @@
+{
+  "metadata": {
+    "wave": 22,
+    "auditor": "breakthrough-skeptic-22",
+    "generated_utc": "2026-12-26T14:52:00Z",
+    "total_candidates_audited": 24,
+    "summary_counts": {
+      "CONFIRMED_UNREPORTED_BREAKTHROUGH": 2,
+      "CONFIRMED_WITH_CAVEAT": 20,
+      "REJECT": 2
+    },
+    "zero_overlap_audit": {
+      "audit_dataset_path": "/home/antigravity/cole-dexter/california-audit/src/data/audit-dataset.json",
+      "existing_cases_checked": 354,
+      "existing_entities_checked": 397,
+      "case_ein_npi_uei_overlaps": 0,
+      "cross_wave22_overlaps": 0,
+      "reusable_primary_entity_ids": [],
+      "notes": "Zero overlaps on EIN, NPI, UEI, or primary legal entity across all 354 cases, 397 entity_directory records, and all 4 Wave 22 files. Related-jurisdiction entities in audit-dataset.json (ent-montebello-usd, ent-se-la-gateway-bribery, ent-cannabis-bribery-ring, ent-del-norte-fire-safe-council, ent-crescent-city-harbor-district) are distinct legal entities and must NOT be conflated with City of Montebello, City of South Gate, Baldwin Park USD, County of Del Norte, or Del Norte Senior Center."
+    }
+  },
+  "verdicts_by_track": {
+    "wave22_cms_wound_hits": [
+      {
+        "id": "w22-cms-01",
+        "entity_name": "Nicole Castillo (PA-C, Harbor Wound Care P.C.)",
+        "identifier": "NPI 1245934967",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "CMS Part B CY2024 total ($22,612,938.04, 176 benes), visible lines ($8,638,628.10), <11-bene suppressed gap ($13,974,309.94), and CY2023 visible ($54,775.34) all verified to $0.00 variance via live CMS Data APIs. OIG LEIE=0, DOJ/FCA/press=0. CMS Revalidation confirms Harbor Wound Care P.C. (Org NPI 1427922392, Colton/Banning/Pomona).",
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical billing-concentration outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud or unlawful conduct).",
+          "Disclose CMS Revalidation affiliation with multi-provider group Harbor Wound Care P.C. (Org NPI 1427922392).",
+          "Fix minor internal text contradiction in verified_practice_affiliation_context: live NPPES confirms Sole Proprietor = YES (not NO)."
+        ]
+      },
+      {
+        "id": "w22-cms-02",
+        "entity_name": "Jamison Feramisco, MD, PhD (San Diego Dermatology Partners APC)",
+        "identifier": "NPI 1043410871",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "CMS Part B CY2024 total ($20,534,191.69, 2,736 benes), visible lines ($19,905,808.09), suppressed gap ($628,383.60), and CY2023 visible ($6,091,514.86) verified to $0.00 variance. NPPES Sole Proprietor=NO. OIG LEIE=0, DOJ/FCA/press=0.",
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud).",
+          "Disclose multi-location dermatology/wound-care practice leadership (San Diego Dermatology Partners APC, Org NPI 1396304986)."
+        ]
+      },
+      {
+        "id": "w22-cms-03",
+        "entity_name": "Khosrow Mehrany, MD (Khosrow Mehrany MD Inc.)",
+        "identifier": "NPI 1235123142",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "CMS Part B CY2024 total ($16,857,998.52, 1,001 benes), visible lines ($16,838,898.10; $16,017,922.46 Q4164 across 60 benes), suppressed gap ($19,100.42), and CY2023 visible ($7,653,641.10) verified to $0.00 variance. OIG LEIE=0, DOJ/FCA/press=0.",
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged single-code (Q4164 Helicoll) statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud).",
+          "Disclose board-certified Mohs surgeon / Khosrow Mehrany MD Inc. (Modesto & San Jose) clinical context."
+        ]
+      },
+      {
+        "id": "w22-cms-04",
+        "entity_name": "Hardeep Mundh, FNP (Mundh NP & Garretson MD Medical Corp / Feather River Health Solutions)",
+        "identifier": "NPI 1982186508",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "CMS Part B CY2024 total ($12,884,793.01, 914 benes), visible lines ($7,259,739.20), suppressed gap ($5,625,053.81), and CY2023 visible ($67,515.69) verified to $0.00 variance. OIG LEIE=0, DOJ/FCA/press=0. CMS Revalidation confirms Mundh NP & Garretson MD Medical Corp (Org NPI 1013596683).",
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud).",
+          "Disclose rural multi-clinician medical corporation affiliation (Mundh NP & Garretson MD Medical Corp., Org NPI 1013596683)."
+        ]
+      },
+      {
+        "id": "w22-cms-05",
+        "entity_name": "Jenelyn Almonte, NP-C (Goldencrest Primary Care / Precision Mobile MD Inc.)",
+        "identifier": "NPI 1194211151",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "CMS Part B CY2024 total ($12,088,521.35, 257 benes), visible lines ($8,197,756.64), suppressed gap ($3,890,764.71), and CY2023 visible ($20,959.34) verified to $0.00 variance. OIG LEIE=0, DOJ/FCA/press=0.",
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud).",
+          "Disclose practice-owner affiliations (Goldencrest Primary Care Org NPI 1437025004 & Precision Mobile MD Inc. Org NPI 1527963585)."
+        ]
+      },
+      {
+        "id": "w22-cms-06",
+        "entity_name": "David Portier, MD (Pacific Inpatient Medical Group)",
+        "identifier": "NPI 1417118639",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "CMS Part B CY2024 total ($3,869,179.81, 4,054 benes), visible lines ($3,865,212.76; $2,861,849.43 RPM), suppressed gap ($3,967.05), and CY2023 visible ($1,832,758.25) verified to $0.00 variance. OIG LEIE=0, DOJ/FCA/press=0.",
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged single-NPI RPM billing-concentration outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud).",
+          "Disclose Senior Medical Director of Post-Acute Care Services role at Pacific Inpatient Medical Group (multi-facility SNF/post-acute RPM context)."
+        ]
+      }
+    ],
+    "wave22_irs_xml_hits": [
+      {
+        "id": "w22-irs-01",
+        "entity_name": "Congregational Homes Inc. (dba Mt. San Antonio Gardens)",
+        "identifier": "EIN 95-2047121",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "ProPublica API confirms exact FYE 2024-09-30 revenue ($33,240,288) and expenses ($39,261,196), Part VI Line 5 diversion flag, and FY25 stabilization ($41.7M rev vs $42.1M exp). Zero investigative press.",
+        "mandatory_caveats": [
+          "Must explicitly frame as external cyber-incident victimhood (promptly reported to police, FBI, and insurer; $250,000 insurance recovery; $248,465 net loss; MFA remediation) \u2014 NOT internal embezzlement or insider wrongdoing."
+        ]
+      },
+      {
+        "id": "w22-irs-02",
+        "entity_name": "Bradshaw Christian School",
+        "identifier": "EIN 68-0238987",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "ProPublica API confirms exact FYE 2024-06-30 ($15,808,435 rev / $14,228,919 exp) and FYE 2025-06-30 ($15,595,341 rev / $14,583,770 exp) figures and Schedule L disclosures. Zero investigative press.",
+        "mandatory_caveats": [
+          "Disclose that Bradshaw Christian School operates with sustained surpluses ($8.46M net assets) and reports an active conflict-of-interest policy; make no allegation of above-market rent or unlawful self-dealing\u2014document strictly as sworn Schedule L ($2.33M insider facility lease) and 1/7 independent board governance concentration."
+        ]
+      },
+      {
+        "id": "w22-irs-03",
+        "entity_name": "ASSE International Inc.",
+        "identifier": "EIN 95-3034133",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "ProPublica API confirms exact FYE 2024-08-31 ($10,323,050 rev / $13,433,500 exp) and continued FY25 decline. Foreign partner offices PIE and Mondo Insieme confirmed on asse.com. Zero investigative press.",
+        "mandatory_caveats": [
+          "Disclose that ASSE reports a 4/5 independent board and annual board approval of ongoing conflicts at fiscal year start, and that overseas partner offices are standard operational recruiters for student exchange; frame strictly as disclosed related-party concentration ($2.17M; 21% of revenue) amid multi-year deficits."
+        ]
+      },
+      {
+        "id": "w22-irs-04",
+        "entity_name": "Serve the People Inc.",
+        "identifier": "EIN 27-0421556",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "ProPublica API confirms exact FYE 2024-06-30 ($14,236,880 rev / $13,274,344 exp) and founder Dr. Dimitri Sirakoff's board role. Zero investigative press.",
+        "mandatory_caveats": [
+          "Disclose that Serve the People reports an 11/11 independent board and signed COI policy; make no allegation of above-market rent or unlawful conduct\u2014frame strictly as a $1.49M annual founder-director facility lease at a federally funded FQHC alongside FY2024-FY2025 Single Audit internal-control findings."
+        ]
+      },
+      {
+        "id": "w22-irs-05",
+        "entity_name": "Common Purpose Inc.",
+        "identifier": "EIN 82-0851223",
+        "verdict": "REJECT",
+        "live_verification": "CRITICAL ACCOUNTING-INVERSION FALSE POSITIVE PROVEN IN RAW IRS XML (202530939349301018_public.xml): Form 990 Part X Line 5 (ReceivablesFromOfficersEtcGrp) = $0 and Line 7 (OthNotesLoansReceivableNetGrp) = $0, while Part X Liabilities includes MortgNotesPyblScrdInvstPropGrp = $416,468 (Total Liabilities = $770,737). This proves the $414,952 written, board-approved 'Acquisition' and 'Cash flow' loans are LIABILITIES lent BY Treasurer Joe Festersen TO the nonprofit\u2014NOT loans extracted FROM the charity. The preparer inverted the Schedule L LoanFromOrganizationInd checkbox.",
+        "mandatory_caveats": [
+          "DO NOT PUBLISH OR INTEGRATE: Proven Part X balance-sheet direction inversion."
+        ]
+      },
+      {
+        "id": "w22-irs-06",
+        "entity_name": "Electric Lodge",
+        "identifier": "EIN 57-1151955",
+        "verdict": "REJECT",
+        "live_verification": "CRITICAL ACCOUNTING-INVERSION FALSE POSITIVE PROVEN IN RAW IRS XML (202503109349301725_public.xml): Form 990 Part X Line 5 (ReceivablesFromOfficersEtcGrp) = $0 and Total Assets = $62,685, whereas Part X Line 22 (LoansFromOfficersDirectorsGrp, a LIABILITY) = $238,846 (BOYAmt $162,741 -> EOYAmt $238,846; Total Liabilities = $869,200). It is mathematically impossible for a $238,846 receivable to exist inside $62,685 of total assets. Vice President Joel Shapiro lent $238,846 TO the insolvent arts venue to keep it operating, and the preparer inverted the Schedule L checkbox.",
+        "mandatory_caveats": [
+          "DO NOT PUBLISH OR INTEGRATE: Proven Part X balance-sheet direction inversion."
+        ]
+      }
+    ],
+    "wave22_ca_portals_hits": [
+      {
+        "id": "w22-fiscal-grants-tamien-nation-irs-revoked-post-rev-105m-cash-489m-grants",
+        "entity_name": "Tamien Nation",
+        "identifier": "EIN 86-1578458",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live IRS Auto-Revocation list confirms EIN 86-1578458 (TAMIEN NATION, PO BOX 8053, SAN JOSE, CA 95155-8053) auto-revoked 2025-05-15 (posted 2025-08-12), unreinstated, absent from Dec. 2026 EO BMF, 0 Form 990s. CEC GFO-23-701r2 confirms exact same PO Box 8053 address. HOWEVER, CEC & Coastal Conservancy records prove Tamien Nation is an NAHC-listed California Native American Tribe (PRC \u00a7 21080.3.1 / AB 52) eligible for state tribal climate/cultural-fire grants as a tribe independent of 501(c)(3) status.",
+        "mandatory_caveats": [
+          "MANDATORY STATUTORY-ELIGIBILITY CAVEAT: Tamien Nation is an NAHC-listed California Native American Tribe eligible for Coastal Conservancy (PRC \u00a7 31113), CEC Tribal Research Grant Program, OPR/LCI, CNRA, and DOC tribal grants as a California Native American Tribe independent of federal 501(c)(3) status.",
+          "Do NOT claim Tamien Nation was statutorily ineligible for these tribal grants; frame strictly as a federal 501(c)(3) compliance and Form 990 public-transparency gap (incorporated as 501(c)(3) EIN 86-1578458, filed 0 Form 990s, auto-revoked May 15, 2025, unreinstated while collecting $1.05M in post-revocation state cash)."
+        ]
+      },
+      {
+        "id": "w22-ca-grants-shuvah-israel-network-caloes-csnsgp-117m-dual-irs-revoked",
+        "entity_name": "Shuvah Israel Torah Center Network (My Jewish Library Inc / Kinder Shuvah / Shuvah Israel Torah Center / Shuvah Beverlywood)",
+        "identifier": "EINs 85-3854763, 86-2328852, 46-5755882, 93-3659000",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live IRS Auto-Revocation list & Dec. 2026 CA EO BMF confirm: (1) My Jewish Library Inc (85-3854763, 8855 W Pico Blvd) auto-revoked 2023-05-15, unreinstated (18.5 months before its Dec. 1, 2024 $197,788 CSNSGP grant); (2) Kinder Shuvah (86-2328852, 8853 W Pico Blvd) auto-revoked 2026-05-15, unreinstated; (3) Shuvah Israel Torah Center (46-5755882, 8853 W Pico Blvd) active church/synagogue (FILING_REQ=06); (4) CRITICAL CORRECTION on Shuvah Beverlywood (93-3659000): live IRS Auto-Revocation list shows 93-3659000 (also at 8853 W Pico Blvd) was auto-revoked 2026-05-15 and RETROACTIVELY REINSTATED effective 2026-05-15 (hence ruling date 2026-08 in EO BMF, FILING_REQ=02). It did NOT receive $470,000 'before its initial 501(c)(3) ruling'\u20142026-08 is a reinstatement date.",
+        "mandatory_caveats": [
+          "MUST REMOVE inaccurate claim that Shuvah Beverlywood (93-3659000) received $470,000 'before 501(c)(3) ruling': live IRS records prove 93-3659000 was auto-revoked 2026-05-15 and retroactively reinstated effective 2026-05-15 (new ruling date 2026-08).",
+          "MUST DISCLOSE Cal OES CSNSGP RFP rule that churches/synagogues are automatically tax-exempt under IRC \u00a7 508(c)(1)(A) without needing IRS determination or Form 990 filing (applies to parent synagogue Shuvah Israel Torah Center 46-5755882, FILING_REQ=06, NOT to non-church revoked 501(c)(3) affiliates My Jewish Library Inc 85-3854763 and Kinder Shuvah 86-2328852).",
+          "Note that Kinder Shuvah (FY24-25) and Shuvah Israel Torah Center (FY25-26) received awards at 8853 W. Pico Blvd. in consecutive fiscal years (CSNSGP's cohabitation rule bars multiple proposals per building within the same funding cycle)."
+        ]
+      },
+      {
+        "id": "w22-ca-grants-self-determination-initiative-irs-revoked-cdcr-862k",
+        "entity_name": "Self Determination Initiative",
+        "identifier": "EIN 20-0405916",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "NOT a name-collision false positive! ProPublica API for EIN 20-0405916 confirms NTEE code I40 (Rehabilitation Services for Offenders) and careofname '% MELINDA WILLIAMS' (matching Columbia Center for Justice bio of California reentry founder Melinda Johnson, founder of Self Determination Initiative) and CDCR IPG 2025-2028 Awards listing. Live IRS Auto-Revocation list confirms 20-0405916 auto-revoked 2020-05-15 (posted 2020-08-11), unreinstated, absent from Dec. 2026 IRS CA EO BMF.",
+        "mandatory_caveats": [
+          "Disclose that figures ($862,139 across 2 awards) are California Grants Portal award commitments (2025-07-01 to 2028-12-01) with $0 Open FI$Cal cash disbursements verified to date.",
+          "Note that while the Grants Portal names Self Determination Initiative directly, CDCR could potentially disburse via a fiscal sponsor or require reinstatement prior to drawdown."
+        ]
+      },
+      {
+        "id": "w22-fiscal-del-norte-senior-center-oag-delinquent-csd-330m",
+        "entity_name": "Del Norte Senior Center, Inc.",
+        "identifier": "EIN 94-2321066 (CT 024706)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live Dec. 2026 IRS CA EO BMF confirms active 501(c)(3) with current Form 990 through TAX_PRD=202506. FY2024 Single Audit material weakness was CURED in FY2025 (zero findings). Sole active compliance flag is current Dec. 2026 CA OAG Delinquent status overlapping FY25-26 CSD disbursements ($583,454.62).",
+        "mandatory_caveats": [
+          "Must explicitly disclose that the FY2024 Single Audit material weakness was CURED in FY2025 with zero findings.",
+          "Must disclose active IRS 501(c)(3) status with current Form 990 filings (through TAX_PRD 202506).",
+          "Frame CA OAG Delinquent status strictly as current Dec. 2026 registry status overlapping active FY25-26 disbursements (never backdate delinquency start)."
+        ]
+      },
+      {
+        "id": "w22-fiscal-scott-valley-indian-community-oag-delinquent-cnra-947k",
+        "entity_name": "Scott Valley Indian Community",
+        "identifier": "EIN 85-3218128 (CT0289103)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live Dec. 2026 IRS CA EO BMF confirms active 501(c)(3) AND proves it FILED its TY2025 Form 990 (TAX_PRD=202512, FILING_REQ=01), explaining Veridonate's $6.6M revenue figure\u2014ProPublica simply lacks digitized PDFs yet. Current Dec. 2026 CA OAG Delinquent status overlaps $857,500 in Feb-April 2026 CNRA General Fund grants.",
+        "mandatory_caveats": [
+          "MUST REMOVE any implication of IRS 990 non-filing: live Dec. 2026 IRS EO BMF proves TY2025 Form 990 was filed (TAX_PRD=202512); ProPublica simply has not digitized it yet.",
+          "Frame CA OAG Delinquent status strictly as current Dec. 2026 registry status (never backdate delinquency prior to Feb-April 2026 disbursements).",
+          "Include statutory tribal-eligibility caveat: CNRA ancestral land acquisition / tribal stewardship grants may qualify tribal community entities independently of CA OAG charitable solicitation status."
+        ]
+      },
+      {
+        "id": "w22-fiscal-grants-ready-to-work-stockton-irs-revoked-cwdb-750k",
+        "entity_name": "Ready to Work",
+        "identifier": "EIN 81-4884512",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live IRS Auto-Revocation list confirms EIN 81-4884512 (READY TO WORK, Stockton) auto-revoked 2026-05-15 (posted 2026-08-11), unreinstated, absent from Dec. 2026 EO BMF. All $483,348.14 in Open FI$Cal CWDB cash (through Nov. 13, 2025) and the March 31, 2026 grant end date preceded revocation.",
+        "mandatory_caveats": [
+          "Must explicitly frame as strictly PRE-revocation disbursements during a 3-year Form 990 non-filing window (FY2023-FY2025) following a -$642,892 FY2022 deficit\u2014NOT post-revocation disbursement."
+        ]
+      }
+    ],
+    "wave22_fac_hits": [
+      {
+        "id": "w22-fac-montebello-fy25-hotel-enterprise-qualified-gaap-1m-unreconciled-cash",
+        "entity_name": "City of Montebello",
+        "identifier": "FAC 2025-06-GSAFAC-0000421232 (UEI FP57WF3LE323)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live FAC summary page HTTP 200 with exact UEI match. Latest filing on FAC (no FY26 cure). Zero investigative press on the $1,001,623 unreconciled hotel cash variances (only a routine July 2026 S&P credit rating update mentioning FY25 audit in passing).",
+        "mandatory_caveats": [
+          "Disclose Unmodified federal compliance opinion with $0 federal questioned costs.",
+          "Clarify GAAP qualification applies strictly to the two hotel enterprise funds (all other opinion units Unmodified), and $1,001,623 represents unreconciled cash variances rather than proven misappropriation."
+        ]
+      },
+      {
+        "id": "w22-fac-mono-county-fy25-dual-hud-qualified-657k-qc-sefa-omission",
+        "entity_name": "County of Mono",
+        "identifier": "FAC 2025-06-GSAFAC-0000409610 (UEI L7XGDNTU7B98)",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "live_verification": "Live FAC summary page HTTP 200 with exact UEI match. Latest filing on FAC (no FY26 cure). Cleanly separates $657,152 Known Questioned Costs (CDBG $360K + HOME $297K) from $3,748,000 FHWA SEFA omission and $7,487,670 GASB 18 landfill liability MW. Zero prior press.",
+        "mandatory_caveats": [
+          "Maintain clean separation of $657,152 Known Questioned Costs (unverified borrower insurance/occupancy, not proven borrower fraud) from $3.75M SEFA omission ($0 QC) and $7.49M GASB 18 liability."
+        ]
+      },
+      {
+        "id": "w22-fac-south-gate-fy25-431k-projected-hud-cdbg-hcvp-payroll-qc",
+        "entity_name": "City of South Gate",
+        "identifier": "FAC 2025-06-GSAFAC-0000414423 (UEI WL7DME3FJSW4)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live FAC summary page HTTP 200 with exact UEI match. Latest filing on FAC (no FY26 cure). Zero prior press.",
+        "mandatory_caveats": [
+          "Must explicitly distinguish $47,299 Known Sample Questioned Costs from $431,400 Projected Questioned Costs.",
+          "Disclose Unmodified federal compliance opinion (Significant Deficiencies, not Material Weaknesses) and that fixed-percentage payroll allocations represent unsupported time documentation rather than proven unallowable work."
+        ]
+      },
+      {
+        "id": "w22-fac-baldwin-park-usd-2yr-disclaimer-199m-untracked-capital-assets",
+        "entity_name": "Baldwin Park Unified School District",
+        "identifier": "FAC 2025-06-GSAFAC-0000417595 (UEI TPAVUYXCR631)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live FAC summary page HTTP 200 with exact UEI match. Latest filing on FAC (2nd consecutive year repeating FY24 Disclaimer). Zero prior press.",
+        "mandatory_caveats": [
+          "Clarify Disclaimer of Opinion applies strictly to Governmental Activities due to missing capital asset ledger ($199.77M net capital assets), while Major Funds and federal compliance are Unmodified with $0 federal questioned costs ($184,443 are state compliance penalties).",
+          "No allegation of missing physical school facilities or theft."
+        ]
+      },
+      {
+        "id": "w22-fac-lyric-sf-fy24-hud-earmark-qualified-220k-duplicate-preaward-qc",
+        "entity_name": "Lavender Youth Recreation and Information Center, Inc. (LYRIC)",
+        "identifier": "FAC 2024-06-GSAFAC-0000429069 (UEI TVDXWTJN6MD8)",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "live_verification": "Live FAC summary page HTTP 200 with exact UEI match. Only Single Audit on FAC (accepted Sept. 25, 2026, 18 months late). $219,656 Known Questioned Costs (duplicate claims $54,799 + pre-award $116,043 + 15% vs 10% indirect $48,814) on $1.81M HUD earmark. Zero prior press.",
+        "mandatory_caveats": [
+          "Note auditors attributed errors to first-time Single Audit inexperience (no intentional fraud alleged) and management plans to request HUD cost-substitution offsets."
+        ]
+      },
+      {
+        "id": "w22-fac-del-norte-county-fy25-six-unit-qualified-gaap-welfare-unreconciled",
+        "entity_name": "County of Del Norte",
+        "identifier": "FAC 2025-06-GSAFAC-0000432098 (UEI GJ66N7JBB1F7)",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": "Live FAC summary page HTTP 200 with exact UEI match. Latest filing on FAC (accepted Oct. 8, 2026, 6 months late). Zero prior press.",
+        "mandatory_caveats": [
+          "Clarify $24,764,852 is total FY2025 SEFA federal awards administered under the 6-unit Qualified GAAP Opinion\u2014NOT federal questioned costs (federal compliance opinion is Unmodified with $0 questioned costs).",
+          "Disclose management attribution to a countywide ERP/financial system rollout; no fraud alleged."
+        ]
+      }
+    ]
+  }
+}

@@ -21,12 +21,12 @@ LASTMOD = "2026-12-26"
 
 ROUTES = [
     ("/", "1.0", "weekly", "Overview — Front-Page Broadsheet, 6 Non-Overlapping Benchmarks & Evidentiary Taxonomy"),
-    ("/forensics", "0.95", "weekly", "Original Forensic Discoveries Lab — 114 Discoveries & 78 Statement Cross-Checks Across 19 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks, Wave 15 Six-Track Audit, Wave 16 Original Breakthroughs, Wave 17 Deep Breakthroughs, Wave 18 Breakthroughs, Wave 19 Breakthroughs, Wave 20 Breakthroughs & Wave 21 Breakthroughs)"),
+    ("/forensics", "0.95", "weekly", "Original Forensic Discoveries Lab — 118 Discoveries & 78 Statement Cross-Checks Across 20 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks, Wave 15 Six-Track Audit, Wave 16 Original Breakthroughs, Wave 17 Deep Breakthroughs, Wave 18 Breakthroughs, Wave 19 Breakthroughs, Wave 20 Breakthroughs, Wave 21 Breakthroughs & Wave 22 Breakthroughs)"),
     ("/money", "0.9", "weekly", "Money & Budget — 4-View Interactive Sankey Flow Explorer & FY 2019–27 Macro Budget Scale"),
-    ("/cases", "0.95", "weekly", "Cases & Ledger — 354 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
-    ("/regions", "0.9", "weekly", "Regions & Timeline — 8-Region Interactive California Audit Map & 309-Milestone Chronology (1999–2026)"),
-    ("/politics", "0.9", "weekly", "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 397 Entities"),
-    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,623 Verified Primary Source URLs"),
+    ("/cases", "0.95", "weekly", "Cases & Ledger — 366 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
+    ("/regions", "0.9", "weekly", "Regions & Timeline — 8-Region Interactive California Audit Map & 317-Milestone Chronology (1999–2026)"),
+    ("/politics", "0.9", "weekly", "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 417 Entities"),
+    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,643 Verified Primary Source URLs"),
 ]
 
 

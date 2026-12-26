@@ -12,7 +12,7 @@
 | `taxonomy` | 6 | Strictly separated classification buckets |
 | `headline_metrics` | 6 | Non-overlapping editorial KPI cards |
 | `budget_context.historical_budget_2000_2026` | 27 | 27 fiscal years (`FY 2000-01` → `FY 2026-27`) + 8-yr detailed `historical_budgets` |
-| `cases` | 354 | Deduplicated audit cases (31 Phase 1 + 6 Phase 2 local + 17 Phase 4 historical + 18 Phase 5 + 12 Phase 6 + 22 Phase 7; every case carries `era`) |
+| `cases` | 366 | Deduplicated audit cases (31 Phase 1 + 6 Phase 2 local + 17 Phase 4 historical + 18 Phase 5 + 12 Phase 6 + 22 Phase 7; every case carries `era`) |
 | `regions` | 8 | California county & regional audit profiles with computed `case_count` & `corruption_count` |
 | `sankey_views` | 4 | Flow-conserved 3-column diagrams (`overview`, `fraud`, `waste`, `politics`) |
 | `politics.corruption_cases` | 135 | Bipartisan & nonpartisan convictions, guilty pleas, pending indictments & FPPC fines (13 Phase 1 + 8 Phase 4 + 7 Phase 5 + 7 Phase 6 + 13 Phase 7; every case carries `era`) |
@@ -22,10 +22,10 @@
 | `politics.election_2026_money` | 8 / 7 | 8 gubernatorial candidates, 7 major gubernatorial IE committees, CDP vs. CAGOP, $1B+ ballot spend |
 | `politics.top_pacs_ies` | 12 | Top California PACs & Independent Expenditure coalitions (`legal_political`) |
 | `politics.vendor_political_matrix` | 12 | Major state contractors cross-referenced with contracts, audits & legal political footprint |
-| `timeline_events` | 309 | Chronological audit/politics/reform milestones (`1999-12-22` → `2026-12-24`) |
+| `timeline_events` | 317 | Chronological audit/politics/reform milestones (`1999-12-22` → `2026-12-24`) |
 | `network_graph` | 40 / 68 | Verified relationship explorer graph (40 nodes across 5 groups, 68 edges across 4 types) |
-| `forensic_lab.featured_discoveries` | 99 | Curated cross-module top discoveries (`nonprofit_990`, `payroll_it`, `political_nexus`, `longitudinal_26yr`, `hidden_blindspots`) |
-| `forensic_lab` (all module discoveries) | 114 | 6 Nonprofit 990 + 5 Payroll/IT/Backlog + 5 Political Nexus + 6 Longitudinal 26-Yr + 5 Hidden Blind Spots headline discoveries |
+| `forensic_lab.featured_discoveries` | 103 | Curated cross-module top discoveries (`nonprofit_990`, `payroll_it`, `political_nexus`, `longitudinal_26yr`, `hidden_blindspots`) |
+| `forensic_lab` (all module discoveries) | 118 | 6 Nonprofit 990 + 5 Payroll/IT/Backlog + 5 Political Nexus + 6 Longitudinal 26-Yr + 5 Hidden Blind Spots headline discoveries |
 | `forensic_lab.nonprofit_990.organizations` | 16 | 14 major CA homelessness nonprofits + 2 DOJ-verified criminal fraud comparators |
 | `forensic_lab.payroll_and_it.it_overrun_portfolio` | 12 | 12 major CA IT projects (+$3.63B overruns, 55 yrs slip) + 7 vendor-concentration rows |
 | `forensic_lab.payroll_and_it.overtime_outliers` | 14 | 14 verified 2024–2025 public payroll OT outliers + 7 agency benchmarks + 148 CSA open recs |
@@ -36,12 +36,12 @@
 | `forensic_lab.longitudinal_26yr.local_high_risk_watchlist` | 12 | 12 under-reported CSA Local High-Risk cities, enclaves & special districts (3 cross-linked to `cases[]`) |
 | `forensic_lab.hidden_blindspots.cab_bond_multiples.districts` | 8 | 8 pre-AB 182 CA school CAB districts ($146.56M → $1.405B; 9.59x weighted multiple) + charter authorizer outliers |
 | `forensic_lab.hidden_blindspots.healthcare_fraud_waves.waves` | 5 | 5 chronological CA healthcare fraud migration waves (2006–2026) + DHCS -57% staffing dilution |
-| `entity_directory` | 397 | Cross-linked agencies, contractors, interest groups & defendants (incl. 8 Phase 4 + 10 Phase 5 + 10 Phase 6 + 10 Phase 7 actors) |
+| `entity_directory` | 417 | Cross-linked agencies, contractors, interest groups & defendants (incl. 8 Phase 4 + 10 Phase 5 + 10 Phase 6 + 10 Phase 7 actors) |
 | `oversight_and_reforms.high_risk_list.items` | 8 | Active CA State Auditor High-Risk designations (Dec 2025–Oct 2026) |
 | `oversight_and_reforms.oversight_bodies` | 7 | State & federal oversight institutions |
 | `oversight_and_reforms.reforms_tracker` | 11 | Enacted, in-progress & proposed accountability reforms |
 | `statement_checks` | 78 | Wave 14 + Wave 15 verbatim public claims vs. primary audit/court/IRS-990/SEC/FPPC records (NGOs, agencies, public officials, transit, bonds, utilities & contractors) |
-| `all_sources` | 1623 | Recursively harvested, deduplicated source URLs (`https://`) |
+| `all_sources` | 1643 | Recursively harvested, deduplicated source URLs (`https://`) |
 
 ---
 
@@ -53,17 +53,17 @@ interface AuditDataset {
   taxonomy: TaxonomyItem[];             // 6 items
   headline_metrics: HeadlineMetric[];   // 6 non-overlapping KPI cards
   budget_context: BudgetContext;        // 8-yr detailed historical_budgets + 27-yr historical_budget_2000_2026
-  cases: AuditCase[];                   // 354 deduplicated cases (28 keys incl. era)
+  cases: AuditCase[];                   // 366 deduplicated cases (28 keys incl. era)
   regions: RegionProfile[];             // 8 California regions
   sankey_views: Record<'overview' | 'fraud' | 'waste' | 'politics', SankeyView>;
   politics: PoliticsSection;            // 135 corruption cases (incl. era) + lobbying/ballots/2026/PACs/vendors
-  timeline_events: TimelineEvent[];     // 309 chronological milestones (1999-12-22..2026-12-24)
+  timeline_events: TimelineEvent[];     // 317 chronological milestones (1999-12-22..2026-12-24)
   network_graph: NetworkGraph;          // 40 nodes, 68 typed edges
-  entity_directory: EntityRecord[];     // 397 cross-linked entities
+  entity_directory: EntityRecord[];     // 417 cross-linked entities
   oversight_and_reforms: OversightAndReforms;
-  forensic_lab: ForensicLab;            // 19 forensic modules (114 module findings, 99 featured)
+  forensic_lab: ForensicLab;            // 20 forensic modules (118 module findings, 103 featured)
   statement_checks: StatementCheck[];   // 78 verbatim claim vs. primary-record cross-checks
-  all_sources: SourceRecord[];          // 1623 unique source URLs
+  all_sources: SourceRecord[];          // 1643 unique source URLs
 }
 ```
 
@@ -84,8 +84,8 @@ interface AuditDataset {
 | --- | --- | --- | --- | ---: |
 | `confirmed_fraud` | Confirmed Criminal Fraud | `crimson` | `danger` | 99 |
 | `estimated_fraud` | Estimated / Suspected Fraud | `amber` | `warning` | 7 |
-| `improper_payments` | Improper Payments & Error Exposure | `ochre` | `caution` | 76 |
-| `unverified_spending` | Unverified / Unaccounted Outcomes | `slate` | `neutral` | 116 |
+| `improper_payments` | Improper Payments & Error Exposure | `ochre` | `caution` | 79 |
+| `unverified_spending` | Unverified / Unaccounted Outcomes | `slate` | `neutral` | 125 |
 | `cost_overruns` | Cost Overruns & Scrapped Projects | `cobalt` | `info` | 51 |
 | `legal_political` | Legal Political & Lobbying Flows | `teal` | `accent` | 0 (in `politics`) |
 
@@ -117,7 +117,7 @@ Fields: `{ id, label, value_display, sublabel, taxonomy_id, context_note, source
 
 ---
 
-## 5. `cases` (354 Deduplicated Audit Cases)
+## 5. `cases` (366 Deduplicated Audit Cases)
 
 Includes 31 Phase 1 cases, 6 Phase 2 regional/local cases (`04_county_regional_audits.json`), 17 Phase 4 historical 2000–2017 cases (`10` & `11`), 18 Phase 5 hidden scandals (`13`, `14`, `15`), 12 Phase 6 climate/wildfire/cannabis & local/housing/transit scandals (`17` & `18`), and 22 Phase 7 ports/airports/transit/tax, UC/CSU/State Bar/CalVet, foster/childcare/DSH/WIC-SNAP, and municipal/sheriff/Chapter 9 bankruptcy dossiers (`19`–`22`). Every case carries all **28 standard keys**, including the normalized `era` field (`"2000–2009"` | `"2010–2017"` | `"2018–2026"`).
 
@@ -127,16 +127,16 @@ Includes 31 Phase 1 cases, 6 Phase 2 regional/local cases (`04_county_regional_a
 | --- | ---: | ---: |
 | `2000–2009` | 19 | 13 |
 | `2010–2017` | 65 | 33 |
-| `2018–2026` | 270 | 89 |
+| `2018–2026` | 282 | 89 |
 
 ### Domain Distribution
 
 | `domain` | Count |
 | --- | ---: |
-| `Corrections & Utilities` | 39 |
-| `Fraud & Improper Payments` | 131 |
-| `Healthcare & Public Benefits` | 66 |
-| `Homelessness & Housing` | 28 |
+| `Corrections & Utilities` | 40 |
+| `Fraud & Improper Payments` | 136 |
+| `Healthcare & Public Benefits` | 70 |
+| `Homelessness & Housing` | 30 |
 | `IT & Procurement` | 52 |
 | `Infrastructure & Transit` | 38 |
 
@@ -551,9 +551,9 @@ All 4 Sankey views are **strictly acyclic and 100% flow-conserved** (`col 0 → 
 
 ---
 
-## 9. `timeline_events` (309 Chronological Milestones)
+## 9. `timeline_events` (317 Chronological Milestones)
 
-Strictly sorted chronologically (`1999-12-22` → `2026-12-24`). Tracks: `fraud` (100), `politics` (33), `reforms` (31), `waste` (145).
+Strictly sorted chronologically (`1999-12-22` → `2026-12-24`). Tracks: `fraud` (100), `politics` (33), `reforms` (32), `waste` (152).
 
 ```json
 {
@@ -623,14 +623,14 @@ Powers the interactive **Follow the Money** Relationship Network Explorer. Stric
 
 ---
 
-## 11. `forensic_lab` (19 Reproducible Python Forensic Modules, 114 Discoveries)
+## 11. `forensic_lab` (20 Reproducible Python Forensic Modules, 118 Discoveries)
 
-Merges nineteen reproducible Python forensic analyses (`scripts/forensic_990_audit.py`, `scripts/forensic_contracts_payroll.py`, `scripts/forensic_political_nexus.py`, `scripts/forensic_longitudinal_2000_2026.py`, `scripts/forensic_deep_blindspots.py`, `scripts/forensic_wave8_discoveries.py`, `scripts/forensic_wave9_original.py`, `scripts/forensic_wave10_breakthroughs.py`, `scripts/forensic_wave11_unreported.py`, `scripts/forensic_wave12_proven_fraud.py`, `scripts/forensic_wave13_complete_coverage.py`, `scripts/forensic_wave14_statement_crosschecks.py`, `scripts/forensic_wave15_six_track_audit.py`, `scripts/forensic_wave16_original_breakthrough.py`, `scripts/forensic_wave17_deep_breakthroughs.py`, `scripts/forensic_wave18_breakthroughs.py`, `scripts/forensic_wave19_breakthroughs.py`, `scripts/forensic_wave20_breakthroughs.py`, `scripts/forensic_wave21_breakthroughs.py`) into one unified top-level section with strict non-criminal/fraud separation.
+Merges twenty reproducible Python forensic analyses (`scripts/forensic_990_audit.py`, `scripts/forensic_contracts_payroll.py`, `scripts/forensic_political_nexus.py`, `scripts/forensic_longitudinal_2000_2026.py`, `scripts/forensic_deep_blindspots.py`, `scripts/forensic_wave8_discoveries.py`, `scripts/forensic_wave9_original.py`, `scripts/forensic_wave10_breakthroughs.py`, `scripts/forensic_wave11_unreported.py`, `scripts/forensic_wave12_proven_fraud.py`, `scripts/forensic_wave13_complete_coverage.py`, `scripts/forensic_wave14_statement_crosschecks.py`, `scripts/forensic_wave15_six_track_audit.py`, `scripts/forensic_wave16_original_breakthrough.py`, `scripts/forensic_wave17_deep_breakthroughs.py`, `scripts/forensic_wave18_breakthroughs.py`, `scripts/forensic_wave19_breakthroughs.py`, `scripts/forensic_wave20_breakthroughs.py`, `scripts/forensic_wave21_breakthroughs.py`, `scripts/forensic_wave22_breakthroughs.py`) into one unified top-level section with strict non-criminal/fraud separation.
 
 ### Top-Level `forensic_lab` Shape
 
-- `summary`: `{ title, subtitle, scripts[19], ethics_notice }`
-- `featured_discoveries` (99 curated items): `{ id, module ('nonprofit_990'|'payroll_it'|'political_nexus'|'longitudinal_26yr'|'hidden_blindspots'), kicker, stat_display, title, summary, ethics_tag, source_url, source_label }`
+- `summary`: `{ title, subtitle, scripts[20], ethics_notice }`
+- `featured_discoveries` (103 curated items): `{ id, module ('nonprofit_990'|'payroll_it'|'political_nexus'|'longitudinal_26yr'|'hidden_blindspots'), kicker, stat_display, title, summary, ethics_tag, source_url, source_label }`
 - `nonprofit_990`: `{ metadata, headline_metrics, headline_discoveries[6], fraud_vs_legitimate_forensic_matrix, rankings, organizations[16], methodology_and_ethics_disclaimer }`
 - `payroll_and_it`: `{ metadata, headline_discoveries[5], overtime_summary_stats, overtime_outliers[14], agency_overtime_benchmarks[7], it_portfolio_summary_stats, it_overrun_portfolio[12], vendor_concentration_summary[7], unimplemented_audits, methodology_and_ethics_disclaimer }`
 - `political_nexus`: `{ metadata, headline_discoveries[5], scale_leverage_comparisons[10], behested_overlaps (summary_metrics + fppc_systemic_disclosure_audit + bipartisan_and_additional_verified_context + records[14]), multi_domain_summary, multi_domain_actors[16], methodology_and_ethics_disclaimer }`
@@ -650,21 +650,22 @@ Merges nineteen reproducible Python forensic analyses (`scripts/forensic_990_aud
 - `wave19_breakthroughs`: `{ metadata, headline_discoveries[4], cms_hospice_hha_clusters, irs_2023_xml_diversions_and_insider_loans, ca_pasadena_marin_riverside_checkbooks, fac_housing_transit_post_audit_grants, methodology_and_ethics_disclaimer }`
 - `wave20_breakthroughs`: `{ metadata, headline_discoveries[4], cms_lab_clusters_and_snf_cmps, irs_2022_xml_unauthorized_loans_and_lawsuit, ca_grants_portal_and_sacramento_po_cliffs, fac_caltrans_sanction_and_special_districts, methodology_and_ethics_disclaimer }`
 - `wave21_breakthroughs`: `{ metadata, headline_discoveries[4], cms_open_payments_and_biologic_outliers, irs_2021_2022_xml_diversions_and_self_dealing, usaspending_revocation_and_oag_screening_gap, la_checkbook_and_fac_fy25_audits, methodology_and_ethics_disclaimer }`
+- `wave22_breakthroughs`: `{ metadata, headline_discoveries[4], cms_partb_q4_wound_and_rpm_outliers, irs_2024_2025_xml_cyber_and_related_party, ca_portals_revoked_and_oag_delinquent_grantees, fac_fy24_fy25_single_audits, methodology_and_ethics_disclaimer }`
 - Top-level `statement_checks[]` (78 records): `{ id, category ('ngo'|'government_agency'|'public_official'|'ballot_bond_contractor'), speaker_or_org, role_or_affiliation, party_or_sector, claim_date, verbatim_claim, claim_context, claim_source_url, claim_source_title, contradiction_summary, primary_record_evidence, contradiction_source_url, contradiction_source_title, verdict_tier ('court_or_enforcement_verified'|'audit_contradicted'|'primary_data_discrepancy'|'contextual_comparison'), dollar_impact_or_gap, previously_unreported, linked_case_id, linked_corruption_id }`
 
 ### Sample `forensic_lab.featured_discoveries[]` Item
 
 ```json
 {
-  "id": "fd-wave21-cms-open-payments-and-biologic-outliers",
+  "id": "fd-wave22-cms-partb-q4-wound-grafts-and-rpm-outliers",
   "module": "hidden_blindspots",
-  "kicker": "Wave 21 · CMS Open Payments (2023–2025) × Medicare Part D/B (CY24) & Group-Practice Outliers",
-  "stat_display": "$2.51M Open Payments (4 KOLs) · $7.04M Ingrezza (Vortex) · $12.44M Infusion4Health",
-  "title": "CMS Open Payments × Medicare Prescribing Concentration (4 Specialists, $2.51M), Vortex Mental Health PA ($7.04M Ingrezza / 24,003 SNF Visits) & Infusion4Health NP ($12.44M Part B)",
-  "summary": "Live cross-referencing of CMS Open Payments (2023–2025), Medicare Part D/B (CY2024), NPPES v2.1, and HHS OIG LEIE (0 exclusions, 0 DOJ/OIG charges) surfaced 6 unreported practitioner-level concentration patterns with full practice-arrangement context: (1) Four legitimate high-volume specialists and clinical-trial PIs — Dr. Tien Q. Nguyen ($811.2K Open Payments; #1 CA Skyrizi Pen $1.20M & Dupixent Pen $1.10M), Dr. Sandeep K. Thakkar ($868.4K; #2 CA Nuplazid $1.97M), Dr. Said I. Jacob ($594.9K; #2 CA Ingrezza $1.82M; 77.3% in 5 sponsored drugs), and Dr. Nikolas J. London ($234.6K; 3-for-3 match on $6.37M Vabysmo/Syfovre/Izervay) — illustrate legal, disclosed Sunshine Act financial-relationship and prescribing-concentration correlations (NOT kickbacks or fraud); (2) Lynwood PA Shane Manalang (practicing within 12-provider multi-SNF psychiatric group Vortex Mental Health) logged $8.83M Part D (#1 CA Ingrezza $7.04M = 59.8x median) and 24,003 CY24 SNF visits under one PA NPI; and (3) Thousand Oaks NP Ilze Mungovan (affiliated with multi-specialty ambulatory infusion clinic Infusion4Health, NPI 1508262213) billed $12.44M CY24 Part B ($14.77M over 15 mos) across 26 biologics while NPPES still listed her residential condo address (single-NPI infusion-center concentration and NPPES accuracy anomaly, NOT a condo clinic). Strictly non-additive.",
-  "ethics_tag": "Strictly Non-Additive · 0 OIG LEIE Exclusions · 0 DOJ Charges (Practice Context Disclosed)",
-  "source_url": "https://openpaymentsdata.cms.gov/",
-  "source_label": "CMS Open Payments (2023–2025), CMS Part D/B CY24 APIs, NPPES v2.1 & HHS OIG LEIE"
+  "kicker": "Wave 22 · CMS Medicare Part B CY2024 Q4xxx Skin Substitutes & #1 CA RPM Outlier (6 NPIs)",
+  "stat_display": "$88.85M CY24 Part B (6 NPIs) · $23.5M Suppressed (<11 Benes) · #1 CA RPM ($2.86M)",
+  "title": "CMS Part B CY2024 Outliers: 5 California Q4xxx Wound-Graft Clinicians ($84.98M; Up to 577x YoY) & #1 California Remote Patient Monitoring Biller ($2.86M) With Full Group Affiliations",
+  "summary": "Live mining of CMS Medicare Part B CY2022–CY2024 APIs, NPPES v2.1, CMS Medicare Revalidation, and HHS OIG LEIE (0 exclusions, 0 DOJ/FCA charges) surfaced 6 unreported uncharged statistical billing outliers with full clinic/group context: (1) Pomona PA Nicole Castillo (Harbor Wound Care P.C., Org NPI 1427922392; NPPES Sole Proprietor = YES) surged 412.8x YoY to $22.61M across 176 benes ($13.97M in <11-bene suppressed lines); (2) San Diego dermatologist Dr. Jamison Feramisco (San Diego Dermatology Partners APC, Org NPI 1396304986) surged 5.17x in Q4xxx to $16.43M ($20.53M total); (3) Modesto Mohs surgeon Dr. Khosrow Mehrany (Khosrow Mehrany MD Inc.) billed $16.02M (95.0% of $16.86M) in single code Q4164 Helicoll across 60 benes; (4) Live Oak FNP Hardeep Mundh (Mundh NP & Garretson MD Medical Corp. / Feather River Health Solutions, Org NPI 1013596683) surged 190.8x to $12.88M ($5.63M suppressed); (5) San Bernardino NP-C Jenelyn Almonte (Goldencrest Primary Care & Precision Mobile MD Inc.) surged 576.8x to $12.09M ($3.89M suppressed); and (6) Daly City hospitalist Dr. David Portier (Senior Medical Director, Pacific Inpatient Medical Group) ranked #1 in California for RPM (99453–99458) at $2.86M (67,725 services; 127.2x CA median). Strictly non-additive; no fraud alleged.",
+  "ethics_tag": "Strictly Non-Additive · 0 OIG LEIE Exclusions · 0 DOJ/FCA Charges (Group Context Disclosed)",
+  "source_url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners",
+  "source_label": "CMS Part B CY22–CY24 APIs, NPPES v2.1, CMS Revalidation & HHS OIG LEIE"
 }
 ```
 
@@ -1091,9 +1092,9 @@ Exact fields on each org: `id`, `name`, `ein`, `city`, `region`, `cohort`, `acco
 
 ---
 
-## 12. `entity_directory` (397 Cross-Audit Entities)
+## 12. `entity_directory` (417 Cross-Audit Entities)
 
-Entity types: `Ambulance Service Provider` (1), `Bipartisan Lobbying & Public Affairs Firm` (1), `Co-Located Medicare Practitioners (Physician Assistants)` (1), `Contractor` (3), `Corruption / Fraud Defendant` (68), `DMEPOS Suppliers (Exclusive CA E0636 3-Code Trifecta Pair)` (1), `Developer / Contractor` (2), `Donor / Shell Entity` (1), `Financial / Municipal Advisor` (1), `Former State Regulator` (2), `Geographic Cluster / Commercial Office Complex` (2), `Grant Administrator / Program` (1), `Health Plan / Integrated System` (2), `Healthcare Provider` (20), `Healthcare Provider (DMEPOS Supplier)` (1), `Healthcare Provider / Supplier` (4), `Independent Clinical Laboratory` (1), `Independent Special District (Community Services District)` (3), `Independent Special District (County Water District)` (1), `Independent Special District (Healthcare District)` (2), `Independent Special District (Mosquito & Vector Control)` (1), `Individual Medicare Practitioner (General Practice — Deactivated NPI)` (1), `Individual Medicare Practitioner (General Surgery)` (1), `Interest Group & Utility` (11), `Joint Powers Authorities (Privately-Staffed Conduit Issuers)` (1), `Joint Powers Authority (Community Choice Aggregator)` (1), `Joint Powers Authority (Conduit Housing Bond Issuer)` (1), `Local Agency` (7), `Local Government / Joint Powers Authority` (1), `Local Government / Redevelopment Authority` (1), `Local Government / Special District` (1), `Municipal Water System` (1), `Nonprofit` (43), `Nonprofit Affordable Housing Developer` (3), `Nonprofit Behavioral Health Contractor` (2), `Nonprofit Community Health System (FQHC)` (7), `Nonprofit Contractor` (8), `Nonprofit Contractor / Advocacy Organization` (1), `Nonprofit Fiscal Sponsor` (1), `Nonprofit Fiscal Sponsor (Dissolved)` (1), `Nonprofit Homeless Service Provider` (6), `Nonprofit Housing & Workforce Provider` (1), `Nonprofit Housing Developer` (3), `Nonprofit Supportive Housing Operator` (1), `Nonprofit Workforce Contractor` (1), `Private / Mutual Water System` (1), `Private Contractor` (42), `Private Contractor / Grantee` (2), `Private Financial Firm / Municipal Bond Underwriter` (1), `Private Government Contractor` (2), `Public Agency` (84), `Public Education` (6), `Public Official` (11), `Registered Lobbying Firm` (3), `Special District` (4), `State Agency` (8), `State Oversight Body / Ballot-Created Program` (1), `State Oversight Commission` (1), `State Regulatory Appeals Board` (1), `Vendor / Contractor` (4), `state_agency` (1), `state_program_under_receivership` (1)
+Entity types: `Ambulance Service Provider` (1), `Bipartisan Lobbying & Public Affairs Firm` (1), `Co-Located Medicare Practitioners (Physician Assistants)` (1), `Contractor` (3), `Corruption / Fraud Defendant` (68), `DMEPOS Suppliers (Exclusive CA E0636 3-Code Trifecta Pair)` (1), `Developer / Contractor` (2), `Donor / Shell Entity` (1), `Financial / Municipal Advisor` (1), `Former State Regulator` (2), `Geographic Cluster / Commercial Office Complex` (2), `Grant Administrator / Program` (1), `Health Plan / Integrated System` (2), `Healthcare Provider` (24), `Healthcare Provider (DMEPOS Supplier)` (1), `Healthcare Provider / Supplier` (4), `Independent Clinical Laboratory` (1), `Independent Special District (Community Services District)` (3), `Independent Special District (County Water District)` (1), `Independent Special District (Healthcare District)` (2), `Independent Special District (Mosquito & Vector Control)` (1), `Individual Medicare Practitioner (General Practice — Deactivated NPI)` (1), `Individual Medicare Practitioner (General Surgery)` (1), `Interest Group & Utility` (11), `Joint Powers Authorities (Privately-Staffed Conduit Issuers)` (1), `Joint Powers Authority (Community Choice Aggregator)` (1), `Joint Powers Authority (Conduit Housing Bond Issuer)` (1), `Local Agency` (7), `Local Government` (5), `Local Government / Joint Powers Authority` (1), `Local Government / Redevelopment Authority` (1), `Local Government / Special District` (1), `Municipal Water System` (1), `Nonprofit` (54), `Nonprofit Affordable Housing Developer` (3), `Nonprofit Behavioral Health Contractor` (2), `Nonprofit Community Health System (FQHC)` (7), `Nonprofit Contractor` (8), `Nonprofit Contractor / Advocacy Organization` (1), `Nonprofit Fiscal Sponsor` (1), `Nonprofit Fiscal Sponsor (Dissolved)` (1), `Nonprofit Homeless Service Provider` (6), `Nonprofit Housing & Workforce Provider` (1), `Nonprofit Housing Developer` (3), `Nonprofit Supportive Housing Operator` (1), `Nonprofit Workforce Contractor` (1), `Private / Mutual Water System` (1), `Private Contractor` (42), `Private Contractor / Grantee` (2), `Private Financial Firm / Municipal Bond Underwriter` (1), `Private Government Contractor` (2), `Public Agency` (84), `Public Education` (6), `Public Official` (11), `Registered Lobbying Firm` (3), `Special District` (4), `State Agency` (8), `State Oversight Body / Ballot-Created Program` (1), `State Oversight Commission` (1), `State Regulatory Appeals Board` (1), `Vendor / Contractor` (4), `state_agency` (1), `state_program_under_receivership` (1)
 
 ```json
 {
@@ -1126,8 +1127,8 @@ Entity types: `Ambulance Service Provider` (1), `Bipartisan Lobbying & Public Af
 
 ---
 
-## 14. `all_sources` (1623 Deduplicated Primary Sources)
+## 14. `all_sources` (1643 Deduplicated Primary Sources)
 
 Fields: `{ id, title, publisher, date, report_id, url, category }`
-Category distribution: `Budget & Oversight` (19), `Forensic Lab` (209), `Fraud & Improper Payments` (596), `Politics & Corruption` (157), `Regional & County Audits` (53), `Waste & Cost Overruns` (589).
+Category distribution: `Budget & Oversight` (19), `Forensic Lab` (210), `Fraud & Improper Payments` (601), `Politics & Corruption` (157), `Regional & County Audits` (53), `Waste & Cost Overruns` (603).
 Recursively harvested from all Phase 1–7 dossiers (including inline URLs); every URL is validated (`https://` or `http://`) with clean RFC 3986 encoding (zero unencoded apostrophes or spaces, zero `file://`).

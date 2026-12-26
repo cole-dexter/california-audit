@@ -1,0 +1,409 @@
+{
+  "metadata": {
+    "script": "scripts/forensic_wave22_breakthroughs.py",
+    "wave": 22,
+    "as_of_date": "2026-12-26",
+    "generated_utc": "2026-12-26T15:19:43Z",
+    "aggregation_policy": "non_additive",
+    "skeptic_verdict_summary": {
+      "total_audited": 24,
+      "confirmed_unreported_breakthrough": 2,
+      "confirmed_with_caveat": 20,
+      "rejected_and_excluded": 2,
+      "approved_for_integration": 22,
+      "dataset_overlaps_found": 0,
+      "oig_leie_exclusions_among_6_cms_practitioners": 0,
+      "doj_or_fca_charges_among_6_cms_practitioners": 0
+    },
+    "skeptic_caveats_enforced": [
+      "Two rejected IRS 990 Schedule L Part II candidates (proven Part X balance-sheet direction inversions) are STRICTLY EXCLUDED from all Wave 22 outputs, cases, entities, and timeline events.",
+      "CMS Part B Q4 wound grafts & RPM (6 NPIs): uncharged statistical billing-outlier framing (0 OIG LEIE exclusions, 0 DOJ/FCA charges), full group/clinic affiliation disclosure for all 6, and Castillo Sole Proprietor = YES fix enforced.",
+      "IRS 990 XMLs (4 approved): Congregational Homes framed as external cyber-incident victimhood ($498,465 gross / $250K insurance / $248,465 net, police/FBI & MFA, zero insider wrongdoing); Bradshaw notes sustained surpluses, active COI, no above-market rent alleged; ASSE notes 4/5 indep. board, annual COI approval, standard foreign exchange recruiters; Serve the People notes 11/11 indep. board, signed COI, no above-market rent alleged.",
+      "CA Portals (6 approved): Tamien Nation framed strictly as 501(c)(3)/990 transparency gap (NAHC-listed tribe eligible as a tribe independent of 501(c)(3)); Shuvah Beverlywood (93-3659000) corrected to retroactive 2026-05-15 reinstatement (2026-08 is reinstatement), CSNSGP church automatic-exemption caveat added for 46-5755882, 8853 W. Pico consecutive FYs noted, unreinstated non-church revocations (85-3854763 & 86-2328852) retained; Self Determination Initiative notes $862,139 are Grants Portal commitments ($0 FI$Cal cash verified yet); Del Norte Senior Center notes FY24 MW cured in FY25 (0 findings) & active IRS 501(c)(3) (TAX_PRD=202506); Scott Valley proves TY2025 990 filed (TAX_PRD=202512) + tribal/CNRA caveat; Ready to Work notes all $483,348.14 cash was strictly pre-revocation during 3-yr 990 lapse.",
+      "FAC Single Audits (6 approved): Montebello (hotel-only GAAP qualification, $0 federal QC), South Gate ($47,299 known vs. $431,400 projected QC, Unmodified compliance), Baldwin Park USD (Governmental Activities-only Disclaimer, $0 federal QC), County of Del Norte ($24.76M is SEFA total not QC, $0 federal QC, ERP rollout), County of Mono ($657,152 known QC) & LYRIC ($219,656 known QC) scope caveats preserved."
+    ]
+  },
+  "headline_discoveries": [
+    {
+      "id": "fd-wave22-cms-partb-q4-wound-grafts-and-rpm-outliers",
+      "module": "hidden_blindspots",
+      "kicker": "Wave 22 · CMS Medicare Part B CY2024 Q4xxx Skin Substitutes & #1 CA RPM Outlier (6 NPIs)",
+      "stat_display": "$88.85M CY24 Part B (6 NPIs) · $23.5M Suppressed (<11 Benes) · #1 CA RPM ($2.86M)",
+      "title": "CMS Part B CY2024 Outliers: 5 California Q4xxx Wound-Graft Clinicians ($84.98M; Up to 577x YoY) & #1 California Remote Patient Monitoring Biller ($2.86M) With Full Group Affiliations",
+      "summary": "Live mining of CMS Medicare Part B CY2022–CY2024 APIs, NPPES v2.1, CMS Medicare Revalidation, and HHS OIG LEIE (0 exclusions, 0 DOJ/FCA charges) surfaced 6 unreported uncharged statistical billing outliers with full clinic/group context: (1) Pomona PA Nicole Castillo (Harbor Wound Care P.C., Org NPI 1427922392; NPPES Sole Proprietor = YES) surged 412.8x YoY to $22.61M across 176 benes ($13.97M in <11-bene suppressed lines); (2) San Diego dermatologist Dr. Jamison Feramisco (San Diego Dermatology Partners APC, Org NPI 1396304986) surged 5.17x in Q4xxx to $16.43M ($20.53M total); (3) Modesto Mohs surgeon Dr. Khosrow Mehrany (Khosrow Mehrany MD Inc.) billed $16.02M (95.0% of $16.86M) in single code Q4164 Helicoll across 60 benes; (4) Live Oak FNP Hardeep Mundh (Mundh NP & Garretson MD Medical Corp. / Feather River Health Solutions, Org NPI 1013596683) surged 190.8x to $12.88M ($5.63M suppressed); (5) San Bernardino NP-C Jenelyn Almonte (Goldencrest Primary Care & Precision Mobile MD Inc.) surged 576.8x to $12.09M ($3.89M suppressed); and (6) Daly City hospitalist Dr. David Portier (Senior Medical Director, Pacific Inpatient Medical Group) ranked #1 in California for RPM (99453–99458) at $2.86M (67,725 services; 127.2x CA median). Strictly non-additive; no fraud alleged.",
+      "ethics_tag": "Strictly Non-Additive · 0 OIG LEIE Exclusions · 0 DOJ/FCA Charges (Group Context Disclosed)",
+      "source_url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners",
+      "source_label": "CMS Part B CY22–CY24 APIs, NPPES v2.1, CMS Revalidation & HHS OIG LEIE"
+    },
+    {
+      "id": "fd-wave22-irs-2024-2025-xml-cyber-and-related-party",
+      "module": "nonprofit_990",
+      "kicker": "Wave 22 · Untapped 2024–2025 IRS TEOS Form 990 XML Archives (485,782 Returns)",
+      "stat_display": "$498K Cyber Victim ($248K Net) · $2.33M Bradshaw · $2.17M ASSE · $1.49M Serve the People",
+      "title": "Untapped 2024–2025 IRS 990 XMLs: Congregational Homes External Cyber Victim ($498K / $250K Insured) & Three Disclosed Insider Leases/Recruiters (Bradshaw $2.33M, ASSE $2.17M, Serve the People $1.49M)",
+      "summary": "Bulk mining of 485,782 XML returns across 10 untapped 2024–2025 IRS TEOS archives (strictly excluding 2 rejected Schedule L Part II candidates where raw XML Part X proved balance-sheet direction inversions) verified 4 previously unreported California disclosures: (1) Congregational Homes Inc. (Pomona, EIN 95-2047121) disclosed external cyber-incident victimhood ($498,465 gross, $250,000 insurance recovery, $248,465 net unrecovered; promptly reported to police/FBI; MFA remediation; zero insider wrongdoing); (2) Bradshaw Christian School (Sacramento, EIN 68-0238987) disclosed $2,331,180 annual facility rent to board-insider-linked BBC Enterprises LLC under a 1/7 independent board (sustained surpluses, $8.46M net assets, active COI policy; no above-market rent alleged); (3) ASSE International Inc. (Laguna Beach, EIN 95-3034133; $41.57M State Dept grants) disclosed $2,168,250 (21.0% of revenue) to 3 board/spouse-linked standard foreign exchange recruiters during a -$3.11M deficit (4/5 independent board, annual COI approval); and (4) Serve the People Inc. (Santa Ana FQHC, EIN 27-0421556; $14.36M HHS) disclosed $1,492,018 founder-director rent alongside FY24–FY25 Single Audit control findings (11/11 independent board, signed COI; no above-market rent alleged). Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · Raw 2024–2025 IRS TEOS XML Verified (Victimhood & COI Disclosed)",
+      "source_url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_08A.zip",
+      "source_label": "IRS 2024–2025 TEOS Form 990 XMLs, ProPublica Nonprofit Explorer & USAspending.gov"
+    },
+    {
+      "id": "fd-wave22-ca-portals-revoked-and-oag-delinquent-grantees",
+      "module": "payroll_it",
+      "kicker": "Wave 22 · Live CA Open FI$Cal & CA Grants Portal × IRS Auto-Revocation & CA OAG (6 Grantees)",
+      "stat_display": "$1.05M Tamien (990 Gap) · $448K Shuvah Revoked · $862K CDCR Commit · $483K Pre-Rev CWDB",
+      "title": "CA Open FI$Cal & Grants Portal Screening Gaps: Tamien Nation 990 Gap, Shuvah Israel Dual Non-Church Revocations, CDCR Revoked Commitment, Ready to Work 990 Lapse & Two Current OAG-Delinquent Payees",
+      "summary": "Cross-matching live California Open FI$Cal (FY22–FY26) and California Grants Portal (FY23–FY26) against the Dec. 2026 IRS Auto-Revocation List, IRS EO BMF, and CA OAG Registry surfaced 6 unreported state grant oversight gaps with full statutory caveats: (1) Tamien Nation (EIN 86-1578458, revoked May 15, 2025, 0 Form 990s) received $1.05M post-revocation cash ($4.89M awards) — NAHC-listed California Native American Tribe eligible for tribal grants AS A TRIBE independent of 501(c)(3) status (framed strictly as a 501(c)(3)/Form 990 transparency gap, NOT statutory ineligibility); (2) Shuvah Israel Network ($1.17M FY24–26 Cal OES CSNSGP across 4 entities) included $447,788 to unreinstated non-church revoked affiliates My Jewish Library (85-3854763, revoked 2023-05-15) and Kinder Shuvah (86-2328852, revoked 2026-05-15), while Shuvah Beverlywood (93-3659000) was retroactively reinstated effective 2026-05-15 (2026-08 ruling is reinstatement), parent synagogue 46-5755882 is automatically church-exempt under IRC § 508(c)(1)(A), and 8853 W. Pico awards spanned consecutive FYs; (3) Self Determination Initiative (20-0405916, revoked May 2020) holds $862,139 in CDCR Grants Portal commitments ($0 FI$Cal cash verified yet); (4) Ready to Work (81-4884512) drew $483,348.14 in strictly PRE-revocation CWDB cash during a 3-year 990 lapse preceding May 15, 2026 revocation; (5) Del Norte Senior Center (94-2321066, $3.30M CSD / $583K FY25-26) cured its FY24 Single Audit MW in FY25 (0 findings) and is IRS-active (TAX_PRD=202506) with current Dec. 2026 OAG Delinquency; and (6) Scott Valley Indian Community (85-3218128, $946.5K CNRA) filed TY2025 Form 990 (live EO BMF TAX_PRD=202512) with current Dec. 2026 OAG Delinquency and tribal/CNRA eligibility caveat.",
+      "ethics_tag": "Strictly Non-Additive · Live Open FI$Cal, CA Grants Portal, IRS EO BMF & CA OAG Verified",
+      "source_url": "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
+      "source_label": "CA Open FI$Cal, CA Grants Portal, IRS Auto-Revocation & EO BMF, CA OAG Registry"
+    },
+    {
+      "id": "fd-wave22-fac-fy24-fy25-municipal-county-school-nonprofit-audits",
+      "module": "nonprofit_990",
+      "kicker": "Wave 22 · Live GSA FAC FY2024–FY2025 Single Audits (6 California Entities, 0 FY26 Cures)",
+      "stat_display": "$657K Mono QC · $220K LYRIC QC · $47K/$431K South Gate · $1.00M Montebello · $199.8M BPUSD",
+      "title": "Six Unreported GSA FAC Audits: Mono County ($657K HUD QC), LYRIC SF ($220K Earmark QC), South Gate ($47K Known / $431K Projected QC), Montebello Hotel GAAP, Baldwin Park USD 2-Yr Disclaimer & Del Norte County 6-Unit GAAP",
+      "summary": "Verbatim review of 38 GSA FAC Single Audit PDFs (all 6 live HTTP 200 + UEI-matched, 0 FY26 cures, 0 prior investigative press) surfaced 2 pure unreported breakthroughs and 4 caveated control breakdowns: (1) County of Mono (2025-06-GSAFAC-0000409610) logged Dual Qualified HUD Opinions with $657,152 Known Questioned Costs ($360K CDBG + $297,152 HOME missing borrower insurance/occupancy), plus a separate $3.75M FHWA SEFA omission ($0 QC) and unimplemented $7.49M GASB 18 landfill liability MW; (2) LYRIC SF (2024-06-GSAFAC-0000429069, accepted 18 mos late Sept. 25, 2026) drew a Qualified Opinion & $219,656 Known QC (12.1% of $1.81M HUD earmark: $54.8K duplicate + $116.0K pre-award + $48.8K indirect rate overbilling; first-time audit inexperience, cost-substitution planned); (3) City of South Gate ($47,299 Known Sample vs. $431,400 Projected QC across HUD CDBG/HCVP fixed-percentage payroll allocations; Unmodified compliance opinion); (4) City of Montebello (hotel-only Qualified GAAP Opinions over $1.00M unreconciled Hilton/Home2Suites cash variances & $38.52M proprietary fund deficits; $0 federal QC); (5) Baldwin Park USD (2nd consecutive Governmental Activities-only Disclaimer over $199.77M untracked capital assets; $0 federal QC, $184,443 state penalties); and (6) County of Del Norte (6-opinion-unit Qualified GAAP on $24.76M SEFA — SEFA total NOT QC, $0 federal QC, ERP rollout). Strictly non-additive.",
+      "ethics_tag": "Strictly Non-Additive · Live GSA FAC Primary PDFs Verified (0 FY26 Cures, Scope Caveats Intact)",
+      "source_url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000409610",
+      "source_label": "GSA Federal Audit Clearinghouse (app.fac.gov) FY2024–FY2025 Single Audit PDFs"
+    }
+  ],
+  "cms_partb_q4_wound_and_rpm_outliers": {
+    "aggregation_policy": "non_additive",
+    "practitioner_count": 6,
+    "oig_leie_exclusions_count": 0,
+    "doj_or_fca_charges_count": 0,
+    "combined_cy2024_part_b_usd": 88847622.42,
+    "combined_cy2024_visible_q4_and_rpm_usd": 58910461.58,
+    "framing_caveat": "All six clinicians document verifiable statistical billing outliers in official CMS Medicare Part B CY2022–CY2024 public datasets with full NPPES & CMS Revalidation group/clinic affiliation disclosure. All 6 have 0 HHS OIG LEIE exclusions and 0 DOJ/FCA criminal or civil charges; no allegation of fraud or unlawful conduct is made.",
+    "practitioners": [
+      {
+        "id": "w22-cms-01",
+        "npi": "1245934967",
+        "name": "Nicole Castillo, PA-C",
+        "group_affiliation": "Harbor Wound Care P.C. (Org NPI 1427922392, 29-provider Colton/Banning/Pomona group)",
+        "city": "Pomona",
+        "specialty": "Physician Assistant",
+        "nppes_sole_proprietor": "YES",
+        "cy2024_part_b_usd": 22612938.04,
+        "cy2024_beneficiaries": 176,
+        "cy2024_visible_q4_usd": 8495087.24,
+        "cy2024_suppressed_lt11_gap_usd": 13974309.94,
+        "cy2023_visible_part_b_usd": 54775.34,
+        "yoy_multiple": 412.83,
+        "caveat_note": "Uncharged statistical billing-concentration outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Live NPPES confirms Sole Proprietor = YES (enumerated 2023-03-28); CMS Revalidation links Castillo to Harbor Wound Care P.C. (Org NPI 1427922392).",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-cms-02",
+        "npi": "1043410871",
+        "name": "Jamison Feramisco, MD, PhD",
+        "group_affiliation": "San Diego Dermatology Partners APC (Org NPI 1396304986, multi-location La Mesa/San Diego/Sonora)",
+        "city": "San Diego",
+        "specialty": "Dermatology",
+        "nppes_sole_proprietor": "NO",
+        "cy2024_part_b_usd": 20534191.69,
+        "cy2024_beneficiaries": 2736,
+        "cy2024_visible_q4_usd": 16429711.96,
+        "cy2024_suppressed_lt11_gap_usd": 628383.6,
+        "cy2023_visible_part_b_usd": 6091514.86,
+        "yoy_multiple": 3.37,
+        "caveat_note": "Uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Discloses multi-location dermatology/wound-care practice leadership at San Diego Dermatology Partners APC (Org NPI 1396304986); NPPES Sole Proprietor = NO.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-cms-03",
+        "npi": "1235123142",
+        "name": "Khosrow Mehrany, MD",
+        "group_affiliation": "Khosrow Mehrany MD Inc. (Modesto & San Jose Mohs/transplant dermatology practice)",
+        "city": "Modesto",
+        "specialty": "Micrographic Dermatologic Surgery",
+        "nppes_sole_proprietor": "NO",
+        "cy2024_part_b_usd": 16857998.52,
+        "cy2024_beneficiaries": 1001,
+        "cy2024_visible_q4_usd": 16017922.46,
+        "cy2024_suppressed_lt11_gap_usd": 19100.42,
+        "cy2023_visible_part_b_usd": 7653641.1,
+        "yoy_multiple": 2.2,
+        "caveat_note": "Uncharged single-code (Q4164 Helicoll: $16.02M across 60 benes = $266,965/bene; 95.0% of Part B) statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Board-certified Mohs surgeon operating Khosrow Mehrany MD Inc. (Modesto & San Jose).",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-cms-04",
+        "npi": "1982186508",
+        "name": "Hardeep Mundh, FNP",
+        "group_affiliation": "Mundh NP & Garretson MD Medical Corp. / Feather River Health Solutions (Org NPI 1013596683, 6-clinician rural group)",
+        "city": "Live Oak",
+        "specialty": "Nurse Practitioner",
+        "nppes_sole_proprietor": "NO",
+        "cy2024_part_b_usd": 12884793.01,
+        "cy2024_beneficiaries": 914,
+        "cy2024_visible_q4_usd": 7133070.84,
+        "cy2024_suppressed_lt11_gap_usd": 5625053.81,
+        "cy2023_visible_part_b_usd": 67515.69,
+        "yoy_multiple": 190.84,
+        "caveat_note": "Uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Co-owner/Authorized Official of 6-clinician rural medical group Mundh NP & Garretson MD Medical Corp. (Org NPI 1013596683, DBA Feather River Health Solutions, Live Oak).",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-cms-05",
+        "npi": "1194211151",
+        "name": "Jenelyn Almonte, NP-C",
+        "group_affiliation": "Goldencrest Primary Care (Org NPI 1437025004) & Precision Mobile MD Inc. (Org NPI 1527963585)",
+        "city": "San Bernardino",
+        "specialty": "Nurse Practitioner",
+        "nppes_sole_proprietor": "NO",
+        "cy2024_part_b_usd": 12088521.35,
+        "cy2024_beneficiaries": 257,
+        "cy2024_visible_q4_usd": 7972819.65,
+        "cy2024_suppressed_lt11_gap_usd": 3890764.71,
+        "cy2023_visible_part_b_usd": 20959.34,
+        "yoy_multiple": 576.76,
+        "caveat_note": "Uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Practice Owner/Authorized Official of Goldencrest Primary Care (Org NPI 1437025004) and Precision Mobile MD Inc. (Org NPI 1527963585).",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-cms-06",
+        "npi": "1417118639",
+        "name": "David Portier, MD",
+        "group_affiliation": "Pacific Inpatient Medical Group (Senior Medical Director of Post-Acute Care Services, multi-facility SNF/post-acute RPM)",
+        "city": "Daly City",
+        "specialty": "Internal Medicine",
+        "nppes_sole_proprietor": "YES",
+        "cy2024_part_b_usd": 3869179.81,
+        "cy2024_beneficiaries": 4054,
+        "cy2024_visible_rpm_usd": 2861849.43,
+        "cy2024_rpm_services": 67725,
+        "cy2024_suppressed_lt11_gap_usd": 3967.05,
+        "cy2023_visible_part_b_usd": 1832758.25,
+        "yoy_multiple": 2.11,
+        "caveat_note": "Uncharged #1 California single-NPI RPM (99453–99458) billing-concentration outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges; 127.2x CA RPM median of $22,492.62). Senior Medical Director of Post-Acute Care Services at Pacific Inpatient Medical Group (multi-facility SNF/post-acute context).",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      }
+    ]
+  },
+  "irs_2024_2025_xml_cyber_and_related_party": {
+    "aggregation_policy": "non_additive",
+    "xml_returns_scanned": 485782,
+    "ca_gov_990_scanned": 5969,
+    "approved_count": 4,
+    "rejected_and_excluded_count": 2,
+    "rejection_policy_note": "Two candidate Schedule L Part II insider-loan hits were rejected and strictly excluded after raw IRS XML Part X balance-sheet verification proved the preparers inverted the loan-direction checkbox (loans were liabilities lent BY officers TO the nonprofits, with Part X Line 5 ReceivablesFromOfficersEtcGrp = $0).",
+    "disclosures": [
+      {
+        "id": "w22-irs-01",
+        "ein": "95-2047121",
+        "org_name": "Congregational Homes Inc. (dba Mt. San Antonio Gardens)",
+        "city": "Pomona",
+        "tax_yr": "2023 (FYE 2024-09-30)",
+        "xml_object_id": "202522259349302552",
+        "gross_cyber_loss_usd": 498465,
+        "insurance_recovery_usd": 250000,
+        "net_unrecovered_loss_usd": 248465,
+        "gov_grants_usd": 103779,
+        "operating_deficit_usd": -6020908,
+        "caveat_note": "Explicitly external cyber-incident victimhood (NOT internal embezzlement or insider wrongdoing): promptly reported to police, FBI, and insurer; $250,000 recovered via insurance ($248,465 net unrecovered); remediated with MFA and pre-rollout security testing. FY25 operating deficit narrowed to -$400K ($41.7M rev vs. $42.1M exp).",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-irs-02",
+        "ein": "68-0238987",
+        "org_name": "Bradshaw Christian School",
+        "city": "Sacramento",
+        "tax_yr": "2023 (FYE 2024-06-30)",
+        "xml_object_id": "202530569349301133",
+        "schedule_l_facility_rent_usd": 2331180,
+        "gov_grants_usd": 730300,
+        "independent_board_ratio": "1/7",
+        "fy25_net_assets_usd": 8464169,
+        "caveat_note": "Operates with sustained operating surpluses ($1.58M FY24; $1.01M FY25; $8.46M net assets) and reports an active conflict-of-interest policy. No allegation of above-market rent or unlawful self-dealing; documents sworn Schedule L ($2.33M insider facility lease to BBC Enterprises LLC) and 1/7 independent board concentration.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-irs-03",
+        "ein": "95-3034133",
+        "org_name": "ASSE International Inc.",
+        "city": "Laguna Beach",
+        "tax_yr": "2023 (FYE 2024-08-31)",
+        "xml_object_id": "202531559349301503",
+        "schedule_l_recruiters_usd": 2168250,
+        "gov_grants_usd": 3096210,
+        "usaspending_state_dept_usd": 41567947.33,
+        "operating_deficit_usd": -3110450,
+        "independent_board_ratio": "4/5",
+        "caveat_note": "Reports a 4/5 independent board and annual board approval of ongoing conflicts at fiscal year start; overseas partner offices (PIE, Mondo Insieme, Campus Careers) are standard operational foreign exchange recruiters. Framed strictly as disclosed related-party concentration ($2.17M = 21.0% of revenue) amid multi-year deficits.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-irs-04",
+        "ein": "27-0421556",
+        "org_name": "Serve the People Inc.",
+        "city": "Santa Ana",
+        "tax_yr": "2023 (FYE 2024-06-30)",
+        "xml_object_id": "202520929349301407",
+        "schedule_l_founder_rent_usd": 1492018,
+        "gov_grants_usd": 5003733,
+        "usaspending_hhs_usd": 14355417.0,
+        "independent_board_ratio": "11/11",
+        "caveat_note": "Reports an 11/11 independent board and signed conflict-of-interest policy. No allegation of above-market rent or unlawful conduct; documents $1.49M annual founder-director facility lease (Dr. Dimitri Sirakoff) at a federally funded FQHC alongside FY2024–FY2025 Single Audit internal-control findings.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      }
+    ]
+  },
+  "ca_portals_revoked_and_oag_delinquent_grantees": {
+    "aggregation_policy": "non_additive",
+    "grantee_records_verified": 6,
+    "records": [
+      {
+        "id": "w22-fiscal-grants-tamien-nation-irs-revoked-post-rev-105m-cash-489m-grants",
+        "entity_name": "Tamien Nation",
+        "ein": "86-1578458",
+        "irs_auto_revocation_date": "2025-05-15",
+        "post_revocation_fiscal_cash_usd": 1046961.45,
+        "total_fiscal_cash_usd": 1708912.16,
+        "grants_portal_awards_usd": 4893323.0,
+        "form_990_filings_on_record": 0,
+        "mandatory_caveat": "Tamien Nation is an NAHC-listed California Native American Tribe (PRC § 21080.3.1 / AB 52) eligible for Coastal Conservancy (PRC § 31113), CEC, OPR/LCI, CNRA, and DOC tribal grants AS A TRIBE independent of federal 501(c)(3) status. Framed strictly as a 501(c)(3)/Form 990 public-transparency gap, NOT statutory ineligibility.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-ca-grants-shuvah-israel-network-caloes-csnsgp-117m-dual-irs-revoked",
+        "entity_name": "Shuvah Israel Torah Center Network",
+        "eins": [
+          "85-3854763",
+          "86-2328852",
+          "46-5755882",
+          "93-3659000"
+        ],
+        "unreinstated_non_church_revoked_grants_usd": 447788.0,
+        "fy24_26_csnsgp_network_total_usd": 1167788.0,
+        "prior_fy23_24_fiscal_cash_usd": 254924.0,
+        "mandatory_caveat": "Live IRS Auto-Revocation records prove Shuvah Beverlywood (93-3659000) was auto-revoked 2026-05-15 and RETROACTIVELY REINSTATED effective 2026-05-15 (2026-08 is its reinstatement date). Under Cal OES CSNSGP rules, churches/synagogues are automatically tax-exempt under IRC § 508(c)(1)(A) (applies to parent synagogue Shuvah Israel Torah Center 46-5755882, FILING_REQ=06, NOT to unreinstated non-church revoked 501(c)(3) affiliates My Jewish Library Inc. 85-3854763 revoked 2023-05-15 and Kinder Shuvah 86-2328852 revoked 2026-05-15). Awards at 8853 W. Pico Blvd. (Kinder Shuvah FY24-25; Shuvah Israel Torah Center FY25-26) occurred in consecutive fiscal years.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-ca-grants-self-determination-initiative-irs-revoked-cdcr-862k",
+        "entity_name": "Self Determination Initiative",
+        "ein": "20-0405916",
+        "irs_auto_revocation_date": "2020-05-15",
+        "cdcr_grants_portal_commitments_usd": 862139.0,
+        "open_fiscal_cash_verified_usd": 0.0,
+        "mandatory_caveat": "Confirmed NOT a name collision (ProPublica NTEE I40 Offender Rehab, '% MELINDA WILLIAMS', matching CDCR IPG 2025–2028 grantee). Figures ($862,139 across 2 awards) are California Grants Portal commitments with $0 Open FI$Cal cash disbursements verified yet; CDCR could potentially disburse via a fiscal sponsor or require reinstatement prior to drawdown.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-fiscal-del-norte-senior-center-oag-delinquent-csd-330m",
+        "entity_name": "Del Norte Senior Center, Inc.",
+        "ein": "94-2321066",
+        "ca_oag_ct_number": "024706",
+        "fy25_26_fiscal_cash_usd": 583454.62,
+        "fy22_26_fiscal_cash_usd": 3295735.66,
+        "mandatory_caveat": "FY2024 Single Audit material weakness was CURED in FY2025 (zero findings). Active IRS 501(c)(3) with current Form 990 filings (TAX_PRD=202506). CA OAG Delinquent is strictly current Dec. 2026 registry status overlapping FY25-26 CSD disbursements (delinquency start date not backdated).",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-fiscal-scott-valley-indian-community-oag-delinquent-cnra-947k",
+        "entity_name": "Scott Valley Indian Community",
+        "ein": "85-3218128",
+        "ca_oag_ct_number": "CT0289103",
+        "fy25_26_fiscal_cash_usd": 857500.0,
+        "fy24_26_fiscal_cash_usd": 946500.0,
+        "mandatory_caveat": "Live Dec. 2026 IRS EO BMF proves active 501(c)(3) status AND that TY2025 Form 990 WAS filed (TAX_PRD=202512; ProPublica simply has not digitized it yet). CA OAG Delinquent is strictly current Dec. 2026 registry status; CNRA ancestral land acquisition/tribal stewardship grants may qualify tribal community entities independently of CA OAG charitable solicitation status.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-fiscal-grants-ready-to-work-stockton-irs-revoked-cwdb-750k",
+        "entity_name": "Ready to Work",
+        "ein": "81-4884512",
+        "irs_auto_revocation_date": "2026-05-15",
+        "pre_revocation_fiscal_cash_usd": 483348.14,
+        "cwdb_grant_award_usd": 750000.0,
+        "mandatory_caveat": "All $483,348.14 in Open FI$Cal CWDB cash (through Nov. 13, 2025) and the March 31, 2026 grant end date were strictly PRE-revocation (preceded May 15, 2026 IRS auto-revocation). Anomaly is the 3-year Form 990 non-filing lapse (FY2023–FY2025) following a -$642,892 FY2022 deficit.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      }
+    ]
+  },
+  "fac_fy24_fy25_single_audits": {
+    "aggregation_policy": "non_additive",
+    "single_audits_verified": 6,
+    "audits": [
+      {
+        "id": "w22-fac-montebello-fy25-hotel-enterprise-qualified-gaap-1m-unreconciled-cash",
+        "entity_name": "City of Montebello",
+        "report_id": "2025-06-GSAFAC-0000421232",
+        "uei": "FP57WF3LE323",
+        "fac_accepted_date": "2026-06-30",
+        "sefa_total_usd": 9115734,
+        "unreconciled_hotel_cash_usd": 1001623,
+        "proprietary_fund_deficits_usd": 38520428,
+        "federal_questioned_costs_usd": 0,
+        "caveat_note": "Hotel-only GAAP qualification (Hilton Garden Inn & Home2Suites; all other opinion units Unmodified), Unmodified federal compliance with $0 federal questioned costs; $1,001,623 is unreconciled cash variances, not proven misappropriation.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-fac-mono-county-fy25-dual-hud-qualified-657k-qc-sefa-omission",
+        "entity_name": "County of Mono",
+        "report_id": "2025-06-GSAFAC-0000409610",
+        "uei": "L7XGDNTU7B98",
+        "fac_accepted_date": "2026-05-18",
+        "sefa_total_usd": 11739621,
+        "known_questioned_costs_usd": 657152,
+        "fhwa_sefa_omission_usd": 3748000,
+        "gasb18_landfill_liability_mw_usd": 7487670,
+        "caveat_note": "Cleanly separates $657,152 Known Questioned Costs ($360K CDBG + $297,152 HOME unverified borrower insurance/occupancy, not proven borrower fraud) from $3.75M FHWA SEFA omission ($0 QC) and $7.49M GASB 18 landfill liability MW.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      {
+        "id": "w22-fac-south-gate-fy25-431k-projected-hud-cdbg-hcvp-payroll-qc",
+        "entity_name": "City of South Gate",
+        "report_id": "2025-06-GSAFAC-0000414423",
+        "uei": "WL7DME3FJSW4",
+        "fac_accepted_date": "2026-04-01",
+        "sefa_total_usd": 20564318,
+        "known_sample_questioned_costs_usd": 47299,
+        "projected_questioned_costs_usd": 431400,
+        "insurance_fund_deficit_usd": 9144880,
+        "caveat_note": "Distinguishes $47,299 Known Sample Questioned Costs from $431,400 Projected Questioned Costs; Unmodified federal compliance opinion (Significant Deficiencies, not Material Weaknesses); fixed-percentage payroll allocations represent unsupported time documentation rather than proven unallowable work.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-fac-baldwin-park-usd-2yr-disclaimer-199m-untracked-capital-assets",
+        "entity_name": "Baldwin Park Unified School District",
+        "report_id": "2025-06-GSAFAC-0000417595",
+        "uei": "TPAVUYXCR631",
+        "fac_accepted_date": "2026-05-15",
+        "sefa_total_usd": 46460817,
+        "sefa_2yr_total_usd": 110554892,
+        "untracked_net_capital_assets_usd": 199770335,
+        "state_compliance_penalties_usd": 184443,
+        "federal_questioned_costs_usd": 0,
+        "caveat_note": "2nd consecutive Disclaimer of Opinion applies strictly to Governmental Activities due to missing capital asset ledger ($199.77M net capital assets), while Major Funds and federal compliance are Unmodified with $0 federal questioned costs ($184,443 are state compliance penalties). No allegation of missing physical facilities or theft.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      },
+      {
+        "id": "w22-fac-lyric-sf-fy24-hud-earmark-qualified-220k-duplicate-preaward-qc",
+        "entity_name": "Lavender Youth Recreation and Information Center, Inc. (LYRIC)",
+        "report_id": "2024-06-GSAFAC-0000429069",
+        "uei": "TVDXWTJN6MD8",
+        "fac_accepted_date": "2026-09-25",
+        "sefa_total_usd": 1811652,
+        "known_questioned_costs_usd": 219656,
+        "caveat_note": "Qualified Compliance Opinion on HUD Congressional Earmark B-23-CP-CA-0189 ($54,799 duplicate claims + $116,043 pre-award + $48,814 15% vs 10% indirect; accepted 18 months late). Auditors attributed errors to first-time Single Audit inexperience (no intentional fraud alleged); management plans to request HUD cost-substitution offsets.",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH"
+      },
+      {
+        "id": "w22-fac-del-norte-county-fy25-six-unit-qualified-gaap-welfare-unreconciled",
+        "entity_name": "County of Del Norte",
+        "report_id": "2025-06-GSAFAC-0000432098",
+        "uei": "GJ66N7JBB1F7",
+        "fac_accepted_date": "2026-10-08",
+        "sefa_total_usd": 24764852,
+        "federal_questioned_costs_usd": 0,
+        "caveat_note": "$24,764,852 is total FY2025 SEFA federal awards administered under the 6-opinion-unit Qualified GAAP Opinion — NOT federal questioned costs (Unmodified federal compliance opinion, $0 federal questioned costs). Management attributed breakdown to a countywide ERP/financial system rollout; no fraud alleged.",
+        "verdict": "CONFIRMED_WITH_CAVEAT"
+      }
+    ]
+  },
+  "methodology_and_ethics_disclaimer": "All 24 Wave 22 candidates were adversarially audited by breakthrough-skeptic-22 against live CMS Part B CY2022–CY2024 APIs, NPPES v2.1, CMS Revalidation, HHS OIG LEIE, 10 untapped 2024–2025 IRS TEOS Form 990 XML archives (485,782 returns), Dec. 2026 IRS Auto-Revocation & CA EO BMF, CA Open FI$Cal, CA Grants Portal, Dec. 2026 CA OAG Registry, and verbatim FY2024–FY2025 GSA FAC Single Audit PDFs. Two IRS XML candidates failed Part X balance-sheet verification and were strictly excluded; all 22 approved discoveries are integrated across 12 cases classified strictly as improper_payments or unverified_spending (0 confirmed_fraud) under a strict non-additive policy."
+}

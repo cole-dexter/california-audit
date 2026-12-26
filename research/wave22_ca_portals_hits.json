@@ -1,0 +1,553 @@
+{
+  "metadata": {
+    "wave": 22,
+    "miner": "ca-portals-miner-22",
+    "generated_utc": "2026-12-26T14:45:00Z",
+    "mission": "6 significant, provable, previously unreported California state vendor/grant anomalies from live California Open FI$Cal (FY2022-FY2026 Department & Monthly Vendor Transaction CSVs) and California Grants Portal (FY2023-FY2026 CSVs) cross-referenced against the Dec. 8, 2026 IRS Auto-Revocation List, Dec. 2026 IRS CA EO BMF, and Dec. 2026 CA OAG Registry of Charities and Fundraisers.",
+    "overlap_check": "Verified 0 overlaps against /home/antigravity/cole-dexter/california-audit/src/data/audit-dataset.json (354 cases, 397 entities) and all Wave 16-21 research files.",
+    "ca_oag_date_rule_compliance": "All post-revocation claims are anchored strictly to official IRS Auto-Revocation effective dates (confirmed unreinstated in Dec. 2026 IRS EO BMF with blank reinstatement date). CA OAG Delinquent findings are framed strictly as current Dec. 2026 CA OAG status overlapping active 2025-2026 state disbursements; CA OAG Current Issuance Date is never interpreted as a delinquency date."
+  },
+  "discoveries": [
+    {
+      "id": "w22-fiscal-grants-tamien-nation-irs-revoked-post-rev-105m-cash-489m-grants",
+      "rank": 1,
+      "category": "Post-IRS-Auto-Revocation State Disbursements & Zero-990 Nonprofit Grants",
+      "entity_name": "Tamien Nation",
+      "ein": "86-1578458",
+      "city_state_zip": "San Jose, CA 95155-8053",
+      "agency": "California State Coastal Conservancy, California Energy Commission, Governor's Office of Land Use and Climate Innovation (OPR/LCI), California Natural Resources Agency, and California Department of Conservation",
+      "region": "Santa Clara County / Bay Area (Multi-County)",
+      "timeframe": "2023-10-23 to 2029-06-30 (Post-Revocation Cash: 2025-06-05 to 2026-06-08)",
+      "title": "IRS Auto-Revoked Nonprofit Tamien Nation Collected $1.05M in Post-Revocation Cash Across 4 California Agencies ($1.71M Total Paid, $4.89M in Active State Grants) While Never Filing a Single Form 990",
+      "headline_metric": "$1,046,961.45 in verified post-IRS-auto-revocation cash disbursements (20 transactions across 4 agencies, June 5, 2025\u2013June 8, 2026); $1,708,912.16 total Open FI$Cal cash paid (31 tx, FY23\u2013FY26); $4,893,323.00 in active California Grants Portal awards; ZERO Form 990s ever filed.",
+      "amount_low_usd": 1046961.45,
+      "amount_high_usd": 4893323.0,
+      "amount_basis": "Low bound ($1,046,961.45) is exact Open FI$Cal cash disbursed strictly on/after the May 15, 2025 IRS auto-revocation date (20 transactions across State Coastal Conservancy, CEC, OPR, and CNRA through June 8, 2026). High bound ($4,893,323.00) is total active California Grants Portal awards across 3 agencies (FY2023-24 through FY2025-26), including a new $100,000 Department of Conservation grant starting March 1, 2026 (9.5 months post-revocation).",
+      "irs_auto_revocation_record": {
+        "ein": "86-1578458",
+        "legal_name": "TAMIEN NATION",
+        "address": "PO BOX 8053, SAN JOSE, CA 95155-8053",
+        "exemption_type": "03 (501(c)(3))",
+        "ruling_date": "2021-04-01",
+        "revocation_date": "2025-05-15",
+        "revocation_posting_date": "2025-08-12",
+        "reinstatement_date": null,
+        "in_dec2026_eo_bmf": false,
+        "form_990_filings_on_record": 0
+      },
+      "open_fiscal_disbursements": {
+        "total_fy23_to_fy26_usd": 1708912.16,
+        "total_tx_count": 31,
+        "pre_revocation_usd": 661950.71,
+        "pre_revocation_tx_count": 11,
+        "post_revocation_usd": 1046961.45,
+        "post_revocation_tx_count": 20,
+        "post_revocation_date_range": "2025-06-05 to 2026-06-08",
+        "post_revocation_by_department": {
+          "State Coastal Conservancy": {
+            "amount_usd": 519870.68,
+            "tx_count": 5
+          },
+          "Energy Resources Conservation (CEC)": {
+            "amount_usd": 305649.35,
+            "tx_count": 8
+          },
+          "Office of Planning & Research (OPR/LCI)": {
+            "amount_usd": 121441.42,
+            "tx_count": 6
+          },
+          "Sec Natural Resources (CNRA)": {
+            "amount_usd": 100000.0,
+            "tx_count": 1
+          }
+        },
+        "sample_post_revocation_transactions": [
+          {
+            "date": "2026-06-08",
+            "dept": "State Coastal Conservancy",
+            "document_id": "3760.00023317.0.00001.0001",
+            "amount_usd": 163869.87,
+            "fund": "General Fund"
+          },
+          {
+            "date": "2026-06-08",
+            "dept": "State Coastal Conservancy",
+            "document_id": "3760.00023316.0.00001.0001",
+            "amount_usd": 73044.36,
+            "fund": "General Fund"
+          },
+          {
+            "date": "2026-06-08",
+            "dept": "State Coastal Conservancy",
+            "document_id": "3760.00023315.0.00001.0001",
+            "amount_usd": 10327.87,
+            "fund": "General Fund"
+          },
+          {
+            "date": "2026-06-05",
+            "dept": "Office of Planning & Research",
+            "document_id": "0650.00023468.0.00001.0001",
+            "amount_usd": 6266.14,
+            "fund": "General Fund"
+          },
+          {
+            "date": "2026-06-05",
+            "dept": "Office of Planning & Research",
+            "document_id": "0650.00023461.0.00001.0001",
+            "amount_usd": 4923.01,
+            "fund": "General Fund"
+          }
+        ]
+      },
+      "california_grants_portal_awards": [
+        {
+          "portal_id": "59223",
+          "grant_id": "16790",
+          "fiscal_year": "2023-2024",
+          "agency": "Governor's Office of Land Use and Climate Innovation",
+          "amount_usd": 2989995.0,
+          "start_date": "2024-04-15",
+          "end_date": "2026-10-15",
+          "title": "Cultural Fire & Land Stewardship for Wildfire & Climate"
+        },
+        {
+          "portal_id": "116958",
+          "grant_id": "1683",
+          "fiscal_year": "2024-2025",
+          "agency": "Coastal Conservancy",
+          "amount_usd": 1803328.0,
+          "start_date": "2024-09-05",
+          "end_date": "2029-06-30",
+          "title": "Tamien Nation Cultural Fire Stewardship Program"
+        },
+        {
+          "portal_id": "184071",
+          "grant_id": "62166",
+          "fiscal_year": "2025-2026",
+          "agency": "Department of Conservation",
+          "amount_usd": 100000.0,
+          "start_date": "2026-03-01",
+          "end_date": "2029-02-28",
+          "title": "Tamien Nation Land Conservancy Capacity & Project Development",
+          "post_revocation_award": true
+        }
+      ],
+      "framing_and_caveats": "Tamien Nation is a non-federally-recognized tribe incorporated as a California 501(c)(3) nonprofit (EIN 86-1578458, IRS ruling April 2021). Unlike federally recognized sovereign tribes (which are exempt from Form 990), non-federally-recognized tribal nonprofits operating under 501(c)(3) must file annual Form 990s to retain tax-exempt status. Tamien Nation never filed a Form 990 and was auto-revoked effective May 15, 2025 (posted Aug. 12, 2025), yet 4 separate state agencies disbursed $1,046,961.45 in General Fund and climate funds after revocation and a 5th agency (Department of Conservation) initiated a new $100,000 grant 9.5 months post-revocation.",
+      "novelty_verification": "Web searches across Tamien Nation, EIN 86-1578458, Energy Commission, Coastal Conservancy, and IRS revocation returned only promotional grant announcements (Candid Native Philanthropy May 2024, Contra Costa News Sept 2024) and zero investigative press or audit reporting on its May 2025 IRS auto-revocation or post-revocation disbursements.",
+      "provenance_urls": [
+        "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
+        "https://data.ca.gov/dataset/california-grants-portal-grant-awards-2025-2026",
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+        "https://projects.propublica.org/nonprofits/organizations/861578458"
+      ]
+    },
+    {
+      "id": "w22-ca-grants-shuvah-israel-network-caloes-csnsgp-117m-dual-irs-revoked",
+      "rank": 2,
+      "category": "Multi-Entity Grant Stacking & Post-IRS-Revocation Security Grants",
+      "entity_name": "Shuvah Israel Torah Center Network (My Jewish Library Inc / Kinder Shuvah / Shuvah Israel Torah Center / Shuvah Beverlywood)",
+      "ein": "85-3854763 (My Jewish Library Inc); 86-2328852 (Kinder Shuvah); 46-5755882 (Shuvah Israel Torah Center); 93-3659000 (Shuvah Beverlywood)",
+      "city_state_zip": "8853-8855 W. Pico Blvd. & 1818 S. Robertson Blvd., Los Angeles, CA 90035",
+      "agency": "California Governor's Office of Emergency Services (Cal OES)",
+      "region": "Los Angeles County",
+      "timeframe": "2024-12-01 to 2027-12-31 (plus prior FY2021-22 award disbursed April-May 2024)",
+      "title": "Single Los Angeles Synagogue Network (Shuvah Israel) Collected $1.17M Across 5 Cal OES Security Grants via 4 Affiliated Entities\u2014Including $447,788 to Two IRS Auto-Revoked Entities and $470,000 Before 501(c)(3) Ruling",
+      "headline_metric": "$1,167,788.00 in FY2024-25 & FY2025-26 Cal OES Nonprofit Security Grants across 5 awards to 4 affiliated entities ($1,422,712.00 including $254,924.00 Open FI$Cal cash paid in 2024); $447,788.00 to two IRS auto-revoked zero-990 entities at 8853-8855 W. Pico Blvd. (including $197,788 awarded 18.5 months post-revocation) plus $470,000 to an entity whose IRS 501(c)(3) ruling was not issued until Aug. 2026.",
+      "amount_low_usd": 447788.0,
+      "amount_high_usd": 1422712.0,
+      "amount_basis": "Low bound ($447,788.00) is the combined Cal OES CSNSGP awards to the two unreinstated IRS auto-revoked entities at 8853-8855 W. Pico Blvd. (My Jewish Library Inc $197,788 + Kinder Shuvah $250,000). High bound ($1,422,712.00) is the full multi-entity Shuvah Israel network total across 5 FY24-26 CSNSGP grants ($1,167,788) plus $254,924.00 in verified FY2023-24 Open FI$Cal Cal OES cash disbursements to Shuvah Israel Torah Center.",
+      "affiliated_entities_breakdown": [
+        {
+          "entity_name": "My Jewish Library Inc",
+          "ein": "85-3854763",
+          "address": "8855 W. Pico Blvd., Los Angeles, CA 90035-3335",
+          "irs_status": "IRS Auto-Revoked effective 2023-05-15 (posted 2023-08-14); unreinstated in Dec. 2026 EO BMF; 0 Form 990s filed",
+          "cal_oes_grants": [
+            {
+              "portal_id": "146814",
+              "grant_id": "78639",
+              "fy": "2024-2025",
+              "amount_usd": 197788.0,
+              "start_date": "2024-12-01",
+              "end_date": "2026-12-31"
+            }
+          ],
+          "anomaly": "Awarded and commenced 18.5 months AFTER federal IRS auto-revocation under CSNSGP, which requires 501(c)(3) status."
+        },
+        {
+          "entity_name": "Kinder Shuvah",
+          "ein": "86-2328852",
+          "address": "8853 W. Pico Blvd., Los Angeles, CA 90035-3335",
+          "irs_status": "IRS Auto-Revoked effective 2026-05-15 (posted 2026-08-11); unreinstated in Dec. 2026 EO BMF; 0 Form 990s filed",
+          "cal_oes_grants": [
+            {
+              "portal_id": "146721",
+              "grant_id": "78639",
+              "fy": "2024-2025",
+              "amount_usd": 250000.0,
+              "start_date": "2024-12-01",
+              "end_date": "2026-12-31"
+            }
+          ],
+          "anomaly": "Co-located at exact same 8853 W. Pico Blvd. address as parent Shuvah Israel Torah Center; IRS auto-revoked mid-grant."
+        },
+        {
+          "entity_name": "Shuvah Beverlywood",
+          "ein": "93-3659000",
+          "address": "1818 S. Robertson Blvd., Los Angeles, CA",
+          "irs_status": "Active in Dec. 2026 EO BMF, but IRS 501(c)(3) ruling date is 2026-08-01; 0 Form 990s on record",
+          "cal_oes_grants": [
+            {
+              "portal_id": "147033",
+              "grant_id": "78639",
+              "fy": "2024-2025",
+              "amount_usd": 250000.0,
+              "start_date": "2024-12-01",
+              "end_date": "2026-12-31"
+            },
+            {
+              "portal_id": "180291",
+              "grant_id": "123166",
+              "fy": "2025-2026",
+              "amount_usd": 220000.0,
+              "start_date": "2026-03-01",
+              "end_date": "2027-12-31"
+            }
+          ],
+          "anomaly": "Awarded two consecutive Cal OES CSNSGP grants ($470,000 total) starting Dec. 2024 and March 2026, prior to its Aug. 2026 IRS 501(c)(3) ruling date."
+        },
+        {
+          "entity_name": "Shuvah Israel Torah Center",
+          "ein": "46-5755882",
+          "address": "8853 W. Pico Blvd., Los Angeles, CA 90035",
+          "irs_status": "Active in Dec. 2026 EO BMF (ruling Nov. 2014; church/synagogue exempt from Form 990)",
+          "cal_oes_grants": [
+            {
+              "portal_id": "180294",
+              "grant_id": "123166",
+              "fy": "2025-2026",
+              "amount_usd": 250000.0,
+              "start_date": "2026-03-01",
+              "end_date": "2027-12-31"
+            }
+          ],
+          "open_fiscal_prior_cash": [
+            {
+              "date": "2024-04-19",
+              "document_id": "0690.00268898.0.00001.0001",
+              "amount_usd": 54924.0,
+              "fund": "Federal Trust Fund"
+            },
+            {
+              "date": "2024-05-03",
+              "document_id": "0690.00270807.0.00001.0001",
+              "amount_usd": 200000.0,
+              "fund": "General Fund"
+            }
+          ],
+          "anomaly": "Parent synagogue explicitly lists My Jewish Library, Kinder Shuvah, and Beverlywood/1818 Rooftop as 'Our organizations' on shuvahisrael.org/about; received $697,788 in FY24-26 CSNSGP grants at 8853-8855 W. Pico Blvd. alone."
+        }
+      ],
+      "framing_and_caveats": "CSNSGP grants fund physical target hardening for nonprofits at risk of hate-motivated violence, and congregations themselves are exempt from Form 990 filing. However, separate non-church 501(c)(3) affiliates (My Jewish Library Inc and Kinder Shuvah) ARE subject to Form 990/990-N filing and were auto-revoked by the IRS. Cal OES awarded 5 separate grants totaling $1,167,788 across 4 affiliated entities in 15 months\u2014including $197,788 to My Jewish Library Inc 18.5 months after IRS revocation\u2014indicating a lack of entity-level IRS verification and cross-affiliate cap controls.",
+      "novelty_verification": "Web searches across Shuvah Israel, Kinder Shuvah, My Jewish Library, CSNSGP, Cal OES, and IRS revocation found only a routine Jan. 2022 Cal OES press release ($200K award) and zero investigative reporting on the 4-entity grant stacking or dual IRS auto-revocations.",
+      "provenance_urls": [
+        "https://data.ca.gov/dataset/california-grants-portal-grant-awards-2024-2025",
+        "https://data.ca.gov/dataset/california-grants-portal-grant-awards-2025-2026",
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+        "https://shuvahisrael.org/about",
+        "https://projects.propublica.org/nonprofits/organizations/853854763",
+        "https://projects.propublica.org/nonprofits/organizations/862328852"
+      ]
+    },
+    {
+      "id": "w22-ca-grants-self-determination-initiative-irs-revoked-cdcr-862k",
+      "rank": 3,
+      "category": "Post-IRS-Auto-Revocation State Grants (CDCR)",
+      "entity_name": "Self Determination Initiative",
+      "ein": "20-0405916",
+      "city_state_zip": "Ontario, CA 91761-9322",
+      "agency": "California Department of Corrections and Rehabilitation (CDCR)",
+      "region": "San Bernardino County / Lassen County (CDCR Prisons)",
+      "timeframe": "2025-07-01 to 2028-12-01",
+      "title": "CDCR Awarded $862,139 Across Two Active 2025\u20132028 Prison Grants to Self Determination Initiative Five to Six Years After Its May 2020 IRS Auto-Revocation (Last Form 990: 2013 with $1 Revenue)",
+      "headline_metric": "$862,139.00 across 2 active CDCR Innovative Programming Grants (FY2024-25 $719,841 + FY2025-26 $142,298) starting 5.1 and 6.1 years AFTER May 15, 2020 IRS auto-revocation; unreinstated in Dec. 2026 EO BMF; last Form 990 filed for 2013 reporting $1 revenue.",
+      "amount_low_usd": 862139.0,
+      "amount_high_usd": 862139.0,
+      "amount_basis": "Sum of two active California Grants Portal awards from CDCR to Self Determination Initiative: PortalID 118131 ($719,841.00, 2025-07-01 to 2028-06-30, Lassen County) and PortalID 187437 ($142,298.00, 2026-07-01 to 2028-12-01).",
+      "irs_auto_revocation_record": {
+        "ein": "20-0405916",
+        "legal_name": "SELF DETERMINATION INITIATIVE",
+        "address": "1555 E HOLT BLVD UNIT 3454, ONTARIO, CA 91761-9322",
+        "exemption_type": "03 (501(c)(3))",
+        "revocation_date": "2020-05-15",
+        "revocation_posting_date": "2020-08-11",
+        "reinstatement_date": null,
+        "in_dec2026_eo_bmf": false,
+        "last_form_990_year": 2013,
+        "last_form_990_revenue_usd": 1
+      },
+      "california_grants_portal_awards": [
+        {
+          "portal_id": "118131",
+          "grant_id": "117258",
+          "fiscal_year": "2024-2025",
+          "agency": "CA Department of Corrections and Rehabilitation",
+          "amount_usd": 719841.0,
+          "start_date": "2025-07-01",
+          "end_date": "2028-06-30",
+          "counties": "Lassen",
+          "title": "Self Determination Initiative"
+        },
+        {
+          "portal_id": "187437",
+          "grant_id": "150732",
+          "fiscal_year": "2025-2026",
+          "agency": "CA Department of Corrections and Rehabilitation",
+          "amount_usd": 142298.0,
+          "start_date": "2026-07-01",
+          "end_date": "2028-12-01",
+          "counties": "Statewide/Unspecified",
+          "title": "Self Determination Initiative"
+        }
+      ],
+      "framing_and_caveats": "Verified against the Dec. 2026 IRS CA EO BMF that NO active California tax-exempt organization named 'Self Determination Initiative' exists. Confirmed listed as an official CDCR grantee on cdcr.ca.gov/rehabilitation/innovative-programming-grant-ipg-2025-2028-awards/. While ProPublica's legacy metadata shows a stale ruling date of Oct. 2020 (last tax period 2016), the authoritative Dec. 8, 2026 IRS Auto-Revocation bulk file lists EIN 20-0405916 as revoked effective May 15, 2020 with a blank reinstatement date, and it is absent from the Dec. 2026 IRS EO BMF.",
+      "novelty_verification": "Web searches across 'Self Determination Initiative', CDCR, Innovative Programming Grant, Ontario, and EIN 20-0405916 returned only CDCR's own IPG 2025-2028 awards listing and zero prior press or audit coverage.",
+      "provenance_urls": [
+        "https://data.ca.gov/dataset/california-grants-portal-grant-awards-2024-2025",
+        "https://data.ca.gov/dataset/california-grants-portal-grant-awards-2025-2026",
+        "https://www.cdcr.ca.gov/rehabilitation/innovative-programming-grant-ipg-2025%E2%80%912028-awards/",
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+        "https://projects.propublica.org/nonprofits/organizations/200405916"
+      ]
+    },
+    {
+      "id": "w22-fiscal-del-norte-senior-center-oag-delinquent-csd-330m",
+      "rank": 4,
+      "category": "CA OAG Delinquent Charity & Single Audit Material Weakness Receiving Multi-Year State Disbursements",
+      "entity_name": "Del Norte Senior Center, Inc.",
+      "ein": "94-2321066",
+      "ca_oag_ct_number": "024706",
+      "ca_sos_number": "0771549",
+      "city_state_zip": "Crescent City, CA 95531",
+      "agency": "California Department of Community Services & Development (CSD)",
+      "region": "Del Norte County / Far North",
+      "timeframe": "2022-07-13 to 2026-06-12 (FY2022-23 through FY2025-26)",
+      "title": "CA OAG-Delinquent Del Norte Senior Center Collected $3.30M Across 372 CSD Cash Disbursements (FY22\u2013FY26; $583K in FY25\u201326 Through June 2026) Following a FY2024 Single Audit Material Weakness",
+      "headline_metric": "$3,295,735.66 in verified Open FI$Cal cash disbursements across 372 transactions (FY2022-23 through FY2025-26, including $583,454.62 in FY2025-26 through June 12, 2026) to a charity currently listed as Delinquent on the Dec. 2026 CA OAG Registry (CT 024706) whose FY2024 Single Audit reported a material weakness in internal controls.",
+      "amount_low_usd": 583454.62,
+      "amount_high_usd": 3295735.66,
+      "amount_basis": "Low bound ($583,454.62) is FY2025-26 Open FI$Cal cash disbursed through June 12, 2026 overlapping its current Dec. 2026 CA OAG Delinquent status. High bound ($3,295,735.66) is the 4-year FY2022-23 through FY2025-26 Open FI$Cal cash total from CSD across 372 transactions.",
+      "ca_oag_record": {
+        "registration_number": "024706",
+        "fein": "94-2321066",
+        "sos_entity_number": "0771549",
+        "entity_name": "DEL NORTE SENIOR CENTER, INC.",
+        "city": "CRESCENT CITY",
+        "state": "CA",
+        "current_dec2026_status": "Delinquent",
+        "note": "Current Dec. 2026 CA OAG Registry status only; CA OAG Current Issuance Date is not used as a delinquency start date."
+      },
+      "open_fiscal_disbursements": {
+        "total_fy22_to_fy26_usd": 3295735.66,
+        "total_tx_count": 372,
+        "date_range": "2022-07-13 to 2026-06-12",
+        "by_fiscal_year": {
+          "FY2022-23": 828552.02,
+          "FY2023-24": 965449.21,
+          "FY2024-25": 918279.81,
+          "FY2025-26": 583454.62
+        },
+        "department": "Community Services & Development (4700)",
+        "sample_recent_transactions": [
+          {
+            "date": "2026-06-12",
+            "document_id": "4700.00068846.0.00001.0001",
+            "amount_usd": 7707.98,
+            "fund": "Federal Trust Fund"
+          },
+          {
+            "date": "2026-06-09",
+            "document_id": "4700.00068666.0.00001.0001",
+            "amount_usd": 11647.54,
+            "fund": "Federal Trust Fund"
+          },
+          {
+            "date": "2026-05-18",
+            "document_id": "4700.00068369.0.00001.0001",
+            "amount_usd": 2093.14,
+            "fund": "Federal Trust Fund"
+          }
+        ]
+      },
+      "single_audit_and_990_context": {
+        "irs_status": "Active 501(c)(3) in Dec. 2026 EO BMF (not IRS revoked)",
+        "fy2024_form_990_revenue_usd": 2366317,
+        "fy2024_form_990_expenses_usd": 2387067,
+        "fy2024_single_audit_finding": "Material weakness in internal controls over financial reporting/money controls (FY2024 Single Audit, $2.2M spent)."
+      },
+      "framing_and_caveats": "Del Norte Senior Center, Inc. remains active with the IRS and delivers LIHEAP/CSBG services for rural Del Norte County, and its FY2025 Single Audit reported no findings after the FY2024 material weakness. However, it is currently listed as 'Delinquent' on the Dec. 2026 CA OAG Registry of Charities and Fundraisers (CT 024706), which prohibits charitable solicitation and signals unresolved state charitable reporting noncompliance overlapping $583,454.62 in FY2025-26 CSD disbursements.",
+      "novelty_verification": "Web searches returned only a 2019 California Court of Appeal civil decision against a former bookkeeper (Del Norte Senior Ctr., Inc. v. Stelling) and zero reporting on its current CA OAG delinquency, FY2024 material weakness, or $3.30M in FY2022-FY2026 CSD disbursements.",
+      "provenance_urls": [
+        "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
+        "https://rct.doj.ca.gov/Verification/Web/Search.aspx",
+        "https://projects.propublica.org/nonprofits/organizations/942321066",
+        "https://philanthropy.org/990/report/942321066/del-norte-senior-center-inc"
+      ]
+    },
+    {
+      "id": "w22-fiscal-scott-valley-indian-community-oag-delinquent-cnra-947k",
+      "rank": 5,
+      "category": "CA OAG Delinquent Nonprofit Receiving Large State Natural Resources Cash Disbursements",
+      "entity_name": "Scott Valley Indian Community",
+      "ein": "85-3218128",
+      "ca_oag_ct_number": "CT0289103",
+      "ca_sos_number": "4657146",
+      "city_state_zip": "Woodland / Fort Jones, CA 95776",
+      "agency": "California Natural Resources Agency (Secretary for Natural Resources)",
+      "region": "Siskiyou County / Far North",
+      "timeframe": "2025-04-22 to 2026-04-24 (FY2024-25 and FY2025-26)",
+      "title": "CA OAG-Delinquent Nonprofit Scott Valley Indian Community Collected $946,500 in General Fund Grants from California Natural Resources Agency ($857,500 in Feb\u2013April 2026) Despite Zero Digitized 990s on ProPublica",
+      "headline_metric": "$946,500.00 in verified Open FI$Cal General Fund cash disbursements across 3 transactions (April 2025\u2013April 2026, including $857,500.00 in Feb\u2013April 2026) to a non-federally-recognized tribal 501(c)(3) currently listed as Delinquent on the Dec. 2026 CA OAG Registry (CT0289103).",
+      "amount_low_usd": 857500.0,
+      "amount_high_usd": 946500.0,
+      "amount_basis": "Low bound ($857,500.00) is FY2025-26 Open FI$Cal General Fund cash disbursed in Feb. and April 2026 ($545,000 + $312,500). High bound ($946,500.00) includes the prior $89,000.00 FY2024-25 CNRA disbursement on April 22, 2025.",
+      "ca_oag_record": {
+        "registration_number": "CT0289103",
+        "fein": "85-3218128",
+        "sos_entity_number": "4657146",
+        "entity_name": "SCOTT VALLEY INDIAN COMMUNITY",
+        "city": "WOODLAND",
+        "state": "CA",
+        "current_dec2026_status": "Delinquent",
+        "note": "Current Dec. 2026 CA OAG Registry status only; CA OAG Current Issuance Date is not used as a delinquency start date."
+      },
+      "open_fiscal_disbursements": {
+        "total_fy24_to_fy26_usd": 946500.0,
+        "total_tx_count": 3,
+        "date_range": "2025-04-22 to 2026-04-24",
+        "department": "Secretary for Natural Resources (0540)",
+        "transactions": [
+          {
+            "date": "2025-04-22",
+            "fy": "2024-25",
+            "document_id": "0540.00011203.0.00001.0001",
+            "amount_usd": 89000.0,
+            "account": "Grants and Subventions - Gov",
+            "fund": "General Fund"
+          },
+          {
+            "date": "2026-02-11",
+            "fy": "2025-26",
+            "document_id": "0540.00013916.0.00001.0001",
+            "amount_usd": 545000.0,
+            "account": "Grants and Subventions - Gov",
+            "fund": "General Fund"
+          },
+          {
+            "date": "2026-04-24",
+            "fy": "2025-26",
+            "document_id": "0540.00014426.0.00001.0001",
+            "amount_usd": 312500.0,
+            "account": "Grants and Subventions - Gov",
+            "fund": "General Fund"
+          }
+        ]
+      },
+      "framing_and_caveats": "Scott Valley Indian Community (EIN 85-3218128) is an active IRS 501(c)(3) (ruling Feb. 2021) supporting descendants of the Ruffey Rancheria and Etna Band of Indians in Siskiyou County; third-party charity tracker Veridonate cites a 2025 Form 990 reporting $6.6M in revenue (primarily for ancestral land acquisition) and $150,244 in program spending, though ProPublica Nonprofit Explorer has no digitized 990s on file. Under California Government Code Section 12586, a charity listed as Delinquent with the CA OAG Registry (CT0289103) is out of compliance with state charitable reporting rules while receiving $857,500 in 2026 General Fund subventions.",
+      "novelty_verification": "Web searches across Scott Valley Indian Community, EIN 85-3218128, CNRA, Natural Resources, and delinquent returned only nonprofit directory listings (Candid, Veridonate, First Nations Development Institute) and zero press or audit reporting.",
+      "provenance_urls": [
+        "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
+        "https://rct.doj.ca.gov/Verification/Web/Search.aspx",
+        "https://projects.propublica.org/nonprofits/organizations/853218128",
+        "https://veridonate.org/charities/853218128"
+      ]
+    },
+    {
+      "id": "w22-fiscal-grants-ready-to-work-stockton-irs-revoked-cwdb-750k",
+      "rank": 6,
+      "category": "IRS Auto-Revoked Nonprofit Receiving State Workforce Grants During 3-Year 990 Non-Filing Window",
+      "entity_name": "Ready to Work",
+      "ein": "81-4884512",
+      "city_state_zip": "119 E. Weber Ave., Stockton, CA 95202-2704",
+      "agency": "California Workforce Development Board (CWDB)",
+      "region": "San Joaquin County / Central Valley",
+      "timeframe": "2024-04-01 to 2026-03-31 (Open FI$Cal Cash: 2024-07-09 to 2025-11-13)",
+      "title": "Stockton Homeless-Reentry Nonprofit Ready to Work Collected $483,348 in CWDB Cash ($750K Award) Across 2024\u20132025 While Failing to File Three Straight Form 990s, Triggering May 2026 IRS Auto-Revocation",
+      "headline_metric": "$750,000.00 California Workforce Development Board grant ('Power of Work', April 2024\u2013March 2026) and $483,348.14 in verified Open FI$Cal General Fund cash disbursements (16 transactions, July 2024\u2013Nov. 2025) paid during the 3-year Form 990 non-filing period (FY2023\u2013FY2025) that triggered May 15, 2026 IRS auto-revocation.",
+      "amount_low_usd": 483348.14,
+      "amount_high_usd": 750000.0,
+      "amount_basis": "Low bound ($483,348.14) is exact Open FI$Cal General Fund cash disbursed by California Workforce Development Board (Dept 7120) across 16 transactions from July 9, 2024 to Nov. 13, 2025. High bound ($750,000.00) is the full California Grants Portal award amount (PortalID 60663, GrantID 29804, April 1, 2024\u2013March 31, 2026).",
+      "irs_auto_revocation_record": {
+        "ein": "81-4884512",
+        "legal_name": "READY TO WORK",
+        "address": "119 E WEBER AVE, STOCKTON, CA 95202-2704",
+        "exemption_type": "03 (501(c)(3))",
+        "ruling_date": "2017-05-01",
+        "revocation_date": "2026-05-15",
+        "revocation_posting_date": "2026-08-11",
+        "reinstatement_date": null,
+        "in_dec2026_eo_bmf": false,
+        "last_form_990_year": 2022,
+        "last_form_990_revenue_usd": 1228109,
+        "last_form_990_expenses_usd": 1871001
+      },
+      "open_fiscal_disbursements": {
+        "total_fy24_to_fy26_usd": 483348.14,
+        "total_tx_count": 16,
+        "date_range": "2024-07-09 to 2025-11-13",
+        "by_fiscal_year": {
+          "FY2024-25": 424034.73,
+          "FY2025-26": 59313.41
+        },
+        "department": "CA Workforce Investment Board (7120)",
+        "sample_recent_transactions": [
+          {
+            "date": "2025-11-13",
+            "document_id": "7120.00007509.0.00001.0001",
+            "amount_usd": 10716.9,
+            "fund": "General Fund"
+          },
+          {
+            "date": "2025-10-29",
+            "document_id": "7120.00007442.0.00001.0001",
+            "amount_usd": 13035.95,
+            "fund": "General Fund"
+          },
+          {
+            "date": "2025-10-14",
+            "document_id": "7120.00007367.0.00001.0001",
+            "amount_usd": 31386.54,
+            "fund": "General Fund"
+          },
+          {
+            "date": "2025-07-25",
+            "document_id": "7120.00006935.0.00001.0001",
+            "amount_usd": 4174.02,
+            "fund": "General Fund"
+          }
+        ]
+      },
+      "california_grants_portal_awards": [
+        {
+          "portal_id": "60663",
+          "grant_id": "29804",
+          "fiscal_year": "2023-2024",
+          "agency": "Workforce Development Board",
+          "amount_usd": 750000.0,
+          "start_date": "2024-04-01",
+          "end_date": "2026-03-31",
+          "counties": "San Joaquin",
+          "title": "Power of Work"
+        }
+      ],
+      "framing_and_caveats": "Ready to Work's Open FI$Cal cash disbursements ($483,348.14 through Nov. 13, 2025) and grant performance period (through March 31, 2026) occurred prior to the May 15, 2026 IRS auto-revocation effective date, so this is NOT framed as post-revocation disbursement. Rather, it demonstrates a severe state grant-monitoring blind spot: Ready to Work ran a -$642,892 deficit on its final FY2022 Form 990 ($1.23M revenue vs. $1.87M expenses) and then failed to file three consecutive annual IRS Form 990s (FY2023\u2013FY2025) while drawing down $483,348.14 in state General Fund workforce grants, culminating in federal 501(c)(3) auto-revocation in May 2026 (unreinstated as of Dec. 2026).",
+      "novelty_verification": "Web searches across 'Ready to Work', Stockton, EIN 81-4884512, CWDB, and IRS revocation returned only Ready to Work's own website and ProPublica profile, with zero press or audit coverage of its 3-year 990 lapse or May 2026 IRS auto-revocation.",
+      "provenance_urls": [
+        "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
+        "https://data.ca.gov/dataset/california-grants-portal-grant-awards-2023-2024",
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip",
+        "https://projects.propublica.org/nonprofits/organizations/814884512"
+      ]
+    }
+  ]
+}

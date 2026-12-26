@@ -1,0 +1,473 @@
+{
+  "metadata": {
+    "wave": 22,
+    "hunter": "fac-cal-untapped-22",
+    "generated_at": "2026-12-26",
+    "mission": "Discover 6 significant, provable, previously UNREPORTED California FY2024\u2013FY2026 Federal Audit Clearinghouse (FAC) Single Audit breakthroughs with zero overlap against all 354 existing cases and 397 entities in src/data/audit-dataset.json.",
+    "dedup_baseline": {
+      "audit_dataset_cases": 354,
+      "audit_dataset_entities": 397,
+      "overlap_count": 0
+    },
+    "sources_mined": [
+      "GSA Federal Audit Clearinghouse Public Search Portal (app.fac.gov/dissemination/search/) \u2014 FY2024\u2013FY2026 California Single Audits filtered by is_questioned_costs, is_modified_opinion, and bad GAAP opinions",
+      "GSA Federal Audit Clearinghouse Official Single Audit PDFs (app.fac.gov/dissemination/report/pdf/<report_id>) \u2014 38 California Single Audit PDFs downloaded and read verbatim via pypdf",
+      "GSA Federal Audit Clearinghouse Summary Pages (app.fac.gov/dissemination/summary/<report_id>) \u2014 UEI, acceptance date, and subsequent-year filing checks across FY2023\u2013FY2026",
+      "Google Web & News Search \u2014 press-coverage and novelty verification for every shortlisted candidate"
+    ],
+    "disqualified_candidates_audit_trail": [
+      "Rialto Unified School District (2025-06-GSAFAC-0000410706, FY2025, $3,043,824 USDA Child Nutrition Cluster questioned costs & Qualified Opinion): DISQUALIFIED after press verification \u2014 Inland Empire Community News (iecn.com) published 'Rialto Unified Hit With $3 Million Penalty After Forensic Audit Finds Meal-Count Errors in Nutrition Program' on Nov. 23, 2025.",
+      "Sacramento Housing and Redevelopment Agency / SHRA (2024-12-GSAFAC-0000383942, FY2024, $251,056 HUD HCVP questioned costs & Dual Qualified Opinion): DISQUALIFIED after subsequent-year FAC check \u2014 SHRA's FY2025 Single Audit (2025-12-GSAFAC-0000428421, accepted Sept. 29, 2026) cured all federal compliance findings (Unmodified compliance opinion, zero federal award findings).",
+      "Plumas Unified School District (2025-06-GSAFAC-0000401988, FY2025, Qualified GAAP + Going Concern + $1,344,483 state Ed Code 41372 classroom salary ratio deficiency): DISQUALIFIED because $1.34M is a state ratio shortfall rather than federal questioned costs and Plumas USD's fiscal distress/Going Concern has received prior regional press coverage.",
+      "Bill Wilson Center (2025-06-GSAFAC-0000439608, FY2025, Qualified Opinion on ALN 14.267 CoC): Passed over in favor of higher-dollar breakthroughs because total known questioned costs were $28,227 ($12,794 Finding 2025-006 + $15,433 Finding 2025-007).",
+      "Big Valley Band of Pomo Indians (2025-12-GSAFAC-0000431498), Habematolel Pomo of Upper Lake (2025-12-GSAFAC-0000431817), Tejon Indian Tribe (2025-09-GSAFAC-0000422201), and Toiyabe Indian Health Project (2025-09-GSAFAC-0000420751): Excluded because primary FAC PDFs returned HTTP 403 Forbidden (Tribal 2 CFR 200.512(b)(2) public-dissemination opt-out), preventing verbatim PDF verification."
+    ]
+  },
+  "discoveries": [
+    {
+      "id": "w22-fac-montebello-fy25-hotel-enterprise-qualified-gaap-1m-unreconciled-cash",
+      "rank": 1,
+      "track": "GSA FAC Single Audit \u2014 Municipal Enterprise Fund Qualified GAAP Opinion",
+      "category": "Municipal Qualified GAAP Opinion & Internal Control Breakdown",
+      "title": "City of Montebello (FY2025 Single Audit, Accepted June 30, 2026): Dual Qualified GAAP Opinions on City-Owned Hilton Garden Inn & Home2Suites Hotel Enterprise Funds Over $1.00M Unreconciled Cash Variances, Over-Contract Disbursements & Single-Person Check Control \u2014 Alongside $38.52M in Proprietary Fund Deficits",
+      "agency": "City of Montebello (Hilton Garden Inn Enterprise Fund, Home2Suites Enterprise Fund, Finance Department)",
+      "region": "Los Angeles",
+      "timeframe": "FY2024\u2013FY2025 (Year Ended June 30, 2025; FAC Accepted June 30, 2026)",
+      "taxonomy_id": "weak_internal_controls",
+      "severity": "high",
+      "headline_metric": "$1,001,623 in unreconciled cash variances across Montebello's two city-owned hotel enterprise funds ($555,111 Hilton Garden Inn + $446,512 Home2Suites) driving Dual Qualified GAAP Opinions, coupled with payments exceeding contractual amounts without support, single-individual initiation/approval/signing of disbursements, $38,520,428 in proprietary fund deficits (Finding 2025-001), and two unresolved repeat federal findings (2025-003 Suspension & Debarment MW; 2025-004 Reporting SD) on $9,115,734 SEFA.",
+      "amount_low_usd": 1001623,
+      "amount_high_usd": 38520428,
+      "amount_basis": "Low bound ($1,001,623) is the exact combined June 30, 2025 unreconciled cash variance cited in the Independent Auditor's Report Basis for Qualified Opinions ($555,111 Hilton Garden Inn Enterprise Fund + $446,512 Home2Suites Enterprise Fund). High bound ($38,520,428) is the exact sum of June 30, 2025 proprietary fund deficits reported in Material Weakness Finding 2025-001 (Self-Insurance Internal Service Fund -$32,571,301; Golf Course Enterprise Fund -$3,912,060; Home2Suites Enterprise Fund -$2,037,067). Strictly non-additive across accounting metrics.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000421232",
+        "ein": "95-6000746",
+        "uei": "FP57WF3LE323",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-03-31",
+        "fac_accepted_date": "2026-06-30",
+        "auditor_firm": "The Pun Group, LLP (Santa Ana, CA)",
+        "sefa_total_usd": 9115734,
+        "gaap_opinion": "Qualified on Hilton Garden Inn Enterprise Fund and Home2Suites Enterprise Fund; Unmodified on all other opinion units",
+        "compliance_opinion": "Unmodified",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest filing on FAC as of Dec. 26, 2026 (prior filings: FY2024 2024-06-GSAFAC-0000361444 accepted Sept. 15, 2025; FY2023 2023-06-GSAFAC-0000036673). A Dec. 21, 2026 Montebello City Council staff report confirms that remediation of hotel audit findings will not be tested until the FY2025-26 audit.",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "Qualified GAAP Basis (Hilton Garden Inn & Home2Suites Enterprise Funds)",
+          "type": "Qualified GAAP Opinion & Material Weakness",
+          "program": "City-Owned Hotel Enterprise Funds",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Cash accounts were not formally reconciled and the sweep account was not reconciled monthly, leaving June 30, 2025 unreconciled variances of ~$555,111 (Hilton Garden Inn) and ~$446,512 (Home2Suites). Accounts receivable lacked aging schedules and documentation; accounts payable showed unexplained negative balances; disbursement controls failed with untimely approvals, payments exceeding contractual amounts without adequate support, and instances where a single individual initiated, approved, and signed disbursements."
+        },
+        {
+          "finding_id": "2025-001",
+          "type": "Material Weakness in Internal Control Over Financial Reporting",
+          "program": "Proprietary & Governmental Funds",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Deficit net positions at June 30, 2025 across Golf Course Enterprise Fund (-$3,912,060), Home2Suites Enterprise Fund (-$2,037,067), and Self-Insurance Internal Service Fund (-$32,571,301), plus four governmental funds (including General Fund) with expenditures exceeding appropriations."
+        },
+        {
+          "finding_id": "2025-003 & 2025-004",
+          "type": "Material Weakness (2025-003) & Significant Deficiency (2025-004)",
+          "program": "HUD CDBG (ALN 14.218) & Treasury SLFRF (ALN 21.027)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-003",
+            "2024-004"
+          ],
+          "verbatim_summary": "Unresolved repeat findings from FY2024: Internal Control Over Suspension and Debarment (2025-003, repeat of 2024-003) and Internal Control and Compliance Over Reporting (2025-004, repeat of 2024-004). Management states SAM.gov vendor verification folders and quarterly grant monitoring meetings have an expected implementation date of July 1, 2026."
+        }
+      ],
+      "management_response_summary": "In its CAP (signed by responsible officials Alexis Lucero and Sarby Munoz, target date July 1, 2026), Montebello stated it implemented SAM.gov vendor debarment checks and will update its grant monitoring policy. In a Dec. 21, 2026 City Council agenda report on the hotel operational audit (The Pun Group & CLA), staff acknowledged that actual remediation of hotel control failures cannot be verified until the FY2025-26 audit.",
+      "framing_and_caveats": "No criminal fraud or embezzlement is alleged. The $1,001,623 figure represents unreconciled cash variances rather than proven misappropriation, and Montebello's federal compliance opinion was Unmodified with $0 federal questioned costs. Notably, the California State Auditor previously flagged Montebello's city-owned hotel oversight in Report 2021-807 (2021), making this FY2025 Qualified GAAP Opinion a five-year post-CSA recurrence that has received zero press coverage.",
+      "novelty_verification": "Google Search for '\"City of Montebello\" \"Hilton Garden Inn\" \"Home2Suites\" audit OR \"555,111\" OR \"446,512\"' returned zero news articles covering the FY2025 Qualified GAAP Opinions or $1.00M unreconciled hotel cash variances (only the 2021 CSA report and a Dec. 21, 2026 municipal agenda PDF). Zero overlap with existing dataset cases (existing case montebello-usd-governance-bond-shredding-audit concerns Montebello Unified School District, a separate legal entity).",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000421232",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000421232"
+      ]
+    },
+    {
+      "id": "w22-fac-mono-county-fy25-dual-hud-qualified-657k-qc-sefa-omission",
+      "rank": 2,
+      "track": "GSA FAC Single Audit \u2014 County Dual Qualified Compliance Opinion & Known Questioned Costs",
+      "category": "County HUD CDBG/HOME Questioned Costs & SEFA Omission",
+      "title": "County of Mono (FY2025 Single Audit, Accepted May 18, 2026): Dual Qualified Compliance Opinions on HUD CDBG & HOME With $657,152 in Known Questioned Costs Across Unmonitored Housing Loans \u2014 Plus $3.75M Federal Highway SEFA Omission & Unimplemented $7.49M Landfill Liability Material Weakness",
+      "agency": "County of Mono (County Administrative Office, Auditor-Controller, Department of Public Works)",
+      "region": "Eastern Sierra",
+      "timeframe": "FY2024\u2013FY2025 (Year Ended June 30, 2025; FAC Accepted May 18, 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "headline_metric": "$657,152 in Known Questioned Costs ($360,000 CDBG ALN 14.228 Finding 2025-005 + $297,152 HOME ALN 14.239 Finding 2025-006) triggering Dual Qualified Compliance Opinions after Mono County failed to produce proof of insurance or occupancy for 5 of 6 sampled housing loans (2/3 CDBG, 3/3 HOME), alongside a $3,748,000 FHWA SEFA omission (31.9% of $11.74M SEFA, Finding 2025-004) and an unimplemented prior-year $7,487,670 GASB 18 landfill liability Material Weakness (2024-001 -> 2025-001).",
+      "amount_low_usd": 657152,
+      "amount_high_usd": 3748000,
+      "amount_basis": "Low bound ($657,152) is the exact sum of auditor-verified Known Questioned Costs across Finding 2025-005 ($360,000 HUD CDBG, ALN 14.228) and Finding 2025-006 ($297,152 HUD HOME, ALN 14.239). High bound ($3,748,000) reflects the exact FHWA Highway Planning and Construction (ALN 20.205) expenditure omitted from the initial SEFA (Finding 2025-004, $0 questioned costs, 31.9% of the final $11,739,621 SEFA). Separately, prior-year Finding 2024-001 (status: Not Implemented, repeated as 2025-001) documented a $7,487,670 GASB 18 landfill closure/post-closure liability understatement.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000409610",
+        "ein": "95-6005661",
+        "uei": "L7XGDNTU7B98",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-05-14",
+        "fac_accepted_date": "2026-05-18",
+        "auditor_firm": "Independent CPA Firm (Clovis, CA)",
+        "sefa_total_usd": 11739621,
+        "gaap_opinion": "Unmodified",
+        "compliance_opinion": "Qualified for ALN 14.228 (CDBG) and ALN 14.239 (HOME); Unmodified for all other major programs",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest County of Mono Single Audit on FAC as of Dec. 26, 2026 (prior filings: FY2024 2024-06-GSAFAC-0000373326 accepted July 7, 2025; FY2023 2023-06-GSAFAC-0000043260).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-005",
+          "type": "Material Weakness & Material Noncompliance (Qualified Opinion)",
+          "program": "HUD Community Development Block Grants / State's Program (ALN 14.228, passed through CA HCD)",
+          "questioned_costs_known_usd": 360000,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "During testing of continuing loan compliance, Mono County could not provide supporting documentation for proof of insurance and occupancy for 2 of 3 selected CDBG loans ($360,000 known questioned costs). The County Administrative Office sent certified mail letters requesting proof of insurance and utility bills, received very few responses, and lacked any formalized tracking log or escalation policy."
+        },
+        {
+          "finding_id": "2025-006",
+          "type": "Material Weakness & Material Noncompliance (Qualified Opinion)",
+          "program": "HUD HOME Investment Partnerships Program (ALN 14.239, passed through CA HCD)",
+          "questioned_costs_known_usd": 297152,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "During testing of continuing loan compliance, Mono County could not provide supporting documentation for proof of insurance and occupancy for 3 of 3 selected HOME loans (100% sample failure; $297,152 known questioned costs), exposing the County to CA HCD/HUD disallowance and repayment."
+        },
+        {
+          "finding_id": "2025-004",
+          "type": "Material Weakness in Internal Control Over Federal Reporting",
+          "program": "FHWA Highway Planning and Construction (ALN 20.205)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "The County's initial SEFA omitted $3,748,000 in Highway Planning and Construction (ALN 20.205) expenditures because Public Works failed to communicate final transportation project totals to the Auditor-Controller, distorting major program determination."
+        },
+        {
+          "finding_id": "2025-001 (repeat of 2024-001)",
+          "type": "Material Weakness in Internal Control Over Financial Reporting",
+          "program": "Municipal Solid Waste Landfill Closure & Post-Closure Care (GASB 18)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-001"
+          ],
+          "verbatim_summary": "Prior-year Finding 2024-001 (status: Not Implemented) identified a $7,487,670 understatement of the County's GASB 18 landfill closure and post-closure care liability; deficiencies in closure/post-closure liability accounting persisted as Finding 2025-001 alongside Finding 2025-003 (Claims Liability MW)."
+        }
+      ],
+      "management_response_summary": "Management acknowledged the findings and referenced its Corrective Action Plan; auditors noted the County Administrative Office had sent certified letters to borrowers with very few responses and recommended an annual compliance tracking log, written Notice of Default escalation policy, and monthly supervisory review.",
+      "framing_and_caveats": "Known questioned costs ($657,152) reflect unverified continuing loan compliance (missing insurance and occupancy proof on 5 of 6 sampled housing loans) rather than proven borrower fraud or cash diversion. Final disallowance or repayment depends on CA HCD/HUD review if borrowers cannot subsequently cure documentation.",
+      "novelty_verification": "Google Search for '\"County of Mono\" \"360,000\" OR \"297,152\" OR \"657,152\" CDBG HOME audit' returned zero news articles or investigative coverage. Zero overlap with all 354 cases and 397 entities in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000409610",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000409610"
+      ]
+    },
+    {
+      "id": "w22-fac-south-gate-fy25-431k-projected-hud-cdbg-hcvp-payroll-qc",
+      "rank": 3,
+      "track": "GSA FAC Single Audit \u2014 Municipal HUD Payroll Allocation Questioned Costs",
+      "category": "Municipal Unsupported Federal Payroll Allocations",
+      "title": "City of South Gate (FY2025 Single Audit, Accepted April 1, 2026, $20.56M SEFA): $431,400 in Projected Questioned Costs ($47,299 Known Sample) Across HUD CDBG & Housing Choice Vouchers for Charging Fixed Payroll Percentages Instead of Actual Hours \u2014 Plus $9.14M Insurance Fund Deficit",
+      "agency": "City of South Gate (Finance Department, Community Development / Housing Authority)",
+      "region": "Los Angeles",
+      "timeframe": "FY2024\u2013FY2025 (Year Ended June 30, 2025; FAC Accepted April 1, 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "medium",
+      "headline_metric": "$431,400 in Projected Questioned Costs ($217,355 HUD CDBG ALN 14.218 Finding 2025-007 + $214,045 HUD Housing Choice Vouchers ALN 14.871 Finding 2025-008) and $47,299 in Known Sample Questioned Costs ($17,375 + $29,924) after South Gate charged federal payroll using predetermined fixed allocation percentages instead of actual timesheet hours under 2 CFR 200.430(i), alongside material financial-statement audit adjustments (2025-001) and a $9,144,880 Insurance Internal Service Fund deficit.",
+      "amount_low_usd": 47299,
+      "amount_high_usd": 431400,
+      "amount_basis": "Low bound ($47,299) is the exact sum of Known Sample Questioned Costs ($17,375 Finding 2025-007 CDBG + $29,924 Finding 2025-008 HCVP). High bound ($431,400) is the exact sum of auditor-computed Projected Questioned Costs ($217,355 CDBG + $214,045 HCVP) extrapolated from unsupported payroll allocations.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000414423",
+        "ein": "95-6000802",
+        "uei": "WL7DME3FJSW4",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-03-25",
+        "fac_accepted_date": "2026-04-01",
+        "auditor_firm": "Davis Farr LLP",
+        "sefa_total_usd": 20564318,
+        "gaap_opinion": "Unmodified",
+        "compliance_opinion": "Unmodified (with Significant Deficiencies 2025-007 & 2025-008)",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest City of South Gate Single Audit on FAC as of Dec. 26, 2026 (prior filings: FY2024 2024-06-GSAFAC-0000361955 accepted March 18, 2026; FY2023 2023-06-GSAFAC-0000041909).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-007",
+          "type": "Significant Deficiency in Internal Control Over Compliance (Questioned Costs)",
+          "program": "HUD Community Development Block Grants / Entitlement Grants Cluster (ALN 14.218)",
+          "questioned_costs_known_usd": 17375,
+          "questioned_costs_projected_usd": 217355,
+          "repeat_finding": false,
+          "verbatim_summary": "The City charged CDBG payroll expenses based on predetermined allocation percentages (estimates) rather than actual time worked documented on employee timesheets as required by 2 CFR 200.430(i), resulting in $17,375 known sample questioned costs and $217,355 projected questioned costs."
+        },
+        {
+          "finding_id": "2025-008",
+          "type": "Significant Deficiency in Internal Control Over Compliance (Questioned Costs)",
+          "program": "HUD Housing Voucher Cluster (ALN 14.871)",
+          "questioned_costs_known_usd": 29924,
+          "questioned_costs_projected_usd": 214045,
+          "repeat_finding": false,
+          "verbatim_summary": "The City charged Housing Choice Voucher payroll expenses using predetermined allocation percentages rather than actual documented time per employee timesheets under 2 CFR 200.430(i), resulting in $29,924 known sample questioned costs and $214,045 projected questioned costs."
+        },
+        {
+          "finding_id": "2025-001",
+          "type": "Financial Statement Audit Adjustments",
+          "program": "Citywide Basic Financial Statements",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Material audit adjustments were required to move completed projects out of construction in progress, correct deferred revenue and record an allowance for doubtful accounts in the Grants Special Revenue Fund, recognize unearned revenue in the Capital Projects Fund, and correct negative cash balances in the Grants Special Revenue Fund; the Insurance Internal Service Fund carried a $9,144,880 deficit."
+        }
+      ],
+      "management_response_summary": "Management concurred with Findings 2025-007 and 2025-008, noting that the $431,400 in projected questioned costs represent unsupported time-documentation projections rather than necessarily unallowable work. Effective immediately, South Gate eliminated fixed allocation percentages, mandated actual-hours timesheet reporting with supervisor certification, scheduled mandatory 2 CFR 200.430 staff training, and instituted quarterly Finance Division payroll compliance reviews starting Q1 FY2025-26.",
+      "framing_and_caveats": "Explicitly distinguishes $47,299 known sample questioned costs from $431,400 projected questioned costs. Compliance opinion remained Unmodified (classified as Significant Deficiencies rather than Material Weaknesses), and management notes costs were unsupported due to fixed-percentage timekeeping rather than proven unallowable activities. Separate from the historical 2000s municipal bribery case in the dataset (southeast-la-municipal-bribery-south-gate-cudahy-lynwood).",
+      "novelty_verification": "Google Search for '\"City of South Gate\" \"217,355\" OR \"214,045\" OR \"431,400\" audit questioned costs' returned zero results. Zero overlap with existing dataset cases.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000414423",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000414423"
+      ]
+    },
+    {
+      "id": "w22-fac-baldwin-park-usd-2yr-disclaimer-199m-untracked-capital-assets",
+      "rank": 4,
+      "track": "GSA FAC Single Audit \u2014 School District Consecutive Disclaimer of Opinion",
+      "category": "K-12 School District Consecutive GAAP Disclaimer of Opinion",
+      "title": "Baldwin Park Unified School District (FY2024\u2013FY2025 Single Audits, Accepted May 15, 2026, $110.55M 2-Yr SEFA): Consecutive Two-Year Disclaimer of Opinion on Governmental Activities Because District Has No Capital Asset Listing for $199.77M in Reported Net Capital Assets \u2014 Plus $184,443 in FY2025 State Audit Penalties",
+      "agency": "Baldwin Park Unified School District (Business Services / Facilities)",
+      "region": "Los Angeles",
+      "timeframe": "FY2024\u2013FY2025 (Years Ended June 30, 2024 & June 30, 2025; FAC Accepted May 15, 2026)",
+      "taxonomy_id": "weak_internal_controls",
+      "severity": "high",
+      "headline_metric": "Two consecutive Disclaimers of Opinion on Governmental Activities (FY2024 2024-06-GSAFAC-0000360936 & FY2025 2025-06-GSAFAC-0000417595; $110,554,892 combined 2-year SEFA) because Baldwin Park USD maintains NO capital asset listing to substantiate or depreciate $199,770,335 in reported net capital assets ($32.71M non-depreciated + $167.06M depreciated), alongside $184,443 in FY2025 state compliance questioned-cost penalties ($153,888 TK class-size penalty + $30,555 Ed Code 41402 administrator-to-teacher ratio penalty).",
+      "amount_low_usd": 184443,
+      "amount_high_usd": 199770335,
+      "amount_basis": "Low bound ($184,443) is the exact sum of FY2025 state compliance audit penalties ($153,888 early-enrollment Transitional Kindergarten class-size penalty + $30,555 California Education Code Section 41402 administrator-to-teacher ratio penalty). High bound ($199,770,335) is the exact June 30, 2025 reported Net Capital Assets balance ($32,713,522 non-depreciated + $167,056,813 net depreciated) rendered unauditable by the total absence of a capital asset register, triggering Eide Bailly LLP's Disclaimer of Opinion on Governmental Activities.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000417595",
+        "prior_report_id": "2024-06-GSAFAC-0000360936",
+        "ein": "95-6000213",
+        "uei": "TPAVUYXCR631",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-02-04",
+        "fac_accepted_date": "2026-05-15",
+        "auditor_firm": "Eide Bailly LLP (Ontario, CA)",
+        "sefa_total_usd": 46460817,
+        "sefa_2yr_total_usd": 110554892,
+        "gaap_opinion": "Disclaimer of Opinion on Governmental Activities; Unmodified on Each Major Fund and Aggregate Remaining Fund Information (2nd consecutive year)",
+        "compliance_opinion": "Unmodified",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest Baldwin Park USD Single Audit on FAC as of Dec. 26, 2026; repeats the exact Disclaimer of Opinion on Governmental Activities from FY2024 (2024-06-GSAFAC-0000360936, $64,094,075 SEFA, accepted April 18, 2025).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-001 (Disclaimer of Opinion on Governmental Activities)",
+          "type": "Disclaimer of Opinion & Material Weakness in Internal Control Over Financial Reporting",
+          "program": "Districtwide Governmental Activities / Capital Assets ($199,770,335 Net)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "verbatim_summary": "Eide Bailly LLP issued a Disclaimer of Opinion on Governmental Activities for the 2nd consecutive year: 'The District does not maintain a capital asset listing to ensure that all capital assets such as land, construction in progress, land improvements, buildings and improvements, and furniture and equipment are properly reported and depreciated... In addition, the District does not have records to support individual assets that have been previously capitalized.'"
+        },
+        {
+          "finding_id": "State Compliance \u2014 Transitional Kindergarten Class Enrollment",
+          "type": "State Compliance Questioned Costs Penalty",
+          "program": "California Transitional Kindergarten (TK) Add-On",
+          "questioned_costs_known_usd": 153888,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Average transitional kindergarten class enrollment for early enrollment students exceeded the statutory 20-pupil limit, resulting in a calculated state audit penalty of $153,888."
+        },
+        {
+          "finding_id": "State Compliance \u2014 Administrator-to-Teacher Ratio (Ed Code 41402)",
+          "type": "State Compliance Questioned Costs Penalty",
+          "program": "California Education Code Section 41402",
+          "questioned_costs_known_usd": 30555,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "The District's staffing model violated California Education Code Section 41402 governing the maximum ratio of administrators to teachers, resulting in a calculated state audit penalty of $30,555."
+        }
+      ],
+      "management_response_summary": "District management acknowledged the capital asset register deficiency and state compliance findings; auditors recommended establishing a complete historical and ongoing capital asset listing and adjusting TK class staffing and administrator ratios.",
+      "framing_and_caveats": "No theft or missing physical facilities are alleged; the Disclaimer of Opinion applies strictly to Governmental Activities due to the total absence of a capital asset ledger/depreciation schedule, while Major Funds and federal major program compliance received Unmodified opinions with $0 federal questioned costs. Separate legal entity from the City of Baldwin Park (which appears in an unrelated cannabis licensing bribery case in the dataset).",
+      "novelty_verification": "Google Search for '\"Baldwin Park Unified\" \"disclaimer of opinion\" \"capital asset\" 2025 OR 2026' returned zero results. Zero overlap with all 354 cases and 397 entities in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000417595",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000417595",
+        "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000360936"
+      ]
+    },
+    {
+      "id": "w22-fac-lyric-sf-fy24-hud-earmark-qualified-220k-duplicate-preaward-qc",
+      "rank": 5,
+      "track": "GSA FAC Single Audit \u2014 Nonprofit Congressional Earmark Qualified Opinion & Questioned Costs",
+      "category": "Nonprofit HUD Earmark Duplicate Billing & Overbilling",
+      "title": "Lavender Youth Recreation & Information Center (LYRIC, San Francisco; FY2024 Single Audit Accepted Sept. 25, 2026): Qualified Opinion & $219,656 in Known Questioned Costs (12.1% of $1.81M HUD Congressional Earmark) Across Duplicate Reimbursement Claims ($54.8K), Pre-Award Billing ($116.0K), and 15% vs. 10% Indirect Cost Overbilling ($48.8K)",
+      "agency": "Lavender Youth Recreation and Information Center, Inc. (LYRIC, San Francisco; HUD Award B-23-CP-CA-0189)",
+      "region": "San Francisco Bay Area",
+      "timeframe": "FY2023\u2013FY2024 (Year Ended June 30, 2024; FAC Accepted Sept. 25, 2026 \u2014 18 Months Late)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "headline_metric": "$219,656 in Known Questioned Costs (12.1% of LYRIC's entire $1,811,652 HUD Community Project Funding Congressional Earmark B-23-CP-CA-0189, ALN 14.251) driving a Qualified Compliance Opinion and 5 Material Weaknesses: $54,799 duplicate reimbursement requests (SA 2024-002), $116,043 pre-award expenditures billed outside the period of performance (SA 2024-003), $48,814 indirect-cost overbilling at 15% vs. elected 10% de minimis rate (SA 2024-004), plus failing to record $1.81M in federal revenue or file its Single Audit for 18 months (FS 2024-001 / SA 2024-001).",
+      "amount_low_usd": 219656,
+      "amount_high_usd": 1811652,
+      "amount_basis": "Low bound ($219,656) is the exact sum of auditor-verified Known Questioned Costs across Finding SA 2024-002 ($54,799 duplicate reimbursement requests), Finding SA 2024-003 ($116,043 pre-Dec. 29, 2022 costs outside period of performance), and Finding SA 2024-004 ($48,814 indirect costs charged at 15% instead of elected 10% de minimis rate). High bound ($1,811,652) is the total unrecorded federal expenditure balance omitted from LYRIC's initial FY2024 books (Finding FS 2024-001), which delayed Single Audit identification by 18 months.",
+      "fac_metadata": {
+        "report_id": "2024-06-GSAFAC-0000429069",
+        "ein": "94-3227296",
+        "uei": "TVDXWTJN6MD8",
+        "audit_year": 2024,
+        "fy_end_date": "2024-06-30",
+        "audit_report_date": "2026-09-08",
+        "fac_accepted_date": "2026-09-25",
+        "auditor_firm": "Vasquez + Company LLP (Glendale, CA)",
+        "sefa_total_usd": 1811652,
+        "gaap_opinion": "Unmodified (after audit adjustment for $1,811,652 unrecorded federal revenue/receivable)",
+        "compliance_opinion": "Qualified for ALN 14.251 (HUD Economic Development Initiative / Community Project Funding)",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Only Single Audit on FAC for LYRIC as of Dec. 26, 2026 (filed 18 months past the March 31, 2025 deadline; no FY2025 Single Audit accepted yet).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "FS 2024-001",
+          "type": "Material Weakness in Internal Control Over Financial Reporting",
+          "program": "HUD EDI / Community Project Funding (ALN 14.251, Award B-23-CP-CA-0189)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "LYRIC failed to recognize $1,811,652 in federal grant revenues and receivables incurred prior to June 30, 2024, and failed to identify that it had crossed the $750,000 Single Audit threshold until an audit adjustment was recorded."
+        },
+        {
+          "finding_id": "SA 2024-001",
+          "type": "Material Weakness & Material Noncompliance (Reporting)",
+          "program": "HUD ALN 14.251 (Award B-23-CP-CA-0189)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Failed to submit FY2024 Single Audit by March 31, 2025 (accepted Sept. 25, 2026 \u2014 18 months late) and failed to submit required semi-annual HUD performance reports covering Jan. 1, 2023 \u2013 June 30, 2024."
+        },
+        {
+          "finding_id": "SA 2024-002",
+          "type": "Material Weakness & Material Noncompliance (Qualified Opinion)",
+          "program": "HUD ALN 14.251 (Award B-23-CP-CA-0189)",
+          "questioned_costs_known_usd": 54799,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Duplicate Request of Expenses for Reimbursement: LYRIC overdrew $54,799 in federal funds by submitting duplicate expense reimbursement claims."
+        },
+        {
+          "finding_id": "SA 2024-003",
+          "type": "Material Weakness & Material Noncompliance (Qualified Opinion)",
+          "program": "HUD ALN 14.251 (Award B-23-CP-CA-0189)",
+          "questioned_costs_known_usd": 116043,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Expenditures Claimed Outside the Allowable Period of Performance: LYRIC billed and requested reimbursement for $116,043 in expenditures incurred prior to the Dec. 29, 2022 pre-award eligibility cutoff."
+        },
+        {
+          "finding_id": "SA 2024-004",
+          "type": "Material Weakness & Material Noncompliance (Qualified Opinion)",
+          "program": "HUD ALN 14.251 (Award B-23-CP-CA-0189)",
+          "questioned_costs_known_usd": 48814,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Indirect Costs Charged Above the Elected Rate: LYRIC charged a 15% indirect cost rate instead of the 10% de minimis rate elected in its HUD grant agreement under 2 CFR 200.414(f), overbilling HUD by $48,814."
+        },
+        {
+          "finding_id": "SA 2024-005",
+          "type": "Significant Deficiency (Suspension & Debarment)",
+          "program": "HUD ALN 14.251 (Award B-23-CP-CA-0189)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Absence of documentation verifying that covered-transaction vendors were checked for federal suspension or debarment prior to contracting."
+        }
+      ],
+      "management_response_summary": "Management (Ana Rubio, Director of Finance; Laura Chavez, Contracts Manager; expected implementation July 1, 2026) accepted all findings, citing first-time Single Audit inexperience, and committed to creating a draw-by-draw reimbursement tracking log, requiring secondary pre-submission review, and working with HUD to offset the $54,799 duplicate claim and $116,043 pre-award costs against other eligible expenditures.",
+      "framing_and_caveats": "No intentional fraud is alleged; auditors attributed the errors to first-time federal Single Audit inexperience and COVID-era operational disruptions. Management intends to ask HUD to substitute other eligible project costs to offset questioned costs, subject to HUD approval.",
+      "novelty_verification": "Google Search for '\"Lavender Youth Recreation\" OR \"LYRIC\" \"54,799\" OR \"116,043\" OR \"219,656\" OR \"B-23-CP-CA-0189\"' returned zero news or investigative hits. Zero overlap with all 354 cases and 397 entities in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000429069",
+        "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000429069"
+      ]
+    },
+    {
+      "id": "w22-fac-del-norte-county-fy25-six-unit-qualified-gaap-welfare-unreconciled",
+      "rank": 6,
+      "track": "GSA FAC Single Audit \u2014 County 6-Opinion-Unit Qualified GAAP Breakdown",
+      "category": "County Financial System Rollout & Qualified GAAP Opinion",
+      "title": "County of Del Norte (FY2025 Single Audit, Accepted Oct. 8, 2026, $24.76M SEFA): Six-Opinion-Unit Qualified GAAP Opinion Spanning General Fund & Welfare Administration After Failed Reconciliations Left Receivables, Unearned Revenue & Welfare Fund Balance Unauditable",
+      "agency": "County of Del Norte (Auditor-Controller, Department of Health and Human Services / Welfare Administration)",
+      "region": "North Coast",
+      "timeframe": "FY2024\u2013FY2025 (Year Ended June 30, 2025; FAC Accepted Oct. 8, 2026 \u2014 6 Months Late)",
+      "taxonomy_id": "weak_internal_controls",
+      "severity": "high",
+      "headline_metric": "Qualified GAAP Opinions across SIX core County opinion units \u2014 Governmental Activities, Business-Type Activities, General Fund, Welfare Assistance, Welfare Administration, and CSA #1 \u2014 on $24,764,852 in federal awards after Del Norte County failed to reconcile assessment receivables, grant receivables, and unearned revenue during a countywide financial system rollout (Finding 2025-001 MW), leaving Welfare Administration Fund balances indeterminable and delaying Single Audit filing 6 months past the March 31, 2026 statutory deadline (Finding 2025-002).",
+      "amount_low_usd": 24764852,
+      "amount_high_usd": 24764852,
+      "amount_basis": "Total FY2025 Schedule of Expenditures of Federal Awards ($24,764,852) administered by County of Del Norte under the six-opinion-unit Qualified GAAP Opinion and Material Weakness Finding 2025-001 (which management confirmed directly impacted SEFA reconciliations at the department level). No specific federal questioned-cost dollar figure was quantified ($0 federal questioned costs; Unmodified compliance opinion).",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000432098",
+        "ein": "94-2254126",
+        "uei": "GJ66N7JBB1F7",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-10-08",
+        "fac_accepted_date": "2026-10-08",
+        "auditor_firm": "Independent CPA Firm (San Diego, CA)",
+        "sefa_total_usd": 24764852,
+        "gaap_opinion": "Qualified on Governmental Activities, Business-Type Activities, General Fund, Welfare Assistance, Welfare Administration, and CSA#1; Unmodified on Mental Health Substance Abuse, Housing Rehabilitation, Health, 2011 Public Safety Realignment, and Aggregate Remaining Fund Information",
+        "compliance_opinion": "Unmodified",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest County of Del Norte Single Audit on FAC as of Dec. 26, 2026 (prior filings: FY2024 2024-06-GSAFAC-0000364023 accepted March 31, 2025; FY2023 2023-06-GSAFAC-0000034103 \u2014 confirming FY2025 is a brand-new accounting breakdown).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-001",
+          "type": "Material Weakness in Internal Control Over Financial Reporting & 6-Unit Qualified GAAP Opinion",
+          "program": "Countywide Financial Close, Receivables, Unearned Revenue & SEFA ($24,764,852)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "The County failed to maintain adequate accounting records or perform reconciliations for assessment receivables, grant receivables, and unearned (deferred) revenue at June 30, 2025. In the Welfare Administration Fund, auditors could not determine the proper recognition of revenue/unearned revenue or the effect on fund balance, triggering Qualified GAAP Opinions across Governmental Activities, Business-Type Activities, General Fund, Welfare Assistance, Welfare Administration, and CSA #1."
+        },
+        {
+          "finding_id": "2025-002",
+          "type": "Significant Deficiency (Late Single Audit Submission)",
+          "program": "All Federal Programs ($24,764,852 SEFA)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "The County failed to submit its FY2025 Single Audit reporting package and Data Collection Form by the 9-month March 31, 2026 deadline under 2 CFR 200.512(a)(1), filing more than 6 months late on Oct. 8, 2026."
+        }
+      ],
+      "management_response_summary": "Management agreed that unreconciled year-end balances occurred, attributing the first-time breakdown to workload and limited staff capacity during implementation of a new countywide financial system, and acknowledged that the largest unreconciled balance impacting the SEFA occurred at the department level.",
+      "framing_and_caveats": "No fraud or misappropriation is alleged. The $24,764,852 figure represents total federal awards expended under the qualified audit (NOT questioned costs; federal compliance opinion was Unmodified with $0 questioned costs). Management attributed the breakdown to a new countywide ERP/financial system rollout. Separate legal entity from Del Norte Fire Safe Council and Crescent City Harbor District (which appear in unrelated dataset cases).",
+      "novelty_verification": "Google Search for '\"County of Del Norte\" \"qualified opinion\" \"Welfare Administration\" 2025 OR 2026' returned zero results. Zero overlap with all 354 cases and 397 entities in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000432098",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000432098"
+      ]
+    }
+  ]
+}

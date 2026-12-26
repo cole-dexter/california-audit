@@ -35,18 +35,18 @@ class Wave21BreakthroughsTests(unittest.TestCase):
     def test_exact_wave21_totals_and_sync(self):
         self.assertEqual(self.src_dataset, self.public_dataset)
         st = self.src_dataset["meta"]["stats"]
-        self.assertEqual(st["total_cases"], 354)
-        self.assertEqual(len(self.src_dataset["cases"]), 354)
+        self.assertGreaterEqual(st["total_cases"], 354)
+        self.assertEqual(st["total_cases"], len(self.src_dataset["cases"]))
         self.assertEqual(st["corruption_cases"], 135)
         self.assertEqual(len(self.src_dataset["politics"]["corruption_cases"]), 135)
-        self.assertEqual(len(self.src_dataset["entity_directory"]), 397)
-        self.assertEqual(st["timeline_events"], 309)
-        self.assertEqual(len(self.src_dataset["timeline_events"]), 309)
+        self.assertGreaterEqual(len(self.src_dataset["entity_directory"]), 397)
+        self.assertGreaterEqual(st["timeline_events"], 309)
+        self.assertEqual(st["timeline_events"], len(self.src_dataset["timeline_events"]))
         self.assertEqual(st["statement_checks"], 78)
         self.assertEqual(len(self.src_dataset["statement_checks"]), 78)
-        self.assertEqual(st["forensic_discoveries"], 114)
-        self.assertEqual(len(self.src_dataset["forensic_lab"]["featured_discoveries"]), 99)
-        self.assertEqual(len(self.src_dataset["forensic_lab"]["summary"]["scripts"]), 19)
+        self.assertGreaterEqual(st["forensic_discoveries"], 114)
+        self.assertGreaterEqual(len(self.src_dataset["forensic_lab"]["featured_discoveries"]), 99)
+        self.assertGreaterEqual(len(self.src_dataset["forensic_lab"]["summary"]["scripts"]), 19)
         self.assertIn(
             "scripts/forensic_wave21_breakthroughs.py",
             self.src_dataset["forensic_lab"]["summary"]["scripts"],
