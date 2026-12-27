@@ -1,0 +1,520 @@
+{
+  "metadata": {
+    "wave": 27,
+    "track": "ca-fiscal-local-27",
+    "generated_date": "2026-12-27",
+    "sources_mined": [
+      "Open FI$Cal Monthly Vendor Transaction Files (Vendor_FY25P07.csv through Vendor_FY25P12.csv \u2014 Jan. 2026 through June 2026, plus Vendor_FY26P01.csv through Vendor_FY26P03.csv \u2014 July through Sept. 2026)",
+      "Open FI$Cal Department Vendor Transaction Files (FY22\u2013FY25 across CA Arts Council 8260, CDE 6100, CDA 4170, HCAI 4140, DHCS 4260, CDPH 4265, CalOES 0690, CPUC 8660, OEHHA 3980, CDSS 5180, DOR 5160, BSCC 5227, HCD 2240, DGS 1760, SWRCB 3940, CDFA 8570)",
+      "California Grants Portal (data.ca.gov, FY 2023-24 through FY 2025-26, updated Dec. 24, 2026)",
+      "San Francisco Controller Vendor Payments (data.sfgov.org, dataset n9pm-xkyq, FY 2022\u2013FY 2027)",
+      "Los Angeles City Controller Checkbook (controllerdata.lacity.org, dataset pggv-e4fn, FY 2022\u2013FY 2027)",
+      "IRS Automatic Revocation of Exemption List (data-download-revocation.txt, Dec. 8, 2026 \u2014 verified Column 12 reinstatement field blank)",
+      "IRS Exempt Organizations Business Master File \u2014 California (eo_ca.csv, Dec. 2026)",
+      "California Attorney General Registry of Charities and Fundraisers Delinquent/Suspended/Revoked List (Dec. 26, 2026)",
+      "California Arts Council Grantee Database (arts.ca.gov), ProPublica Nonprofit Explorer API v2, and HCAI LFIS"
+    ],
+    "dedup_verified_against": "/home/antigravity/cole-dexter/california-audit/src/data/audit-dataset.json (414 cases, 510 entities \u2014 ZERO overlap verified by EIN and full-text substring audit)",
+    "skeptic_proof_rules_enforced": [
+      "Zero churches/religious orgs exempt from Form 990 and zero NAHC-listed California Native American Tribes (Russian Jewish Community Cultural Center is a secular 501(c)(3) Adult Day Health Care Center filing full annual Form 990s under NTEE P84, not a synagogue)",
+      "All 3 IRS Auto-Revocation hits (w27-ca-01, w27-ca-02, w27-ca-03) verified against BOTH Column 12 reinstatement field (blank) AND Dec. 2026 IRS EO BMF (absent, 0 alternate CA EINs); name/entity collisions (AIMusic School / Aimusic US 46-4226663, Glenn Medical Center LLC 84-2802161, Santa Ynez Valley People Helping People 77-0338060, California Pomegranate Council 93-3620534, Alive & Free SF 94-3171846, Reach Out West End 95-2642747, The Spahr Center merged-out/cancelled grant) were proactively disqualified",
+      "Post-revocation cash disbursements split strictly into pre-posting vs. post-posting windows (Urbanists Collective: $0 pre-posting / $139,500.00 post-posting; Alliance for Youth Achievement: $21,000.00 pre-posting / $17,499.00 post-posting; Alyse Marie Presents: $0 pre-posting / $18,500.00 post-posting)",
+      "Exact statutory eligibility nuance documented for every disbursing program (CAC 501(c)(3)/Rev. & Tax. Code \u00a7 23701d direct-grantee vs. fiscal-sponsor rules, CDE Ed. Code \u00a7 47604 charter school apportionments & federal/state school grants vs. Gov. Code \u00a7 12586, CDA Bridge to Recovery & DHCS CalAIM PATH CITED grant eligibility, and SF PUC / LA City ELAP fee-for-service procurement for 501(c)(4) accreditation bodies)",
+      "CA OAG Current Issuance Date NEVER cited as a delinquency/revocation start date; all CA OAG Revoked/Delinquent statuses framed strictly as live Dec. 26, 2026 registry snapshot overlapping 2022\u20132027 disbursements",
+      "Zero prior investigative press coverage verified via Google Search for all 6 hits"
+    ],
+    "total_discoveries": 6,
+    "combined_exposure_usd": {
+      "post_revocation_cash_total": 196499.0,
+      "post_posting_post_revocation_cash_total": 175499.0,
+      "cumulative_fiscal_local_grants_total": 1148827.39
+    }
+  },
+  "discoveries": [
+    {
+      "id": "w27-ca-01",
+      "rank": 1,
+      "category": "Post-IRS-Auto-Revocation State Grant Disbursements",
+      "entity_name": "Urbanists Collective",
+      "ein": "82-2598749",
+      "ca_oag_reg_number": null,
+      "ca_sos_entity_number": null,
+      "city_state_zip": "Exeter, CA 93221-1229 (Tulare County / Visalia)",
+      "agency": "California Arts Council (Department 8260)",
+      "region": "Central Valley / Tulare County",
+      "timeframe": "FY 2022-23 \u2013 FY 2024-25 (Sept. 2022 \u2013 Dec. 2024)",
+      "title": "CA Arts Council Paid $139,500 Across 4 Direct Grants to IRS-Auto-Revoked Urbanists Collective 2 to 4.5 Years After Exemption Revocation & Public Posting",
+      "headline_metric": "$139,500.00 paid post-posting post-revocation (4 direct CAC General Fund & License Plate Fund disbursements, 2022-09-01 to 2024-12-04; 100% after May 15, 2020 IRS revocation & Aug. 11, 2020 posting)",
+      "amount_low_usd": 139500.0,
+      "amount_high_usd": 139500.0,
+      "amount_basis": "100% of $139,500.00 across 4 Open FI$Cal CA Arts Council (8260) direct disbursements occurred after both IRS auto-revocation (May 15, 2020) and IRS public posting (Aug. 11, 2020): $0.00 pre-posting, $139,500.00 post-posting.",
+      "ca_oag_record": {
+        "status_as_of_2026_12_26": "Not listed on Dec. 26, 2026 CA OAG Delinquent/Revoked/Suspended CSV",
+        "note": "Primary compliance failure is unreinstated federal IRS 501(c)(3) auto-revocation."
+      },
+      "irs_status": {
+        "ein": "82-2598749",
+        "legal_name": "URBANISTS COLLECTIVE",
+        "address_on_irs_revocation": "201 PORTOLA AVE, EXETER, CA 93221-1229",
+        "exemption_type": "03 (501(c)(3))",
+        "revocation_date": "2020-05-15",
+        "revocation_posting_date": "2020-08-11",
+        "reinstatement_date": null,
+        "in_dec_2026_eo_bmf": false,
+        "alternate_ca_eins_found": 0
+      },
+      "state_disbursements": {
+        "source": "Open FI$Cal Department Vendor Transaction Files (Vendor_8260_CAArtsCouncil_FY22.csv, FY24.csv)",
+        "total_cumulative_usd": 139500.0,
+        "total_transactions": 4,
+        "pre_revocation_usd": 0.0,
+        "post_revocation_total_usd": 139500.0,
+        "post_revocation_pre_posting_usd": 0.0,
+        "post_revocation_post_posting_usd": 139500.0,
+        "transactions": [
+          {
+            "date": "2022-09-01",
+            "amount_usd": 27000.0,
+            "account": "Grants & Subventions - Non-Gov",
+            "fund": "General Fund",
+            "window": "post-posting (+751 days post-posting)"
+          },
+          {
+            "date": "2022-10-27",
+            "amount_usd": 45000.0,
+            "account": "Grants & Subventions - Non-Gov",
+            "fund": "Graphic Design License Plate A",
+            "window": "post-posting (+807 days post-posting)"
+          },
+          {
+            "date": "2023-01-05",
+            "amount_usd": 45000.0,
+            "account": "Grants & Subventions - Non-Gov",
+            "fund": "Graphic Design License Plate A",
+            "window": "post-posting (+877 days post-posting)"
+          },
+          {
+            "date": "2024-12-04",
+            "amount_usd": 22500.0,
+            "account": "Grants & Subventions - Non-Gov",
+            "fund": "General Fund",
+            "window": "post-posting (+1,576 days post-posting)"
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "California Arts Council (CAC) grant guidelines require direct nongovernmental applicant/grantee organizations to hold active federal 501(c)(3) status (or California Revenue & Taxation Code \u00a7 23701d state tax-exempt nonprofit status) and active CA Secretary of State good standing. While non-501(c)(3) community groups may apply through a 501(c)(3) fiscal sponsor, under CAC fiscal sponsorship rules the fiscal sponsor\u2014not the sponsored project\u2014must execute the grant contract and receive direct state disbursements. Tulare County Arts Consortium publicly documented that Urbanists Collective graduated from fiscal sponsorship to become an independent 501(c)(3), and Open FI$Cal confirms CAC paid 'URBANISTS COLLECTIVE' directly. Caveat: If Urbanists Collective maintained independent CA FTB \u00a7 23701d state exemption despite federal IRS auto-revocation, state-only nonprofit eligibility could theoretically be asserted, though federal 501(c)(3) revocation eliminates federal tax-exempt qualification and CAC standard verification checks IRS status.",
+      "summary": "Urbanists Collective (EIN 82-2598749, Exeter/Visalia, Tulare County), an independent arts and youth storytelling nonprofit that graduated from Arts Consortium fiscal sponsorship, had its federal 501(c)(3) tax-exempt status automatically revoked by the IRS effective May 15, 2020 (publicly posted Aug. 11, 2020) for failing to file Form 990s for three consecutive years, and remains unreinstated and absent from the Dec. 2026 IRS EO BMF with zero alternate CA EINs. Despite being publicly listed as revoked for more than two to four years, the California Arts Council (Dept. 8260) disbursed $139,500.00 directly to Urbanists Collective across four 'Grants & Subventions - Non-Gov' payments between Sept. 1, 2022 and Dec. 4, 2024 ($49,500 General Fund + $90,000 Graphic Design License Plate Account).",
+      "mandatory_caveats": [
+        "Verify whether Urbanists Collective held an active state-only California FTB Rev. & Tax. Code \u00a7 23701d exemption during 2022\u20132024.",
+        "All four payments ($139,500.00) occurred strictly after both the IRS revocation date (2020-05-15) and public posting date (2020-08-11); zero prior investigative press was found."
+      ],
+      "sources": [
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_8260_CAArtsCouncil_FY22.csv",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_8260_CAArtsCouncil_FY24.csv",
+        "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads",
+        "https://arts.ca.gov/grantee/urbanists-collective/",
+        "https://arts.ca.gov/grantee/urbanists-collective-3/",
+        "https://artsconsortium.org/special-programs-old/urbanists-collective-501c3/"
+      ]
+    },
+    {
+      "id": "w27-ca-02",
+      "rank": 2,
+      "category": "Post-IRS-Auto-Revocation & CA OAG Delinquent State Grant Disbursements",
+      "entity_name": "Alliance for Youth Achievement",
+      "ein": "77-0523774",
+      "ca_oag_reg_number": "106501",
+      "ca_sos_entity_number": "2007151",
+      "city_state_zip": "PO Box 56178, San Jose, CA 95156-6178",
+      "agency": "California Arts Council (Department 8260)",
+      "region": "Bay Area / Santa Clara County",
+      "timeframe": "FY 2022-23 \u2013 FY 2024-25 (Sept. 2022 \u2013 Nov. 2024)",
+      "title": "CA Arts Council Disbursed $38,499 Post-Revocation ($17,499 Post-Posting, $85,999 Cumulative) to IRS-Auto-Revoked & CA OAG-Delinquent San Jose Nonprofit Alliance for Youth Achievement",
+      "headline_metric": "$38,499.00 paid post-revocation ($21,000.00 pre-posting on 2024-01-09 + $17,499.00 post-posting on 2024-11-19; $85,999.00 cumulative FY22\u2013FY25) while IRS-revoked & CA OAG Delinquent",
+      "amount_low_usd": 17499.0,
+      "amount_high_usd": 85999.0,
+      "amount_basis": "Low bound ($17,499.00) = strictly post-posting post-revocation cash disbursement (2024-11-19, 133 days after July 9, 2024 IRS public posting); post-revocation total = $38,499.00 ($21,000.00 pre-posting on 2024-01-09 + $17,499.00 post-posting); high bound ($85,999.00) = cumulative FY22\u2013FY25 CAC General Fund disbursements.",
+      "ca_oag_record": {
+        "entity_name": "ALLIANCE FOR YOUTH ACHIEVEMENT",
+        "registration_number": "106501",
+        "fein": "77-0523774",
+        "sos_entity_number": "2007151",
+        "entity_status": "Listed",
+        "registration_status_as_of_2026_12_26": "Delinquent",
+        "city_state_zip": "SAN JOSE, CA 95156",
+        "snapshot_caveat": "Live Dec. 26, 2026 CA OAG Registry snapshot; CA OAG Current Issuance Date (6/30/2006) is NOT used as a delinquency start date."
+      },
+      "irs_status": {
+        "ein": "77-0523774",
+        "legal_name": "ALLIANCE FOR YOUTH ACHIEVEMENT",
+        "address_on_irs_revocation": "PO BOX 56178, SAN JOSE, CA 95156-6178",
+        "exemption_type": "03 (501(c)(3))",
+        "revocation_date": "2023-11-15",
+        "revocation_posting_date": "2024-07-09",
+        "reinstatement_date": null,
+        "in_dec_2026_eo_bmf": false,
+        "alternate_ca_eins_found": 0
+      },
+      "state_disbursements": {
+        "source": "Open FI$Cal Department Vendor Transaction Files (Vendor_8260_CAArtsCouncil_FY22.csv, FY23.csv, FY24.csv)",
+        "total_cumulative_usd": 85999.0,
+        "total_transactions": 4,
+        "pre_revocation_usd": 47500.0,
+        "post_revocation_total_usd": 38499.0,
+        "post_revocation_pre_posting_usd": 21000.0,
+        "post_revocation_post_posting_usd": 17499.0,
+        "transactions": [
+          {
+            "date": "2022-09-29",
+            "amount_usd": 9500.0,
+            "account": "Grants & Subventions - Non-Gov",
+            "fund": "General Fund",
+            "window": "pre-revocation"
+          },
+          {
+            "date": "2023-02-21",
+            "amount_usd": 38000.0,
+            "account": "Grants & Subventions - Non-Gov",
+            "fund": "General Fund",
+            "window": "pre-revocation"
+          },
+          {
+            "date": "2024-01-09",
+            "amount_usd": 21000.0,
+            "account": "Grants & Subventions - Non-Gov",
+            "fund": "General Fund",
+            "window": "post-revocation, pre-posting (+55 days post-revocation, before 2024-07-09 posting)"
+          },
+          {
+            "date": "2024-11-19",
+            "amount_usd": 17499.0,
+            "account": "Grants & Subventions - Non-Gov",
+            "fund": "General Fund",
+            "window": "post-posting (+370 days post-revocation, +133 days post-posting)"
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "California Arts Council (CAC) grants require direct nongovernmental grantees to hold active federal 501(c)(3) status (or CA Rev. & Tax. Code \u00a7 23701d status) and active state corporate/charitable standing. Under Cal. Gov. Code \u00a7\u00a7 12585\u201312586 and 11 CCR \u00a7 300, a charity listed as Delinquent by the CA OAG may not operate or solicit charitable funds without curing its filings. Entity identity is 100% confirmed via exact matching PO Box 56178, San Jose, CA 95156 across the IRS Auto-Revocation list, CA OAG Registry, and official CAC Grantee Database (including the FY 2024-25 Grant Awards Organization List).",
+      "summary": "Alliance for Youth Achievement (EIN 77-0523774, PO Box 56178, San Jose), a youth STEAM and arts education nonprofit, lost its federal 501(c)(3) exemption via IRS auto-revocation effective Nov. 15, 2023 (publicly posted July 9, 2024) and remains unreinstated, absent from the Dec. 2026 IRS EO BMF (0 alternate CA EINs), and listed as Delinquent on the live Dec. 26, 2026 CA OAG Registry (Reg. 106501). Open FI$Cal records prove the California Arts Council paid the organization $85,999.00 across four General Fund grant disbursements from Sept. 2022 through Nov. 2024, including $38,499.00 after IRS revocation \u2014 split cleanly into $21,000.00 pre-posting (Jan. 9, 2024) and $17,499.00 post-posting (Nov. 19, 2024, 133 days after public IRS posting).",
+      "mandatory_caveats": [
+        "The $21,000.00 payment on Jan. 9, 2024 occurred after the retroactive Nov. 15, 2023 revocation date but prior to the July 9, 2024 IRS public posting; only the $17,499.00 payment on Nov. 19, 2024 occurred after public posting.",
+        "CA OAG Delinquent status is a live Dec. 26, 2026 registry snapshot and does not establish the exact date delinquency began; zero prior investigative press was found."
+      ],
+      "sources": [
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_8260_CAArtsCouncil_FY22.csv",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_8260_CAArtsCouncil_FY23.csv",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_8260_CAArtsCouncil_FY24.csv",
+        "https://arts.ca.gov/wp-content/uploads/2025/02/24-25_CACGrants_AlphaByOrg.pdf",
+        "https://arts.ca.gov/grantee/alliance-for-youth-achievement/",
+        "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads",
+        "https://oag.ca.gov/charities"
+      ]
+    },
+    {
+      "id": "w27-ca-03",
+      "rank": 3,
+      "category": "Post-IRS-Auto-Revocation State Grant Award & 2026 Cash Disbursement",
+      "entity_name": "Alyse Marie Presents",
+      "ein": "88-0994605",
+      "ca_oag_reg_number": null,
+      "ca_sos_entity_number": null,
+      "city_state_zip": "521 S Manhattan Pl Apt 306, Los Angeles, CA 90020-4422",
+      "agency": "California Arts Council (Department 8260)",
+      "region": "Southern California / Los Angeles County",
+      "timeframe": "FY 2022-23 \u2013 FY 2025-26 (Sept. 2022 \u2013 Feb. 2026)",
+      "title": "CA Arts Council Awarded and Disbursed $18,500 Impact Projects Grant (PRJ-25-27796) in Feb. 2026 to Alyse Marie Presents 15 Months After IRS Auto-Revocation & 11 Months After Public Posting",
+      "headline_metric": "$18,500.00 paid post-posting post-revocation on 2026-02-04 (+446 days post-revocation, +331 days post-posting; $45,500.00 cumulative FY22\u2013FY26)",
+      "amount_low_usd": 18500.0,
+      "amount_high_usd": 45500.0,
+      "amount_basis": "Low bound ($18,500.00) = strictly post-posting post-revocation FY25-26 Impact Projects grant disbursement on 2026-02-04 ($0.00 pre-posting); high bound ($45,500.00) = cumulative CAC General Fund disbursements including $27,000.00 pre-revocation payment on 2022-09-01.",
+      "ca_oag_record": {
+        "status_as_of_2026_12_26": "Not listed on Dec. 26, 2026 CA OAG Delinquent/Revoked/Suspended CSV",
+        "note": "Primary compliance failure is unreinstated federal IRS 501(c)(3) auto-revocation."
+      },
+      "irs_status": {
+        "ein": "88-0994605",
+        "legal_name": "ALYSE MARIE PRESENTS",
+        "address_on_irs_revocation": "521 S MANHATTAN PL APT 306, LOS ANGELES, CA 90020-4422",
+        "exemption_type": "03 (501(c)(3))",
+        "revocation_date": "2024-11-15",
+        "revocation_posting_date": "2025-03-10",
+        "reinstatement_date": null,
+        "in_dec_2026_eo_bmf": false,
+        "alternate_ca_eins_found": 0
+      },
+      "state_disbursements": {
+        "source": "Open FI$Cal (Vendor_8260_CAArtsCouncil_FY22.csv, FY25.csv) & California Grants Portal (portal_id 169941)",
+        "total_cumulative_usd": 45500.0,
+        "total_transactions": 2,
+        "pre_revocation_usd": 27000.0,
+        "post_revocation_total_usd": 18500.0,
+        "post_revocation_pre_posting_usd": 0.0,
+        "post_revocation_post_posting_usd": 18500.0,
+        "grant_award_details": {
+          "portal_id": "169941",
+          "cac_grant_id": "PRJ-25-27796",
+          "program": "Impact Projects (FY 2025-26)",
+          "grant_period": "2025-10-01 to 2026-09-30",
+          "recipient_type_in_portal": "Nonprofit",
+          "award_amount_usd": 18500.0
+        },
+        "transactions": [
+          {
+            "date": "2022-09-01",
+            "amount_usd": 27000.0,
+            "account": "Grants & Subventions - Non-Gov",
+            "fund": "General Fund",
+            "window": "pre-revocation"
+          },
+          {
+            "date": "2026-02-04",
+            "amount_usd": 18500.0,
+            "account": "Grants & Subventions - Non-Gov",
+            "fund": "General Fund",
+            "window": "post-posting (+446 days post-revocation, +331 days post-posting)"
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "California Arts Council Impact Projects grants require direct nongovernmental applicant organizations to possess active 501(c)(3) status (or CA Rev. & Tax. Code \u00a7 23701d nonprofit status) or apply through an eligible 501(c)(3) fiscal sponsor that serves as the legal grantee and direct payee. Here, CA Grants Portal (portal_id 169941) lists recipient type 'Nonprofit' directly for 'Alyse Marie Presents', CAC's FY 2025-26 Grant Awards Organization List names Alyse Marie Presents as direct grantee (PRJ-25-27796, grant period Oct. 1, 2025 \u2013 Sept. 30, 2026), and Open FI$Cal paid $18,500.00 directly to 'ALYSE MARIE PRESENTS' on Feb. 4, 2026 \u2014 both awarded and paid long after IRS revocation (Nov. 15, 2024) and public posting (March 10, 2025).",
+      "summary": "Alyse Marie Presents (EIN 88-0994605, Los Angeles), a multimedia arts nonprofit, lost its federal 501(c)(3) tax-exempt status via IRS auto-revocation on Nov. 15, 2024 (publicly posted March 10, 2025) and remains unreinstated and absent from the Dec. 2026 IRS EO BMF with zero alternate CA EINs. Despite being publicly revoked for over six months prior to the Oct. 1, 2025 grant start date, the California Arts Council awarded it an $18,500.00 FY 2025-26 Impact Projects grant (PRJ-25-27796 / CA Grants Portal ID 169941) and disbursed $18,500.00 in General Fund cash directly on Feb. 4, 2026 (446 days after revocation and 331 days after IRS public posting; $45,500.00 cumulative with a prior 2022 grant).",
+      "mandatory_caveats": [
+        "Verify whether Alyse Marie Presents maintained an independent state-only CA FTB \u00a7 23701d exemption; it had no active federal 501(c)(3) status at award or disbursement.",
+        "Zero prior investigative press coverage was found."
+      ],
+      "sources": [
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_8260_CAArtsCouncil_FY25.csv",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_8260_CAArtsCouncil_FY22.csv",
+        "https://arts.ca.gov/grantee/alyse-marie-presents-2/",
+        "https://arts.ca.gov/wp-content/uploads/2025/11/25-26_AlphaByOrg.pdf",
+        "https://data.ca.gov/dataset/california-grants-portal",
+        "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads"
+      ]
+    },
+    {
+      "id": "w27-ca-04",
+      "rank": 4,
+      "category": "CA OAG-Revoked Charity Receiving Active State Education Disbursements",
+      "entity_name": "Element Education, Inc.",
+      "ein": "68-0483126",
+      "ca_oag_reg_number": "129039",
+      "ca_sos_entity_number": "2359964",
+      "city_state_zip": "Escondido, CA 92026",
+      "agency": "California Department of Education (Department 6100)",
+      "region": "Southern California / San Diego County",
+      "timeframe": "May 2024 \u2013 Sept. 2026 (FY 2023-24 \u2013 FY 2026-27 P03)",
+      "title": "CA OAG-Revoked $19M Charter School Operator Element Education, Inc. Received $502,459 Across 101 CDE State & Federal Grant Disbursements Through Sept. 2026",
+      "headline_metric": "$502,459.39 across 101 CDE Open FI$Cal disbursements (2024-05-08 to 2026-09-21, incl. $159,751.87 in 2026) while listed Revoked on live Dec. 26, 2026 CA OAG Registry",
+      "amount_low_usd": 159751.87,
+      "amount_high_usd": 502459.39,
+      "amount_basis": "Low bound ($159,751.87) = 2026 YTD (Jan.\u2013Sept. 2026, 29 payments) CDE disbursements closest to the live Dec. 26, 2026 CA OAG Revoked snapshot; high bound ($502,459.39) = cumulative 101 CDE disbursements May 2024 \u2013 Sept. 2026.",
+      "ca_oag_record": {
+        "entity_name": "ELEMENT EDUCATION, INC.",
+        "registration_number": "129039",
+        "fein": "68-0483126",
+        "sos_entity_number": "2359964",
+        "entity_status": "Listed",
+        "registration_status_as_of_2026_12_26": "Revoked",
+        "city_state_zip": "ESCONDIDO, CA 92026",
+        "snapshot_caveat": "Live Dec. 26, 2026 CA OAG Registry snapshot; CA OAG Current Issuance Date (6/30/2005) is NOT cited as a revocation start date."
+      },
+      "irs_status": {
+        "ein": "68-0483126",
+        "in_dec_2026_eo_bmf": true,
+        "subsection": "03 (501(c)(3))",
+        "status": "01 (Active)",
+        "bmf_revenue_usd": 19050170,
+        "latest_form_990": "TY2025 (FYE June 2025, filed Nov. 12, 2025)"
+      },
+      "state_disbursements": {
+        "source": "Open FI$Cal (Vendor_6100_DepartmentofEducation_FY23\u2013FY25 & Vendor_FY26P01\u2013P03)",
+        "total_cumulative_usd": 502459.39,
+        "total_transactions": 101,
+        "date_range": "2024-05-08 to 2026-09-21",
+        "by_calendar_year": {
+          "2024": {
+            "txs": 27,
+            "amount_usd": 125273.16
+          },
+          "2025": {
+            "txs": 45,
+            "amount_usd": 217434.36
+          },
+          "2026_ytd_sept": {
+            "txs": 29,
+            "amount_usd": 159751.87
+          }
+        },
+        "fy25_fund_breakdown_sample": {
+          "general_fund_scholar_grant_fellow": 164204.76,
+          "federal_trust_fund_scholar_grant_fellow": 51299.61
+        }
+      },
+      "statutory_eligibility_nuance": "Under Cal. Gov. Code \u00a7\u00a7 12585\u201312586 and 11 CCR \u00a7 300, a nonprofit charity whose CA OAG Registry status is 'Revoked' is barred from soliciting or disbursing charitable assets in California. However, Element Education, Inc. is a $19.05M nonprofit public benefit corporation operating California public charter schools under Ed. Code \u00a7 47604; its CDE Open FI$Cal receipts ('Scholar/Grant/Fellow(Svc Perf)' from General Fund and Federal Trust Fund) represent statutory K-12 education/child-nutrition/categorical school grants rather than charitable solicitations, and public educational institutions have narrow statutory exemptions under Gov. Code \u00a7 12583 (though once registered with the CA OAG as Reg. 129039, a 'Revoked' status reflects unresolved charitable-trust compliance or unfiled RRF-1s).",
+      "summary": "Element Education, Inc. (EIN 68-0483126, Escondido, San Diego County), a $19.05M-revenue nonprofit charter school operator (active federal 501(c)(3) with TY2025 Form 990 filed Nov. 2025), is listed as 'Revoked' on the live Dec. 26, 2026 California Attorney General Registry of Charities and Fundraisers (Reg. 129039, SOS 2359964). Open FI$Cal records document $502,459.39 across 101 California Department of Education disbursements from May 8, 2024 through Sept. 21, 2026 ($125,273.16 in 2024, $217,434.36 in 2025, and $159,751.87 in Jan.\u2013Sept. 2026) under General Fund and Federal Trust Fund grant accounts.",
+      "mandatory_caveats": [
+        "CA OAG 'Revoked' status reflects the live Dec. 26, 2026 registry snapshot; exact historical revocation date is not published in the bulk CSV.",
+        "Element Education remains an active IRS 501(c)(3), and CDE charter school formula/categorical payments are governed by the California Education Code rather than charitable solicitation statutes.",
+        "Zero prior investigative press coverage of its CA OAG Revoked status was found."
+      ],
+      "sources": [
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_6100_DepartmentofEducation_FY25.csv",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY26P03.csv",
+        "https://oag.ca.gov/charities",
+        "https://projects.propublica.org/nonprofits/organizations/680483126"
+      ]
+    },
+    {
+      "id": "w27-ca-05",
+      "rank": 5,
+      "category": "CA OAG-Revoked Charity Awarded Active State Aging & Medi-Cal Grants",
+      "entity_name": "Russian Jewish Community Cultural Center (DBA L'Chaim Adult Day Healthcare Center)",
+      "ein": "95-4487574",
+      "ca_oag_reg_number": "096575",
+      "ca_sos_entity_number": "1711951",
+      "city_state_zip": "West Hollywood / Los Angeles, CA 90046",
+      "agency": "California Department of Aging (CDA) & DHCS CalAIM PATH CITED",
+      "region": "Southern California / Los Angeles County",
+      "timeframe": "Nov. 2023 \u2013 April 2026 (FY 2023-24 \u2013 FY 2025-26)",
+      "title": "CA OAG-Revoked $3.05M Adult Day Health Center Russian Jewish Community Cultural Center Awarded $219,519 Across Two CDA Grants Active Through April 2026 (Plus 2026 DHCS CalAIM Grant)",
+      "headline_metric": "$219,519.00 across 2 CDA CA Grants Portal awards active through April 2026 (plus Jan. 2026 DHCS CalAIM PATH CITED launch) while listed Revoked on live Dec. 26, 2026 CA OAG Registry",
+      "amount_low_usd": 120550.0,
+      "amount_high_usd": 219519.0,
+      "amount_basis": "Low bound ($120,550.00) = FY 2024-25 CDA Bridge to Recovery Grant (portal_id 142407, active 2024-11-01 to 2026-04-01); high bound ($219,519.00) = combined CDA awards including FY 2023-24 award ($98,969.00, portal_id 76608, active 2023-11-20 to 2026-03-31).",
+      "ca_oag_record": {
+        "entity_name": "RUSSIAN JEWISH COMMUNITY CULTURAL CENTER",
+        "registration_number": "096575",
+        "fein": "95-4487574",
+        "sos_entity_number": "1711951",
+        "entity_status": "Listed",
+        "registration_status_as_of_2026_12_26": "Revoked",
+        "city_state_zip": "LOS ANGELES, CA 90046",
+        "snapshot_caveat": "Live Dec. 26, 2026 CA OAG Registry snapshot; CA OAG Current Issuance Date (12/31/1990) is NOT cited as a revocation start date."
+      },
+      "irs_status": {
+        "ein": "95-4487574",
+        "in_dec_2026_eo_bmf": true,
+        "subsection": "03 (501(c)(3))",
+        "status": "01 (Active)",
+        "ntee_code": "P84 (Ethnic/Immigrant Services \u2014 secular Adult Day Health Care Center, NOT a church/synagogue)",
+        "bmf_revenue_usd": 2919320,
+        "latest_form_990": "FY2025 ($3,049,641 revenue) & FY2026 Form 990 filed with IRS"
+      },
+      "state_disbursements": {
+        "source": "California Grants Portal (data.ca.gov, updated Dec. 24, 2026) & IRS Form 990 Part III",
+        "total_awarded_usd": 219519.0,
+        "direct_open_fiscal_cda_cash_usd": 0.0,
+        "direct_fiscal_note": "CDA Bridge to Recovery and DHCS CalAIM PATH CITED grants are administered and disbursed through third-party fiscal intermediaries rather than direct CDA vendor lines in Open FI$Cal.",
+        "grants": [
+          {
+            "portal_id": "76608",
+            "fy": "2023-2024",
+            "agency": "Department of Aging",
+            "title": "CDA Grant (Adult Day Services)",
+            "amount_usd": 98969.0,
+            "period": "2023-11-20 to 2026-03-31",
+            "recipient_type": "Other Legal Entity"
+          },
+          {
+            "portal_id": "142407",
+            "fy": "2024-2025",
+            "agency": "Department of Aging",
+            "title": "CDA Bridge to Recovery Grant",
+            "amount_usd": 120550.0,
+            "period": "2024-11-01 to 2026-04-01",
+            "recipient_type": "Business"
+          }
+        ],
+        "additional_state_program_disclosed_on_990": "FY2026 Form 990 Part III discloses launching Enhanced Care Management (ECM) and Community Supports in January 2026 under a DHCS CalAIM PATH CITED grant ($320K program expense)."
+      },
+      "statutory_eligibility_nuance": "The CDA Bridge to Recovery for Adult Day Services grant program permitted licensed Adult Day Care / Adult Day Health Care centers (including for-profit businesses, nonprofits, and other legal entities \u2014 note portal_id 142407 coded recipient type as 'Business' and portal_id 76608 as 'Other Legal Entity'), so active CA OAG charitable registration was not an exclusive program-level statutory prerequisite for ADHC providers. However, as a registered California 501(c)(3) public benefit corporation (Reg. 096575, $3.05M revenue) operating secular Medi-Cal/ADHC services, its 'Revoked' status on the live Dec. 26, 2026 CA OAG Registry bars it from soliciting or holding charitable assets in California under Gov. Code \u00a7\u00a7 12585\u201312586 and 11 CCR \u00a7 300 while actively administering multi-year state CDA and DHCS CalAIM awards.",
+      "summary": "Russian Jewish Community Cultural Center (EIN 95-4487574, DBA L'Chaim Adult Day Healthcare Center, West Hollywood/Los Angeles), a $3.05M-revenue secular 501(c)(3) Adult Day Health Care provider serving ~120 low-income disabled seniors (not a religious congregation; files full annual Form 990s), is listed as 'Revoked' on the live Dec. 26, 2026 CA OAG Registry of Charities (Reg. 096575, SOS 1711951). Despite its revoked state charity registration, California Grants Portal records show $219,519.00 in California Department of Aging awards active through March\u2013April 2026 ($98,969 FY23-24 + $120,550 FY24-25 Bridge to Recovery Grant), alongside a newly launched Jan. 2026 DHCS CalAIM PATH CITED program disclosed on its FY2026 Form 990.",
+      "mandatory_caveats": [
+        "CA OAG 'Revoked' status is a live Dec. 26, 2026 registry snapshot; exact historical revocation date is not published in the bulk CSV.",
+        "Dollars reflect CA Grants Portal awards (disbursed via third-party program administrators rather than direct Open FI$Cal CDA vendor lines); CDA Bridge to Recovery also permitted licensed for-profit ADHC operators.",
+        "Zero prior investigative press coverage was found."
+      ],
+      "sources": [
+        "https://data.ca.gov/dataset/california-grants-portal",
+        "https://oag.ca.gov/charities",
+        "https://projects.propublica.org/nonprofits/organizations/954487574",
+        "https://philanthropy.org/990/report/954487574/russian-jewish-community-cultural-center-inc"
+      ]
+    },
+    {
+      "id": "w27-ca-06",
+      "rank": 6,
+      "category": "CA OAG-Revoked Nonprofit Collecting Multi-City Municipal Fees Through FY2027",
+      "entity_name": "International Accreditation Service, Inc.",
+      "ein": "04-3649274",
+      "ca_oag_reg_number": "132315",
+      "ca_sos_entity_number": "2408146",
+      "city_state_zip": "Brea, CA 92821 (Orange County)",
+      "agency": "San Francisco Public Utilities Commission (SFPUC) & City of Los Angeles",
+      "region": "Statewide / Bay Area & Southern California",
+      "timeframe": "FY 2022 \u2013 FY 2027 (Dec. 2021 \u2013 Aug. 18, 2026)",
+      "title": "CA OAG-Revoked $20.6M ICC Subsidiary International Accreditation Service Collected $155,850 Across 29 SF PUC & LA City ELAP Accreditation Payments Through FY2027",
+      "headline_metric": "$155,850.00 across 29 SF PUC ($80,350, FY22\u2013FY27) & LA City ($75,500, through Aug. 18, 2026) payments while listed Revoked on live Dec. 26, 2026 CA OAG Registry",
+      "amount_low_usd": 25000.0,
+      "amount_high_usd": 155850.0,
+      "amount_basis": "Low bound ($25,000.00) = FY 2027 payments alone ($12,500 SF PUC + $12,500 LA City on 2026-08-18) closest to the live Dec. 26, 2026 CA OAG Revoked snapshot; high bound ($155,850.00) = cumulative FY22\u2013FY27 payments across both cities.",
+      "ca_oag_record": {
+        "entity_name": "INTERNATIONAL ACCREDITATION SERVICE, INC.",
+        "registration_number": "132315",
+        "fein": "04-3649274",
+        "sos_entity_number": "2408146",
+        "entity_status": "Listed",
+        "registration_status_as_of_2026_12_26": "Revoked",
+        "city_state_zip": "BREA, CA 92821",
+        "snapshot_caveat": "Live Dec. 26, 2026 CA OAG Registry snapshot; CA OAG Current Issuance Date (12/31/2006) is NOT cited as a revocation start date."
+      },
+      "irs_status": {
+        "ein": "04-3649274",
+        "subsection": "04 (501(c)(4) social welfare / accreditation organization, subsidiary of International Code Council)",
+        "latest_form_990": "TY2024 ($20,643,157 revenue)"
+      },
+      "state_disbursements": {
+        "source": "SF Controller Vendor Payments (n9pm-xkyq) & LA City Controller Checkbook (pggv-e4fn)",
+        "total_combined_usd": 155850.0,
+        "total_transactions": 29,
+        "sf_controller_n9pm_xkyq": {
+          "total_usd": 80350.0,
+          "transactions": 15,
+          "department": "PUC (San Francisco Public Utilities Commission)",
+          "by_fy": {
+            "FY2022": 8850.0,
+            "FY2023": 13000.0,
+            "FY2024": 27000.0,
+            "FY2025": 19000.0,
+            "FY2027": 12500.0
+          }
+        },
+        "la_city_controller_pggv_e4fn": {
+          "total_usd": 75500.0,
+          "transactions": 14,
+          "date_range": "2021-12-23 to 2026-08-18",
+          "description": "ELAP (Environmental Laboratory Accreditation Program) onsite assessment & annual accreditation fees for LAGWRP, DCTWRP, HWRP",
+          "by_fy": {
+            "FY2022": 7500.0,
+            "FY2023": 4500.0,
+            "FY2024": 20500.0,
+            "FY2025": 22500.0,
+            "FY2026": 8000.0,
+            "FY2027": 12500.0
+          }
+        }
+      },
+      "statutory_eligibility_nuance": "International Accreditation Service, Inc. (IAS) is an active IRS 501(c)(4) accreditation body (a subsidiary of the International Code Council) providing fee-for-service Environmental Laboratory Accreditation Program (ELAP) assessments to municipal water/wastewater labs. Municipal fee-for-service procurement contracts do NOT require active CA OAG charitable registration, and 501(c)(4) entities that do not hold charitable trust assets in California are not always subject to ongoing CA OAG charity renewal. However, IAS previously registered with the CA OAG (Reg. 132315, SOS 2408146, Brea, CA) and remains publicly flagged as 'Revoked' on the live Dec. 26, 2026 CA OAG Registry while actively collecting FY2027 municipal accreditation fees from both San Francisco and Los Angeles.",
+      "summary": "International Accreditation Service, Inc. (EIN 04-3649274, Brea, CA; $20.64M TY2024 revenue 501(c)(4) accreditation subsidiary of the International Code Council) is listed as 'Revoked' on the live Dec. 26, 2026 California Attorney General Registry of Charities (Reg. 132315, SOS 2408146). Municipal checkbooks show IAS collected $155,850.00 across 29 payments from FY2022 through FY2027 \u2014 $80,350.00 across 15 San Francisco Public Utilities Commission payments (including $12,500 in FY2027) and $75,500.00 across 14 Los Angeles City payments (including two $6,250 ELAP laboratory accreditation fee payments on Aug. 18, 2026).",
+      "mandatory_caveats": [
+        "Payments are fee-for-service ELAP/equipment accreditation vendor fees to an active IRS 501(c)(4), not charitable grants; municipal procurement does not require CA OAG charitable registration.",
+        "CA OAG 'Revoked' status reflects the live Dec. 26, 2026 registry snapshot; zero prior investigative press coverage of its CA OAG Revoked status was found."
+      ],
+      "sources": [
+        "https://data.sfgov.org/resource/n9pm-xkyq.json?vendor=International%20Accreditation%20Service%20Inc",
+        "https://controllerdata.lacity.org/resource/pggv-e4fn.json?vendor_name=INTERNATIONAL%20ACCREDITATION%20SERVICE",
+        "https://oag.ca.gov/charities",
+        "https://projects.propublica.org/nonprofits/organizations/043649274"
+      ]
+    }
+  ]
+}

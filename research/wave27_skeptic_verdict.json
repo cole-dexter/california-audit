@@ -1,0 +1,315 @@
+{
+  "metadata": {
+    "wave": 27,
+    "verifier": "breakthrough-skeptic-27",
+    "verified_utc": "2026-12-27T08:28:20Z",
+    "candidate_files_audited": [
+      "research/wave27_cms_chiro_home_hits.json",
+      "research/wave27_irs_xml_hits.json",
+      "research/wave27_ca_fiscal_local_hits.json",
+      "research/wave27_fac_hits.json"
+    ],
+    "audit_dataset_baseline": {
+      "path": "src/data/audit-dataset.json",
+      "cases": 414,
+      "entities": 510
+    },
+    "zero_overlap_audit": {
+      "dataset_case_overlaps": 0,
+      "dataset_ein_overlaps": 0,
+      "dataset_npi_overlaps": 0,
+      "dataset_uei_overlaps": 0,
+      "cross_file_wave27_overlaps": 0,
+      "existing_entity_ids_to_reuse": [],
+      "note": "Checked all 24 candidates (all EINs, NPIs, UEIs, and entity/nested-entity substrings) against src/data/audit-dataset.json (414 cases, 510 entities) and across all 4 Wave 27 files. None of County of San Joaquin, County of Shasta, City of Tulare, Semillas Sociedad Civil, or Taylion exist in entity_directory; all 24 require new entity_ids."
+    },
+    "summary_counts": {
+      "total_audited": 24,
+      "CONFIRMED_UNREPORTED_BREAKTHROUGH": 8,
+      "CONFIRMED_WITH_CAVEAT": 16,
+      "REJECT": 0
+    },
+    "critical_corrections_found": [
+      {
+        "id": "w27-cms-05",
+        "issue": "Nationwide Arestin ranking precision",
+        "finding": "Live CMS Part D API (9552739e-3d05-4c1b-8eff-ecabf391e2e5) confirms Samuel Gabriel (51 claims, $463,181.37) and Behzad Shirazi-Ardestani (23 claims, $212,317.15) rank #1 and #2 nationwide by Arestin CLAIM COUNT, and #1 and #3 nationwide (#1 and #2 in California) by Arestin DRUG COST (behind NY dentist Boris Kaylakov, NPI 1518342856, at $225,150.70 across 20 claims). Also, Gabriel practices at West Coast Dental of Lynwood (multi-provider DSO clinic)."
+      },
+      {
+        "id": "w27-irs-05",
+        "issue": "Taylion San Diego Academy closure date context",
+        "finding": "EdData confirms Taylion San Diego Academy (Vallecitos Elementary School District) closed on June 30, 2018, explaining why Form 990 filings ceased after FY17-18 prior to its Nov. 15, 2021 IRS auto-revocation, while affiliate Taylion High Desert Academy (Victorville) and LMEG remain active."
+      },
+      {
+        "id": "wave27-fac-02",
+        "issue": "Nation's Finest subsequent FY2025 Form 990 net-asset rebound",
+        "finding": "While the FY2024 Single Audit (accepted Dec. 7, 2026) carries a genuine consecutive unmitigated Going Concern warning and no FY2025 Single Audit is yet filed, FY2025 Form 990 data indicates net assets rebounded from $2.90M (FY24) to $5.1M (FY25) alongside continued VA funding."
+      },
+      {
+        "id": "w27-ca-06",
+        "issue": "International Accreditation Service IRS BMF domicile",
+        "finding": "IAS (EIN 04-3649274) is absent from CA eo_ca.csv because it is domiciled in Country Club Hills, IL (International Code Council HQ) in IRS EO BMF as an active 501(c)(4) ($23.03M FY2025 revenue), reinforcing that SF PUC / LA City payments are fee-for-service ELAP procurement rather than charitable grants."
+      }
+    ]
+  },
+  "verdicts": [
+    {
+      "id": "w27-cms-01",
+      "track": "cms_part_b_d",
+      "entity": "Evelyn Li, M.D. (NPI 1235142761, Fremont)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "CMS Part B CY24 ($2,348,266.75; 42,386 srv; 128 benes) & CY23 ($2,265,435.38) exact; NPPES 2006-08-14, SoleProp=YES, 174400000X Specialist; Revalidation groups Asian Medical Clinic Fremont Inc & Evelyn E Li Md A Professional Corporation; OIG LEIE=0 (84,316 rows); HHS DAB=0; DOJ/FCA/press=0.",
+      "mandatory_caveats": [
+        "Strictly frame as an uncharged statistical CMS billing anomaly only; no fraud, DOJ/FCA action, OIG exclusion, or DAB ruling exists.",
+        "Disclose practice context: Evelyn Li is Founder/Medical Director/CFO of nonprofit Asian Medical Clinic of Fremont (EIN 94-3410511), listed as Cardiology in CMS Part B and generic Specialist (174400000X) in NPPES, with billing-derived MediFind concentration in Complex Regional Pain Syndrome / nerve dysfunction; Google Maps currently flags the clinic as closed."
+      ]
+    },
+    {
+      "id": "w27-cms-02",
+      "track": "cms_part_b_d",
+      "entity": "Andro Sharobiem, M.D. (1073711453) & Heather Cooksey, FNP (1952012049) (Riverside)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "CMS Part B CY24 ($2,788,421.33 + $959,834.65 = $3,748,255.98) & CY23 ($2,122,534.51 + $0) exact; NPPES 2007-07-06 & 2022-12-08, SoleProp=NO; shared CMS Revalidation groups Optima Health Corp (3779911466) & Skilled Provider Network (6901381235); OIG LEIE=0; HHS DAB=0; press=0.",
+      "mandatory_caveats": [
+        "Strictly frame as an uncharged statistical CMS billing anomaly only; no fraud or enforcement action exists.",
+        "Disclose that high home/SNF visit volumes and high average beneficiary risk scores (2.857 and 2.978) may reflect multi-facility post-acute rounding or collaborative/supervisory workflows under Optima Health Corp and Skilled Provider Network, warranting E/M coding review rather than inferring wrongdoing."
+      ]
+    },
+    {
+      "id": "w27-cms-03",
+      "track": "cms_part_b_d",
+      "entity": "Micah Ries, D.C. (1396722104) & Vitaliy Yudkin, D.C. (1730380643)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "CMS Part B CY24 ($318,153.11 & $132,903.50) & CY23 ($244,681.70 & $136,600.89) exact; NPPES 2005-12-22 & 2007-05-29, both SoleProp=YES, 111N00000X Chiropractor; OIG LEIE=0; HHS DAB=0; press=0.",
+      "mandatory_caveats": [
+        "Strictly frame as an uncharged statistical CMS billing anomaly only; no fraud or enforcement action exists.",
+        "Explicitly note these are two unrelated sole-proprietor chiropractors (not a joint enterprise); CMS CY2024 lists Ries in Riverside while current NPPES reflects a subsequent relocation to Fort Bragg.",
+        "Note Medicare covers chiropractic manipulation strictly for active corrective subluxation treatment (excluding maintenance therapy), making 91.8 visits/bene/yr a documentation-review flag."
+      ]
+    },
+    {
+      "id": "w27-cms-04",
+      "track": "cms_part_b_d",
+      "entity": "Edward Rhee, D.P.M. (NPI 1164434676, Los Angeles)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "CMS Part B CY24 ($1,125,604.09; 26,736 srv; 1,097 benes) & CY23 ($1,543,786.69) exact; NPPES 2006-08-12, SoleProp=NO, 213ES0103X Podiatrist Foot & Ankle Surgery; groups Beach Foot And Ankle Center Inc & Western Foot & Ankle Center, Inc; OIG LEIE=0; HHS DAB=0; press=0.",
+      "mandatory_caveats": [
+        "Strictly frame as an uncharged statistical CMS billing anomaly only; no fraud or enforcement action exists.",
+        "Note multi-office podiatric surgery practice (Los Angeles / Buena Park) whose overall Part B revenue declined -27.1% YoY even as 95165 allergy antigen doses jumped from $0 to $84,183.20 (6,000 doses / 23 benes), which could reflect an in-office ancillary allergy program or miscoding requiring chart audit."
+      ]
+    },
+    {
+      "id": "w27-cms-05",
+      "track": "cms_part_b_d",
+      "entity": "Samuel Gabriel, D.M.D. (1952717381, Lynwood) & Behzad Shirazi-Ardestani, D.D.S. (1346461407, Burbank)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "CMS Part D CY24 ($471,815.58 & $212,948.51) & CY23 ($260,584.90 & $327,913.84) exact; live CMS Arestin drug ranking checked (Gabriel #1 U.S. claims=51 & cost=$463,181.37; Shirazi-Ardestani #2 U.S. claims=23 & #3 U.S. / #2 CA cost=$212,317.15 behind NY dentist Boris Kaylakov at $225,150.70); NPPES exact; OIG LEIE=0; HHS DAB=0; press=0.",
+      "mandatory_caveats": [
+        "CORRECTION REQUIRED: State '#1 and #2 nationwide by Arestin claim count (51 & 23 claims) and #1 and #3 nationwide (#1 and #2 in California) by Arestin Part D drug cost ($463.2K & $212.3K; behind NY dentist Boris Kaylakov at $225.2K)' \u2014 do NOT claim #2 nationwide by drug dollars.",
+        "Disclose practice context: Samuel Gabriel practices at West Coast Dental of Lynwood (9910 Long Beach Blvd A, a multi-provider DSO dental clinic), and the two dentists are unrelated general practitioners.",
+        "Strictly frame as an uncharged statistical CMS prescribing anomaly only; no fraud or enforcement action exists."
+      ]
+    },
+    {
+      "id": "w27-cms-06",
+      "track": "cms_part_b_d",
+      "entity": "Navid Ezra, M.D. (NPI 1104110071, Thousand Oaks)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "CMS Part D CY24 ($4,114,725.83; 9,418 claims; 1,791 benes) & CY23 ($3,844,070.50) exact; NPPES 2011-06-08, SoleProp=NO, 207N00000X Dermatology; groups California Dermatology Institute Pc (6800177460) & California Rheumatology Institute Inc (1153895354); OIG LEIE=0; HHS DAB=0; press=0.",
+      "mandatory_caveats": [
+        "Strictly frame as an uncharged statistical CMS prescribing anomaly only; no fraud or enforcement action exists.",
+        "Disclose multi-site practice context: Ezra owns multi-site California Dermatology Institute PC (5+ locations) AND is affiliated with California Rheumatology Institute Inc (PAC 1153895354), which contextualizes both high total claim volume and NSAID prescribing (Lofena, meloxicam, diclofenac); focus the anomaly strictly on high-unit-cost branded-generic/niche concentration (Amcinonide $3,294/Rx, Lofena $2,330/Rx)."
+      ]
+    },
+    {
+      "id": "w27-irs-01",
+      "track": "irs_990_xml",
+      "entity": "Wheels for Humanity / Momentum Wheels for Humanity (EIN 95-4581144)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "Amended TY2015 XML MaterialDiversionOrMisuseInd=true ($137,320 bookkeeper forged checks), Part X L5=$0, L22=$0; live ProPublica TY24 ($8.04M rev, $8.15M exp, +$4.10M NA) & Dec. 2026 IRS BMF ($11.51M rev) verified; zero prior press.",
+      "mandatory_caveats": [
+        "Prominently disclose that the organization filed a police report and recovered $132,320 via insurance, leaving a net uninsured deductible loss of $5,000.",
+        "Disclose that the diversion is a historical TY2015 disclosure and the charity remains active and solvent (+$4.10M net assets in TY24), though it posted four consecutive deficits (TY17-TY20) and a renewed -$109,222 deficit in TY24."
+      ]
+    },
+    {
+      "id": "w27-irs-02",
+      "track": "irs_990_xml",
+      "entity": "Semillas Sociedad Civil (EIN 95-4795129)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "TY2016 XML Part X L5=$378,751 BOY / $247,251 EOY (LoanFromOrganizationInd=true, WrittenAgreementInd=false, BoardOrCommitteeApprovalInd=false), L22=$0; Sch L Part IV $373,567 outbound lease to TZICATL CDC; live ProPublica TY24 ($7.80M rev, +$181,549 NA) & Dec. 2026 IRS BMF ($8.29M rev) verified; zero prior press on these 990 transactions (2012 LA Weekly press was unrelated academic/blog coverage).",
+      "mandatory_caveats": [
+        "Disclose that the undocumented TZICATL CDC loan is a historical TY2016 disclosure; the organization subsequently returned to thin positive net assets (+$181,549 in TY24, after -$230,718 in TY20 and a -$708,285 deficit in TY23) and passed its FY2022 Single Audit ($1.5M federal) with zero findings.",
+        "Frame strictly as an undocumented related-party governance lapse and thin-reserve vulnerability; no fraud is alleged."
+      ]
+    },
+    {
+      "id": "w27-irs-03",
+      "track": "irs_990_xml",
+      "entity": "Conference of Western Attorneys General (CWAG, EIN 68-0250561)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "TY2016 XML Part X L5 surged $371 BOY -> $64,360 EOY with L22=$0 and Schedule L omitted (LoanOutstandingInd=false), 0/4 independent board, Sch O L19 'No documents available to the public'; live ProPublica TY24 ($13.02M rev, +$7,329,548 NA) & Dec. 2026 IRS BMF ($12.52M rev) verified; zero prior press.",
+      "mandatory_caveats": [
+        "MUST prominently disclose CWAG's strong subsequent financial recovery: net assets rebounded from -$182,836 (TY16) / -$428,908 (TY18) to +$7,329,548 by TY2024 ($13.02M revenue).",
+        "Frame strictly as a historical TY2016 Form 990 reporting/transparency deficiency (omitted Schedule L Part II for non-zero Part X Line 5 balance) and governance lapse; no fraud or misappropriation is alleged."
+      ]
+    },
+    {
+      "id": "w27-irs-04",
+      "track": "irs_990_xml",
+      "entity": "Northern California Resource Center (EIN 94-3373377)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "live_checks": "TY2017 XML Sch L Part IV $154,926 outbound insider payments reconciling exactly to Part IX L5 ($154,926), direct sworn contradiction on Part VI L2 (FamilyOrBusinessRlnInd=false despite spouse disclosure), 0/4 independent board, unaudited; live ProPublica confirms ongoing 7-year collapse to -$1,174,761 net assets in TY24 while active in Dec. 2026 IRS BMF ($1.97M rev) and receiving DOI grants; zero prior press.",
+      "mandatory_caveats": [
+        "No fraud is alleged; insider vehicle-lease and compensation payments may reflect rural forestry/resource-management operations, though the sworn Part VI Line 2 contradiction, 0/4 independent board, and escalating -$1.17M insolvency warrant grantor oversight."
+      ]
+    },
+    {
+      "id": "w27-irs-05",
+      "track": "irs_990_xml",
+      "entity": "Taylion San Diego Academy (EIN 46-3687213)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "TY2016 ($342,640) & TY2017 ($529,236) = $871,876 outbound Sch L Part IV payments to ED Timothy Smith's LMEG while insolvent (-$191,353 TY16, -$71,795 TY17); live IRS Auto-Revocation confirms revoked 15-NOV-2021 (posted 14-MAR-2022, Col 12 blank), absent from Dec. 2026 eo_ca.csv, 0 alt EINs; EdData confirms school closed 06/30/2018; zero prior press on these 990 transactions.",
+      "mandatory_caveats": [
+        "Disclose EdData closure context: Taylion San Diego Academy (Vallecitos ESD) closed on June 30, 2018, explaining why Form 990 filings ceased after FY17-18 prior to its Nov. 15, 2021 IRS auto-revocation (while affiliate Taylion High Desert Academy in Victorville and LMEG remain active).",
+        "Note that curriculum/management fees to affiliated CMO LMEG were disclosed on Schedule L Part IV; no fraud is alleged."
+      ]
+    },
+    {
+      "id": "w27-irs-06",
+      "track": "irs_990_xml",
+      "entity": "The Marsh (EIN 94-3142152)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "TY2017 XML MaterialDiversionOrMisuseInd=true (~$25,000 credit card embezzlement, fired & arrested), Part X L22=$25,500 BOY / $0 EOY (LoanToOrganizationInd=true, WrittenAgreementInd=false, BoardOrCommitteeApprovalInd=false), Part X L5=$0; live ProPublica TY24 ($1.03M rev, -$220,193 deficit, +$627,264 NA) & Dec. 2026 IRS BMF ($1.16M rev) verified; zero prior press.",
+      "mandatory_caveats": [
+        "STRICT LINE 22 FRAMING: The $25,500 loan from board member David Fuchs was an insider loan TO the organization (Part X Line 22, repaid to $0 by EOY), NOT a loan from the charity to an insider (Part X Line 5 = $0) \u2014 cite strictly as an unwritten, board-unapproved governance lapse.",
+        "Disclose that the ~$25,000 embezzlement was historical (2016-2017) and resulted in termination and arrest, and that The Marsh rebuilt reserves to +$1.02M by TY22 before posting TY23 (-$177.6K) and TY24 (-$220.2K) deficits."
+      ]
+    },
+    {
+      "id": "w27-ca-01",
+      "track": "ca_fiscal_local",
+      "entity": "Urbanists Collective (EIN 82-2598749)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "live_checks": "Live IRS Auto-Revocation (15-MAY-2020, posted 11-AUG-2020, Col 12 blank), absent from Dec. 2026 eo_ca.csv, 0 alt CA EINs; live Open FI$Cal CAC 8260 verified all 4 direct payments ($27K + $45K + $45K + $22.5K = $139,500.00), 100% post-posting ($0 pre-posting); zero prior press.",
+      "mandatory_caveats": [
+        "Note theoretical possibility of independent state-only CA FTB Rev. & Tax. Code \u00a7 23701d status during 2022-2024, though federal 501(c)(3) status was revoked and publicly posted 2 to 4.5 years prior to all four direct disbursements."
+      ]
+    },
+    {
+      "id": "w27-ca-02",
+      "track": "ca_fiscal_local",
+      "entity": "Alliance for Youth Achievement (EIN 77-0523774)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "Live IRS Auto-Revocation (15-NOV-2023, posted 09-JUL-2024, Col 12 blank), absent from Dec. 2026 eo_ca.csv, 0 alt CA EINs; live Dec. 26, 2026 CA OAG Delinquent (Reg. 106501); live Open FI$Cal CAC 8260 verified all 4 payments ($9.5K + $38K pre-rev; $21K on 2024-01-09 post-rev pre-posting; $17,499 on 2024-11-19 post-posting); zero prior press.",
+      "mandatory_caveats": [
+        "Strictly maintain the pre-posting ($21,000.00 on Jan. 9, 2024) vs. post-posting ($17,499.00 on Nov. 19, 2024) cash split.",
+        "CA OAG Delinquent status (Reg. 106501) is strictly a live Dec. 26, 2026 registry snapshot; never cite Current Issuance Date as a delinquency start date."
+      ]
+    },
+    {
+      "id": "w27-ca-03",
+      "track": "ca_fiscal_local",
+      "entity": "Alyse Marie Presents (EIN 88-0994605)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "live_checks": "Live IRS Auto-Revocation (15-NOV-2024, posted 10-MAR-2025, Col 12 blank), absent from Dec. 2026 eo_ca.csv, 0 alt CA EINs; live Open FI$Cal CAC 8260 verified $18,500.00 direct payment on 2026-02-04 (+331 days post-posting; $0 pre-posting; $45,500 cumulative); zero prior press.",
+      "mandatory_caveats": [
+        "Note theoretical possibility of independent state-only CA FTB \u00a7 23701d status; federal 501(c)(3) status was revoked and publicly posted prior to both the Oct. 1, 2025 grant start date and Feb. 4, 2026 cash disbursement."
+      ]
+    },
+    {
+      "id": "w27-ca-04",
+      "track": "ca_fiscal_local",
+      "entity": "Element Education, Inc. (EIN 68-0483126)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "Live Dec. 26, 2026 CA OAG Revoked (Reg. 129039, SOS 2359964); live Dec. 2026 IRS eo_ca.csv confirms active 501(c)(3) ($19,050,170 rev, TY2025); zero prior press.",
+      "mandatory_caveats": [
+        "MUST include Ed. Code \u00a7 47604 / Gov. Code \u00a7 12583 nuance: Element Education is an active IRS 501(c)(3) charter school operator, CDE payments are statutory K-12 education grants governed by the Education Code rather than charitable solicitation statutes, and public educational institutions have narrow exemptions under Gov. Code \u00a7 12583.",
+        "CA OAG Revoked status is a live Dec. 26, 2026 registry snapshot; exact historical revocation start date is not published in the bulk CSV."
+      ]
+    },
+    {
+      "id": "w27-ca-05",
+      "track": "ca_fiscal_local",
+      "entity": "Russian Jewish Community Cultural Center / L'Chaim ADHC (EIN 95-4487574)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "Live Dec. 26, 2026 CA OAG Revoked (Reg. 096575, SOS 1711951); live Dec. 2026 IRS eo_ca.csv confirms active secular 501(c)(3) ($2,919,320 BMF rev, TY2026 filed \u2014 NOT a church/synagogue); zero prior press.",
+      "mandatory_caveats": [
+        "MUST include intermediary disbursement & eligibility nuance: $219,519 reflects CA Grants Portal awards ($0 direct Open FI$Cal CDA vendor lines because CDA Bridge to Recovery and DHCS CalAIM PATH CITED disburse via third-party fiscal intermediaries), and CDA Bridge to Recovery permitted licensed for-profit ADHC operators (portal coded recipient as Business / Other Legal Entity).",
+        "CA OAG Revoked status is a live Dec. 26, 2026 registry snapshot only."
+      ]
+    },
+    {
+      "id": "w27-ca-06",
+      "track": "ca_fiscal_local",
+      "entity": "International Accreditation Service, Inc. (EIN 04-3649274)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "Live Dec. 26, 2026 CA OAG Revoked (Reg. 132315, SOS 2408146); live SF Controller (n9pm-xkyq: 15 rows = $80,350.00) & LA City Controller (pggv-e4fn: 14 rows = $75,500.00; combined $155,850.00) exact; live ProPublica confirms active Illinois-domiciled 501(c)(4) ($23.03M FY25 rev, ICC subsidiary); zero prior press.",
+      "mandatory_caveats": [
+        "MUST include fee-for-service ELAP procurement & 501(c)(4) nuance: payments are fee-for-service municipal ELAP accreditation vendor fees to an active Illinois-domiciled IRS 501(c)(4) (ICC subsidiary), NOT charitable grants; municipal procurement does not require CA OAG charitable registration.",
+        "CA OAG Revoked status is a live Dec. 26, 2026 registry snapshot only."
+      ]
+    },
+    {
+      "id": "wave27-fac-01",
+      "track": "fac_single_audit",
+      "entity": "County of San Joaquin (FY2025 Single Audit, 2025-06-GSAFAC-0000412824)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "live_checks": "Live FAC PDF HTTP 200 (1,672,279 bytes); Qualified Compliance Opinion on $29.10M ARPA CSLFRF (7/7 = 100% subrecipient monitoring failure), $9.2M SEFA errors, $8.6M Mental Health Fund misstatements; 0 FY26 cures; zero prior press (unrelated Stocktonia article covered City of Stockton).",
+      "mandatory_caveats": [
+        "No fraud is alleged; federal known questioned costs were reported as 'None'; GAAP opinion remained Unmodified after audit adjustments."
+      ]
+    },
+    {
+      "id": "wave27-fac-02",
+      "track": "fac_single_audit",
+      "entity": "Nation's Finest and Subsidiaries (FY2024 Single Audit, 2024-12-GSAFAC-0000432088)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "live_checks": "Live FAC PDF HTTP 200 (1,663,339 bytes); filed 14 months late (accepted Dec. 7, 2026); consecutive unmitigated Going Concern warning, debt covenant breach, 335 missing VA HCHV bed-night sign-in sheets, $269,594 revenue cutoff error, $155,230 undocumented GPD invoice across $34.34M VA grants; zero Santa Rosa Press Democrat or other investigative press coverage.",
+      "mandatory_caveats": [
+        "Disclose subsequent FY2025 Form 990 context: while no FY2025 Single Audit is yet filed (overdue past Sept. 30, 2026) and the FY2024 Single Audit carries a consecutive unmitigated Going Concern warning, FY2025 Form 990 filings indicate net assets rebounded from $2.90M (FY24) to $5.1M (FY25) alongside continued major VA funding.",
+        "No fraud is alleged; federal known questioned costs were $0; GAAP and federal compliance opinions remained Unmodified (with Going Concern emphasis paragraph)."
+      ]
+    },
+    {
+      "id": "wave27-fac-03",
+      "track": "fac_single_audit",
+      "entity": "City of Tulare (FY2025 Single Audit, 2025-06-GSAFAC-0000428398)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "live_checks": "Live FAC PDF HTTP 200 (7,831,706 bytes); 3rd consecutive year of Modified Compliance Opinion on $8.31M ARPA CSLFRF, $12.37M misclassified escrow cash, $4.41M grant/SEFA errors, $325K unreconciled bank discrepancy; 0 FY26 cures; zero prior press.",
+      "mandatory_caveats": [
+        "No fraud is alleged; federal known questioned costs were 'None'; the $12.37M escrow error was a balance-sheet classification error that did not alter total net position; GAAP opinion remained Unmodified."
+      ]
+    },
+    {
+      "id": "wave27-fac-04",
+      "track": "fac_single_audit",
+      "entity": "Chapman University and Affiliates (FY2026 Single Audit, 2026-05-GSAFAC-0000432019)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "live_checks": "Live FAC PDF HTTP 200 (784,951 bytes); FY2026 KPMG Qualified Compliance Opinion on $130.33M Student Financial Assistance Cluster (7-month Direct Loan notice blackout + 1,747 late Pell Grant COD reports); zero prior press.",
+      "mandatory_caveats": [
+        "No fraud, student overpayments, or questioned costs ($0); GAAP opinion remained Unmodified; both findings are systemic Title IV notification/reporting compliance breakdowns."
+      ]
+    },
+    {
+      "id": "wave27-fac-05",
+      "track": "fac_single_audit",
+      "entity": "County of Shasta (FY2025 Single Audit, 2025-06-GSAFAC-0000412243)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "live_checks": "Live FAC PDF HTTP 200 (20,781,384 bytes); Modified Compliance Opinion on $12.77M ARPA CSLFRF (unreconciled SEFA vs. Treasury reports), repeat debarment MW, $925.8K landfill restatement, $309.9K premature opioid settlement revenue; 0 FY26 cures; zero prior press on the FY2025 Single Audit (local Shasta Scout / North State Breakdown covered unrelated late-2026 opioid RFP/HHSA budget debates and a $417K landfill penalty).",
+      "mandatory_caveats": [
+        "No fraud is alleged; federal known questioned costs were 'None noted'; management noted the 4 unchecked CSLFRF vendors were not actually suspended or debarred upon retroactive check; GAAP opinion remained Unmodified."
+      ]
+    },
+    {
+      "id": "wave27-fac-06",
+      "track": "fac_single_audit",
+      "entity": "Anderson Valley Unified School District (FY2025 Single Audit, 2025-06-GSAFAC-0000391581)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "live_checks": "Live FAC PDF HTTP 200 (1,286,316 bytes); $1.16M unauthorized construction change orders (+48.49% over contract cap, violating PCC \u00a7 20118.4) + $138,781 known federal Child Nutrition questioned costs (100% no-quote procurement + meal claim discrepancy); 0 FY26 cures; zero prior press.",
+      "mandatory_caveats": [
+        "No fraud or misappropriation is alleged; clearly distinguish the $1,162,860 state PCC \u00a7 20118.4 procurement/change-order Material Noncompliance from the $138,781 federal USDA Child Nutrition known questioned costs; GAAP and Federal/State compliance opinions remained Unmodified."
+      ]
+    }
+  ]
+}

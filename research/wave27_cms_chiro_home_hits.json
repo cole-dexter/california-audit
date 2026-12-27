@@ -1,0 +1,1028 @@
+{
+  "metadata": {
+    "wave": 27,
+    "hunter": "cms-chiro-home-rx-27",
+    "generated_utc": "2026-12-27T08:14:26Z",
+    "scope": "Six previously unreported California Medicare CY2024 statistical billing/prescribing anomalies across untapped CMS Part B & Part D categories: 4 Medicare Part B outliers (Cardiology Peripheral Nerve Block 64450 outlier, Riverside Paired Home/SNF Visit 99350/99310 cluster, Chiropractic 98942 #1 volume & #1 intensity outliers, and Podiatry 64450 + 95165 allergy-shot specialty mismatch \u2014 $7,673,183.43 CY2024 Part B paid) and 2 Medicare Part D outliers (#1/#2 U.S. Dental Arestin prescribers and #1 U.S. Derm Tacrolimus + Amcinonide/Lofena branded-generic outlier \u2014 $4,799,489.92 CY2024 Part D drug cost).",
+    "audit_dataset_checked": "src/data/audit-dataset.json (414 cases, 510 entities \u2014 full-text NPI, entity name, and group practice zero-overlap verified)",
+    "oig_leie_checked": "HHS OIG LEIE UPDATED.csv (84,316 records \u2014 0 NPI/name matches across all 9 NPIs)",
+    "hhs_dab_and_press_checked": "Proactive site:hhs.gov DAB ALJ, DOJ/FCA, and investigative press search completed for all finalists; Marcel Filart (1396775474, named in $42M Medicare/Medi-Cal kickback settlement & 2020 press) explicitly excluded.",
+    "total_cy2024_part_b_paid_usd_across_4_hits": 7673183.43,
+    "total_cy2024_part_d_drug_cost_usd_across_2_hits": 4799489.92,
+    "combined_cy2024_cms_exposure_usd_across_6_hits": 12472673.35
+  },
+  "california_peer_benchmarks_cy2024": {
+    "part_b_hcpcs_64450_peripheral_nerve_block": {
+      "ca_providers": 229,
+      "median_paid_usd": 820.74,
+      "median_services": 24.0,
+      "median_services_per_bene": 1.15
+    },
+    "part_b_hcpcs_99350_home_visit_high": {
+      "ca_providers": 590,
+      "median_paid_usd": 10987.22,
+      "median_services": 83.5,
+      "median_services_per_bene": 1.85
+    },
+    "part_b_hcpcs_98942_chiropractic_5_region": {
+      "ca_providers": 307,
+      "median_paid_usd": 12440.0,
+      "median_services": 302.0,
+      "median_services_per_bene": 9.64
+    },
+    "part_b_hcpcs_95165_allergy_podiatry": {
+      "ca_podiatry_providers": 1,
+      "note": "Edward Rhee (1164434676) is the sole CA Podiatrist billing 95165 in CY2024"
+    },
+    "part_d_dentist": {
+      "ca_prescribers": 16950,
+      "median_drug_cost_usd": 237.69,
+      "median_cost_per_bene_usd": 9.0
+    },
+    "part_d_dermatology": {
+      "ca_prescribers": 1979,
+      "median_drug_cost_usd": 113474.0,
+      "median_cost_per_bene_usd": 644.0
+    }
+  },
+  "discoveries": [
+    {
+      "id": "w27-cms-01",
+      "program": "Medicare Part B (CY2024)",
+      "category": "Peripheral Nerve Block (64450) & Per-Beneficiary Intensity Outlier",
+      "region": "Bay Area (Alameda County)",
+      "npi": "1235142761",
+      "entity_name": "Evelyn Li, M.D.",
+      "entity_type_code": "1 (Individual)",
+      "specialty": "Cardiology",
+      "city": "Fremont",
+      "practice_address": "46356 WARM SPRINGS BLVD, FREMONT, CA 94539",
+      "practice_phone": "510-770-1300",
+      "nppes_enumeration_date": "2006-08-14",
+      "nppes_sole_proprietor": "YES",
+      "nppes_status": "A",
+      "nppes_primary_taxonomy": "174400000X - Specialist",
+      "cms_revalidation_group_affiliations": [
+        "Asian Medical Clinic Fremont Inc (PAC ID: 547156861)",
+        "Evelyn E Li Md A Professional Corporation (PAC ID: 2062573678)"
+      ],
+      "verified_practice_affiliation_context": "Long-tenured Fremont physician (enumerated 2006-08-14, sole_proprietor=YES) affiliated with Asian Medical Clinic Fremont Inc and Evelyn E Li Md A Professional Corporation; listed in CMS Part B as Cardiology while primary NPPES taxonomy is generic Specialist (174400000X). Note: MediFind lists complex regional pain syndrome among her billing-derived conditions.",
+      "title": "Fremont Cardiologist #1 in California for Peripheral Nerve Blocks (64450): $2.35M Across 128 Beneficiaries ($18,346/Bene, 174.2 Nerve Blocks/Patient)",
+      "summary": "In CY2024, Fremont physician Evelyn Li, M.D. (NPI 1235142761; CMS specialty: Cardiology) received $2,348,266.75 in Medicare Part B payments across just 128 fee-for-service beneficiaries ($18,345.83 per beneficiary; 331.14 services per beneficiary), up +3.7% from $2,265,435.38 in CY2023. She ranked #1 in California on HCPCS 64450 (other peripheral nerve block), billing 17,770 services ($766,020.77, or 933.3x the CA peer median of $821 across 229 providers) across 102 beneficiaries\u2014an average of 174.22 nerve block injections per beneficiary (151.5x the CA median of 1.15/bene). Alongside 64450, she billed 5,753 level-4 office visits (99214, $708,932.93, 50.46 visits/bene), 1,017 level-5 visits (99215, $174,522.09), and 6,218 therapist-attended electrical stimulation units (97032, $69,261.66, 64.77/bene).",
+      "defamation_guardrail_status": "Statistical CMS billing anomaly only; no fraud accusation, no DOJ/FCA enforcement, no OIG LEIE exclusion, no HHS DAB decision.",
+      "novelty_and_press_check": "Zero matches in audit-dataset.json (414 cases, 510 entities), OIG LEIE (84,317 records), HHS DAB ALJ decisions (site:hhs.gov), DOJ/FCA releases, or investigative press.",
+      "metrics": {
+        "cy2024_medicare_paid_usd": 2348266.75,
+        "cy2023_medicare_paid_usd": 2265435.38,
+        "yoy_paid_change_pct": 3.7,
+        "cy2024_submitted_charges_usd": 5093384.0,
+        "cy2024_medicare_allowed_usd": 2954136.13,
+        "cy2024_total_services": 42386,
+        "cy2023_total_services": 41481,
+        "cy2024_total_beneficiaries": 128,
+        "cy2023_total_beneficiaries": 148,
+        "cy2024_paid_per_beneficiary_usd": 18345.83,
+        "cy2024_services_per_beneficiary": 331.14,
+        "cy2024_bene_avg_risk_score": 2.293,
+        "cms_city": "Fremont",
+        "cms_address": "46356 Warm Springs Blvd, Fremont, CA 94539",
+        "cms_specialty": "Cardiology",
+        "hcpcs_64450_cy2024_paid_usd": 766020.77,
+        "hcpcs_64450_cy2024_services": 17770,
+        "hcpcs_64450_cy2024_beneficiaries": 102,
+        "hcpcs_64450_services_per_bene": 174.22,
+        "hcpcs_64450_ca_peer_median_paid_usd": 820.74,
+        "hcpcs_64450_ca_peer_median_multiple": 933.3,
+        "hcpcs_64450_ca_rank": 1,
+        "hcpcs_64450_ca_provider_count": 229
+      },
+      "cy2024_hcpcs_breakdown": [
+        {
+          "hcpcs_code": "64450",
+          "place_of_service": "O",
+          "description": "Injection of anesthetic agent and/or steroid into other nerve or branch",
+          "cy2024_services": 17770,
+          "cy2024_beneficiaries": 102,
+          "cy2024_services_per_bene": 174.22,
+          "cy2024_avg_medicare_payment_usd": 43.11,
+          "cy2024_estimated_medicare_paid_usd": 766020.77,
+          "cy2023_services": 16353,
+          "cy2023_estimated_medicare_paid_usd": 678985.87
+        },
+        {
+          "hcpcs_code": "99214",
+          "place_of_service": "O",
+          "description": "Established patient office or other outpatient visit with moderate level of decision making, if using time, 30 minutes or more",
+          "cy2024_services": 5753,
+          "cy2024_beneficiaries": 114,
+          "cy2024_services_per_bene": 50.46,
+          "cy2024_avg_medicare_payment_usd": 123.23,
+          "cy2024_estimated_medicare_paid_usd": 708932.93,
+          "cy2023_services": 4711,
+          "cy2023_estimated_medicare_paid_usd": 573752.21
+        },
+        {
+          "hcpcs_code": "99215",
+          "place_of_service": "O",
+          "description": "Established patient office or other outpatient visit with high level of medical decision making, if using time, 40 minutes or more",
+          "cy2024_services": 1017,
+          "cy2024_beneficiaries": 107,
+          "cy2024_services_per_bene": 9.5,
+          "cy2024_avg_medicare_payment_usd": 171.6,
+          "cy2024_estimated_medicare_paid_usd": 174522.09,
+          "cy2023_services": 1533,
+          "cy2023_estimated_medicare_paid_usd": 260768.02
+        },
+        {
+          "hcpcs_code": "G0166",
+          "place_of_service": "O",
+          "description": "External counterpulsation, per treatment session",
+          "cy2024_services": 768,
+          "cy2024_beneficiaries": 40,
+          "cy2024_services_per_bene": 19.2,
+          "cy2024_avg_medicare_payment_usd": 110.62,
+          "cy2024_estimated_medicare_paid_usd": 84959.11,
+          "cy2023_services": 741,
+          "cy2023_estimated_medicare_paid_usd": 80780.31
+        },
+        {
+          "hcpcs_code": "97032",
+          "place_of_service": "O",
+          "description": "Application of electrical stimulation with therapist present, each 15 minutes",
+          "cy2024_services": 6218,
+          "cy2024_beneficiaries": 96,
+          "cy2024_services_per_bene": 64.77,
+          "cy2024_avg_medicare_payment_usd": 11.14,
+          "cy2024_estimated_medicare_paid_usd": 69261.66,
+          "cy2023_services": 6406,
+          "cy2023_estimated_medicare_paid_usd": 68040.52
+        },
+        {
+          "hcpcs_code": "99487",
+          "place_of_service": "O",
+          "description": "Complex chronic care management services for two or more chronic conditions, first 60 minutes of clinical staff time directed by health care professional, per calendar month",
+          "cy2024_services": 501,
+          "cy2024_beneficiaries": 80,
+          "cy2024_services_per_bene": 6.26,
+          "cy2024_avg_medicare_payment_usd": 130.83,
+          "cy2024_estimated_medicare_paid_usd": 65546.89,
+          "cy2023_services": 687,
+          "cy2023_estimated_medicare_paid_usd": 88743.96
+        },
+        {
+          "hcpcs_code": "99496",
+          "place_of_service": "O",
+          "description": "Transitional care management services for problem of high complexity",
+          "cy2024_services": 153,
+          "cy2024_beneficiaries": 44,
+          "cy2024_services_per_bene": 3.48,
+          "cy2024_avg_medicare_payment_usd": 273.71,
+          "cy2024_estimated_medicare_paid_usd": 41877.21,
+          "cy2023_services": 160,
+          "cy2023_estimated_medicare_paid_usd": 43074.67
+        },
+        {
+          "hcpcs_code": "99484",
+          "place_of_service": "O",
+          "description": "Care management services for behavioral health conditions, 20 minutes or more clinical staff time directed by health care professional",
+          "cy2024_services": 650,
+          "cy2024_beneficiaries": 114,
+          "cy2024_services_per_bene": 5.7,
+          "cy2024_avg_medicare_payment_usd": 51.8,
+          "cy2024_estimated_medicare_paid_usd": 33671.32,
+          "cy2023_services": 767,
+          "cy2023_estimated_medicare_paid_usd": 31257.81
+        }
+      ],
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1235142761",
+        "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1235142761",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1235142761",
+        "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1235142761",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1235142761",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1235142761"
+      ]
+    },
+    {
+      "id": "w27-cms-02",
+      "program": "Medicare Part B (CY2024)",
+      "category": "Home/Domiciliary Visits (99350) & High-Acuity SNF (99310) Paired Practice Cluster",
+      "region": "Inland Empire (Riverside County)",
+      "npi": "1073711453 / 1952012049",
+      "entity_name": "Andro Sharobiem, M.D. & Heather Cooksey, FNP (Optima Health Corp / Skilled Provider Network Cluster)",
+      "entity_type_code": "1 (Individual Pair Sharing 2 Revalidation Groups)",
+      "specialty": "Internal Medicine & Nurse Practitioner",
+      "city": "Riverside",
+      "practice_address": "3634 ELIZABETH ST, RIVERSIDE, CA 92506 | 12810 TARRAGON WAY, RIVERSIDE, CA 92503",
+      "practice_phone": "951-788-0008 | 760-927-7836",
+      "nppes_enumeration_date": "2007-07-06 (Sharobiem) | 2022-12-08 (Cooksey)",
+      "nppes_sole_proprietor": "NO | NO",
+      "nppes_status": "A | A",
+      "nppes_primary_taxonomy": "207R00000X - Internal Medicine | 363LF0000X - Nurse Practitioner, Family",
+      "cms_revalidation_group_affiliations": {
+        "1073711453": [
+          "Optima Health Corp (PAC ID: 3779911466)",
+          "Skilled Provider Network (PAC ID: 6901381235)",
+          "Andro N. Sharobiem, Md, Inc (PAC ID: 6103956446)"
+        ],
+        "1952012049": [
+          "Optima Health Corp (PAC ID: 3779911466)",
+          "Skilled Provider Network (PAC ID: 6901381235)"
+        ],
+        "shared_groups": [
+          "Optima Health Corp (PAC ID: 3779911466)",
+          "Skilled Provider Network (PAC ID: 6901381235)"
+        ]
+      },
+      "verified_practice_affiliation_context": "Both Riverside clinicians reassign Medicare Part B benefits to the exact same two group entities\u2014Optima Health Corp (PAC ID 3779911466) and Skilled Provider Network (PAC ID 6901381235). Sharobiem also operates Andro N. Sharobiem, MD, Inc. High home/SNF visit volumes may reflect multi-facility post-acute rounding or incident-to/supervisory workflows, which warrant coding-level review given 100% top-tier E/M concentration for Cooksey.",
+      "title": "Riverside Paired Home & SNF Visit Cluster ($3.75M CY2024): MD Bills 17,016 Top-Tier 99350/99310 Visits While Newly-Enrolled NP Surges From $0 to $960K (100% Highest-Level Codes)",
+      "summary": "Two Riverside clinicians sharing the exact same two CMS Revalidation groups (Optima Health Corp and Skilled Provider Network) billed a combined $3,748,255.98 in CY2024 Medicare Part B (up +76.6% from $2,122,534.51 in CY2023). Internist Andro Sharobiem, M.D. (NPI 1073711453) received $2,788,421.33 (+31.4% YoY), ranking #2 in California on highest-level 60-minute established home visits (99350: $920,263.55, 6,352 visits across 433 benes = 14.67/bene, 83.8x CA peer median of $10,987) while simultaneously billing 10,664 highest-level nursing facility visits (99310: $1,305,831.04, up +95.2% YoY). Newly-enrolled family nurse practitioner Heather Cooksey, FNP (NPI 1952012049, enumerated Dec. 2022) jumped from $0 in CY2023 to $959,834.65 in CY2024\u2014ranking #5 in California on 99350 ($672,908.14, 5,324 visits across 348 benes = 15.30/bene, 61.2x CA median)\u2014with 100% of her 8,046 billed services concentrated in just four highest-acuity home/SNF codes (99350, 99310, 99306, 99316) and zero lower-tier visits.",
+      "defamation_guardrail_status": "Statistical CMS billing anomaly only; no fraud accusation, no DOJ/FCA enforcement, no OIG LEIE exclusion, no HHS DAB decision.",
+      "novelty_and_press_check": "Zero matches in audit-dataset.json (414 cases, 510 entities), OIG LEIE (84,317 records), HHS DAB ALJ decisions (site:hhs.gov), DOJ/FCA releases, or investigative press.",
+      "metrics": {
+        "combined_cy2024_medicare_paid_usd": 3748255.98,
+        "combined_cy2023_medicare_paid_usd": 2122534.51,
+        "combined_99350_cy2024_paid_usd": 1593171.69,
+        "combined_99350_cy2024_services": 11676,
+        "combined_99310_cy2024_paid_usd": 1565422.64,
+        "combined_99310_cy2024_services": 13131,
+        "hcpcs_99350_ca_peer_median_paid_usd": 10987.22,
+        "hcpcs_99350_ca_provider_count": 590,
+        "sharobiem_1073711453": {
+          "cy2024_medicare_paid_usd": 2788421.33,
+          "cy2023_medicare_paid_usd": 2122534.51,
+          "yoy_paid_change_pct": 31.4,
+          "cy2024_submitted_charges_usd": 10346371.05,
+          "cy2024_medicare_allowed_usd": 3549333.5,
+          "cy2024_total_services": 23426,
+          "cy2023_total_services": 17513,
+          "cy2024_total_beneficiaries": 1392,
+          "cy2023_total_beneficiaries": 1111,
+          "cy2024_paid_per_beneficiary_usd": 2003.18,
+          "cy2024_services_per_beneficiary": 16.83,
+          "cy2024_bene_avg_risk_score": 2.857,
+          "cms_city": "Riverside",
+          "cms_address": "3634 Elizabeth St, Riverside, CA 92506",
+          "cms_specialty": "Internal Medicine",
+          "hcpcs_99350_ca_rank": 2,
+          "hcpcs_99350_ca_median_multiple": 83.8
+        },
+        "cooksey_1952012049": {
+          "cy2024_medicare_paid_usd": 959834.65,
+          "cy2023_medicare_paid_usd": 0.0,
+          "yoy_paid_change_pct": null,
+          "cy2024_submitted_charges_usd": 3539958.0,
+          "cy2024_medicare_allowed_usd": 1205208.18,
+          "cy2024_total_services": 8046,
+          "cy2023_total_services": 0,
+          "cy2024_total_beneficiaries": 499,
+          "cy2023_total_beneficiaries": 0,
+          "cy2024_paid_per_beneficiary_usd": 1923.52,
+          "cy2024_services_per_beneficiary": 16.12,
+          "cy2024_bene_avg_risk_score": 2.978,
+          "cms_city": "Riverside",
+          "cms_address": "12810 Tarragon Way, Riverside, CA 92503",
+          "cms_specialty": "Nurse Practitioner",
+          "hcpcs_99350_ca_rank": 5,
+          "hcpcs_99350_ca_median_multiple": 61.2
+        }
+      },
+      "cy2024_hcpcs_breakdown": {
+        "1073711453": [
+          {
+            "hcpcs_code": "99310",
+            "place_of_service": "F",
+            "description": "Subsequent nursing facility care with high level of medical decision making, per day, if using time, at least 45 minutes",
+            "cy2024_services": 10664,
+            "cy2024_beneficiaries": 574,
+            "cy2024_services_per_bene": 18.58,
+            "cy2024_avg_medicare_payment_usd": 122.45,
+            "cy2024_estimated_medicare_paid_usd": 1305831.04,
+            "cy2023_services": 5409,
+            "cy2023_estimated_medicare_paid_usd": 668940.97
+          },
+          {
+            "hcpcs_code": "99350",
+            "place_of_service": "O",
+            "description": "Residence visit for established patient with high level of medical decision making, per day, if using time, at least 60 minutes",
+            "cy2024_services": 6352,
+            "cy2024_beneficiaries": 433,
+            "cy2024_services_per_bene": 14.67,
+            "cy2024_avg_medicare_payment_usd": 144.88,
+            "cy2024_estimated_medicare_paid_usd": 920263.55,
+            "cy2023_services": 5384,
+            "cy2023_estimated_medicare_paid_usd": 811729.85
+          },
+          {
+            "hcpcs_code": "99349",
+            "place_of_service": "O",
+            "description": "Residence visit for established patient with moderate level of medical decision making, per day, if using time, at least 40 minutes",
+            "cy2024_services": 888,
+            "cy2024_beneficiaries": 15,
+            "cy2024_services_per_bene": 59.2,
+            "cy2024_avg_medicare_payment_usd": 102.24,
+            "cy2024_estimated_medicare_paid_usd": 90789.12,
+            "cy2023_services": 103,
+            "cy2023_estimated_medicare_paid_usd": 10052.16
+          },
+          {
+            "hcpcs_code": "99306",
+            "place_of_service": "F",
+            "description": "Initial nursing facility care with high level of medical decision making, per day, if using time, 50 minutes or more",
+            "cy2024_services": 587,
+            "cy2024_beneficiaries": 480,
+            "cy2024_services_per_bene": 1.22,
+            "cy2024_avg_medicare_payment_usd": 143.41,
+            "cy2024_estimated_medicare_paid_usd": 84179.54,
+            "cy2023_services": 227,
+            "cy2023_estimated_medicare_paid_usd": 33248.65
+          },
+          {
+            "hcpcs_code": "99233",
+            "place_of_service": "F",
+            "description": "Subsequent hospital care with moderate levelof medical decision making, if using time, at least 50 minutes",
+            "cy2024_services": 907,
+            "cy2024_beneficiaries": 161,
+            "cy2024_services_per_bene": 5.63,
+            "cy2024_avg_medicare_payment_usd": 92.4,
+            "cy2024_estimated_medicare_paid_usd": 83810.03,
+            "cy2023_services": 2479,
+            "cy2023_estimated_medicare_paid_usd": 238986.6
+          },
+          {
+            "hcpcs_code": "99214",
+            "place_of_service": "O",
+            "description": "Established patient office or other outpatient visit with moderate level of decision making, if using time, 30 minutes or more",
+            "cy2024_services": 697,
+            "cy2024_beneficiaries": 254,
+            "cy2024_services_per_bene": 2.74,
+            "cy2024_avg_medicare_payment_usd": 93.31,
+            "cy2024_estimated_medicare_paid_usd": 65038.53,
+            "cy2023_services": 767,
+            "cy2023_estimated_medicare_paid_usd": 73610.38
+          }
+        ],
+        "1952012049": [
+          {
+            "hcpcs_code": "99350",
+            "place_of_service": "O",
+            "description": "Residence visit for established patient with high level of medical decision making, per day, if using time, at least 60 minutes",
+            "cy2024_services": 5324,
+            "cy2024_beneficiaries": 348,
+            "cy2024_services_per_bene": 15.3,
+            "cy2024_avg_medicare_payment_usd": 126.39,
+            "cy2024_estimated_medicare_paid_usd": 672908.14,
+            "cy2023_services": 0,
+            "cy2023_estimated_medicare_paid_usd": 0.0
+          },
+          {
+            "hcpcs_code": "99310",
+            "place_of_service": "F",
+            "description": "Subsequent nursing facility care with high level of medical decision making, per day, if using time, at least 45 minutes",
+            "cy2024_services": 2467,
+            "cy2024_beneficiaries": 188,
+            "cy2024_services_per_bene": 13.12,
+            "cy2024_avg_medicare_payment_usd": 105.23,
+            "cy2024_estimated_medicare_paid_usd": 259591.6,
+            "cy2023_services": 0,
+            "cy2023_estimated_medicare_paid_usd": 0.0
+          },
+          {
+            "hcpcs_code": "99306",
+            "place_of_service": "F",
+            "description": "Initial nursing facility care with high level of medical decision making, per day, if using time, 50 minutes or more",
+            "cy2024_services": 121,
+            "cy2024_beneficiaries": 108,
+            "cy2024_services_per_bene": 1.12,
+            "cy2024_avg_medicare_payment_usd": 124.24,
+            "cy2024_estimated_medicare_paid_usd": 15033.04,
+            "cy2023_services": 0,
+            "cy2023_estimated_medicare_paid_usd": 0.0
+          },
+          {
+            "hcpcs_code": "99316",
+            "place_of_service": "F",
+            "description": "Nursing facility discharge management, more than 30 minutes",
+            "cy2024_services": 131,
+            "cy2024_beneficiaries": 113,
+            "cy2024_services_per_bene": 1.16,
+            "cy2024_avg_medicare_payment_usd": 89.42,
+            "cy2024_estimated_medicare_paid_usd": 11714.02,
+            "cy2023_services": 0,
+            "cy2023_estimated_medicare_paid_usd": 0.0
+          }
+        ]
+      },
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1073711453",
+        "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1073711453",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1073711453",
+        "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1073711453",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1073711453",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1073711453",
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1952012049",
+        "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1952012049",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1952012049",
+        "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1952012049",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1952012049",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1952012049"
+      ]
+    },
+    {
+      "id": "w27-cms-03",
+      "program": "Medicare Part B (CY2024)",
+      "category": "Chiropractic 5-Region Manipulation (98942) 100% Top-Tier & Per-Beneficiary Outliers",
+      "region": "Southern California (Riverside & Los Angeles Counties)",
+      "npi": "1396722104 / 1730380643",
+      "entity_name": "Micah Ries, D.C. & Vitaliy Yudkin, D.C. (California #1 Volume & #1 Intensity 98942 Chiropractic Outliers)",
+      "entity_type_code": "1 (Two Independent Sole-Proprietor Chiropractors)",
+      "specialty": "Chiropractic",
+      "city": "Riverside (CMS CY24) / Fort Bragg (NPPES) & Los Angeles",
+      "practice_address": "CMS CY24: 6611 Arlington Ave, Riverside, CA 92504 (NPPES: 205 E PINE ST, FORT BRAGG, CA 95437) | 7260 W SUNSET BLVD STE 204, LOS ANGELES, CA 90046",
+      "practice_phone": "707-962-3067 | 323-851-7804",
+      "nppes_enumeration_date": "2005-12-22 (Ries) | 2007-05-29 (Yudkin)",
+      "nppes_sole_proprietor": "YES | YES",
+      "nppes_status": "A | A",
+      "nppes_primary_taxonomy": "111N00000X - Chiropractor | 111N00000X - Chiropractor",
+      "cms_revalidation_group_affiliations": {
+        "1396722104": [
+          "Ries Chiropractic Associates Apc (PAC ID: 5890007066)"
+        ],
+        "1730380643": [
+          "Dr Yudkin Healing Hands Chiropractic (PAC ID: 4688001902)"
+        ]
+      },
+      "verified_practice_affiliation_context": "Two unrelated sole-proprietor California chiropractors (Ries Chiropractic Associates APC; Dr Yudkin Healing Hands Chiropractic) representing the #1 statewide volume outlier and #1 statewide per-beneficiary intensity outlier on HCPCS 98942 (highest-tier 5-region spinal manipulation). Note: CMS CY2024 records Ries at 6611 Arlington Ave, Riverside, CA while current NPPES lists 205 E Pine St, Fort Bragg, CA (reflecting a subsequent address update). Medicare covers chiropractic manipulation strictly for active corrective treatment of subluxation and excludes maintenance therapy.",
+      "title": "California Chiropractic 98942 Dual Extremes ($451K Combined): #1 CA Volume Outlier (8,235 Five-Region Treatments, 25.6x Median) & #1 CA Intensity Outlier (91.8 Treatments/Beneficiary/Year)",
+      "summary": "Across 307 California chiropractors billing highest-tier 5-region spinal manipulation (HCPCS 98942; CA median $12,440 paid, 302 services, 9.64 services/bene), two sole-proprietor chiropractors stand at the absolute statewide extremes with virtually 100% top-tier coding (zero lower-tier 98940 or 98941 claims). Micah Ries, D.C. (NPI 1396722104, Riverside in CMS CY24 / Fort Bragg in NPPES) ranked #1 in California on 98942 payments at $317,993.33 (25.6x CA median; 99.95% of his $318,153.11 Part B total), billing 8,235 five-region manipulations across 292 beneficiaries (28.20/bene), up +30.0% from $244,681.70 in CY2023. Vitaliy Yudkin, D.C. (NPI 1730380643, Los Angeles) ranked #1 in California on 98942 per-beneficiary intensity, billing 3,122 five-region manipulations ($132,903.50, 100.0% of Part B total, 10.7x CA median) across just 34 beneficiaries\u201491.82 five-region spinal manipulations per beneficiary per year (9.5x the CA peer median, or ~1.77 visits every week of the year per patient).",
+      "defamation_guardrail_status": "Statistical CMS billing anomaly only; no fraud accusation, no DOJ/FCA enforcement, no OIG LEIE exclusion, no HHS DAB decision.",
+      "novelty_and_press_check": "Zero matches in audit-dataset.json (414 cases, 510 entities), OIG LEIE (84,317 records), HHS DAB ALJ decisions (site:hhs.gov), DOJ/FCA releases, or investigative press.",
+      "metrics": {
+        "combined_cy2024_medicare_paid_usd": 451056.61,
+        "combined_cy2023_medicare_paid_usd": 381282.59,
+        "hcpcs_98942_ca_peer_median_paid_usd": 12440.0,
+        "hcpcs_98942_ca_peer_median_services_per_bene": 9.64,
+        "hcpcs_98942_ca_provider_count": 307,
+        "ries_1396722104": {
+          "cy2024_medicare_paid_usd": 318153.11,
+          "cy2023_medicare_paid_usd": 244681.7,
+          "yoy_paid_change_pct": 30.0,
+          "cy2024_submitted_charges_usd": 741540.0,
+          "cy2024_medicare_allowed_usd": 425551.02,
+          "cy2024_total_services": 8240,
+          "cy2023_total_services": 6163,
+          "cy2024_total_beneficiaries": 292,
+          "cy2023_total_beneficiaries": 235,
+          "cy2024_paid_per_beneficiary_usd": 1089.57,
+          "cy2024_services_per_beneficiary": 28.22,
+          "cy2024_bene_avg_risk_score": 0.732,
+          "cms_city": "Riverside",
+          "cms_address": "6611 Arlington Ave, Riverside, CA 92504",
+          "cms_specialty": "Chiropractic",
+          "hcpcs_98942_ca_paid_rank": 1,
+          "hcpcs_98942_ca_median_multiple": 25.6
+        },
+        "yudkin_1730380643": {
+          "cy2024_medicare_paid_usd": 132903.5,
+          "cy2023_medicare_paid_usd": 136600.89,
+          "yoy_paid_change_pct": -2.7,
+          "cy2024_submitted_charges_usd": 202930.0,
+          "cy2024_medicare_allowed_usd": 169683.88,
+          "cy2024_total_services": 3122,
+          "cy2023_total_services": 3143,
+          "cy2024_total_beneficiaries": 34,
+          "cy2023_total_beneficiaries": 43,
+          "cy2024_paid_per_beneficiary_usd": 3908.93,
+          "cy2024_services_per_beneficiary": 91.82,
+          "cy2024_bene_avg_risk_score": 1.764,
+          "cms_city": "Los Angeles",
+          "cms_address": "7260 W Sunset Blvd Ste 204, Los Angeles, CA 90046",
+          "cms_specialty": "Chiropractic",
+          "hcpcs_98942_ca_intensity_rank": 1,
+          "hcpcs_98942_ca_median_multiple": 10.7,
+          "hcpcs_98942_spb_median_multiple": 9.5
+        }
+      },
+      "cy2024_hcpcs_breakdown": {
+        "1396722104": [
+          {
+            "hcpcs_code": "98942",
+            "place_of_service": "O",
+            "description": "Chiropractic manipulative treatment, 5 spinal regions",
+            "cy2024_services": 8235,
+            "cy2024_beneficiaries": 292,
+            "cy2024_services_per_bene": 28.2,
+            "cy2024_avg_medicare_payment_usd": 38.61,
+            "cy2024_estimated_medicare_paid_usd": 317993.33,
+            "cy2023_services": 6163,
+            "cy2023_estimated_medicare_paid_usd": 244681.7
+          }
+        ],
+        "1730380643": [
+          {
+            "hcpcs_code": "98942",
+            "place_of_service": "O",
+            "description": "Chiropractic manipulative treatment, 5 spinal regions",
+            "cy2024_services": 3122,
+            "cy2024_beneficiaries": 34,
+            "cy2024_services_per_bene": 91.82,
+            "cy2024_avg_medicare_payment_usd": 42.57,
+            "cy2024_estimated_medicare_paid_usd": 132903.5,
+            "cy2023_services": 3143,
+            "cy2023_estimated_medicare_paid_usd": 136600.89
+          }
+        ]
+      },
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1396722104",
+        "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1396722104",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1396722104",
+        "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1396722104",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1396722104",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1396722104",
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1730380643",
+        "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1730380643",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1730380643",
+        "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1730380643",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1730380643",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1730380643"
+      ]
+    },
+    {
+      "id": "w27-cms-04",
+      "program": "Medicare Part B (CY2024)",
+      "category": "Podiatry Multi-Modality Outlier: Peripheral Nerve Blocks (64450) + Allergy Immunotherapy (95165) Specialty Mismatch",
+      "region": "Los Angeles County",
+      "npi": "1164434676",
+      "entity_name": "Edward Rhee, D.P.M.",
+      "entity_type_code": "1 (Individual)",
+      "specialty": "Podiatry",
+      "city": "Los Angeles",
+      "practice_address": "928 S WESTERN AVE STE 233, LOS ANGELES, CA 90006",
+      "practice_phone": "323-733-1500",
+      "nppes_enumeration_date": "2006-08-12",
+      "nppes_sole_proprietor": "NO",
+      "nppes_status": "A",
+      "nppes_primary_taxonomy": "213ES0103X - Podiatrist, Foot & Ankle Surgery",
+      "cms_revalidation_group_affiliations": [
+        "Beach Foot And Ankle Center Inc (PAC ID: 8123432341)",
+        "Western Foot & Ankle Center, Inc (PAC ID: 7618953845)"
+      ],
+      "verified_practice_affiliation_context": "Los Angeles / Buena Park podiatrist (enumerated 2006-08-12) affiliated with Western Foot & Ankle Center, Inc. and Beach Foot and Ankle Center Inc. Primary NPPES taxonomy is Podiatrist, Foot & Ankle Surgery (213ES0103X). He is the sole Podiatry-specialty provider in California billing HCPCS 95165 (allergy immunotherapy antigen preparation) in CY2024.",
+      "title": "Los Angeles Podiatrist Is the Only CA Podiatrist Billing Allergy Shots (95165: $0 to 6,000 Doses Across 23 Patients) While Ranking #3 in CA for Peripheral Nerve Blocks (64450: 6,600 Injections)",
+      "summary": "In CY2024, Los Angeles podiatrist Edward Rhee, D.P.M. (NPI 1164434676; Western Foot & Ankle Center, Inc.) received $1,125,604.09 in Medicare Part B payments across 1097 beneficiaries (26,736 services; CY2023: $1,543,786.69). Two distinct statistical anomalies stand out in his CY2024 HCPCS profile: (1) he ranked #3 in California across all specialties on peripheral nerve blocks (64450), billing 6,600 injections ($260,780.16, or 317.7x the CA peer median of $821) across 283 beneficiaries (23.32/bene); and (2) he became the only Podiatry-specialty provider in all of California to bill HCPCS 95165 (preparation/provision of allergy immunotherapy antigens), surging from $0 in CY2023 to $84,183.20 for 6,000 antigen doses across just 23 beneficiaries (260.87 doses per beneficiary) in CY2024\u2014alongside $98,463.07 in lower-extremity arterial ultrasounds (93925, 445 services across 440 beneficiaries).",
+      "defamation_guardrail_status": "Statistical CMS billing anomaly only; no fraud accusation, no DOJ/FCA enforcement, no OIG LEIE exclusion, no HHS DAB decision.",
+      "novelty_and_press_check": "Zero matches in audit-dataset.json (414 cases, 510 entities), OIG LEIE (84,317 records), HHS DAB ALJ decisions (site:hhs.gov), DOJ/FCA releases, or investigative press.",
+      "metrics": {
+        "cy2024_medicare_paid_usd": 1125604.09,
+        "cy2023_medicare_paid_usd": 1543786.69,
+        "yoy_paid_change_pct": -27.1,
+        "cy2024_submitted_charges_usd": 3232166.0,
+        "cy2024_medicare_allowed_usd": 1433392.49,
+        "cy2024_total_services": 26736,
+        "cy2023_total_services": 20675,
+        "cy2024_total_beneficiaries": 1097,
+        "cy2023_total_beneficiaries": 1265,
+        "cy2024_paid_per_beneficiary_usd": 1026.07,
+        "cy2024_services_per_beneficiary": 24.37,
+        "cy2024_bene_avg_risk_score": 1.883,
+        "cms_city": "Los Angeles",
+        "cms_address": "966 S Western Ave, Los Angeles, CA 90006",
+        "cms_specialty": "Podiatry",
+        "hcpcs_64450_cy2024_paid_usd": 260780.16,
+        "hcpcs_64450_cy2024_services": 6600,
+        "hcpcs_64450_cy2024_beneficiaries": 283,
+        "hcpcs_64450_ca_rank": 3,
+        "hcpcs_64450_ca_median_multiple": 317.7,
+        "hcpcs_95165_cy2024_paid_usd": 84183.2,
+        "hcpcs_95165_cy2023_paid_usd": 0.0,
+        "hcpcs_95165_cy2024_services": 6000,
+        "hcpcs_95165_cy2024_beneficiaries": 23,
+        "hcpcs_95165_doses_per_bene": 260.87,
+        "hcpcs_95165_ca_podiatry_provider_count": 1
+      },
+      "cy2024_hcpcs_breakdown": [
+        {
+          "hcpcs_code": "64450",
+          "place_of_service": "O",
+          "description": "Injection of anesthetic agent and/or steroid into other nerve or branch",
+          "cy2024_services": 6600,
+          "cy2024_beneficiaries": 283,
+          "cy2024_services_per_bene": 23.32,
+          "cy2024_avg_medicare_payment_usd": 39.51,
+          "cy2024_estimated_medicare_paid_usd": 260780.16,
+          "cy2023_services": 7178,
+          "cy2023_estimated_medicare_paid_usd": 282596.26
+        },
+        {
+          "hcpcs_code": "99213",
+          "place_of_service": "O",
+          "description": "Established patient office or other outpatient visit with low level od decision making, if using time, 20 minutes or more",
+          "cy2024_services": 2888,
+          "cy2024_beneficiaries": 890,
+          "cy2024_services_per_bene": 3.24,
+          "cy2024_avg_medicare_payment_usd": 78.07,
+          "cy2024_estimated_medicare_paid_usd": 225465.14,
+          "cy2023_services": 3060,
+          "cy2023_estimated_medicare_paid_usd": 237212.87
+        },
+        {
+          "hcpcs_code": "93925",
+          "place_of_service": "O",
+          "description": "Ultrasound of leg arteries or artery grafts",
+          "cy2024_services": 445,
+          "cy2024_beneficiaries": 440,
+          "cy2024_services_per_bene": 1.01,
+          "cy2024_avg_medicare_payment_usd": 221.27,
+          "cy2024_estimated_medicare_paid_usd": 98463.07,
+          "cy2023_services": 558,
+          "cy2023_estimated_medicare_paid_usd": 125311.63
+        },
+        {
+          "hcpcs_code": "29540",
+          "place_of_service": "O",
+          "description": "Placement of strapping to ankle or foot",
+          "cy2024_services": 2420,
+          "cy2024_beneficiaries": 753,
+          "cy2024_services_per_bene": 3.21,
+          "cy2024_avg_medicare_payment_usd": 35.15,
+          "cy2024_estimated_medicare_paid_usd": 85051.44,
+          "cy2023_services": 2685,
+          "cy2023_estimated_medicare_paid_usd": 87226.4
+        },
+        {
+          "hcpcs_code": "95165",
+          "place_of_service": "O",
+          "description": "Professional service for preparation and provision of 1 or more antigens",
+          "cy2024_services": 6000,
+          "cy2024_beneficiaries": 23,
+          "cy2024_services_per_bene": 260.87,
+          "cy2024_avg_medicare_payment_usd": 14.03,
+          "cy2024_estimated_medicare_paid_usd": 84183.2,
+          "cy2023_services": 0,
+          "cy2023_estimated_medicare_paid_usd": 0.0
+        },
+        {
+          "hcpcs_code": "10061",
+          "place_of_service": "O",
+          "description": "Complicated or multiple drainage of skin abscess",
+          "cy2024_services": 332,
+          "cy2024_beneficiaries": 206,
+          "cy2024_services_per_bene": 1.61,
+          "cy2024_avg_medicare_payment_usd": 181.64,
+          "cy2024_estimated_medicare_paid_usd": 60305.8,
+          "cy2023_services": 496,
+          "cy2023_estimated_medicare_paid_usd": 90997.3
+        },
+        {
+          "hcpcs_code": "10060",
+          "place_of_service": "O",
+          "description": "Simple or single drainage of skin abscess",
+          "cy2024_services": 352,
+          "cy2024_beneficiaries": 238,
+          "cy2024_services_per_bene": 1.48,
+          "cy2024_avg_medicare_payment_usd": 102.02,
+          "cy2024_estimated_medicare_paid_usd": 35910.94,
+          "cy2023_services": 381,
+          "cy2023_estimated_medicare_paid_usd": 38300.06
+        },
+        {
+          "hcpcs_code": "11308",
+          "place_of_service": "O",
+          "description": "Shaving of skin growth of scalp, neck, hands, feet, or genitals, more than 2.0 cm",
+          "cy2024_services": 316,
+          "cy2024_beneficiaries": 149,
+          "cy2024_services_per_bene": 2.12,
+          "cy2024_avg_medicare_payment_usd": 104.68,
+          "cy2024_estimated_medicare_paid_usd": 33079.09,
+          "cy2023_services": 416,
+          "cy2023_estimated_medicare_paid_usd": 40764.61
+        }
+      ],
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1164434676",
+        "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1164434676",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1164434676",
+        "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1164434676",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1164434676",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1164434676"
+      ]
+    },
+    {
+      "id": "w27-cms-05",
+      "program": "Medicare Part D (CY2024)",
+      "category": "Dentist Extreme Single-Drug Prescribers (Arestin / Minocycline HCl Microspheres)",
+      "region": "Los Angeles County (Lynwood & Burbank)",
+      "npi": "1952717381 / 1346461407",
+      "entity_name": "Samuel Gabriel, D.M.D. & Behzad Shirazi-Ardestani, D.D.S. (#1 & #2 U.S. Medicare Part D Arestin Prescribers)",
+      "entity_type_code": "1 (Two Independent California Dentists)",
+      "specialty": "Dentist",
+      "city": "Lynwood & Burbank",
+      "practice_address": "9910 LONG BEACH BLVD, LYNWOOD, CA 90262 | 500 EAST OLIVE AVE, BURBANK, CA 91501",
+      "practice_phone": "323-563-8900 | 818-567-4662",
+      "nppes_enumeration_date": "2014-07-07 (Gabriel) | 2007-05-02 (Shirazi-Ardestani)",
+      "nppes_sole_proprietor": "NO | NO",
+      "nppes_status": "A | A",
+      "nppes_primary_taxonomy": "122300000X - Dentist | 1223G0001X - Dentist, General Practice",
+      "cms_revalidation_group_affiliations": {
+        "1952717381": [],
+        "1346461407": []
+      },
+      "verified_practice_affiliation_context": "Two unrelated Los Angeles County general dentists (Lynwood and Burbank). Arestin (minocycline HCl microspheres) is a subgingival periodontal antibiotic typically administered chairside; in Medicare Part D CY2024, total U.S. spending on Arestin was ~$5.1M, meaning these two LA County dentists alone accounted for ~13.2% of entire U.S. Medicare Part D Arestin spending.",
+      "title": "Two LA County Dentists Rank #1 and #2 Nationwide on Arestin ($685K Combined Part D; 1,985x & 896x CA Dentist Median; $24,378/Patient)",
+      "summary": "Among 16,950 California Medicare Part D prescribing dentists (CA peer median: $238 total drug cost, $9/beneficiary), two Los Angeles County general dentists ranked #1 and #2 in both California and the entire United States for Arestin (minocycline HCl microspheres), generating $684,764.09 in combined CY2024 Part D drug costs. Samuel Gabriel, D.M.D. (NPI 1952717381, Lynwood) prescribed $471,815.58 across 57 beneficiaries (1,985.0x the CA Dentist median, up +81.1% from $260,584.90 in CY2023), of which $463,181.37 (98.2%) was Arestin across just 19 beneficiaries (51 claims = $9,081.99/claim and $24,377.97/beneficiary). Behzad Shirazi-Ardestani, D.D.S. (NPI 1346461407, Burbank) prescribed $212,948.51 across 54 beneficiaries (895.9x CA median; CY2023: $327,913.84), of which $212,317.15 (99.7%) was Arestin across 18 beneficiaries (23 claims = $9,231.18/claim and $11,795.40/beneficiary).",
+      "defamation_guardrail_status": "Statistical CMS prescribing anomaly only; no fraud accusation, no DOJ/FCA enforcement, no OIG LEIE exclusion, no HHS DAB decision.",
+      "novelty_and_press_check": "Zero matches in audit-dataset.json (414 cases, 510 entities), OIG LEIE (84,317 records), HHS DAB ALJ decisions (site:hhs.gov), DOJ/FCA releases, or investigative press.",
+      "metrics": {
+        "combined_cy2024_drug_cost_usd": 684764.09,
+        "combined_cy2023_drug_cost_usd": 588498.74,
+        "combined_arestin_cy2024_usd": 675498.52,
+        "ca_dentist_peer_median_drug_cost_usd": 237.69,
+        "ca_dentist_peer_median_cost_per_bene_usd": 9.0,
+        "ca_dentist_prescriber_count": 16950,
+        "gabriel_1952717381": {
+          "cy2024_total_drug_cost_usd": 471815.58,
+          "cy2023_total_drug_cost_usd": 260584.9,
+          "yoy_drug_cost_change_pct": 81.1,
+          "cy2024_total_claims": 124,
+          "cy2023_total_claims": 133,
+          "cy2024_total_beneficiaries": 57,
+          "cy2024_cost_per_beneficiary_usd": 8277.47,
+          "cy2024_cost_per_claim_usd": 3804.96,
+          "cy2024_brand_drug_cost_usd": 471465.23,
+          "cy2024_generic_drug_cost_usd": 350.35,
+          "cms_city": "Lynwood",
+          "cms_specialty": "Dentist",
+          "arestin_cy2024_usd": 463181.37,
+          "arestin_share_pct": 98.2,
+          "arestin_per_bene_usd": 24377.97,
+          "ca_dentist_rank": 1,
+          "ca_median_multiple": 1985.0
+        },
+        "shirazi_ardestani_1346461407": {
+          "cy2024_total_drug_cost_usd": 212948.51,
+          "cy2023_total_drug_cost_usd": 327913.84,
+          "yoy_drug_cost_change_pct": -35.1,
+          "cy2024_total_claims": 144,
+          "cy2023_total_claims": 187,
+          "cy2024_total_beneficiaries": 54,
+          "cy2024_cost_per_beneficiary_usd": 3943.49,
+          "cy2024_cost_per_claim_usd": 1478.81,
+          "cy2024_brand_drug_cost_usd": 212317.15,
+          "cy2024_generic_drug_cost_usd": 631.36,
+          "cms_city": "Burbank",
+          "cms_specialty": "Dentist",
+          "arestin_cy2024_usd": 212317.15,
+          "arestin_share_pct": 99.7,
+          "arestin_per_bene_usd": 11795.4,
+          "ca_dentist_rank": 2,
+          "ca_median_multiple": 895.9
+        }
+      },
+      "cy2024_top_drugs": {
+        "1952717381": [
+          {
+            "brand_name": "Arestin",
+            "generic_name": "Minocycline Hcl Microspheres",
+            "cy2024_drug_cost_usd": 463181.37,
+            "cy2024_claims": 51,
+            "cy2024_beneficiaries": 19,
+            "cy2024_cost_per_claim_usd": 9081.99,
+            "cy2024_cost_per_beneficiary_usd": 24377.97
+          },
+          {
+            "brand_name": "Oxycodone Hcl",
+            "generic_name": "Oxycodone Hcl",
+            "cy2024_drug_cost_usd": 59.81,
+            "cy2024_claims": 21,
+            "cy2024_beneficiaries": 21,
+            "cy2024_cost_per_claim_usd": 2.85,
+            "cy2024_cost_per_beneficiary_usd": 2.85
+          },
+          {
+            "brand_name": "Ibuprofen",
+            "generic_name": "Ibuprofen",
+            "cy2024_drug_cost_usd": 38.52,
+            "cy2024_claims": 12,
+            "cy2024_beneficiaries": 12,
+            "cy2024_cost_per_claim_usd": 3.21,
+            "cy2024_cost_per_beneficiary_usd": 3.21
+          },
+          {
+            "brand_name": "Amoxicillin",
+            "generic_name": "Amoxicillin",
+            "cy2024_drug_cost_usd": 26.89,
+            "cy2024_claims": 11,
+            "cy2024_beneficiaries": 11,
+            "cy2024_cost_per_claim_usd": 2.44,
+            "cy2024_cost_per_beneficiary_usd": 2.44
+          }
+        ],
+        "1346461407": [
+          {
+            "brand_name": "Arestin",
+            "generic_name": "Minocycline Hcl Microspheres",
+            "cy2024_drug_cost_usd": 212317.15,
+            "cy2024_claims": 23,
+            "cy2024_beneficiaries": 18,
+            "cy2024_cost_per_claim_usd": 9231.18,
+            "cy2024_cost_per_beneficiary_usd": 11795.4
+          },
+          {
+            "brand_name": "Amoxicillin",
+            "generic_name": "Amoxicillin",
+            "cy2024_drug_cost_usd": 177.37,
+            "cy2024_claims": 44,
+            "cy2024_beneficiaries": 33,
+            "cy2024_cost_per_claim_usd": 4.03,
+            "cy2024_cost_per_beneficiary_usd": 5.37
+          },
+          {
+            "brand_name": "Acetaminophen-Codeine",
+            "generic_name": "Acetaminophen With Codeine",
+            "cy2024_drug_cost_usd": 129.55,
+            "cy2024_claims": 15,
+            "cy2024_beneficiaries": 13,
+            "cy2024_cost_per_claim_usd": 8.64,
+            "cy2024_cost_per_beneficiary_usd": 9.97
+          },
+          {
+            "brand_name": "Ibuprofen",
+            "generic_name": "Ibuprofen",
+            "cy2024_drug_cost_usd": 126.45,
+            "cy2024_claims": 35,
+            "cy2024_beneficiaries": 30,
+            "cy2024_cost_per_claim_usd": 3.61,
+            "cy2024_cost_per_beneficiary_usd": 4.21
+          },
+          {
+            "brand_name": "Tramadol Hcl",
+            "generic_name": "Tramadol Hcl",
+            "cy2024_drug_cost_usd": 52.84,
+            "cy2024_claims": 13,
+            "cy2024_beneficiaries": 13,
+            "cy2024_cost_per_claim_usd": 4.06,
+            "cy2024_cost_per_beneficiary_usd": 4.06
+          }
+        ]
+      },
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1952717381",
+        "https://data.cms.gov/data-api/v1/dataset/42888afe-3b85-4a61-a4ee-091f00bd62bc/data?filter[Prscrbr_NPI]=1952717381",
+        "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1952717381",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1952717381",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1952717381",
+        "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1346461407",
+        "https://data.cms.gov/data-api/v1/dataset/42888afe-3b85-4a61-a4ee-091f00bd62bc/data?filter[Prscrbr_NPI]=1346461407",
+        "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1346461407",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1346461407",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1346461407"
+      ]
+    },
+    {
+      "id": "w27-cms-06",
+      "program": "Medicare Part D (CY2024)",
+      "category": "Dermatology Specialty-Generic & Branded-Generic Prescribing Outlier (Tacrolimus, Amcinonide, Lofena, Submicronized Meloxicam)",
+      "region": "Central Coast / Ventura County (Thousand Oaks)",
+      "npi": "1104110071",
+      "entity_name": "Navid Ezra, M.D.",
+      "entity_type_code": "1 (Individual)",
+      "specialty": "Dermatology",
+      "city": "Thousand Oaks",
+      "practice_address": "3095 OLD CONEJO RD, THOUSAND OAKS, CA 91320",
+      "practice_phone": "805-222-5803",
+      "nppes_enumeration_date": "2011-06-08",
+      "nppes_sole_proprietor": "NO",
+      "nppes_status": "A",
+      "nppes_primary_taxonomy": "207N00000X - Dermatology",
+      "cms_revalidation_group_affiliations": [
+        "California Dermatology Institute Pc (PAC ID: 6800177460)",
+        "California Rheumatology Institute Inc (PAC ID: 1153895354)"
+      ],
+      "verified_practice_affiliation_context": "Board-certified dermatologist and Mohs surgeon (enumerated 2011-06-08) who owns and operates multi-site practice California Dermatology Institute PC (Thousand Oaks, Santa Barbara, Santa Clarita, Northridge, Huntington Park) and is also affiliated with California Rheumatology Institute Inc. High total claim volume (9,418 claims across 1,791 beneficiaries) reflects a high-volume multi-site clinic, but the drug-level unit-cost mix is unusually concentrated in high-cost branded-generics and niche formulations (Amcinonide at $3,294/Rx, Lofena diclofenac potassium at $2,330/Rx, submicronized meloxicam at $404/Rx, diclofenac potassium at $827/Rx).",
+      "title": "Thousand Oaks Dermatologist Prescribes $4.11M in Part D Drugs (36.3x CA Median, #1 U.S. Derm on Tacrolimus) With Heavy Concentration in $3,294/Rx Amcinonide & $2,330/Rx Lofena NSAIDs",
+      "summary": "In CY2024, Thousand Oaks dermatologist Navid Ezra, M.D. (NPI 1104110071; California Dermatology Institute PC) generated $4,114,725.83 in Medicare Part D drug costs across 9,418 claims and 1,791 beneficiaries\u201436.3x the California Dermatology peer median of $113,474 (across 1,979 CA dermatologists; #5 statewide overall and #1 among non-academic community dermatologists excluding Wave 22's Tien Nguyen), up +7.0% from $3,844,070.50 in CY2023. Unlike academic dermatology outliers driven by IVIG or biologics, Ezra's top drugs feature extreme concentration in high-unit-cost niche generics and branded-generics: #1 Dermatologist nationwide (#3 overall in U.S.) on Tacrolimus ($470,519.88, 1,195 claims), plus Amcinonide ($382,068.96, 116 claims = $3,293.70/claim), Lofena branded-generic diclofenac potassium 25mg ($340,190.71, 146 claims = $2,330.07/claim), Diflorasone Diacetate ($263,563.91, 420 claims = $627.53/claim), submicronized Meloxicam ($198,618.84, 492 claims = $403.70/claim), and Diclofenac Potassium ($166,156.51, 201 claims = $826.65/claim).",
+      "defamation_guardrail_status": "Statistical CMS prescribing anomaly only; no fraud accusation, no DOJ/FCA enforcement, no OIG LEIE exclusion, no HHS DAB decision.",
+      "novelty_and_press_check": "Zero matches in audit-dataset.json (414 cases, 510 entities), OIG LEIE (84,317 records), HHS DAB ALJ decisions (site:hhs.gov), DOJ/FCA releases, or investigative press.",
+      "metrics": {
+        "cy2024_total_drug_cost_usd": 4114725.83,
+        "cy2023_total_drug_cost_usd": 3844070.5,
+        "yoy_drug_cost_change_pct": 7.0,
+        "cy2024_total_claims": 9418,
+        "cy2023_total_claims": 9143,
+        "cy2024_total_beneficiaries": 1791,
+        "cy2024_cost_per_beneficiary_usd": 2297.45,
+        "cy2024_cost_per_claim_usd": 436.9,
+        "cy2024_brand_drug_cost_usd": 1381797.97,
+        "cy2024_generic_drug_cost_usd": 2667121.37,
+        "cms_city": "Thousand Oaks",
+        "cms_specialty": "Dermatology",
+        "ca_dermatology_peer_median_drug_cost_usd": 113474.0,
+        "ca_dermatology_peer_median_cost_per_bene_usd": 644.0,
+        "ca_dermatology_prescriber_count": 1979,
+        "ca_dermatology_rank": 5,
+        "ca_median_multiple": 36.3,
+        "high_cost_niche_generic_nsaid_topical_subtotal_usd": 2072825.9
+      },
+      "cy2024_top_drugs": [
+        {
+          "brand_name": "Tacrolimus",
+          "generic_name": "Tacrolimus",
+          "cy2024_drug_cost_usd": 470519.88,
+          "cy2024_claims": 1195,
+          "cy2024_beneficiaries": 495,
+          "cy2024_cost_per_claim_usd": 393.74,
+          "cy2024_cost_per_beneficiary_usd": 950.55
+        },
+        {
+          "brand_name": "Amcinonide",
+          "generic_name": "Amcinonide",
+          "cy2024_drug_cost_usd": 382068.96,
+          "cy2024_claims": 116,
+          "cy2024_beneficiaries": 56,
+          "cy2024_cost_per_claim_usd": 3293.7,
+          "cy2024_cost_per_beneficiary_usd": 6822.66
+        },
+        {
+          "brand_name": "Otezla",
+          "generic_name": "Apremilast",
+          "cy2024_drug_cost_usd": 363855.79,
+          "cy2024_claims": 77,
+          "cy2024_beneficiaries": 21,
+          "cy2024_cost_per_claim_usd": 4725.4,
+          "cy2024_cost_per_beneficiary_usd": 17326.47
+        },
+        {
+          "brand_name": "Lofena",
+          "generic_name": "Diclofenac Potassium",
+          "cy2024_drug_cost_usd": 340190.71,
+          "cy2024_claims": 146,
+          "cy2024_beneficiaries": 69,
+          "cy2024_cost_per_claim_usd": 2330.07,
+          "cy2024_cost_per_beneficiary_usd": 4930.3
+        },
+        {
+          "brand_name": "Diflorasone Diacetate",
+          "generic_name": "Diflorasone Diacetate",
+          "cy2024_drug_cost_usd": 263563.91,
+          "cy2024_claims": 420,
+          "cy2024_beneficiaries": 195,
+          "cy2024_cost_per_claim_usd": 627.53,
+          "cy2024_cost_per_beneficiary_usd": 1351.61
+        },
+        {
+          "brand_name": "Meloxicam",
+          "generic_name": "Meloxicam, Submicronized",
+          "cy2024_drug_cost_usd": 198618.84,
+          "cy2024_claims": 492,
+          "cy2024_beneficiaries": 156,
+          "cy2024_cost_per_claim_usd": 403.7,
+          "cy2024_cost_per_beneficiary_usd": 1273.2
+        },
+        {
+          "brand_name": "Diclofenac Potassium",
+          "generic_name": "Diclofenac Potassium",
+          "cy2024_drug_cost_usd": 166156.51,
+          "cy2024_claims": 201,
+          "cy2024_beneficiaries": 98,
+          "cy2024_cost_per_claim_usd": 826.65,
+          "cy2024_cost_per_beneficiary_usd": 1695.47
+        },
+        {
+          "brand_name": "Tavaborole",
+          "generic_name": "Tavaborole",
+          "cy2024_drug_cost_usd": 136251.49,
+          "cy2024_claims": 410,
+          "cy2024_beneficiaries": 178,
+          "cy2024_cost_per_claim_usd": 332.32,
+          "cy2024_cost_per_beneficiary_usd": 765.46
+        },
+        {
+          "brand_name": "Taltz Autoinjector",
+          "generic_name": "Ixekizumab",
+          "cy2024_drug_cost_usd": 131174.81,
+          "cy2024_claims": 18,
+          "cy2024_beneficiaries": null,
+          "cy2024_cost_per_claim_usd": 7287.49,
+          "cy2024_cost_per_beneficiary_usd": null
+        },
+        {
+          "brand_name": "Oxiconazole Nitrate",
+          "generic_name": "Oxiconazole Nitrate",
+          "cy2024_drug_cost_usd": 115455.6,
+          "cy2024_claims": 359,
+          "cy2024_beneficiaries": 163,
+          "cy2024_cost_per_claim_usd": 321.6,
+          "cy2024_cost_per_beneficiary_usd": 708.32
+        }
+      ],
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1104110071",
+        "https://data.cms.gov/data-api/v1/dataset/42888afe-3b85-4a61-a4ee-091f00bd62bc/data?filter[Prscrbr_NPI]=1104110071",
+        "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1104110071",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1104110071",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1104110071"
+      ]
+    }
+  ]
+}

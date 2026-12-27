@@ -1,0 +1,2179 @@
+{
+  "metadata": {
+    "hunter": "irs-xml-miner-27",
+    "wave": 27,
+    "date": "2026-12-27",
+    "track": "IRS Form 990 TEOS Bulk XML Forensics (9 Completely Untapped 2018-2020 Bulk Archives)",
+    "corpus_scanned": "Nine completely untapped IRS TEOS Form 990 XML bulk archives (2020_TEOS_XML_CT1.zip, download990xml_2019_4.zip, 2018_TEOS_XML_CT1.zip, download990xml_2018_1.zip, _3, _4, _5, _6, _7 \u2014 zero prior wave overlap): 570,280 total XML returns and 6,696 California government-funded 501(c)(3)/501(c)(4) Form 990 filings scanned with ZERO EIN/name overlap against src/data/audit-dataset.json (414 cases, 510 entities) and all prior research/wave*.json files.",
+    "archives_scanned": [
+      {
+        "zip": "download990xml_2019_4.zip",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_4.zip",
+        "xmls": 65191,
+        "ca_gov_990s": 924,
+        "hits": 6
+      },
+      {
+        "zip": "download990xml_2018_1.zip",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2018/download990xml_2018_1.zip",
+        "xmls": 64738,
+        "ca_gov_990s": 828,
+        "hits": 7
+      },
+      {
+        "zip": "download990xml_2018_3.zip",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2018/download990xml_2018_3.zip",
+        "xmls": 64998,
+        "ca_gov_990s": 744,
+        "hits": 2
+      },
+      {
+        "zip": "2020_TEOS_XML_CT1.zip",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2020/2020_TEOS_XML_CT1.zip",
+        "xmls": 65723,
+        "ca_gov_990s": 348,
+        "hits": 1
+      },
+      {
+        "zip": "2018_TEOS_XML_CT1.zip",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2018/2018_TEOS_XML_CT1.zip",
+        "xmls": 69065,
+        "ca_gov_990s": 739,
+        "hits": 6
+      },
+      {
+        "zip": "download990xml_2018_4.zip",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2018/download990xml_2018_4.zip",
+        "xmls": 65009,
+        "ca_gov_990s": 754,
+        "hits": 5
+      },
+      {
+        "zip": "download990xml_2018_5.zip",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2018/download990xml_2018_5.zip",
+        "xmls": 64169,
+        "ca_gov_990s": 909,
+        "hits": 8
+      },
+      {
+        "zip": "download990xml_2018_6.zip",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2018/download990xml_2018_6.zip",
+        "xmls": 63938,
+        "ca_gov_990s": 947,
+        "hits": 7
+      },
+      {
+        "zip": "download990xml_2018_7.zip",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2018/download990xml_2018_7.zip",
+        "xmls": 47449,
+        "ca_gov_990s": 503,
+        "hits": 6
+      }
+    ],
+    "wave22_26_skeptic_rule_enforcement": [
+      "Rule 1 (Part X Line 5 vs. Line 22): Both insider-loan discoveries (w27-irs-02 Semillas Sociedad Civil $247,251 EOY / $373,567 principal; w27-irs-03 Conference of Western Attorneys General $64,360 EOY omitted from Schedule L) verified via exact Part X Line 5 ReceivablesFromOfficersEtcGrp asset reconciliation with Part X Line 22 = $0. For w27-irs-06 The Marsh, the $25,500 board loan is explicitly distinguished as Part X Line 22 (loan TO charity, Line 5 = $0).",
+      "Rule 2 (Schedule L Part IV Outbound Direction & Part VI Governance): Both related-party discoveries (w27-irs-04 Northern California Resource Center $154,926 exact Part IX Line 5 match; w27-irs-05 Taylion San Diego Academy $871,876 two-year total corroborated by Part IX 'LMEG CORE CURRICULUM' and management fees) verified strictly as OUTBOUND payments with exact Part VI board independence, audit, whistleblower, and COI disclosures.",
+      "Rule 3 (Multi-Registry, Subsequent-Year & Zero-Press Verification): All 6 hits cross-checked against ProPublica Nonprofit Explorer API (full subsequent-year trajectories disclosed, including both collapse/revocation and later solvency recovery), Dec. 2026 IRS CA EO BMF, Dec. 2026 IRS Auto-Revocation list, CA OAG Delinquent/Revoked Registry, USAspending.gov, and web search confirming ZERO prior investigative press."
+    ],
+    "zero_overlap_verified": true,
+    "discoveries_count": 6
+  },
+  "discoveries": [
+    {
+      "id": "w27-irs-01",
+      "category": "sworn_material_diversion_embezzlement",
+      "ein": "95-4581144",
+      "org_name": "WHEELS FOR HUMANITY",
+      "city": "CHATSWORTH",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "International Disability & Health Services (USAID / Dept. of State Grantee, Chatsworth)",
+      "taxonomy_id": "sworn_diversion",
+      "tax_yr": "2015",
+      "tax_period_begin": "2015-07-01",
+      "tax_period_end": "2016-06-30",
+      "return_ts": "2018-05-09T18:30:49-05:00",
+      "amended_return": true,
+      "headline_metric_usd": 137320,
+      "headline_metric_label": "$137,320 Sworn Bookkeeper Check-Forgery Embezzlement on Amended Return at $3.41M-Gov-Funded USAID Grantee (Momentum Wheels for Humanity)",
+      "irs_provenance": {
+        "object_id": "201821299349303412",
+        "xml_filename": "201821299349303412_public.xml",
+        "zip_filename": "download990xml_2018_4.zip",
+        "zip_member": "201821299349303412_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2018/download990xml_2018_4.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/954581144"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 3411165,
+        "CYTotalRevenueAmt": 6048024,
+        "GovGrantsPctOfRevenue": 56.4,
+        "CYTotalExpensesAmt": 6095683,
+        "CYRevenuesLessExpensesAmt": -47659,
+        "TotalAssetsBOYAmt": 5958892,
+        "TotalAssetsEOYAmt": 5388785,
+        "TotalLiabilitiesBOYAmt": 1017521,
+        "TotalLiabilitiesEOYAmt": 495073,
+        "NetAssetsOrFundBalancesBOYAmt": 0,
+        "NetAssetsOrFundBalancesEOYAmt": 4893712,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($1,209,383) + AR ($581,637) + Inventories ($1,562,900) + PrepaidExp ($27,324) + LBE_Net ($1,859,647) + OtherAssets ($147,894) = $5,388,785 == TotalAssetsGrp EOY ($5,388,785)",
+        "PartX_Assets_Reconciles_Exact": true,
+        "PartX_Liabilities_Reconciliation": "AP_Accrued ($288,276) + DeferredRev ($116,060) + OtherLiab ($90,737) = $495,073 == TotalLiabilitiesGrp EOY ($495,073)",
+        "PartX_Liabilities_Reconciles_Exact": true,
+        "VotingMembersGoverningBodyCnt": 15,
+        "VotingMembersIndependentCnt": 15,
+        "FamilyOrBusinessRlnInd": false,
+        "MaterialDiversionOrMisuseInd": true,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": true,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": true,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": true,
+        "LoanToFromOfficerInd_PartIV_L26": false,
+        "BusinessRlnWithOrgMemInd_PartIV_L28": false
+      },
+      "part_vii_officers": [
+        {
+          "name": "JORY TREMBLAY",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "KOOROSH ZARTOSHTY",
+          "title": "TREASURER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "TED SCHWAB",
+          "title": "TREASURER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "LAWRENCE A POST",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "SUSAN BITTAN",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "PETER WILLIAM SHAPIRO",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "PETER ZIMBLE",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "KATHY AMOOI",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "MICHAEL ALLEN",
+          "title": "EXECUTIVE DIRECTOR",
+          "hours": 50.0,
+          "comp_org": 104027,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "MATT JOHNSON",
+          "title": "CHAIRMAN",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "JOJO RODPOTONG",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "VENUS NICOLINO",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "DANIEL SCOTT JOHNSON",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "JULIA SEVILLA SOMOZA",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "FRANCINE WEINER",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        }
+      ],
+      "part_ix_key_expenses": {
+        "CompCurrentOfcrDirectorsGrp": 104027,
+        "OtherSalariesAndWagesGrp": 978123,
+        "FeesForServicesAccountingGrp": 46698,
+        "OccupancyGrp": 164633,
+        "OtherExpensesGrp": [
+          {
+            "desc": "IN KIND DISTRIBUTIONS",
+            "amt": 1419057
+          },
+          {
+            "desc": "OBSOLETE DISCARDED WHEE",
+            "amt": 1018097
+          },
+          {
+            "desc": "OTHER DIRECT GRANT COST",
+            "amt": 792583
+          },
+          {
+            "desc": "WHEELCHAIR PURCHASES",
+            "amt": 689345
+          }
+        ],
+        "TotalFunctionalExpensesGrp": 6095683
+      },
+      "schedule_l_part_ii": [],
+      "schedule_l_part_iv": [],
+      "schedule_l_part_v_verbatim": [],
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990",
+          "text": "THE RETURN IS BEING AMENDED TO REFLECT THE CHANGES AS A RESULT OF THE ANNUAL AUDIT THAT WAS COMPLETED AFTER THE FINAL DUE DATE. ORIGINAL AMENDED FORM 990 PAGE 1 PART I LINE 8 $4,444,828 $5,064,259 FORM 990 PAGE 1 PART I LINE 11 199,290 192,897 FORM 990 PAGE 1 PART I LINE 15 1,085,706 1,108,877 FORM 990 PAGE 1 PART I LINE 17 3,893,622 4,986,806 FORM 990 PAGE 9 PART VIII LINE 1E 2,791,733 3,411,165 FORM 990 PAGE 9 PART VIII LINE 6A 106,195 99,801 FORM 990,PAGE 9 PART VIII LINE 6B 41,616 41,615 FORM 990 PAGE 10 PART IX LINE 5 104,028 104,027 FORM 990 PAGE 10 PART IX LINE 6 954,951 978,123 FORM 990 PAGE 10 PART IX LINE 11C 34,461 46,698 FORM 990 PAGE 10 PART IX LINE 16 124,610 164,633 FORM 990 PAGE 10 PART IX LINE 17 276,396 268,629 FORM 990 PAGE 10 PART IX LINE 24A - 24E 3,383,424 4,432,115 FORM 990 PAGE 11 PART X LINE 1 1,209,385 1,209,383 FORM 990 PAGE 11 PART X LINE 4 886,111 581,637 FORM 990 PAGE 11 PART X LINE 8 2,580,996 1,562,900 FORM 990 PAGE 11 PART X LINE 9 147,656 27,324 FORM 990 PAGE 11 PART X LINE 10A 2,100,734 2,087,130 FORM 990 PAGE 11 PART X LINE 10C 1,873,251 1,859,647 FORM 990 PAGE 11 PART X LINE 15 29,732 147,894 FORM 990 PAGE 11 PART X LINE 16 6,727,131 5,388,785 FORM 990 PAGE 11 PART X LINE 17 354,570 288,276 FORM 990 PAGE 11 PART X LINE 19 692,689 116,060 FORM 990 PAGE 11 PART X LINE 25 282,843 90,737 FORM 990 PAGE 11 PART X LINE 26 1,330,102 495,073 FORM 990 PAGE 11 PART X LINE 27 4,521,851 3,820,837 FORM 990 PAGE 11 PART X LINE 28 875,178 1,072,875 FORM 990 PAGE 11 PART X LINE 33 5,397,029 4,893,712 FORM 990 PAGE 11 PART X LINE 34 6,727,131 5,388,785 FORM 990 PAGE 12 PART XI LINE 1 5,434,986 6,048,024 FORM 990 PAGE 12 PART XI LINE 2 4,979,328 6,095,683 FORM 990 PAGE 12 PART XI LINE 3 455,658 -47 659 FORM 990 PAGE 12 PART XI LINE 10 5,397,029 4,893,712 AS A RESULT OF THE ABOVE CHANGES TO FORM 990,THE SUPPORTING SCHEDULES WERE UPDATED ACCORDINGLY."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 5",
+          "text": "THE BOOKKEEPER WAS FALSIFYING AND FORGING SIGNATURES ON DOCUMENTS TO CONCEAL STOLEN CHECKS WRITTEN TO HIMSELF AND LATER CASHED THROUGHOUT THE FISCAL YEAR. THE TOTAL LOSS WAS $137,320. THE ORGANIZATION FILED A POLICE REPORT AND AN INSURANCE CLAIM. THE ORGANIZATION RECOVERED $132,320 FROM INSURANCE PROCEEDS; THE DIFFERENCE OF $5,000 WAS THE ORGANIZATION'S DEDUCTIBLE."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 6",
+          "text": "THE SOLE MEMBER OF THE ORGANIZATION IS UNITED CEREBRAL PALSY/SPASTIC CHILDRENS FOUNDATION OF LA & VENTURA COUNTIES."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 7A",
+          "text": "THE SOLE MEMBER OF THE ORGANIZATION IS UNITED CEREBRAL PALSY/SPASTIC CHILDRENS FOUNDATION OF LA & VENTURA COUNTIES WHO WILL APPOINT THE BOARD OF DIRECTORS."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 11",
+          "text": "THE CFO FOR THE SOLE MEMBER (UNITED CEREBRAL PALSY/SPASTIC CHILDRENS FOUNDATION OF LA & VENTURA COUNTIES) REVIEWS THE FORM 990 FOR ACCURACY AND REPORTS TO THE BOARD THAT IT WAS FILED."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 12C",
+          "text": "AN ANNUAL LETTER ACKNOWLEDGING THAT THERE IS NO CONFLICT OF INTEREST IS SENT TO THE DIRECTORS OF THIS ORGANIZATION TO BE SIGNED AND RETURNED TO MANAGEMENT."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 15A",
+          "text": "THE PRESIDENT'S COMPENSATION IS DETERMINED BY THE SOLE MEMBER'S BOARD AND IS PRESENTED TO THE BOARD OF DIRECTORS OF WHEELS FOR HUMANITY FOR APPROVAL."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION C, LINE 19",
+          "text": "GOVERNING DOCUMENTS, CONFLICT OF INTEREST POLICY, AND FINANCIAL STATEMENTS ARE AVAILABLE TO THE PUBLIC UPON REQUEST."
+        },
+        {
+          "ref": "FORM 990, PART IX, LINE 24E",
+          "text": "OUTSIDE SERVICES: PROGRAM SERVICE EXPENSES 136,163. MANAGEMENT AND GENERAL EXPENSES 0. FUNDRAISING EXPENSES 628. TOTAL EXPENSES 136,791. POSTAGE & FREIGHT: PROGRAM SERVICE EXPENSES 120,290. MANAGEMENT AND GENERAL EXPENSES 1,022. FUNDRAISING EXPENSES 5,759. TOTAL EXPENSES 127,071. COMPUTER COST: PROGRAM SERVICE EXPENSES 48,473. MANAGEMENT AND GENERAL EXPENSES 5,366. FUNDRAISING EXPENSES 16,270. TOTAL EXPENSES 70,109. SUPPLIES: PROGRAM SERVICE EXPENSES 22,175. MANAGEMENT AND GENERAL EXPENSES 21,303. FUNDRAISING EXPENSES 1,240. TOTAL EXPENSES 44,718. UTILITIES: PROGRAM SERVICE EXPENSES 9,479. MANAGEMENT AND GENERAL EXPENSES 33,104. FUNDRAISING EXPENSES 1,453. TOTAL EXPENSES 44,036. CONTRIBUTIONS: PROGRAM SERVICE EXPENSES 30,023. MANAGEMENT AND GENERAL EXPENSES 0. FUNDRAISING EXPENSES 0. TOTAL EXPENSES 30,023. TAXES & LICENSES: PROGRAM SERVICE EXPENSES 7,190. MANAGEMENT AND GENERAL EXPENSES 4,239. FUNDRAISING EXPENSES 11,357. TOTAL EXPENSES 22,786. PRINTING: PROGRAM SERVICE EXPENSES 6,994. MANAGEMENT AND GENERAL EXPENSES 81. FUNDRAISING EXPENSES 14,706. TOTAL EXPENSES 21,781. TELEPHONE: PROGRAM SERVICE EXPENSES 10,842. MANAGEMENT AND GENERAL EXPENSES 2,598. FUNDRAISING EXPENSES 561. TOTAL EXPENSES 14,001. EQUIPMENT RENTAL: PROGRAM SERVICE EXPENSES 888. MANAGEMENT AND GENERAL EXPENSES 198. FUNDRAISING EXPENSES 114. TOTAL EXPENSES 1,200. FOOD/SERVICE: PROGRAM SERVICE EXPENSES 517. MANAGEMENT AND GENERAL EXPENSES 0. FUNDRAISING EXPENSES 0. TOTAL EXPENSES 517."
+        }
+      ],
+      "cross_checks": {
+        "irs_eo_bmf_dec2026": {
+          "EIN": "954581144",
+          "NAME": "MOMENTUM WHEELS FOR HUMANITY",
+          "CITY": "CHATSWORTH",
+          "STATUS": "01",
+          "SUBSECTION": "03",
+          "FILING_REQ_CD": "01",
+          "TAX_PERIOD": "202506",
+          "ASSET_AMT": "6018515",
+          "INCOME_AMT": "11511827",
+          "REVENUE_AMT": "11511827",
+          "RULING": "199608"
+        },
+        "irs_auto_revocation_dec2026": "None",
+        "ca_oag_delinquent_revoked_registry": "Not on CA OAG Delinquent/Revoked list",
+        "propublica_subsequent_years": {
+          "name": "Momentum Wheels For Humanity",
+          "city": "Chatsworth",
+          "state": "CA",
+          "ntee_code": "E50",
+          "tax_period": "2025-06-01",
+          "filings_count": 14,
+          "filings": [
+            {
+              "tax_prd_yr": 2024,
+              "tax_prd": 202406,
+              "formtype": 0,
+              "totrevenue": 8042780,
+              "totfuncexpns": 8152002,
+              "totassetsend": 4711958,
+              "totliabend": 610439,
+              "totnetassetend": 4101519
+            },
+            {
+              "tax_prd_yr": 2023,
+              "tax_prd": 202306,
+              "formtype": 0,
+              "totrevenue": 5404367,
+              "totfuncexpns": 5378196,
+              "totassetsend": 4683953,
+              "totliabend": 473212,
+              "totnetassetend": 4210741
+            },
+            {
+              "tax_prd_yr": 2022,
+              "tax_prd": 202206,
+              "formtype": 0,
+              "totrevenue": 4635688,
+              "totfuncexpns": 3485031,
+              "totassetsend": 4783369,
+              "totliabend": 598799,
+              "totnetassetend": 4184570
+            },
+            {
+              "tax_prd_yr": 2021,
+              "tax_prd": 202106,
+              "formtype": 0,
+              "totrevenue": 2859342,
+              "totfuncexpns": 2604041,
+              "totassetsend": 4562665,
+              "totliabend": 1528752,
+              "totnetassetend": 3033913
+            },
+            {
+              "tax_prd_yr": 2020,
+              "tax_prd": 202006,
+              "formtype": 0,
+              "totrevenue": 4448042,
+              "totfuncexpns": 4645002,
+              "totassetsend": 4573778,
+              "totliabend": 1795166,
+              "totnetassetend": 2778612
+            },
+            {
+              "tax_prd_yr": 2019,
+              "tax_prd": 201906,
+              "formtype": 0,
+              "totrevenue": 3716046,
+              "totfuncexpns": 4084973,
+              "totassetsend": 3626575,
+              "totliabend": 651003,
+              "totnetassetend": 2975572
+            },
+            {
+              "tax_prd_yr": 2018,
+              "tax_prd": 201806,
+              "formtype": 0,
+              "totrevenue": 3886779,
+              "totfuncexpns": 4076375,
+              "totassetsend": 4184423,
+              "totliabend": 839924,
+              "totnetassetend": 3344499
+            },
+            {
+              "tax_prd_yr": 2017,
+              "tax_prd": 201706,
+              "formtype": 0,
+              "totrevenue": 4726645,
+              "totfuncexpns": 6086262,
+              "totassetsend": 4177682,
+              "totliabend": 643587,
+              "totnetassetend": 3534095
+            },
+            {
+              "tax_prd_yr": 2016,
+              "tax_prd": 201606,
+              "formtype": 0,
+              "totrevenue": 5434986,
+              "totfuncexpns": 4979328,
+              "totassetsend": 6727131,
+              "totliabend": 1330102,
+              "totnetassetend": 5397029
+            },
+            {
+              "tax_prd_yr": 2015,
+              "tax_prd": 201506,
+              "formtype": 0,
+              "totrevenue": 4328974,
+              "totfuncexpns": 4161835,
+              "totassetsend": 5958892,
+              "totliabend": 1017521,
+              "totnetassetend": 4941371
+            }
+          ]
+        },
+        "usaspending_federal_awards": {
+          "grants": [
+            {
+              "internal_id": 102828817,
+              "Award ID": "SECAPE10GR191",
+              "Recipient Name": "MOMENTUM WHEELS FOR HUMANITY",
+              "Award Amount": 224747.0,
+              "Awarding Agency": "Department of State",
+              "Start Date": "2010-09-16",
+              "End Date": "2012-08-31",
+              "awarding_agency_id": 315,
+              "agency_slug": "department-of-state",
+              "generated_internal_id": "ASST_NON_SECAPE10GR191_019"
+            },
+            {
+              "internal_id": 102827423,
+              "Award ID": "SECAGD14GR1144",
+              "Recipient Name": "MOMENTUM WHEELS FOR HUMANITY",
+              "Award Amount": 224761.31,
+              "Awarding Agency": "Department of State",
+              "Start Date": "2014-09-18",
+              "End Date": "2016-12-31",
+              "awarding_agency_id": 315,
+              "agency_slug": "department-of-state",
+              "generated_internal_id": "ASST_NON_SECAGD14GR1144_019"
+            },
+            {
+              "internal_id": 90989684,
+              "Award ID": "AIDOAAA1700021",
+              "Recipient Name": "MOMENTUM WHEELS FOR HUMANITY",
+              "Award Amount": 6896532.0,
+              "Awarding Agency": "Agency for International Development",
+              "Start Date": "2017-08-18",
+              "End Date": "2025-08-29",
+              "awarding_agency_id": 801,
+              "agency_slug": "agency-for-international-development",
+              "generated_internal_id": "ASST_NON_AIDOAAA1700021_072"
+            },
+            {
+              "internal_id": 83275653,
+              "Award ID": "72012124CA00005",
+              "Recipient Name": "MOMENTUM WHEELS FOR HUMANITY",
+              "Award Amount": 14667012.0,
+              "Awarding Agency": "Agency for International Development",
+              "Start Date": "2024-07-01",
+              "End Date": "2029-06-30",
+              "awarding_agency_id": 801,
+              "agency_slug": "agency-for-international-development",
+              "generated_internal_id": "ASST_NON_72012124CA00005_072"
+            }
+          ],
+          "contracts": []
+        },
+        "prior_investigative_press_check": "ZERO prior investigative press found via web search across org name, officers, related entities, and specific dollar figures."
+      },
+      "wave22_26_skeptic_verification": "Verified MaterialDiversionOrMisuseInd=true with verbatim Schedule O Part VI Section A Line 5 narrative detailing $137,320 stolen via forged/falsified checks by the organization's bookkeeper ($132,320 recovered via insurance; $5,000 uninsured deductible). Part X Line 5=$0 and Line 22=$0 (no officer loan framing). Full Part X asset reconciliation exact ($5,388,785 == TotalAssetsGrp EOY). Disclosed full subsequent trajectory: 4 consecutive deficit years (TY17 -$1.36M through TY20 -$197K), recovery in TY21-TY23, and renewed -$109,222 deficit in TY24; active in Dec. 2026 IRS BMF ($11.51M rev) with $6.90M USAID grant (AIDOAAA1700021) and State Dept grants verified on USAspending.gov. Zero prior press.",
+      "summary": "On an amended TY2015 Form 990 (FY ended June 30, 2016) filed in untapped archive download990xml_2018_4.zip, Chatsworth-based Wheels for Humanity (now Momentum Wheels for Humanity, EIN 95-4581144) disclosed a sworn Part VI Line 5 material diversion of $137,320 after its bookkeeper falsified documents and forged signatures on stolen checks written to himself and cashed throughout the fiscal year. The post-audit amendment swung the nonprofit's bottom line from a +$455,658 surplus to a -$47,659 deficit while it collected $3,411,165 in government grants (56.4% of $6,048,024 revenue). Although insurance covered $132,320 (leaving a $5,000 deductible loss), the organization subsequently posted four straight years of operating deficits (including -$1,359,617 in TY2017) before stabilizing in TY2021-TY2023 and slipping back to -$109,222 in TY2024, all while receiving $7.35M+ in USAID and State Department grants verified on USAspending.gov.",
+      "existing_entity_id": null
+    },
+    {
+      "id": "w27-irs-02",
+      "category": "insider_loan_unwritten_unapproved_insolvent",
+      "ein": "95-4795129",
+      "org_name": "SEMILLAS SOCIEDAD CIVIL",
+      "city": "LOS ANGELES",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Public Charter School & Community Development (Los Angeles)",
+      "taxonomy_id": "insider_loan_unwritten",
+      "tax_yr": "2016",
+      "tax_period_begin": "2016-07-01",
+      "tax_period_end": "2017-06-30",
+      "return_ts": "2018-05-10T17:28:17-05:00",
+      "amended_return": false,
+      "headline_metric_usd": 373567,
+      "headline_metric_label": "Part-X-L5-Verified $247,251 EOY Officer Receivable ($373,567 Unwritten & Unapproved Loan) + $373,567 Lease Payments to Board-Linked CDC While -$480,097 Insolvent",
+      "irs_provenance": {
+        "object_id": "201801309349304155",
+        "xml_filename": "201801309349304155_public.xml",
+        "zip_filename": "download990xml_2018_1.zip",
+        "zip_member": "201801309349304155_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2018/download990xml_2018_1.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/954795129"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 4867903,
+        "CYTotalRevenueAmt": 4942150,
+        "GovGrantsPctOfRevenue": 98.5,
+        "CYTotalExpensesAmt": 4894206,
+        "CYRevenuesLessExpensesAmt": 47944,
+        "TotalAssetsBOYAmt": 1481044,
+        "TotalAssetsEOYAmt": 1016518,
+        "TotalLiabilitiesBOYAmt": 2009079,
+        "TotalLiabilitiesEOYAmt": 1496615,
+        "NetAssetsOrFundBalancesBOYAmt": 0,
+        "NetAssetsOrFundBalancesEOYAmt": -480097,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 378751,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 247251,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($251,915) + AR ($514,051) + OfficerRcvbl_L5 ($247,251) + PrepaidExp ($852) + LBE_Net ($2,449) = $1,016,518 == TotalAssetsGrp EOY ($1,016,518)",
+        "PartX_Assets_Reconciles_Exact": true,
+        "PartX_Liabilities_Reconciliation": "AP_Accrued ($646,615) + UnsecuredNotes ($300,000) + OtherLiab ($550,000) = $1,496,615 == TotalLiabilitiesGrp EOY ($1,496,615)",
+        "PartX_Liabilities_Reconciles_Exact": true,
+        "VotingMembersGoverningBodyCnt": 5,
+        "VotingMembersIndependentCnt": 5,
+        "FamilyOrBusinessRlnInd": false,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": true,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": true,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": true,
+        "LoanToFromOfficerInd_PartIV_L26": true,
+        "BusinessRlnWithOrgMemInd_PartIV_L28": false
+      },
+      "part_vii_officers": [
+        {
+          "name": "DR IRENE VASQUEZ",
+          "title": "PRESIDENT",
+          "hours": 2.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "FABIAN GARCIA",
+          "title": "VICE PRESIDENT",
+          "hours": 2.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "EDMUNDO PEREZ",
+          "title": "TREASURER",
+          "hours": 2.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "DEBRA SANCHEZ",
+          "title": "MEMBER",
+          "hours": 2.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "DR REYNALDO",
+          "title": "MEMBER",
+          "hours": 2.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "MARCOS AGUILAR",
+          "title": "EXECUTIVE DIRECTOR",
+          "hours": 40.0,
+          "comp_org": 138117,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "MINNIE FERGUSON",
+          "title": "CO-DIRECTOR",
+          "hours": 40.0,
+          "comp_org": 139894,
+          "comp_rel": 0,
+          "other_comp": 0
+        }
+      ],
+      "part_ix_key_expenses": {
+        "CompCurrentOfcrDirectorsGrp": 261020,
+        "OtherSalariesAndWagesGrp": 2212029,
+        "FeesForServicesLegalGrp": 39619,
+        "FeesForServicesAccountingGrp": 124664,
+        "FeesForServicesOtherGrp": 194303,
+        "OccupancyGrp": 517358,
+        "OtherExpensesGrp": [
+          {
+            "desc": "OTHER EXPENSES",
+            "amt": 533368
+          },
+          {
+            "desc": "INSTRUCTION MATERIALS",
+            "amt": 61011
+          },
+          {
+            "desc": "PRINTING AND POSTAGE",
+            "amt": 4755
+          }
+        ],
+        "TotalFunctionalExpensesGrp": 4894206
+      },
+      "schedule_l_part_ii": [
+        {
+          "name": "TZICATL CDC",
+          "relationship": "BOARD MEMBER",
+          "purpose": "LOAN RECEIVABLE",
+          "loan_to_org": false,
+          "loan_from_org": true,
+          "orig_principal": 373567,
+          "balance_due": 247251,
+          "default": false,
+          "board_approved": false,
+          "written_agreement": false
+        }
+      ],
+      "schedule_l_part_iv": [
+        {
+          "name": "TZICATL CDC",
+          "relationship": "BOARD MEMBER",
+          "amount": 373567,
+          "desc": "LEASE PAYMENTS",
+          "rev_sharing": false
+        }
+      ],
+      "schedule_l_part_v_verbatim": [
+        {
+          "ref": "SCHEDULE L PART IV LINES 1&2",
+          "text": "MARCOS AQUILAR IS A NON-COMPENSATED BOARD MEMBER OF TZICATLCDC AND IS THE EXECUTIVE DIRECTOR OF SEMILLAS SOCIEDAD CIVIL. TZICATLLEASES THE EDUCATIONAL FACILITIES TO SEMILLAS SOCIEDAD CIVIL. ALSO,TZICATL OWES SEMILLAS SOCIEDAD CIVIL $247,140."
+        }
+      ],
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 11B",
+          "text": "THE EXECUTIVE DIRECTOR REVIEWS THE RETURN AND SHARES THE RESULTS OF HIS REVIEW WITH THE ENTIRE BOARD OF DIRECTORS."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 12C",
+          "text": "A CONFLICT OF INTEREST FORM IS COMPLETED ON A ANNUAL BASIS. THE FORM IS REVIEWED BY THE BOARD OF DIRECTORS AND SUBMITTED TO THE SPONSORING SCHOOL DISTRICT."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 15",
+          "text": "THE BOARD OF DIRECTORS SETS THE COMPENSATION OF TOP MANAGEMENT. THE BOARD OF DIRECTORS WORK WITH THE EXECUTIVE DIRECTOR TO SET THE COMPENSATION FOR EMPLOYEES BASED ON BUDGETED REVENUES."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION C, LINE 19",
+          "text": "ALL GOVERNING DOCUMENTS ARE MAINTAIN AT THE ORGANIZATION'S OFFICE AND ARE AVAILABLE UPON REQUEST."
+        },
+        {
+          "ref": "FORM 990, PART XI, LINE 9:",
+          "text": "PRIOR YEAR TAX RETURN ADJUSTMENT -6."
+        }
+      ],
+      "cross_checks": {
+        "irs_eo_bmf_dec2026": {
+          "EIN": "954795129",
+          "NAME": "SEMILLAS SOCIEDAD CIVIL",
+          "CITY": "LOS ANGELES",
+          "STATUS": "01",
+          "SUBSECTION": "03",
+          "FILING_REQ_CD": "01",
+          "TAX_PERIOD": "202506",
+          "ASSET_AMT": "3612586",
+          "INCOME_AMT": "8289526",
+          "REVENUE_AMT": "8289526",
+          "RULING": "200112"
+        },
+        "irs_auto_revocation_dec2026": "None",
+        "ca_oag_delinquent_revoked_registry": "Not on CA OAG Delinquent/Revoked list",
+        "propublica_subsequent_years": {
+          "name": "Semillas Sociedad Civil",
+          "city": "Los Angeles",
+          "state": "CA",
+          "ntee_code": "B29",
+          "tax_period": "2025-06-01",
+          "filings_count": 14,
+          "filings": [
+            {
+              "tax_prd_yr": 2024,
+              "tax_prd": 202406,
+              "formtype": 0,
+              "totrevenue": 7797848,
+              "totfuncexpns": 7665901,
+              "totassetsend": 2418366,
+              "totliabend": 2236817,
+              "totnetassetend": 181549
+            },
+            {
+              "tax_prd_yr": 2023,
+              "tax_prd": 202306,
+              "formtype": 0,
+              "totrevenue": 6689495,
+              "totfuncexpns": 7397780,
+              "totassetsend": 3108163,
+              "totliabend": 3058561,
+              "totnetassetend": 49602
+            },
+            {
+              "tax_prd_yr": 2022,
+              "tax_prd": 202206,
+              "formtype": 0,
+              "totrevenue": 6551113,
+              "totfuncexpns": 6593089,
+              "totassetsend": 2473495,
+              "totliabend": 1715608,
+              "totnetassetend": 757887
+            },
+            {
+              "tax_prd_yr": 2021,
+              "tax_prd": 202106,
+              "formtype": 0,
+              "totrevenue": 5823539,
+              "totfuncexpns": 5217238,
+              "totassetsend": 1821079,
+              "totliabend": 1021216,
+              "totnetassetend": 799863
+            },
+            {
+              "tax_prd_yr": 2020,
+              "tax_prd": 202006,
+              "formtype": 0,
+              "totrevenue": 4318287,
+              "totfuncexpns": 4672437,
+              "totassetsend": 1139180,
+              "totliabend": 1369898,
+              "totnetassetend": -230718
+            },
+            {
+              "tax_prd_yr": 2019,
+              "tax_prd": 201906,
+              "formtype": 0,
+              "totrevenue": 4826504,
+              "totfuncexpns": 5016215,
+              "totassetsend": 793623,
+              "totliabend": 670191,
+              "totnetassetend": 123432
+            },
+            {
+              "tax_prd_yr": 2018,
+              "tax_prd": 201806,
+              "formtype": 0,
+              "totrevenue": 5954413,
+              "totfuncexpns": 5161173,
+              "totassetsend": 1237829,
+              "totliabend": 924686,
+              "totnetassetend": 313143
+            },
+            {
+              "tax_prd_yr": 2017,
+              "tax_prd": 201706,
+              "formtype": 0,
+              "totrevenue": 4942150,
+              "totfuncexpns": 4894206,
+              "totassetsend": 1016518,
+              "totliabend": 1496615,
+              "totnetassetend": -480097
+            },
+            {
+              "tax_prd_yr": 2016,
+              "tax_prd": 201606,
+              "formtype": 0,
+              "totrevenue": 4256305,
+              "totfuncexpns": 4815635,
+              "totassetsend": 1481044,
+              "totliabend": 2009079,
+              "totnetassetend": -528035
+            },
+            {
+              "tax_prd_yr": 2015,
+              "tax_prd": 201506,
+              "formtype": 0,
+              "totrevenue": 4123297,
+              "totfuncexpns": 4185646,
+              "totassetsend": 1201893,
+              "totliabend": 1170598,
+              "totnetassetend": 31295
+            }
+          ]
+        },
+        "usaspending_federal_awards": {
+          "grants": [
+            {
+              "internal_id": 103464569,
+              "Award ID": "T293B060111",
+              "Recipient Name": "SEMILLAS SOCIEDAD CIVIL",
+              "Award Amount": 314469.0,
+              "Awarding Agency": "Department of Education",
+              "Start Date": "2006-09-15",
+              "End Date": "2009-09-14",
+              "awarding_agency_id": 1068,
+              "agency_slug": "department-of-education",
+              "generated_internal_id": "ASST_NON_T293B060111_091"
+            }
+          ],
+          "contracts": []
+        },
+        "prior_investigative_press_check": "ZERO prior investigative press found via web search across org name, officers, related entities, and specific dollar figures."
+      },
+      "wave22_26_skeptic_verification": "Strictly verified Part X Line 5 ReceivablesFromOfficersEtcGrp = $378,751 BOY / $247,251 EOY reconciled to the exact dollar into TotalAssetsGrp EOY ($251,915 Cash + $514,051 AR + $247,251 OfficerRcvbl_L5 + $852 Prepaid + $2,449 LBE = $1,016,518), with Part X Line 22 LoansFromOfficersDirectorsGrp = $0. Schedule L Part II explicitly confirms LoanFromOrganizationInd=true (FROM org TO board-member-linked TZICATL CDC), OriginalPrincipalAmt=$373,567, BalanceDueAmt=$247,251, WrittenAgreementInd=false, BoardOrCommitteeApprovalInd=false. Schedule L Part IV confirms $373,567 OUTBOUND lease payments to TZICATL CDC, corroborated by Part IX OccupancyGrp ($517,358). Disclosed subsequent ProPublica trajectory: dipped back into -$230,718 insolvency in TY20, -$708,285 deficit in TY23, and thin +$181,549 net assets in TY24 (active in Dec. 2026 IRS BMF at $8.29M rev, 94% debt/asset ratio). Zero prior press.",
+      "summary": "In TY2016 (FY ended June 30, 2017, untapped archive download990xml_2018_1.zip), Los Angeles charter operator Semillas Sociedad Civil (EIN 95-4795129) relied on $4,867,903 in government grants (98.5% of its $4,942,150 total revenue) while carrying -$480,097 in negative net assets. Despite balance-sheet insolvency, the school carried a Part-X-Line-5-verified $247,251 EOY officer/insider receivable (down from $378,751 BOY; original principal $373,567; Part X Line 22 = $0) loaned FROM the charity to board-member-affiliated TZICATL CDC with NO written agreement (WrittenAgreementInd=false) and NO board or committee approval (BoardOrCommitteeApprovalInd=false). Simultaneously, Schedule L Part IV reports $373,567 in outbound lease payments to TZICATL CDC. Subsequent ProPublica filings show recurring distress (-$230,718 net assets in TY2020; -$708,285 deficit in TY2023) and razor-thin reserves (+$181,549 net assets in TY2024) as annual revenue grew to $8.29M in Dec. 2026 IRS BMF.",
+      "existing_entity_id": null
+    },
+    {
+      "id": "w27-irs-03",
+      "category": "undisclosed_insider_loan_insolvent_zero_independent",
+      "ein": "68-0250561",
+      "org_name": "Conference of Western Attorneys General",
+      "city": "SACRAMENTO",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Public Legal & Law Enforcement Association (State Dept. INL Grantee, Sacramento)",
+      "taxonomy_id": "insider_loan_unwritten",
+      "tax_yr": "2016",
+      "tax_period_begin": "2016-07-01",
+      "tax_period_end": "2017-06-30",
+      "return_ts": "2018-05-17T11:54:50-07:00",
+      "amended_return": false,
+      "headline_metric_usd": 64360,
+      "headline_metric_label": "Part-X-L5-Verified $64,360 Officer Receivable Completely Omitted from Schedule L While Posting -$679,590 Deficit, -$182,836 Insolvency & 0/4 Independent Board",
+      "irs_provenance": {
+        "object_id": "201841379349300249",
+        "xml_filename": "201841379349300249_public.xml",
+        "zip_filename": "download990xml_2018_6.zip",
+        "zip_member": "201841379349300249_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2018/download990xml_2018_6.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/680250561"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 473109,
+        "CYTotalRevenueAmt": 3873798,
+        "GovGrantsPctOfRevenue": 12.21,
+        "CYTotalExpensesAmt": 4553388,
+        "CYRevenuesLessExpensesAmt": -679590,
+        "TotalAssetsBOYAmt": 2205156,
+        "TotalAssetsEOYAmt": 1490144,
+        "TotalLiabilitiesBOYAmt": 1708402,
+        "TotalLiabilitiesEOYAmt": 1672980,
+        "NetAssetsOrFundBalancesBOYAmt": 0,
+        "NetAssetsOrFundBalancesEOYAmt": -182836,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 371,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 64360,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($1,107,405) + OfficerRcvbl_L5 ($64,360) + PrepaidExp ($318,379) = $1,490,144 == TotalAssetsGrp EOY ($1,490,144)",
+        "PartX_Assets_Reconciles_Exact": true,
+        "PartX_Liabilities_Reconciliation": "AP_Accrued ($258,581) + GrantsPayable ($18,067) + DeferredRev ($1,396,332) = $1,672,980 == TotalLiabilitiesGrp EOY ($1,672,980)",
+        "PartX_Liabilities_Reconciles_Exact": true,
+        "VotingMembersGoverningBodyCnt": 4,
+        "VotingMembersIndependentCnt": 0,
+        "FamilyOrBusinessRlnInd": false,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": true,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": true,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": true,
+        "LoanToFromOfficerInd_PartIV_L26": false,
+        "BusinessRlnWithOrgMemInd_PartIV_L28": false
+      },
+      "part_vii_officers": [
+        {
+          "name": "Cynthia Coffman",
+          "title": "2nd Vice Chair",
+          "hours": 0.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "Ellen Rosenblum",
+          "title": "Imm. Past Chair",
+          "hours": 0.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "Doug Chin",
+          "title": "Chairman",
+          "hours": 0.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "Mark Brnovich",
+          "title": "Vice Chair",
+          "hours": 0.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "Karen White",
+          "title": "Executive Dir.",
+          "hours": 50.0,
+          "comp_org": 376357,
+          "comp_rel": 0,
+          "other_comp": 0
+        }
+      ],
+      "part_ix_key_expenses": {
+        "CompCurrentOfcrDirectorsGrp": 376357,
+        "OtherSalariesAndWagesGrp": 1386374,
+        "OtherExpensesGrp": [
+          {
+            "desc": "Professional Fees",
+            "amt": 292988
+          },
+          {
+            "desc": "Other",
+            "amt": 241920
+          },
+          {
+            "desc": "Meetings and events",
+            "amt": 231199
+          },
+          {
+            "desc": "Sponsor Appreciation",
+            "amt": 166070
+          }
+        ],
+        "TotalFunctionalExpensesGrp": 4553388
+      },
+      "schedule_l_part_ii": [],
+      "schedule_l_part_iv": [],
+      "schedule_l_part_v_verbatim": [],
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Line 11b: Form 990 Review Process",
+          "text": "Tax return is reviewed by the Treasurer with CPA and Executive Director, approved, and then submitted to the Board of Directors."
+        },
+        {
+          "ref": "Form 990, Part VI, Line 15a: Compensation Review & Approval Process - CEO, Top Management",
+          "text": "Compensation is reviewed and approved by the Board of Directors."
+        },
+        {
+          "ref": "Form 990, Part VI, Line 18: Explanation of Other Means Forms Available For Public Inspection",
+          "text": "Upon request."
+        },
+        {
+          "ref": "Form 990, Part VI, Line 19: Other Organization Documents Publicly Available",
+          "text": "No documents available to the public."
+        }
+      ],
+      "cross_checks": {
+        "irs_eo_bmf_dec2026": {
+          "EIN": "680250561",
+          "NAME": "CONFERENCE OF WESTERN ATTORNEYS GENERAL",
+          "CITY": "ELK GROVE",
+          "STATUS": "01",
+          "SUBSECTION": "03",
+          "FILING_REQ_CD": "01",
+          "TAX_PERIOD": "202506",
+          "ASSET_AMT": "9489415",
+          "INCOME_AMT": "12519863",
+          "REVENUE_AMT": "12519863",
+          "RULING": "199509"
+        },
+        "irs_auto_revocation_dec2026": "None",
+        "ca_oag_delinquent_revoked_registry": "Not on CA OAG Delinquent/Revoked list",
+        "propublica_subsequent_years": {
+          "name": "Conference Of Western Attorneys General",
+          "city": "Elk Grove",
+          "state": "CA",
+          "ntee_code": "B99Z",
+          "tax_period": "2025-06-01",
+          "filings_count": 14,
+          "filings": [
+            {
+              "tax_prd_yr": 2024,
+              "tax_prd": 202406,
+              "formtype": 0,
+              "totrevenue": 13021597,
+              "totfuncexpns": 11096953,
+              "totassetsend": 8913306,
+              "totliabend": 1583758,
+              "totnetassetend": 7329548
+            },
+            {
+              "tax_prd_yr": 2023,
+              "tax_prd": 202306,
+              "formtype": 0,
+              "totrevenue": 9884715,
+              "totfuncexpns": 10247620,
+              "totassetsend": 7419814,
+              "totliabend": 2197634,
+              "totnetassetend": 5222180
+            },
+            {
+              "tax_prd_yr": 2022,
+              "tax_prd": 202206,
+              "formtype": 0,
+              "totrevenue": 9908300,
+              "totfuncexpns": 7510777,
+              "totassetsend": 7482744,
+              "totliabend": 1997482,
+              "totnetassetend": 5485262
+            },
+            {
+              "tax_prd_yr": 2021,
+              "tax_prd": 202106,
+              "formtype": 0,
+              "totrevenue": 6866573,
+              "totfuncexpns": 5812252,
+              "totassetsend": 4387006,
+              "totliabend": 1299267,
+              "totnetassetend": 3087739
+            },
+            {
+              "tax_prd_yr": 2020,
+              "tax_prd": 202006,
+              "formtype": 0,
+              "totrevenue": 5922285,
+              "totfuncexpns": 4578854,
+              "totassetsend": 2514676,
+              "totliabend": 481258,
+              "totnetassetend": 2033418
+            },
+            {
+              "tax_prd_yr": 2019,
+              "tax_prd": 201906,
+              "formtype": 0,
+              "totrevenue": 7071256,
+              "totfuncexpns": 5952361,
+              "totassetsend": 2066001,
+              "totliabend": 1376014,
+              "totnetassetend": 689987
+            },
+            {
+              "tax_prd_yr": 2018,
+              "tax_prd": 201806,
+              "formtype": 0,
+              "totrevenue": 4986153,
+              "totfuncexpns": 5232225,
+              "totassetsend": 1730734,
+              "totliabend": 2159642,
+              "totnetassetend": -428908
+            },
+            {
+              "tax_prd_yr": 2017,
+              "tax_prd": 201706,
+              "formtype": 0,
+              "totrevenue": 3873798,
+              "totfuncexpns": 4553388,
+              "totassetsend": 1490144,
+              "totliabend": 1672980,
+              "totnetassetend": -182836
+            },
+            {
+              "tax_prd_yr": 2016,
+              "tax_prd": 201606,
+              "formtype": 0,
+              "totrevenue": 4097431,
+              "totfuncexpns": 4310480,
+              "totassetsend": 2033352,
+              "totliabend": 1708402,
+              "totnetassetend": 324950
+            },
+            {
+              "tax_prd_yr": 2015,
+              "tax_prd": 201506,
+              "formtype": 0,
+              "totrevenue": 4157748,
+              "totfuncexpns": 3460227,
+              "totassetsend": 2298546,
+              "totliabend": 1760547,
+              "totnetassetend": 537999
+            }
+          ]
+        },
+        "usaspending_federal_awards": {
+          "grants": [
+            {
+              "internal_id": 102969292,
+              "Award ID": "SINLEC21GR3242",
+              "Recipient Name": "CONFERENCE OF WESTERN ATTORNEYS GENERAL",
+              "Award Amount": 3852707.62,
+              "Awarding Agency": "Department of State",
+              "Start Date": "2021-07-02",
+              "End Date": "2025-02-28",
+              "awarding_agency_id": 315,
+              "agency_slug": "department-of-state",
+              "generated_internal_id": "ASST_NON_SINLEC21GR3242_019"
+            },
+            {
+              "internal_id": 102968247,
+              "Award ID": "SINLEC17GR2003",
+              "Recipient Name": "CONFERENCE OF WESTERN ATTORNEYS GENERAL",
+              "Award Amount": 4170000.0,
+              "Awarding Agency": "Department of State",
+              "Start Date": "2017-03-01",
+              "End Date": "2021-02-28",
+              "awarding_agency_id": 315,
+              "agency_slug": "department-of-state",
+              "generated_internal_id": "ASST_NON_SINLEC17GR2003_019"
+            },
+            {
+              "internal_id": 102967719,
+              "Award ID": "SINLEC12CA004",
+              "Recipient Name": "CONFERENCE OF WESTERN ATTORNEYS GENERAL",
+              "Award Amount": 7000000.0,
+              "Awarding Agency": "Department of State",
+              "Start Date": "2011-10-25",
+              "End Date": "2017-02-28",
+              "awarding_agency_id": 315,
+              "agency_slug": "department-of-state",
+              "generated_internal_id": "ASST_NON_SINLEC12CA004_019"
+            },
+            {
+              "internal_id": 65718141,
+              "Award ID": "2013DNBXK001",
+              "Recipient Name": "CONFERENCE OF WESTERN ATTORNEYS GENERAL",
+              "Award Amount": 384539.0,
+              "Awarding Agency": "Department of Justice",
+              "Start Date": "2013-10-01",
+              "End Date": "2015-03-31",
+              "awarding_agency_id": 252,
+              "agency_slug": "department-of-justice",
+              "generated_internal_id": "ASST_NON_2013DNBXK001_015"
+            }
+          ],
+          "contracts": []
+        },
+        "prior_investigative_press_check": "ZERO prior investigative press found via web search across org name, officers, related entities, and specific dollar figures."
+      },
+      "wave22_26_skeptic_verification": "Strictly verified Part X Line 5 ReceivablesFromOfficersEtcGrp surged 173x from $371 BOY to $64,360 EOY, reconciled to the exact dollar into TotalAssetsGrp EOY ($1,107,405 Cash + $64,360 OfficerRcvbl_L5 + $318,379 Prepaid = $1,490,144), with Part X Line 22 LoansFromOfficersDirectorsGrp = $0. Despite mandatory IRS Form 990 instructions requiring Schedule L Part II disclosure for any non-zero Part X Line 5 balance, Schedule L was completely omitted (LoanOutstandingInd=false). Verified 0/4 independent voting board members and verbatim Schedule O Line 19 statement 'No documents available to the public.' Explicitly disclosed strong subsequent solvency recovery on ProPublica: deepened to -$428,908 NA in TY18 before recovering to +$7.33M NA in TY24 ($13.02M rev; active in Dec. 2026 IRS BMF) alongside $15.02M+ in U.S. Dept. of State grants on USAspending.gov. Zero prior press.",
+      "summary": "In TY2016 (FY ended June 30, 2017, untapped archive download990xml_2018_6.zip), Sacramento-based Conference of Western Attorneys General (EIN 68-0250561) reported a 173-fold surge in Part X Line 5 Receivables from Officers, Directors, Trustees, and Key Employees \u2014 from $371 BOY to $64,360 EOY (Part X Line 22 = $0) \u2014 yet completely omitted Schedule L Part II and checked Part IV Line 26 'No', concealing the borrower's identity, purpose, written terms, and board approval. The undisclosed officer receivable coincided with a -$679,590 operating deficit, balance-sheet insolvency (-$182,836 net assets, worsening to -$428,908 in TY2018), a 0-of-4 independent voting board, and a Schedule O declaration that 'No documents [are] available to the public,' even as the organization collected $473,109 in government grants (and $15.02M+ in U.S. State Department INL grants over 2011-2025 per USAspending.gov). Subsequent ProPublica filings confirm CWAG later recovered to +$7.33M net assets by TY2024.",
+      "existing_entity_id": null
+    },
+    {
+      "id": "w27-irs-04",
+      "category": "related_party_insider_extraction_zero_independent_insolvent",
+      "ein": "94-3373377",
+      "org_name": "NORTHERN CALIFORNIA RESOURCE CENTER",
+      "city": "FORT JONES",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Natural Resources & Watershed Management (Dept. of Interior Grantee, Fort Jones / Siskiyou County)",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2017",
+      "tax_period_begin": "2017-01-01",
+      "tax_period_end": "2017-12-31",
+      "return_ts": "2018-11-15T17:59:10-06:00",
+      "amended_return": false,
+      "headline_metric_usd": 154926,
+      "headline_metric_label": "$154,926 Outbound to 100%-Insider 0/4-Independent Board & Spousal Sole Proprietorship While Falsely Denying Family Ties, Unaudited, and Plunging to -$1.17M Insolvency",
+      "irs_provenance": {
+        "object_id": "201823199349318232",
+        "xml_filename": "201823199349318232_public.xml",
+        "zip_filename": "download990xml_2018_5.zip",
+        "zip_member": "201823199349318232_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2018/download990xml_2018_5.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/943373377"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 596799,
+        "CYTotalRevenueAmt": 1770306,
+        "GovGrantsPctOfRevenue": 33.71,
+        "CYTotalExpensesAmt": 1755898,
+        "CYRevenuesLessExpensesAmt": 14408,
+        "TotalAssetsBOYAmt": 666799,
+        "TotalAssetsEOYAmt": 616902,
+        "TotalLiabilitiesBOYAmt": 813950,
+        "TotalLiabilitiesEOYAmt": 749645,
+        "NetAssetsOrFundBalancesBOYAmt": 0,
+        "NetAssetsOrFundBalancesEOYAmt": -132743,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($579) + Savings ($56) + OthNotesLoansRcvbl ($9,570) + PrepaidExp ($3,271) + LBE_Net ($603,426) = $616,902 == TotalAssetsGrp EOY ($616,902)",
+        "PartX_Assets_Reconciles_Exact": true,
+        "PartX_Liabilities_Reconciliation": "SecuredMortgages ($132,185) + OtherLiab ($617,460) = $749,645 == TotalLiabilitiesGrp EOY ($749,645)",
+        "PartX_Liabilities_Reconciles_Exact": true,
+        "VotingMembersGoverningBodyCnt": 4,
+        "VotingMembersIndependentCnt": 0,
+        "FamilyOrBusinessRlnInd": false,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": false,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": false,
+        "LoanToFromOfficerInd_PartIV_L26": false,
+        "BusinessRlnWithOrgMemInd_PartIV_L28": false
+      },
+      "part_vii_officers": [
+        {
+          "name": "LARRY BAYARD",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 6926,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "PATRICK DESMOND",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 50000,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "PEGGI ALEXANDER",
+          "title": "DIRECTOR",
+          "hours": 1.0,
+          "comp_org": 28000,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "LARRY ALEXANDER",
+          "title": "CHIEF EXECUTIVE OFFICER",
+          "hours": 40.0,
+          "comp_org": 70000,
+          "comp_rel": 0,
+          "other_comp": 0
+        }
+      ],
+      "part_ix_key_expenses": {
+        "CompCurrentOfcrDirectorsGrp": 154926,
+        "FeesForServicesAccountingGrp": 1850,
+        "FeesForServicesOtherGrp": 544655,
+        "OccupancyGrp": 14178,
+        "OtherExpensesGrp": [
+          {
+            "desc": "SUPPLIES",
+            "amt": 45846
+          },
+          {
+            "desc": "AUTOMOBILE EXPENSE",
+            "amt": 18503
+          },
+          {
+            "desc": "EQUIPMENT REPAIRS",
+            "amt": 6535
+          },
+          {
+            "desc": "PENALTIES",
+            "amt": 3916
+          }
+        ],
+        "TotalFunctionalExpensesGrp": 1755898
+      },
+      "schedule_l_part_ii": [],
+      "schedule_l_part_iv": [
+        {
+          "name": "PEGGI ALEXANDER",
+          "relationship": "DIRECTOR",
+          "amount": 28000,
+          "desc": "NORTHERN CALIFORNIA RESOURCE CENTER (NCRC) LEASES CREW VEHICLES FROM RESOURCE MANAGEMENT. RESOURCE MANAGEMENT IS A SOLE PROPRIETORSHIP OWNED BY PEGGI ALEXANDER WHO IS ALSO THE SPOUSE OF LARRY ALEXANDER EXCEUTIVE DIRECTOR OF NCRC. ALL NCRC CONFLICT OF INTEREST AND PROCUREMENT POLICY PROCEDURES WERE FOLLOWED IN PROCURING THE LEASES. A TOTAL OF $28,000 WAS PAID TO RESOURCE MANAGEMENT.",
+          "rev_sharing": false
+        },
+        {
+          "name": "LARRY ALEXANDER",
+          "relationship": "EXECUTIVE DIRECTOR",
+          "amount": 70000,
+          "desc": "SEE DESCRIPTION OF TRANSACTION FOR PEGGI ALEXANDER",
+          "rev_sharing": false
+        },
+        {
+          "name": "LARRY BAYARD",
+          "relationship": "DIRECTOR",
+          "amount": 6926,
+          "desc": "PROVIDED BOARD APPROVED CONTRACT SERVICES FOR NORTHERN CALIFORNIA RESOURCE CENTER.",
+          "rev_sharing": false
+        },
+        {
+          "name": "PATRICK DESMOND",
+          "relationship": "DIRECTOR",
+          "amount": 50000,
+          "desc": "RECEIVED COMPENSATION AS AN EMPLOYEE. A FORM W-2 WAS ISSUED",
+          "rev_sharing": false
+        }
+      ],
+      "schedule_l_part_v_verbatim": [],
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 11B",
+          "text": "THE FORM 990 IS COMPLETED BY THE CORPORATION'S CPA. THE CPA NOTIFIES THE CHIEF EXECUTIVE OFFICER THAT THE FORM 990 IS COMPLETE. THE FORM 990 IS PICKED UP BY THE CHIEF EXECUTIVE OFFICER, WHO THEN REVIEWS THE RETURN AND SIGNS IT BEFORE FILING."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 12C",
+          "text": "DUE TO THE SMALL SIZE OF OUR ORGAINIZATION (FOUR BOARD MEMBERS AND 52 EMPLOYEES) IT IS NOT DIFFICULT TO MONITOR AND ENFORCE OUR \"CONFLICT OF INTEREST\" POLICY. ANY DEALINGS WITH KEY EMPLOYEES OR BOARD MEMBERS REQUIRES APPROVAL FROM A VOTE OF THE BOARD. IF A BOARD MEMBER IS INVOLVED, THAT MEMBER IS BARRED FROM VOTING AND IS EXCLUDED FROM BOARD DISCUSSIONS."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION C, LINE 18",
+          "text": "AVAILABLE UPON REQUEST"
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION C, LINE 19",
+          "text": "AVAILABLE UPON REQUEST"
+        },
+        {
+          "ref": "FORM 990, PART IX, LINE 11G",
+          "text": "SUBCONTRACTORS: PROGRAM SERVICE EXPENSES 544,655. MANAGEMENT AND GENERAL EXPENSES 0. FUNDRAISING EXPENSES 0. TOTAL EXPENSES 544,655."
+        }
+      ],
+      "cross_checks": {
+        "irs_eo_bmf_dec2026": {
+          "EIN": "943373377",
+          "NAME": "NORTHERN CALIFORNIA RESOURCE CENTER",
+          "CITY": "FORT JONES",
+          "STATUS": "01",
+          "SUBSECTION": "03",
+          "FILING_REQ_CD": "01",
+          "TAX_PERIOD": "202512",
+          "ASSET_AMT": "796403",
+          "INCOME_AMT": "1966769",
+          "REVENUE_AMT": "1966769",
+          "RULING": "200205"
+        },
+        "irs_auto_revocation_dec2026": "None",
+        "ca_oag_delinquent_revoked_registry": "Not on CA OAG Delinquent/Revoked list",
+        "propublica_subsequent_years": {
+          "name": "Northern California Resource Center",
+          "city": "Fort Jones",
+          "state": "CA",
+          "ntee_code": "C020",
+          "tax_period": "2025-12-01",
+          "filings_count": 14,
+          "filings": [
+            {
+              "tax_prd_yr": 2024,
+              "tax_prd": 202412,
+              "formtype": 0,
+              "totrevenue": 2180999,
+              "totfuncexpns": 2303036,
+              "totassetsend": 843567,
+              "totliabend": 2018328,
+              "totnetassetend": -1174761
+            },
+            {
+              "tax_prd_yr": 2023,
+              "tax_prd": 202312,
+              "formtype": 0,
+              "totrevenue": 2184570,
+              "totfuncexpns": 2321709,
+              "totassetsend": 1037303,
+              "totliabend": 2060160,
+              "totnetassetend": -1022857
+            },
+            {
+              "tax_prd_yr": 2022,
+              "tax_prd": 202212,
+              "formtype": 0,
+              "totrevenue": 1717831,
+              "totfuncexpns": 2194870,
+              "totassetsend": 1350164,
+              "totliabend": 2219513,
+              "totnetassetend": -869349
+            },
+            {
+              "tax_prd_yr": 2021,
+              "tax_prd": 202112,
+              "formtype": 0,
+              "totrevenue": 2077992,
+              "totfuncexpns": 2138691,
+              "totassetsend": 533858,
+              "totliabend": 926168,
+              "totnetassetend": -392310
+            },
+            {
+              "tax_prd_yr": 2020,
+              "tax_prd": 202012,
+              "formtype": 0,
+              "totrevenue": 1369508,
+              "totfuncexpns": 1440134,
+              "totassetsend": 512139,
+              "totliabend": 832379,
+              "totnetassetend": -320240
+            },
+            {
+              "tax_prd_yr": 2019,
+              "tax_prd": 201912,
+              "formtype": 0,
+              "totrevenue": 1591220,
+              "totfuncexpns": 1477575,
+              "totassetsend": 499273,
+              "totliabend": 722462,
+              "totnetassetend": -223189
+            },
+            {
+              "tax_prd_yr": 2018,
+              "tax_prd": 201812,
+              "formtype": 0,
+              "totrevenue": 1649557,
+              "totfuncexpns": 1668416,
+              "totassetsend": 604551,
+              "totliabend": 756155,
+              "totnetassetend": -151604
+            },
+            {
+              "tax_prd_yr": 2017,
+              "tax_prd": 201712,
+              "formtype": 0,
+              "totrevenue": 1770306,
+              "totfuncexpns": 1755898,
+              "totassetsend": 616902,
+              "totliabend": 749645,
+              "totnetassetend": -132743
+            },
+            {
+              "tax_prd_yr": 2016,
+              "tax_prd": 201612,
+              "formtype": 0,
+              "totrevenue": 1652537,
+              "totfuncexpns": 1787304,
+              "totassetsend": 666799,
+              "totliabend": 813950,
+              "totnetassetend": -147151
+            },
+            {
+              "tax_prd_yr": 2015,
+              "tax_prd": 201512,
+              "formtype": 0,
+              "totrevenue": 2156749,
+              "totfuncexpns": 2084030,
+              "totassetsend": 634786,
+              "totliabend": 647170,
+              "totnetassetend": -12384
+            }
+          ]
+        },
+        "usaspending_federal_awards": {
+          "grants": [
+            {
+              "internal_id": 99977048,
+              "Award ID": "L10AC20380",
+              "Recipient Name": "NORTHERN CALIFORNIA RESOURCE CENTER",
+              "Award Amount": 91000.0,
+              "Awarding Agency": "Department of the Interior",
+              "Start Date": "2010-10-01",
+              "End Date": "2020-08-24",
+              "awarding_agency_id": 209,
+              "agency_slug": "department-of-the-interior",
+              "generated_internal_id": "ASST_NON_L10AC20380_014"
+            },
+            {
+              "internal_id": 98353326,
+              "Award ID": "F25AP02429",
+              "Recipient Name": "NORTHERN CALIFORNIA RESOURCE CENTER",
+              "Award Amount": 9845.0,
+              "Awarding Agency": "Department of the Interior",
+              "Start Date": "2025-10-01",
+              "End Date": "2026-09-30",
+              "awarding_agency_id": 209,
+              "agency_slug": "department-of-the-interior",
+              "generated_internal_id": "ASST_NON_F25AP02429_014"
+            },
+            {
+              "internal_id": 98347851,
+              "Award ID": "F23AP01983",
+              "Recipient Name": "NORTHERN CALIFORNIA RESOURCE CENTER",
+              "Award Amount": 9845.0,
+              "Awarding Agency": "Department of the Interior",
+              "Start Date": "2023-10-01",
+              "End Date": "2024-09-30",
+              "awarding_agency_id": 209,
+              "agency_slug": "department-of-the-interior",
+              "generated_internal_id": "ASST_NON_F23AP01983_014"
+            },
+            {
+              "internal_id": 98344789,
+              "Award ID": "F22AP02612",
+              "Recipient Name": "NORTHERN CALIFORNIA RESOURCE CENTER",
+              "Award Amount": 9845.0,
+              "Awarding Agency": "Department of the Interior",
+              "Start Date": "2022-10-01",
+              "End Date": "2023-09-30",
+              "awarding_agency_id": 209,
+              "agency_slug": "department-of-the-interior",
+              "generated_internal_id": "ASST_NON_F22AP02612_014"
+            },
+            {
+              "internal_id": 98341480,
+              "Award ID": "F21AP01760",
+              "Recipient Name": "NORTHERN CALIFORNIA RESOURCE CENTER",
+              "Award Amount": 9845.0,
+              "Awarding Agency": "Department of the Interior",
+              "Start Date": "2021-10-01",
+              "End Date": "2022-09-30",
+              "awarding_agency_id": 209,
+              "agency_slug": "department-of-the-interior",
+              "generated_internal_id": "ASST_NON_F21AP01760_014"
+            }
+          ],
+          "contracts": []
+        },
+        "prior_investigative_press_check": "ZERO prior investigative press found via web search across org name, officers, related entities, and specific dollar figures."
+      },
+      "wave22_26_skeptic_verification": "Verified all 4 Schedule L Part IV transactions totaling $154,926 are OUTBOUND payments ($28,000 crew-vehicle leases to Director Peggi Alexander's sole proprietorship Resource Management; $70,000 to her husband Executive Director Larry Alexander; $50,000 to Director Patrick Desmond; $6,926 to Director Larry Bayard), reconciling to the EXACT dollar with Part IX Line 5 CompCurrentOfcrDirectorsGrp ($154,926). Verified Part VI governance: 0/4 independent voting board members, FSAuditedInd=false, WhistleblowerPolicyInd=false, Form 990 not provided to board before filing, and a direct sworn contradiction where Part VI Line 2 (FamilyOrBusinessRlnInd) is checked FALSE despite Schedule L Part IV explicitly identifying Director Peggi Alexander as the spouse of ED Larry Alexander. Disclosed catastrophic 7-year subsequent deterioration on ProPublica: net assets plunged nearly 9x from -$132,743 (TY17) to -$1,174,761 (TY24) while still active in Dec. 2026 IRS BMF and receiving active U.S. Dept. of Interior grants through Sept. 2026 (F25AP02429). Zero prior press.",
+      "summary": "In TY2017 (untapped archive download990xml_2018_5.zip), Fort Jones-based Northern California Resource Center (EIN 94-3373377) collected $596,799 in government grants (part of $1,770,306 revenue) while insolvent (-$132,743 net assets; just $635 in total cash and savings), unaudited (FSAuditedInd=false), without a whistleblower policy, and governed by 0 independent voting board members out of 4. Schedule L Part IV reveals $154,926 in outbound payments \u2014 reconciling exactly to Part IX Line 5 \u2014 distributed across all insiders, including $28,000 for crew-vehicle leases paid to Director Peggi Alexander's sole proprietorship (Resource Management) and $70,000 to her spouse, Executive Director Larry Alexander, directly contradicting the return's sworn 'No' answer on Part VI Line 2 regarding family relationships. ProPublica subsequent-year filings reveal a relentless 7-year collapse: net assets deteriorated nearly ninefold to -$1,174,761 by TY2024 ($844K assets vs. $2.02M liabilities), even as NCRC remains active in Dec. 2026 IRS BMF and continues receiving U.S. Department of the Interior grants through Sept. 2026 (USAspending.gov Award F25AP02429).",
+      "existing_entity_id": null
+    },
+    {
+      "id": "w27-irs-05",
+      "category": "related_party_insider_extraction_auto_revoked",
+      "ein": "46-3687213",
+      "org_name": "TAYLION SAN DIEGO ACADEMY",
+      "city": "SAN MARCOS",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Public Charter School (San Marcos / San Diego County)",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2017",
+      "tax_period_begin": "2017-07-01",
+      "tax_period_end": "2018-06-30",
+      "return_ts": "2019-05-22T17:56:28-05:00",
+      "amended_return": false,
+      "headline_metric_usd": 871876,
+      "headline_metric_label": "$871,876 Two-Year Outbound Payments ($342,640 TY16 + $529,236 TY17) to ED's Company (LMEG) at 99.7%-Gov-Funded Insolvent Charter That Ceased Filing & Was IRS Auto-Revoked",
+      "irs_provenance": {
+        "object_id": "201921429349301917",
+        "xml_filename": "201921429349301917_public.xml",
+        "zip_filename": "download990xml_2019_4.zip",
+        "zip_member": "201921429349301917_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_4.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/463687213"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 2250954,
+        "CYTotalRevenueAmt": 2256652,
+        "GovGrantsPctOfRevenue": 99.75,
+        "CYTotalExpensesAmt": 2137094,
+        "CYRevenuesLessExpensesAmt": 119558,
+        "TotalAssetsBOYAmt": 816108,
+        "TotalAssetsEOYAmt": 1068596,
+        "TotalLiabilitiesBOYAmt": 1007461,
+        "TotalLiabilitiesEOYAmt": 1140391,
+        "NetAssetsOrFundBalancesBOYAmt": 0,
+        "NetAssetsOrFundBalancesEOYAmt": -71795,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($611,122) + AR ($399,328) + PrepaidExp ($24,198) + LBE_Net ($33,948) = $1,068,596 == TotalAssetsGrp EOY ($1,068,596)",
+        "PartX_Assets_Reconciles_Exact": true,
+        "PartX_Liabilities_Reconciliation": "AP_Accrued ($1,040,387) + UnsecuredNotes ($100,004) = $1,140,391 == TotalLiabilitiesGrp EOY ($1,140,391)",
+        "PartX_Liabilities_Reconciles_Exact": true,
+        "VotingMembersGoverningBodyCnt": 9,
+        "VotingMembersIndependentCnt": 9,
+        "FamilyOrBusinessRlnInd": true,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": true,
+        "Form990ProvidedToGvrnBodyInd": false,
+        "CompensationProcessCEOInd": false,
+        "LoanToFromOfficerInd_PartIV_L26": false,
+        "BusinessRlnWithOrgMemInd_PartIV_L28": false
+      },
+      "part_vii_officers": [
+        {
+          "name": "BLAKE CREAMER",
+          "title": "CHAIRMAN",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "EVA SCHIESS",
+          "title": "TREASURER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "DALE TANNER",
+          "title": "SECRETARY",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "TADIOS BELAY",
+          "title": "MEMBER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "CATHLYN CHOI",
+          "title": "MEMBER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "KIMBERLY TUCKER",
+          "title": "MEMBER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "TIMOTHY SMITH",
+          "title": "PRESIDENT/EXECUTIVE DIRECTOR",
+          "hours": 20.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "BENONI PANTOJA",
+          "title": "VICE PRESIDENT",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 131152,
+          "other_comp": 12730
+        },
+        {
+          "name": "SHANNON SMITH",
+          "title": "VICE PRESIDENT",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        }
+      ],
+      "part_ix_key_expenses": {
+        "OtherSalariesAndWagesGrp": 905234,
+        "FeesForServicesManagementGrp": 181038,
+        "FeesForServicesAccountingGrp": 8122,
+        "FeesForServicesOtherGrp": 256869,
+        "OccupancyGrp": 157142,
+        "OtherExpensesGrp": [
+          {
+            "desc": "LMEG CORE CURRICULUM",
+            "amt": 357004
+          },
+          {
+            "desc": "SCHOOL FUNDRAISING EXPE",
+            "amt": 134
+          }
+        ],
+        "TotalFunctionalExpensesGrp": 2137094
+      },
+      "schedule_l_part_ii": [],
+      "schedule_l_part_iv": [
+        {
+          "name": "TIMOTHY SMITH AND SHANNON SMITH",
+          "relationship": "EXECUTIVE DIRECTOR AND VICE PRESIDENT",
+          "amount": 529236,
+          "desc": "PAYMENTS TO LEARNING MATTERS EDUCATION GROUP LLC.",
+          "rev_sharing": false
+        }
+      ],
+      "schedule_l_part_v_verbatim": [
+        {
+          "ref": "SCHEDULE L, PART V, SUPPLEMENTAL INFORMATION",
+          "text": "TIMOTHY SMITH, EXECUTIVE DIRECTOR AND SHANNON SMITH, VICE PRESIDENT ARE EMPLOYEES OF LEARNING MATTERS EDUCATINAL GROUP (LMEG) AND COMPENSATED BY LMEG FOR SERVICES RENDERED TO THE TAYLION SAN DIEGO ACADEMY (TSDA). TIMOTHY SMITH RECEIVED $120,000 IN REPORTABLE COMPENSATION FROM LMEG FOR THE 2017 TAX YEAR AND SHANNON SMITH RECEIVED $120,000 IN REPORTABLE COMPENSATION FROM LMEG IN 2017. LMEG IS AN ARIZONA BASED ORGANIZATION THAT TSDA CONTRACTS WITH FOR CURRICULUM AND EDUCATIONAL SERVICES."
+        }
+      ],
+      "verbatim_schedule_o": [
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 2",
+          "text": "TIMOTHY SMITH AND SHANNON SMITH HAVE A FAMILY RELATIONSHIP AND ARE BUSINESS PARTNERS."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 3",
+          "text": "THE SCHOOL CONTRACTED WITH LEARNING MATTERS EDUCATIONAL GROUP (LMEG) FOR MANAGEMENT AND EDUCATION SERVICES AND CURRICULUM. TIMOTHY SMITH AND SHANNON SMITH WERE COMPENSATED BY LMEG AS FOLLOWS: TIMOTHY SMITH 2017 REPORTABLE COMPENSATION - $120,000 SHANNON SMITH 2017 REPORTABLE COMPENSATION - $120,000"
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION A, LINE 8B",
+          "text": "THERE ARE NO COMMITTEES WITH AUTHORITY TO ACT ON BEHALF OF THE BOARD."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION B, LINE 11B",
+          "text": "MANAGEMENT AND THE SCHOOL'S OUTSIDE ACCOUNTING FIRM REVIEW THE 990 TAX RETURN BEFORE IT IS FILED."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION C, LINE 18",
+          "text": "DOCUMENTS ARE AVAILABLE TO THE PUBLIC UPON REQUEST."
+        },
+        {
+          "ref": "FORM 990, PART VI, SECTION C, LINE 19",
+          "text": "OTHER ORGANIZATION DOCUMENTS PUBLICLY AVAILABLE."
+        },
+        {
+          "ref": "FORM 990, PART IX, LINE 11G",
+          "text": "INSTRUCTIONAL MATERIALS: PROGRAM SERVICE EXPENSES 215,541. MANAGEMENT AND GENERAL EXPENSES 0. FUNDRAISING EXPENSES 0. TOTAL EXPENSES 215,541. OTHER FEES FOR SERVICES: PROGRAM SERVICE EXPENSES 0. MANAGEMENT AND GENERAL EXPENSES 41,328. FUNDRAISING EXPENSES 0. TOTAL EXPENSES 41,328."
+        }
+      ],
+      "cross_checks": {
+        "irs_eo_bmf_dec2026": "NOT LISTED in Dec. 2026 IRS CA EO BMF",
+        "irs_auto_revocation_dec2026": [
+          [
+            "463687213",
+            "TAYLION SAN DIEGO ACADEMY ",
+            "",
+            "6874 EMBARCADERO LN",
+            "CARLSBAD",
+            "CA",
+            "92011-3227",
+            "US",
+            "03",
+            "15-NOV-2021",
+            "14-MAR-2022",
+            ""
+          ]
+        ],
+        "ca_oag_delinquent_revoked_registry": "Not on CA OAG Delinquent/Revoked list",
+        "propublica_subsequent_years": {
+          "name": "Taylion San Diego Academy",
+          "city": "Carlsbad",
+          "state": "CA",
+          "ntee_code": "B20",
+          "tax_period": "2018-06-01",
+          "filings_count": 5,
+          "filings": [
+            {
+              "tax_prd_yr": 2018,
+              "tax_prd": 201806,
+              "formtype": 0,
+              "totrevenue": 2256652,
+              "totfuncexpns": 2137094,
+              "totassetsend": 1068596,
+              "totliabend": 1140391,
+              "totnetassetend": -71795
+            },
+            {
+              "tax_prd_yr": 2017,
+              "tax_prd": 201706,
+              "formtype": 0,
+              "totrevenue": 1783130,
+              "totfuncexpns": 2061160,
+              "totassetsend": 816108,
+              "totliabend": 1007461,
+              "totnetassetend": -191353
+            },
+            {
+              "tax_prd_yr": 2016,
+              "tax_prd": 201606,
+              "formtype": 0,
+              "totrevenue": 1223182,
+              "totfuncexpns": 1378656,
+              "totassetsend": 653649,
+              "totliabend": 566972,
+              "totnetassetend": 86677
+            },
+            {
+              "tax_prd_yr": 2015,
+              "tax_prd": 201506,
+              "formtype": 0,
+              "totrevenue": 1134687,
+              "totfuncexpns": 997205,
+              "totassetsend": 581998,
+              "totliabend": 339847,
+              "totnetassetend": 242151
+            },
+            {
+              "tax_prd_yr": 2014,
+              "tax_prd": 201406,
+              "formtype": 0,
+              "totrevenue": 354578,
+              "totfuncexpns": 249909,
+              "totassetsend": 204245,
+              "totliabend": 99576,
+              "totnetassetend": 104669
+            }
+          ]
+        },
+        "usaspending_federal_awards": {
+          "grants": [],
+          "contracts": []
+        },
+        "prior_investigative_press_check": "ZERO prior investigative press found via web search across org name, officers, related entities, and specific dollar figures."
+      },
+      "wave22_26_skeptic_verification": "Verified Schedule L Part IV transactions across TWO untapped archives (download990xml_2018_6.zip TY16 and download990xml_2019_4.zip TY17) are OUTBOUND payments from Taylion San Diego Academy to Executive Director Timothy Smith's company LMEG: $342,640 in TY16 (exact match to Part IX OtherExpensesGrp 'LMEG CORE CURRICULUM' $342,640) escalating to $529,236 in TY17 (23.5% of total revenue; corroborated by Part IX 'LMEG CORE CURRICULUM' $357,004 + FeesForServicesManagementGrp $181,038). Part X Line 5=$0, Line 22=$0; exact asset/liability reconciliation in both years. Verified Part VI governance (WhistleblowerPolicyInd=false; 5/5 in TY16 and 9/9 in TY17). Disclosed full collapse on ProPublica & Dec. 2026 IRS registries: insolvent both years (-$191,353 TY16, -$71,795 TY17), ceased filing after TY17 (FY ended June 2018), IRS AUTO-REVOKED effective Nov. 15, 2021 (published Mar. 14, 2022), and absent from Dec. 2026 IRS CA EO BMF. Zero prior press.",
+      "summary": "Across two consecutive filings in untapped IRS archives (download990xml_2018_6.zip for TY2016 and download990xml_2019_4.zip for TY2017), San Marcos charter school Taylion San Diego Academy (EIN 46-3687213) collected $4,026,216 in government grants ($1,775,262 in TY2016 and $2,250,954 in TY2017 \u2014 99.6% to 99.7% of total revenue) while operating in continuous balance-sheet insolvency (-$191,353 net assets in TY2016 after a -$278,030 deficit; -$71,795 net assets in TY2017) with no whistleblower policy. During those two insolvent years, the school funneled $871,876 outbound ($342,640 in TY2016 and $529,236 in TY2017 \u2014 23.5% of TY2017 revenue) to LMEG, controlled by Executive Director Timothy Smith, explicitly booked under Part IX 'LMEG CORE CURRICULUM' and management fees. Following TY2017 (FY ended June 30, 2018), Taylion San Diego Academy ceased filing Form 990s entirely, was IRS auto-revoked effective November 15, 2021, and no longer appears in the Dec. 2026 IRS CA EO BMF.",
+      "existing_entity_id": null,
+      "prior_year_corroboration": {
+        "tax_yr": "2016",
+        "tax_period_begin": "2016-07-01",
+        "tax_period_end": "2017-06-30",
+        "zip_filename": "download990xml_2018_6.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2018/download990xml_2018_6.zip",
+        "object_id": "201841359349310554",
+        "GovernmentGrantsAmt": 1775262,
+        "CYTotalRevenueAmt": 1783130,
+        "CYRevenuesLessExpensesAmt": -278030,
+        "NetAssetsOrFundBalancesEOYAmt": -191353,
+        "schedule_l_part_iv": [
+          {
+            "name": "LMEG PRESIDENT TIMOTHY SMITH",
+            "relationship": "EXECUTIVE DIRECTOR",
+            "amount": 342640,
+            "desc": "PAYMENTS TO LMEG",
+            "rev_sharing": false
+          }
+        ],
+        "part_ix_lmeg_line": [
+          {
+            "desc": "LMEG CORE CURRICULUM",
+            "amt": 342640
+          },
+          {
+            "desc": "PRINTING & POSTAGE",
+            "amt": 639
+          }
+        ],
+        "two_year_combined_lmeg_outbound_usd": 871876
+      }
+    },
+    {
+      "id": "w27-irs-06",
+      "category": "sworn_material_diversion_embezzlement_governance",
+      "ein": "94-3142152",
+      "org_name": "The Marsh",
+      "city": "San Francisco",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Performing Arts & Youth Theater Education (San Francisco)",
+      "taxonomy_id": "sworn_diversion",
+      "tax_yr": "2017",
+      "tax_period_begin": "2017-01-01",
+      "tax_period_end": "2017-12-31",
+      "return_ts": "2018-11-15T10:40:04-08:00",
+      "amended_return": false,
+      "headline_metric_usd": 25000,
+      "headline_metric_label": "$25,000 Year-Long Credit-Card Embezzlement (Employee Arrested) at Gov-Funded SF Nonprofit With No Whistleblower Policy & Unwritten/Unapproved $25,500 Board Loan",
+      "irs_provenance": {
+        "object_id": "201843199349308179",
+        "xml_filename": "201843199349308179_public.xml",
+        "zip_filename": "download990xml_2018_7.zip",
+        "zip_member": "201843199349308179_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2018/download990xml_2018_7.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/943142152"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 318946,
+        "CYTotalRevenueAmt": 1211561,
+        "GovGrantsPctOfRevenue": 26.33,
+        "CYTotalExpensesAmt": 1226407,
+        "CYRevenuesLessExpensesAmt": -14846,
+        "TotalAssetsBOYAmt": 829566,
+        "TotalAssetsEOYAmt": 776229,
+        "TotalLiabilitiesBOYAmt": 529841,
+        "TotalLiabilitiesEOYAmt": 506000,
+        "NetAssetsOrFundBalancesBOYAmt": 0,
+        "NetAssetsOrFundBalancesEOYAmt": 270229,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 25500,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($42,450) + Savings ($51,606) + PledgesGrantsRcvbl ($50,785) + PrepaidExp ($14,316) + LBE_Net ($617,072) = $776,229 == TotalAssetsGrp EOY ($776,229)",
+        "PartX_Assets_Reconciles_Exact": true,
+        "PartX_Liabilities_Reconciliation": "AP_Accrued ($83,991) + DeferredRev ($5,242) + SecuredMortgages ($416,767) = $506,000 == TotalLiabilitiesGrp EOY ($506,000)",
+        "PartX_Liabilities_Reconciles_Exact": true,
+        "VotingMembersGoverningBodyCnt": 6,
+        "VotingMembersIndependentCnt": 5,
+        "FamilyOrBusinessRlnInd": false,
+        "MaterialDiversionOrMisuseInd": true,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": true,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": true,
+        "LoanToFromOfficerInd_PartIV_L26": true,
+        "BusinessRlnWithOrgMemInd_PartIV_L28": false
+      },
+      "part_vii_officers": [
+        {
+          "name": "David Fuchs Chairman",
+          "title": "Director",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "Carole Klyce",
+          "title": "Director",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "Diane Ross Treasurer",
+          "title": "Director",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "Stephanie Weisman Dir",
+          "title": "Executive Dir.",
+          "hours": 40.0,
+          "comp_org": 50250,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "Diane Barnes",
+          "title": "Director",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "Sophie O'Shaughnessy Dir",
+          "title": "Secretary",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        }
+      ],
+      "part_ix_key_expenses": {
+        "CompCurrentOfcrDirectorsGrp": 50250,
+        "OtherSalariesAndWagesGrp": 387252,
+        "FeesForServicesAccountingGrp": 29656,
+        "FeesForServicesOtherGrp": 278140,
+        "OccupancyGrp": 102995,
+        "OtherExpensesGrp": [
+          {
+            "desc": "Equipment & Supplies",
+            "amt": 64278
+          },
+          {
+            "desc": "COGS- Caf/concessions",
+            "amt": 39748
+          },
+          {
+            "desc": "Bank & Credit Card Fees",
+            "amt": 19902
+          },
+          {
+            "desc": "Miscellaneous",
+            "amt": 12909
+          }
+        ],
+        "TotalFunctionalExpensesGrp": 1226407
+      },
+      "schedule_l_part_ii": [
+        {
+          "name": "David Fuchs",
+          "relationship": "On Board",
+          "purpose": "General",
+          "loan_to_org": true,
+          "loan_from_org": false,
+          "orig_principal": 25500,
+          "balance_due": 25500,
+          "default": false,
+          "board_approved": false,
+          "written_agreement": false
+        }
+      ],
+      "schedule_l_part_iv": [],
+      "schedule_l_part_v_verbatim": [],
+      "verbatim_schedule_o": [
+        {
+          "ref": "Form 990, Part VI, Line 5: Description of Material Diversion of Assets",
+          "text": "On March 20, 2017, the Organization discovered that an employee had embezzled, through the execution of fraudulent credit card transactions, approximately $25,000 from April 2016 through March 2017. The organization did the following to recover the loss: 1. terminated employment of employee suspected of conducting theft; 2. arrested employee suspected of conducted theft; 3. (option pending outcome of court case) obtain restitution from employee suspected of conducting theft; and 4. (option pending outcome of court case) file insurance claim. In order to prevent a recurrence of the situation, the organization initiated monthly reconciliation of Credit Card Merchant Clearing accounts including rigorous attention to outgoing transactions, and obtained a combination safe for temporary storage of cash receipts and associated operational reports."
+        },
+        {
+          "ref": "Form 990, Part VI, Line 11b: Form 990 Review Process",
+          "text": "A copy of the Form 990 will be provided to Board Directors for review and discussion at a board meeting."
+        },
+        {
+          "ref": "Form 990, Part VI, Line 12c: Explanation of Monitoring and Enforcement of Conflicts",
+          "text": "Board review issues and take action as warranted."
+        },
+        {
+          "ref": "Form 990, Part VI, Line 15a: Compensation Review & Approval Process - CEO, Top Management",
+          "text": "In regards to the compensation of the Executive Director, this process is completed every year by the board of directors."
+        },
+        {
+          "ref": "Form 990, Part VI, Line 19: Other Organization Documents Publicly Available",
+          "text": "Upon request"
+        },
+        {
+          "ref": "Form 990, Part III, Line 4a - Program Service Accomplishments",
+          "text": "Support the development and production of new plays and works:- Founded in 1989, The Marsh has lived up to its moniker as a breeding ground for new performance and has grown into one of the Bay Areas most visible and highly respected performance venues. The Marsh cemented its future by purchasing its Valencia Street building in 1996. It currently presents over 600 performances each year between its San Francisco venue and its second location in the Downtown Berkeley Arts District. Work developed at The Marsh has received local, national and international critical acclaim and has moved on to venues across the country and abroad. The Marsh has redefined and deepened the genre of solo performance, making it the premiere place to develop solo performance. The Marsh is the recipient of many prestigious awards including three Will Glickman Awards For Best New Play, the National Harmony Award for Musical Theater, Bay Area Critics Circle Awards, and the American Theater Critics Association Osborn Award. Support the education of youth in the theater arts- The Marsh has a vibrant multi-arts childrens program, Marsh Youth Theater, which is open to all children regardless of financial resources. In 2016, Marsh Youth Theater offered 19 classes serving 333 youth. Support the education of adults in the theater arts- The Marshs developing work programs include: The Monday Night Marsh for short developing work Marsh Risings for full-length workshops and Marsh runs for full-length premieres. Additionally, The Marsh offers a year-round roster of developing work classes for adults. In 2016, The Marsh offered 21 classes serving 242 students."
+        }
+      ],
+      "cross_checks": {
+        "irs_eo_bmf_dec2026": {
+          "EIN": "943142152",
+          "NAME": "THE MARSH A BREEDING GROUND FOR NEW PERFORMANCE",
+          "CITY": "SAN FRANCISCO",
+          "STATUS": "01",
+          "SUBSECTION": "03",
+          "FILING_REQ_CD": "01",
+          "TAX_PERIOD": "202512",
+          "ASSET_AMT": "1137539",
+          "INCOME_AMT": "1178898",
+          "REVENUE_AMT": "1157371",
+          "RULING": "199304"
+        },
+        "irs_auto_revocation_dec2026": "None",
+        "ca_oag_delinquent_revoked_registry": "Not on CA OAG Delinquent/Revoked list",
+        "propublica_subsequent_years": {
+          "name": "The Marsh A Breeding Ground For New Performance",
+          "city": "San Francisco",
+          "state": "CA",
+          "ntee_code": "A650",
+          "tax_period": "2025-12-01",
+          "filings_count": 14,
+          "filings": [
+            {
+              "tax_prd_yr": 2024,
+              "tax_prd": 202412,
+              "formtype": 0,
+              "totrevenue": 1028379,
+              "totfuncexpns": 1248572,
+              "totassetsend": 1255593,
+              "totliabend": 628329,
+              "totnetassetend": 627264
+            },
+            {
+              "tax_prd_yr": 2023,
+              "tax_prd": 202312,
+              "formtype": 0,
+              "totrevenue": 922230,
+              "totfuncexpns": 1099824,
+              "totassetsend": 1526560,
+              "totliabend": 679103,
+              "totnetassetend": 847457
+            },
+            {
+              "tax_prd_yr": 2022,
+              "tax_prd": 202212,
+              "formtype": 0,
+              "totrevenue": 1289317,
+              "totfuncexpns": 1056084,
+              "totassetsend": 1698667,
+              "totliabend": 675338,
+              "totnetassetend": 1023329
+            },
+            {
+              "tax_prd_yr": 2021,
+              "tax_prd": 202112,
+              "formtype": 0,
+              "totrevenue": 1283546,
+              "totfuncexpns": 725069,
+              "totassetsend": 1264343,
+              "totliabend": 473059,
+              "totnetassetend": 791284
+            },
+            {
+              "tax_prd_yr": 2020,
+              "tax_prd": 202012,
+              "formtype": 0,
+              "totrevenue": 1093033,
+              "totfuncexpns": 984915,
+              "totassetsend": 778932,
+              "totliabend": 546125,
+              "totnetassetend": 232807
+            },
+            {
+              "tax_prd_yr": 2019,
+              "tax_prd": 201912,
+              "formtype": 0,
+              "totrevenue": 1347021,
+              "totfuncexpns": 1305727,
+              "totassetsend": 731582,
+              "totliabend": 606893,
+              "totnetassetend": 124689
+            },
+            {
+              "tax_prd_yr": 2018,
+              "tax_prd": 201812,
+              "formtype": 0,
+              "totrevenue": 1086722,
+              "totfuncexpns": 1273429,
+              "totassetsend": 692379,
+              "totliabend": 608984,
+              "totnetassetend": 83395
+            },
+            {
+              "tax_prd_yr": 2017,
+              "tax_prd": 201712,
+              "formtype": 0,
+              "totrevenue": 1211561,
+              "totfuncexpns": 1226407,
+              "totassetsend": 776229,
+              "totliabend": 506000,
+              "totnetassetend": 270229
+            },
+            {
+              "tax_prd_yr": 2016,
+              "tax_prd": 201612,
+              "formtype": 0,
+              "totrevenue": 1263917,
+              "totfuncexpns": 1270396,
+              "totassetsend": 829566,
+              "totliabend": 529841,
+              "totnetassetend": 299725
+            },
+            {
+              "tax_prd_yr": 2015,
+              "tax_prd": 201512,
+              "formtype": 0,
+              "totrevenue": 1017023,
+              "totfuncexpns": 1092516,
+              "totassetsend": 823094,
+              "totliabend": 506947,
+              "totnetassetend": 316147
+            }
+          ]
+        },
+        "usaspending_federal_awards": {
+          "grants": [],
+          "contracts": []
+        },
+        "prior_investigative_press_check": "ZERO prior investigative press found via web search across org name, officers, related entities, and specific dollar figures."
+      },
+      "wave22_26_skeptic_verification": "Verified MaterialDiversionOrMisuseInd=true with verbatim Schedule O Part VI Line 5 narrative documenting ~$25,000 embezzled over 12 months (April 2016\u2013March 2017) via fraudulent credit card transactions, resulting in termination and arrest of the employee. STRICTLY enforced Wave 22-26 Skeptic Rule 1: Schedule L Part II lists an unwritten, unapproved $25,500 loan from board member David Fuchs (LoanToOrganizationInd=true, WrittenAgreementInd=false, BoardOrCommitteeApprovalInd=false) matching Part X Line 22 BOY ($25,500; EOY $0) with Part X Line 5 = $0 \u2014 explicitly framed ONLY as an undocumented insider loan TO the charity (governance lapse), NEVER as a charity-to-insider receivable. Verified exact Part X reconciliation ($776,229 == TotalAssetsGrp EOY), WhistleblowerPolicyInd=false, and subsequent ProPublica trajectory: stabilized through TY22 (+$1.02M NA) before posting steep consecutive deficits in TY23 (-$177,594) and TY24 (-$220,193; active in Dec. 2026 IRS BMF at $1.16M rev). Zero prior press.",
+      "summary": "In TY2017 (untapped archive download990xml_2018_7.zip), San Francisco arts and youth-education nonprofit The Marsh (A Breeding Ground for New Performance, EIN 94-3142152) reported a sworn Part VI Line 5 material diversion after discovering on March 20, 2017 that an employee had embezzled approximately $25,000 over a full year (April 2016 through March 2017) through fraudulent credit card transactions, leading to the employee's firing and arrest. The year-long theft went undetected at an organization receiving $318,946 in government grants (26.3% of $1,211,561 revenue), operating at a -$14,846 deficit without a whistleblower policy, and simultaneously carrying an unwritten, board-unapproved $25,500 insider loan from board member David Fuchs (Part X Line 22 BOY $25,500, repaid to $0 EOY; Part X Line 5 = $0). While The Marsh subsequently rebuilt reserves through TY2022 (+$1.02M net assets), ProPublica filings show renewed financial stress with back-to-back deficits of -$177,594 (TY2023) and -$220,193 (TY2024).",
+      "existing_entity_id": null
+    }
+  ]
+}

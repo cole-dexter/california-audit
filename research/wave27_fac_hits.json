@@ -1,0 +1,526 @@
+{
+  "metadata": {
+    "wave": 27,
+    "hunter": "fac-cal-untapped-27",
+    "generated_at": "2026-12-27",
+    "mission": "Discover 6 significant, provable, previously UNREPORTED California FY2024-FY2026 Federal Audit Clearinghouse (FAC) Single Audit breakthroughs with ZERO overlap against all 414 existing cases and 510 entities in src/data/audit-dataset.json.",
+    "dedup_baseline": {
+      "audit_dataset_cases": 414,
+      "audit_dataset_entities": 510,
+      "overlap_count": 0
+    },
+    "sources_mined": [
+      "GSA Federal Audit Clearinghouse Full Public Dissemination CSVs (app.fac.gov/dissemination/public-data/gsa/full/{general,findings,findings_text}.csv) \u2014 complete scan of all public California FY2024-FY2026 Single Audits against 414 existing cases and 510 entities",
+      "GSA Federal Audit Clearinghouse Official Single Audit PDFs (app.fac.gov/dissemination/report/pdf/<report_id>) \u2014 12 California Single Audit PDFs downloaded and audited verbatim via pypdf",
+      "Google Web & Local News Search \u2014 novelty and zero-prior-press-coverage verification for all 6 final discoveries"
+    ],
+    "disqualified_or_backup_candidates_audit_trail": [
+      "Atlantic City Housing Authority (NJ, 2025-03-GSAFAC-0000417883), Housing Authority of the City of Durham (NC, 2025-12-GSAFAC-0000425685), University of the Incarnate Word (TX, 2024-05-GSAFAC-0000353177), Lummi Indian Business Council (WA, 2024-12-GSAFAC-0000383376), Ute Mountain Ute Tribe (CO, 2024-09-GSAFAC-0000373433): EXCLUDED as out-of-state FAC auditee_state=CA data-entry artifacts.",
+      "City of Palmdale (2025-06-GSAFAC-0000435692, FY2025, $8.22M fed): Verified backup \u2014 $10.3M unrecorded developer-contributed infrastructure restatement (2025-001), 9-month late primary operating bank reconciliation (2025-002), $79,880 Caltrans Highway Planning & Construction procurement known questioned costs (2025-003), and 15/34 late Davis-Bacon certified payrolls (2025-004); held as backup behind stronger Qualified-Opinion and Going-Concern hits.",
+      "City of Temecula (2025-06-GSAFAC-0000409734, FY2025, $16.18M fed): Verified backup \u2014 Qualified Compliance Opinion + repeat Material Weakness (2025-001, repeat of 2024-003) on USDOT INFRA Grant 20.934 (57/60 contractor weeks lacked certified payroll review, 34/60 late); held as backup.",
+      "City of El Monte (2025-06-GSAFAC-0000421651, FY2025, $37.59M fed): Verified backup \u2014 8 total findings including $10,764 post-obligation ARPA CSLFRF questioned costs (SA 2025-002), repeat FFATA subaward reporting MW (SA 2025-001), and $92,163 unsupported CDBG loan receivables (FS 2025-002); held as backup.",
+      "Housing Authority of the County of Contra Costa (2026-03-GSAFAC-0000439323, FY2026, $262.42M fed): Verified backup \u2014 $92,262 known questioned costs across 6/70 sampled Section 8 Housing Choice Voucher tenant files (2026-001, Significant Deficiency); held as backup.",
+      "Town of Paradise (2025-06-GSAFAC-0000427051, FY2025, $42.24M fed): Verified backup \u2014 $30,826 FEMA Public Assistance known questioned costs after FEMA denied period-of-performance extension (2025-002) plus repeat Financial Reporting MW (2025-001) and repeat late Single Audit MW (2025-003); held as backup.",
+      "American Film Institute (2025-06-GSAFAC-0000392062, FY2025, $6.87M fed): Passed over \u2014 $145,442 Title IV Direct Loan disbursement to one ineligible international student (2025-002, Significant Deficiency) was already self-identified by AFI's third-party servicer and fully repaid to ED in May 2025."
+    ]
+  },
+  "discoveries": [
+    {
+      "id": "wave27-fac-01",
+      "rank": 1,
+      "track": "fac_single_audit",
+      "category": "county_fiscal_compliance",
+      "title": "County of San Joaquin (Stockton \u2014 FY2025 Single Audit): Qualified Compliance Opinion on $29.10M ARPA CSLFRF (100% Subrecipient Monitoring Failure), $9.2M Single-Preparer SEFA Errors, and $8.6M Mental Health Fund Misstatements Across $293.85M in Federal Awards",
+      "agency": "County of San Joaquin (Auditor-Controller, Human Services Agency & Behavioral Health / Mental Health and Substance Abuse Fund)",
+      "region": "Central Valley",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Auditor Report March 24, 2026; FAC Accepted March 31, 2026 \u2014 latest Single Audit on file as of Dec 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "critical",
+      "headline_metric": "Five audit findings (3 Material Weaknesses, 2 Significant Deficiencies; 3 repeat findings) across $293,849,041 in FY2025 federal awards: (1) Qualified Compliance Opinion on $29,104,904 COVID-19 ARPA CSLFRF (ALN 21.027, including $10,616,804 passed through to subrecipients) after the County failed to provide adequate subrecipient monitoring support for 7 of 7 (100%) sampled subrecipients (repeat Finding 2025-004); (2) $9.2M in SEFA misstatements after a single individual prepared and approved the SEFA without formal review (repeat Finding 2025-001); (3) $8.6M in Mental Health & Substance Abuse Fund receivables/revenue misstatements ($6.0M already-received AR left on books + $2.6M unavailable revenue calculation error, Finding 2025-002); and (4) missing SAM.gov Suspension & Debarment checks on 6 of 7 CSLFRF vendors (repeat 2025-003) and 6 of 8 SNAP vendors (2025-005).",
+      "amount_low_usd": 17800000,
+      "amount_high_usd": 29104904,
+      "amount_basis": "$17,800,000 is the exact combined financial statement and SEFA misstatement corrected under audit ($9,200,000 SEFA errors in Finding 2025-001: $6.0M released federal loan + ~$2.0M Emergency Food Assistance + $1.2M CSLFRF; plus $8,600,000 Mental Health & Substance Abuse Fund receivables/revenue adjustments in Finding 2025-002: $6.0M AR + $2.6M unavailable revenue). $29,104,904 is the exact FY2025 ARPA CSLFRF (ALN 21.027) federal expenditure population subject to the Qualified Compliance Opinion ($10,616,804 passed through to subrecipients). Known questioned costs were reported as 'None'.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000412824",
+        "auditee_name": "County of San Joaquin",
+        "auditee_ein": "94-6000531",
+        "auditee_uei": "MKMGP2C1C2V7",
+        "auditee_city": "Stockton",
+        "auditee_state": "CA",
+        "entity_type": "local",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "auditor_firm": "CliftonLarsonAllen LLP",
+        "auditor_report_date": "2026-03-24",
+        "fac_accepted_date": "2026-03-31",
+        "total_federal_expended_usd": 293849041,
+        "gaap_opinion": "Unmodified",
+        "federal_compliance_opinion": "Qualified (COVID-19 Coronavirus State and Local Fiscal Recovery Funds, ALN 21.027); Unmodified for SNAP, Highway Planning & Construction, TANF, and Child Support Services",
+        "state_compliance_opinion": "Not applicable (county Single Audit)",
+        "going_concern": false,
+        "low_risk_auditee": false,
+        "subsequent_year_check": "Checked GSA FAC full general.csv through Dec 27, 2026: FY2025 (2025-06-GSAFAC-0000412824, accepted 2026-03-31) is the latest Single Audit on file; no FY2026 Single Audit yet. Three findings (2025-001 SEFA, 2025-003 CSLFRF debarment, 2025-004 CSLFRF subrecipient monitoring) are unresolved repeats from FY2024.",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-001",
+          "scope": "Financial Statement \u2014 Material Weakness (Repeat of 2024-001)",
+          "program": "Schedule of Expenditures of Federal Awards (SEFA) Preparation & Review",
+          "known_questioned_costs_usd": 0,
+          "summary": "SEFA was prepared and approved by a single individual without formal segregated review, requiring $9.2M in audit adjustments: removing a $6M federal loan already released by the federal government, reducing Emergency Food Assistance Program by ~$2M (incorrect Human Services Agency figure), and reducing CSLFRF by $1.2M (inadvertently included items)."
+        },
+        {
+          "finding_id": "2025-002",
+          "scope": "Financial Statement \u2014 Material Weakness",
+          "program": "Mental Health and Substance Abuse Fund \u2014 Receivables & Revenue Recognition",
+          "known_questioned_costs_usd": 0,
+          "summary": "Required $8.6M in audit adjustments to the Mental Health and Substance Abuse Fund: $6.0M decrease to Accounts Receivable and Intergovernmental Revenues for cash already received before year-end that was inadvertently moved between AR and Due From Other Governments instead of removed, plus $2.6M decrease to Due From Other Governments and Unavailable Revenue from an estimation error."
+        },
+        {
+          "finding_id": "2025-003",
+          "scope": "Federal Award \u2014 Significant Deficiency (Repeat Finding)",
+          "program": "U.S. Treasury COVID-19 ARPA CSLFRF (ALN 21.027 \u2014 $29,104,904 total expended)",
+          "known_questioned_costs_usd": 0,
+          "summary": "County could not provide proof of SAM.gov Suspension and Debarment verification for 6 of 7 sampled covered transactions (2 CFR Part 180 \u00a7 180.300)."
+        },
+        {
+          "finding_id": "2025-004",
+          "scope": "Federal Award \u2014 Material Weakness, Material Noncompliance & Basis for Qualified Compliance Opinion (Repeat Finding)",
+          "program": "U.S. Treasury COVID-19 ARPA CSLFRF (ALN 21.027 \u2014 $29,104,904 total; $10,616,804 passed through to subrecipients)",
+          "known_questioned_costs_usd": 0,
+          "summary": "County was unable to provide adequate subrecipient monitoring support (site visits, financial reviews, or performance evaluations) for 7 of 7 (100%) sampled CSLFRF subrecipients under 2 CFR \u00a7 200.332(d)-(f), directly triggering CliftonLarsonAllen's Qualified Compliance Opinion on CSLFRF."
+        },
+        {
+          "finding_id": "2025-005",
+          "scope": "Federal Award \u2014 Significant Deficiency",
+          "program": "USDA Supplemental Nutrition Assistance Program (SNAP, ALN 10.561)",
+          "known_questioned_costs_usd": 0,
+          "summary": "County could not provide proof of SAM.gov Suspension and Debarment checks for 6 of 8 sampled SNAP covered transactions."
+        }
+      ],
+      "management_response_summary": "Management concurred with all 5 findings, stating it has implemented segregated SEFA preparation/review controls and pledging enhanced Mental Health Fund receivable reconciliations, documented SAM.gov vendor debarment checks, and formal subrecipient monitoring documentation.",
+      "framing_and_caveats": "No fraud is alleged and federal known questioned costs were reported as 'None'. GAAP opinion on the County's financial statements remained Unmodified after audit adjustments. Unrelated local press (Stocktonia, Dec 2025) covered a separate State Controller review of the City of Stockton, NOT County of San Joaquin's FY2025 Single Audit.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 414 cases and 510 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web and news searches for 'County of San Joaquin' / 'San Joaquin County' + '2025-004' / 'qualified opinion' / 'CSLFRF' / 'Mental Health' / 'subrecipient monitoring' returned only the County's own hosted PDF \u2014 ZERO news articles or investigative press coverage."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000412824",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv"
+      ]
+    },
+    {
+      "id": "wave27-fac-02",
+      "rank": 2,
+      "track": "fac_single_audit",
+      "category": "nonprofit_veterans_going_concern",
+      "title": "Nation's Finest and Subsidiaries (Santa Rosa \u2014 FY2024 Single Audit, Filed 14 Months Late in Dec 2026): Consecutive Unmitigated Going Concern Warning, Debt Covenant Breach, 335 Unverified VA Homeless Veteran Bed Nights, and 8 Audit Findings Across $34.34M in VA Grants",
+      "agency": "Nation's Finest (formerly Veterans Resource Centers of America \u2014 VA SSVF, HCHV & GPD Programs across California)",
+      "region": "North Coast",
+      "timeframe": "FY2024 (Year Ended December 31, 2024; Auditor Report November 20, 2026; FAC Accepted December 7, 2026 \u2014 14 months past the 9-month Uniform Guidance deadline; latest Single Audit on file as of Dec 2026)",
+      "taxonomy_id": "nonprofit_governance",
+      "severity": "critical",
+      "headline_metric": "Second consecutive unmitigated Going Concern warning (FY2023 & FY2024) and 8 audit findings (1 Material Weakness, 7 Significant Deficiencies; 4 repeat findings) across $34,337,876 in VA federal awards: Baker Tilly US, LLP cited operating losses (-$246,932 total net asset change; unrestricted/with-restriction deterioration), negative operating cash flows in both 2023 and 2024, and debt covenant noncompliance forcing long-term debt into current liabilities (Note 10: 'substantial doubt remains' even after management's plans). Audit findings exposed repeat failure to track debt covenants (2024-002), lack of access to bank accounts and 14-month late Single Audit filing (2024-001), overtime overpayment and unmonitored >100-hour pay periods (2024-003), $269,594 grant revenue cutoff overstatement (2024-004), unsupported VA SSVF time-and-effort for 13 salaried staff and 7/40 non-payroll expenses (2024-005), premature VA SSVF drawdowns before paying expenses (2024-006), 335 missing daily census bed-night sign-in sheets in VA HCHV billings (2024-007), and an undocumented $155,230 VA GPD invoice (2024-008) \u2014 even as VA awarded a $22.94M FY2026 SSVF grant (25-ZZ-158-26).",
+      "amount_low_usd": 269594,
+      "amount_high_usd": 34337876,
+      "amount_basis": "$269,594 is the exact FY2024 contribution/grant revenue cutoff overstatement (Finding 2024-004; plus $155,230 tested GPD reimbursement request lacking complete documentation in 2024-008). $34,337,876 is the exact FY2024 federal VA award expenditure total managed under a consecutive unmitigated Going Concern warning and 8 internal control findings. Known questioned costs on Federal findings 2024-005 through 2024-008 were reported as $0.",
+      "fac_metadata": {
+        "report_id": "2024-12-GSAFAC-0000432088",
+        "auditee_name": "NATION'S FINEST",
+        "auditee_ein": "94-2699571",
+        "auditee_uei": "YRLNNWGNERX4",
+        "auditee_city": "Santa Rosa",
+        "auditee_state": "CA",
+        "entity_type": "non-profit",
+        "audit_year": 2024,
+        "fy_end_date": "2024-12-31",
+        "auditor_firm": "Baker Tilly US, LLP",
+        "auditor_report_date": "2026-11-20",
+        "fac_accepted_date": "2026-12-07",
+        "total_federal_expended_usd": 34337876,
+        "gaap_opinion": "Unmodified (with Substantial Doubt About Going Concern emphasis paragraph)",
+        "federal_compliance_opinion": "Unmodified (VA SSVF 64.033, VA HCHV 64.019, VA GPD 64.024)",
+        "state_compliance_opinion": "Not applicable",
+        "going_concern": true,
+        "low_risk_auditee": false,
+        "subsequent_year_check": "Checked GSA FAC full general.csv through Dec 27, 2026: FY2024 (2024-12-GSAFAC-0000432088, accepted 2026-12-07 \u2014 14 months late) is the latest Single Audit on file; no FY2025 Single Audit yet (itself overdue past Sept 30, 2026). Consecutive Going Concern after FY2023 (2023-12-GSAFAC-0000400717, accepted 2026-01-29).",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "Going Concern (Note 10)",
+          "scope": "Independent Auditor's Report Emphasis Paragraph \u2014 Genuine Unmitigated Going Concern (2nd Consecutive Year)",
+          "program": "Entity-wide Consolidated Financial Statements",
+          "known_questioned_costs_usd": 0,
+          "summary": "Operating losses, negative operating cash flows in both 2023 and 2024, cash dropping from $1,225,783 to $832,341, and debt covenant noncompliance reclassifying long-term debt as current liabilities. Auditor and Note 10 explicitly conclude that even after considering management's plans, 'substantial doubt remains' about continuing as a going concern."
+        },
+        {
+          "finding_id": "2024-001",
+          "scope": "Financial Statement \u2014 Significant Deficiency (Repeat of 2023-001)",
+          "program": "Financial Close, Bank Controls & Delinquent Single Audit Filing",
+          "known_questioned_costs_usd": 0,
+          "summary": "Incomplete fixed asset records, unrecorded leases, missing signed contracts, lack of access to bank accounts due to personnel turnover (inability to provide bank statements or timely bank reconciliations), and Single Audit submitted 14 months past the 9-month Uniform Guidance deadline."
+        },
+        {
+          "finding_id": "2024-002",
+          "scope": "Financial Statement \u2014 Material Weakness (Repeat of 2023-002)",
+          "program": "Long-Term Debt Management & Covenant Monitoring",
+          "known_questioned_costs_usd": 0,
+          "summary": "Management lacked complete visibility into parent/subsidiary long-term debt obligations, did not actively track payment schedules or reporting requirements, and failed to monitor financial covenants on an ongoing basis, contributing to covenant breaches."
+        },
+        {
+          "finding_id": "2024-003",
+          "scope": "Financial Statement \u2014 Significant Deficiency",
+          "program": "Payroll Disbursements, Overtime & Compensation Adjustments",
+          "known_questioned_costs_usd": 0,
+          "summary": "Incorrect overtime pay rate caused an employee overpayment (1/45 tested); no mechanism to flag unusual hours despite multiple pay periods exceeding 100 hours vs. standard 68-hour periods; no signed employee-specific authorization list for COLA pay increases."
+        },
+        {
+          "finding_id": "2024-004",
+          "scope": "Financial Statement \u2014 Significant Deficiency",
+          "program": "Contribution and Grant Revenue Cutoff",
+          "known_questioned_costs_usd": 0,
+          "summary": "3 of 66 tested revenue transactions contained cutoff errors totaling $269,594 \u2014 revenue earned in 2023 was improperly recognized in 2024."
+        },
+        {
+          "finding_id": "2024-005",
+          "scope": "Federal Award \u2014 Significant Deficiency (Repeat of 2023-005)",
+          "program": "VA Supportive Services for Veteran Families (SSVF, ALN 64.033)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Failed to maintain adequate time-and-effort records for 13 salaried employees, charged payroll taxes from another program to SSVF (1/40 payroll), and lacked allocation methodology documentation for 7 of 40 non-payroll disbursements."
+        },
+        {
+          "finding_id": "2024-006",
+          "scope": "Federal Award \u2014 Significant Deficiency (Repeat of 2023-004)",
+          "program": "VA SSVF Cash Management (ALN 64.033)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Drew down federal reimbursement funds from unreconciled P&L expense accruals rather than verified paid expenses, resulting in drawdowns for costs not paid prior to request or within 3 days of receipt."
+        },
+        {
+          "finding_id": "2024-007",
+          "scope": "Federal Award \u2014 Significant Deficiency",
+          "program": "VA Health Care for Homeless Veterans (HCHV, ALN 64.019)",
+          "known_questioned_costs_usd": 0,
+          "summary": "In 2 of 5 sampled monthly billing statements, Nation's Finest was missing 335 daily census bed-night sign-in sheets (331 missing in one month, 4 in another) required to substantiate federally billed homeless veteran bed nights."
+        },
+        {
+          "finding_id": "2024-008",
+          "scope": "Federal Award \u2014 Significant Deficiency",
+          "program": "VA Homeless Provider Grant and Per Diem Program (GPD, ALN 64.024)",
+          "known_questioned_costs_usd": 0,
+          "summary": "January 2024 Northern California GPD reimbursement request totaling $155,230 ($149,910 for 2,184 bed nights + $5,320 for 155 bed nights) lacked sufficient supporting documentation and contained an undetected service-period reporting error."
+        }
+      ],
+      "management_response_summary": "Management concurred with all 8 findings and developed corrective action plans including cost containment, indirect cost recovery, program restructuring, centralized debt covenant tracking, independent overtime/payroll verification, and mandatory census sign-in reconciliations prior to VA billing.",
+      "framing_and_caveats": "No fraud is alleged and federal known questioned costs were reported as $0; GAAP and federal compliance opinions remained Unmodified (with the Going Concern emphasis paragraph). Notably, despite consecutive Going Concern warnings and 14-month delinquent Single Audit reporting, VA awarded Nation's Finest a $22,942,240 FY2026 SSVF grant (25-ZZ-158-26, obligated Sept 2025, up 76% from $13.0M initial award).",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 414 cases and 510 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web and news searches for 'Nation's Finest' + 'going concern' / '2024-002' / 'debt covenants' / 'audit' / 'deficit' returned only the organization's own 2023 financial statement PDF and VA grant press releases \u2014 ZERO news coverage of its consecutive Going Concern warnings, debt covenant breaches, or 8 FY2024 Single Audit findings."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000432088",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv",
+        "https://www.highergov.com/grant/25-ZZ-158-26/"
+      ]
+    },
+    {
+      "id": "wave27-fac-03",
+      "rank": 3,
+      "track": "fac_single_audit",
+      "category": "municipal_fiscal_compliance",
+      "title": "City of Tulare (Tulare County \u2014 FY2025 Single Audit): Third Consecutive Year of Modified Compliance Opinion on $8.31M ARPA CSLFRF, $12.37M Misclassified Escrow Cash, $4.41M Grant/SEFA Errors, and Unreconciled Bank Discrepancy Nearly Tripling to $325K",
+      "agency": "City of Tulare (Finance Department & ARPA/Grant Administration)",
+      "region": "Central Valley",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Auditor Report June 29, 2026; FAC Accepted September 21, 2026 \u2014 latest Single Audit on file as of Dec 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "critical",
+      "headline_metric": "Five FY2025 audit findings (3 Material Weaknesses, 2 Significant Deficiencies; 3 multi-year repeat findings) across $12,194,994 in federal awards: (1) THIRD CONSECUTIVE YEAR (FY2023 Finding 2023-002 \u2192 FY2024 Finding 2024-003 \u2192 FY2025 Finding 2025-005) of Material Weakness and Modified (Qualified) Compliance Opinion on $8,314,510 COVID-19 ARPA CSLFRF (ALN 21.027) for inaccurate quarterly Treasury reports filed with zero independent review and zero reconciliation to accounting records; (2) $12,373,000 in third-party escrow cash misclassified as a receivable (MW 2025-003); (3) $4,407,000 in grant/SEFA errors ($3,782,000 overstated grant revenues, $330,000 omitted federal program, $295,000 restricted grant revenue misclassified as unrestricted, MW 2025-004); (4) unreconciled bank discrepancy escalating from ~$120,000 (FY24) to ~$325,000 (FY25) with unidentified cause (repeat SD 2025-001); and (5) outdated, unexplainable overhead cost allocation embedded in City Council-approved budgets (repeat SD 2025-002).",
+      "amount_low_usd": 8314510,
+      "amount_high_usd": 17105000,
+      "amount_basis": "$8,314,510 is the exact FY2025 ARPA CSLFRF (ALN 21.027) expenditure total subject to a 3rd consecutive year of Modified Compliance Opinion (Finding 2025-005). $17,105,000 is the combined FY2025 financial statement/SEFA misstatement and unreconciled cash total ($12,373,000 misclassified escrow cash + $3,782,000 overstated grant revenues + $330,000 omitted federal program + $295,000 misclassified restricted grant revenue + $325,000 unreconciled bank cash discrepancy). Federal known questioned costs were reported as 'None'.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000428398",
+        "auditee_name": "Tulare, City of",
+        "auditee_ein": "96-6000443",
+        "auditee_uei": "L9TCNM9BEVB6",
+        "auditee_city": "Tulare",
+        "auditee_state": "CA",
+        "entity_type": "local",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "auditor_firm": "Price Paige & Company",
+        "auditor_report_date": "2026-06-29",
+        "fac_accepted_date": "2026-09-21",
+        "total_federal_expended_usd": 12194994,
+        "gaap_opinion": "Unmodified",
+        "federal_compliance_opinion": "Modified (Qualified) for COVID-19 ARPA CSLFRF (ALN 21.027); Unmodified for CDBG (14.218) and Congressionally Directed Spending (59.059)",
+        "state_compliance_opinion": "Not applicable",
+        "going_concern": false,
+        "low_risk_auditee": false,
+        "subsequent_year_check": "Checked GSA FAC full general.csv through Dec 27, 2026: FY2025 (2025-06-GSAFAC-0000428398, accepted 2026-09-21) is the latest Single Audit on file; no FY2026 Single Audit yet. ARPA CSLFRF reporting Material Weakness has persisted unresolved for 3 consecutive years (2023-002, 2024-003, 2025-005), and bank reconciliation / overhead allocation findings repeated from FY2024.",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-001",
+          "scope": "Financial Statement \u2014 Significant Deficiency (Repeat of 2024-001)",
+          "program": "Incomplete Bank Reconciliations",
+          "known_questioned_costs_usd": 0,
+          "summary": "Unreconciled cash discrepancy in City bank reconciliations nearly tripled from ~$120,000 in FY2024 to ~$325,000 in FY2025; City could not identify the cause, compounded by unbalanced interfund cash entries."
+        },
+        {
+          "finding_id": "2025-002",
+          "scope": "Financial Statement \u2014 Significant Deficiency (Repeat of 2024-002)",
+          "program": "Unsupported Overhead Cost Allocation Methodology",
+          "known_questioned_costs_usd": 0,
+          "summary": "City relied on an outdated roll-forward overhead cost allocation schedule whose underlying rationale staff could not explain, yet incorporated it into the City Council-approved annual budget."
+        },
+        {
+          "finding_id": "2025-003",
+          "scope": "Financial Statement \u2014 Material Weakness",
+          "program": "Misclassification of Cash Held in Escrow",
+          "known_questioned_costs_usd": 0,
+          "summary": "Approximately $12,373,000 in City-owned cash held by a third-party escrow agent was misclassified as a receivable rather than cash and investments, requiring a material GAAP audit adjustment."
+        },
+        {
+          "finding_id": "2025-004",
+          "scope": "Financial Statement \u2014 Material Weakness",
+          "program": "Grant Reconciliation and Schedule of Expenditures of Federal Awards (SEFA)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Initial grant reconciliation and SEFA contained $4,407,000 in material errors: ~$3,782,000 overstated grant revenues, ~$330,000 omitted federal program, and ~$295,000 restricted grant revenue misclassified as unrestricted."
+        },
+        {
+          "finding_id": "2025-005",
+          "scope": "Federal Award \u2014 Material Weakness & Basis for Modified Compliance Opinion (3rd Consecutive Year: Repeat of 2024-003 & 2023-002)",
+          "program": "U.S. Treasury COVID-19 ARPA CSLFRF (ALN 21.027 \u2014 $8,314,510 FY2025 expenditures)",
+          "known_questioned_costs_usd": 0,
+          "summary": "For the 3rd straight year, City filed inaccurate quarterly ARPA Project and Expenditure Reports with incorrect project amounts and classifications, zero independent supervisory review, and zero reconciliation to underlying accounting records."
+        }
+      ],
+      "management_response_summary": "Management concurred with all 5 findings and referenced its Corrective Action Plan to resolve the $325K bank discrepancy, update its overhead allocation methodology, strengthen year-end escrow and grant reconciliations, and institute independent review of ARPA quarterly reports.",
+      "framing_and_caveats": "No fraud or unallowable federal costs were identified (federal known questioned costs reported as 'None'), and the $12.37M escrow misclassification was a balance-sheet classification error that did not alter total net position. Context: Tulare voters defeated Measure A (a proposed 1-cent sales tax projected at $16M/yr) on Nov 3, 2026 \u2014 yet ZERO local press reported the City's Sept 21, 2026 FY2025 Single Audit findings.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 414 cases and 510 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web and news searches for 'City of Tulare' + '12,373,000' / 'escrow' / '325,000' / 'qualified' / 'CSLFRF' / 'audit findings' returned only Measure A sales tax coverage and Tulare County ARPA plans \u2014 ZERO press coverage of the City of Tulare's FY2025 Single Audit."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000428398",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv"
+      ]
+    },
+    {
+      "id": "wave27-fac-04",
+      "rank": 4,
+      "track": "fac_single_audit",
+      "category": "higher_ed_financial_aid_compliance",
+      "title": "Chapman University and Affiliates (Orange \u2014 FY2026 Single Audit): KPMG Qualified Compliance Opinion on $130.33M Student Financial Assistance Cluster After 7-Month Blackout in Direct Loan Notices and 1,747 Late Pell Grant COD Reports",
+      "agency": "Chapman University and Affiliates (Financial Aid Office \u2014 Title IV Student Financial Assistance Cluster)",
+      "region": "Orange County",
+      "timeframe": "FY2026 (Year Ended May 31, 2026; KPMG Report September 23, 2026; FAC Accepted October 15, 2026 \u2014 latest Single Audit on file as of Dec 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "headline_metric": "Qualified Compliance Opinion issued by KPMG LLP on Chapman University's $130,329,972 Student Financial Assistance Cluster (out of $140,636,151 total FY2026 federal awards, including $115,375,646 in Federal Direct Loans) driven by two Systemic Material Weaknesses: (1) Finding 2026-001 \u2014 ZERO mandatory Federal Direct Loan disbursement notifications (34 CFR \u00a7 668.165) were sent to ANY student or parent for 7 consecutive months (mid-October 2025 through mid-May 2026; 21 of 40 sampled disbursements = $104,231 of $172,884 tested failed); and (2) Finding 2026-002 \u2014 1,747 Federal Pell Grant student disbursements (18 of 40 sampled totaling $47,002 plus 1,729 additional disbursements) were reported late to the Department of Education's COD system after staff misapplied expired 2024-25 FAFSA flexibility to 2025-26.",
+      "amount_low_usd": 151233,
+      "amount_high_usd": 130329972,
+      "amount_basis": "$151,233 is the exact sampled noncompliant Title IV disbursement subtotal ($104,231 in unnotified Federal Direct Loans across 21/40 sampled students in Finding 2026-001 + $47,002 in late-reported Pell Grants across 18/40 sampled students in Finding 2026-002). $130,329,972 is the exact FY2026 Student Financial Assistance Cluster expenditure total subject to KPMG's Qualified Compliance Opinion ($115,375,646 Federal Direct Loans: $75,004,805 Stafford + $40,370,841 PLUS). Known questioned costs were reported as 'None'.",
+      "fac_metadata": {
+        "report_id": "2026-05-GSAFAC-0000432019",
+        "auditee_name": "CHAPMAN UNIVERSITY",
+        "auditee_ein": "95-1643992",
+        "auditee_uei": "EN9DMTETW3N1",
+        "auditee_city": "Orange",
+        "auditee_state": "CA",
+        "entity_type": "higher-ed",
+        "audit_year": 2026,
+        "fy_end_date": "2026-05-31",
+        "auditor_firm": "KPMG LLP",
+        "auditor_report_date": "2026-09-23",
+        "fac_accepted_date": "2026-10-15",
+        "total_federal_expended_usd": 140636151,
+        "gaap_opinion": "Unmodified",
+        "federal_compliance_opinion": "Qualified (Student Financial Assistance Cluster \u2014 $130,329,972)",
+        "state_compliance_opinion": "Not applicable",
+        "going_concern": false,
+        "low_risk_auditee": true,
+        "subsequent_year_check": "Checked GSA FAC full general.csv through Dec 27, 2026: FY2026 (2026-05-GSAFAC-0000432019, accepted 2026-10-15) is the latest Single Audit on file (one of California's earliest FY2026 Single Audits). Prior FY2025 enrollment reporting finding (2025-001) was marked corrected, but two new systemic Material Weaknesses triggered a Qualified Compliance Opinion in FY2026.",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2026-001",
+          "scope": "Federal Award \u2014 Systemic Material Weakness & Basis for Qualified Compliance Opinion",
+          "program": "U.S. Dept. of Education Federal Direct Loans Program (ALN 84.268 \u2014 $115,375,646 FY2026 volume)",
+          "known_questioned_costs_usd": 0,
+          "summary": "21 of 40 sampled Direct Loan disbursements ($104,231 of $172,884 tested) lacked mandatory 30-day student/parent disbursement notifications under 34 CFR \u00a7 668.165(a)(2)-(3). University review confirmed an automated PeopleSoft error halted ALL Direct Loan disbursement notices for 7 months (mid-Oct 2025 through mid-May 2026)."
+        },
+        {
+          "finding_id": "2026-002",
+          "scope": "Federal Award \u2014 Systemic Material Weakness & Basis for Qualified Compliance Opinion",
+          "program": "U.S. Dept. of Education Federal Pell Grant Program (ALN 84.063)",
+          "known_questioned_costs_usd": 0,
+          "summary": "18 of 40 sampled Pell Grant disbursements ($47,002 of $122,977 tested) plus 1,729 additional student disbursements (1,747 total) were reported past the 15-day COD deadline because officials misapplied expired 2024-25 FAFSA reporting flexibility (Electronic Announcement GENERAL-24-94) to 2025-26."
+        }
+      ],
+      "management_response_summary": "Management concurred with both findings, instituting interim manual review of nightly PeopleSoft communications effective June 6, 2026, weekly Direct Loan notification and Pell COD reconciliation audits, monthly PeopleSoft PSJob configuration audits, and formal compliance review of expiring federal guidance.",
+      "framing_and_caveats": "No fraud, student overpayments, or questioned costs are alleged ($0 questioned costs); GAAP financial statements received an Unmodified opinion. Both findings are systemic Title IV compliance/notification/reporting breakdowns that resulted in a formal Qualified Compliance Opinion on $130.33M in federal student aid.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 414 cases and 510 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web and news searches for 'Chapman University' + 'qualified opinion' / '2026-001' / '2026-002' / 'Direct Loan' / 'Pell Grant' / 'federal financial aid audit' returned only ProPublica's automated FAC index page \u2014 ZERO news articles or investigative reporting."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2026-05-GSAFAC-0000432019",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv"
+      ]
+    },
+    {
+      "id": "wave27-fac-05",
+      "rank": 5,
+      "track": "fac_single_audit",
+      "category": "county_fiscal_compliance",
+      "title": "County of Shasta (Redding \u2014 FY2025 Single Audit): Modified Compliance Opinion on $12.77M ARPA CSLFRF Over Unreconciled Treasury Reports, Repeat Vendor Debarment Failure, $925.8K Landfill Restatement, and $309.9K Premature Opioid Settlement Revenue",
+      "agency": "County of Shasta (Auditor-Controller, Public Works & Opioid Settlement / ARPA Administration)",
+      "region": "Northern California",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Auditor Report March 16, 2026; FAC Accepted March 31, 2026 \u2014 latest Single Audit on file as of Dec 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "headline_metric": "Four FY2025 audit findings (3 Material Weaknesses, 1 Significant Deficiency) across $110,852,730 in federal awards: (1) Modified (Qualified) Compliance Opinion on $12,772,561 COVID-19 ARPA CSLFRF (ALN 21.027, Award SLFRP2123) after CliftonLarsonAllen could NOT reconcile cumulative SEFA expenditures to Treasury quarterly obligation and expenditure reports \u2014 SEFA totals materially exceeded Treasury reports, leaving FY2025 report accuracy unconfirmable (MW 2025-003); (2) repeat Material Weakness on Suspension & Debarment after failing to verify 4 of 7 sampled CSLFRF vendors (repeat of 2024-001, MW 2025-004); (3) $925,786 prior-period restatement for miscalculated landfill closure/postclosure care liabilities (MW 2025-001); and (4) $309,887 in Opioid Settlement abatement funds improperly recognized as revenue without incurring eligible abatement expenditures (SD 2025-002).",
+      "amount_low_usd": 1235673,
+      "amount_high_usd": 12772561,
+      "amount_basis": "$1,235,673 is the exact combined financial statement misstatement corrected under audit ($925,786 prior-period landfill liability adjustment in Finding 2025-001 + $309,887 overstated Opioid Settlement abatement revenue/fund balance in Finding 2025-002). $12,772,561 is the exact FY2025 ARPA CSLFRF (ALN 21.027) federal expenditure total subject to the Modified Compliance Opinion (Finding 2025-003). Known questioned costs were reported as 'None noted'.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000412243",
+        "auditee_name": "County of Shasta",
+        "auditee_ein": "94-6000535",
+        "auditee_uei": "FHYANRX8HJJ3",
+        "auditee_city": "Redding",
+        "auditee_state": "CA",
+        "entity_type": "local",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "auditor_firm": "CliftonLarsonAllen LLP",
+        "auditor_report_date": "2026-03-16",
+        "fac_accepted_date": "2026-03-31",
+        "total_federal_expended_usd": 110852730,
+        "gaap_opinion": "Unmodified",
+        "federal_compliance_opinion": "Modified (Qualified) for COVID-19 ARPA CSLFRF (ALN 21.027); Unmodified for LATCF (21.032), TANF (93.558), and Medicaid (93.778)",
+        "state_compliance_opinion": "Not applicable",
+        "going_concern": false,
+        "low_risk_auditee": false,
+        "subsequent_year_check": "Checked GSA FAC full general.csv through Dec 27, 2026: FY2025 (2025-06-GSAFAC-0000412243, accepted 2026-03-31) is the latest Single Audit on file; no FY2026 Single Audit yet. Suspension & Debarment Material Weakness (2025-004) persisted unresolved from FY2024 (2024-001).",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-001",
+          "scope": "Financial Statement \u2014 Material Weakness",
+          "program": "Landfill Closure and Postclosure Care Liability",
+          "known_questioned_costs_usd": 0,
+          "summary": "County misapplied inflation factors based on state approval date rather than cost calculation date, requiring a $925,786 prior-period adjustment."
+        },
+        {
+          "finding_id": "2025-002",
+          "scope": "Financial Statement \u2014 Significant Deficiency",
+          "program": "Opioid Settlement Abatement Revenue Recognition",
+          "known_questioned_costs_usd": 0,
+          "summary": "County improperly recognized $309,887 in restricted Opioid Settlement abatement funds as revenue without incurring eligible abatement expenditures, overstating revenue/fund balance and understating unearned revenue by $309,887."
+        },
+        {
+          "finding_id": "2025-003",
+          "scope": "Federal Award \u2014 Material Weakness, Material Noncompliance & Basis for Modified Compliance Opinion",
+          "program": "U.S. Treasury COVID-19 ARPA CSLFRF (ALN 21.027, Award SLFRP2123 \u2014 $12,772,561 FY2025 expenditures)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Auditors could not reconcile cumulative CSLFRF expenditures reported on the SEFA through June 30, 2025 to the County's quarterly Treasury obligation and expenditure reports (SEFA materially exceeded Treasury reports), leaving accuracy and completeness unconfirmable."
+        },
+        {
+          "finding_id": "2025-004",
+          "scope": "Federal Award \u2014 Material Weakness (Repeat of 2024-001)",
+          "program": "U.S. Treasury COVID-19 ARPA CSLFRF (ALN 21.027, Award SLFRP2123)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Failed to perform SAM.gov Suspension and Debarment checks on 4 of 7 sampled CSLFRF vendors whose pre-2024 contracts transitioned to federal funding, despite new 2025 controls for new vendors."
+        }
+      ],
+      "management_response_summary": "Management concurred with all 4 findings, pledging independent two-part engineering/accounting verification of landfill liabilities, enhanced review of opioid abatement eligibility, timely SEFA-to-Treasury reconciliations, and an IT/Auditor-Controller sweep of all active pre-Feb 2025 vendors for federal debarment.",
+      "framing_and_caveats": "No fraud is alleged and federal known questioned costs were 'None noted'; management noted the 4 unchecked vendors were not actually suspended or debarred upon retroactive check. Separate Shasta County Board of Supervisors press covered election administration and general budget debates \u2014 ZERO press covered the FY2025 Single Audit's Modified ARPA opinion or $309,887 Opioid Settlement revenue error.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 414 cases and 510 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web and news searches for 'Shasta County' / 'County of Shasta' + 'qualified' / 'modified' / 'CSLFRF' / 'opioid settlement' / '309,887' / 'single audit' returned ZERO news articles covering these FY2025 Single Audit findings."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000412243",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv"
+      ]
+    },
+    {
+      "id": "wave27-fac-06",
+      "rank": 6,
+      "track": "fac_single_audit",
+      "category": "school_district_procurement_noncompliance",
+      "title": "Anderson Valley Unified School District (Boonville, Mendocino County \u2014 FY2025 Single Audit): $1.16M Unauthorized Construction Change Orders (48.49% Over Contract Cap) Plus $138,781 in Federal Child Nutrition Questioned Costs (100% No-Quote Procurement Failure)",
+      "agency": "Anderson Valley Unified School District (Facilities Modernization & Child Nutrition Services)",
+      "region": "North Coast",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Auditor Report December 3, 2025; FAC Accepted December 17, 2025 \u2014 latest Single Audit on file as of Dec 2026)",
+      "taxonomy_id": "procurement_violations",
+      "severity": "high",
+      "headline_metric": "Material Noncompliance to Financial Statements plus $138,781 in known federal questioned costs across $1,511,207 in FY2025 federal awards: (1) Finding 2025-001 (Material Noncompliance, Code 60000) \u2014 District approved $1,162,860 in construction change orders on the Anderson Valley Jr/Sr High School modernization (a 48.49% increase over original contract price) without re-bidding or required board resolution, violating California Public Contract Code \u00a7 20118.4's 10% cap; (2) Finding 2025-002 (Significant Deficiency & Known Questioned Costs) \u2014 ~$138,594 in USDA Child Nutrition Cluster (ALN 10.553/10.555, $327,853 total program) contracts awarded to 2 of 2 (100%) tested vendors with ZERO evidence of competitive price quotes under 2 CFR \u00a7 200.320; and (3) Finding 2025-003 \u2014 ~$187 in unsupported Child Nutrition meal reimbursement discrepancies between POS records and manual Excel spreadsheets in 2 of 2 tested months.",
+      "amount_low_usd": 138781,
+      "amount_high_usd": 1301641,
+      "amount_basis": "$138,781 is the exact FY2025 known federal questioned costs total reported by Nigro & Nigro, PC ($138,594 in Finding 2025-002 no-quote Child Nutrition contracts + $187 in Finding 2025-003 unsupported meal claims). $1,301,641 combines the $1,162,860 unauthorized Public Contract Code \u00a7 20118.4 construction change orders (Finding 2025-001) with the $138,781 federal questioned costs.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000391581",
+        "auditee_name": "ANDERSON VALLEY UNIFIED SCHOOL DISTRICT",
+        "auditee_ein": "94-6003771",
+        "auditee_uei": "JG2BNCVTWPJ8",
+        "auditee_city": "Boonville",
+        "auditee_state": "CA",
+        "entity_type": "local",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "auditor_firm": "Nigro & Nigro, PC",
+        "auditor_report_date": "2025-12-03",
+        "fac_accepted_date": "2025-12-17",
+        "total_federal_expended_usd": 1511207,
+        "gaap_opinion": "Unmodified (with Material Noncompliance to Financial Statements flagged in Summary of Auditors' Results)",
+        "federal_compliance_opinion": "Unmodified (Child Nutrition Cluster, ALN 10.553/10.555 \u2014 $327,853)",
+        "state_compliance_opinion": "Unmodified",
+        "going_concern": false,
+        "low_risk_auditee": true,
+        "subsequent_year_check": "Checked GSA FAC full general.csv through Dec 27, 2026: FY2025 (2025-06-GSAFAC-0000391581, accepted 2025-12-17) is the latest Single Audit on file; no FY2026 Single Audit yet (due March 31, 2027).",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-001",
+          "scope": "Financial Statement \u2014 Material Noncompliance (Code 60000)",
+          "program": "Public Contract Code \u00a7 20118.4 \u2014 Anderson Valley Jr/Sr High School Modernization Change Orders",
+          "known_questioned_costs_usd": 0,
+          "summary": "Governing board approved a combination of contract revisions totaling $1,162,860 \u2014 a 48.49% increase over the original contract price \u2014 without securing competitive bids or passing a required board resolution for exceeding California Public Contract Code \u00a7 20118.4's 10% cap (1 of 2 tested vendors)."
+        },
+        {
+          "finding_id": "2025-002",
+          "scope": "Federal Award \u2014 Significant Deficiency & Known Questioned Costs (Code 50000)",
+          "program": "USDA Child Nutrition Cluster (ALN 10.553, 10.555; CDE pass-through 13526/13523/13391/15655 \u2014 $327,853 total)",
+          "known_questioned_costs_usd": 138594,
+          "summary": "District awarded roughly $138,594 in federal Child Nutrition small-purchase contracts to 2 of 2 (100%) tested vendors without providing evidence that competitive price quotations were obtained prior to selection (2 CFR \u00a7 200.320)."
+        },
+        {
+          "finding_id": "2025-003",
+          "scope": "Federal Award \u2014 Significant Deficiency & Known Questioned Costs (Code 50000)",
+          "program": "USDA Child Nutrition Cluster (ALN 10.553, 10.555)",
+          "known_questioned_costs_usd": 187,
+          "summary": "In 2 of 2 tested months, District submitted monthly meal reimbursement claims based on manual Excel spreadsheets that did not agree to POS meal-service reports and could not support the differences (~$187 questioned costs)."
+        }
+      ],
+      "management_response_summary": "Management concurred with all 3 findings, stating it will verify the 10% change-order cap prior to board approval, corrected its federal quote-procurement procedures for FY2025-26, and directed the cafeteria manager to reconcile monthly meal claims directly to POS totals. Auditor's management letter also flagged 10 unapproved cash disbursements and 3 cash receipt deposits delayed more than two weeks.",
+      "framing_and_caveats": "No fraud or misappropriation is alleged. The $1,162,860 change-order finding (2025-001) is a state Public Contract Code \u00a7 20118.4 procurement/bidding noncompliance finding (flagged as Material Noncompliance to Financial Statements), distinct from the $138,781 in federal USDA Child Nutrition questioned costs (2025-002 & 2025-003). Both GAAP and Federal/State compliance opinions remained Unmodified.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 414 cases and 510 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web and news searches for 'Anderson Valley Unified' + '1,162,860' / '138,594' / 'change orders' / '2025-001' / 'Anderson Valley Advertiser' / 'Mendocino Voice' returned only Open ACFR's automated FAC metadata index \u2014 ZERO local or investigative news articles."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000391581",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv"
+      ]
+    }
+  ]
+}

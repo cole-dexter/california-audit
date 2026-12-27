@@ -2,14 +2,14 @@
   "name": "California Public Spending Audit (2000–2026)",
   "canonical_url": "https://california.co-dex.io/",
   "repository_url": "https://github.com/cole-dexter/california-audit",
-  "as_of_date": "December 26, 2026",
+  "as_of_date": "December 27, 2026",
   "coverage_span": "2000–2026 (26-Year Audit)",
   "license": "CC-BY-4.0 (data) / MIT (code)",
   "non_additive_warning": "DO NOT sum dollar figures across categories, eras, regions, or cases into a single headline total. Specifically: (1) EDD prison-inmate claims ($400M–$810M) are a subset of EDD pandemic UI fraud ($20.0B–$32.6B); (2) Private-insurer fraud schemes (e.g., $1.6B EKRA portion of the Oct 2026 LA healthcare takedown; private/employer-insured workers' comp lien rings) are explicitly separated from California public-program totals; (3) High-Speed Rail ($126.1B–$231.3B), Delta Conveyance ($20.1B), and pre-AB 182 school CAB repayment schedules ($1.405B) are multi-decade capital/debt figures rather than single-year stolen funds; (4) Regional & local audits (LAHSA, SF HSH, CalOptima, Sacramento/San Diego homelessness) include state/federal pass-through grants counted in statewide portfolios; (5) Improper payment rates (CMS PERM, CalFresh PER) and unverified outcomes are not equivalent to proven criminal theft; and (6) Historical 2000–2017 cases are reported in nominal dollars of their respective eras alongside 2018–2026 audits.",
   "stats": {
-    "total_cases": 414,
+    "total_cases": 426,
     "regions": 8,
-    "timeline_events": 349,
+    "timeline_events": 357,
     "corruption_cases": 135,
     "statement_checks": 78,
     "fiscal_years_tracked": 27,
@@ -23,7 +23,7 @@
     "network_edges": 68,
     "high_risk_areas": 8,
     "reforms": 11,
-    "forensic_discoveries": 134,
+    "forensic_discoveries": 138,
     "cab_districts_analyzed": 8,
     "healthcare_fraud_waves": 5,
     "nonprofit_990_orgs": 16,
@@ -31,7 +31,7 @@
     "overtime_outliers": 14,
     "behested_overlaps": 14,
     "multi_domain_actors": 16,
-    "unique_sources": 1723
+    "unique_sources": 1740
   },
   "headline_metrics": [
     {
@@ -146,7 +146,7 @@
     },
     {
       "url": "https://california.co-dex.io/forensics",
-      "description": "Original Forensic Discoveries Lab — 134 Discoveries & 78 Statement Cross-Checks Across 24 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks, Wave 15 Six-Track Audit, Wave 16 Original Breakthroughs, Wave 17 Deep Breakthroughs, Wave 18 Breakthroughs, Wave 19 Breakthroughs, Wave 20 Breakthroughs, Wave 21 Breakthroughs, Wave 22 Breakthroughs, Wave 23 Breakthroughs, Wave 24 Breakthroughs, Wave 25 Breakthroughs & Wave 26 Breakthroughs)"
+      "description": "Original Forensic Discoveries Lab — 138 Discoveries & 78 Statement Cross-Checks Across 25 Reproducible Python Scripts (IRS 990s, IT Overruns, Overtime, Form 803, 26-Yr Trends, Hidden Blind Spots, Wave 8–13 Breakthroughs, Wave 14 Statement Cross-Checks, Wave 15 Six-Track Audit, Wave 16 Original Breakthroughs, Wave 17 Deep Breakthroughs, Wave 18 Breakthroughs, Wave 19 Breakthroughs, Wave 20 Breakthroughs, Wave 21 Breakthroughs, Wave 22 Breakthroughs, Wave 23 Breakthroughs, Wave 24 Breakthroughs, Wave 25 Breakthroughs, Wave 26 Breakthroughs & Wave 27 Breakthroughs)"
     },
     {
       "url": "https://california.co-dex.io/money",
@@ -154,19 +154,19 @@
     },
     {
       "url": "https://california.co-dex.io/cases",
-      "description": "Cases & Ledger — 414 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
+      "description": "Cases & Ledger — 426 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"
     },
     {
       "url": "https://california.co-dex.io/regions",
-      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 349-Milestone Chronology (1999–2026)"
+      "description": "Regions & Timeline — 8-Region Interactive California Audit Map & 357-Milestone Chronology (1999–2026)"
     },
     {
       "url": "https://california.co-dex.io/politics",
-      "description": "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 510 Entities"
+      "description": "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 534 Entities"
     },
     {
       "url": "https://california.co-dex.io/oversight",
-      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,723 Verified Primary Source URLs"
+      "description": "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,740 Verified Primary Source URLs"
     }
   ],
   "cases_index": [
@@ -5551,6 +5551,162 @@
       "amount_high_usd": 8005836,
       "is_subset": false,
       "url": "https://california.co-dex.io/cases?case=w26-fac-tule-river-indian-health-and-enterprise-rancheria-fy25-4yr-repeats-2022-2026"
+    },
+    {
+      "id": "w27-cms-partb-nerve-block-home-snf-chiro-podiatry-outliers-2023-2024",
+      "title": "CMS Part B CY2024 Untapped Outliers: Evelyn Li (#1 CA 64450), Sharobiem/Cooksey ($3.75M Home/SNF), Ries/Yudkin (98942 Chiro) & Rhee (95165 Podiatry)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "CMS Medicare Part B (CY2023–CY2024) — Nerve Blocks, Home/SNF, Chiropractic & Podiatry",
+      "amount_display": "$7.67M CY24 Part B (4 Outliers; Uncharged)",
+      "amount_low_usd": 451057,
+      "amount_high_usd": 7673183,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w27-cms-partb-nerve-block-home-snf-chiro-podiatry-outliers-2023-2024"
+    },
+    {
+      "id": "w27-cms-partd-dental-arestin-and-dermatology-outliers-gabriel-shirazi-ezra-2023-2024",
+      "title": "CMS Part D CY2024 Untapped Outliers: Gabriel & Shirazi-Ardestani (#1 & #2 U.S. Arestin Claims; #1 & #3 U.S. Cost) & Navid Ezra ($4.11M Derm Branded-Generics)",
+      "era": "2018–2026",
+      "domain": "Healthcare & Public Benefits",
+      "taxonomy_id": "unverified_spending",
+      "agency": "CMS Medicare Part D (CY2023–CY2024) — Dentistry & Dermatology",
+      "amount_display": "$4.80M CY24 Part D (2 Outliers; Uncharged)",
+      "amount_low_usd": 684764,
+      "amount_high_usd": 4799490,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w27-cms-partd-dental-arestin-and-dermatology-outliers-gabriel-shirazi-ezra-2023-2024"
+    },
+    {
+      "id": "w27-irs-xml-sworn-diversions-wheels-for-humanity-and-the-marsh-2015-2024",
+      "title": "Untapped 2018 IRS TEOS XML Sworn Diversions: Wheels for Humanity ($137K Bookkeeper Forgery; $132K Insured) & The Marsh (~$25K Credit Card Embezzlement + Line 22 Loan)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "improper_payments",
+      "agency": "IRS TEOS Form 990 XMLs — USAID / State Dept & Local Gov Grantees",
+      "amount_display": "$137K Wheels ($5K Net) · ~$25K The Marsh",
+      "amount_low_usd": 25000,
+      "amount_high_usd": 137320,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w27-irs-xml-sworn-diversions-wheels-for-humanity-and-the-marsh-2015-2024"
+    },
+    {
+      "id": "w27-irs-xml-partx-line5-loans-semillas-and-cwag-2016-2024",
+      "title": "Untapped 2018 IRS TEOS XML Part X Line 5 Receivables: Semillas Sociedad Civil ($247K Unwritten Loan to Board CDC) & CWAG ($64K Omitted Schedule L; Later +$7.33M Recovery)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "IRS TEOS Form 990 XMLs — CA Charter & Public Legal Association Grantees",
+      "amount_display": "$247K L5 Semillas ($374K Lease) · $64K L5 CWAG (+$7.33M Recov)",
+      "amount_low_usd": 64360,
+      "amount_high_usd": 373567,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w27-irs-xml-partx-line5-loans-semillas-and-cwag-2016-2024"
+    },
+    {
+      "id": "w27-irs-xml-related-party-extraction-ncrc-and-taylion-san-diego-2016-2024",
+      "title": "Untapped 2018–2019 IRS TEOS XML Related-Party Payments: Northern California Resource Center (-$1.17M Collapse, Sworn L2 Contradiction) & Closed Taylion San Diego ($872K to LMEG)",
+      "era": "2018–2026",
+      "domain": "Fraud & Improper Payments",
+      "taxonomy_id": "unverified_spending",
+      "agency": "IRS TEOS Form 990 XMLs — DOI Grantee & Closed San Diego Charter School",
+      "amount_display": "$155K NCRC (-$1.17M NA) · $872K Taylion (Closed 2018)",
+      "amount_low_usd": 154926,
+      "amount_high_usd": 871876,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w27-irs-xml-related-party-extraction-ncrc-and-taylion-san-diego-2016-2024"
+    },
+    {
+      "id": "w27-ca-fiscal-cac-irs-auto-revoked-urbanists-alliance-alyse-marie-2020-2026",
+      "title": "CA Arts Council Disbursed $196.5K Post-Revocation ($175.5K Post-Posting) to Three IRS-Auto-Revoked Grantees: Urbanists Collective, Alliance for Youth Achievement & Alyse Marie Presents",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "improper_payments",
+      "agency": "California Arts Council (Department 8260)",
+      "amount_display": "$175.5K Post-Posting ($196.5K Post-Rev · $271K Cumul.)",
+      "amount_low_usd": 175499,
+      "amount_high_usd": 270999,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w27-ca-fiscal-cac-irs-auto-revoked-urbanists-alliance-alyse-marie-2020-2026"
+    },
+    {
+      "id": "w27-ca-fiscal-grants-local-oag-revoked-element-ed-lchaim-ias-2021-2026",
+      "title": "CA OAG-Revoked Entities Receiving State/Municipal Funds With Statutory Nuances: Element Education ($502K CDE), L'Chaim ADHC ($220K CDA Intermediary) & IAS ($156K SF/LA ELAP)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "CDE (6100), CDA / DHCS CalAIM Intermediaries, SFPUC & City of Los Angeles",
+      "amount_display": "$502K Element Ed · $220K L'Chaim · $156K IAS (Non-Additive)",
+      "amount_low_usd": 155850,
+      "amount_high_usd": 877828,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w27-ca-fiscal-grants-local-oag-revoked-element-ed-lchaim-ias-2021-2026"
+    },
+    {
+      "id": "w27-fac-county-of-san-joaquin-fy25-qualified-cslfrf-17-8m-errors-2025-2026",
+      "title": "County of San Joaquin (FY2025 Single Audit): Qualified Opinion on $29.10M ARPA CSLFRF (100% Subrecipient Fail), $9.2M SEFA Errors & $8.6M Mental Health Misstatements",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "County of San Joaquin (Auditor-Controller, Human Services & Behavioral Health)",
+      "amount_display": "$29.10M Qualified CSLFRF · $17.8M Audit Adjustments ('None' QC)",
+      "amount_low_usd": 17800000,
+      "amount_high_usd": 29104904,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w27-fac-county-of-san-joaquin-fy25-qualified-cslfrf-17-8m-errors-2025-2026"
+    },
+    {
+      "id": "w27-fac-nations-finest-fy24-consecutive-going-concern-34-3m-va-2024-2026",
+      "title": "Nation's Finest (FY2024 Single Audit, Filed 14 Mos Late Dec. 2026): Consecutive Going Concern, 335 Missing VA Bed-Night Sheets & 8 Findings ($34.34M VA Grants; FY25 990 NA Rebound)",
+      "era": "2018–2026",
+      "domain": "Homelessness & Housing",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Nation's Finest (VA SSVF, HCHV & GPD Programs — Santa Rosa / Statewide)",
+      "amount_display": "$34.34M VA Grants · $270K Cutoff / $155K GPD ($0 QC)",
+      "amount_low_usd": 269594,
+      "amount_high_usd": 34337876,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w27-fac-nations-finest-fy24-consecutive-going-concern-34-3m-va-2024-2026"
+    },
+    {
+      "id": "w27-fac-city-of-tulare-fy25-3yr-modified-cslfrf-12-4m-escrow-2023-2026",
+      "title": "City of Tulare (FY2025 Single Audit): 3rd Consecutive Year of Modified Opinion on $8.31M ARPA CSLFRF, $12.37M Escrow Cash Misclassification & $325K Bank Discrepancy",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "City of Tulare (Finance Department & ARPA Administration)",
+      "amount_display": "$8.31M 3-Yr Modified CSLFRF · $12.37M Escrow Reclass ('None' QC)",
+      "amount_low_usd": 8314510,
+      "amount_high_usd": 17105000,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w27-fac-city-of-tulare-fy25-3yr-modified-cslfrf-12-4m-escrow-2023-2026"
+    },
+    {
+      "id": "w27-fac-chapman-university-fy26-qualified-130-3m-title-iv-2025-2026",
+      "title": "Chapman University (FY2026 Single Audit): KPMG Qualified Compliance Opinion on $130.33M Title IV Aid After 7-Month Direct Loan Notice Blackout & 1,747 Late Pell COD Reports",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "unverified_spending",
+      "agency": "Chapman University and Affiliates (Financial Aid — Title IV SFA Cluster)",
+      "amount_display": "$130.33M Qualified SFA Cluster ($0 QC; Compliance-Only)",
+      "amount_low_usd": 151233,
+      "amount_high_usd": 130329972,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w27-fac-chapman-university-fy26-qualified-130-3m-title-iv-2025-2026"
+    },
+    {
+      "id": "w27-fac-county-of-shasta-and-anderson-valley-usd-fy25-single-audits-2025-2026",
+      "title": "FY2025 Single Audits: County of Shasta (Modified $12.77M CSLFRF, $926K Landfill, $310K Opioid) & Anderson Valley USD ($1.16M PCC § 20118.4 Noncompliance + $138.8K Federal QC)",
+      "era": "2018–2026",
+      "domain": "IT & Procurement",
+      "taxonomy_id": "improper_payments",
+      "agency": "County of Shasta & Anderson Valley Unified School District",
+      "amount_display": "Shasta $12.77M CSLFRF ('None' QC) · Anderson Valley $1.16M State / $138.8K Fed QC",
+      "amount_low_usd": 138781,
+      "amount_high_usd": 12772561,
+      "is_subset": false,
+      "url": "https://california.co-dex.io/cases?case=w27-fac-county-of-shasta-and-anderson-valley-usd-fy25-single-audits-2025-2026"
     }
   ],
   "corruption_cases_index": [
