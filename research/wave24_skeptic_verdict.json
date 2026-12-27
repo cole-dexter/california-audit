@@ -1,0 +1,478 @@
+{
+  "metadata": {
+    "wave": 24,
+    "auditor": "breakthrough-skeptic-24",
+    "generated_utc": "2026-12-27T00:09:50Z",
+    "total_candidates_audited": 24,
+    "summary_counts": {
+      "CONFIRMED_UNREPORTED_BREAKTHROUGH": 7,
+      "CONFIRMED_WITH_CAVEAT": 17,
+      "REJECT": 0
+    },
+    "zero_overlap_audit": {
+      "dataset_audited": "src/data/audit-dataset.json (378 cases, 439 entities)",
+      "ein_overlaps_with_dataset": 0,
+      "npi_overlaps_with_dataset": 0,
+      "uei_overlaps_with_dataset": 0,
+      "cross_file_wave24_overlaps": 0,
+      "entity_directory_reuse_guidance": {
+        "inglewood_usd": "REUSE existing composite entity 'ent-ca-emergency-loan-districts' (California AB 1200 Emergency-Loan School Districts: Oakland, Vallejo, Inglewood & Plumas USD), or link a dedicated entity to it. The existing case 'ca-k12-state-emergency-bailout-receiverships' only covers macro AB 1200 bailout history (1990-2026) and does NOT cover Inglewood USD's FY2025 Single Audit findings ($874,404 federal QC, $496,991 CDE ELOP penalties, $26.56M classroom teacher salary shortfall), so this is a distinct new case.",
+        "county_of_orange": "NOT in entity_directory (dataset only has CalOptima, OCPA, OCTA, Andrew Do, etc. \u2014 create new 'ent-w24-county-of-orange').",
+        "city_of_redondo_beach": "NOT in entity_directory (create new 'ent-w24-city-of-redondo-beach').",
+        "bill_wilson_center": "NOT in entity_directory (create new 'ent-w24-bill-wilson-center').",
+        "mission_edge_san_diego": "NOT in entity_directory (create new 'ent-w24-mission-edge-sd').",
+        "lincoln_street_housing": "NOT in entity_directory (create new 'ent-w24-lincoln-street-housing')."
+      }
+    }
+  },
+  "verdicts_by_track": {
+    "wave24_cms_psych_pt_hits": [
+      {
+        "id": "w24-cms-01",
+        "entity_name": "Max Garlick, PhD",
+        "npi": "1790834661",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": {
+          "cms_part_b_cy2024_usd": 425128.32,
+          "cms_part_b_cy2023_usd": 243858.52,
+          "cy2024_benes": 151,
+          "cy2024_services": 3200,
+          "key_code_verified": "90837: 2,997 services ($403,628.60) >= 2,647.4 hrs at 53-min CPT floor",
+          "nppes_sole_prop": "NO",
+          "cms_revalidation": "1 group reassignment: Twin Lakes Psychology, PC (reass=1)",
+          "oig_leie_excluded": false,
+          "doj_fca_or_press_found": false
+        },
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical time-unit billing outlier (zero OIG LEIE exclusions, zero DOJ/FCA actions).",
+          "Explicitly disclose NPPES SoleProp=NO and single-practitioner group reassignment to Twin Lakes Psychology, PC (reass=1), noting clinical psychologists may supervise unlicensed trainees/assistants under state law even though Medicare Part B restricts incident-to billing for unlicensed trainees under psychologist NPIs."
+        ]
+      },
+      {
+        "id": "w24-cms-02",
+        "entity_name": "Inga Simonian, PhD",
+        "npi": "1215271317",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": {
+          "cms_part_b_cy2024_usd": 385562.4,
+          "cms_part_b_cy2023_usd": 362191.44,
+          "cy2024_benes": 51,
+          "cy2024_services": 5638,
+          "key_code_verified": "90837: 2,809 services on 49 benes (57.3/bene, >=2,481.3 hrs at 53-min floor); 90785: 2,810 services (~100% attach rate)",
+          "nppes_sole_prop": "NO",
+          "cms_revalidation": "1 group reassignment: Inga Simonian Phd Psychology Group Inc (reass=1)",
+          "oig_leie_excluded": false,
+          "doj_fca_or_press_found": false
+        },
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical billing outlier (zero OIG LEIE exclusions, zero DOJ/FCA actions).",
+          "CRITICAL GROUP-PRACTICE DISCLOSURE: Independently verified via ccpsychology.com and Psychology Today that Dr. Simonian owns multi-office Conscious Connections Psychology Group (Sherman Oaks/Pasadena/Burbank) and publicly supervises psychological associates and AMFTs. Disclose this supervisory group context alongside Medicare Part B's strict rules on billing under an individual psychologist's NPI."
+        ]
+      },
+      {
+        "id": "w24-cms-03",
+        "entity_name": "Atef Rafla, M.D.",
+        "npi": "1497796858",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": {
+          "cms_part_b_cy2024_usd": 1781355.73,
+          "cms_part_b_cy2023_usd": 226008.09,
+          "yoy_surge_pct": 688.2,
+          "cy2024_benes": 147,
+          "cy2024_services": 57035,
+          "key_code_verified": "42,672 timed 15-min therapy units (97112=12,941, 97140=9,891, 97110=9,201, 97124=6,450, 97530=4,189) + 4,060 CPT 99215 Level-5 visits ($625,825.66, 32.0/bene)",
+          "nppes_sole_prop": "YES",
+          "cms_revalidation": "3 group reassignments: West Coast Anesthesia Inc (reass=20), Unified Physician Associates (2), United Anesthesiology (1); also affiliated with Orangeview Healthcare",
+          "oig_leie_excluded": false,
+          "doj_fca_or_press_found": false
+        },
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical cross-specialty billing surge (zero OIG LEIE exclusions, zero DOJ/FCA actions).",
+          "CRITICAL INCIDENT-TO DISCLOSURE: Affiliated with West Coast Anesthesia Inc (reass=20) and Orangeview Healthcare; under Medicare Part B 'incident-to' rules, a physician may legitimately bill therapy furnished by supervised clinical staff under the physician's NPI when direct-supervision and plan-of-care rules are met.",
+          "CRITICAL 8-MINUTE RULE MATH (missing from hunter JSON): State BOTH the 15-min nominal hours (10,668.0 hrs) AND the Medicare 8-minute rule floor (42,672 * 8/60 = 5,689.6 hrs) for the 42,672 timed therapy units."
+        ]
+      },
+      {
+        "id": "w24-cms-04",
+        "entity_name": "Arman Tobakyan, MSOT, OTR/L",
+        "npi": "1023381654",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": {
+          "cms_part_b_cy2024_usd": 477821.22,
+          "cms_part_b_cy2023_usd": 437928.48,
+          "cy2024_benes": 305,
+          "cy2024_services": 23812,
+          "key_code_verified": "23,446 timed 15-min therapy units (97110=11,223, 97140=6,919, 97112=1,993, 97530=1,850, 97535=1,461)",
+          "nppes_sole_prop": "YES",
+          "cms_revalidation": "0 group reassignments (solo OTPP)",
+          "oig_leie_excluded": false,
+          "doj_fca_or_press_found": false
+        },
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical time-unit billing outlier (zero OIG LEIE exclusions, zero DOJ/FCA actions).",
+          "CRITICAL 8-MINUTE RULE MATH (missing from hunter JSON): Under Medicare's 8-minute rule (CMS Pub 100-04 Ch. 5 \u00a720.2), 1 timed 15-min unit requires >=8 minutes, so 23,446 units represent 3,126.1\u20135,861.5 clinical hours (12.5\u201323.4 hrs/weekday across 250 workdays, or 8.56\u201316.1 hrs/day across all 365 days). MUST state both the 8-min Medicare floor (3,126.1 hrs) and 15-min nominal total (5,861.5 hrs).",
+          "Explicitly note that an Occupational Therapist in Private Practice (OTPP) may legitimately supervise licensed OTAs (with CO modifier) under Medicare rules."
+        ]
+      },
+      {
+        "id": "w24-cms-05",
+        "entity_name": "Aleksandr Foygelman, D.P.M.",
+        "npi": "1265574669",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": {
+          "cms_part_b_cy2024_usd": 868872.71,
+          "cms_part_b_cy2023_usd": 566791.66,
+          "yoy_surge_pct": 53.3,
+          "cy2024_benes": 1360,
+          "cy2024_services": 13881,
+          "key_code_verified": "11721: 5,615 services ($235,801.99, #1 in CA); 11056: 2,352; 11057: 1,615; 11305: 1,166 on 164 benes (7.1/bene)",
+          "nppes_sole_prop": "NO",
+          "cms_revalidation": "1 group reassignment: Foygelman Podiatric Corporation (reass=1)",
+          "oig_leie_excluded": false,
+          "doj_fca_or_press_found": false
+        },
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical routine-foot-care volume outlier (zero OIG LEIE exclusions, zero DOJ/FCA actions).",
+          "Disclose NPPES SoleProp=NO, single-practitioner group reassignment to Foygelman Podiatric Corporation (reass=1), and that Medicare covers routine foot care (11721/11056/11057) when qualifying systemic conditions (e.g., diabetes/PVD class findings) are documented."
+        ]
+      },
+      {
+        "id": "w24-cms-06",
+        "entity_name": "Rizwan Bhatti, M.D.",
+        "npi": "1588724108",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": {
+          "cms_part_b_cy2024_usd": 3229126.13,
+          "cms_part_b_cy2023_usd": 2931378.31,
+          "cy2024_benes": 1393,
+          "cy2024_services": 39522,
+          "cy2024_drug_paid_usd": 1766093.43,
+          "cy2024_medical_paid_usd": 1463032.7,
+          "key_code_verified": "92134 OCT: 4,842 on 669 benes (7.24/bene); 92250 fundus: 1,840; 67028 intravitreal injections: 4,505",
+          "nppes_sole_prop": "NO",
+          "cms_revalidation": "1 group reassignment: Retina Macula Consultants Of California, Inc. (reass=1)",
+          "oig_leie_excluded": false,
+          "doj_fca_or_press_found": false
+        },
+        "mandatory_caveats": [
+          "Frame strictly as an uncharged statistical diagnostic-intensity outlier (zero OIG LEIE exclusions, zero DOJ/FCA actions).",
+          "CRITICAL CLINICAL WORKFLOW DISCLOSURE: Vitreoretinal specialists managing wet AMD/DME with frequent anti-VEGF injections (J0178/J2777, CPT 67028) routinely utilize ophthalmic technicians to perform OCT scans (92134) prior to injections; $1.77M of the $3.23M total is pass-through Part B anti-VEGF drug reimbursement."
+        ]
+      }
+    ],
+    "wave24_irs_xml_hits": [
+      {
+        "id": "w24-irs-01",
+        "org_name": "Sequoia Foundation",
+        "ein": "33-0100208",
+        "tax_yr": 2025,
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "raw_xml_verification": {
+          "xml_file": "202603289349301465_public.xml",
+          "part_x_line_5_boy": 549365,
+          "part_x_line_5_eoy": 571796,
+          "part_x_line_22_eoy": 0,
+          "total_assets_eoy": 1163855,
+          "net_assets_eoy": 528085,
+          "gov_grants_amt": 1403447,
+          "total_rev_amt": 1439272,
+          "sched_l_checkbox_note": "LoanToOrganizationInd='X' is inverted relative to Part X Line 5 asset receivable ($571,796 EOY) which reconciles exactly to Total Assets ($1,163,855). BoardOrCommitteeApprovalInd=false, WrittenAgreementInd=false.",
+          "live_eo_bmf_status": "Active 501(c)(3) in Dec. 2026 CA EO BMF"
+        },
+        "mandatory_caveats": [
+          "Note that Schedule L Part II checked LoanToOrganizationInd='X', but the audited balance-sheet reconciliation (Part X Line 5 = $571,796 EOY / $549,365 BOY; Part X Line 22 = $0) proves the balance is an asset receivable owed by CEO John Petterson to the foundation; no criminal fraud is alleged."
+        ]
+      },
+      {
+        "id": "w24-irs-02",
+        "org_name": "The California Medical Innovations Institute Inc",
+        "ein": "46-2953382",
+        "tax_yr": 2025,
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "raw_xml_verification": {
+          "xml_file": "202603209349310785_public.xml",
+          "part_x_line_5_eoy": 0,
+          "part_x_line_22_eoy": 0,
+          "net_assets_eoy": -903109,
+          "gov_grants_amt": 6019725,
+          "total_rev_amt": 6504553,
+          "sched_l_part_iv_verified": "Kassab Global Biotech $279,399 (outbound rent); 3DT Holdings LLC $113,259 (inbound services); Acculab $63,948 (inbound vendor services); total $456,606",
+          "live_eo_bmf_status": "Active 501(c)(3) in Dec. 2026 CA EO BMF"
+        },
+        "mandatory_caveats": [
+          "Explicitly distinguish $279,399 in OUTBOUND facility rent paid to CEO-family entity (Kassab Global Biotech) from $177,207 in INBOUND service revenue received from CEO-owned entities (3DT Holdings LLC $113,259 + Acculab $63,948); do not present $456,606 as all outbound payments.",
+          "Note audited financial statements (FSAuditedInd=true) and 2/4 independent board; frame as related-party conflict-of-interest governance risk at an insolvent NIH grantee, not fraud."
+        ]
+      },
+      {
+        "id": "w24-irs-03",
+        "org_name": "Cabrillo Montessori Schools Inc",
+        "ein": "81-2165076",
+        "tax_yr": 2022,
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "raw_xml_verification": {
+          "xml_file": "202302829349301480_public.xml",
+          "part_x_line_5_eoy": 0,
+          "part_x_line_22_boy": 18835,
+          "part_x_line_22_eoy": 0,
+          "sched_l_part_ii_direction": "CONFIRMED LOANS TO ORG (Part X Line 22 liabilities, repaid to $0 EOY): $71,290 + $9,228 + $5,086 = $85,604 orig principal 'TO ASSIST WITH PAYROLL EXPENSES', unwritten & unapproved",
+          "sched_l_part_iv_verified": "SV Montessori (SVM) $528,219 (34.37% of $1,537,075 rev; ED Colleen Noll & CFO Michael Harding co-owners)",
+          "board_independence_anomaly": "Reports 5/5 independent voting members despite 2 voting members co-owning $528,219 contractor SVM",
+          "gov_grants_amt": 104383,
+          "live_eo_bmf_status": "Active 501(c)(3) in Dec. 2026 CA EO BMF (TAX_PERIOD 202512)"
+        },
+        "mandatory_caveats": [
+          "CRITICAL WAVE 22 BALANCE-SHEET DISTINCTION: Explicitly state that the 3 unwritten/unapproved insider loans ($85,604 original principal) are Part X Line 22 liabilities (loans TO the charity for payroll, repaid to $0 by EOY), NOT loans FROM the charity.",
+          "Explicitly note that government grants represent 6.79% ($104,383) of total revenue ($1.54M), with 93.2% coming from tuition/program fees; no fraud is alleged."
+        ]
+      },
+      {
+        "id": "w24-irs-04",
+        "org_name": "Outreach Concern Inc",
+        "ein": "33-0615542",
+        "tax_yr": 2022,
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "raw_xml_verification": {
+          "xml_file": "202322919349301722_public.xml",
+          "part_x_line_5_eoy": 0,
+          "part_x_line_22_eoy": 0,
+          "sched_l_part_iv_verified": "Capaldi & Associates $410,000 ('FOUNDER IS A BOARD MEMBER', 33.05% of $1,240,433 rev)",
+          "gov_grants_amt": 288909,
+          "live_eo_bmf_status": "Active 501(c)(3) in Dec. 2026 CA EO BMF (TAX_PERIOD 202606, $3.06M assets)"
+        },
+        "mandatory_caveats": [
+          "Frame strictly as a nonprofit governance and compensation-transparency risk (routing founder/CEO compensation through a related-party consulting LLC with $0 Part VII officer pay, no independent audit, and no board 990 review); no fraud or excess-benefit determination is alleged."
+        ]
+      },
+      {
+        "id": "w24-irs-05",
+        "org_name": "Scharp-Lacy Research Institute",
+        "ein": "20-5582067",
+        "tax_yr": 2022,
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "raw_xml_verification": {
+          "xml_file": "202320899349301342_public.xml",
+          "part_x_line_5_eoy": 0,
+          "part_x_line_22_eoy": 1495,
+          "net_assets_eoy": -1227,
+          "gov_grants_amt": 322378,
+          "total_rev_amt": 322378,
+          "sched_l_part_iv_verified": "Prodo Laboratories Inc $322,378 (100.0% of gov-grant revenue; Scientific Director is shareholder)",
+          "live_eo_bmf_status": "NOT FOUND in live Dec. 2026 IRS CA EO BMF (and not on Auto-Revocation list); 0 filings after TY2022 -> indicates wind-down/termination after TY2022"
+        },
+        "mandatory_caveats": [
+          "CRITICAL IRS BMF & AFFILIATE CONTEXT: Live Dec. 2026 IRS CA EO BMF check confirms EIN 20-5582067 is no longer listed in the CA EO BMF (not auto-revoked, 0 filings after TY2022), indicating the institute wound down/terminated after TY2022.",
+          "Public biomedical records confirm Prodo Laboratories Inc. and Scharp-Lacy Research Institute were co-founded in 2006 as paired commercial/nonprofit human-islet research entities collaborating on NIH IIDP subawards. Frame strictly as a historical (TY2022) 100% related-party pass-through governance/conflict-of-interest risk, not alleging fraud."
+        ]
+      },
+      {
+        "id": "w24-irs-06",
+        "org_name": "ThePlace4Grace",
+        "ein": "45-2852442",
+        "tax_yr": 2022,
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "raw_xml_verification": {
+          "xml_file": "202342759349301639_public.xml",
+          "part_x_line_5_boy": 12734,
+          "part_x_line_5_eoy": 38599,
+          "part_x_line_22_eoy": 0,
+          "sched_l_part_ii_verified": "LoanFromOrganizationInd='X', PersonNm='KAREN MCDANIEL' (Exec Direct), LoanPurposeTxt='Personal', WrittenAgreementInd=false, BalanceDueAmt=38599",
+          "board_independence": "0 of 7 (0%) independent voting members",
+          "gov_grants_amt": 571075,
+          "total_rev_amt": 760184,
+          "live_eo_bmf_status": "Active 501(c)(3) in Dec. 2026 CA EO BMF (TAX_PERIOD 202512; previously auto-revoked & reinstated 2019-05-15)"
+        },
+        "mandatory_caveats": [
+          "Frame strictly as a documented governance and internal-control red flag (unwritten personal loan to Executive Director under a 0%-independent board); note active 501(c)(3) status and no criminal fraud alleged."
+        ]
+      }
+    ],
+    "wave24_ca_fiscal_grants_hits": [
+      {
+        "id": "w24-sf-gubbio-project-oag-delinquent-dph-640m-capacity-surge",
+        "entity_name": "The Gubbio Project, Inc.",
+        "ein": "94-2992645",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": {
+          "sf_controller_api_verified": "Exact $6,398,121.62 across 36 SF DPH vouchers (FY25 $1,371,199.93 [15], FY26 $3,367,502.43 [15], FY27 YTD $1,659,419.26 [6])",
+          "live_eo_bmf_status": "Active 501(c)(3) (TAX_PERIOD 202406, $595,611 rev, $87,687 assets)",
+          "live_ca_oag_status": "Delinquent (Reg 064705, Dec. 2026 snapshot)"
+        },
+        "mandatory_caveats": [
+          "CRITICAL CONTRACT-EXPANSION CONTEXT: Independent news verification confirms SF DPH contracted Gubbio in FY25 for its 'Rest and Resources Expansion' wellness hub/respite shelter at St. John's the Evangelist Episcopal Church (plus Feb. 2026 Super Bowl 24-hour shelter expansion), which directly explains the jump from $0 prior DPH funding to $6.40M.",
+          "IRS 501(c)(3) status is active; CA OAG Delinquency (064705) is strictly current Dec. 2026 administrative status overlapping active disbursements (no delinquency start date inferred); no fraud alleged."
+        ]
+      },
+      {
+        "id": "w24-fiscal-grants-center-food-faith-justice-irs-revoked-cdfa-201k-post-rev-cash",
+        "entity_name": "Center for Food, Faith and Justice",
+        "ein": "83-0875104",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": {
+          "live_irs_auto_revocation": "Confirmed auto-revoked 2021-05-15 (posted 2021-08-09, unreinstated)",
+          "live_eo_bmf_status": "NOT FOUND in Dec. 2026 CA EO BMF (0 alt EINs, 0 Form 990s ever filed)",
+          "open_fiscal_and_grants": "$201,264.00 CDFA cash (July 2024\u2013July 2026) under $283,000 CDFA Urban Agriculture Track 2 grant"
+        },
+        "mandatory_caveats": [
+          "CRITICAL STATUTORY NUANCE: CDFA's 2023 Urban Agriculture Grant Program Track 2 permits eligible for-profit businesses as well as nonprofits, so IRS revocation does not by itself prove statutory ineligibility. Frame accurately as a state grant-vetting and transparency breakdown: classifying an unreinstated IRS-revoked entity with 0 Form 990s as 'RecipientType: Nonprofit' and disbursing $201,264."
+        ]
+      },
+      {
+        "id": "w24-fiscal-sf-asian-improv-arts-twice-irs-revoked-cac-sf-202k-post-rev-cash",
+        "entity_name": "Asian Improv Arts",
+        "ein": "91-2063104",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "live_verification": {
+          "live_irs_auto_revocation": "Confirmed TWICE auto-revoked: 2010-11-15 (reinstated 2010-11-15) and 2021-11-15 (posted 2022-04-30, unreinstated)",
+          "live_eo_bmf_status": "NOT FOUND in Dec. 2026 CA EO BMF (0 alt CA EINs; distinct from Chicago's Asian Improv Arts Midwest EIN 36-3363168)",
+          "sf_controller_api_verified": "Exact $62,412.50 in direct FY23-FY24 SF vouchers (FY23 $37,500 + FY24 $24,912.50); $0 direct in FY25-FY27 after SF routed grant through fiscal sponsor APICC",
+          "open_fiscal_cac": "$139,799.00 direct CAC cash (7 payments Aug 2022\u2013Mar 19, 2026); $202,211.50 combined"
+        },
+        "mandatory_caveats": [
+          "Distinguish San Francisco's Asian Improv Arts (EIN 91-2063104) from unrelated Chicago-based Asian Improv Arts Midwest (EIN 36-3363168).",
+          "Note Open FI$Cal does not expose signed CAC grant agreements or any unrecorded fiscal-sponsor waivers; frame as a state-vs-municipal nonprofit-vetting breakdown, not fraud."
+        ]
+      },
+      {
+        "id": "w24-fiscal-comite-pro-uno-oag-revoked-carb-482k-cash",
+        "entity_name": "Comit\u00e9 Pro Uno (Legal Name: Comite Pro 1)",
+        "ein": "46-4162691",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": {
+          "live_ca_oag_status": "Confirmed REVOKED (Reg CT0259511, FEIN 46-4162691, SOS 3652477, Maywood)",
+          "live_eo_bmf_status": "Active federal 501(c)(3) in Dec. 2026 CA EO BMF (STATUS=01, TAX_PERIOD=202512, ASSET_AMT=0, REVENUE_AMT=0, FILING_REQ_CD=02)",
+          "prior_ein_auto_revocation": "Confirmed predecessor EIN 20-1925019 (COMITE PRO UNO) auto-revoked 2014-05-15 (unreinstated)",
+          "open_fiscal_carb": "$481,823.31 CARB cash (5 payments Oct 2024\u2013June 2026)"
+        },
+        "mandatory_caveats": [
+          "Explicitly disclose that successor EIN 46-4162691 (Comite Pro 1) holds ACTIVE federal IRS 501(c)(3) status (unlike revoked predecessor EIN 20-1925019).",
+          "Frame CA OAG 'Revoked' status (CT0259511) strictly as current Dec. 2026 state-registry status overlapping 2024\u20132026 CARB disbursements; do NOT cite OAG issuance date (8/20/2018) as revocation start date; no fraud alleged."
+        ]
+      },
+      {
+        "id": "w24-fiscal-grants-fire-safe-santa-cruz-oag-delinquent-calfire-534k-cash",
+        "entity_name": "Fire Safe Santa Cruz County",
+        "ein": "81-4178571",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": {
+          "live_ca_oag_status": "Confirmed Delinquent (Reg CT0255524, FEIN 81-4178571, Dec. 2026 snapshot)",
+          "live_eo_bmf_status": "Active 501(c)(3) in Dec. 2026 CA EO BMF (TAX_PERIOD=202506, REVENUE_AMT=18377, ASSET_AMT=7052; ProPublica TY24 $221,087)",
+          "open_fiscal_calfire": "$534,102.92 CAL FIRE cash ($417,842.01 in CY2026) under $999,998 grant"
+        },
+        "mandatory_caveats": [
+          "Frame CA OAG Delinquency (CT0255524) strictly as current Dec. 2026 administrative status overlapping CY2026 CAL FIRE disbursements (no delinquency start date inferred); IRS 501(c)(3) status is active; no fraud alleged."
+        ]
+      },
+      {
+        "id": "w24-fiscal-grants-elfin-forest-fsc-oag-delinquent-990n-calfire-649k-grant",
+        "entity_name": "Elfin Forest Harmony Grove Fire Safe Council",
+        "ein": "92-2340663",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": {
+          "live_ca_oag_status": "Confirmed Delinquent (Reg CT0288182, FEIN 92-2340663, Dec. 2026 snapshot)",
+          "live_eo_bmf_status": "Active 501(c)(3) in Dec. 2026 CA EO BMF (RULING=202304, TAX_PERIOD=202512, REVENUE_AMT=112247, ASSET_AMT=128818, FILING_REQ_CD=01 \u2014 ALREADY transitioned from 990-N to Form 990/990-EZ!)",
+          "open_fiscal_calfire": "$227,201.61 CY2025 CAL FIRE cash under $649,208 grant"
+        },
+        "mandatory_caveats": [
+          "CRITICAL HEADLINE/FRAMING CORRECTION REQUIRED: Form 990-N eligibility is based on a 3-year AVERAGE gross receipts <= $50,000, so a newly formed April 2023 org lawfully filed Form 990-N for FY2023\u2013FY2024 prior to Feb. 2025 CAL FIRE cash. Moreover, live Dec. 2026 IRS EO BMF proves it has ALREADY transitioned to FILING_REQ_CD=01 (Form 990/990-EZ) for TAX_PERIOD=202512 ($112,247 revenue, $128,818 assets). Do NOT imply an unlawful Form 990-N filing; note that the gap between $112,247 BMF revenue and $227,201.61 CY2025 Open FI$Cal cash may reflect accrual/deferred grant revenue timing.",
+          "Frame CA OAG Delinquency (CT0288182) strictly as current Dec. 2026 administrative status; IRS 501(c)(3) status is active; no fraud alleged."
+        ]
+      }
+    ],
+    "wave24_fac_hits": [
+      {
+        "id": "w24-fac-orange-county-fy25-triple-qualified-elc-cdbg-hsgp-8-34m-sefa-errors",
+        "entity_name": "County of Orange",
+        "report_id": "2025-06-GSAFAC-0000406389",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "live_verification": {
+          "fac_urls_http_200": true,
+          "pdf_verified": "356p PDF verified verbatim: SEFA $1,049,529,566; Qualified compliance opinions on 93.323 (ELC), 14.218 (CDBG, $3,548,289 100% unreported subawards), and 97.067 (HSGP); Finding 2025-001 SEFA overstatements = $2,638,516 + $4,500,624 + $715,489 + $486,000 = $8,340,629 exact",
+          "fy26_cure_filed": false,
+          "prior_press_found": false
+        },
+        "mandatory_caveats": [
+          "GAAP financial statement opinion is Unmodified; $3.55M unreported CDBG subawards and $8.34M SEFA overstatements are federal reporting/internal-control failures, not confirmed stolen or disallowed funds."
+        ]
+      },
+      {
+        "id": "w24-fac-inglewood-usd-fy25-874k-federal-qc-497k-elop-penalty-26-56m-teacher-shortfall",
+        "entity_name": "Inglewood Unified School District",
+        "report_id": "2025-06-GSAFAC-0000401338",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": {
+          "fac_urls_http_200": true,
+          "pdf_verified": "129p PDF verified verbatim: SEFA $23,193,181; Federal QC = $844,729 (NSLP overcharge / CACFP undercharge) + $29,675 (Title I payroll) = $874,404; State ELOP penalties = $452,797 + $44,194 = $496,991 (Finding 2025-009); Classroom Teacher Salaries = 37.52% ($57,009,080 of $151,940,496) vs 55% min = $26,559,199 shortfall (Finding 2025-007)",
+          "fy26_cure_filed": false,
+          "prior_press_found": false
+        },
+        "mandatory_caveats": [
+          "ENTITY REUSE: Reuse existing 'ent-ca-emergency-loan-districts' in entity_directory (or cross-reference it); case is distinct from macro AB 1200 bailout overview 'ca-k12-state-emergency-bailout-receiverships'.",
+          "Federal compliance opinion is UNMODIFIED (Qualified compliance opinion is on State Compliance for Classroom Teacher Salaries & ELOP).",
+          "Explicitly note that the $844,729 NSLP questioned cost was an inter-program misallocation (overcharging NSLP while undercharging CACFP), not stolen cash."
+        ]
+      },
+      {
+        "id": "w24-fac-bill-wilson-center-fy25-dual-qualified-coc-voca-7-mws-1m-class-action",
+        "entity_name": "Bill Wilson Center",
+        "report_id": "2025-06-GSAFAC-0000439608",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "live_verification": {
+          "fac_urls_http_200": true,
+          "pdf_verified": "76p PDF verified verbatim: SEFA $6,565,188; Dual Qualified compliance opinions on ALN 14.267 (13/33 = 39.4% eligibility failure) & ALN 16.575 (16/46 = 34.8% failure); Known QC = $12,794 (2025-006) + $15,433 (2025-007) = $28,227; March 2026 $1,000,000 gross class-action settlement verbatim verified; loan covenant violations verified",
+          "fy26_cure_filed": false,
+          "prior_press_found": false
+        },
+        "mandatory_caveats": [
+          "GAAP opinion is Unmodified; distinguish $28,227 in direct federal Known Questioned Costs from the $1,000,000 March 2026 civil class-action settlement (subject to final court approval); no fraud alleged."
+        ]
+      },
+      {
+        "id": "w24-fac-mission-edge-sd-fy24-qualified-epa-solar-for-all-148k-qc-sefa-omission",
+        "entity_name": "Mission Edge San Diego",
+        "report_id": "2024-12-GSAFAC-0000383653",
+        "verdict": "CONFIRMED_WITH_CAVEAT",
+        "live_verification": {
+          "fac_urls_http_200": true,
+          "pdf_verified": "43p PDF verified verbatim: SEFA $892,126; Qualified compliance opinion on EPA Solar for All (ALN 66.959); $771,887 omitted from SEFA; $1,106,696 GAAP contributions decrease (~$1.11M); Questioned Costs = $121,614 (2024-005) + 'approximately $26,000' (2024-006) = $147,614 (19.1% of award)",
+          "fy26_cure_filed": false,
+          "prior_press_found": false
+        },
+        "mandatory_caveats": [
+          "Note that $26,000 of the $147,614 questioned costs is reported by the auditor as 'approximately $26,000' (Finding 2024-006 excess over approved contract rate).",
+          "GAAP opinion is Unmodified (after audit adjustments); $771,887 high bound is the full EPA Solar for All award subject to the Qualified Opinion, not confirmed disallowed dollars; no fraud alleged."
+        ]
+      },
+      {
+        "id": "w24-fac-redondo-beach-fy25-qualified-section8-vouchers-4-repeats-restatement",
+        "entity_name": "City of Redondo Beach",
+        "report_id": "2025-06-GSAFAC-0000433442",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "live_verification": {
+          "fac_urls_http_200": true,
+          "pdf_verified": "260p PDF verified verbatim: SEFA $12,355,883; Qualified compliance opinion on HUD Section 8 Housing Choice Vouchers (ALN 14.871, $10,301,572) after missing monthly VMS GL support & supervisory HQS QC inspections; $26,350 questioned payroll; multi-fund restatement; accepted Nov. 2, 2026 (7 months late)",
+          "fy26_cure_filed": false,
+          "prior_press_found": false
+        },
+        "mandatory_caveats": [
+          "GAAP opinion is Unmodified (after restatement); direct Known QC is $26,350, while $10,301,572 represents the full HUD Section 8 cluster subject to the Qualified Compliance Opinion, not confirmed disallowed dollars; no fraud alleged."
+        ]
+      },
+      {
+        "id": "w24-fac-lincoln-street-housing-fy25-going-concern-qualified-100k-qc-4-mws",
+        "entity_name": "Lincoln Street Housing, Inc.",
+        "report_id": "2025-06-GSAFAC-0000399944",
+        "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+        "live_verification": {
+          "fac_urls_http_200": true,
+          "pdf_verified": "52p PDF verified verbatim: GENUINE auditor-issued Going Concern ('Substantial Doubt about the Organization's Ability to Continue as a Going Concern', Note L citing recurring operating losses & unsubmitted HUD-52670 HAP requests Aug 2023\u2013June 2025); Qualified compliance opinion on HUD Section 811 (ALN 14.181); Known QC = $96,294 (2025-004) + $4,034 (2025-001) = $100,328; $36,000 delinquent Reserve for Replacements deposits (2025-003); SEFA $3,005,077",
+          "fy26_cure_filed": false,
+          "prior_press_found": false
+        },
+        "mandatory_caveats": [
+          "$96,294 in Finding 2025-004 is a delinquent regulatory transfer to a restricted HUD Residual Receipts account (driven by uncollected HAP vouchers since Aug. 2023), not missing/stolen cash; HUD also granted a temporary suspension for the $36,000 Reserve for Replacements deposits; no fraud alleged."
+        ]
+      }
+    ]
+  }
+}

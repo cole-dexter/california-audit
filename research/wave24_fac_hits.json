@@ -1,0 +1,598 @@
+{
+  "metadata": {
+    "wave": 24,
+    "hunter": "fac-cal-untapped-24",
+    "generated_at": "2026-12-26",
+    "mission": "Discover 6 significant, provable, previously UNREPORTED California FY2024-FY2026 Federal Audit Clearinghouse (FAC) Single Audit breakthroughs with ZERO overlap against all 378 existing cases and 439 entities in src/data/audit-dataset.json.",
+    "dedup_baseline": {
+      "audit_dataset_cases": 378,
+      "audit_dataset_entities": 439,
+      "overlap_count": 0
+    },
+    "sources_mined": [
+      "GSA Federal Audit Clearinghouse Full Public Dissemination CSVs (app.fac.gov/dissemination/public-data/gsa/full/{general,findings,findings_text}.csv) \u2014 complete scan of all California FY2024-FY2026 public non-tribal Single Audits against 378 existing cases and 439 entities",
+      "GSA Federal Audit Clearinghouse Official Single Audit PDFs (app.fac.gov/dissemination/report/pdf/<report_id>) \u2014 17 California Single Audit PDFs downloaded and audited verbatim via pypdf",
+      "Google Web & News Search \u2014 novelty and zero-prior-press-coverage verification for all 6 final discoveries"
+    ],
+    "disqualified_candidates_audit_trail": [
+      "Coolidge Court, Inc. (2025-12-GSAFAC-0000434578, FY2025, Oakland): PASSED OVER after verbatim PDF check \u2014 $206,809 figure in findings_text was total annual HUD Section 811 PRAC assistance, while actual Known Questioned Costs in Finding 2025-002 were only $6,645 (5 months of Unit 105 assistance) and compliance opinion was Unmodified.",
+      "County of Solano (2024-06-GSAFAC-0000359205 FY2024 & 2025-06-GSAFAC-0000412012 FY2025): PASSED OVER for FY2024 $3.51M QC after checking subsequent FY2025 Single Audit \u2014 8 of 9 FY2024 findings (including the questioned-cost findings) were marked 'Implemented' in FY2025; only Finding 2025-001 (Medicaid IHSS eligibility redeterminations, $0 QC, Qualified Opinion) remained open.",
+      "City of Lynwood (2025-06-GSAFAC-0000417036, FY2025): PASSED OVER after verbatim PDF check \u2014 while $223,758 in unauthorized CDBG indirect costs was identified in Finding SA 2025-002, the City replaced the CDBG funds leaving only $25,483 in HOME questioned costs and Unmodified compliance opinions.",
+      "Santa Clara University (2025-06-GSAFAC-0000410997, FY2025): PASSED OVER after verbatim PDF check \u2014 $83,686 figure in Finding 2025-003 was total student aid package, while actual Known Questioned Costs were only $2,264 for a single isolated student overaward.",
+      "County of Imperial (2025-06-GSAFAC-0000434975, FY2025): PASSED OVER after verbatim PDF check \u2014 compliance opinions were Unmodified with $0 questioned costs; keyword hits were boilerplate audit-standard language rather than an Adverse opinion or fraud allegation.",
+      "Atlantic City Housing Authority (NJ), Housing Authority of the City of Durham (NC), University of the Incarnate Word (TX), CommonSpirit Health (IL), Housing Authority of Little Rock (AR): EXCLUDED \u2014 out-of-state entities with erroneous CA state tags in FAC metadata."
+    ]
+  },
+  "discoveries": [
+    {
+      "id": "w24-fac-orange-county-fy25-triple-qualified-elc-cdbg-hsgp-8-34m-sefa-errors",
+      "rank": 1,
+      "track": "GSA FAC Single Audit \u2014 County Triple Qualified Compliance Opinions & $8.34M SEFA Overstatements",
+      "category": "County Federal Grant Oversight Breakdown (Triple Qualified Opinions, 100% FFATA Failure & $8.34M SEFA Overstatements)",
+      "title": "County of Orange (FY2025 Single Audit, $1.05B Federal Portfolio): Triple Qualified Compliance Opinions Across CDC Infectious Disease (ELC), HUD CDBG (100% Unreported $3.55M Subawards), and DHS Homeland Security \u2014 Plus $8.34M in Multi-Department SEFA Overstatements",
+      "agency": "County of Orange (Orange County Health Care Agency, Orange County Community Resources, Orange County Sheriff-Coroner Department, Social Services Agency, Auditor-Controller)",
+      "region": "Orange County",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Single Audit Report March 26, 2026; FAC Accepted March 30, 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "critical",
+      "headline_metric": "Triple Qualified Compliance Opinions on $1.0495B FY2025 federal portfolio: (1) 100% FFATA transparency failure on HUD CDBG (14.218) \u2014 0 of 14 subawards totaling $3,548,289 reported to FSRS because the department was 'unaware of this compliance requirement' (2025-003, MW); (2) Repeat Material Weakness on CDC ELC (93.323) where HCA lacked Uniform Guidance equipment records for all federally funded property, preventing auditors from verifying physical inventory or safeguarding (2025-002 / 2024-013 Not Implemented); (3) 100% subrecipient risk-assessment and SAM debarment-check failure on DHS Homeland Security Grant Program (97.067) (2025-009, MW); plus $8,340,629 in SEFA overstatements across 4 departments/programs (2025-001, MW) and $24,276 projected ($1,814 known) questioned costs in Refugee Cash Assistance (2025-008).",
+      "amount_low_usd": 3548289,
+      "amount_high_usd": 8340629,
+      "amount_basis": "Low bound ($3,548,289) is the exact dollar value of 14 of 14 HUD CDBG subawards completely omitted from federal FFATA/FSRS transparency reporting (Finding 2025-003, Basis for Qualified Opinion). High bound ($8,340,629) is the sum of auditor-verified SEFA overstatements across four County departments/programs in Finding 2025-001 (MW): Sheriff-Coroner DOJ Congressionally Recommended Awards (16.753) overstated by $2,638,516 and DHS HSGP (97.067) overstated by $715,489; OCCR HOME (14.239) subrecipient pass-throughs overstated by $4,500,624; HCA ELC (93.323) overstated by $486,000. Separate Refugee Cash Assistance (93.566) questioned costs in Finding 2025-008 totaled $1,814 known and $24,276 auditor-projected.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000406389",
+        "ein": "95-6000928",
+        "uei": "Z27AVTCCKHU3",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-03-26",
+        "fac_accepted_date": "2026-03-30",
+        "auditor_firm": "Eide Bailly LLP (Laguna Hills, CA)",
+        "sefa_total_usd": 1049529566,
+        "gaap_opinion": "Unmodified",
+        "compliance_opinion": "Qualified on 3 Major Programs: HHS ELC (ALN 93.323), HUD CDBG (ALN 14.218), and DHS Homeland Security Grant Program (ALN 97.067); Unmodified on other major programs",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest filing on GSA FAC as of Dec. 26, 2026 (no FY2026 Single Audit filed; prior filings FY2016-FY2024 verified on FAC: 2024-06-GSAFAC-0000355804 accepted March 31, 2025).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-003",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Qualified Opinion)",
+          "program": "HUD Community Development Block Grant / CDBG (ALN 14.218)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "100% FFATA Subaward Reporting Failure: The County failed to report all 14 of 14 CDBG subawards totaling $3,548,289 to the Federal Funding Accountability and Transparency Act Subaward Reporting System (FSRS) as required by 2 CFR Part 170. Auditors stated the cause verbatim: 'The department was unaware of this compliance requirement.'"
+        },
+        {
+          "finding_id": "2025-002",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Qualified Opinion)",
+          "program": "HHS Epidemiology and Laboratory Capacity for Infectious Disease / ELC (ALN 93.323)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-013"
+          ],
+          "verbatim_summary": "Unresolved Repeat Equipment Record Breakdown (2024-013 Not Implemented): Orange County Health Care Agency (HCA) failed to maintain Uniform Guidance property records (2 CFR 200.313(d)(1)) for all federally funded property and equipment purchased under ELC. Examining property records in total, auditors were unable to (1) test whether physical inventory differences were resolved or (2) sample and physically inspect equipment to determine whether federal property is safeguarded and maintained."
+        },
+        {
+          "finding_id": "2025-009",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Qualified Opinion)",
+          "program": "DHS Homeland Security Grant Program / HSGP (ALN 97.067, passed through CalOES)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "100% Subrecipient Monitoring Failure: For 2 of 2 subrecipients (entire population of 2), the County failed to perform subrecipient risk assessments and failed to verify suspension/debarment status prior to entering into agreements; for 1 of 2 subrecipients, the County could provide no evidence it reviewed the subrecipient's Single Audit report."
+        },
+        {
+          "finding_id": "2025-001",
+          "type": "Material Weakness in Internal Control Over Compliance",
+          "program": "DOJ Congressionally Recommended Awards (16.753), HUD HOME (14.239), DHS HSGP (97.067), HHS ELC (93.323)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "$8,340,629 in SEFA Overstatements Across Four County Departments/Programs: Sheriff-Coroner overstated DOJ Congressionally Recommended Awards (16.753) by $2,638,516 and DHS HSGP (97.067) by $715,489; OCCR overstated HOME (14.239) subrecipient pass-throughs by $4,500,624; HCA overstated ELC (93.323) by $486,000, requiring audit adjustments."
+        },
+        {
+          "finding_id": "2025-008",
+          "type": "Significant Deficiency in Internal Control Over Compliance & Instance of Noncompliance",
+          "program": "HHS Refugee and Entrant Assistance / RCA (ALN 93.566, passed through CDSS)",
+          "questioned_costs_known_usd": 1814,
+          "questioned_costs_projected_usd": 24276,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-014"
+          ],
+          "verbatim_summary": "Repeat Eligibility & Payment Errors (2024-014 Partially Implemented): Out of 60 sampled RCA cases at Social Services Agency (SSA), auditors found payments to participants failing immigration status eligibility, eligible for another cash program, failing mandatory work registration, and paid at an incorrect benefit rate \u2014 yielding $1,814 in Known Questioned Costs and $24,276 in auditor-projected questioned costs."
+        },
+        {
+          "finding_id": "2025-004 / 2025-005 / 2025-006 / 2025-007",
+          "type": "Four Significant Deficiencies in Internal Control Over Compliance",
+          "program": "USDA WIC (10.557), HHS Ryan White HIV (93.914), HHS Mental Health Block Grant (93.958), HUD Housing Voucher Cluster (14.871/14.879)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Additional Cross-Agency Control Failures: HCA WIC employee approved their own timecard due to a payroll system configuration error (2025-004); Ryan White timecard lacked supervisory approval (2025-005); HCA omitted FAIN, award date, R&D flag, and indirect rate on 3 of 5 Mental Health Block Grant subawards (2025-006); County failed to timely enforce HUD HQS inspection/abatement rules after a missed inspection (2025-007)."
+        }
+      ],
+      "management_response_summary": "In the March 26, 2026 Corrective Action Plan signed by the Auditor-Controller and County Executive Office, HCA cited its 2025 Asset Tracking system migration (adding a funding-source field by June 30, 2026 for 2025-002); OCCR concurred on 2025-003 (FSRS reporting by April 30, 2026) and 2025-001 (noting one provider was miscategorized as a subrecipient); Sheriff-Coroner acknowledged reporting grant expenditures on cash-paid rather than incurred basis (target June 30, 2026).",
+      "framing_and_caveats": "No criminal fraud is alleged in the FY2025 Single Audit, and the County's GAAP financial statement opinion was Unmodified. The $8,340,629 in Finding 2025-001 represents SEFA reporting/classification overstatements corrected during the audit rather than lost cash, and $3,548,289 in Finding 2025-003 represents unreported FFATA subawards rather than disallowed costs. Formal questioned costs were $1,814 known / $24,276 projected (Finding 2025-008). Distinct from existing Orange County CalOptima/Viet America Society cases in audit-dataset.json.",
+      "novelty_verification": "Google Search for '\"County of Orange\" \"2025-001\" OR \"2025-002\" OR \"2025-003\" OR \"2025-009\" \"single audit\" OR \"FSRS\" OR \"3,548,289\"' returned zero news articles or investigative reports (only raw County AOC agenda packets and unrelated municipal audits). Zero overlap with all 378 cases in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000406389",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000406389"
+      ]
+    },
+    {
+      "id": "w24-fac-inglewood-usd-fy25-874k-federal-qc-497k-elop-penalty-26-56m-teacher-shortfall",
+      "rank": 2,
+      "track": "GSA FAC Single Audit \u2014 K-12 Receivership District Questioned Costs & Qualified State Compliance",
+      "category": "K-12 School District Federal Questioned Costs & Statutory Compliance Penalties Under County Receivership",
+      "title": "Inglewood Unified School District (FY2025 Single Audit Under LACOE Receivership): $874,404 in Federal Questioned Costs ($844,729 USDA School Lunch Overcharge + $29,675 Title I Payroll), $496,991 in CDE ELOP Penalties, and a $26.56M Classroom Teacher Salary Shortfall",
+      "agency": "Inglewood Unified School District (James Morris, Ed.D., County Administrator / Los Angeles County Office of Education Receivership; USDA & USDE Funds Passed Through CDE)",
+      "region": "Los Angeles County",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Audit Report January 27, 2026; FAC Accepted March 11, 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "critical",
+      "headline_metric": "$874,404 in auditor-verified Federal Questioned Costs \u2014 led by an $844,729 overcharge to USDA National School Lunch Program (ALN 10.555, MW 2025-005) due to commingled Fund 13 Cafeteria accounting with CACFP and no interprogram vending agreement, plus $29,675 in repeat Title I Part A (84.010) overcharged payroll from defective PARs across all 5 split-funded employees (2025-004 / 2024-007) \u2014 paired with Qualified State Compliance Opinions imposing $496,991 in CDE-calculated ELOP statutory penalties ($452,797 District + $44,194 La Tijera Charter, repeat 2025-009) and exposing a $26,559,199 statutory Classroom Teacher Salary shortfall (37.52% vs. 55% minimum, repeat 2025-007).",
+      "amount_low_usd": 874404,
+      "amount_high_usd": 1371395,
+      "amount_basis": "Low bound ($874,404) is exact auditor-verified Federal Questioned Costs in FY2025 Single Audit: $844,729 overcharged to USDA National School Lunch Program (ALN 10.555, Finding 2025-005) + $29,675 net overcharge to Title I Part A (ALN 84.010, Finding 2025-004). High bound ($1,371,395) adds the $496,991 in CDE-calculated statutory Expanded Learning Opportunities Program (ELOP) penalties ($452,797 Inglewood USD + $44,194 La Tijera Charter School, Finding 2025-009, Basis for Qualified State Compliance Opinion). Separately, Finding 2025-007 documents a $26,559,199 statutory Classroom Teacher Salary shortfall under CA Ed. Code \u00a741372(b).",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000401338",
+        "ein": "95-4722534",
+        "uei": "DNN1KDZ6FBL4",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-01-27",
+        "fac_accepted_date": "2026-03-11",
+        "auditor_firm": "Nigro & Nigro, PC (Murrieta, CA)",
+        "sefa_total_usd": 23193181,
+        "gaap_opinion": "Unmodified",
+        "compliance_opinion": "Unmodified on Major Federal Programs (with 1 Material Weakness and $874,404 Questioned Costs); Qualified on State Compliance (Classroom Teacher Salaries & ELOP)",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest filing on GSA FAC as of Dec. 26, 2026 (no FY2026 Single Audit filed; prior filings FY2016-FY2024 verified on FAC: 2024-06-GSAFAC-0000359415 accepted April 3, 2025).",
+        "existing_entity_id_in_dataset": "ent-ca-emergency-loan-districts"
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-005",
+          "type": "Material Weakness in Internal Control Over Federal Compliance & Instance of Noncompliance",
+          "program": "USDA National School Lunch Program (ALN 10.555, passed through CDE)",
+          "questioned_costs_known_usd": 844729,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Child Nutrition Fund Commingling & $844,729 NSLP Overcharge: The District failed to track expenses separately between the National School Lunch Program (Resource 5310) and Child and Adult Care Food Program / CACFP (Resource 5320) in Cafeteria Fund 13, lacked separate invoices, and had no interprogram vending agreement \u2014 overcharging NSLP by $844,729 and undercharging CACFP."
+        },
+        {
+          "finding_id": "2025-004",
+          "type": "Significant Deficiency in Internal Control Over Federal Compliance & Instance of Noncompliance",
+          "program": "USDE Title I, Part A Basic Grants (ALN 84.010, passed through CDE)",
+          "questioned_costs_known_usd": 29675,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-007"
+          ],
+          "verbatim_summary": "Repeat Defective Personnel Activity Reports (PARs): All 5 split-funded employees required to complete monthly PARs submitted defective forms for April-June 2025, resulting in incorrect year-end payroll entries and a $29,675 net overcharge to Title I, Part A."
+        },
+        {
+          "finding_id": "2025-009",
+          "type": "Qualified State Compliance Opinion Finding (40000)",
+          "program": "California Expanded Learning Opportunities Program / ELOP (State)",
+          "questioned_costs_known_usd": 496991,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-012"
+          ],
+          "verbatim_summary": "Repeat ELOP Failure Triggering $496,991 Statutory Penalty: Summer 2024 intersession buses picked up students at 2:45 p.m., preventing full 9-hour offerings and leaving both Inglewood USD and La Tijera Charter 11 days short of the mandatory 30 non-school days; the District also lacked 20:1/10:1 staff-ratio records and omitted mandatory pupil health-info clauses from third-party vendor contracts. CDE penalty calculator assessed $452,797 (District) + $44,194 (La Tijera Charter) = $496,991."
+        },
+        {
+          "finding_id": "2025-007",
+          "type": "Qualified State Compliance Opinion Finding (61000)",
+          "program": "California Classroom Teacher Salaries Mandate (Ed. Code \u00a741372(b))",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-009"
+          ],
+          "verbatim_summary": "Severe Repeat Classroom Spending Shortfall: Of $151,940,496 in current expense of education, only $57,009,080 (37.52%) went to classroom teacher salaries vs. the 55% statutory minimum \u2014 a $26,559,199 shortfall driven by low-enrollment site overhead and contracted-out special education."
+        },
+        {
+          "finding_id": "2025-001 / 2025-002 / 2025-003",
+          "type": "Financial Statement Significant Deficiencies & Repeat Title I Graduation Cohort Finding",
+          "program": "ASB Cash Controls, Accounts Payable Disbursements & Title I Graduation Rate (ALN 84.010)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-001",
+            "2024-002",
+            "2024-003",
+            "2024-006"
+          ],
+          "verbatim_summary": "Unresolved Repeat Control Breakdowns: City of Honors ASB spent undeposited cash on hand at Costco/Smart & Final, held deposits >3 weeks, and had cash-vs.-deposit shortages ($722 collected vs. $648 deposited; $241 vs. $214); Morningside HS performed zero bank reconciliations July 2024-Jan. 2025 (2025-001); 10 of 76 District disbursements had invoices predating POs (2025-002); 2 of 3 sampled Title I graduation-cohort removals lacked transfer documentation, risking overstated graduation rates (2025-003)."
+        }
+      ],
+      "management_response_summary": "Inglewood USD acknowledged all findings: on 2025-005, management stated it historically rolled up nutrition costs in SACS and views the $844,729 as a reclassification between Fund 13 nutrition resources 5310 and 5320 while developing an interprogram vending agreement with consultants and state auditors; on 2025-007, it noted a 10% FY24-25 teacher raise and a waiver request to LACOE; on 2025-001/002, it adopted the FCMAT ASB manual and InformedK12 purchasing workflows.",
+      "framing_and_caveats": "No fraud is alleged, and federal compliance opinions were Unmodified despite the Material Weakness in Finding 2025-005. On Finding 2025-005 ($844,729), management contends the overcharge to NSLP is offset by an undercharge to CACFP within Fund 13 (cost reclassification rather than unallowable spending outside child nutrition), though the auditor formally reported $844,729 as Known Questioned Costs. Inglewood USD appears in existing entity cluster ent-ca-emergency-loan-districts for its historical AB 1200 state emergency loan, but zero FY2025 Single Audit findings appear in audit-dataset.json.",
+      "novelty_verification": "Google Search for '\"Inglewood Unified\" \"844,729\" OR \"452,797\" OR \"26,559,199\" OR \"2025-005\" audit' returned ZERO results. Completely unreported in press or audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000401338",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000401338"
+      ]
+    },
+    {
+      "id": "w24-fac-bill-wilson-center-fy25-dual-qualified-coc-voca-7-mws-1m-class-action",
+      "rank": 3,
+      "track": "GSA FAC Single Audit \u2014 Nonprofit Dual Qualified Compliance Opinions & 7 Material Weaknesses (Dec. 2026 Filing)",
+      "category": "Homeless Youth & Crime Victim Nonprofit Dual Qualified Opinions, 7 Material Weaknesses & $1M Class-Action Liability",
+      "title": "Bill Wilson Center (Santa Clara, FY2025 Single Audit Accepted Dec. 18, 2026): Dual Qualified Compliance Opinions on HUD Continuum of Care (39.4% Eligibility Failure) & DOJ VOCA (34.8% Failure), 7 Material Weaknesses Including Loan Covenant Violations & Misbooked Client-Deposit Interest, Plus $1.0M Class-Action Settlement",
+      "agency": "Bill Wilson Center (Santa Clara Nonprofit; HUD Continuum of Care & DOJ VOCA Passed Through CalOES, Santa Clara County Office of Supportive Housing & Santa Clara County DA)",
+      "region": "Bay Area",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Audit Report December 9, 2026; FAC Accepted December 18, 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "critical",
+      "headline_metric": "Freshly filed Dec. 18, 2026 Single Audit ($6.57M SEFA) exposing Dual Qualified Compliance Opinions on HUD Continuum of Care (ALN 14.267, $1.71M) and DOJ Crime Victim Assistance / VOCA (ALN 16.575, $752K) alongside 7 total Material Weaknesses (6 unresolved repeats from FY2024): 39.4% CoC eligibility failure (13/33 participants) and 34.8% VOCA eligibility failure (16/46 participants) with $28,227 in Known Questioned Costs (following $113,280 in FY2024), client-held deposit interest improperly recorded as Organization income (2025-001), Controller self-approving journal entries (2025-002), multiple loans in covenant violation with no monitoring policy (2025-003), and a $1,000,000 unpaid class-action settlement liability (Notes 15 & 17).",
+      "amount_low_usd": 28227,
+      "amount_high_usd": 1028227,
+      "amount_basis": "Low bound ($28,227) is exact FY2025 auditor-verified Known Questioned Costs across Finding 2025-006 ($12,794 unsupported allowable costs across ALNs 14.267, 14.276, 16.575, 21.027) and Finding 2025-007 ($15,433 ineligible/undocumented participant costs across ALNs 14.267 and 16.575), following $113,280 in prior-year FY2024 questioned/ineligible costs ($37,007 unsupported + $76,273 ineligible in 2024-007) and $402,014 misstated grant revenue (2024-004). High bound ($1,028,227) adds the $1,000,000 probable litigation / March 2026 class-action settlement liability recorded on the FY2025 balance sheet (Notes 15 & 17, unpaid as of Dec. 9, 2026).",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000439608",
+        "ein": "94-2221849",
+        "uei": "WJ9FUML23CC6",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-12-09",
+        "fac_accepted_date": "2026-12-18",
+        "auditor_firm": "CBIZ CPAs P.C. (San Francisco, CA)",
+        "sefa_total_usd": 6565188,
+        "gaap_opinion": "Unmodified",
+        "compliance_opinion": "Qualified on ALN 14.267 Continuum of Care Program and ALN 16.575 Crime Victim Assistance; Unmodified on other major programs (14.276, 21.027)",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest filing on GSA FAC \u2014 accepted Dec. 18, 2026 (8 days prior to report date; prior filings FY2016-FY2024 verified on FAC: 2024-06-GSAFAC-0000386675 accepted Nov. 6, 2025).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-007",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Dual Qualified Opinions)",
+          "program": "HUD Continuum of Care (ALN 14.267) & DOJ Crime Victim Assistance / VOCA (ALN 16.575)",
+          "questioned_costs_known_usd": 15433,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-008"
+          ],
+          "verbatim_summary": "Widespread Unresolved Participant Eligibility Breakdown: In HUD CoC (14.267), exceptions occurred in 5 of 6 grants tested \u2014 2 of 33 sampled participants were ineligible and 11 lacked sufficient eligibility documentation (39.4% failure rate). In DOJ VOCA (16.575), exceptions occurred in 4 of 5 grants tested \u2014 16 of 46 sampled participants lacked sufficient eligibility documentation (34.8% failure rate). Known Questioned Costs: $15,433."
+        },
+        {
+          "finding_id": "2025-006",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Dual Qualified Opinions)",
+          "program": "HUD CoC (14.267), HUD YHDP (14.276), DOJ VOCA (16.575), Treasury SLFRF (21.027)",
+          "questioned_costs_known_usd": 12794,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-007"
+          ],
+          "verbatim_summary": "Unresolved Repeat Unsupported Federal Expenses: Management could not produce supporting documentation for $12,794 in claimed expenses ($8,097 across 11 of 65 CoC selections in 4 of 6 grants; $4,344 across 8 of 46 VOCA selections in 4 of 5 grants; $303 SLFRF; $50 YHDP), repeating 2024-007 ($37,007 unsupported + $76,273 ineligible)."
+        },
+        {
+          "finding_id": "2025-001 / 2025-002 / 2025-003 / 2025-004 / 2025-005",
+          "type": "Five Financial Statement Material Weaknesses (4 Unresolved Repeats from FY2024)",
+          "program": "Entity-Wide Financial Reporting, Client Deposits, Debt Covenants & Grant Accounting",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-001",
+            "2024-002",
+            "2024-003",
+            "2024-004"
+          ],
+          "verbatim_summary": "Pervasive Accounting & Governance Collapse: (2025-001) Interest earned on funds held for clients was improperly recorded as Organization income instead of allocated to client deposit accounts, with unreconciled bank vs. client deposit balances and improperly capitalized software licenses; (2025-002) Controller initiated and posted own journal entries without independent approval in Sage Intacct, plus unapproved timesheets and stale bank reconciliations; (2025-003) Several loans had debt covenant violations with no periodic monitoring policy, risking loan acceleration; (2025-004) Unreconciled AR/AP subledgers and aged grant advance payables; (2025-005) Vacation accruals exceeded policy maximums and a postretirement benefit obligation was unrecorded."
+        },
+        {
+          "finding_id": "2025-008 / 2025-009",
+          "type": "Significant Deficiency (Late Grant Reporting) & Repeat Other Matter (Delinquent Single Audit)",
+          "program": "HUD CoC (14.267), HUD YHDP (14.276), DOJ VOCA (16.575) & Entity-Wide Uniform Guidance",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-009"
+          ],
+          "verbatim_summary": "Late Reporting & Chronic Audit Delinquency: 10 of 46 tested grant reports were submitted late (7/22 CoC, 1/4 YHDP, 2/20 VOCA) (2025-008), and the FY2025 Single Audit missed its March 31, 2026 statutory deadline by more than 8 months (report Dec. 9, 2026; accepted Dec. 18, 2026), repeating 2024-009."
+        }
+      ],
+      "management_response_summary": "In a November 19, 2026 response signed by CFO Vivian Wong, Bill Wilson Center cited major finance staffing turnover and cascading delays from its FY2024 audit (which closed Oct. 2025); noted it hired a Director of Contract Compliance in Sept. 2026 and an independent senior financial consultant in Nov. 2026; explained the self-approved journal entry occurred once in June 2025 when the CFO was out of office; and pledged quarterly account reconciliations and eligibility checklists.",
+      "framing_and_caveats": "No fraud is alleged and the GAAP financial statement opinion is Unmodified. The $1,000,000 class-action settlement (Notes 15 & 17, March 2026 agreement, subject to final court approval and unpaid as of Dec. 9, 2026) is an entity-wide litigation liability rather than federal questioned costs; federal Known Questioned Costs are $28,227 in FY2025 (following $113,280 in FY2024). Audit report was issued Dec. 9, 2026 and accepted Dec. 18, 2026.",
+      "novelty_verification": "Google Search for '\"Bill Wilson Center\" \"2025-006\" OR \"2025-007\" OR \"qualified opinion\" OR \"debt covenant\" OR \"1,000,000\" audit' returned zero news articles or investigative coverage (only the raw FY2024 PDF on billwilsoncenter.org and an automated FAC feed entry). Zero overlap with all 378 cases in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000439608",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000439608"
+      ]
+    },
+    {
+      "id": "w24-fac-mission-edge-sd-fy24-qualified-epa-solar-for-all-148k-qc-sefa-omission",
+      "rank": 4,
+      "track": "GSA FAC Single Audit \u2014 EPA Greenhouse Gas Reduction Fund ('Solar for All') Qualified Opinion & Known Questioned Costs",
+      "category": "Fiscal Sponsor Nonprofit EPA 'Solar for All' Qualified Compliance Opinion, $147,614 Known Questioned Costs & Omitted Federal Grant",
+      "title": "Mission Edge San Diego (FY2024 Single Audit): Qualified Compliance Opinion & $147,614 in Known Questioned Costs (19.1% of Award) on EPA 'Solar for All' Grant \u2014 After Omitting the Entire $771,887 Federal Award From Its SEFA Alongside $1.11M in GAAP Revenue Adjustments",
+      "agency": "Mission Edge San Diego (Nonprofit Fiscal Sponsor; EPA Greenhouse Gas Reduction Fund: Solar for All Passed Through Three Affiliated Tribes; HUD CDBG Passed Through City of San Diego)",
+      "region": "San Diego County",
+      "timeframe": "FY2024 (Year Ended December 31, 2024; Audit Report September 29, 2025; FAC Accepted September 29, 2025)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "headline_metric": "Qualified Compliance Opinion on EPA Greenhouse Gas Reduction Fund: Solar for All (ALN 66.959) with $147,614 in auditor-verified Known Questioned Costs \u2014 19.1% of its entire $771,887 Solar for All expenditure ($121,614 across 4 contracts lacking SAM.gov debarment checks and competitive bids in MW 2024-005 + ~$26,000 exceeding contract hourly rate caps without prior approval in MW 2024-006) \u2014 compounded by 4 Financial Statement Material Weaknesses (2024-001\u20132024-004), including omitting the entire $771,887 EPA Solar for All grant from its SEFA until auditors caught it, $1,106,696 in GAAP contribution-overstatement audit adjustments (repeat 2023-001 Uncorrected), and a prior-period FY2023 restatement.",
+      "amount_low_usd": 147614,
+      "amount_high_usd": 771887,
+      "amount_basis": "Low bound ($147,614) is exact auditor-verified Known Questioned Costs on EPA Solar for All (ALN 66.959): $121,614 in Finding 2024-005 (4 contracts lacking SAM.gov debarment verification & competitive bidding) + approximately $26,000 in Finding 2024-006 (vendor hourly rates exceeding contract cap without prior approval); Finding 2024-007 identified additional unallowable/unsupported/out-of-period costs projected under $25,000. High bound ($771,887) is the entire EPA Solar for All federal award omitted from Mission Edge's SEFA until detected by auditors (Finding 2024-002, MW). Separately, Finding 2024-001 required $1,106,696 in GAAP contribution reductions ($575,613 receivables reduction + $530,333 deferred revenue increase).",
+      "fac_metadata": {
+        "report_id": "2024-12-GSAFAC-0000383653",
+        "ein": "27-2938491",
+        "uei": "T766RXMNK2T8",
+        "audit_year": 2024,
+        "fy_end_date": "2024-12-31",
+        "audit_report_date": "2025-09-29",
+        "fac_accepted_date": "2025-09-29",
+        "auditor_firm": "Considine & Considine (San Diego, CA)",
+        "sefa_total_usd": 892126,
+        "gaap_opinion": "Unmodified",
+        "compliance_opinion": "Qualified on EPA Greenhouse Gas Reduction Fund: Solar for All (ALN 66.959)",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest and only Single Audit filing on GSA FAC as of Dec. 26, 2026 (no FY2025 Single Audit filed).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2024-005",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Qualified Opinion)",
+          "program": "EPA Greenhouse Gas Reduction Fund: Solar for All (ALN 66.959, passed through Three Affiliated Tribes, Contract 6600-002)",
+          "questioned_costs_known_usd": 121614,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Systemic Procurement & Debarment Failure ($121,614 Known Questioned Costs): Mission Edge lacked Uniform Guidance procurement policies, failed to obtain competitive quotes/bids, and failed to perform SAM.gov suspension/debarment checks on 4 tested contracts totaling $121,614 in reimbursed costs and services."
+        },
+        {
+          "finding_id": "2024-006",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Qualified Opinion)",
+          "program": "EPA Greenhouse Gas Reduction Fund: Solar for All (ALN 66.959, Contract 6600-002)",
+          "questioned_costs_known_usd": 26000,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Unauthorized Vendor Rate-Cap Overcharges (~$26,000 Known Questioned Costs): A vendor contract charged hourly rates exceeding the grant agreement's rate cap without obtaining required prior approval, generating approximately $26,000 in questioned 2024 costs."
+        },
+        {
+          "finding_id": "2024-007",
+          "type": "Significant Deficiency in Internal Control Over Compliance",
+          "program": "EPA Greenhouse Gas Reduction Fund: Solar for All (ALN 66.959, Contract 6600-002)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Unsupported & Out-of-Period Charges: Allowable cost testing identified items lacking proper support, incurred outside the contract period, or recorded for incorrect amounts (projected potential unallowable costs under the $25,000 reporting threshold)."
+        },
+        {
+          "finding_id": "2024-002",
+          "type": "Material Weakness in Internal Control Over Financial Reporting",
+          "program": "SEFA Completeness \u2014 EPA Solar for All (ALN 66.959)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Complete SEFA Omission of Major Federal Award: Mission Edge omitted the entire $771,887 EPA Solar for All federal award (86.5% of its total $892,126 SEFA) from its initial Schedule of Expenditures of Federal Awards until external audit procedures detected the unrecorded federal award."
+        },
+        {
+          "finding_id": "2024-001 / 2024-003 / 2024-004",
+          "type": "Three Financial Statement Material Weaknesses (2024-001 Repeat of 2023-001 Uncorrected)",
+          "program": "Entity-Wide GAAP Revenue Recognition & FY2023 Financial Statement Restatement",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2023-001"
+          ],
+          "verbatim_summary": "Repeat GAAP Misstatements & Prior-Year Restatement: Uncorrected repeat GAAP revenue-recognition failures forced audit adjustments decreasing contributions by $1,106,696, decreasing receivables by $575,613, and increasing deferred revenue by $530,333 (2024-001); prior-year financial reporting errors and improperly expensed unused donated tangible assets required a formal restatement of FY2023 financial statements (2024-003, 2024-004)."
+        }
+      ],
+      "management_response_summary": "Mission Edge concurred with all 7 findings, assigning its Controller to adopt a Uniform Procurement Policy with mandatory SAM.gov checks within 30 days, route all federally funded vendor agreements for rate-cap review, establish a Federal Award Master File within 45 days, and \u2014 on repeat Finding 2023-001/2024-001 \u2014 noted that 'an additional layer of review will be done with the use of AI' relying on GAAP, FASB, OMB Supplement, and 2 CFR 200.",
+      "framing_and_caveats": "No fraud is alleged and the GAAP financial statement opinion is Unmodified (after audit adjustments and FY2023 restatement). Mission Edge is a fiscal sponsor managing $14.23M in fiscally sponsored project revenues; the EPA Solar for All grant was passed through Three Affiliated Tribes. The $26,000 in Finding 2024-006 is stated by auditors as 'approximately $26,000'.",
+      "novelty_verification": "Google Search for '\"Mission Edge San Diego\" \"Solar for All\" OR \"121,614\" OR \"66.959\" OR \"2024-005\" audit' returned zero news articles or investigative coverage (only a raw Philanthropy.org 990 profile page). Zero overlap with all 378 cases in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2024-12-GSAFAC-0000383653",
+        "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000383653"
+      ]
+    },
+    {
+      "id": "w24-fac-redondo-beach-fy25-qualified-section8-vouchers-4-repeats-restatement",
+      "rank": 5,
+      "track": "GSA FAC Single Audit \u2014 Municipal Qualified Opinion on Section 8 Housing Vouchers & Multi-Fund Restatement",
+      "category": "Municipal Section 8 Housing Voucher Qualified Opinion, 4 Unresolved Repeat Findings & Multi-Fund Error Restatement",
+      "title": "City of Redondo Beach (FY2025 Single Audit Accepted Nov. 2, 2026): Qualified Compliance Opinion on $10.30M HUD Section 8 Housing Vouchers After Losing All Monthly VMS GL Support & Failing Supervisory HQS Inspections, Alongside 4 Repeat Findings, $26,350 Questioned Payroll & Multi-Fund Restatement",
+      "agency": "City of Redondo Beach / Redondo Beach Housing Authority (RBHA) & Financial Services Department (HUD Section 8 Housing Choice Vouchers)",
+      "region": "Los Angeles County",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Single Audit Report October 28, 2026; FAC Accepted November 2, 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "headline_metric": "Qualified Compliance Opinion on $10,301,572 HUD Section 8 Housing Choice Voucher Cluster (ALN 14.871 \u2014 83.4% of the City's $12.36M SEFA) driven by two Material Weaknesses: inability to document any complete list of required supervisory HQS Quality Control inspections (2025-004, min. 15 required) and total failure to retain GL support or reviewer/approver audit trail for monthly HUD VMS reporting (2025-008, repeat of 2024-010) \u2014 plus $26,350 in repeat Known Questioned Costs for unverified budgeted payroll allocations (2025-005 / 2024-008), missing Housing Manager review across 40 tenant files (2025-007 / 2024-009), late HUD FDS filing (2025-006 / 2024-007), and a Financial Statement Material Weakness requiring multi-fund prior-year error restatement (2025-001).",
+      "amount_low_usd": 26350,
+      "amount_high_usd": 10301572,
+      "amount_basis": "Low bound ($26,350) is exact auditor-verified Known Questioned Costs in Finding 2025-005 (repeat of 2024-008) for Section 8 payroll charges allocated via unverified budget percentages rather than actual time-and-effort records (3 of 19 payroll transactions tested out of $504,435 program payroll). High bound ($10,301,572) is the total FY2025 HUD Housing Voucher Cluster (ALN 14.871: $9,850,132 Section 8 HCV + $451,440 COVID-19 EHV) subject to the Qualified Compliance Opinion due to Material Weaknesses 2025-004 and 2025-008.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000433442",
+        "ein": "95-2662063",
+        "uei": "J6FHPTQ4JDC5",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-10-28",
+        "fac_accepted_date": "2026-11-02",
+        "auditor_firm": "CliftonLarsonAllen LLP (Irvine, CA)",
+        "sefa_total_usd": 12355883,
+        "gaap_opinion": "Unmodified",
+        "compliance_opinion": "Qualified on HUD Housing Voucher Cluster (ALN 14.871); Unmodified on DOT Highway Planning & Construction (ALN 20.205)",
+        "going_concern_verified_in_pdf": false,
+        "subsequent_year_audit_check": "Latest filing on GSA FAC \u2014 accepted Nov. 2, 2026 (prior filings FY2017-FY2024 verified on FAC: 2024-06-GSAFAC-0000398100 accepted Jan. 13, 2026).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-004",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Qualified Opinion)",
+          "program": "HUD Section 8 Housing Choice Vouchers (ALN 14.871)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Missing Supervisory HQS Quality Control Inspections: Under 24 CFR 982.405(c) and HUD SEMAP rules, the City was required to perform at least 15 supervisory quality control HQS inspections in FY2025, but was unable to provide auditors with a complete list of supervisory QC inspections performed."
+        },
+        {
+          "finding_id": "2025-008",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Qualified Opinion)",
+          "program": "HUD Section 8 Housing Choice Vouchers (ALN 14.871)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-010"
+          ],
+          "verbatim_summary": "Repeat Total Loss of Monthly HUD VMS Audit Trail: The City could not identify who prepared, reviewed, or approved monthly HUD Voucher Management System (VMS) reports or when they were performed, and failed to retain underlying GL reports \u2014 preventing auditors from tracing significant VMS balances to supporting data."
+        },
+        {
+          "finding_id": "2025-005",
+          "type": "Significant Deficiency in Internal Control Over Compliance & Other Matter",
+          "program": "HUD Section 8 Housing Choice Vouchers (ALN 14.871)",
+          "questioned_costs_known_usd": 26350,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-008"
+          ],
+          "verbatim_summary": "Repeat Unsupported Budget-Based Payroll Charges ($26,350 Known Questioned Costs): The City charged Section 8 payroll using budgeted percentages without time-and-effort documentation or year-end true-up to actuals (3 of 19 payroll transactions tested; $26,350 unsupported out of $504,435 program payroll)."
+        },
+        {
+          "finding_id": "2025-006 / 2025-007",
+          "type": "Two Repeat Significant Deficiencies in Internal Control Over Compliance",
+          "program": "HUD Section 8 Housing Choice Vouchers (ALN 14.871)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-007",
+            "2024-009"
+          ],
+          "verbatim_summary": "Repeat Late FDS & Unverified 40-File Intake Reviews: Submitted unaudited HUD Financial Data Schedule (FDS) 12 days late (2025-006, repeat of 2024-007) and failed to document Housing Manager review/approval of HUD Form 50058, rent reasonableness calculations, and applications across 40 sampled tenant files (2025-007, repeat of 2024-009)."
+        },
+        {
+          "finding_id": "2025-001 / 2025-002 / 2025-003",
+          "type": "Financial Statement Material Weakness (Prior-Year Restatement) & Two Repeat Significant Deficiencies",
+          "program": "City-Wide Financial Reporting & Deposits Payable",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-004",
+            "2024-005"
+          ],
+          "verbatim_summary": "Multi-Fund Restatement & Chronic Finance Turnover Errors: Three material prior-year errors forced restatement of governmental, business-type, grant, and fiduciary funds \u2014 retaining already-settled interfund receivables/payables, carrying already-retired/sold transit vehicles on the books, and omitting a grantor overpayment liability (2025-001, MW, following $35.78M in FY2024 CIP/grant accounting corrections); compounded by repeat post-trial-balance audit adjustments (2025-002) and unreconciled aged deposits payable risking misappropriation (2025-003)."
+        }
+      ],
+      "management_response_summary": "City management concurred with all 8 findings, citing chronic staff turnover in both Finance and Housing Departments; RBHA updated its Administrative Plan in 2026, calendared monthly HQS QC inspections, hired a financial consultant for HUD FDS/VMS reporting, aligned Housing GL accounts with VMS, and moved split-funded staff to actual-hours timekeeping.",
+      "framing_and_caveats": "No fraud is alleged and the City's GAAP financial statement opinion is Unmodified (after restatement). Direct federal Known Questioned Costs are $26,350 (Finding 2025-005); the $10,301,572 high bound reflects the full Section 8 Housing Voucher Cluster subject to the Qualified Compliance Opinion, not confirmed disallowed dollars. Notice also that the City's Single Audit was accepted Nov. 2, 2026 \u2014 7 months after the March 31, 2026 statutory deadline.",
+      "novelty_verification": "Google Search for '\"Redondo Beach\" \"2025-004\" OR \"2025-008\" OR \"26,350\" \"Section 8\" OR \"single audit\"' returned zero news articles or investigative coverage. Zero overlap with all 378 cases in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000433442",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000433442"
+      ]
+    },
+    {
+      "id": "w24-fac-lincoln-street-housing-fy25-going-concern-qualified-100k-qc-4-mws",
+      "rank": 6,
+      "track": "GSA FAC Single Audit \u2014 Verified Going Concern, Qualified HUD Section 811 Opinion & $100,328 Known Questioned Costs",
+      "category": "Supportive Housing for Persons with Disabilities Going Concern, Qualified Opinion & $100,328 Known Questioned Costs",
+      "title": "Lincoln Street Housing, Inc. (Oakland/Fremont, FY2025 Single Audit Accepted Dec. 1, 2026): Verified Going Concern, Qualified HUD Section 811 Compliance Opinion, $100,328 Known Questioned Costs & 4 Material Weaknesses (After 11 in FY2024) \u2014 Missing All 12 Reserve Deposits & 100% of Sampled Tenant Verifications",
+      "agency": "Lincoln Street Housing, Inc. / Housing Consortium of the East Bay (HCEB) (HUD Section 811 Capital Advance & PRAC, FHA Project No. 121-HD078-NP-WDD; CA HCD Project No. 04-SHMHP-021; City of Fremont CDBG/HOME)",
+      "region": "Bay Area",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Audit Report January 16, 2026; FAC Accepted December 1, 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "headline_metric": "Genuine auditor-issued Going Concern ('Substantial Doubt about the Organization's Ability to Continue as a Going Concern', Report p. 3 & Note L \u2014 citing unpaid HUD HAP vouchers from Aug. 2023 through June 2025 and reliance on parent HCEB advances) paired with a Qualified Compliance Opinion on HUD Section 811 Supportive Housing for Persons with Disabilities (ALN 14.181, $1.55M of $3.01M SEFA), 4 Material Weaknesses (following 11 MWs in FY2024), $100,328 in Known Questioned Costs ($96,294 unremitted residual receipts in 2025-004 + $4,034 repeat unauthorized operating-account distribution in 2025-001), 100% delinquency on all 12 monthly Reserve for Replacements deposits ($36,000, repeat 2025-003), and 100% failure across sampled tenant files (2 of 2 missing income verification, annual recerts, unit inspections, and EIV reports, repeat 2025-002).",
+      "amount_low_usd": 100328,
+      "amount_high_usd": 136328,
+      "amount_basis": "Low bound ($100,328) is exact auditor-verified Known Questioned Costs in FY2025 Single Audit: $96,294 unremitted surplus cash / residual receipts deposit (Finding 2025-004, MW) + $4,034 unauthorized distribution of project operating funds to pay HCD debt interest (Finding 2025-001, repeat MW of 2024-002). High bound ($136,328) adds the $36,000 in delinquent Reserve for Replacements deposits (all 12 monthly $3,000 deposits missed in FY2025, Finding 2025-003, repeat MW of 2024-001).",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000399944",
+        "ein": "20-0255715",
+        "uei": "JMKZL6QNRVD5",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "audit_report_date": "2026-01-16",
+        "fac_accepted_date": "2026-12-01",
+        "auditor_firm": "Aprio LLP (Walnut Creek, CA / Atlanta, GA)",
+        "sefa_total_usd": 3005077,
+        "gaap_opinion": "Unmodified with Going Concern Emphasis ('Substantial Doubt about the Organization's Ability to Continue as a Going Concern', Note L)",
+        "compliance_opinion": "Qualified on HUD Supportive Housing for Persons with Disabilities / Section 811 (ALN 14.181)",
+        "going_concern_verified_in_pdf": true,
+        "subsequent_year_audit_check": "Latest filing on GSA FAC \u2014 accepted Dec. 1, 2026 (prior filings FY2016-FY2024 verified on FAC: 2024-06-GSAFAC-0000360765 accepted April 21, 2025 with 11 Material Weaknesses).",
+        "existing_entity_id_in_dataset": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-004",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Qualified Opinion)",
+          "program": "HUD Supportive Housing for Persons with Disabilities / Section 811 (ALN 14.181)",
+          "questioned_costs_known_usd": 96294,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": false,
+          "verbatim_summary": "Failure to Deposit $96,294 Surplus Cash into Residual Receipts: The Project failed to transfer $96,294 in computed surplus cash to the HUD-mandated Residual Receipts account within 60 days of fiscal year end (HUD Non-Compliance Code B). Management admitted the project did not have sufficient cash on hand because it is significantly behind in receiving HUD HAP voucher payments."
+        },
+        {
+          "finding_id": "2025-001",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Qualified Opinion)",
+          "program": "HUD Supportive Housing for Persons with Disabilities / Section 811 (ALN 14.181)",
+          "questioned_costs_known_usd": 4034,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-002"
+          ],
+          "verbatim_summary": "Repeat Unauthorized Distribution of Project Assets ($4,034 Known Questioned Costs): For the second consecutive year, the Project paid $4,034 in HCD annual interest directly out of the HUD project operating account instead of the Debt Service Reserve, violating Form HUD-92466-CA paragraph 7(d) (HUD Code H)."
+        },
+        {
+          "finding_id": "2025-003",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Qualified Opinion)",
+          "program": "HUD Supportive Housing for Persons with Disabilities / Section 811 (ALN 14.181)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-001"
+          ],
+          "verbatim_summary": "100% Delinquency on Reserve for Replacements ($36,000 Missed): The Project failed to make all 12 of 12 required monthly $3,000 deposits ($36,000 total) to the HUD Reserve for Replacements account (HUD Code N), repeating prior-year noncompliance."
+        },
+        {
+          "finding_id": "2025-002",
+          "type": "Material Weakness in Internal Control Over Compliance & Material Noncompliance (Basis for Qualified Opinion)",
+          "program": "HUD Supportive Housing for Persons with Disabilities / Section 811 (ALN 14.181)",
+          "questioned_costs_known_usd": 0,
+          "questioned_costs_projected_usd": 0,
+          "repeat_finding": true,
+          "prior_finding_ids": [
+            "2024-005",
+            "2024-006"
+          ],
+          "verbatim_summary": "100% Tenant Eligibility & Safety Inspection Failure: Across 2 of 2 sampled tenant lease files (out of 11 supportive-housing units for persons with disabilities in Fremont), BOTH files lacked third-party income verification for Form HUD-50059, lacked annual recertifications, lacked documentation of annual HUD unit safety inspections, and lacked mandatory Enterprise Income Verification (EIV) reports."
+        }
+      ],
+      "management_response_summary": "Parent operator Housing Consortium of the East Bay (HCEB) agreed with all 4 findings (target completion June 30, 2026): noted it engaged consultant A&E Housing in May 2025 to overhaul tenant files and completed unit inspections in Nov. 2024; obtained HCD approval and recorded transfers for the $4,034 payment; obtained a temporary HUD suspension of the $36,000 reserve deposits due to cash-flow constraints; and explained that the $96,294 surplus cash could not be deposited because the project was severely behind on receiving HUD HAP voucher payments (August 2023\u2013June 2025, per Note L).",
+      "framing_and_caveats": "No fraud is alleged and the GAAP opinion is Unmodified (with a verified Going Concern paragraph, Report p. 3 & Note L). The $96,294 in Finding 2025-004 represents a delinquent regulatory transfer to a restricted HUD Residual Receipts account rather than missing or stolen funds, driven by severe cash-flow distress from unpaid HAP vouchers since August 2023; similarly, HCEB states HUD subsequently granted a temporary suspension for the $36,000 Reserve for Replacements deposits.",
+      "novelty_verification": "Google Search for '\"Lincoln Street Housing\" \"96,294\" OR \"going concern\" OR \"2025-004\" audit' returned zero news articles or investigative coverage (only a 2022 GuideStar PDF for parent HCEB). Zero overlap with all 378 cases in audit-dataset.json.",
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000399944",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000399944"
+      ]
+    }
+  ]
+}

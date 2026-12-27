@@ -112,7 +112,7 @@ function ensureDatasetLoaded() {
 // ==========================================================================
 function renderHeroSection(actions) {
   const { meta, headline_metrics, taxonomy, counts } = overviewLite;
-  const forensicCount = meta.stats.forensic_discoveries ?? 122;
+  const forensicCount = meta.stats.forensic_discoveries ?? 126;
   const latestBudgetVal = counts.latest_budget_billions ?? 538.9;
   const latestBudgetDisplay = formatBillions(latestBudgetVal);
 
@@ -1148,7 +1148,7 @@ const SPA_ROUTES = [
     aliases: ['/overview'],
     title: 'The California Public Spending Audit (2000–2026) — Overview',
     description:
-      'Independent 26-year (2000–2026) primary-source audit of California public spending: 378 cases, 135 legal/FPPC cases, 122 forensic discoveries, 78 statement cross-checks, $538.9B FY 2026–27 budget context, and 1,672 sources.',
+      'Independent 26-year (2000–2026) primary-source audit of California public spending: 390 cases, 135 legal/FPPC cases, 126 forensic discoveries, 78 statement cross-checks, $538.9B FY 2026–27 budget context, and 1,692 sources.',
     primarySection: 'overview',
   },
   {
@@ -1156,7 +1156,7 @@ const SPA_ROUTES = [
     path: '/forensics',
     title: 'Original Forensic Discoveries Lab | California Public Spending Audit',
     description:
-      'Twenty-one reproducible Python forensic audits (122 discoveries + 78 Wave 14–15 public-statement cross-checks) of California IRS Form 990 nonprofits, FAC Single Audits, $3.63B state IT overruns, payroll & pension spiking, revolving-door lobbying, FPPC Form 803 overlaps, school CABs, $114.7B special districts & conduit JPAs, and Wave 8–23 breakthroughs.',
+      'Twenty-two reproducible Python forensic audits (126 discoveries + 78 Wave 14–15 public-statement cross-checks) of California IRS Form 990 nonprofits, FAC Single Audits, $3.63B state IT overruns, payroll & pension spiking, revolving-door lobbying, FPPC Form 803 overlaps, school CABs, $114.7B special districts & conduit JPAs, and Wave 8–24 breakthroughs.',
     primarySection: 'discoveries',
   },
   {
@@ -1170,9 +1170,9 @@ const SPA_ROUTES = [
   {
     id: 'cases',
     path: '/cases',
-    title: '378 Audited Cases & Sortable Master Ledger (2000–2026) | California Audit',
+    title: '390 Audited Cases & Sortable Master Ledger (2000–2026) | California Audit',
     description:
-      'Compare all 378 audited California fraud, improper payment, unverified outcome, and cost overrun cases (2000–2026) with Era/Domain filters, Log/Linear scale, and CSV export.',
+      'Compare all 390 audited California fraud, improper payment, unverified outcome, and cost overrun cases (2000–2026) with Era/Domain filters, Log/Linear scale, and CSV export.',
     primarySection: 'cases',
   },
   {
@@ -1180,7 +1180,7 @@ const SPA_ROUTES = [
     path: '/regions',
     title: 'California Regional Audit Map & 1999–2026 Timeline | California Audit',
     description:
-      'Interactive 8-region California county & municipal audit map (LA, SF, Alameda, OC, San Diego, Sacramento, Central Valley, Inland Empire) plus 325 chronological accountability milestones.',
+      'Interactive 8-region California county & municipal audit map (LA, SF, Alameda, OC, San Diego, Sacramento, Central Valley, Inland Empire) plus 333 chronological accountability milestones.',
     primarySection: 'regions',
   },
   {
@@ -1188,15 +1188,15 @@ const SPA_ROUTES = [
     path: '/politics',
     title: 'Politicians, 135 Legal/Corruption Cases, Lobbying & Power Network | California Audit',
     description:
-      'Explore 135 court-verified bipartisan California corruption, civil fraud & FPPC cases, $1.025B lobbying spend, 2026 Governor race & PACs, 12 state vendors, a 40-node relationship network, and 439 entities.',
+      'Explore 135 court-verified bipartisan California corruption, civil fraud & FPPC cases, $1.025B lobbying spend, 2026 Governor race & PACs, 12 state vendors, a 40-node relationship network, and 462 entities.',
     primarySection: 'politics',
   },
   {
     id: 'oversight',
     path: '/oversight',
-    title: 'Oversight Ecosystem, Reforms & 1,672 Primary Sources | California Audit',
+    title: 'Oversight Ecosystem, Reforms & 1,692 Primary Sources | California Audit',
     description:
-      'California State Auditor High-Risk list, 7 oversight agencies, structural root causes, legislative reforms tracker, and searchable archive of all 1,672 verified primary source URLs.',
+      'California State Auditor High-Risk list, 7 oversight agencies, structural root causes, legislative reforms tracker, and searchable archive of all 1,692 verified primary source URLs.',
     primarySection: 'oversight',
   },
 ];

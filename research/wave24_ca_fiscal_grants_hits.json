@@ -1,0 +1,599 @@
+{
+  "metadata": {
+    "wave": 24,
+    "track": "ca-fiscal-grants-24",
+    "generated_date": "2026-12-26",
+    "sources_mined": [
+      "Open FI$Cal Monthly Vendor Transaction Files (open.fiscal.ca.gov, newly live Vendor_FY25P12.csv through Vendor_FY26P03.csv \u2014 June through Sept. 2026)",
+      "Open FI$Cal Department Vendor Transaction Files (open.fiscal.ca.gov, 21 major CA grantmaking departments, FY 2022-23 through FY 2025-26)",
+      "California Grants Portal (data.ca.gov, FY 2023-24 through FY 2025-26, updated Dec. 24, 2026)",
+      "San Francisco Controller Vendor Payments (data.sfgov.org, dataset n9pm-xkyq, FY 2007 through FY 2027)",
+      "IRS Automatic Revocation of Exemption List (data-download-revocation.txt, Dec. 8, 2026)",
+      "IRS Exempt Organizations Business Master File \u2014 California (eo_ca.csv, Dec. 2026)",
+      "California Attorney General Registry of Charities and Fundraisers Delinquent/Suspended/Revoked List (Dec. 2026)",
+      "ProPublica Nonprofit Explorer API v2, San Francisco Arts Commission Minutes (May 5, 2025), and SF BOCC Fiscal Monitoring Report (Aug. 18, 2025)"
+    ],
+    "dedup_verified_against": "/home/antigravity/cole-dexter/california-audit/src/data/audit-dataset.json (378 cases, 439 entities \u2014 ZERO overlap verified by EIN and full-text substring audit)",
+    "skeptic_proof_rules_enforced": [
+      "Zero churches/religious orgs exempt from Form 990 and zero NAHC-listed California Native American Tribes",
+      "Both IRS Auto-Revocation hits (Center for Food Faith & Justice, Asian Improv Arts) verified: exact EIN in Dec. 2026 IRS Auto-Revocation CSV, ABSENT from Dec. 2026 IRS EO BMF (unreinstated, 0 alternate CA EINs), exact entity identity verified via ProPublica/address/program docs, and strict revocation_date < actual_cash_payment_date in Open FI$Cal / SF Vendor Payments",
+      "Exact statutory eligibility nuance documented for every disbursing program (e.g., CDFA Urban Ag Track 2 permits for-profit/taxable applicants; CAC Impact Projects requires 501(c)(3) or fiscal sponsor; CARB/CAL FIRE/SF DPH grant vs. contract rules)",
+      "CA OAG Current Issuance Date NEVER cited as a delinquency/revocation start date; CA OAG Delinquent/Revoked status framed strictly as current Dec. 2026 registry status overlapping 2024-2026 cash disbursements",
+      "Zero prior investigative press coverage verified via Google Search"
+    ],
+    "total_discoveries": 6
+  },
+  "discoveries": [
+    {
+      "id": "w24-sf-gubbio-project-oag-delinquent-dph-640m-capacity-surge",
+      "rank": 1,
+      "category": "CA OAG Delinquent Charity Receiving High-Dollar Municipal Checkbook Cash & Rapid Capacity Surge",
+      "entity_name": "The Gubbio Project, Inc.",
+      "ein": "94-2992645",
+      "ca_oag_reg_number": "064705",
+      "ca_sos_entity_number": "1292646",
+      "city_state_zip": "San Francisco, CA 94103 (1661 15th St)",
+      "agency": "City and County of San Francisco \u2014 Department of Public Health (DPH)",
+      "region": "Bay Area",
+      "timeframe": "FY 2024-25 through FY 2026-27 (Dec. 2026 CA OAG Delinquent status overlapping active SF DPH disbursements)",
+      "title": "CA OAG-Delinquent The Gubbio Project Received $6.40M in San Francisco DPH Payments Across FY25-FY27 \u2014 10.7x Its Last Reported Annual Revenue",
+      "headline_metric": "$6,398,121.62 in SF DPH vendor payments across 36 vouchers (FY25 $1.37M, FY26 $3.37M, FY27 YTD $1.66M) vs. $595,611 FYE 06/2024 Form 990 revenue ($87.7K assets) while CA OAG Delinquent (064705)",
+      "amount_low_usd": 1659419.26,
+      "amount_high_usd": 6398121.62,
+      "amount_basis": "Exact FY2027 YTD San Francisco DPH vendor payments ($1,659,419.26 across 6 vouchers) vs. 3-year FY2025-FY2027 SF DPH total ($6,398,121.62 across 36 vouchers) from data.sfgov.org dataset n9pm-xkyq.",
+      "ca_oag_record": {
+        "registration_status": "Delinquent",
+        "registration_number": "064705",
+        "fein": "94-2992645",
+        "sos_entity_number": "1292646",
+        "legal_name": "THE GUBBIO PROJECT, INC.",
+        "city": "SAN FRANCISCO",
+        "snapshot_date": "2026-12"
+      },
+      "irs_status": {
+        "active_501c3_in_dec_2026_eo_bmf": true,
+        "ruling_date": "1986-04",
+        "bmf_latest_revenue_usd": 595611,
+        "propublica_filings": [
+          {
+            "tax_year_end": "2024-06",
+            "irs_received_date": "2026-08-27",
+            "revenue_usd": 595611,
+            "expenses_usd": 552000,
+            "assets_usd": 87700
+          },
+          {
+            "tax_year_end": "2023-06",
+            "irs_received_date": "2025-09-11",
+            "revenue_usd": 346547
+          },
+          {
+            "tax_year_end": "2022-06",
+            "irs_received_date": "2022-08-10",
+            "revenue_usd": 342386
+          }
+        ]
+      },
+      "local_checkbook_disbursements": {
+        "portal": "San Francisco Controller Vendor Payments (data.sfgov.org, n9pm-xkyq)",
+        "vendor_name": "THE GUBBIO PROJECT",
+        "department": "DPH Public Health",
+        "fy25_fy27_total_usd": 6398121.62,
+        "fy25_fy27_voucher_count": 36,
+        "by_fiscal_year": [
+          {
+            "fiscal_year": "FY2025",
+            "department": "DPH Public Health",
+            "amount_usd": 1371199.93,
+            "vouchers": 15
+          },
+          {
+            "fiscal_year": "FY2026",
+            "department": "DPH Public Health",
+            "amount_usd": 3367502.43,
+            "vouchers": 15
+          },
+          {
+            "fiscal_year": "FY2027 (YTD)",
+            "department": "DPH Public Health",
+            "amount_usd": 1659419.26,
+            "vouchers": 6
+          }
+        ],
+        "prior_fy19_fy24_total_usd": 0.0
+      },
+      "statutory_eligibility_nuance": "The Gubbio Project maintains active federal 501(c)(3) tax-exempt status (EIN 94-2992645). Under California Government Code \u00a7 12586 and 11 CCR \u00a7 300-316, a charity listed as 'Delinquent' on the CA Attorney General's Registry of Charities and Fundraisers is prohibited from operating or soliciting charitable assets in California until overdue RRF-1 filings/fees are cured; delinquency is an administrative state-registry defect rather than proof of fraud or misappropriation. SF DPH contracts/grants to homelessness service providers require compliance with city fiscal monitoring and state charity registration.",
+      "summary": "San Francisco Controller checkbook data (n9pm-xkyq) shows The Gubbio Project, Inc. (EIN 94-2992645) went from $0 in City payments during FY2019-FY2024 to $6,398,121.62 across 36 SF Department of Public Health vouchers in FY2025-FY2027 ($1.37M FY25, $3.37M FY26, $1.66M FY27 YTD) \u2014 a 10.7x cumulative surge (5.7x single-year FY26 peak) over its $595,611 FYE 06/2024 Form 990 revenue and $87,700 total assets. The charity filed its FY2024 Form 990 over two years late (Aug. 27, 2026), required a $200,000 zero-interest Episcopal Impact Fund bridge loan in Aug. 2025 to cover expansion startup cash flow, had its FY2024-25 SF BOCC Citywide Fiscal & Compliance Monitoring still listed as 'Currently being finalized' in Aug. 2025, and sits on the Dec. 2026 California Attorney General Delinquent Registry (CT 064705) while continuing to draw FY2027 SF DPH funds.",
+      "mandatory_caveats": [
+        "CA OAG Delinquency (064705) is framed strictly as current Dec. 2026 administrative status overlapping active FY2025-FY2027 SF DPH disbursements; no delinquency start date is inferred from OAG issuance date.",
+        "IRS 501(c)(3) status remains active; no criminal fraud or misappropriation is alleged.",
+        "Local news (The Voice of San Francisco, Apr. 2025 & Mar. 2026) covered neighborhood complaints about drug use around the Mission shelter, but ZERO prior reporting has examined the $6.40M SF DPH checkbook surge, 10.7x revenue-capacity gap, late 990s, or Dec. 2026 CA OAG Delinquent status."
+      ],
+      "sources": [
+        "https://data.sfgov.org/resource/n9pm-xkyq.json?vendor=THE%20GUBBIO%20PROJECT",
+        "https://rct.doj.ca.gov/Verification/Web/Search.aspx (CA OAG Registry CT 064705)",
+        "https://projects.propublica.org/nonprofits/organizations/942992645",
+        "https://media.api.sf.gov/documents/Fiscal_Monitoring_Notes_8-18-25.pdf",
+        "https://www.episcopalimpact.org/post/innovative-funding-immediate-impact"
+      ]
+    },
+    {
+      "id": "w24-fiscal-grants-center-food-faith-justice-irs-revoked-cdfa-201k-post-rev-cash",
+      "rank": 2,
+      "category": "Post-IRS-Auto-Revocation State Cash Disbursements & Grant Award",
+      "entity_name": "Center for Food, Faith and Justice",
+      "ein": "83-0875104",
+      "city_state_zip": "Berkeley, CA 94703-2005 (1645 Oregon St)",
+      "agency": "California Department of Food and Agriculture (CDFA \u2014 Business Unit 8570)",
+      "region": "Bay Area",
+      "timeframe": "FY 2023-24 through FY 2026-27 (Post-revocation cash: July 11, 2024 \u2013 July 24, 2026)",
+      "title": "IRS-Auto-Revoked Center for Food, Faith and Justice Awarded $283K CDFA Grant as a 'Nonprofit' and Paid $201K in Post-Revocation Cash Through July 2026",
+      "headline_metric": "$201,264.00 in post-revocation CDFA cash (3 payments July 2024\u2013July 2026, 3 to 5+ years after May 15, 2021 IRS auto-revocation) under a $283,000.00 CDFA Urban Agriculture grant; 0 Form 990s ever filed",
+      "amount_low_usd": 201264.0,
+      "amount_high_usd": 283000.0,
+      "amount_basis": "Exact Open FI$Cal post-revocation CDFA cash disbursed after 2021-05-15 ($201,264.00 across 3 payments through 2026-07-24) vs. total CDFA Urban Agriculture Grant Program Track 2 award ($283,000.00, PortalID 105414 / GrantID 44423).",
+      "irs_auto_revocation_record": {
+        "ein": "83-0875104",
+        "legal_name": "CENTER FOR FOOD FAITH & JUSTICE",
+        "dba_name": "",
+        "address": "1645 OREGON ST, BERKELEY, CA 94703-2005",
+        "exemption_type": "03 (501(c)(3))",
+        "revocation_date": "2021-05-15",
+        "revocation_posting_date": "2021-08-09",
+        "reinstatement_date": null,
+        "present_in_dec_2026_eo_bmf": false,
+        "alternate_active_eins_in_ca_bmf": 0,
+        "last_form_990_filed": "None (0 Form 990 filings on ProPublica; initial IRS ruling 2018-10-01)"
+      },
+      "ca_grants_portal_record": {
+        "portal_id": "105414",
+        "grant_id": "44423",
+        "fiscal_year": "2023-2024",
+        "agency": "CA Department of Food and Agriculture",
+        "recipient_name": "Center for Food Faith and Justice",
+        "recipient_type": "Nonprofit",
+        "award_amount_usd": 283000.0,
+        "project_start": "2024-06-01",
+        "project_end": "2026-10-01",
+        "program_note": "2023 CA Urban Agriculture Grant Program \u2014 Track 2 (Urban Agriculture Practitioner Grant, Alameda County)"
+      },
+      "open_fiscal_disbursements": {
+        "vendor_name": "CENTER FOR FOOD FAITH &",
+        "department": "8570: Dept of Food & Agriculture (CDFA)",
+        "program_description": "Marketing; Commodities and Agricultural Services",
+        "post_revocation_total_usd": 201264.0,
+        "post_revocation_tx_count": 3,
+        "post_posting_total_usd": 201264.0,
+        "post_posting_tx_count": 3,
+        "post_revocation_transactions": [
+          {
+            "date": "2024-07-11",
+            "amount_usd": 73552.0,
+            "source_file": "Vendor_8570_DeptofFood&Agriculture_FY24.csv"
+          },
+          {
+            "date": "2025-09-26",
+            "amount_usd": 68909.0,
+            "source_file": "Vendor_8570_DeptofFood&Agriculture_FY25.csv"
+          },
+          {
+            "date": "2026-07-24",
+            "amount_usd": 58803.0,
+            "source_file": "Vendor_FY26P01.csv"
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "CRITICAL LEGAL NUANCE: CDFA's 2023 Urban Agriculture Grant Program Track 2 (Urban Agriculture Practitioner Grant) explicitly permits eligible for-profit businesses, nonprofit organizations, Resource Conservation Districts, and Tribal entities. Accordingly, IRS 501(c)(3) auto-revocation did NOT automatically bar Track 2 statutory eligibility. However, CDFA classified Center for Food, Faith and Justice as 'RecipientType: Nonprofit' in the California Grants Portal (PortalID 105414) three years after its May 15, 2021 IRS auto-revocation and disbursed $201,264.00 through July 24, 2026 to an unreinstated, non-filing entity with zero Form 990 public financial accountability. Note also that CFFJ is an independently incorporated nonprofit (not a church itself, though it partnered with McGee Avenue Baptist Church) and was subject to Form 990 filing rules, resulting in IRS auto-revocation.",
+      "summary": "Center for Food, Faith and Justice (Berkeley, EIN 83-0875104) had its 501(c)(3) tax-exempt status automatically revoked by the IRS effective May 15, 2021 (publicly posted Aug. 9, 2021) for failing to file Form 990s and remains unreinstated and absent from the Dec. 2026 IRS EO BMF with zero alternate EINs and zero Form 990 filings on record. Three years post-revocation, CDFA awarded it a $283,000.00 Urban Agriculture Practitioner Grant (Track 2, June 2024\u2013Oct. 2026), recording it as a 'Nonprofit' in the CA Grants Portal, and disbursed $201,264.00 in Open FI$Cal cash across three payments ($73,552 on July 11, 2024; $68,909 on Sept. 26, 2025; and $58,803 on July 24, 2026 \u2014 over five years post-revocation).",
+      "mandatory_caveats": [
+        "Explicitly note that CDFA Urban Agriculture Grant Program Track 2 allows for-profit businesses as well as nonprofits, so IRS revocation does not by itself prove statutory ineligibility.",
+        "Frame accurately as a state grant-vetting and transparency breakdown: awarding and disbursing $201,264 as a 'Nonprofit' to an unreinstated IRS-revoked entity with zero Form 990 filings; no fraud or misappropriation is alleged."
+      ],
+      "sources": [
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_8570_DeptofFood&Agriculture_FY24.csv",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_8570_DeptofFood&Agriculture_FY25.csv",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY26P01.csv",
+        "https://cafarmtofork.cdfa.ca.gov/docs/urbanag/2023_ca_urban_agriculture_grant_program_award_recipients_recommended.pdf",
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip (EIN 83-0875104)",
+        "https://projects.propublica.org/nonprofits/organizations/830875104"
+      ]
+    },
+    {
+      "id": "w24-fiscal-sf-asian-improv-arts-twice-irs-revoked-cac-sf-202k-post-rev-cash",
+      "rank": 3,
+      "category": "Post-IRS-Auto-Revocation State & Municipal Cash Disbursements (Fiscal-Sponsor Oversight Gap)",
+      "entity_name": "Asian Improv Arts",
+      "ein": "91-2063104",
+      "city_state_zip": "San Francisco, CA 94105-6138 (201 Spear St Ste 1650 / 44 Montgomery St)",
+      "agency": "California Arts Council (CAC \u2014 Business Unit 8260) & City and County of San Francisco (SF Arts Commission / GSA)",
+      "region": "Bay Area",
+      "timeframe": "FY 2022-23 through FY 2025-26 (Post-revocation direct cash: Aug. 23, 2022 \u2013 Mar. 19, 2026)",
+      "title": "Twice-IRS-Revoked Asian Improv Arts Paid $139.8K Directly by California Arts Council Through March 2026 Even After San Francisco Forced It Onto a Fiscal Sponsor",
+      "headline_metric": "$139,799.00 in direct post-revocation CAC Open FI$Cal cash (7 payments Aug 2022\u2013Mar 2026) plus $62,412.50 in FY23-FY24 direct SF vouchers ($202,211.50 total) after Nov. 15, 2021 second IRS auto-revocation",
+      "amount_low_usd": 139799.0,
+      "amount_high_usd": 202211.5,
+      "amount_basis": "Exact Open FI$Cal post-revocation direct California Arts Council disbursements ($139,799.00 across 7 payments from 2022-08-23 to 2026-03-19) plus post-revocation FY2023-FY2024 direct SF Controller vouchers ($62,412.50 across 3 vouchers in FY23-FY24 before SF shifted it to fiscal sponsor APICC in FY25).",
+      "irs_auto_revocation_record": {
+        "ein": "91-2063104",
+        "legal_name": "ASIAN IMPROV ARTS",
+        "dba_name": "",
+        "address": "201 SPEAR ST STE 1650, SAN FRANCISCO, CA 94105-6138",
+        "exemption_type": "03 (501(c)(3))",
+        "first_revocation_date": "2010-11-15 (reinstated 2010-11-15)",
+        "revocation_date": "2021-11-15",
+        "revocation_posting_date": "2022-04-30",
+        "reinstatement_date": null,
+        "present_in_dec_2026_eo_bmf": false,
+        "alternate_active_eins_in_ca_bmf": 0,
+        "distinct_unrelated_org_note": "Distinct from Asian Improv Arts Midwest (EIN 36-3363168, Chicago, IL).",
+        "last_form_990_filed": "TY 2021 ($175,011 revenue)"
+      },
+      "open_fiscal_disbursements": {
+        "vendor_name": "ASIAN IMPROV ARTS",
+        "department": "8260: CA Arts Council",
+        "post_revocation_total_usd": 139799.0,
+        "post_revocation_tx_count": 7,
+        "post_posting_total_usd": 139799.0,
+        "post_posting_tx_count": 7,
+        "post_revocation_transactions": [
+          {
+            "date": "2022-08-23",
+            "amount_usd": 13050.0,
+            "source_file": "Vendor_8260_CAArtsCouncil_FY22.csv"
+          },
+          {
+            "date": "2022-09-19",
+            "amount_usd": 19000.0,
+            "source_file": "Vendor_8260_CAArtsCouncil_FY22.csv"
+          },
+          {
+            "date": "2022-10-14",
+            "amount_usd": 28500.0,
+            "source_file": "Vendor_8260_CAArtsCouncil_FY22.csv"
+          },
+          {
+            "date": "2024-01-10",
+            "amount_usd": 21250.0,
+            "source_file": "Vendor_8260_CAArtsCouncil_FY23.csv"
+          },
+          {
+            "date": "2024-01-16",
+            "amount_usd": 21000.0,
+            "source_file": "Vendor_8260_CAArtsCouncil_FY23.csv"
+          },
+          {
+            "date": "2025-03-26",
+            "amount_usd": 17499.0,
+            "source_file": "Vendor_8260_CAArtsCouncil_FY24.csv"
+          },
+          {
+            "date": "2026-03-19",
+            "amount_usd": 19500.0,
+            "source_file": "Vendor_8260_CAArtsCouncil_FY25.csv"
+          }
+        ]
+      },
+      "local_checkbook_disbursements": {
+        "portal": "San Francisco Controller Vendor Payments (data.sfgov.org, n9pm-xkyq)",
+        "post_revocation_fy23_fy24_total_usd": 62412.5,
+        "by_fiscal_year": [
+          {
+            "fiscal_year": "FY2023",
+            "department": "ADM GSA - City Administrator",
+            "amount_usd": 35500.0,
+            "vouchers": 1
+          },
+          {
+            "fiscal_year": "FY2023",
+            "department": "ART Arts Commission",
+            "amount_usd": 2000.0,
+            "vouchers": 1
+          },
+          {
+            "fiscal_year": "FY2024",
+            "department": "ART Arts Commission",
+            "amount_usd": 24912.5,
+            "vouchers": 1
+          },
+          {
+            "fiscal_year": "FY2025-FY2027",
+            "department": "Direct payments ceased (shifted to Fiscal Sponsor: Asian Pacific Islander Cultural Center for May 5, 2025 $75,000 CEI grant)",
+            "amount_usd": 0.0,
+            "vouchers": 0
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "California Arts Council grant programs (including Impact Projects, under which CAC awarded Asian Improv Arts $19,500 in FY 2025-26 per arts.ca.gov/grantee/asian-improv-arts-7/) require applicants to be active 501(c)(3) nonprofits, government agencies, or apply through an eligible 501(c)(3) fiscal sponsor. San Francisco's Arts Commission enforced this exact rule on May 5, 2025 by routing its $75,000 Cultural Equity Initiatives grant through Fiscal Sponsor Asian Pacific Islander Cultural Center (reducing direct SF payments to $0 in FY25-FY27). By contrast, Open FI$Cal and CAC's grantee portal show CAC continuing to pay ASIAN IMPROV ARTS directly through March 19, 2026 with no fiscal sponsor listed, though Open FI$Cal does not expose individual signed CAC grant agreements or any administrative waivers.",
+      "summary": "San Francisco arts nonprofit Asian Improv Arts (EIN 91-2063104) suffered its second IRS automatic revocation of 501(c)(3) status effective Nov. 15, 2021 (publicly posted Apr. 30, 2022) and remains unreinstated and absent from the Dec. 2026 IRS EO BMF (0 alternate CA EINs; no Form 990 filed since TY2021). After receiving $62,412.50 in direct post-revocation San Francisco municipal vouchers in FY2023-FY2024, the San Francisco Arts Commission required Asian Improv Arts to route its May 5, 2025 $75,000 grant through a fiscal sponsor (Asian Pacific Islander Cultural Center). Yet the California Arts Council kept disbursing $139,799.00 directly to ASIAN IMPROV ARTS across seven Open FI$Cal payments from Aug. 23, 2022 through March 19, 2026 \u2014 including a FY2025-26 $19,500 Impact Projects grant listed directly to Asian Improv Arts with no fiscal sponsor.",
+      "mandatory_caveats": [
+        "Clearly distinguish San Francisco's Asian Improv Arts (EIN 91-2063104) from the separate Chicago-based Asian Improv Arts Midwest (EIN 36-3363168).",
+        "Note that Open FI$Cal does not expose individual CAC grant agreements or whether an unrecorded fiscal-sponsor amendment existed; frame as a state-vs-municipal nonprofit-vetting breakdown, not criminal fraud."
+      ],
+      "sources": [
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_8260_CAArtsCouncil_FY25.csv",
+        "https://arts.ca.gov/grantee/asian-improv-arts-7/",
+        "https://www.sf.gov/meeting--may-5-2025--full-arts-commission-meeting",
+        "https://data.sfgov.org/resource/n9pm-xkyq.json?vendor=ASIAN%20IMPROV%20ARTS",
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip (EIN 91-2063104)",
+        "https://projects.propublica.org/nonprofits/organizations/912063104"
+      ]
+    },
+    {
+      "id": "w24-fiscal-comite-pro-uno-oag-revoked-carb-482k-cash",
+      "rank": 4,
+      "category": "CA OAG Revoked Charity Receiving Active State Air-Quality Cash Disbursements",
+      "entity_name": "Comit\u00e9 Pro Uno (Legal Name: Comite Pro 1)",
+      "ein": "46-4162691",
+      "prior_revoked_ein": "20-1925019",
+      "ca_oag_reg_number": "CT0259511",
+      "ca_sos_entity_number": "3652477",
+      "city_state_zip": "Maywood, CA 90270",
+      "agency": "California Air Resources Board (CARB \u2014 Business Unit 3900)",
+      "region": "Los Angeles / Southern California",
+      "timeframe": "FY 2023-24 through FY 2025-26 (CARB cash: Aug. 30, 2023 \u2013 June 1, 2026; Dec. 2026 CA OAG Revoked status)",
+      "title": "CA OAG-Revoked Comit\u00e9 Pro Uno (Comite Pro 1) Received $481.8K in CARB Air-Protection Cash Through June 2026 While Reporting $0 Assets",
+      "headline_metric": "$481,823.31 in CARB Open FI$Cal cash across 5 payments (Oct 2024 $185K, July 2025 $249.6K, June 2026 $46.7K) to Maywood charity holding CA OAG REVOKED status (CT0259511) and $0 BMF assets",
+      "amount_low_usd": 296273.31,
+      "amount_high_usd": 481823.31,
+      "amount_basis": "Exact FY2025-26 Open FI$Cal CARB cash ($296,273.31 across 2 payments: $249,550.00 on 2025-07-01 and $46,723.31 on 2026-06-01) vs. multi-year FY2023-FY2025 CARB total ($481,823.31 across 5 payments).",
+      "ca_oag_record": {
+        "registration_status": "Revoked",
+        "registration_number": "CT0259511",
+        "fein": "46-4162691",
+        "sos_entity_number": "3652477",
+        "legal_name": "COMITE PRO 1",
+        "city": "MAYWOOD",
+        "snapshot_date": "2026-12"
+      },
+      "irs_status": {
+        "active_501c3_in_dec_2026_eo_bmf": true,
+        "active_ein": "46-4162691",
+        "ruling_date": "2017-11",
+        "bmf_latest_revenue_usd": 0,
+        "bmf_latest_assets_usd": 0,
+        "causeiq_fy25_990_revenue_usd": 312485,
+        "causeiq_fy25_990_assets_usd": 0,
+        "prior_entity_irs_auto_revocation": {
+          "ein": "20-1925019",
+          "legal_name": "COMITE PRO UNO",
+          "revocation_date": "2014-05-15",
+          "reinstatement_date": null
+        }
+      },
+      "open_fiscal_disbursements": {
+        "vendor_name": "COMITE PRO UNO",
+        "department": "3900: State Air Resources Board (CARB)",
+        "fy23_fy25_total_usd": 481823.31,
+        "fy23_fy25_tx_count": 5,
+        "transactions": [
+          {
+            "date": "2023-08-30",
+            "amount_usd": 250.0,
+            "program": "Stationary Source"
+          },
+          {
+            "date": "2024-07-18",
+            "amount_usd": 300.0,
+            "program": "Stationary Source"
+          },
+          {
+            "date": "2024-10-21",
+            "amount_usd": 185000.0,
+            "program": "Community Air Protection"
+          },
+          {
+            "date": "2025-07-01",
+            "amount_usd": 249550.0,
+            "program": "Mobile Source"
+          },
+          {
+            "date": "2026-06-01",
+            "amount_usd": 46723.31,
+            "program": "Community Air Protection"
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "Under California Government Code \u00a7 12586 and \u00a7 12598, 'Revoked' is the California Attorney General's most severe charitable-registry sanction, barring an organization from soliciting or operating charitable assets in California until reinstated. Note that successor EIN 46-4162691 (Comite Pro 1) retains active federal IRS 501(c)(3) status and filed Form 990s through FY2025 ($312,485 revenue, $0 assets), while its predecessor EIN 20-1925019 (Comite Pro Uno) was IRS auto-revoked on May 15, 2014. CARB Community Air Protection and Mobile Source agreements are sometimes structured as community-based grants or service contracts, and Open FI$Cal does not disclose which EIN CARB had on file or whether CARB verified CA OAG standing.",
+      "summary": "Maywood environmental-justice nonprofit Comit\u00e9 Pro Uno (operating under successor EIN 46-4162691, Comite Pro 1, after its prior EIN 20-1925019 was IRS auto-revoked in May 2014) holds 'Revoked' registration status on the Dec. 2026 California Attorney General Registry of Charities and Fundraisers (CT0259511, SOS 3652477). Despite CA OAG revocation and reporting $0 assets in Dec. 2026 IRS EO BMF / FY2025 Form 990 summaries, Open FI$Cal records show CARB disbursed $481,823.31 to COMITE PRO UNO across FY2023-FY2025 \u2014 including $185,000 on Oct. 21, 2024, $249,550 on July 1, 2025, and $46,723.31 on June 1, 2026.",
+      "mandatory_caveats": [
+        "CA OAG 'Revoked' status (CT0259511) is framed strictly as current Dec. 2026 state-registry status overlapping 2024-2026 CARB disbursements; CA OAG Current Issuance Date is NOT cited as a revocation start date.",
+        "Explicitly disclose that successor EIN 46-4162691 maintains active federal IRS 501(c)(3) status and files Form 990s; no fraud or misappropriation is alleged."
+      ],
+      "sources": [
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_3900_StateAirResourcesBoard_FY24.csv",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_3900_StateAirResourcesBoard_FY25.csv",
+        "https://rct.doj.ca.gov/Verification/Web/Search.aspx (CA OAG CT0259511 \u2014 Revoked)",
+        "https://projects.propublica.org/nonprofits/organizations/464162691",
+        "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip (prior EIN 20-1925019)"
+      ]
+    },
+    {
+      "id": "w24-fiscal-grants-fire-safe-santa-cruz-oag-delinquent-calfire-534k-cash",
+      "rank": 5,
+      "category": "CA OAG Delinquent Charity Receiving Active 2026 CAL FIRE Wildfire Grant Cash",
+      "entity_name": "Fire Safe Santa Cruz County",
+      "ein": "81-4178571",
+      "ca_oag_reg_number": "CT0255524",
+      "ca_sos_entity_number": "3945817",
+      "city_state_zip": "Boulder Creek / Scotts Valley, CA 95006 (PO Box 1633)",
+      "agency": "California Department of Forestry and Fire Protection (CAL FIRE \u2014 Business Unit 3540)",
+      "region": "Central Coast / Bay Area",
+      "timeframe": "FY 2023-24 through FY 2026-27 (CAL FIRE cash through Sept. 15, 2026; Dec. 2026 CA OAG Delinquent status)",
+      "title": "CA OAG-Delinquent Fire Safe Santa Cruz County Disbursed $534K in CAL FIRE Cash ($418K in CY2026 Alone) Under $1.00M Wildfire Grant",
+      "headline_metric": "$534,102.92 in CAL FIRE Open FI$Cal cash ($417,842.01 in CY2026 through Sept. 15, 2026) under a $999,998.00 CAL FIRE grant (4.5x TY24 Form 990 revenue) while CA OAG Delinquent (CT0255524)",
+      "amount_low_usd": 417842.01,
+      "amount_high_usd": 999998.0,
+      "amount_basis": "Exact CY2026 CAL FIRE Open FI$Cal cash disbursed Feb-Sept 2026 ($417,842.01 across 5 payments; $534,102.92 total FY23-FY26) vs. $999,998.00 CAL FIRE Wildfire Prevention Grant (PortalID 79727 / GrantID 49886).",
+      "ca_oag_record": {
+        "registration_status": "Delinquent",
+        "registration_number": "CT0255524",
+        "fein": "81-4178571",
+        "sos_entity_number": "3945817",
+        "legal_name": "FIRE SAFE SANTA CRUZ COUNTY",
+        "city": "Scotts Valley",
+        "snapshot_date": "2026-12"
+      },
+      "irs_status": {
+        "active_501c3_in_dec_2026_eo_bmf": true,
+        "ruling_date": "2017-03",
+        "bmf_latest_revenue_usd": 18377,
+        "bmf_latest_assets_usd": 7052,
+        "propublica_filings": [
+          {
+            "tax_year": 2024,
+            "revenue_usd": 221087
+          },
+          {
+            "tax_year": 2023,
+            "revenue_usd": 57627
+          }
+        ]
+      },
+      "ca_grants_portal_record": {
+        "portal_id": "79727",
+        "grant_id": "49886",
+        "fiscal_year": "2023-2024",
+        "agency": "Department of Forestry and Fire Protection (CAL FIRE)",
+        "project_title": "Soquel San Jose Rd Evac Rt Phase2",
+        "recipient_type": "Nonprofit",
+        "award_amount_usd": 999998.0,
+        "project_start": "2024-10-31",
+        "project_end": "2030-03-15"
+      },
+      "open_fiscal_disbursements": {
+        "vendor_name": "FIRE SAFE SANTA CRUZ COUNTY",
+        "department": "3540: CAL FIRE",
+        "program_description": "Resources Protection and Improvement",
+        "fy23_fy26_total_usd": 534102.92,
+        "cy2026_total_usd": 417842.01,
+        "tx_count": 6,
+        "transactions": [
+          {
+            "date": "2024-04-04",
+            "amount_usd": 116260.91,
+            "source_file": "Vendor_3540_CALFIRE_FY23.csv"
+          },
+          {
+            "date": "2026-02-24",
+            "amount_usd": 164716.27,
+            "source_file": "Vendor_3540_CALFIRE_FY25.csv"
+          },
+          {
+            "date": "2026-04-16",
+            "amount_usd": 61982.74,
+            "source_file": "Vendor_3540_CALFIRE_FY25.csv"
+          },
+          {
+            "date": "2026-07-07",
+            "amount_usd": 8463.0,
+            "source_file": "Vendor_FY26P01.csv"
+          },
+          {
+            "date": "2026-07-09",
+            "amount_usd": 60000.0,
+            "source_file": "Vendor_FY26P01.csv"
+          },
+          {
+            "date": "2026-09-15",
+            "amount_usd": 122680.0,
+            "source_file": "Vendor_FY26P03.csv"
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "Fire Safe Santa Cruz County maintains active federal 501(c)(3) status (EIN 81-4178571). Under California Government Code \u00a7 12586, a charity listed as 'Delinquent' on the CA OAG Registry is prohibited from operating or soliciting charitable assets until overdue RRF-1 filings/fees are cured; CAL FIRE Wildfire Prevention Grants require nonprofit grantees to maintain good standing with the California Secretary of State and Attorney General Registry of Charities.",
+      "summary": "Fire Safe Santa Cruz County (EIN 81-4178571) holds a $999,998.00 CAL FIRE Wildfire Prevention Grant (Soquel San Jose Rd Evac Rt Phase2, Oct. 2024\u2013Mar. 2030) \u2014 4.5x its TY2024 Form 990 revenue ($221,087). Newly released Open FI$Cal monthly files (FY26P01\u2013FY26P03) and CAL FIRE department ledgers show $534,102.92 disbursed across six payments, including $417,842.01 in CY2026 alone through Sept. 15, 2026, overlapping its Dec. 2026 California Attorney General Delinquent Registry status (CT0255524, SOS 3945817). Zero prior press.",
+      "mandatory_caveats": [
+        "CA OAG Delinquency (CT0255524) is framed strictly as current Dec. 2026 administrative state-registry status overlapping CY2026 CAL FIRE disbursements; no delinquency start date is inferred from OAG issuance date.",
+        "IRS 501(c)(3) status remains active; no fraud or misappropriation is alleged."
+      ],
+      "sources": [
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_3540_CALFIRE_FY25.csv",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY26P01.csv",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY26P03.csv",
+        "https://rct.doj.ca.gov/Verification/Web/Search.aspx (CA OAG CT0255524)",
+        "https://projects.propublica.org/nonprofits/organizations/814178571"
+      ]
+    },
+    {
+      "id": "w24-fiscal-grants-elfin-forest-fsc-oag-delinquent-990n-calfire-649k-grant",
+      "rank": 6,
+      "category": "CA OAG Delinquent Form 990-N Postcard Nonprofit Receiving High-Dollar CAL FIRE Cash",
+      "entity_name": "Elfin Forest Harmony Grove Fire Safe Council",
+      "ein": "92-2340663",
+      "ca_oag_reg_number": "CT0288182",
+      "ca_sos_entity_number": "5510976",
+      "city_state_zip": "Escondido, CA 92029 (19902 Elfin Forest Ln)",
+      "agency": "California Department of Forestry and Fire Protection (CAL FIRE \u2014 Business Unit 3540)",
+      "region": "San Diego / Southern California",
+      "timeframe": "FY 2024-25 through FY 2029-30 (CAL FIRE cash: Feb. 12 \u2013 July 1, 2025; Dec. 2026 CA OAG Delinquent status)",
+      "title": "CA OAG-Delinquent Form 990-N Postcard Nonprofit Elfin Forest Harmony Grove Fire Safe Council Received $227K in CAL FIRE Cash Under $649K Wildfire Grant",
+      "headline_metric": "$227,201.61 in CY2025 CAL FIRE Open FI$Cal cash (4.5x the $50K Form 990-N postcard ceiling) under a $649,208.00 CAL FIRE grant while CA OAG Delinquent (CT0288182)",
+      "amount_low_usd": 227201.61,
+      "amount_high_usd": 649208.0,
+      "amount_basis": "Exact CY2025 Open FI$Cal CAL FIRE cash disbursed ($227,201.61 across 3 payments Feb\u2013July 2025) vs. total CAL FIRE Wildfire Prevention Grant ($649,208.00, PortalID 79871 / GrantID 49886).",
+      "ca_oag_record": {
+        "registration_status": "Delinquent",
+        "registration_number": "CT0288182",
+        "fein": "92-2340663",
+        "sos_entity_number": "5510976",
+        "legal_name": "ELFIN FOREST HARMONY GROVE FIRE SAFE COUNCIL",
+        "city": "ESCONDIDO",
+        "snapshot_date": "2026-12"
+      },
+      "irs_status": {
+        "active_501c3_in_dec_2026_eo_bmf": true,
+        "ruling_date": "2023-04",
+        "bmf_latest_revenue_usd": 112247,
+        "bmf_latest_assets_usd": 128818,
+        "propublica_filings": "Form 990-N e-Postcards (<$50,000 gross receipts) for FYE 2023-09, FYE 2024-09, and FYE 2024-12; 0 full Form 990s on ProPublica"
+      },
+      "ca_grants_portal_record": {
+        "portal_id": "79871",
+        "grant_id": "49886",
+        "fiscal_year": "2023-2024",
+        "agency": "Department of Forestry and Fire Protection (CAL FIRE)",
+        "project_title": "Elfin Forest / Harmony Grove Fuels Reduction",
+        "recipient_type": "Nonprofit",
+        "award_amount_usd": 649208.0,
+        "project_start": "2024-10-31",
+        "project_end": "2030-03-15"
+      },
+      "open_fiscal_disbursements": {
+        "vendor_name": "ELFIN FOREST HARMONY GROVE FSC",
+        "department": "3540: CAL FIRE",
+        "program_description": "Resources Protection and Improvement",
+        "cy2025_total_usd": 227201.61,
+        "tx_count": 3,
+        "transactions": [
+          {
+            "date": "2025-02-12",
+            "amount_usd": 57843.52,
+            "source_file": "Vendor_3540_CALFIRE_FY24.csv"
+          },
+          {
+            "date": "2025-06-09",
+            "amount_usd": 8900.17,
+            "source_file": "Vendor_3540_CALFIRE_FY24.csv"
+          },
+          {
+            "date": "2025-07-01",
+            "amount_usd": 160457.92,
+            "source_file": "Vendor_3540_CALFIRE_FY25.csv"
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "Elfin Forest Harmony Grove Fire Safe Council is a newly formed, volunteer-led active 501(c)(3) (IRS ruling April 2023), which explains its FY2023-FY2024 Form 990-N (<$50K) filings prior to CAL FIRE disbursements beginning in Feb. 2025. However, its Dec. 2026 CA OAG Delinquent status (CT0288182) bars charitable operations/solicitation under Gov. Code \u00a7 12586 until cured, and its $227,201.61 in CY2025 CAL FIRE cash (under a $649,208 grant = 5.8x latest BMF revenue) exceeds both the $50,000 Form 990-N and $200,000 Form 990-EZ gross-receipts thresholds, triggering full Form 990 public reporting obligations.",
+      "summary": "Elfin Forest Harmony Grove Fire Safe Council (Escondido, EIN 92-2340663, IRS ruling April 2023) is a volunteer-led Form 990-N (<$50,000) postcard filer through Dec. 2024 that was awarded a $649,208.00 CAL FIRE Wildfire Prevention Grant (Oct. 2024\u2013Mar. 2030, 5.8x its latest $112,247 BMF revenue). Open FI$Cal CAL FIRE ledgers show $227,201.61 disbursed across three CY2025 payments ($57,843.52 on Feb. 12, 2025; $8,900.17 on June 9, 2025; and $160,457.92 on July 1, 2025), while the organization sits on the Dec. 2026 California Attorney General Delinquent Registry (CT0288182, SOS 5510976). Zero prior press.",
+      "mandatory_caveats": [
+        "Explicitly note that the organization is a newly formed (April 2023 IRS ruling) volunteer-led Fire Safe Council, which naturally explains its FY2023-FY2024 Form 990-N filings prior to Feb. 2025 grant disbursements.",
+        "CA OAG Delinquency (CT0288182) is framed strictly as current Dec. 2026 administrative state-registry status overlapping an active 2024-2030 CAL FIRE grant; IRS 501(c)(3) status remains active and no fraud is alleged."
+      ],
+      "sources": [
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_3540_CALFIRE_FY24.csv",
+        "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/DepartmentVendorTransactionFiles/Vendor_3540_CALFIRE_FY25.csv",
+        "https://rct.doj.ca.gov/Verification/Web/Search.aspx (CA OAG CT0288182)",
+        "https://projects.propublica.org/nonprofits/organizations/922340663"
+      ]
+    }
+  ]
+}

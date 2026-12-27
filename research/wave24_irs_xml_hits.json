@@ -1,0 +1,741 @@
+{
+  "metadata": {
+    "hunter": "irs-xml-miner-24",
+    "wave": 24,
+    "date": "2026-12-26",
+    "track": "Wave 24 Miner 2 \u2014 Nine Completely Untapped 2023, 2025 & 2026 IRS Form 990 TEOS Bulk XML Archives (Part-X-L5-Verified Unwritten/Insolvent Insider Loans & Extreme Related-Party Self-Dealing)",
+    "corpus_scanned": "Nine completely untapped IRS TEOS Form 990 XML bulk archives (2023_TEOS_XML_03A.zip, 2023_TEOS_XML_04A.zip, 2023_TEOS_XML_06A.zip, 2023_TEOS_XML_07A.zip, 2023_TEOS_XML_08A.zip, 2023_TEOS_XML_09A.zip, 2023_TEOS_XML_10A.zip, 2025_TEOS_XML_10A.zip, 2026_TEOS_XML_11C.zip): 341,421 total XML returns and 7,370 California government-funded 501(c)(3)/501(c)(4) Form 990 filings scanned with ZERO EIN/name overlap against src/data/audit-dataset.json (378 cases, 439 entities) and all prior research/wave*.json files.",
+    "wave22_23_skeptic_rule_enforcement": "MANDATORY Part X Balance-Sheet Direction Verification enforced programmatically across all 341,421 returns: every Schedule L Part II loan FROM an organization to an insider was accepted ONLY when raw XML Form 990 Part X Line 5 (ReceivablesFromOfficersEtcGrp) mathematically reconciled into TotalAssetsGrp EOY and confirmed a non-zero asset receivable (with Part X Line 22 LoansFromOfficersDirectorsGrp explicitly checked and reported).",
+    "batches_scanned": [
+      {
+        "zip_name": "2023_TEOS_XML_03A.zip",
+        "total_xml": 36224,
+        "ca_gov_990": 685
+      },
+      {
+        "zip_name": "2023_TEOS_XML_04A.zip",
+        "total_xml": 42995,
+        "ca_gov_990": 943
+      },
+      {
+        "zip_name": "2023_TEOS_XML_06A.zip",
+        "total_xml": 29240,
+        "ca_gov_990": 517
+      },
+      {
+        "zip_name": "2023_TEOS_XML_07A.zip",
+        "total_xml": 38027,
+        "ca_gov_990": 742
+      },
+      {
+        "zip_name": "2023_TEOS_XML_08A.zip",
+        "total_xml": 42301,
+        "ca_gov_990": 942
+      },
+      {
+        "zip_name": "2023_TEOS_XML_09A.zip",
+        "total_xml": 35070,
+        "ca_gov_990": 713
+      },
+      {
+        "zip_name": "2023_TEOS_XML_10A.zip",
+        "total_xml": 56858,
+        "ca_gov_990": 1556
+      },
+      {
+        "zip_name": "2025_TEOS_XML_10A.zip",
+        "total_xml": 9836,
+        "ca_gov_990": 213
+      },
+      {
+        "zip_name": "2026_TEOS_XML_11C.zip",
+        "total_xml": 50870,
+        "ca_gov_990": 1059
+      }
+    ],
+    "rejected_candidates": [
+      "Global Family Care Network Inc (20-8346599, Bakersfield, 2026_TEOS_XML_11C.zip): excluded after reading Schedule L Part V verbatim \u2014 the $279,481 balance was due TO the Executive Director for start-up costs advanced on a reimbursement basis, and the $50,000 went to a Scottish affiliate (SCIO), not personal extraction.",
+      "Halle Project (27-1088487, San Luis Obispo, 2023_TEOS_XML_04A.zip): Part-X-L5-verified $144,371 loan to President/CFO Tyler Wohlford ('CC AND LOAN'), but excluded in favor of ThePlace4Grace (75.1% gov-funded, $571,075 gov grants) because Halle Project had only $6,375 (4.06%) in government grants and checked written/approved=true.",
+      "Pro Arts Inc (94-2259269, Oakland, 2023_TEOS_XML_06A.zip & 07A.zip): consecutive-year sworn Part VI Line 5 diversions ($29,000 stolen credit card/bank info from unsecured admin files + $15,000 equipment break-in theft), but excluded as external third-party theft/physical security lapses rather than internal insider diversion.",
+      "Irvine Child Development Center (33-0312230, Irvine, 2023_TEOS_XML_07A.zip): excluded as external mailbox check-washing theft ($36,850) fully refunded by the bank in the subsequent fiscal year.",
+      "Kids Cures Foundation (26-3909923, Beaumont, 2023_TEOS_XML_10A.zip): excluded because Part VI Line 5 was checked true with a boilerplate Schedule O entry ('Minutes are on file.') providing no diversion narrative.",
+      "Pepperdine University (95-1644037, Malibu, 2023_TEOS_XML_06A.zip) and Beckman Research Institute of the City of Hope (95-3432210, Duarte, 2023_TEOS_XML_08A.zip): excluded as routine large-university/hospital executive relocation loans and spouse employment.",
+      "Regional Centers (Alta California Regional Center 94-1720511, San Diego Imperial Counties 95-3735517, Valley Mountain Regional Center 94-2251069): excluded because California Lanterman Act boards statutorily include service-provider representatives whose agencies receive state DDS purchase-of-service reimbursements."
+    ],
+    "summary": "Programmatic bulk mining of 341,421 XML returns across 9 completely untapped 2023, 2025 & 2026 IRS TEOS archives (7,370 CA government-funded 501(c)(3)/501(c)(4) Form 990s) surfaced 6 provable, 100% raw-XML-verified, Part-X-reconciled, previously unreported California nonprofit governance/financial anomalies (all verified zero_prior_press_coverage=true and 0 EIN/name overlap with audit-dataset.json and all prior research waves): (1) Sequoia Foundation ($571,796 Part-X-Line-5-verified UNWRITTEN, UNAPPROVED officer receivable from CEO John Petterson = 108.3% of net assets at a 97.5%-gov-funded HHS/CDC contractor whose board includes the CEO's son and lacks audit, whistleblower, retention, and 990-review controls); (2) The California Medical Innovations Institute Inc ($456,606 in Schedule L Part IV deals across 3 Chairman/CEO Dr. Ghassan Kassab-owned firms\u2014including $279,399 outbound facility rent to Kassab Global Biotech LLC\u2014at a 92.6%-gov-funded NIH grantee chronically insolvent at -$903,109 net assets under a 2/4 independent board); (3) Cabrillo Montessori Schools Inc ($528,219 = 34.37% of revenue paid to SV Montessori, co-owned by President/ED Colleen Noll and CFO Michael Harding, alongside 3 unwritten/unapproved insider loans and misreported 5/5 board independence without audit, whistleblower, or retention policies); (4) Outreach Concern Inc ($410,000 = 33.05% of revenue and 99.1% of consulting spend paid to Founder/CEO/Board Member Fredrick Capaldi's firm Capaldi & Associates while reporting $0 Part VII officer pay for 46 hrs/week, with no audit and Schedule O admitting 'NO REVIEW WAS OR WILL BE CONDUCTED' of Form 990); (5) Scharp-Lacy Research Institute (100.0% government-funded at $322,378 passing 100.0% of revenue straight through to Scientific Director David Scharp's for-profit Prodo Laboratories Inc., leaving the charity insolvent at -$1,227 under a 0-hr/wk 3-person board with no audit and no subsequent filings after TY2022); and (6) ThePlace4Grace ($38,599 Part-X-Line-5-verified UNWRITTEN 'Personal' loan FROM a 75.1%-gov-funded reentry charity TO Executive Director Karen McDaniel\u2014tripling from $12,734\u2014under a 0/7 (0%) independent board lacking audit, whistleblower, and retention policies).",
+    "non_additive_policy": "Strictly non-additive: never sums unlike measures across filings or categories. Each headline_metric_usd represents a single-filing primary-record figure directly verified from raw IRS Form 990 XML."
+  },
+  "discoveries": [
+    {
+      "id": "w24-irs-01",
+      "category": "insider_loan_unwritten_insolvency",
+      "ein": "33-0100208",
+      "org_name": "Sequoia Foundation",
+      "city": "San Diego",
+      "state": "CA",
+      "domain": "Public Health & Federal Research Contractor",
+      "taxonomy_id": "insider_loan_unwritten",
+      "tax_yr": "2025",
+      "tax_period_begin": "2025-01-01",
+      "tax_period_end": "2025-12-31",
+      "return_ts": "2026-11-24T14:58:53-08:00",
+      "headline_metric_usd": 571796,
+      "headline_metric_label": "Part-X-L5-Verified Unwritten, Unapproved Officer Receivable from CEO John Petterson (108.3% of Net Assets)",
+      "irs_provenance": {
+        "object_id": "202603289349301465",
+        "xml_filename": "202603289349301465_public.xml",
+        "zip_filename": "2026_TEOS_XML_11C.zip",
+        "zip_member": "202603289349301465_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11C.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/330100208"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1403447,
+        "CYTotalRevenueAmt": 1439272,
+        "GovGrantsPctOfRevenue": 97.51,
+        "CYTotalExpensesAmt": 1346128,
+        "CYRevenuesLessExpensesAmt": 93144,
+        "TotalAssetsEOYAmt": 1163855,
+        "TotalLiabilitiesEOYAmt": 635770,
+        "NetAssetsOrFundBalancesBOYAmt": 434941,
+        "NetAssetsOrFundBalancesEOYAmt": 528085,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 549365,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 571796,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($70,237) + Savings ($238,205) + AccountsReceivable ($283,617) + ReceivablesFromOfficersEtcGrp ($571,796) = $1,163,855 == TotalAssetsGrp EOY",
+        "VotingMembersGoverningBodyCnt": 4,
+        "VotingMembersIndependentCnt": 3,
+        "FamilyOrBusinessRlnInd": true,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": false,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": false,
+        "CompensationProcessCEOInd": false
+      },
+      "schedule_l_part_ii_loans": [
+        {
+          "person": "john petterson",
+          "relationship": "ceo",
+          "purpose": "",
+          "loan_to_org_checkbox": true,
+          "loan_from_org_checkbox": false,
+          "part_x_balance_sheet_direction": "CONFIRMED ASSET RECEIVABLE OWED BY CEO TO FOUNDATION (Part X Line 5 = $571,796 EOY, $549,365 BOY; Part X Line 22 = $0 BOY/EOY; Schedule L checkbox inverted)",
+          "original_principal_amt": 0,
+          "balance_due_amt": 571796,
+          "default_ind": false,
+          "board_approval_ind": false,
+          "written_agreement_ind": false
+        }
+      ],
+      "part_vii_officers": [
+        {
+          "name": "john petterson",
+          "title": "President & CEO",
+          "hours": 20.0,
+          "comp": 51182
+        },
+        {
+          "name": "ryan petterson",
+          "title": "Director",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "tom kelly",
+          "title": "Director",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "mike orbach",
+          "title": "Chairman",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "richard kreutzer",
+          "title": "Director",
+          "hours": 1.0,
+          "comp": 0
+        }
+      ],
+      "verbatim_schedule_o": [
+        "Form 990, Part VI, Section A, Line 2: ryan petterson, board director is the son of John Petterson, sequoia foundation's president and ceo.",
+        "Form 990, Part VI, Section B, Line 11b: After this Form 990 was prepared by the outside CPA, it was fully reviewed by the Sequoia Foundation in house accountant."
+      ],
+      "cross_checks": {
+        "propublica_multi_year": "14 filings on ProPublica (501(c)(3), ruling 1985-10-01); NA was -$63,130 (TY2020), $124,591 (TY2021), $563,049 (TY2022), $596,194 (TY2023), $434,941 (TY2024), $528,085 (TY2025). Without the $571,796 officer receivable, TY2025 net assets would be -$43,711 (insolvent).",
+        "usaspending_gov": "18 HHS federal grants totaling $29,976,434 + 9 HHS federal contracts totaling $2,879,017, including ACTIVE CDC/HHS contract 75D30123C16559 ($1,232,100, 2023-06-13 to 2027-05-14).",
+        "irs_eo_status": "Active 501(c)(3) (subsection 03, deductibility 1); not auto-revoked.",
+        "zero_prior_press_coverage": true,
+        "press_search_summary": "Google search for 'Sequoia Foundation' 'John Petterson' loan/audit/investigation/fraud returned only ProPublica 990 profiles and academic papers \u2014 zero investigative journalism or regulatory enforcement coverage."
+      },
+      "finding_summary": "Sequoia Foundation (San Diego), a 97.5%-government-funded public-health research contractor holding $32.86M in historical HHS grants/contracts and an active $1.23M CDC contract through May 2027, carries a Part-X-Line-5-verified $571,796 unwritten, unapproved officer receivable from President & CEO John Petterson (up from $549,365 BOY; Part X Line 22 = $0). The receivable equals 108.3% of total net assets ($528,085) and 49.1% of total assets ($1,163,855), meaning the foundation would be insolvent (-$43,711) without it. Despite $1.40M in annual government grants, the 4-person board includes the CEO's son (Ryan Petterson), has no audited financials, no whistleblower or document-retention policy, no CEO compensation review process, and does not review Form 990 prior to filing."
+    },
+    {
+      "id": "w24-irs-02",
+      "category": "related_party_self_dealing",
+      "ein": "46-2953382",
+      "org_name": "The California Medical Innovations Institute Inc",
+      "city": "San Diego",
+      "state": "CA",
+      "domain": "Biomedical Research (NIH Grantee)",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2025",
+      "tax_period_begin": "2025-01-01",
+      "tax_period_end": "2025-12-31",
+      "return_ts": "2026-11-16T09:00:54-08:00",
+      "headline_metric_usd": 456606,
+      "headline_metric_label": "Schedule L Part IV Related-Party Transactions with 3 Chairman/CEO Dr. Ghassan Kassab Entities ($279,399 Outbound Facility Rent + $177,207 Inbound Research/Suite Fees) at Chronically Insolvent (-$903,109) NIH Grantee",
+      "irs_provenance": {
+        "object_id": "202603209349310785",
+        "xml_filename": "202603209349310785_public.xml",
+        "zip_filename": "2026_TEOS_XML_11C.zip",
+        "zip_member": "202603209349310785_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_11C.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/462953382"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 6019725,
+        "CYTotalRevenueAmt": 6504553,
+        "GovGrantsPctOfRevenue": 92.55,
+        "CYTotalExpensesAmt": 6403153,
+        "CYRevenuesLessExpensesAmt": 101400,
+        "TotalAssetsEOYAmt": 4693159,
+        "TotalLiabilitiesEOYAmt": 5596268,
+        "NetAssetsOrFundBalancesBOYAmt": -1004509,
+        "NetAssetsOrFundBalancesEOYAmt": -903109,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "VotingMembersGoverningBodyCnt": 4,
+        "VotingMembersIndependentCnt": 2,
+        "FamilyOrBusinessRlnInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": true,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": true,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": true
+      },
+      "schedule_l_part_iv_transactions": [
+        {
+          "name": "KASSAB GLOBAL BIOTECH",
+          "relationship": "CEO Family Owned",
+          "amount": 279399,
+          "direction": "Outbound (Institute paid rent to Kassab Global Biotech, LLC)",
+          "description": "RENT OF FACILITY"
+        },
+        {
+          "name": "3DT HOLDINGS LLC",
+          "relationship": "CEO 50%",
+          "amount": 113259,
+          "direction": "Inbound (Sponsored research services provided by Institute to 3DT Holdings, LLC; FAC Single Audit also confirms HHS ALN 93.837 pass-through grants via 3DT Holdings, LLC)",
+          "description": "SERVICES"
+        },
+        {
+          "name": "ACCULAB",
+          "relationship": "CEO Part Owner",
+          "amount": 63948,
+          "direction": "Inbound (Surgical suites & animal care facility vendor services provided by Institute to Acculab)",
+          "description": "Vendor Services"
+        }
+      ],
+      "part_vii_officers": [
+        {
+          "name": "Ghassan Kassab",
+          "title": "Chairman",
+          "hours": 30.0,
+          "comp": 195692,
+          "other_comp": 54301
+        },
+        {
+          "name": "Hans Gregersen",
+          "title": "Board Member (CEO in TY24)",
+          "hours": 40.0,
+          "comp": 102293,
+          "other_comp": 27252
+        },
+        {
+          "name": "Julius Guccione",
+          "title": "Board Member",
+          "hours": 2.0,
+          "comp": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "Abdulkader Rahmo",
+          "title": "Board Member",
+          "hours": 2.0,
+          "comp": 0,
+          "other_comp": 0
+        }
+      ],
+      "verbatim_schedule_l_part_v_excerpt": "RENT OF FACILITY: THE INSTITUTE ENTERED INTO A WRITTEN LEASE AGREEMENT WITH KASSAB GLOBAL BIOTECH, LLC. THE TERMS OF THE LEASE WERE REVIEWED AND APPROVED BY THE DISINTERESTED MEMBERS OF THE BOARD OF DIRECTORS IN 2015... VENDOR SERVICES: THE INSTITUTE ENTERED INTO A VENDOR SERVICES AGREEMENT TO PROVIDE OCCASIONAL SERVICES TO FOR PROFIT ENTITIES, SOME OF WHICH WERE ENTITIES THAT ARE OWNED IN PART BY DR. KASSAB OR HIS FAMILY MEMBERS... SPONSORED RESEARCH: THE INSTITUTE ENTERED INTO AN AGREEMENT TO PROVIDE SPONSORED RESEARCH SERVICES TO 3DT HOLDINGS, LLC, AN ENTITY OWNED IN PART BY DR. KASSAB.",
+      "cross_checks": {
+        "propublica_multi_year": "11 filings on ProPublica (501(c)(3), ruling 2014-09-01). Net assets collapsed from +$779,551 (TY2020) -> +$522,013 (TY2021) -> +$57,006 (TY2022) -> -$421,454 (TY2023) -> -$1,004,509 (TY2024) -> -$903,109 (TY2025).",
+        "usaspending_and_fac": "USAspending shows $2.74M direct HHS/DoD grants (R01HL117990, W81XWH1910087); FY2025 Single Audit reports $4.5M federal HHS/NIH research expenditures including $1.8M Cardiovascular Diseases Research (ALN 93.837) 'Direct and through 3DT Holdings, LLC and 1 more'.",
+        "irs_eo_status": "Active 501(c)(3) (subsection 03, deductibility 1); not auto-revoked.",
+        "zero_prior_press_coverage": true,
+        "press_search_summary": "Google search returned only ProPublica/Philanthropy.org 990 profiles and PubMed papers \u2014 zero investigative journalism or regulatory enforcement coverage."
+      },
+      "finding_summary": "The California Medical Innovations Institute Inc (San Diego), a 92.6%-government-funded NIH biomedical research nonprofit ($6.02M in TY2025 government grants), has been chronically insolvent for three consecutive years (-$421,454 in TY23, -$1,004,509 in TY24, -$903,109 in TY25) while operating under a 4-person board where only 2 of 4 voting members (50%) are independent. Meanwhile, the institute reported $456,606 in TY2025 Schedule L Part IV transactions across three for-profit firms owned by Chairman Dr. Ghassan Kassab (who also drew $249,993 in total compensation) and his family\u2014including $279,399 in outbound facility rent paid to Kassab Global Biotech, LLC under a 2015 lease, plus $177,207 in inbound surgical-suite/sponsored-research fees with 3DT Holdings LLC (which also passes through HHS ALN 93.837 grants) and Acculab."
+    },
+    {
+      "id": "w24-irs-03",
+      "category": "related_party_self_dealing",
+      "ein": "81-2165076",
+      "org_name": "Cabrillo Montessori Schools Inc",
+      "city": "Santa Clara",
+      "state": "CA",
+      "domain": "Education & Childcare",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2022",
+      "tax_period_begin": "2022-01-01",
+      "tax_period_end": "2022-12-31",
+      "return_ts": "2023-10-09T16:20:00-05:00",
+      "headline_metric_usd": 528219,
+      "headline_metric_label": "Related-Party Management Payments to ED/CFO-Owned SV Montessori (34.37% of Total Revenue) Alongside 3 Unwritten/Unapproved Insider Loans & Misreported 5/5 Board Independence",
+      "irs_provenance": {
+        "object_id": "202302829349301480",
+        "xml_filename": "202302829349301480_public.xml",
+        "zip_filename": "2023_TEOS_XML_10A.zip",
+        "zip_member": "2023_TEOS_XML_10A/202302829349301480_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2023/2023_TEOS_XML_10A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/812165076"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 104383,
+        "CYTotalRevenueAmt": 1537075,
+        "GovGrantsPctOfRevenue": 6.79,
+        "CYTotalExpensesAmt": 1428043,
+        "CYRevenuesLessExpensesAmt": 109032,
+        "TotalAssetsEOYAmt": 267915,
+        "TotalLiabilitiesEOYAmt": 364,
+        "NetAssetsOrFundBalancesBOYAmt": 159719,
+        "NetAssetsOrFundBalancesEOYAmt": 267551,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 18835,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "VotingMembersGoverningBodyCnt": 5,
+        "VotingMembersIndependentCnt": 5,
+        "BoardIndependenceAnomaly": "Claims 5/5 independent voting members despite 2 voting members (Colleen Noll & Michael Harding, 40%) co-owning the $528,219 Schedule L Part IV contractor SV Montessori.",
+        "FamilyOrBusinessRlnInd": true,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": false,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": true
+      },
+      "schedule_l_part_iv_transactions": [
+        {
+          "name": "SV MONTESSORI (SVM)",
+          "relationship": "OWNED BY COLLEEN NOLL (EXECUTIVE DIRECTOR) AND MICHAEL HARDING (CFO)",
+          "amount": 528219,
+          "description": "SVM RESOURCES PROVIDE SERVICES IN THE AREAS OF MARKETING AND ENROLLMENT, ACCOUNTING AND BOOKKEEPING, LICENSE COMPLIANCE AND REPORTING, HR SUPPORT INCLUDING RECRUITING, ONBOARDING AND TRAINING NEW EMPLOYEES AND EXITING OF FORMER EMPLOYEES. SVM ALSO PROVIDES ACCESS TO EMPLOYEE BENEFITS SUCH AS KAISER HEALTH CARE AND A RETIREMENT (401K) PLAN."
+        }
+      ],
+      "schedule_l_part_ii_loans_to_org": [
+        {
+          "person": "SV MONTESSORI (SVM)",
+          "orig_amt": 71290,
+          "bal_due": 0,
+          "loan_to_org": true,
+          "written": false,
+          "approved": false
+        },
+        {
+          "person": "CRESCENT MONTESSORI",
+          "orig_amt": 9228,
+          "bal_due": 0,
+          "loan_to_org": true,
+          "written": false,
+          "approved": false
+        },
+        {
+          "person": "MAIN STREET MONTESSORI",
+          "orig_amt": 5086,
+          "bal_due": 0,
+          "loan_to_org": true,
+          "written": false,
+          "approved": false
+        }
+      ],
+      "part_vii_officers": [
+        {
+          "name": "COLLEEN NOLL",
+          "title": "PRESIDENT/FOUNDER/EX DIR",
+          "hours": 10.0,
+          "comp": 0
+        },
+        {
+          "name": "MICHAEL HARDING",
+          "title": "TREASURER/CFO",
+          "hours": 10.0,
+          "comp": 0
+        },
+        {
+          "name": "BREANNA WIGLE",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "PHIL DOLAN",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "CINDY BAPTISTE",
+          "title": "SECRETARY/FUNDRAISING CH",
+          "hours": 1.0,
+          "comp": 0
+        }
+      ],
+      "verbatim_schedule_o": [
+        "FORM 990, PART VI, SECTION A, LINE 2: THE FOUNDER AND EXECUTIVE DIRECTOR, COLLEEN NOLL, AND TREASURER/CFO, MICHAEL HARDING, ARE PARTNERS IN THREE OTHER MONTESSORI SCHOOLS AND A MONTESSORI MANAGEMENT COMPANY",
+        "FORM 990, PART VI, SECTION B, LINE 11B: THE BOARD HAS AUTHORIZED THE EXECUTIVE DIRECTOR TO FILE THE RETURN WITHOUT NEEDING FORMAL APPROVAL. A COPY OF THE EXEMPT RETURNS ARE PROVIDED TO THE BOARD PRIOR TO FILING",
+        "FORM 990, PART XI, LINE 9:: FOREGIVENESS OF LOAN -1,200."
+      ],
+      "cross_checks": {
+        "propublica_multi_year": "9 filings on ProPublica (501(c)(3), ruling 2018-08-01). Revenue remained steady at $1.46M (TY2023) and $1.41M (TY2024) with net assets $286,569 (TY2023) and $314,665 (TY2024).",
+        "usaspending_gov": "0 direct federal awards (government grants represent state/local childcare/education funding).",
+        "irs_eo_status": "Active 501(c)(3) (subsection 03, deductibility 1); not auto-revoked.",
+        "zero_prior_press_coverage": true,
+        "press_search_summary": "Google search for 'Cabrillo Montessori' 'Colleen Noll' / 'SV Montessori' audit/investigation/fraud returned zero results."
+      },
+      "finding_summary": "Cabrillo Montessori Schools Inc (Santa Clara), a 501(c)(3) school receiving $104,383 in TY2022 government grants, routed $528,219 (34.37% of its $1.54M total revenue) to SV Montessori (SVM), a for-profit management company co-owned by its own President/Founder/Executive Director Colleen Noll and Treasurer/CFO Michael Harding. Both insiders report $0 W-2 salary while serving on a 5-member board that falsely reports 5/5 (100%) independent directors despite Noll and Harding's $528,219 business relationship. The return also discloses three unwritten, unapproved insider loans ($85,604 combined original principal from three Noll/Harding-owned Montessori entities), lacks audited financials, whistleblower and document-retention policies, and authorizes the Executive Director to file Form 990 without formal board approval."
+    },
+    {
+      "id": "w24-irs-04",
+      "category": "related_party_self_dealing",
+      "ein": "33-0615542",
+      "org_name": "Outreach Concern Inc",
+      "city": "Santa Ana",
+      "state": "CA",
+      "domain": "School Counseling & Youth Mental Health",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2022",
+      "tax_period_begin": "2022-07-01",
+      "tax_period_end": "2023-06-30",
+      "return_ts": "2023-10-18T15:20:35-05:00",
+      "headline_metric_usd": 410000,
+      "headline_metric_label": "Consulting Payments to Founder/President/CEO Fredrick Capaldi's Firm Capaldi & Associates (33.05% of Revenue; 99.1% of Consulting Spend) with $0 Part VII Officer Pay, No Audit & No Board 990 Review",
+      "irs_provenance": {
+        "object_id": "202322919349301722",
+        "xml_filename": "202322919349301722_public.xml",
+        "zip_filename": "2023_TEOS_XML_10A.zip",
+        "zip_member": "2023_TEOS_XML_10A/202322919349301722_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2023/2023_TEOS_XML_10A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/330615542"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 288909,
+        "CYTotalRevenueAmt": 1240433,
+        "GovGrantsPctOfRevenue": 23.29,
+        "CYTotalExpensesAmt": 1034089,
+        "CYRevenuesLessExpensesAmt": 206344,
+        "TotalAssetsEOYAmt": 2533738,
+        "TotalLiabilitiesEOYAmt": 0,
+        "NetAssetsOrFundBalancesBOYAmt": 2327394,
+        "NetAssetsOrFundBalancesEOYAmt": 2533738,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "VotingMembersGoverningBodyCnt": 4,
+        "VotingMembersIndependentCnt": 3,
+        "FamilyOrBusinessRlnInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": true,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": false,
+        "CompensationProcessCEOInd": true
+      },
+      "schedule_l_part_iv_transactions": [
+        {
+          "name": "CAPALDI & ASSOCIATES",
+          "relationship": "FOUNDER IS A BOARD MEMBER",
+          "amount": 410000,
+          "description": "CAPALDI & ASSOCIATES PROVIDES CONSULTING SERVICES TO THE ORGANIZATION"
+        }
+      ],
+      "part_vii_officers": [
+        {
+          "name": "FREDRICK CAPALDI",
+          "title": "PRESIDENT & CEO",
+          "hours": 46.0,
+          "comp": 0
+        },
+        {
+          "name": "BILL O'CONNELL SR",
+          "title": "MEMBER BOARD",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "EDWARD WOLFE",
+          "title": "MEMBER BOARD",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "MIKE HALL",
+          "title": "MEMBER BOARD",
+          "hours": 1.0,
+          "comp": 0
+        }
+      ],
+      "verbatim_schedule_o": [
+        "FORM 990, PART VI, SECTION B, LINE 11B: NO REVIEW WAS OR WILL BE CONDUCTED.",
+        "FORM 990, PART IX, LINE 11G: PAYROLL SERVICES: PROGRAM SERVICE EXPENSES 0. MANAGEMENT AND GENERAL EXPENSES 5,599. FUNDRAISING EXPENSES 0. TOTAL EXPENSES 5,599. CONSULTANT: PROGRAM SERVICE EXPENSES 413,575. MANAGEMENT AND GENERAL EXPENSES 0. FUNDRAISING EXPENSES 0. TOTAL EXPENSES 413,575."
+      ],
+      "cross_checks": {
+        "propublica_multi_year": "14 filings on ProPublica (501(c)(3), ruling 1994-09-01). Continued operating through FY2025 with revenue $1,240,501 (FY24) and $1,226,820 (FY25), net assets growing to $2,965,643, and Fredrick Capaldi still reporting $0 Part VII officer compensation.",
+        "usaspending_gov": "0 direct federal awards (government grants are California public school / local education agency funds).",
+        "irs_eo_status": "Active 501(c)(3) (subsection 03, deductibility 1); never revoked.",
+        "zero_prior_press_coverage": true,
+        "press_search_summary": "Google search for 'Outreach Concern' 'Capaldi & Associates' / 'Fredrick Capaldi' audit/investigation/fraud returned only automated Philanthropy.org 990 profiles \u2014 zero investigative press."
+      },
+      "finding_summary": "Outreach Concern Inc (Santa Ana), a 23.3%-government-funded school-counseling nonprofit ($288,909 in TY2022 government grants), paid $410,000\u201433.05% of total revenue and 99.1% of its entire $413,575 consulting budget\u2014to Capaldi & Associates, the private consulting firm of its Founder, President & CEO, and Board Member Fredrick Capaldi. Despite working 46 hours per week as President & CEO, Capaldi reports $0 W-2 officer compensation on Part VII (a pattern continuing through FY2025), effectively routing executive pay through a related-party vendor while maintaining a 4-person board, conducting no independent financial audit, and swearing on Schedule O Line 11b: 'NO REVIEW WAS OR WILL BE CONDUCTED.'"
+    },
+    {
+      "id": "w24-irs-05",
+      "category": "related_party_self_dealing",
+      "ein": "20-5582067",
+      "org_name": "Scharp-Lacy Research Institute",
+      "city": "Aliso Viejo",
+      "state": "CA",
+      "domain": "Biomedical Research (Islet Transplantation)",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2022",
+      "tax_period_begin": "2022-01-01",
+      "tax_period_end": "2022-12-31",
+      "return_ts": "2023-03-30T15:46:23-05:00",
+      "headline_metric_usd": 322378,
+      "headline_metric_label": "100.0% of Government-Grant Revenue Passed Directly Through to Scientific Director's For-Profit Prodo Laboratories Inc., Leaving Charity Insolvent (-$1,227) Under a 0-Hour/Week 3-Person Board",
+      "irs_provenance": {
+        "object_id": "202320899349301342",
+        "xml_filename": "202320899349301342_public.xml",
+        "zip_filename": "2023_TEOS_XML_04A.zip",
+        "zip_member": "2023_TEOS_XML_04A/202320899349301342_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2023/2023_TEOS_XML_04A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/205582067"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 322378,
+        "CYTotalRevenueAmt": 322378,
+        "GovGrantsPctOfRevenue": 100.0,
+        "CYTotalExpensesAmt": 324273,
+        "CYRevenuesLessExpensesAmt": -1895,
+        "TotalAssetsEOYAmt": 268,
+        "TotalLiabilitiesEOYAmt": 1495,
+        "NetAssetsOrFundBalancesBOYAmt": 668,
+        "NetAssetsOrFundBalancesEOYAmt": -1227,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 1495,
+        "VotingMembersGoverningBodyCnt": 3,
+        "VotingMembersIndependentCnt": 3,
+        "FamilyOrBusinessRlnInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": false
+      },
+      "schedule_l_part_iv_transactions": [
+        {
+          "name": "PRODO LABORATORIES INC",
+          "relationship": "SCIENTIFIC DIRECTOR OF SCHARP-LACY IS A SHAREHOLDER IN PRODO LABORATORIES.",
+          "amount": 322378,
+          "description": "PRODO LABORATORIES, INC. PROVIDES RESEARCH EMPLOYEES AND MATERIALS TO THE SCHARP-LACY RESEARCH INSTITUTE."
+        }
+      ],
+      "schedule_l_part_ii_loans_to_org": [
+        {
+          "person": "PRODO LABORATORIES INC",
+          "relationship": "SCIENTIFIC DIRECTOR",
+          "purpose": "ACCOUNTING FEES",
+          "orig_amt": 0,
+          "bal_due": 1495,
+          "loan_to_org": true,
+          "written": true,
+          "approved": true
+        }
+      ],
+      "part_vii_officers": [
+        {
+          "name": "ORION HEGRE PHD",
+          "title": "BOARD OF DIRECTORS-CHAIR",
+          "hours": 0.0,
+          "comp": 0
+        },
+        {
+          "name": "ROY MCCORD",
+          "title": "BOARD OF DIRECTORS-MEMBER",
+          "hours": 0.0,
+          "comp": 0
+        },
+        {
+          "name": "REVEREND MARK FELDMEIR",
+          "title": "BOARD OF DIRECTORS-MEMBER",
+          "hours": 0.0,
+          "comp": 0
+        },
+        {
+          "name": "DAVID W SCHARP MD",
+          "title": "SCIENTIFIC DIRECTOR",
+          "hours": 5.0,
+          "comp": 0
+        },
+        {
+          "name": "PAUL LATTA",
+          "title": "SECRETARY",
+          "hours": 0.0,
+          "comp": 0
+        }
+      ],
+      "verbatim_schedule_o": [
+        "FORM 990, PART IX, LINE 11G: CONTRACT SERVICES:OUTSIDE CONTRACT: PROGRAM SERVICE EXPENSES 322,378. MANAGEMENT AND GENERAL EXPENSES 0. FUNDRAISING EXPENSES 0. TOTAL EXPENSES 322,378.",
+        "FORM 990, PART VI, SECTION B, LINE 11B: A COPY OF THE 990 WAS SUBMITTED TO THE SCIENTIFIC DIRECTOR AND BOARD OF DIRECTORS TO REVIEW."
+      ],
+      "cross_checks": {
+        "propublica_multi_year": "11 filings on ProPublica (501(c)(3)); TY2022 ($322,378 rev, -$1,227 NA) is the LAST Form 990 on record \u2014 no TY2023, TY2024, or TY2025 filings appear after it slipped into insolvency. Prior years also ran near-zero net assets ($668 in TY21, $863 in TY20, $2,728 in TY19) on $340K\u2013$436K annual revenue.",
+        "usaspending_gov": "2 prior HHS purchase-order records (HHSN302201700105P, HHSN302201700096P); NIH IIDP islet isolation subawards documented in PMC7885128.",
+        "irs_eo_status": "Listed 501(c)(3) (subsection 03, deductibility 1); no Form 990 filed since TY2022.",
+        "zero_prior_press_coverage": true,
+        "press_search_summary": "Google search returned only peer-reviewed diabetes/islet research papers \u2014 zero investigative journalism or governance scrutiny."
+      },
+      "finding_summary": "Scharp-Lacy Research Institute (Aliso Viejo) operated as a 100.0%-government-funded pass-through conduit: in TY2022, 100.0% of its $322,378 revenue came from government grants, and literally 100.0% ($322,378) was paid straight out as 'outside contract' fees to Prodo Laboratories Inc., a for-profit company in which Scientific Director David W. Scharp, MD is a shareholder. The nonprofit ended TY2022 insolvent (-$1,227 net assets, $268 total assets vs. a $1,495 liability owed to Prodo Laboratories for accounting fees), overseen by a 3-person board reporting 0.00 hours/week, with no audited financials, no whistleblower policy, and no subsequent Form 990 filings on record."
+    },
+    {
+      "id": "w24-irs-06",
+      "category": "insider_loan_unwritten",
+      "ein": "45-2852442",
+      "org_name": "ThePlace4Grace",
+      "city": "Menifee",
+      "state": "CA",
+      "domain": "Reentry & Family Support Services",
+      "taxonomy_id": "insider_loan_unwritten",
+      "tax_yr": "2022",
+      "tax_period_begin": "2022-01-01",
+      "tax_period_end": "2022-12-31",
+      "return_ts": "2023-10-02T16:20:12-07:00",
+      "headline_metric_usd": 38599,
+      "headline_metric_label": "Part-X-L5-Verified Unwritten 'Personal' Loan FROM 75.1%-Gov-Funded Reentry Charity TO Executive Director Karen McDaniel (Tripled in 1 Year) Under a 0/7 (0%) Independent Board",
+      "irs_provenance": {
+        "object_id": "202342759349301639",
+        "xml_filename": "202342759349301639_public.xml",
+        "zip_filename": "2023_TEOS_XML_10A.zip",
+        "zip_member": "2023_TEOS_XML_10A/202342759349301639_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2023/2023_TEOS_XML_10A.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/452852442"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 571075,
+        "CYTotalRevenueAmt": 760184,
+        "GovGrantsPctOfRevenue": 75.12,
+        "CYTotalExpensesAmt": 655592,
+        "CYRevenuesLessExpensesAmt": 104592,
+        "TotalAssetsEOYAmt": 380040,
+        "TotalLiabilitiesEOYAmt": 38190,
+        "NetAssetsOrFundBalancesBOYAmt": 237258,
+        "NetAssetsOrFundBalancesEOYAmt": 341850,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 12734,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 38599,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($278,208) + ReceivablesFromOfficersEtcGrp ($38,599) + LandBldgEquip ($63,233) = $380,040 == TotalAssetsGrp EOY",
+        "VotingMembersGoverningBodyCnt": 7,
+        "VotingMembersIndependentCnt": 0,
+        "FamilyOrBusinessRlnInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": false,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": false
+      },
+      "schedule_l_part_ii_loans": [
+        {
+          "person": "KAREN MCDANIEL",
+          "relationship": "Exec Direct",
+          "purpose": "Personal",
+          "loan_to_org_checkbox": false,
+          "loan_from_org_checkbox": true,
+          "part_x_balance_sheet_direction": "CONFIRMED ASSET RECEIVABLE OWED BY EXECUTIVE DIRECTOR TO CHARITY (Part X Line 5 = $38,599 EOY, $12,734 BOY; Part X Line 22 = $0 BOY/EOY)",
+          "original_principal_amt": 10,
+          "balance_due_amt": 38599,
+          "default_ind": false,
+          "board_approval_ind": true,
+          "written_agreement_ind": false
+        }
+      ],
+      "part_vii_officers": [
+        {
+          "name": "KAREN MCDANIEL",
+          "title": "Executive Dir.",
+          "hours": 40.0,
+          "comp": 100088
+        },
+        {
+          "name": "CANDACE WAKEFIELD",
+          "title": "Director of Ope",
+          "hours": 40.0,
+          "comp": 72911
+        },
+        {
+          "name": "Sandy Stanley-Lockheart",
+          "title": "Reentry Coordin",
+          "hours": 40.0,
+          "comp": 46971
+        },
+        {
+          "name": "NATE WILLIAMS JR",
+          "title": "Secretary",
+          "hours": 15.0,
+          "comp": 4281
+        },
+        {
+          "name": "Chistina Mendoza",
+          "title": "Board Chair",
+          "hours": 0.0,
+          "comp": 0
+        },
+        {
+          "name": "Shauna Ahmed",
+          "title": "Treasurer",
+          "hours": 0.0,
+          "comp": 0
+        },
+        {
+          "name": "William Christopher",
+          "title": "Vice Chair",
+          "hours": 0.0,
+          "comp": 0
+        }
+      ],
+      "verbatim_schedule_o": [
+        "Form 990, Part VI, Section B, Line 11b: THE BOARD REVIEWED THE TAX RETURN AND APPROVED IT FOR FILING."
+      ],
+      "cross_checks": {
+        "propublica_multi_year": "6 filings on ProPublica (501(c)(3), ruling 2020-06-01). Revenue surged from $379,071 (TY21) -> $760,184 (TY22) -> $1,056,352 (TY23) -> $1,241,965 (TY24), with net assets rising to $537,489.",
+        "usaspending_gov": "0 direct federal awards (government grants are California state/county reentry and corrections grants).",
+        "irs_eo_status": "Active 501(c)(3) (subsection 03, deductibility 1); not auto-revoked.",
+        "zero_prior_press_coverage": true,
+        "press_search_summary": "Google search for 'ThePlace4Grace' / 'Place4Grace' 'Karen McDaniel' loan/audit/investigation/fraud returned only reentry conference schedules and coalition annual reports \u2014 zero investigative press."
+      },
+      "finding_summary": "ThePlace4Grace (Menifee), a rapidly growing California reentry nonprofit funded 75.1% by government grants ($571,075 of $760,184 in TY2022), tripled an unwritten 'Personal' loan FROM the charity TO Executive Director Karen McDaniel from $12,734 BOY to $38,599 EOY (verified on Part X Line 5 ReceivablesFromOfficersEtcGrp = $38,599 with Part X Line 22 = $0; Schedule L Part II lists a placeholder $10 original principal and WrittenAgreementInd=false) on top of her $100,088 W-2 salary. All 7 voting board members are reported as non-independent (0/7 independent), three unpaid officers report 0.00 hours/week, and the charity lacks audited financials, a whistleblower policy, a document-retention policy, and a formal CEO compensation review process."
+    }
+  ]
+}
