@@ -1,0 +1,548 @@
+{
+  "metadata": {
+    "wave": 26,
+    "hunter": "fac-cal-untapped-26",
+    "generated_at": "2026-12-27",
+    "mission": "Discover 6 significant, provable, previously UNREPORTED California FY2024-FY2026 Federal Audit Clearinghouse (FAC) Single Audit breakthroughs with ZERO overlap against all 402 existing cases and 486 entities in src/data/audit-dataset.json.",
+    "dedup_baseline": {
+      "audit_dataset_cases": 402,
+      "audit_dataset_entities": 486,
+      "overlap_count": 0
+    },
+    "sources_mined": [
+      "GSA Federal Audit Clearinghouse Full Public Dissemination CSVs (app.fac.gov/dissemination/public-data/gsa/full/{general,findings,findings_text}.csv) — complete scan of all public California FY2024-FY2026 Single Audits against 402 existing cases and 486 entities",
+      "GSA Federal Audit Clearinghouse Official Single Audit PDFs (app.fac.gov/dissemination/report/pdf/<report_id>) — 13 California Single Audit PDFs downloaded and audited verbatim via pypdf",
+      "Google Web & News Search — novelty and zero-prior-press-coverage verification for all 6 final discoveries (plus press disqualification checks)"
+    ],
+    "disqualified_candidates_audit_trail": [
+      "Rialto Unified School District (2025-06-GSAFAC-0000410706, FY2025): DISQUALIFIED on press novelty — $3,043,824 fraudulent Child Nutrition Cluster meal claims finding (2025-002) was already extensively covered by Inland Empire Community News (Nov 2025) and San Bernardino County Sentinel (July 2026).",
+      "William Jessup University (2025-06-GSAFAC-0000406080, FY2025): DISQUALIFIED on press novelty — Going Concern Material Weakness (2025-001), bond covenant breach, and $96M debt following Multnomah University acquisition were already covered by Octus (May 2026), WORLD News Group (July 2026), and CollegeFax (Dec 2026).",
+      "City of Fairfield (2024-06-GSAFAC-0000360355 FY2024 & 2025-06-GSAFAC-0000412280 FY2025): PASSED OVER after checking subsequent FY2025 Single Audit — FY2025 had zero federal findings (cured).",
+      "Sacramento Housing and Redevelopment Agency (2024-12-GSAFAC-0000383942 FY2024 & 2025-12-GSAFAC-0000428421 FY2025): PASSED OVER after checking subsequent FY2025 Single Audit — FY2025 had zero federal findings (cured).",
+      "Wilmington Community Clinic (2025-06-GSAFAC-0000410633, FY2025): PASSED OVER after verbatim Note 13 check — although FAC flagged GC=Yes and the clinic had a Qualified Compliance Opinion on HRSA SFDS (58/60 encounters), Note 13 explicitly concluded management's plans mitigated substantial doubt about going concern; replaced by stronger dual-qualified and multi-year repeat hits.",
+      "Atlantic City Housing Authority (NJ), Housing Authority of Little Rock (AR), Housing Authority of Durham (NC), City of Orange Housing Authority (TX, EIN 74-6001819), University of the Incarnate Word (TX): EXCLUDED as out-of-state FAC auditee_state=CA data-entry artifacts.",
+      "Round Valley Indian Housing Authority (2025-09-GSAFAC-0000422940, FY2025): PASSED OVER because tribal auditee opted out of public FAC PDF dissemination (returned HTML instead of PDF)."
+    ]
+  },
+  "discoveries": [
+    {
+      "id": "w26-fac-coachella-valley-usd-fy25-20-8m-restatement-qualified-cacfp-3-fed-findings",
+      "rank": 1,
+      "track": "GSA FAC Single Audit — K-12 District $20.82M Restatement, Qualified USDA CACFP Opinion & 6 Audit Findings",
+      "category": "Public School District Fiscal & Federal Nutrition Oversight Breakdown ($20.82M Capital Asset Restatement, Qualified CACFP Opinion & 3 Material Weaknesses)",
+      "title": "Coachella Valley Unified School District (Thermal, Riverside County — FY2025 Single Audit): $20.82M Capital Asset Restatement, Qualified Compliance Opinion on $2.44M USDA CACFP Program, and 6 Total Findings Across $63.95M in Federal Awards",
+      "agency": "Coachella Valley Unified School District (Business Services, Facilities, Nutrition Services, ESSER & Head Start)",
+      "region": "Inland Empire",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Auditor Report March 13, 2026; FAC Accepted March 31, 2026 — latest Single Audit on file as of Dec 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "critical",
+      "headline_metric": "Six audit findings (3 Material Weaknesses, 3 Significant Deficiencies) across $63,949,403 in FY2025 federal awards: (1) $20,821,292 restatement of beginning governmental net position due to overstated capital assets and unreconciled completed work-in-progress, plus $1,001,084 understated Capital Outlay AP and $286,412 understated Internal Service claims liability ($22,108,788 total financial misstatement, Findings 2025-001 & repeat 2025-002); (2) Qualified Compliance Opinion on $2,438,862 USDA Child and Adult Care Food Program (ALN 10.558, Finding 2025-004) after 100% of 5 sampled Child Care and Head Start centers failed mandatory monitoring (4 of 5 sites received ZERO of 3 required annual reviews); (3) unsupported ESSER III annual FTE report (2025-005) and $8,545 unallowable non-Head Start payroll journal entry (2025-006).",
+      "amount_low_usd": 2438862,
+      "amount_high_usd": 22108788,
+      "amount_basis": "$2,438,862 is the exact FY2025 USDA CACFP (ALN 10.558) federal expenditure subtotal subject to the Qualified Compliance Opinion (Finding 2025-004); $22,108,788 is the exact combined financial statement misstatement corrected via audit restatement/adjustments ($20,821,292 overstated capital assets + $1,001,084 understated Capital Outlay AP + $286,412 understated claims liability, Finding 2025-001). Federal known questioned costs were explicitly reported as 'None reported' on Findings 2025-004 through 2025-006 (Head Start Finding 2025-006 identified an isolated $8,545 unallowable payroll journal entry).",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000408139",
+        "auditee_name": "Coachella Valley Unified School District",
+        "auditee_ein": "33-0765218",
+        "auditee_uei": "Q4X3RLN7PD97",
+        "auditee_city": "Thermal",
+        "auditee_state": "CA",
+        "entity_type": "local",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "auditor_firm": "Eide Bailly, LLP",
+        "auditor_report_date": "2026-03-13",
+        "fac_accepted_date": "2026-03-31",
+        "total_federal_expended_usd": 63949403,
+        "gaap_opinion": "Unmodified",
+        "federal_compliance_opinion": "Qualified (USDA Child and Adult Care Food Program, ALN 10.558); Unmodified for other major programs",
+        "state_compliance_opinion": "Unmodified",
+        "going_concern": false,
+        "low_risk_auditee": false,
+        "subsequent_year_check": "Checked GSA FAC full general.csv through Dec 2026: FY2025 (accepted 2026-03-31) is the latest Single Audit on file; no FY2026 Single Audit yet. Prior-year capital assets finding 2024-001 escalated from a Significant Deficiency to a Material Weakness (2025-002).",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-001",
+          "scope": "Financial Statement — Material Weakness",
+          "program": "Entity-wide Financial Statement Preparation & Restatement (Code 30000)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Beginning net position of governmental activities was overstated by $20,821,292 due to overstated capital assets requiring a prior-period restatement; audit adjustments were also required to increase Capital Outlay Special Reserve Fund AP by $1,001,084 and Internal Service Fund claims liability by $286,412."
+        },
+        {
+          "finding_id": "2025-002",
+          "scope": "Financial Statement — Material Weakness (Repeat of 2024-001)",
+          "program": "Capital Assets / Work-in-Progress Reconciliation (Code 30000)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Escalated from prior-year Significant Deficiency 2024-001: non-capitalizable expenses were coded as capital outlay, fixed asset additions were not reconciled, and completed construction projects were never moved out of work-in-progress to begin depreciation, driving the $20.82M restatement."
+        },
+        {
+          "finding_id": "2025-003",
+          "scope": "Financial Statement — Significant Deficiency",
+          "program": "Bank Reconciliations (Code 30000)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Multiple District bank accounts were not reconciled timely; June 2025 reconciliations were not completed until September 2025."
+        },
+        {
+          "finding_id": "2025-004",
+          "scope": "Federal Award — Material Weakness, Material Noncompliance & Basis for Qualified Compliance Opinion",
+          "program": "USDA Child and Adult Care Food Program (CACFP, ALN 10.558, Award 13534, pass-through CDSS — $2,438,862 subtotal)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Failed 7 CFR § 226.16(d)(4)(iii) requiring 3 annual monitoring visits (at least 2 unannounced) per subrecipient site: at 4 of 5 tested Child Care/Head Start sites the District conducted ZERO monitoring visits, and at the 5th site only 1 visit (100% of sampled sites noncompliant; 24% of 21 total sites)."
+        },
+        {
+          "finding_id": "2025-005",
+          "scope": "Federal Award — Significant Deficiency & Noncompliance",
+          "program": "DoE Education Stabilization Fund / ESSER III (ALN 84.425U, pass-through CDE)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Unable to provide supporting documentation agreeing to the full-time equivalent (FTE) positions reported on its ESSER annual report to CDE, violating CARES/ARP Act reporting and 2 CFR § 200.333 3-year record-retention rules."
+        },
+        {
+          "finding_id": "2025-006",
+          "scope": "Federal Award — Significant Deficiency",
+          "program": "Head Start Cluster (ALN 93.600, Award 10016, $2,957,557 total program expenditures)",
+          "known_questioned_costs_usd": 0,
+          "questioned_costs_note": "Auditor reported 'None reported' for questioned costs, noting an isolated $8,545 unallowable payroll journal entry in a 24-transaction sample.",
+          "summary": "One journal entry totaling $8,545 charged payroll costs to Head Start that did not relate to work performed in the Head Start program (2 CFR § 200.430(g)(1) & § 200.403(a))."
+        }
+      ],
+      "management_response_summary": "Management concurred with all 6 findings, pledging vendor-led fixed asset training and semiannual WIP reconciliations, monthly documented bank reconciliations, full site monitoring by Nutrition Services, centralized grant report retention, and D-45 personnel verification for federal payroll transfers.",
+      "framing_and_caveats": "No fraud is alleged and federal known questioned costs are 'None reported' ($2,957,557 in Finding 2025-006 is total Head Start expenditure population, not questioned costs). Earlier fiscal context: FCMAT issued a March 13, 2025 Fiscal Health Risk Analysis noting chronic deficit spending and late FY2021-FY2024 audit filings, but the FY2025 Single Audit's $20.82M restatement and Qualified USDA CACFP opinion have ZERO press coverage.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 402 cases and 486 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web and news searches for 'Coachella Valley Unified' + '20,821,292' / 'CACFP' / 'qualified opinion' / 'restatement' / 'material weakness' returned only the March 2025 FCMAT report — ZERO news articles or investigative reporting on the FY2025 Single Audit findings."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000408139",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv"
+      ]
+    },
+    {
+      "id": "w26-fac-santa-clara-university-fy25-qualified-rd-3-mws-missing-equipment-100pct-effort-fail",
+      "rank": 2,
+      "track": "GSA FAC Single Audit — Major Private Research University Qualified R&D Opinion & 6 Federal Findings",
+      "category": "Higher Education Federal Research & Title IV Control Failure (Qualified R&D Opinion, 3 Material Weaknesses, Missing Federal Equipment & 100% Uncertified Salaried Effort)",
+      "title": "Santa Clara University (Santa Clara County — FY2025 Single Audit): Qualified Compliance Opinion on $3.82M Federal R&D Cluster (NSF, DoD, IARPA, NASA, HHS), Missing Equipment, 100% Uncertified Salaried Payroll Effort, and 6 Federal Findings Across $76.81M",
+      "agency": "Santa Clara University (Sponsored Projects Office, Financial Aid Office & Office of the Registrar)",
+      "region": "Bay Area",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; KPMG Compliance Report March 31, 2026; FAC Accepted March 31, 2026 — latest Single Audit on file as of Dec 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "headline_metric": "Rare Qualified Compliance Opinion by KPMG on Santa Clara University's $3,815,577 multi-agency Research & Development Cluster (NSF, DoD/ONR, IARPA, NASA, NIST, DoE, HHS, DOI) alongside 6 total federal findings (3 Material Weaknesses, 3 Significant Deficiencies) across $76,805,237 in federal awards: (1) zero physical inventory of federally funded R&D equipment conducted in the prior two fiscal years (2025-002, MW); (2) 6 of 9 (66.7%) physically observed R&D equipment items ($134,881 of $1,016,602 sampled) failed verification — including 1 item ($35,819) that could not be located at all and 5 untagged/unlisted items ($99,062) (2025-006, MW); (3) 28 of 28 salaried employees (100% of salaried staff in the 40-employee sample) lacked timely effort certifications or management review of payroll allocations charged to federal R&D grants (2025-005, MW); plus 3 Title IV SFA findings including 12 graduates erroneously reported to NSLDS as Withdrawn (2025-001), $2,264 Known QC need-based over-award (2025-003), and repeat late Pell COD reporting (2025-004).",
+      "amount_low_usd": 3815577,
+      "amount_high_usd": 3815577,
+      "amount_basis": "$3,815,577 is the exact FY2025 Research & Development Cluster expenditure total subject to the Qualified Compliance Opinion and 3 Material Weaknesses (Findings 2025-002, 2025-005, and 2025-006), including $134,881 in unverified/untagged equipment ($35,819 missing). Known questioned costs formally quantified in the report total $2,264 (Finding 2025-003, isolated Title IV over-award); Findings 2025-002, 2025-005, and 2025-006 reported 'None noted' for questioned costs.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000410997",
+        "auditee_name": "Santa Clara University",
+        "auditee_ein": "94-1156617",
+        "auditee_uei": "YE8LRJWSY3K9",
+        "auditee_city": "Santa Clara",
+        "auditee_state": "CA",
+        "entity_type": "higher-ed",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "auditor_firm": "KPMG LLP",
+        "auditor_report_date": "2026-03-31",
+        "fac_accepted_date": "2026-03-31",
+        "total_federal_expended_usd": 76805237,
+        "gaap_opinion": "Unmodified",
+        "federal_compliance_opinion": "Qualified (Research and Development Cluster — $3,815,577); Unmodified (Student Financial Assistance Cluster & DOJ Postconviction DNA Testing)",
+        "going_concern": false,
+        "low_risk_auditee": true,
+        "subsequent_year_check": "Checked GSA FAC full general.csv through Dec 2026: FY2025 (accepted 2026-03-31) is the latest Single Audit on file; no FY2026 Single Audit yet. SCU qualified as low-risk entering FY2025 but will lose low-risk status for FY2026 due to the Qualified R&D opinion and 3 Material Weaknesses.",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-001",
+          "scope": "Federal Award — Significant Deficiency & Noncompliance",
+          "program": "DoE Student Financial Assistance Cluster — Federal Direct Loans (ALN 84.268)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Systemic NSLDS enrollment reporting error caused by Workday degree-posting lag: 1 of 40 sampled graduates plus 11 additional graduates (12 total) were erroneously reported to NSLDS as Withdrawn (W) instead of Graduated (G) without timely correction (34 CFR § 685.309)."
+        },
+        {
+          "finding_id": "2025-002",
+          "scope": "Federal Award — Material Weakness & Basis for Qualified Compliance Opinion",
+          "program": "Research and Development Cluster (NSF, DoD/ONR, IARPA, NASA, NIST, DoE, HHS, DOI — $3,815,577)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Failed to conduct ANY biennial physical inventory of federally funded R&D equipment in either of the two fiscal years prior to June 30, 2025 (2 CFR § 200.313(d)(2)), attributed to staff turnover without succession planning or supervisory reassignment."
+        },
+        {
+          "finding_id": "2025-003",
+          "scope": "Federal Award — Significant Deficiency & Noncompliance",
+          "program": "DoE Student Financial Assistance Cluster — Federal Direct Loans (ALN 84.268)",
+          "known_questioned_costs_usd": 2264,
+          "summary": "Isolated need-based aid over-award: 1 of 40 sampled students received $83,686 in need-based aid plus EFA against $81,422 calculated financial need, resulting in $2,264 in Known Questioned Costs (34 CFR § 673.5)."
+        },
+        {
+          "finding_id": "2025-004",
+          "scope": "Federal Award — Significant Deficiency & Noncompliance (Repeat Finding)",
+          "program": "DoE Student Financial Assistance Cluster — Federal Pell Grant Program (ALN 84.063)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Repeat late COD reporting: 2 Pell Grant disbursements totaling $4,930 ($2,465 each) were reported to COD 1 day past the 15-day federal deadline."
+        },
+        {
+          "finding_id": "2025-005",
+          "scope": "Federal Award — Material Weakness",
+          "program": "Research and Development Cluster (NSF, DoD/ONR, IARPA, NASA, NIST, DoE, HHS, DOI)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Systemic payroll effort-certification collapse: for all 28 salaried employees out of 40 total employees sampled (100% of salaried staff tested), SCU lacked timely time-and-effort certifications and management review controls over salary allocations charged to federal R&D grants (2 CFR § 200.430(g)(1))."
+        },
+        {
+          "finding_id": "2025-006",
+          "scope": "Federal Award — Material Weakness & Basis for Qualified Compliance Opinion",
+          "program": "Research and Development Cluster (NSF, DoD/ONR, IARPA, NASA, NIST, DoE, HHS, DOI)",
+          "known_questioned_costs_usd": 0,
+          "summary": "In physical observation of 9 federal R&D equipment items ($1,016,602 total cost), 6 of 9 (66.7%) failed verification: 1 item ($35,819) could not be located, 2 items ($37,500) lacked visible/affixed tags, and 3 items ($61,562) were untagged and omitted from tag records, plus deficient disposition controls (2 CFR § 200.313(d)(1),(3)-(4))."
+        }
+      ],
+      "management_response_summary": "Santa Clara University agreed with all 6 findings, committing to conduct a full physical equipment inventory in summer 2026, retrain faculty/staff on effort certification, expand NSC degree reporting windows to 90 days, and deploy weekly Workday over-award and daily COD reconciliation controls by June–July 2026.",
+      "framing_and_caveats": "KPMG explicitly noted no unauthorized use of equipment was identified and SCU's consolidated financial statements received an Unmodified GAAP opinion. The significance lies in a major Silicon Valley research university receiving a Qualified federal compliance opinion and 3 Material Weaknesses across defense/intelligence/science R&D grants (including IARPA, ONR, NSF, and NASA) with 100% uncertified salaried payroll effort and a $35,819 missing equipment item.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 402 cases and 486 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web and news searches for 'Santa Clara University' + 'single audit' / 'qualified opinion' / 'material weakness' returned only SCU's own posted PDF and 990 aggregators — ZERO news articles or investigative reporting."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000410997",
+        "https://www.scu.edu/media/offices/controller/afs-990/2025-Santa-Clara-University-Single-Audit.pdf",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv"
+      ]
+    },
+    {
+      "id": "w26-fac-lone-pine-usd-fy24-dual-qualified-326k-known-qc-esser-elop-4-mws",
+      "rank": 3,
+      "track": "GSA FAC Single Audit — Dual Qualified Federal & State Compliance Opinions with $326,239 Known Questioned Costs",
+      "category": "Rural Public School District Dual Compliance Failure ($142,790 Known ESSER III Questioned Costs, $183,449 100% ELOP Forfeiture & 4 Material Weaknesses)",
+      "title": "Lone Pine Unified School District (Inyo County — FY2024 Single Audit, No FY2025 Filed): Dual Qualified Federal & State Compliance Opinions, $326,239 in Combined Known Questioned Costs ($142.8K Unapproved ESSER III Equipment + $183.4K 100% ELOP Penalty), and 4 Material Weaknesses",
+      "agency": "Lone Pine Unified School District (Business Office, ESSER III Capital Outlay & Expanded Learning Opportunities Program)",
+      "region": "Central Valley Corridor",
+      "timeframe": "FY2024 (Year Ended June 30, 2024; Auditor Report March 7, 2025; FAC Accepted April 28, 2025 — NO FY2025 Single Audit filed as of Dec 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "critical",
+      "headline_metric": "Rare Dual Qualified Compliance Opinion (BOTH Federal and State Compliance qualified) with $326,239 in combined Known Questioned Costs / statutory apportionment penalty and 4 Material Weaknesses (2 repeat FS, 1 Federal, 1 State): (1) Qualified Federal Compliance Opinion on ESSER III (ALN 84.425U, Finding 2024-003) with $142,790 in Known Questioned Costs for capital equipment purchased without mandatory prior written CDE approval under 2 CFR § 200.439; (2) Qualified State Compliance Opinion on Expanded Learning Opportunities Program (ELOP, Finding 2024-004) with $183,449 in Known State Questioned Costs (1.0000 penalty factor = 100% forfeiture of entire entitlement) after keeping ZERO signed student registration forms and failing to operate ELOP for 42 required days including 30 non-school days; plus 2 repeat Financial Statement Material Weaknesses ($404,145 understated General Fund AP & unreconciled bank accounts with 2018–2019 stale deposits) and repeat failure to meet California's 55% classroom teacher salary minimum (44.34%).",
+      "amount_low_usd": 142790,
+      "amount_high_usd": 326239,
+      "amount_basis": "$142,790 is the exact Known Federal Questioned Costs on ESSER III (ALN 84.425U, Finding 2024-003); $326,239 is the exact combined Known Questioned Costs adding the $183,449 CDE-calculated 100% ELOP apportionment penalty (Finding 2024-004). Additionally, Finding 2024-001 identified $404,145 in understated General Fund accounts payable and $98,779 in overstated county treasury cash FMV.",
+      "fac_metadata": {
+        "report_id": "2024-06-GSAFAC-0000366149",
+        "auditee_name": "LONE PINE UNIFIED SCHOOL DISTRICT",
+        "auditee_ein": "95-6005448",
+        "auditee_uei": "S5G9JVK7PPV7",
+        "auditee_city": "Lone Pine",
+        "auditee_state": "CA",
+        "entity_type": "local",
+        "audit_year": 2024,
+        "fy_end_date": "2024-06-30",
+        "auditor_firm": "Eide Bailly, LLP",
+        "auditor_report_date": "2025-03-07",
+        "fac_accepted_date": "2025-04-28",
+        "total_federal_expended_usd": 971557,
+        "gaap_opinion": "Unmodified",
+        "federal_compliance_opinion": "Qualified (Education Stabilization Fund / ESSER III, ALN 84.425U); Unmodified (IDEA)",
+        "state_compliance_opinion": "Qualified (Expanded Learning Opportunities Program — ELOP)",
+        "going_concern": false,
+        "low_risk_auditee": false,
+        "subsequent_year_check": "Checked GSA FAC full general.csv through Dec 2026: NO FY2025 Single Audit has been filed (likely either overdue past March 31, 2026 or federal spend dropped below the $750K/$1M threshold after ESSER expiration). Both FY2023 and FY2024 Single Audits were accepted simultaneously on April 28, 2025.",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2024-001",
+          "scope": "Financial Statement — Material Weakness (Repeat of 2023-001)",
+          "program": "Adjustments and Financial Statement Preparation (Code 30000)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Material unaudited-actuals misstatements in General Fund: accounts payable understated by $404,145, cash in county treasury FMV overstated by $98,779, and receivables understated by $19,872 (unremediated repeat of 2023-001)."
+        },
+        {
+          "finding_id": "2024-002",
+          "scope": "Financial Statement — Material Weakness (Repeat of 2023-002)",
+          "program": "Bank Reconciliations (Code 30000)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Unreconciled clearing and revolving cash accounts containing four stale-dated uncleared deposits from 2018 and 2019 ($2,478) and misclassified cash-in-bank recorded as accounts receivable."
+        },
+        {
+          "finding_id": "2024-003",
+          "scope": "Federal Award — Material Weakness, Material Noncompliance & Basis for Qualified Federal Compliance Opinion",
+          "program": "DoE Education Stabilization Fund / ESSER III (ALN 84.425U, pass-through CDE)",
+          "known_questioned_costs_usd": 142790,
+          "summary": "Expended $142,790 of ESSER III, ESSER III State Reserve Learning Loss, and ESSER III State Reserve Emergency Needs funds on capital equipment exceeding $5,000 per unit without obtaining mandatory prior written approval from CDE under 2 CFR § 200.439 (100% of population of 2 transactions reviewed; 1 unapproved -> $142,790 Known Questioned Costs)."
+        },
+        {
+          "finding_id": "2024-004",
+          "scope": "State Compliance — Material Weakness, Material Noncompliance & Basis for Qualified State Compliance Opinion",
+          "program": "California Expanded Learning Opportunities Program (ELOP, Ed. Code § 46120)",
+          "known_questioned_costs_usd": 183449,
+          "summary": "Kept ZERO signed parent/guardian registration forms on file for 42 eligible unduplicated TK/K-6 pupils and failed to operate ELOP on minimum days or the required 30 non-school days (42 missed days), triggering a 1.0000 proportional penalty factor and $183,449 (100%) forfeiture of its entire ELOP entitlement."
+        },
+        {
+          "finding_id": "2024-005",
+          "scope": "State Compliance — Significant Deficiency & Noncompliance (Repeat of 2023-006)",
+          "program": "Classroom Teacher Salaries (Ed. Code § 41372, Code 61000)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Spent only 44.34% ($2,989,756 of $6,742,590) on classroom teacher salaries — 5.66 percentage points below the 55% statutory minimum for unified districts — and missed the September 15 waiver application deadline."
+        },
+        {
+          "finding_id": "2024-006",
+          "scope": "State Compliance — Significant Deficiency & Noncompliance",
+          "program": "Instructional Materials Public Hearing Notice (Ed. Code § 60119, Code 70000)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Failed to provide the mandatory 10-day public notice prior to holding the textbook/instructional materials sufficiency hearing."
+        }
+      ],
+      "management_response_summary": "Management concurred with all 6 findings, stating that future equipment purchases will follow 2 CFR § 200.439 pre-approval, ELOP will be offered for all required days, bank reconciliations will be formalized, and an Ed. Code § 41372 exemption will be sought from the County Superintendent.",
+      "framing_and_caveats": "No fraud is alleged. Federal Known Questioned Costs ($142,790, representing 14.7% of the district's entire $971,557 federal budget) and State Known Questioned Costs ($183,449, 100% ELOP penalty) are explicitly separated so federal vs. state exposure is crystal clear. Note that a May 28, 2024 board agenda packet separately referenced earlier FY2022-23 ESSER documentation findings ($76,440 known QC), demonstrating multi-year ESSER oversight collapse, with ZERO press coverage of either audit.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 402 cases and 486 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web and news searches for 'Lone Pine Unified' + '142,790' / '183,449' / 'ELOP' / 'ESSER' returned only a May 2024 school board agenda PDF — ZERO news articles or investigative reporting."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000366149",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv"
+      ]
+    },
+    {
+      "id": "w26-fac-worker-education-resource-center-fy24-qualified-wioa-edd-6-findings-scope-limitations",
+      "rank": 4,
+      "track": "GSA FAC Single Audit — EDD-Funded Workforce Nonprofit Qualified WIOA Opinion, Audit Scope Limitations & 6 Findings",
+      "category": "Workforce Development Nonprofit Compliance Breakdown (Qualified CA EDD/WIOA Opinion, 65% Undocumented Stipends, 28% Ineligible Participants & Unmonitored $326K Subrecipient)",
+      "title": "Worker Education & Resource Center, Inc. (Los Angeles — FY2024 Single Audit, No FY2025 Filed): Qualified Compliance Opinion on $1.20M CA EDD WIOA Grants, 65% Undocumented Participant Stipends, 28% Ineligible Enrollees, and Unmonitored $325,977 Subrecipient",
+      "agency": "Worker Education & Resource Center, Inc. (WERC — DOL WIOA Cluster Passed Through California Employment Development Department)",
+      "region": "Los Angeles Basin",
+      "timeframe": "FY2024 (Year Ended June 30, 2024; Auditor Report March 26, 2025; FAC Accepted March 28, 2025 — NO FY2025 Single Audit filed as of Dec 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "headline_metric": "Qualified Compliance Opinion and two formal audit scope limitations on $1,195,640 in U.S. Department of Labor WIOA Cluster funds (ALN 17.258, passed through California EDD) at an LA County healthcare workforce nonprofit originally founded by LA County DHS and SEIU Local 721, with 6 findings (2 Federal Material Weaknesses, 3 Federal Significant Deficiencies, 1 Repeat FS Significant Deficiency): (1) missing attendance/sign-in sheets for 39 of 60 (65%) direct nonpayroll participant stipend expenditures (2024-002, MW & scope limitation); (2) ZERO required 2 CFR § 200.332 subaward elements, risk assessment, or Single Audit check on its sole $325,977 High Road Training Partnership subrecipient (2024-006, MW & scope limitation); (3) 39 of 39 (100%) participant intake forms lacked Executive Director review (2024-003, repeat); (4) 11 of 39 (28.2%) sampled enrollees were ineligible fully-employed workers ($13,245 known questionable costs, likely total undeterminable, 2024-004, repeat); plus missing Selective Service proof (2024-005) and repeat grant revenue classification errors (2024-001).",
+      "amount_low_usd": 325977,
+      "amount_high_usd": 1195640,
+      "amount_basis": "$325,977 is the exact unmonitored WIOA High Road Training Partnership subrecipient pass-through expenditure subject to the 2 CFR § 200.332 scope limitation (Finding 2024-006); $1,195,640 is the exact total CA EDD-passed-through WIOA Cluster (ALN 17.258) expenditure subject to the Qualified Compliance Opinion. Known questionable costs formally quantified in Finding 2024-004 total $13,245 (11 ineligible participants in sample; likely total not determinable), while Findings 2024-002, 2024-005, and 2024-006 explicitly reported questioned costs as 'not determinable' due to missing documentation.",
+      "fac_metadata": {
+        "report_id": "2024-06-GSAFAC-0000363407",
+        "auditee_name": "Worker Education and Resource Center",
+        "auditee_ein": "95-4888539",
+        "auditee_uei": "N2LFYYMKNRB8",
+        "auditee_city": "Los Angeles",
+        "auditee_state": "CA",
+        "entity_type": "non-profit",
+        "audit_year": 2024,
+        "fy_end_date": "2024-06-30",
+        "auditor_firm": "Duffy Kruspodin, LLP",
+        "auditor_report_date": "2025-03-26",
+        "fac_accepted_date": "2025-03-28",
+        "total_federal_expended_usd": 1281481,
+        "gaap_opinion": "Unmodified",
+        "federal_compliance_opinion": "Qualified (DOL WIOA Cluster, ALN 17.258 — pass-through CA EDD)",
+        "going_concern": false,
+        "low_risk_auditee": false,
+        "subsequent_year_check": "Checked GSA FAC full general.csv through Dec 2026: NO FY2025 Single Audit has been filed (either nearly 9 months past the March 31, 2026 deadline or FY2025 federal spend dropped below the $750K/$1M Single Audit threshold). Three of the 6 FY2024 findings were already unresolved repeats from FY2023 (2023-001, 2023-003, 2023-005).",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2024-001",
+          "scope": "Financial Statement — Significant Deficiency (Repeat of 2023-001)",
+          "program": "Inadequate Controls over Grant Revenue & SEFA Reconciliation",
+          "known_questioned_costs_usd": 0,
+          "summary": "No formal process for grant reconciliation or restricted/unrestricted net asset classification; required audit adjustments and auditor assistance to compile the SEFA."
+        },
+        {
+          "finding_id": "2024-002",
+          "scope": "Federal Award — Material Weakness, Noncompliance & Basis for Qualified Compliance Opinion (Audit Scope Limitation)",
+          "program": "DOL WIOA Cluster (ALN 17.258, Award AA211079, pass-through CA EDD)",
+          "known_questioned_costs_usd": null,
+          "questioned_costs_note": "Not determinable (auditor cited audit scope limitation due to missing attendance/sign-in sheets).",
+          "summary": "Unable to provide adequate supporting documentation (attendance/sign-in sheets with signatures) for 39 of 60 (65%) sampled direct nonpayroll participant stipend expenditures (2 CFR § 200.343(g))."
+        },
+        {
+          "finding_id": "2024-003",
+          "scope": "Federal Award — Significant Deficiency (Repeat of 2023-003)",
+          "program": "DOL WIOA Cluster (ALN 17.258, Award AA211079, pass-through CA EDD)",
+          "known_questioned_costs_usd": 0,
+          "summary": "All 39 of 39 (100%) sampled participant intake forms lacked documented Executive Director review and approval, with no documented eligibility determination process."
+        },
+        {
+          "finding_id": "2024-004",
+          "scope": "Federal Award — Significant Deficiency & Noncompliance (Repeat of 2023-005)",
+          "program": "DOL WIOA Cluster (ALN 17.258, Award AA211079, pass-through CA EDD)",
+          "known_questioned_costs_usd": 13245,
+          "questioned_costs_note": "$13,245 identified as questionable costs in sample; auditor stated unable to estimate total likely questioned costs.",
+          "summary": "11 of 39 (28.2%) sampled WIOA participants were ineligible because they were fully employed and did not qualify as dislocated workers or dislocated homemakers under WIOA Section 3(15)-(16) (worsened from 5 ineligible in FY2023)."
+        },
+        {
+          "finding_id": "2024-005",
+          "scope": "Federal Award — Significant Deficiency & Noncompliance",
+          "program": "DOL WIOA Cluster (ALN 17.258, Award AA211079, pass-through CA EDD)",
+          "known_questioned_costs_usd": null,
+          "questioned_costs_note": "Not determinable.",
+          "summary": "Unable to provide Selective Service registration documentation for 3 of 19 required male WIOA participants (50 U.S.C. App. 453 / WIOA § 188(h))."
+        },
+        {
+          "finding_id": "2024-006",
+          "scope": "Federal Award — Material Weakness, Noncompliance & Basis for Qualified Compliance Opinion (Audit Scope Limitation)",
+          "program": "DOL WIOA Cluster — High Road Training Partnership (ALN 17.258, pass-through CA EDD — $325,977 subrecipient pass-through)",
+          "known_questioned_costs_usd": null,
+          "questioned_costs_note": "Not determinable (audit scope limitation across 100% of subrecipient population = 1 subrecipient totaling $325,977).",
+          "summary": "Failed to include required 2 CFR § 200.332(a)(1) federal subaward data elements, failed to perform a subrecipient risk assessment, and failed to verify Single Audit compliance for its sole subrecipient ($325,977 expended)."
+        }
+      ],
+      "management_response_summary": "Interim Executive Director Leona Smith Di Faustino concurred with all findings, citing prior executive and finance turnover, replacing an external fiscal consultant with a Director of Finance, instituting 3-tier intake sign-off, and targeting July 1, 2025 for attendance-verified stipends and subrecipient monitoring checklists.",
+      "framing_and_caveats": "No fraud is alleged and exact total questioned costs are largely 'not determinable' due to missing attendance sheets and subrecipient monitoring records (only $13,245 quantified on ineligible enrollees). The significance is a chronic multi-year compliance breakdown on California EDD-administered federal workforce funds, including a Qualified Opinion and worsening ineligible-participant counts.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 402 cases and 486 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web and news searches for 'Worker Education and Resource Center' + WIOA / EDD / audit / questioned costs returned only a 2023 EDD grant announcement and 990 profiles — ZERO news coverage of the FY2024 Qualified Opinion or 6 audit findings."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000363407",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv"
+      ]
+    },
+    {
+      "id": "w26-fac-tule-river-indian-health-center-fy25-qualified-ihs-4-mws-4th-year-repeat-61k-qc",
+      "rank": 5,
+      "track": "GSA FAC Single Audit — Tribal Health Center Qualified IHS Opinion, 4-Year Unresolved Repeat Material Weaknesses & $60.7K Known QC",
+      "category": "Healthcare / Tribal Clinic Multi-Year Compliance Breakdown (Qualified HHS/IHS Opinion, 4 Material Weaknesses, 4th-Year Repeat Procurement/Eligibility Failures & $489K Net Loss Understatement)",
+      "title": "Tule River Indian Health Center, Inc. (Porterville, Tulare County — FY2025 Single Audit): Qualified Compliance Opinion on $8.01M HHS Tribal Health Cluster, 4th-Year Repeat Procurement & Eligibility Material Weaknesses ($60,729 Known QC), and 7-Month Delayed Close Understating Net Loss by $489,287",
+      "agency": "Tule River Indian Health Center, Inc. (HHS Tribal Self-Governance & Determination Cluster Passed Through California Rural Indian Health Board)",
+      "region": "Central Valley Corridor",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Baker Tilly Report May 8, 2026; FAC Accepted May 26, 2026 — latest Single Audit on file as of Dec 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "headline_metric": "Qualified Compliance Opinion by Baker Tilly on $8,005,836 in HHS Tribal Self-Governance & Determination Cluster funds (ALN 93.441, passed through California Rural Indian Health Board) out of $9,698,784 total federal awards, with 4 Material Weaknesses (2 FS, 2 Federal): (1) 4th CONSECUTIVE YEAR repeat procurement & debarment Material Weakness (2022-007 -> 2023-004 -> 2024-002 -> 2025-004) where 4 of 8 sampled vendors (50%) lacked competitive bids and 4 of 8 lacked suspension/debarment checks, producing $60,729 in Known Questioned Costs (with management explicitly disclosing its external CFO consultant, KOSO Consulting, failed to implement prior-year corrective action); (2) 4th CONSECUTIVE YEAR repeat patient eligibility Material Weakness (2022-004 -> 2023-001 -> 2024-001 -> 2025-003) where 5 of 60 patient files lacked eligibility documentation; (3) 7-month delayed financial close (closed Jan 2026) requiring audit adjustments for a $489,287 understatement of net loss (2025-001); and (4) SEFA omission of entire HHS program ALN 93.231 (2025-002).",
+      "amount_low_usd": 60729,
+      "amount_high_usd": 8005836,
+      "amount_basis": "$60,729 is the exact Known Questioned Costs for non-competitive procurement under ALN 93.441 (Finding 2025-004); $8,005,836 is the exact FY2025 HHS Tribal Self-Governance & Determination Cluster expenditure subject to the Qualified Compliance Opinion. Separately, Finding 2025-001 required audit adjustments to correct an approximate $489,287 understatement of net loss.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000418023",
+        "auditee_name": "TULE RIVER INDIAN HEALTH CENTER, INC.",
+        "auditee_ein": "94-1669142",
+        "auditee_uei": "QS64UW13MQK1",
+        "auditee_city": "Porterville",
+        "auditee_state": "CA",
+        "entity_type": "tribal",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "auditor_firm": "Baker Tilly US, LLP",
+        "auditor_report_date": "2026-05-08",
+        "fac_accepted_date": "2026-05-26",
+        "total_federal_expended_usd": 9698784,
+        "gaap_opinion": "Unmodified",
+        "federal_compliance_opinion": "Qualified (HHS Tribal Self-Governance and Determination Cluster, ALN 93.441 — $8,005,836)",
+        "going_concern": false,
+        "low_risk_auditee": false,
+        "subsequent_year_check": "Checked GSA FAC full general.csv through Dec 2026: FY2025 (accepted 2026-05-26, 2 months past the March 31, 2026 deadline) is the latest Single Audit on file; no FY2026 Single Audit yet. Both federal Material Weaknesses are 4-year unresolved repeats dating back to FY2022.",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-001",
+          "scope": "Financial Statement — Material Weakness",
+          "program": "Financial Close and Reporting & Delay in Reporting",
+          "known_questioned_costs_usd": 0,
+          "summary": "June 30, 2025 internal financial statements were not reconciled and closed until January 2026 (7 months after year-end), and audit adjustments were required to correct an approximate $489,287 understatement of net loss."
+        },
+        {
+          "finding_id": "2025-002",
+          "scope": "Financial Statement — Material Weakness",
+          "program": "Preparation of Schedule of Expenditures of Federal Awards (SEFA)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Preliminary SEFA omitted federal expenditures for HHS ALN 93.231, failed to identify clusters and pass-through entities, and lacked supervisory reconciliation prior to audit."
+        },
+        {
+          "finding_id": "2025-003",
+          "scope": "Federal Award — Material Weakness, Material Noncompliance & Basis for Qualified Compliance Opinion (4th-Year Repeat: 2022-004, 2023-001, 2024-001)",
+          "program": "HHS Tribal Self-Governance and Determination Cluster (ALN 93.441, pass-through CRIHB — $8,005,836)",
+          "known_questioned_costs_usd": 0,
+          "summary": "5 of 60 sampled patient files lacked required eligibility documentation and/or renewed registration applications for IHS Contract Health Services (42 CFR §§ 136.21–136.25), persisting for four consecutive audit cycles."
+        },
+        {
+          "finding_id": "2025-004",
+          "scope": "Federal Award — Material Weakness, Material Noncompliance & Basis for Qualified Compliance Opinion (4th-Year Repeat: 2022-007, 2023-004, 2024-002)",
+          "program": "HHS Tribal Self-Governance and Determination Cluster (ALN 93.441, pass-through CRIHB — $8,005,836)",
+          "known_questioned_costs_usd": 60729,
+          "summary": "4 of 8 sampled vendors (50%) lacked evidence of competitive bids (2 CFR §§ 200.318–200.326) and 4 of 8 lacked suspension/debarment verification (2 CFR Part 180; none of 6 checked were actually debarred), resulting in $60,729 in Known Procurement Questioned Costs. Prior-year schedule disclosed the clinic's external CFO consultant (KOSO Consulting) failed to implement the FY2024 corrective action."
+        }
+      ],
+      "management_response_summary": "CFO Larry Barnes and Grants Manager Adrianna Davisson concurred with all 4 findings, committing to a board-shared year-end closing schedule (by July 15, 2026), quarterly SAGE Intacct grant meetings, quarterly patient file audits, and a mandatory federal procurement and debarment checklist (by Sept 30, 2026).",
+      "framing_and_caveats": "No fraud is alleged and none of the checked vendors were found to be suspended or debarred. The severity lies in four consecutive years of unresolved Material Weaknesses on $8.01M in federal tribal healthcare funding, a Qualified Compliance Opinion, $60,729 in Known Questioned Costs, a 7-month close delay understating net loss by $489,287, and documented consultant remediation failure.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 402 cases and 486 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web and news searches for 'Tule River Indian Health Center' + '60,729' / '489,287' / 'material weakness' / 'qualified opinion' returned only ProPublica Nonprofit Explorer — ZERO news articles or investigative reporting."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000418023",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv"
+      ]
+    },
+    {
+      "id": "w26-fac-enterprise-rancheria-fy25-dual-qualified-gaap-compliance-4yr-mws-25usc5310",
+      "rank": 6,
+      "track": "GSA FAC Single Audit — Dual Qualified GAAP & Federal Compliance Opinions with 4 Consecutive Years of Material Weaknesses",
+      "category": "Tribal Government Dual-Modified Audit Failure (Qualified GAAP Opinion, Qualified DOI Compliance Opinion, No Entity-Wide Budget & 25 U.S.C. § 5310 Advanced-Funds Safeguard Failure)",
+      "title": "Enterprise Rancheria of Maidu Indians of California (Oroville, Butte County — FY2025 Single Audit): Dual Qualified GAAP & Federal Compliance Opinions, 4 Consecutive Years of Material Weaknesses, No Entity-Wide Budget, and Failure to Safeguard Advanced Federal Funds (25 U.S.C. § 5310)",
+      "agency": "Enterprise Rancheria of Maidu Indians of California (Tribal Government — DOI Consolidated Tribal Government Programs & Indian Roads)",
+      "region": "Northern California",
+      "timeframe": "FY2025 (Year Ended December 31, 2025; Auditor Report September 24, 2026; FAC Accepted September 30, 2026 — latest Single Audit on file as of Dec 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "critical",
+      "headline_metric": "Rare Dual-Modified Single Audit (BOTH GAAP Financial Statements AND Major Federal Compliance Qualified) with 4 consecutive years of Financial Statement Material Weaknesses (FY2022–FY2025) and 3 Repeat Federal Material Weaknesses / Noncompliance across $1,427,755 in federal awards ($978,442 in qualified DOI major programs): (1) Qualified GAAP Opinion for omitting component unit Enterprise Rancheria Indian Housing Authority (ERIHA) and proprietary fund Enterprise Rancheria Economic Development Authority (EDA), plus omitted MD&A and budgetary RSI (despite $2.99M Due to Authority and $1.32M Due from Authority); (2) Qualified Compliance Opinion on DOI Consolidated Tribal Government Programs (ALN 15.021, $419,709) and Road Maintenance Indian Roads (ALN 15.033, $558,733) across 4 compliance areas; (3) systemic failure to perform timely monthly bank reconciliations or adopt ANY entity-wide budget (2025-001, repeat), inability of financial system to separate restricted vs. available funds or track grants receivable/unearned revenue (2025-002, repeat), and failure to maintain a compliant financial management system or safeguard advanced federal funds under 25 U.S.C. § 5310 (2025-003, repeat).",
+      "amount_low_usd": 978442,
+      "amount_high_usd": 1427755,
+      "amount_basis": "$978,442 is the exact combined FY2025 expenditure of the two DOI major federal programs subject to the Qualified Compliance Opinion ($419,709 ALN 15.021 + $558,733 ALN 15.033); $1,427,755 is total FY2025 federal awards expended. No specific dollar questioned costs were quantified in the report.",
+      "fac_metadata": {
+        "report_id": "2025-12-GSAFAC-0000431853",
+        "auditee_name": "Enterprise Rancheria of Maidu Indians of California",
+        "auditee_ein": "68-0338086",
+        "auditee_uei": "HLYTAPJLNVL6",
+        "auditee_city": "Oroville",
+        "auditee_state": "CA",
+        "entity_type": "tribal",
+        "audit_year": 2025,
+        "fy_end_date": "2025-12-31",
+        "auditor_firm": "SingletonAuman, PC",
+        "auditor_report_date": "2026-09-24",
+        "fac_accepted_date": "2026-09-30",
+        "total_federal_expended_usd": 1427755,
+        "gaap_opinion": "Qualified (omitted component unit ERIHA and proprietary fund EDA)",
+        "federal_compliance_opinion": "Qualified (DOI Consolidated Tribal Government Programs ALN 15.021 & Road Maintenance Indian Roads ALN 15.033)",
+        "going_concern": false,
+        "low_risk_auditee": false,
+        "subsequent_year_check": "Checked GSA FAC full general.csv through Dec 2026: FY2025 (accepted 2026-09-30) is the latest Single Audit on file; no FY2026 Single Audit yet. General.csv confirms Financial Statement Material Weaknesses in all 4 consecutive years FY2022–FY2025, and all 3 FY2025 federal findings are unresolved repeats from FY2024.",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-001",
+          "scope": "Financial Statement & Federal Award — Material Weakness (Repeat of 2024-002)",
+          "program": "Entity-wide Financial Management / DOI ALN 15.021 ($419,709) & ALN 15.033 ($558,733)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Systemic financial management breakdown affecting all cash and GL activity: untimely monthly bank reconciliations, incomplete financial reports to the Tribal Council, and failure to adopt ANY entity-wide budget for FY2025 (2 CFR §§ 200.302(b), 200.303)."
+        },
+        {
+          "finding_id": "2025-002",
+          "scope": "Financial Statement & Federal Award — Material Weakness (Repeat of 2024-003)",
+          "program": "Financial Reporting System / DOI ALN 15.021 & ALN 15.033",
+          "known_questioned_costs_usd": 0,
+          "summary": "Financial reporting system cannot tell management or the Tribal Council which resources are available vs. restricted without comprehensive manual analysis, failed to calculate grants receivable or unearned revenue during the year, and failed to reconcile grants timely."
+        },
+        {
+          "finding_id": "2025-003",
+          "scope": "Federal Award & Yellow Book — Material Noncompliance & Basis for Qualified Compliance Opinion (Repeat of 2024-004)",
+          "program": "DOI Consolidated Tribal Government Programs (ALN 15.021) & Road Maintenance Indian Roads (ALN 15.033)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Violated Annual Funding Agreement across 4 compliance areas (Activities Allowed/Unallowed, Allowable Costs, Reporting, Special Tests & Provisions): failed to maintain a financial management system compliant with 25 CFR 900.42–46 (cited as 2 CFR 900.42-46 in PDF) and failed to safeguard advanced federal funds in accordance with 25 U.S.C. § 5310."
+        }
+      ],
+      "management_response_summary": "Governance and management concurred with all 3 repeat findings, stating the Rancheria is hiring additional finance personnel and external consultants (CEO/Admin and HR Consultant) following an accounting software conversion and expects remediation by December 31, 2026.",
+      "framing_and_caveats": "No fraud is alleged and no dollar questioned costs were quantified. The Qualified GAAP Opinion reflects intentional omission of component unit ERIHA and proprietary fund EDA from the governmental-only financial statements (a structural reporting omission) paired with genuine, severe operational control failures across 4 consecutive years — including no entity-wide budget, untimely bank reconciliations, and statutory failure to safeguard advanced federal funds under 25 U.S.C. § 5310.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 402 cases and 486 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web and news searches for 'Enterprise Rancheria' + 'single audit' / 'qualified opinion' / '5310' returned ZERO news articles or investigative reporting."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2025-12-GSAFAC-0000431853",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv"
+      ]
+    }
+  ]
+}

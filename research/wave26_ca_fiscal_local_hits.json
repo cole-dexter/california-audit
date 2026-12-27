@@ -1,0 +1,416 @@
+{
+  "metadata": {
+    "wave": 26,
+    "track": "ca-fiscal-local-26",
+    "generated_date": "2026-12-27",
+    "sources_mined": [
+      "Open FI$Cal Monthly Vendor Transaction Files (Vendor_FY25P01.csv through Vendor_FY26P03.csv \u2014 July 2025 through Sept. 2026, including 26-character truncated prefix scan)",
+      "Open FI$Cal Department Vendor Transaction Files (FY22\u2013FY25 across CAEATFA 0971, CDE 6100, CDFA 8570, DOR 5160, CalOES 0690, HCAI 4140, CDSS 5180, DHCS 4260, CDCR 5225, CPUC 8660)",
+      "California Grants Portal (data.ca.gov, FY 2023-24 through FY 2025-26, updated Dec. 24, 2026)",
+      "San Francisco Controller Vendor Payments (data.sfgov.org, dataset n9pm-xkyq, FY 2009\u2013FY 2027)",
+      "Los Angeles City Controller Checkbook (controllerdata.lacity.org, dataset pggv-e4fn, FY 2018\u2013FY 2027)",
+      "IRS Automatic Revocation of Exemption List (data-download-revocation.txt, Dec. 8, 2026 \u2014 checking Column 12 reinstatement field)",
+      "IRS Exempt Organizations Business Master File \u2014 California (eo_ca.csv, Dec. 2026)",
+      "California Attorney General Registry of Charities and Fundraisers Delinquent/Suspended/Revoked List (Dec. 26, 2026)",
+      "ProPublica Nonprofit Explorer API v2, CAEATFA April 19, 2022 Board Minutes, CPUC CASF Adoption Round 12 Ministerial Approval List & Decision D.22-05-029, CDE Special Education Directory, and DOR Rehabilitation Resources Directory"
+    ],
+    "dedup_verified_against": "/home/antigravity/cole-dexter/california-audit/src/data/audit-dataset.json (402 cases, 486 entities \u2014 ZERO overlap verified by EIN and full-text substring audit)",
+    "skeptic_proof_rules_enforced": [
+      "Zero churches/religious orgs exempt from Form 990 and zero NAHC-listed California Native American Tribes",
+      "All IRS Auto-Revocation / off-BMF hits verified against BOTH Column 12 reinstatement field AND Dec. 2026 IRS EO BMF (0 alternate CA EINs); fiscally sponsored projects (Crossroads Recovery Center / PHI, Los Angeles Food Policy Council / Community Partners) and name collisions (ABC Learning Preschool Santa Paula, Higher Learning Academy Spring Valley, Agape Schools Fresno, The MBA Project 91-2167480, Buckner Foundation LA Daycare, Cross Connections Emergency) were programmatically and manually disqualified",
+      "Post-revocation cash disbursements split strictly into pre-posting vs. post-posting windows (EGIA: $62,839.43 pre-posting between May 15 and Aug. 11, 2026; $0.00 post-posting through Sept. 30, 2026)",
+      "Exact statutory eligibility nuance documented for every disbursing program (CAEATFA CHEEF consulting procurement, CPUC CASF Broadband Adoption D.22-05-029, CDE IDEA Family Empowerment Centers Ed. Code \u00a7\u00a7 56400\u201356414, LAPD/SFPD/CalOES membership & consulting procurements, DOR CRP Supported Employment 9 CCR \u00a7 7330, CDFA Non-Gov Grants & Subventions)",
+      "CA OAG Current Issuance Date NEVER cited as a delinquency/revocation start date; all CA OAG Revoked/Delinquent statuses framed strictly as live Dec. 26, 2026 registry snapshot overlapping 2023\u20132026 disbursements",
+      "Zero prior investigative press coverage verified via Google Search for all 6 hits"
+    ],
+    "total_discoveries": 6
+  },
+  "discoveries": [
+    {
+      "id": "w26-ca-01",
+      "rank": 1,
+      "category": "Post-IRS-Auto-Revocation State Contractor Disbursements (501(c)(6) Trade Association)",
+      "entity_name": "Electric & Gas Industries Association (EGIA)",
+      "ein": "94-1625217",
+      "ca_oag_reg_number": "Not applicable (501(c)(6) business league, not a 501(c)(3) charity)",
+      "ca_sos_entity_number": "C0298349 (verified Rancho Cordova headquarters)",
+      "city_state_zip": "11000 Olson Dr Ste 210, Rancho Cordova, CA 95670-5642",
+      "agency": "California Alternative Energy and Advanced Transportation Financing Authority (CAEATFA / State Treasurer's Office)",
+      "region": "Sacramento / Statewide",
+      "timeframe": "FY22\u2013FY26P03 (July 5, 2022 \u2013 July 16, 2026; post-revocation cash June 4 \u2013 July 16, 2026)",
+      "title": "CAEATFA Paid $62,839 Post-Revocation ($1.40M Cumulative) to IRS-Auto-Revoked Clean-Energy Contractor EGIA",
+      "headline_metric": "$62,839.43 post-revocation cash ($1,403,371.01 FY22\u2013FY26P03 total) to 501(c)(6) revoked May 15, 2026",
+      "amount_low_usd": 62839.43,
+      "amount_high_usd": 1403371.01,
+      "amount_basis": "Low: exact Open FI$Cal cash paid after May 15, 2026 IRS revocation date ($62,839.43 across 5 transactions on June 4, July 9, and July 16, 2026 \u2014 all in the pre-posting gap prior to Aug. 11, 2026 IRS publication). High: total verified FY22\u2013FY26P03 Open FI$Cal disbursements from CAEATFA ($1,403,371.01 across 125 transactions under EGIA's up-to-$2.8M CHEEF Universal Contractor Manager contract).",
+      "ca_oag_record": {
+        "status": "N/A \u2014 501(c)(6) business league/trade association (not subject to CA OAG charitable trust registration)",
+        "snapshot_date": "2026-12-26"
+      },
+      "irs_status": {
+        "exemption_type": "501(c)(6) (Code 06 \u2014 Business League)",
+        "auto_revocation_date": "2026-05-15",
+        "auto_revocation_posting_date": "2026-08-11",
+        "reinstatement_date": null,
+        "in_dec_2026_eo_bmf": false,
+        "alternate_ca_eins": 0,
+        "latest_form_990_on_propublica": "FY2022 ($15,952,750 revenue; $17,423,159 expenses; $17,100,000 assets; no 2023\u20132025 filings)"
+      },
+      "state_disbursements": {
+        "source": "Open FI$Cal (Department 0971 FY22\u2013FY25 + Monthly FY26P01\u2013P03)",
+        "vendor_name_in_fiscal": "ELECTRIC & GAS INDUSTRIES ASSN",
+        "total_fy22_fy26p03_usd": 1403371.01,
+        "transaction_count": 125,
+        "date_range": "2022-07-05 to 2026-07-16",
+        "post_revocation_total_usd": 62839.43,
+        "post_revocation_pre_posting_usd": 62839.43,
+        "post_revocation_post_posting_usd": 0.0,
+        "account_description": "Consult & Prof Svcs Extern Oth",
+        "sample_post_revocation_txs": [
+          {
+            "date": "2026-06-04",
+            "doc": "0971.00002801.0.00002.0001",
+            "amount": 21089.05
+          },
+          {
+            "date": "2026-07-09",
+            "doc": "0971.00002848.0.00002.0001",
+            "amount": 25478.51
+          },
+          {
+            "date": "2026-07-09",
+            "doc": "0971.00002848.0.00003.0001",
+            "amount": 13.64
+          },
+          {
+            "date": "2026-07-16",
+            "doc": "0971.00002857.0.00002.0001",
+            "amount": 16240.28
+          },
+          {
+            "date": "2026-07-16",
+            "doc": "0971.00002857.0.00003.0001",
+            "amount": 17.95
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "CAEATFA's Universal Contractor Manager contract for California's GoGreen Financing / CHEEF programs (approved April 19, 2022, up to $2.8M over 5 years) is a competitive consulting/professional-services procurement (`Consult & Prof Svcs Extern Oth`) that does NOT statutorily require 501(c)(6) tax-exempt status. Accordingly, the $62,839.43 paid between June 4 and July 16, 2026 is NOT per se unlawful. However, EGIA\u2014a $16M/year Rancho Cordova trade association overseeing contractor compliance and verification for ratepayer-funded state energy loans\u2014failed to file Form 990s for three consecutive years after FY2022, lost its federal tax-exempt status effective May 15, 2026 (posted Aug. 11, 2026), and remained unreinstated and absent from the IRS EO BMF as of December 2026. All $62,839.43 in post-revocation cash occurred during the pre-posting window before IRS public publication on Aug. 11, 2026 ($0.00 disbursed post-posting through Sept. 30, 2026).",
+      "summary": "Electric & Gas Industries Association (EGIA, EIN 94-1625217), a $16M/year Rancho Cordova 501(c)(6) trade association serving as CAEATFA's Universal Contractor Manager for California's GoGreen Financing (CHEEF) programs under an up-to-$2.8M contract, had its federal tax-exempt status automatically revoked by the IRS effective May 15, 2026 (posted Aug. 11, 2026; absent from the Dec. 2026 IRS EO BMF with zero alternate EINs) after ceasing Form 990 filings following FY2022. Open FI$Cal records confirm $1,403,371.01 in cumulative CAEATFA disbursements (FY22\u2013FY26P03), including $62,839.43 paid across five transactions after the May 15, 2026 revocation date (all during the pre-posting window prior to Aug. 11, 2026).",
+      "mandatory_caveats": [
+        "CAEATFA consulting contracts do not statutorily require 501(c)(6) status; loss of tax exemption does not automatically render fee-for-service procurement payments unlawful.",
+        "All $62,839.43 in post-revocation disbursements occurred between June 4 and July 16, 2026\u2014after the May 15, 2026 retroactive effective date but BEFORE the IRS publicly posted the revocation on August 11, 2026 ($0.00 paid post-posting through Sept. 30, 2026)."
+      ],
+      "sources": [
+        "Open FI$Cal Vendor_0971_FY22\u2013FY25 & Vendor_FY26P01\u2013P03 (ELECTRIC & GAS INDUSTRIES ASSN)",
+        "IRS Automatic Revocation of Exemption List (Dec. 8, 2026, EIN 94-1625217, rev_date 15-MAY-2026, post_date 11-AUG-2026, reinstatement blank)",
+        "IRS EO BMF California (Dec. 2026 \u2014 absent)",
+        "CAEATFA Board Meeting Minutes (April 19, 2022 \u2014 authorizing $2.8M CHEEF Universal Contractor Manager contract)",
+        "ProPublica Nonprofit Explorer API v2 (EIN 94-1625217)"
+      ]
+    },
+    {
+      "id": "w26-ca-02",
+      "rank": 2,
+      "category": "Post-IRS-Auto-Revocation State Grant Award (Direct Good-Standing Rule Tension)",
+      "entity_name": "Match2Hire",
+      "ein": "82-2740858",
+      "ca_oag_reg_number": "Not registered / not listed in active CA OAG registry",
+      "ca_sos_entity_number": "Verified Fairfield, CA nonprofit (4825 Fernwood Ct / 1545 N. Texas St., Fairfield, CA)",
+      "city_state_zip": "4825 Fernwood Ct / 1545 N. Texas St., Fairfield, CA 94534",
+      "agency": "California Public Utilities Commission (CPUC \u2014 CASF Broadband Adoption Account)",
+      "region": "Solano County / Bay Area",
+      "timeframe": "Award period May 29, 2025 \u2013 May 29, 2027 (approved Jan. 2025 Round 12; IRS revoked May 15, 2020)",
+      "title": "CPUC Ministerially Approved $96,500 CASF Digital Literacy Grant to Match2Hire Five Years After IRS Auto-Revocation",
+      "headline_metric": "$96,500 CPUC CASF grant awarded May 2025 nearly 5 years after May 15, 2020 IRS auto-revocation",
+      "amount_low_usd": 96500.0,
+      "amount_high_usd": 96500.0,
+      "amount_basis": "Exact California Grants Portal award amount ($96,500.00, PortalID 155751, Start 2025-05-29 \u2013 End 2027-05-29, ministerially approved as Project #37 in CPUC CASF Adoption Account Jan. 2025 Round 12). Open FI$Cal shows $0.00 cash drawn through Sept. 30, 2026 (milestone reimbursement grant); framed strictly as an active state grant award.",
+      "ca_oag_record": {
+        "status": "Not listed in CA OAG active registry; IRS 501(c)(3) status revoked since May 15, 2020",
+        "snapshot_date": "2026-12-26"
+      },
+      "irs_status": {
+        "exemption_type": "501(c)(3) (Code 03)",
+        "auto_revocation_date": "2020-05-15",
+        "auto_revocation_posting_date": "2020-08-11",
+        "reinstatement_date": null,
+        "in_dec_2026_eo_bmf": false,
+        "alternate_ca_eins": 0,
+        "latest_form_990_on_propublica": "None on file (0 Form 990s ever filed)"
+      },
+      "state_disbursements": {
+        "source": "California Grants Portal (FY 2024-25, PortalID 155751) & CPUC CASF Adoption Round 12 Ministerial Approval List (#37)",
+        "grant_title": "Solano Equity Digital Literacy Expansion",
+        "recipient_type_in_portal": "Nonprofit",
+        "award_amount_usd": 96500.0,
+        "project_start_date": "2025-05-29",
+        "project_end_date": "2027-05-29",
+        "open_fiscal_cash_through_fy26p03_usd": 0.0
+      },
+      "statutory_eligibility_nuance": "Direct program-rule noncompliance: Under CPUC Decision D.22-05-029 (governing the California Advanced Services Fund Broadband Adoption Account, quoted verbatim in CPUC Resolution T-17800), nonprofit applicants are explicitly required to submit 'tax documents showing their status as a nonprofit organization and documentation showing good standing with the United States Internal Revenue Service (IRS), the California Secretary of State, or the California Department of Justice.' Match2Hire (EIN 82-2740858) lost its federal 501(c)(3) status on May 15, 2020 (posted Aug. 11, 2020)\u2014nearly five years before its January 2025 application and May 29, 2025 award\u2014yet continues to describe itself publicly on solanoimpactcare.org as 'Match2Hire, a registered nonprofit.' Because D.22-05-029 uses 'or' among IRS, SOS, and CA DOJ good-standing documentation, CPUC staff may have accepted a California SOS filing without verifying IRS 501(c)(3) revocation.",
+      "summary": "Match2Hire (EIN 82-2740858, Fairfield, CA) had its 501(c)(3) tax-exempt status automatically revoked by the IRS effective May 15, 2020 (posted Aug. 11, 2020) and remains unreinstated and absent from the Dec. 2026 IRS EO BMF with zero alternate CA EINs and zero Form 990 filings. Nearly five years after revocation, CPUC ministerially approved Match2Hire (Project #37, Jan. 2025 Round 12) for a $96,500 CASF Broadband Adoption Account grant ('Solano Equity Digital Literacy Expansion', PortalID 155751, May 29, 2025 \u2013 May 29, 2027) despite CPUC Decision D.22-05-029 requiring nonprofit applicants to prove nonprofit tax status and good standing.",
+      "mandatory_caveats": [
+        "Open FI$Cal shows $0.00 cash disbursed to Match2Hire through Sept. 30, 2026 (CASF Adoption grants reimburse upon milestone completion over the 2025\u20132027 term); the $96,500 figure represents a ministerially approved active state grant award, not yet cash paid.",
+        "CPUC Decision D.22-05-029 requires nonprofit tax documents plus good standing with IRS, CA SOS, 'or' CA DOJ; if Match2Hire maintained active CA SOS corporate status, CPUC ministerial review may have overlooked its 2020 IRS revocation."
+      ],
+      "sources": [
+        "California Grants Portal FY 2024-25 (PortalID 155751, CPUC, $96,500, Start 2025-05-29)",
+        "CPUC CASF Adoption Account Jan. 2025 Application Round Ministerial Approvals PDF (Project #37, Match2Hire)",
+        "CPUC Decision D.22-05-029 / Resolution T-17800 (nonprofit tax & good-standing requirement)",
+        "IRS Automatic Revocation of Exemption List (Dec. 8, 2026, EIN 82-2740858, rev_date 15-MAY-2020, post_date 11-AUG-2020)",
+        "IRS EO BMF California (Dec. 2026 \u2014 absent); ProPublica Nonprofit Explorer API v2; solanoimpactcare.org"
+      ]
+    },
+    {
+      "id": "w26-ca-03",
+      "rank": 3,
+      "category": "CA OAG Revoked Charity Receiving Active CDE Federal IDEA Grant Cash",
+      "entity_name": "Challenged Family Resource Center (Challenged-Parent Directed Family Resource Center)",
+      "ein": "77-0321793",
+      "ca_oag_reg_number": "084568",
+      "ca_sos_entity_number": "1813639",
+      "city_state_zip": "827 W 20th St, Merced, CA 95340-3602",
+      "agency": "California Department of Education (CDE \u2014 Special Education / Family Empowerment Centers, IDEA)",
+      "region": "Central Valley (Merced County)",
+      "timeframe": "FY24\u2013FY26 (Aug. 22, 2023 \u2013 May 22, 2026)",
+      "title": "CA OAG-Revoked Merced Charity Received $342,581 in CDE Federal IDEA Family Empowerment Cash Through May 2026",
+      "headline_metric": "$342,581.23 in CDE IDEA cash (incl. $93,021.22 on May 22, 2026) to charity listed Revoked by CA OAG (Dec. 2026)",
+      "amount_low_usd": 93021.22,
+      "amount_high_usd": 342581.23,
+      "amount_basis": "Low: FY2026 single disbursement paid May 22, 2026 ($93,021.22, doc 6100.00523354.0.00001.0001). High: cumulative verified FY24\u2013FY26 Open FI$Cal cash disbursements from CDE ($342,581.23 across 10 transactions, Aug. 22, 2023 \u2013 May 22, 2026).",
+      "ca_oag_record": {
+        "registration_number": "084568",
+        "registration_status": "Revoked (May Not Operate or Solicit for Charitable Purposes)",
+        "entity_status": "Listed",
+        "sos_entity_number": "1813639",
+        "snapshot_date": "2026-12-26",
+        "caveat": "Status reflects live Dec. 26, 2026 CA OAG Registry snapshot; exact historical date of revocation is not published in the bulk CSV (Current Issuance Date is not a revocation start date)."
+      },
+      "irs_status": {
+        "exemption_type": "501(c)(3) (Code 03)",
+        "in_dec_2026_eo_bmf": true,
+        "latest_form_990_on_propublica": "FY2024 ($1,042,319 revenue; $741,392 expenses); Cause IQ shows FY2025 ($1,037,559 revenue; $1,884,798 assets)"
+      },
+      "state_disbursements": {
+        "source": "Open FI$Cal (Department 6100 FY23\u2013FY25 + Monthly FY26P01\u2013P03)",
+        "vendor_name_in_fiscal": "CHALLENGED FAMILY RESOURCE CTR",
+        "total_fy24_fy26_usd": 342581.23,
+        "transaction_count": 10,
+        "date_range": "2023-08-22 to 2026-05-22",
+        "program_description": "FAMILY EMPOWERMENT CEN, IDEA",
+        "account_description": "Scholar/Grant/Fellow(Svc Perf)",
+        "fund_description": "Federal Trust Fund",
+        "recent_txs": [
+          {
+            "date": "2025-06-11",
+            "doc": "6100.00476567.0.00001.0001",
+            "amount": 24200.0
+          },
+          {
+            "date": "2025-06-11",
+            "doc": "6100.00476574.0.00001.0001",
+            "amount": 23320.3
+          },
+          {
+            "date": "2025-10-20",
+            "doc": "6100.00492879.0.00001.0001",
+            "amount": 17408.05
+          },
+          {
+            "date": "2026-05-22",
+            "doc": "6100.00523354.0.00001.0001",
+            "amount": 93021.22
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "Under California Education Code \u00a7\u00a7 56400\u201356414, CDE Family Empowerment Centers on Disability (FEC) grants are awarded specifically to private nonprofit 501(c)(3) organizations serving parents of children with disabilities (not general for-profit vendors). Under California Government Code \u00a7 12586 and 11 CCR \u00a7 311, a charitable organization whose CA OAG registration is Revoked is prohibited from operating or soliciting for charitable purposes in California. While Challenged Family Resource Center remains active on the federal IRS EO BMF and appears on CDE's July 17, 2026 Parent Organizations directory, its live Dec. 2026 CA OAG Revoked status flags a major state charitable-oversight compliance breakdown.",
+      "summary": "Challenged Family Resource Center (EIN 77-0321793, Merced, CA), a $1.04M/year 501(c)(3) serving families of children with disabilities, is listed as REVOKED on the California Attorney General's Registry of Charities and Fundraisers (#084568, live Dec. 26, 2026 'May Not Operate or Solicit' list). Despite this state charitable revocation, Open FI$Cal records show the California Department of Education disbursed $342,581.23 in federal IDEA Family Empowerment Center grant funds across 10 payments from Aug. 22, 2023 through May 22, 2026\u2014including a $93,021.22 disbursement on May 22, 2026.",
+      "mandatory_caveats": [
+        "CA OAG 'Revoked' status reflects the live Dec. 26, 2026 registry snapshot; because the CA OAG bulk CSV does not publish the exact effective date of revocation, historical payments cannot be assumed to post-date revocation without individual registry docket verification.",
+        "The organization maintains active federal IRS 501(c)(3) status on the Dec. 2026 EO BMF and filed recent Form 990s."
+      ],
+      "sources": [
+        "Open FI$Cal Vendor_6100_FY23\u2013FY25 & Monthly FY26P01\u2013P03 (CHALLENGED FAMILY RESOURCE CTR)",
+        "CA OAG Registry of Charities and Fundraisers Delinquent/Suspended/Revoked CSV (Dec. 26, 2026, Reg #084568, Revoked)",
+        "CDE Special Education Division California Parent Organizations Directory (updated July 17, 2026)",
+        "ProPublica Nonprofit Explorer API v2 (EIN 77-0321793)"
+      ]
+    },
+    {
+      "id": "w26-ca-04",
+      "rank": 4,
+      "category": "CA OAG Revoked Out-of-State Charity Paid by LAPD, SFPD, and CalOES",
+      "entity_name": "Police Executive Research Forum (PERF)",
+      "ein": "52-1101422",
+      "ca_oag_reg_number": "106466",
+      "ca_sos_entity_number": "None listed in CA OAG CSV (DC-domiciled foreign nonprofit)",
+      "city_state_zip": "1120 Connecticut Ave NW Ste 930, Washington, DC 20036-3951",
+      "agency": "City of San Francisco (SFPD/Controller/Airport), City of Los Angeles (LAPD), and California Office of Emergency Services (CalOES)",
+      "region": "Statewide / Bay Area / Los Angeles",
+      "timeframe": "FY2009\u2013FY2027 (active through Sept. 14, 2026; $325,050 in FY23\u2013FY27)",
+      "title": "CA OAG-Revoked Police Think Tank PERF Collected $954,716 Across SF, LA, and CalOES ($325K in FY23\u2013FY27)",
+      "headline_metric": "$954,716.00 cumulative ($325,050.00 FY23\u2013FY27) from SF, LA, and CalOES to CA OAG-Revoked 501(c)(3)",
+      "amount_low_usd": 325050.0,
+      "amount_high_usd": 954716.0,
+      "amount_basis": "Low: verified FY23\u2013FY27 payments across LA City ($222,440.00), SF Controller ($100,985.00), and CalOES Open FI$Cal ($1,625.00). High: cumulative verified public checkbook disbursements across SF Controller FY09\u2013FY26 ($624,376.00), LA City FY18\u2013FY27 ($328,715.00, latest Sept. 14, 2026), and CalOES FY24\u2013FY26 ($1,625.00).",
+      "ca_oag_record": {
+        "registration_number": "106466",
+        "registration_status": "Revoked (May Not Operate or Solicit for Charitable Purposes)",
+        "entity_status": "Listed",
+        "snapshot_date": "2026-12-26",
+        "caveat": "Status reflects live Dec. 26, 2026 CA OAG Registry snapshot; exact revocation start date is not published in the bulk CSV."
+      },
+      "irs_status": {
+        "exemption_type": "501(c)(3) (Code 03)",
+        "in_dec_2026_eo_bmf": true,
+        "latest_form_990_on_propublica": "FY2024 ($11,835,713 revenue; $11,922,030 expenses; active federal 501(c)(3) in Washington, DC)"
+      },
+      "state_disbursements": {
+        "sources": [
+          "SF Controller n9pm-xkyq: $624,376.00 (FY2009\u2013FY2026; $100,985.00 in FY24\u2013FY26; SFPD, Controller, Airport Commission \u2014 Other Professional Services, Membership Fees, Subscriptions)",
+          "LA City Controller pggv-e4fn: $328,715.00 (Aug. 22, 2017 \u2013 Sept. 14, 2026; $222,440.00 in FY23\u2013FY27; LAPD \u2014 membership dues & consulting)",
+          "Open FI$Cal (CalOES 0690): $1,625.00 (3 payments Feb. 7, 2024 \u2013 Dec. 5, 2025; Dues and Memberships)"
+        ],
+        "total_cumulative_usd": 954716.0,
+        "total_fy23_fy27_usd": 325050.0,
+        "latest_payment_date": "2026-09-14"
+      },
+      "statutory_eligibility_nuance": "Municipal and state law-enforcement payments to PERF are fee-for-service consulting contracts, membership dues, and subscriptions (`LAPD`, `SFPD`, `CalOES`)\u2014not charitable grants\u2014and do NOT statutorily require CA OAG charitable registration as a procurement prerequisite. However, PERF is an active $11.8M/year 501(c)(3) charitable corporation that previously registered with the CA Attorney General (#106466) and is currently listed as REVOKED on the live Dec. 2026 CA OAG Registry ('May Not Operate or Solicit for Charitable Purposes' under Gov. Code \u00a7 12586 / 11 CCR \u00a7 311), highlighting a complete lack of CA OAG standing checks across California's largest municipal and state law-enforcement agencies.",
+      "summary": "Police Executive Research Forum (PERF, EIN 52-1101422), an $11.8M/year Washington, DC 501(c)(3) policing policy and consulting organization, is listed as REVOKED on the California Attorney General's Registry of Charities and Fundraisers (#106466, live Dec. 26, 2026 snapshot). Cross-matching three California public checkbooks reveals $954,716.00 in cumulative disbursements\u2014including $325,050.00 in FY23\u2013FY27 across LAPD ($222,440 through Sept. 14, 2026), SFPD/Controller/Airport ($100,985), and CalOES ($1,625)\u2014without triggering a state charitable-standing flag.",
+      "mandatory_caveats": [
+        "Payments are municipal/state membership dues and consulting procurements rather than charitable grants, and do not statutorily require CA OAG charitable registration to execute.",
+        "CA OAG 'Revoked' status reflects the live Dec. 26, 2026 snapshot; PERF remains an active federal 501(c)(3) in good standing with the IRS."
+      ],
+      "sources": [
+        "San Francisco Controller Vendor Payments (data.sfgov.org, n9pm-xkyq, FY2009\u2013FY2026)",
+        "Los Angeles City Controller Checkbook (controllerdata.lacity.org, pggv-e4fn, FY2018\u2013FY2027)",
+        "Open FI$Cal Vendor_0690_FY23\u2013FY25 (CalOES, POLICE EXECUTIVE RESEARCH)",
+        "CA OAG Registry of Charities and Fundraisers CSV (Dec. 26, 2026, Reg #106466, Revoked)",
+        "ProPublica Nonprofit Explorer API v2 (EIN 52-1101422)"
+      ]
+    },
+    {
+      "id": "w26-ca-05",
+      "rank": 5,
+      "category": "CA OAG Delinquent Charity Receiving High-Frequency State Rehabilitation Cash",
+      "entity_name": "workABLE Career Trends",
+      "ein": "84-4925824",
+      "ca_oag_reg_number": "CT0272457",
+      "ca_sos_entity_number": "4580124",
+      "city_state_zip": "39159 Paseo Padre Pkwy Ste 204, Fremont, CA 94538-1623",
+      "agency": "California Department of Rehabilitation (DOR)",
+      "region": "Bay Area (Alameda County)",
+      "timeframe": "FY25\u2013FY26P03 (July 7, 2025 \u2013 Sept. 25, 2026)",
+      "title": "CA OAG-Delinquent Fremont Nonprofit workABLE Career Trends Collected $177,585 Across 212 DOR Payments Through Sept. 2026",
+      "headline_metric": "$177,585.47 across 212 DOR payments (through Sept. 25, 2026) to CA OAG-Delinquent 501(c)(3)",
+      "amount_low_usd": 35839.7,
+      "amount_high_usd": 177585.47,
+      "amount_basis": "Low: most recent 6-week disbursement window in FY26P02\u2013P03 ($35,839.70 paid Aug. 12 \u2013 Sept. 25, 2026). High: verified FY25\u2013FY26P03 Open FI$Cal disbursements from DOR ($177,585.47 across 212 transactions, July 7, 2025 \u2013 Sept. 25, 2026).",
+      "ca_oag_record": {
+        "registration_number": "CT0272457",
+        "registration_status": "Delinquent (May Not Operate or Solicit for Charitable Purposes)",
+        "entity_status": "Listed",
+        "sos_entity_number": "4580124",
+        "snapshot_date": "2026-12-26",
+        "caveat": "Status reflects live Dec. 26, 2026 CA OAG Registry snapshot; exact date delinquency began is not published in the bulk CSV."
+      },
+      "irs_status": {
+        "exemption_type": "501(c)(3) (Code 03)",
+        "in_dec_2026_eo_bmf": true,
+        "latest_form_990_on_propublica": "FY2023 ($341,514 revenue; $292,409 expenses); FY2025 summary on ProPublica shows $303K revenue, $54.1K assets"
+      },
+      "state_disbursements": {
+        "source": "Open FI$Cal (Department 5160 FY25 + Monthly FY26P01\u2013P03)",
+        "vendor_name_in_fiscal": "WORKABLE CAREER TRENDS",
+        "total_fy25_fy26p03_usd": 177585.47,
+        "transaction_count": 212,
+        "date_range": "2025-07-07 to 2026-09-25",
+        "account_description": "Miscellaneous Client Services",
+        "program_description": "Vocational Rehabilitation Serv",
+        "sample_recent_txs": [
+          {
+            "date": "2026-09-25",
+            "doc": "5160.00458867.0.00001.0001",
+            "amount": 3689.29
+          },
+          {
+            "date": "2026-09-25",
+            "doc": "5160.00458871.0.00001.0001",
+            "amount": 1205.2
+          },
+          {
+            "date": "2026-09-25",
+            "doc": "5160.00458866.0.00001.0001",
+            "amount": 1235.6
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "DOR Supported Employment / Community Rehabilitation Program (CRP) vendorizations (9 CCR \u00a7 7330) are fee-for-service client-service reimbursements available to both nonprofit and for-profit providers, so CA OAG delinquency does not automatically bar fee-for-service eligibility. However, under CA Gov. Code \u00a7 12586 and 11 CCR \u00a7 311, a California 501(c)(3) listed as Delinquent on the CA OAG Registry may not operate or solicit for charitable purposes, and DOR receives over half of this nonprofit's annual operating revenue ($177.6K over 15 months vs. ~$303K total FY25 revenue) without flagging its state charitable delinquency.",
+      "summary": "workABLE Career Trends (EIN 84-4925824, Fremont, CA), a 501(c)(3) vocational job-coaching nonprofit with ~$303K in annual revenue, is listed as DELINQUENT on the California Attorney General's Registry of Charities and Fundraisers (#CT0272457, live Dec. 26, 2026 snapshot). Open FI$Cal records show the California Department of Rehabilitation issued 212 consecutive vendor payments totaling $177,585.47 from July 7, 2025 through September 25, 2026\u2014including $35,839.70 in Aug.\u2013Sept. 2026 alone.",
+      "mandatory_caveats": [
+        "DOR Supported Employment reimbursements are fee-for-service client-service payments available to both nonprofit and for-profit vendors.",
+        "CA OAG 'Delinquent' status reflects the live Dec. 26, 2026 snapshot; exact delinquency start date is not published in the bulk CSV. The organization remains active on the federal IRS EO BMF."
+      ],
+      "sources": [
+        "Open FI$Cal Vendor_5160_FY25 & Monthly FY26P01\u2013P03 (WORKABLE CAREER TRENDS)",
+        "CA OAG Registry of Charities and Fundraisers CSV (Dec. 26, 2026, Reg #CT0272457, Delinquent)",
+        "California DOR Rehabilitation Resources Directory (workABLE Career Trends, Fremont)",
+        "ProPublica Nonprofit Explorer API v2 (EIN 84-4925824)"
+      ]
+    },
+    {
+      "id": "w26-ca-06",
+      "rank": 6,
+      "category": "CA OAG Revoked Charity Receiving Direct CDFA General Fund Grant Cash",
+      "entity_name": "Inland Empire Conservation Corps, Incorporated",
+      "ein": "33-0619582",
+      "ca_oag_reg_number": "088191",
+      "ca_sos_entity_number": "1847325",
+      "city_state_zip": "11762 De Palma Rd Suite C 1047, Corona, CA 92883-4010",
+      "agency": "California Department of Food and Agriculture (CDFA)",
+      "region": "Inland Empire (Riverside County)",
+      "timeframe": "FY24\u2013FY26 (Grant term Oct. 1, 2024 \u2013 Dec. 31, 2025; Open FI$Cal cash paid April 3, 2025)",
+      "title": "CA OAG-Revoked Charity Inland Empire Conservation Corps Paid $88,425 CDFA General Fund Grant Cash Despite No Recent Form 990s",
+      "headline_metric": "$88,425.00 CDFA General Fund cash ($98,938 grant) to CA OAG-Revoked 501(c)(3) with no recent electronic Form 990",
+      "amount_low_usd": 88425.0,
+      "amount_high_usd": 98938.0,
+      "amount_basis": "Low: exact Open FI$Cal cash disbursement paid April 3, 2025 ($88,425.00, doc 8570.00299477.0.00001.0001, CDFA General Fund Grants & Subventions - Non-Gov). High: total CDFA grant award in California Grants Portal ($98,938.00, PortalID 85931, Oct. 1, 2024 \u2013 Dec. 31, 2025).",
+      "ca_oag_record": {
+        "registration_number": "088191",
+        "registration_status": "Revoked (May Not Operate or Solicit for Charitable Purposes)",
+        "entity_status": "Listed",
+        "sos_entity_number": "1847325",
+        "snapshot_date": "2026-12-26",
+        "caveat": "Status reflects live Dec. 26, 2026 CA OAG Registry snapshot; Current Issuance Date (12/31/1990) is not cited as a revocation start date."
+      },
+      "irs_status": {
+        "exemption_type": "501(c)(3) (Code 03)",
+        "in_dec_2026_eo_bmf": true,
+        "prior_auto_revocation_note": "Previously IRS auto-revoked May 15, 2013 and reinstated; zero electronic Form 990/990-EZ returns on ProPublica/Veridonate for the last two filing years (small-org postcard/e-Postcard filer despite $98,938 state grant)"
+      },
+      "state_disbursements": {
+        "source": "Open FI$Cal (Department 8570 FY24) & California Grants Portal (FY 2023-24, PortalID 85931)",
+        "vendor_name_in_fiscal": "INLAND EMPIRE CONSERVATION",
+        "grant_title": "Inland Empire Conservation Corps Expands Aggregation and Distribution",
+        "award_amount_usd": 98938.0,
+        "cash_disbursed_usd": 88425.0,
+        "payment_date": "2025-04-03",
+        "document_id": "8570.00299477.0.00001.0001",
+        "account_description": "Grants & Subventions - Non-Gov",
+        "fund_description": "General Fund"
+      },
+      "statutory_eligibility_nuance": "CDFA non-governmental grant subventions (`Grants & Subventions - Non-Gov`, General Fund) awarded to California 501(c)(3) nonprofits require legal authority to operate in California; under CA Gov. Code \u00a7 12586 and 11 CCR \u00a7 311, a charity whose CA OAG registration is Revoked may not operate or solicit for charitable purposes. Additionally, receiving $88,425 in single-year state grant cash exceeds the $50,000 gross-receipts threshold for Form 990-N postcard filing, yet zero Form 990 or 990-EZ filings appear on ProPublica.",
+      "summary": "Inland Empire Conservation Corps, Incorporated (EIN 33-0619582, Corona, CA)\u2014distinct from the public Inland Empire Resource Conservation District\u2014is listed as REVOKED on the California Attorney General's Registry of Charities and Fundraisers (#088191, live Dec. 26, 2026 'May Not Operate or Solicit' list) and has zero electronic Form 990 or 990-EZ filings on ProPublica. Despite this state charitable revocation, CDFA awarded the entity a $98,938 grant (PortalID 85931) and disbursed $88,425.00 in General Fund cash on April 3, 2025 (Open FI$Cal doc 8570.00299477.0.00001.0001).",
+      "mandatory_caveats": [
+        "CA OAG 'Revoked' status reflects the live Dec. 26, 2026 registry snapshot; exact historical revocation date is not published in the bulk CSV.",
+        "The entity remains listed on the Dec. 2026 federal IRS EO BMF (reinstated after an earlier 2013 auto-revocation), and its FY2025 Form 990/990-EZ filing may not yet have propagated to public IRS XML dumps."
+      ],
+      "sources": [
+        "Open FI$Cal Vendor_8570_FY24 (CDFA, doc 8570.00299477.0.00001.0001, $88,425.00 paid 2025-04-03)",
+        "California Grants Portal FY 2023-24 (PortalID 85931, CDFA, $98,938.00)",
+        "CA OAG Registry of Charities and Fundraisers CSV (Dec. 26, 2026, Reg #088191, Revoked)",
+        "IRS EO BMF California (Dec. 2026) & ProPublica Nonprofit Explorer API v2 (EIN 33-0619582)"
+      ]
+    }
+  ]
+}

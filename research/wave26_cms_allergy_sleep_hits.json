@@ -1,0 +1,834 @@
+{
+  "metadata": {
+    "wave": 26,
+    "hunter": "cms-allergy-sleep-26",
+    "generated_utc": "2026-12-27T07:29:34Z",
+    "scope": "Six previously unreported California Medicare CY2024 statistical billing/prescribing anomalies across untapped CMS categories: 3 Medicare Part B outliers (Allergy Immunotherapy 95165 specialty mismatch, Newly-Enrolled Sleep Study IDTF 95810/95811 surge, and Hyperbaric Oxygen Therapy G0277 outlier \u2014 $2,495,957.06 CY2024 Part B paid) and 3 Medicare Part D outliers (#1 CA Podiatry specialty-generic prescriber, #1/#2 CA Optometry branded dry-eye cluster, and +2,107% YoY Ophthalmology Acthar Gel surge \u2014 $12,360,057.53 CY2024 Part D drug cost).",
+    "audit_dataset_checked": "src/data/audit-dataset.json (402 cases, 486 entities \u2014 full-text NPI, entity name, group practice, and authorized official zero-overlap verified)",
+    "oig_leie_checked": "HHS OIG LEIE UPDATED.csv (84,317 records \u2014 0 NPI/name matches across all 7 NPIs)",
+    "hhs_dab_and_press_checked": "Proactive site:hhs.gov DAB ALJ, DOJ/FCA, and investigative press search completed for all finalists; Som Kohanzadeh (OpenMedicare 2026) and Mehrdad Razavi / Innovative Sleep Centers (DOJ FCA settlement Nov. 2023) explicitly excluded.",
+    "total_cy2024_part_b_paid_usd_across_3_hits": 2495957.06,
+    "total_cy2024_part_d_drug_cost_usd_across_3_hits": 12360057.53,
+    "combined_cy2024_cms_exposure_usd_across_6_hits": 14856014.59
+  },
+  "california_peer_benchmarks_cy2024": {
+    "part_b_orthopedic_surgery": {
+      "specialty": "Orthopedic Surgery",
+      "ca_provider_count": 1921,
+      "ca_median_total_usd": 95934.06,
+      "ca_median_per_bene_usd": 425.63
+    },
+    "part_b_idtf": {
+      "specialty": "Independent Diagnostic Testing Facility (IDTF)",
+      "ca_provider_count": 236,
+      "ca_median_total_usd": 116203.38,
+      "ca_median_per_bene_usd": 302.59
+    },
+    "part_b_family_practice": {
+      "specialty": "Family Practice",
+      "ca_provider_count": 8228,
+      "ca_median_total_usd": 25942.19,
+      "ca_median_per_bene_usd": 205.1
+    },
+    "part_d_podiatry": {
+      "specialty": "Podiatry",
+      "ca_provider_count": 1668,
+      "ca_median_total_usd": 4929.91,
+      "ca_median_per_bene_usd": 54.46
+    },
+    "part_d_optometry": {
+      "specialty": "Optometry",
+      "ca_provider_count": 3279,
+      "ca_median_total_usd": 7783.99,
+      "ca_median_per_bene_usd": 305.49
+    },
+    "part_d_ophthalmology": {
+      "specialty": "Ophthalmology",
+      "ca_provider_count": 2538,
+      "ca_median_total_usd": 83175.01,
+      "ca_median_per_bene_usd": 350.22
+    },
+    "part_b_hcpcs_95165": {
+      "hcpcs": "95165",
+      "ca_biller_count": 209,
+      "ca_median_paid_usd": 13242.08,
+      "ca_median_services_per_bene": 27.92
+    },
+    "part_b_hcpcs_95810": {
+      "hcpcs": "95810",
+      "ca_biller_count": 243,
+      "ca_median_paid_usd": 12444.82,
+      "ca_median_services_per_bene": 1.0
+    },
+    "part_b_hcpcs_95811": {
+      "hcpcs": "95811",
+      "ca_biller_count": 247,
+      "ca_median_paid_usd": 12093.94,
+      "ca_median_services_per_bene": 1.03
+    },
+    "part_b_hcpcs_G0277": {
+      "hcpcs": "G0277",
+      "ca_biller_count": 11,
+      "ca_median_paid_usd": 251706.71,
+      "ca_median_services_per_bene": 72.86
+    }
+  },
+  "discoveries": [
+    {
+      "id": "w26-cms-01",
+      "program": "Medicare Part B (CY2024)",
+      "category": "part_b_allergy_immunotherapy_95165_specialty_mismatch",
+      "region": "Los Angeles County",
+      "npi": "1467423046",
+      "entity_name": "Steven J. Waltrip, MD",
+      "entity_type_code": "I",
+      "specialty": "Orthopedic Surgery",
+      "city": "Beverly Hills",
+      "practice_address": "120 S SPALDING DR STE# 400, BEVERLY HILLS, CA 90212",
+      "practice_phone": "310-860-3434",
+      "nppes_enumeration_date": "2006-01-31",
+      "nppes_sole_proprietor": "YES",
+      "nppes_status": "A",
+      "nppes_primary_taxonomy": "2081S0010X - Physical Medicine & Rehabilitation, Sports Medicine",
+      "cms_revalidation_group_affiliations": [
+        {
+          "group_legal_business_name": "Steven J Waltrip Md Inc",
+          "group_pac_id": "3274581681",
+          "group_reassignments_and_pas": "1",
+          "due_date": "TBD"
+        }
+      ],
+      "verified_practice_affiliation_context": "NPPES v2.1 lists NPI 1467423046 as an Active Individual (NPI-1) physician with Sole Proprietor = YES (enumerated 2006-01-31) and primary taxonomy Orthopedic Surgery (CMS Part B specialty = Orthopedic Surgery). CMS Medicare Revalidation lists a single solo corporate entity: Steven J Waltrip Md Inc (1 reassigned provider). Public practice website (drstevenwaltrip.com) describes Dr. Waltrip as a board-certified physiatrist offering non-surgical orthopedic/joint injections alongside 'Allergy testing, immunotherapy, GLP-1 for weight loss and other peptides.'",
+      "title": "Steven J. Waltrip, MD (Beverly Hills): Orthopedic Surgery / PM&R Solo Physician Bills 12,800 Allergy Antigen Doses (95165) for 43 Beneficiaries \u2014 297.7 Doses/Beneficiary (10.7x CA Median)",
+      "summary": "In CY2024, Beverly Hills solo physician Steven J. Waltrip, MD (NPI 1467423046; CMS specialty Orthopedic Surgery; Sole Proprietor = YES; Steven J Waltrip Md Inc) received $846,911.88 in total Medicare Part B payments (+46.8% YoY from $577,059.61 in CY2023) across 373 beneficiaries ($2,270.54/beneficiary \u2014 5.3x the CA Orthopedic Surgery per-beneficiary median of $425.63, and 8.8x the CA Orthopedic Surgery total-paid median of $95,934.06). His #1 single HCPCS billing code was Allergy Immunotherapy Antigen Preparation (95165) at $170,797.22 (12.9x the CA 95165 payment median of $13,242.08; #3 among all 209 California 95165 billers), billing 12,800 antigen doses for just 43 beneficiaries \u2014 an average of 297.7 doses per beneficiary (10.7x the CA 95165 median of 27.92 doses/beneficiary, or $3,972.03/beneficiary). Additional major CY2024 codes included ultrasound-guided large joint injections (20611: $138,135; 1,613 services / 202 benes = 8.0/bene) and monthly chronic pain management (G3002: $113,249; 1,616 services / 280 benes).",
+      "defamation_guardrail_status": "Statistical billing anomaly only; no accusation of fraud or wrongdoing. Zero OIG LEIE exclusions, zero HHS DAB ALJ decisions, zero DOJ/FCA actions, and zero prior investigative press.",
+      "novelty_and_press_check": "Verified 0 matches in audit-dataset.json (402 cases, 486 entities), 0 matches in HHS OIG LEIE UPDATED.csv (84,317 rows), 0 HHS DAB decisions (site:hhs.gov), and 0 DOJ/FCA/investigative press reports.",
+      "metrics": {
+        "cy2024_part_b_paid_usd": 846911.88,
+        "cy2023_part_b_paid_usd": 577059.61,
+        "yoy_change_pct": 46.8,
+        "cy2024_total_beneficiaries": 373,
+        "cy2024_total_services": 82550,
+        "cy2024_paid_per_beneficiary_usd": 2270.54,
+        "ca_specialty_median_total_usd": 95934.06,
+        "ca_specialty_total_multiple": 8.83,
+        "ca_specialty_median_per_bene_usd": 425.63,
+        "ca_specialty_per_bene_multiple": 5.33,
+        "cy2024_95165_paid_usd": 170797.22,
+        "cy2023_95165_paid_usd": 0.0,
+        "cy2024_95165_doses": 12800,
+        "cy2023_95165_doses": 0,
+        "cy2024_95165_beneficiaries": 43,
+        "cy2024_95165_doses_per_bene": 297.67,
+        "ca_95165_median_doses_per_bene": 27.92,
+        "ca_95165_doses_per_bene_multiple": 10.66,
+        "ca_95165_paid_multiple": 12.9,
+        "ca_95165_rank": 3
+      },
+      "cy2024_hcpcs_breakdown": [
+        {
+          "hcpcs_code": "95165",
+          "description": "Professional service for preparation and provision of 1 or more antigens",
+          "place_of_service": "O",
+          "total_services": 12800,
+          "total_beneficiaries": 43,
+          "services_per_beneficiary": 297.67,
+          "avg_medicare_payment_usd": 13.34,
+          "total_medicare_payment_usd": 170797.22
+        },
+        {
+          "hcpcs_code": "20611",
+          "description": "Aspiration and/or injection of fluid large joint using ultrasound guidance",
+          "place_of_service": "O",
+          "total_services": 1613,
+          "total_beneficiaries": 202,
+          "services_per_beneficiary": 7.99,
+          "avg_medicare_payment_usd": 85.64,
+          "total_medicare_payment_usd": 138135.02
+        },
+        {
+          "hcpcs_code": "G3002",
+          "description": "Chronic pain management and treatment, monthly bundle including, diagnosis; assessment and monitoring; administration of a validated pain rating scale or tool; the development, implementation, revision, and/or maintenance of a person-centered care plan tha",
+          "place_of_service": "O",
+          "total_services": 1616,
+          "total_beneficiaries": 280,
+          "services_per_beneficiary": 5.77,
+          "avg_medicare_payment_usd": 70.08,
+          "total_medicare_payment_usd": 113249.28
+        },
+        {
+          "hcpcs_code": "99214",
+          "description": "Established patient office or other outpatient visit with moderate level of decision making, if using time, 30 minutes or more",
+          "place_of_service": "O",
+          "total_services": 843,
+          "total_beneficiaries": 261,
+          "services_per_beneficiary": 3.23,
+          "avg_medicare_payment_usd": 106.79,
+          "total_medicare_payment_usd": 90025.3
+        },
+        {
+          "hcpcs_code": "76882",
+          "description": "Limited ultrasound scan of joint or other extremity structure except blood vessels",
+          "place_of_service": "O",
+          "total_services": 1616,
+          "total_beneficiaries": 202,
+          "services_per_beneficiary": 8.0,
+          "avg_medicare_payment_usd": 54.98,
+          "total_medicare_payment_usd": 88844.46
+        },
+        {
+          "hcpcs_code": "99213",
+          "description": "Established patient office or other outpatient visit with low level od decision making, if using time, 20 minutes or more",
+          "place_of_service": "O",
+          "total_services": 968,
+          "total_beneficiaries": 229,
+          "services_per_beneficiary": 4.23,
+          "avg_medicare_payment_usd": 75.04,
+          "total_medicare_payment_usd": 72634.25
+        },
+        {
+          "hcpcs_code": "J7321",
+          "description": "Hyaluronan or derivative, hyalgan, supartz or visco-3, for intra-articular injection, per dose",
+          "place_of_service": "O",
+          "total_services": 1067,
+          "total_beneficiaries": 123,
+          "services_per_beneficiary": 8.67,
+          "avg_medicare_payment_usd": 57.37,
+          "total_medicare_payment_usd": 61209.59
+        },
+        {
+          "hcpcs_code": "J7332",
+          "description": "Hyaluronan or derivative, triluron, for intra-articular injection, 1 mg",
+          "place_of_service": "O",
+          "total_services": 3440,
+          "total_beneficiaries": 28,
+          "services_per_beneficiary": 122.86,
+          "avg_medicare_payment_usd": 8.06,
+          "total_medicare_payment_usd": 27730.23
+        }
+      ],
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1467423046",
+        "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1467423046",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1467423046",
+        "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1467423046",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1467423046",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1467423046"
+      ]
+    },
+    {
+      "id": "w26-cms-02",
+      "program": "Medicare Part B (CY2024)",
+      "category": "part_b_sleep_study_psg_newly_enrolled_idtf_surge",
+      "region": "Los Angeles County",
+      "npi": "1396524948",
+      "entity_name": "VN Sleep Center Inc",
+      "entity_type_code": "O",
+      "specialty": "Independent Diagnostic Testing Facility (IDTF)",
+      "city": "Panorama City",
+      "practice_address": "14621 TITUS ST STE 124, PANORAMA CITY, CA 91402",
+      "practice_phone": "818-290-3521",
+      "nppes_enumeration_date": "2023-09-25",
+      "nppes_authorized_official": "ROBERT ZOHRABYAN",
+      "nppes_status": "A",
+      "nppes_primary_taxonomy": "2084S0012X - Psychiatry & Neurology, Sleep Medicine",
+      "cms_revalidation_group_affiliations": [],
+      "verified_practice_affiliation_context": "NPPES v2.1 lists NPI 1396524948 as an Active Organization (NPI-2) Independent Diagnostic Testing Facility (IDTF) enumerated 2023-09-25 at 14621 TITUS ST STE 124, PANORAMA CITY, CA 91402, with Authorized Official ROBERT ZOHRABYAN. As an organizational IDTF, it has no individual reassignment rows in CMS Revalidation. Notably, a second newly-enumerated San Fernando Valley sleep IDTF \u2014 Victory Sleep Center Inc (NPI 1952158552, North Hollywood, enumerated 2024-05-01, Authorized Official Hadis Handukic) \u2014 independently surged from $0 in CY2023 to $429,527 in its first 8 months of CY2024 (738 overnight PSG studies across 95810/95811 only).",
+      "title": "VN Sleep Center Inc (Panorama City): Newly-Enumerated Sleep IDTF Surges +2,560% YoY to $697,934 \u2014 #2 in California for Both Overnight Polysomnography Codes (95810 & 95811)",
+      "summary": "Enumerated on September 25, 2023, Panorama City Independent Diagnostic Testing Facility VN Sleep Center Inc (NPI 1396524948; Authorized Official ROBERT ZOHRABYAN) surged +2,560.2% YoY in its first full calendar year, jumping from $26,236.02 in CY2023 to $697,934.10 in CY2024 across 640 beneficiaries ($1,090.52/beneficiary \u2014 3.6x the CA IDTF per-beneficiary median of $302.59, and 6.0x the CA IDTF total-paid median of $116,203.38). Its Medicare billing was 100.0% concentrated in two overnight in-lab polysomnography codes \u2014 95810 ($362,351.96; 637 studies / 613 benes; 29.1x CA median of $12,444.82) and 95811 ($335,582.14; 564 titration studies / 546 benes; 27.7x CA median of $12,093.94) \u2014 totaling 1,201 overnight attended sleep lab studies (3.3 Medicare studies per night, 365 days/year) and ranking #2 statewide in California for both codes (trailing only a multi-state clinic group that resolved a 2023 DOJ FCA settlement).",
+      "defamation_guardrail_status": "Statistical billing anomaly only; no accusation of fraud or wrongdoing. Zero OIG LEIE exclusions, zero HHS DAB ALJ decisions, zero DOJ/FCA actions, and zero prior investigative press.",
+      "novelty_and_press_check": "Verified 0 matches in audit-dataset.json (402 cases, 486 entities), 0 matches in HHS OIG LEIE UPDATED.csv (84,317 rows), 0 HHS DAB decisions (site:hhs.gov), and 0 DOJ/FCA/investigative press reports.",
+      "metrics": {
+        "cy2024_part_b_paid_usd": 697934.1,
+        "cy2023_part_b_paid_usd": 26236.02,
+        "yoy_change_pct": 2560.2,
+        "cy2024_total_beneficiaries": 640,
+        "cy2024_total_services": 1201,
+        "cy2024_paid_per_beneficiary_usd": 1090.52,
+        "ca_idtf_median_total_usd": 116203.38,
+        "ca_idtf_total_multiple": 6.01,
+        "cy2024_95810_paid_usd": 362351.96,
+        "cy2024_95810_services": 637,
+        "ca_95810_paid_multiple": 29.12,
+        "cy2024_95811_paid_usd": 335582.14,
+        "cy2024_95811_services": 564,
+        "ca_95811_paid_multiple": 27.75,
+        "ca_rank_95810_and_95811": 2
+      },
+      "cy2024_hcpcs_breakdown": [
+        {
+          "hcpcs_code": "95810",
+          "description": "Sleep study in sleep lab (6 years or older)",
+          "place_of_service": "O",
+          "total_services": 637,
+          "total_beneficiaries": 613,
+          "services_per_beneficiary": 1.04,
+          "avg_medicare_payment_usd": 568.84,
+          "total_medicare_payment_usd": 362351.96
+        },
+        {
+          "hcpcs_code": "95811",
+          "description": "Sleep study in sleep lab with continuous airway pressure (6 years or older)",
+          "place_of_service": "O",
+          "total_services": 564,
+          "total_beneficiaries": 546,
+          "services_per_beneficiary": 1.03,
+          "avg_medicare_payment_usd": 595.0,
+          "total_medicare_payment_usd": 335582.14
+        }
+      ],
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1396524948",
+        "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1396524948",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1396524948",
+        "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1396524948",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1396524948"
+      ]
+    },
+    {
+      "id": "w26-cms-03",
+      "program": "Medicare Part B (CY2024)",
+      "category": "part_b_hyperbaric_oxygen_g0277_family_practice_outlier",
+      "region": "Central Coast (San Luis Obispo County)",
+      "npi": "1639162910",
+      "entity_name": "Steven R. Sabo, MD",
+      "entity_type_code": "I",
+      "specialty": "Family Practice",
+      "city": "Pismo Beach",
+      "practice_address": "901 OAK PARK BLVD STE 103, PISMO BEACH, CA 93449",
+      "practice_phone": "805-888-4744",
+      "nppes_enumeration_date": "2005-08-23",
+      "nppes_sole_proprietor": "NO",
+      "nppes_status": "A",
+      "nppes_primary_taxonomy": "207Q00000X - Family Medicine",
+      "cms_revalidation_group_affiliations": [
+        {
+          "group_legal_business_name": "Spearman Md Inc",
+          "group_pac_id": "1456660455",
+          "group_reassignments_and_pas": "3",
+          "due_date": "TBD"
+        }
+      ],
+      "verified_practice_affiliation_context": "NPPES v2.1 lists NPI 1639162910 as an Active Individual (NPI-1) Family Practice physician (Sole Proprietor = NO; enumerated 2005-08-23) practicing at 901 Oak Park Blvd Ste 103, Pismo Beach, CA 93449. CMS Medicare Revalidation lists a single group affiliation: Spearman Md Inc. Public directory listings identify the suite as 'Central Coast Wound Care + Hyperbarics,' an outpatient wound-care and hyperbaric chamber clinic, which contextualizes specialized HBOT/wound-care billing under a Family Practice taxonomy.",
+      "title": "Steven R. Sabo, MD (Pismo Beach): Family Practice Physician Surges +66.5% YoY to $951,111 Part B \u2014 #3 in California for Hyperbaric Oxygen (G0277) at 133.7 Units & $21,460/Beneficiary",
+      "summary": "In CY2024, Pismo Beach Family Practice physician Steven R. Sabo, MD (NPI 1639162910; reassigned to Spearman Md Inc / Central Coast Wound Care + Hyperbarics) received $951,111.08 in total Medicare Part B payments (+66.5% YoY from $571,272.10 in CY2023) across just 181 beneficiaries ($5,254.76/beneficiary \u2014 25.6x the CA Family Practice per-beneficiary median of $205.10, and 36.7x the CA Family Practice total-paid median of $25,942.19). He ranked #3 among all 11 California office-based billers of Hyperbaric Oxygen Therapy (G0277), billing $493,580.62 across 3,076 30-minute pressurized chamber intervals for just 23 beneficiaries \u2014 an average of 133.7 units/beneficiary (1.84x the CA G0277 median of 72.86 units/bene, or $21,460.03/beneficiary), paired with $63,186.63 in chamber physician supervision (99183: 773 sessions / 23 benes = 33.6 sessions/bene) and $98,346 in PuraPly XT skin substitute (Q4197: 1,175 sq cm across 15 benes).",
+      "defamation_guardrail_status": "Statistical billing anomaly only; no accusation of fraud or wrongdoing. Zero OIG LEIE exclusions, zero HHS DAB ALJ decisions, zero DOJ/FCA actions, and zero prior investigative press.",
+      "novelty_and_press_check": "Verified 0 matches in audit-dataset.json (402 cases, 486 entities), 0 matches in HHS OIG LEIE UPDATED.csv (84,317 rows), 0 HHS DAB decisions (site:hhs.gov), and 0 DOJ/FCA/investigative press reports.",
+      "metrics": {
+        "cy2024_part_b_paid_usd": 951111.08,
+        "cy2023_part_b_paid_usd": 571272.1,
+        "yoy_change_pct": 66.5,
+        "cy2024_total_beneficiaries": 181,
+        "cy2024_total_services": 7790,
+        "cy2024_paid_per_beneficiary_usd": 5254.76,
+        "ca_family_practice_median_total_usd": 25942.19,
+        "ca_family_practice_total_multiple": 36.66,
+        "ca_family_practice_per_bene_multiple": 25.62,
+        "cy2024_g0277_paid_usd": 493580.62,
+        "cy2023_g0277_paid_usd": 285153.98,
+        "cy2024_g0277_units": 3076,
+        "cy2024_g0277_beneficiaries": 23,
+        "cy2024_g0277_units_per_bene": 133.74,
+        "ca_g0277_units_per_bene_multiple": 1.84,
+        "ca_g0277_rank": 3
+      },
+      "cy2024_hcpcs_breakdown": [
+        {
+          "hcpcs_code": "G0277",
+          "description": "Hyperbaric oxygen under pressure, full body chamber, per 30 minute interval",
+          "place_of_service": "O",
+          "total_services": 3076,
+          "total_beneficiaries": 23,
+          "services_per_beneficiary": 133.74,
+          "avg_medicare_payment_usd": 160.46,
+          "total_medicare_payment_usd": 493580.62
+        },
+        {
+          "hcpcs_code": "Q4197",
+          "description": "Puraply xt, per square centimeter",
+          "place_of_service": "O",
+          "total_services": 1175,
+          "total_beneficiaries": 15,
+          "services_per_beneficiary": 78.33,
+          "avg_medicare_payment_usd": 83.7,
+          "total_medicare_payment_usd": 98345.84
+        },
+        {
+          "hcpcs_code": "99183",
+          "description": "Management of oxygen chamber therapy",
+          "place_of_service": "O",
+          "total_services": 773,
+          "total_beneficiaries": 23,
+          "services_per_beneficiary": 33.61,
+          "avg_medicare_payment_usd": 81.74,
+          "total_medicare_payment_usd": 63186.63
+        },
+        {
+          "hcpcs_code": "29581",
+          "description": "Application of vein wound compression bandages on lower leg, ankle, and foot",
+          "place_of_service": "O",
+          "total_services": 801,
+          "total_beneficiaries": 75,
+          "services_per_beneficiary": 10.68,
+          "avg_medicare_payment_usd": 77.5,
+          "total_medicare_payment_usd": 62078.55
+        },
+        {
+          "hcpcs_code": "99214",
+          "description": "Established patient office or other outpatient visit with moderate level of decision making, if using time, 30 minutes or more",
+          "place_of_service": "O",
+          "total_services": 566,
+          "total_beneficiaries": 114,
+          "services_per_beneficiary": 4.96,
+          "avg_medicare_payment_usd": 103.19,
+          "total_medicare_payment_usd": 58405.86
+        },
+        {
+          "hcpcs_code": "97597",
+          "description": "Removal of tissue from wound, 20.0 sq cm or less",
+          "place_of_service": "O",
+          "total_services": 188,
+          "total_beneficiaries": 69,
+          "services_per_beneficiary": 2.72,
+          "avg_medicare_payment_usd": 86.08,
+          "total_medicare_payment_usd": 16182.91
+        },
+        {
+          "hcpcs_code": "99205",
+          "description": "New patient office or other outpatient visit with a high level of medical decision making, if using time, 60 minutes or more",
+          "place_of_service": "O",
+          "total_services": 92,
+          "total_beneficiaries": 92,
+          "services_per_beneficiary": 1.0,
+          "avg_medicare_payment_usd": 174.69,
+          "total_medicare_payment_usd": 16071.92
+        },
+        {
+          "hcpcs_code": "99215",
+          "description": "Established patient office or other outpatient visit with high level of medical decision making, if using time, 40 minutes or more",
+          "place_of_service": "O",
+          "total_services": 80,
+          "total_beneficiaries": 21,
+          "services_per_beneficiary": 3.81,
+          "avg_medicare_payment_usd": 145.1,
+          "total_medicare_payment_usd": 11608.22
+        }
+      ],
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1639162910",
+        "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1639162910",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1639162910",
+        "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data?filter[Rndrng_NPI]=1639162910",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1639162910",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1639162910"
+      ]
+    },
+    {
+      "id": "w26-cms-04",
+      "program": "Medicare Part D (CY2024)",
+      "category": "part_d_podiatry_specialty_generic_extreme_outlier",
+      "region": "Los Angeles County",
+      "npi": "1780606764",
+      "entity_name": "Allen Massihi, DPM",
+      "entity_type_code": "I",
+      "specialty": "Podiatry",
+      "city": "Glendale",
+      "practice_address": "311 N VERDUGO RD, GLENDALE, CA 91206",
+      "practice_phone": "818-409-9912",
+      "nppes_enumeration_date": "2006-07-25",
+      "nppes_sole_proprietor": "NO",
+      "nppes_status": "A",
+      "nppes_primary_taxonomy": "213ES0103X - Podiatrist, Foot & Ankle Surgery",
+      "cms_revalidation_group_affiliations": [
+        {
+          "group_legal_business_name": "Allen Massihi Podiatric Inc",
+          "group_pac_id": "749180883",
+          "group_reassignments_and_pas": "1",
+          "due_date": "TBD"
+        }
+      ],
+      "verified_practice_affiliation_context": "NPPES v2.1 lists NPI 1780606764 as an Active Individual (NPI-1) Podiatrist (Sole Proprietor = NO; enumerated 2005-09-29) at 311 N Verdugo Rd, Glendale, CA 91206. CMS Medicare Revalidation lists a single corporate entity: Allen Massihi Podiatric Inc. Public practice website (massihidpm.com) advertises podiatric medicine, foot/ankle dermatology, and personal-injury/workers'-compensation care.",
+      "title": "Allen Massihi, DPM (Glendale): #1 California Podiatry Part D Prescriber at $2.57M (520.5x CA Podiatry Median) \u2014 Dominated by High-Cost Specialty-Generic Topicals & NSAIDs",
+      "summary": "In CY2024, Glendale podiatrist Allen Massihi, DPM (NPI 1780606764; Allen Massihi Podiatric Inc) ranked #1 among all 1,668 California Medicare Part D podiatry prescribers with $2,565,928.27 in total drug costs (520.5x the CA Podiatry median of $4,929.91) across 3,408 claims and 622 beneficiaries ($4,125.29/beneficiary \u2014 75.7x the CA Podiatry per-beneficiary median of $54.46; CY2023 was $2,829,108.54, totaling $5,395,036.81 over two years). His Part D spend was overwhelmingly driven by ultra-high-cost specialty-generic topical antifungals, topical steroids, and oral NSAIDs with low-cost standard alternatives: Oxiconazole Nitrate ($644,155; 605 claims; $1,064.72/claim), Tavaborole ($446,581; 202 claims; $2,210.80/claim), Diflorasone Diacetate ($335,576; 541 claims), Diclofenac Potassium + Lofena ($500,297 combined; 252 claims; $1,985.31/claim), and Tolmetin Sodium ($131,072; 54 claims; #6 in the U.S.).",
+      "defamation_guardrail_status": "Statistical prescribing anomaly only; no accusation of fraud or wrongdoing. Zero OIG LEIE exclusions, zero HHS DAB ALJ decisions, zero DOJ/FCA actions, and zero prior investigative press.",
+      "novelty_and_press_check": "Verified 0 matches in audit-dataset.json (402 cases, 486 entities), 0 matches in HHS OIG LEIE UPDATED.csv (84,317 rows), 0 HHS DAB decisions (site:hhs.gov), and 0 DOJ/FCA/investigative press reports.",
+      "metrics": {
+        "cy2024_part_d_drug_cost_usd": 2565928.27,
+        "cy2023_part_d_drug_cost_usd": 2829108.54,
+        "two_year_part_d_drug_cost_usd": 5395036.81,
+        "yoy_change_pct": -9.3,
+        "cy2024_total_claims": 3408,
+        "cy2024_total_beneficiaries": 622,
+        "cy2024_cost_per_beneficiary_usd": 4125.29,
+        "cy2024_cost_per_claim_usd": 752.91,
+        "ca_podiatry_median_total_usd": 4929.91,
+        "ca_podiatry_total_multiple": 520.48,
+        "ca_podiatry_median_per_bene_usd": 54.46,
+        "ca_podiatry_per_bene_multiple": 75.75,
+        "ca_podiatry_rank": 1
+      },
+      "cy2024_top_drugs": [
+        {
+          "brand_name": "Oxiconazole Nitrate",
+          "generic_name": "Oxiconazole Nitrate",
+          "total_drug_cost_usd": 644154.72,
+          "total_claims": 605,
+          "total_beneficiaries": 262,
+          "cost_per_claim_usd": 1064.72
+        },
+        {
+          "brand_name": "Tavaborole",
+          "generic_name": "Tavaborole",
+          "total_drug_cost_usd": 446580.88,
+          "total_claims": 202,
+          "total_beneficiaries": 87,
+          "cost_per_claim_usd": 2210.8
+        },
+        {
+          "brand_name": "Diflorasone Diacetate",
+          "generic_name": "Diflorasone Diacetate",
+          "total_drug_cost_usd": 335575.96,
+          "total_claims": 541,
+          "total_beneficiaries": 145,
+          "cost_per_claim_usd": 620.29
+        },
+        {
+          "brand_name": "Diclofenac Potassium",
+          "generic_name": "Diclofenac Potassium",
+          "total_drug_cost_usd": 284609.33,
+          "total_claims": 136,
+          "total_beneficiaries": 54,
+          "cost_per_claim_usd": 2092.72
+        },
+        {
+          "brand_name": "Lofena",
+          "generic_name": "Diclofenac Potassium",
+          "total_drug_cost_usd": 215688.41,
+          "total_claims": 116,
+          "total_beneficiaries": 25,
+          "cost_per_claim_usd": 1859.38
+        },
+        {
+          "brand_name": "Meloxicam",
+          "generic_name": "Meloxicam, Submicronized",
+          "total_drug_cost_usd": 193082.26,
+          "total_claims": 217,
+          "total_beneficiaries": 53,
+          "cost_per_claim_usd": 889.78
+        },
+        {
+          "brand_name": "Tolmetin Sodium",
+          "generic_name": "Tolmetin Sodium",
+          "total_drug_cost_usd": 131072.43,
+          "total_claims": 54,
+          "total_beneficiaries": 16,
+          "cost_per_claim_usd": 2427.27
+        },
+        {
+          "brand_name": "Chlorzoxazone",
+          "generic_name": "Chlorzoxazone",
+          "total_drug_cost_usd": 113382.79,
+          "total_claims": 114,
+          "total_beneficiaries": 23,
+          "cost_per_claim_usd": 994.59
+        }
+      ],
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1780606764",
+        "https://data.cms.gov/data-api/v1/dataset/42888afe-3b85-4a61-a4ee-091f00bd62bc/data?filter[Prscrbr_NPI]=1780606764",
+        "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1780606764",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1780606764",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1780606764"
+      ]
+    },
+    {
+      "id": "w26-cms-05",
+      "program": "Medicare Part D (CY2024)",
+      "category": "part_d_optometry_two_clinician_branded_dry_eye_cluster",
+      "region": "Los Angeles County",
+      "npi": "1467878249",
+      "secondary_cluster_npi": "1134777378",
+      "entity_name": "Harout Khanjian, OD & Violeta Paronian, OD (California Eye Center Optometry)",
+      "entity_type_code": "I",
+      "specialty": "Optometry",
+      "city": "Van Nuys / North Hollywood",
+      "practice_address": "14624 SHERMAN WAY #204, VAN NUYS, CA 91405 (Khanjian) | 6765 LANKERSHIM BLVD, NORTH HOLLYWOOD, CA 91606 (Paronian)",
+      "practice_phone": "818-780-2020 | 818-982-0076",
+      "nppes_enumeration_date": "2014-03-17 (Khanjian) | 2019-08-30 (Paronian)",
+      "nppes_sole_proprietor": "NO (Khanjian) | YES (Paronian)",
+      "nppes_status": "A (both active)",
+      "nppes_primary_taxonomy": "152W00000X - Optometrist",
+      "cms_revalidation_group_affiliations": [
+        {
+          "group_legal_business_name": "California Eye Center Optometry Inc",
+          "group_pac_id": "2163648460",
+          "group_reassignments_and_pas": "2",
+          "due_date": "06/30/2025"
+        },
+        {
+          "group_legal_business_name": "",
+          "group_pac_id": "1557320272",
+          "group_reassignments_and_pas": "6",
+          "due_date": "TBD"
+        }
+      ],
+      "verified_practice_affiliation_context": "NPPES v2.1 lists both optometrists as Active Individuals (NPI-1). Public practice announcements on caleyecenter.com confirm Dr. Violeta Paronian practices within Dr. Harout Khanjian's California Eye Center Optometry (Van Nuys / Glendale / North Hollywood offices; Dec. 20, 2025 practice post documents Dr. Khanjian awarding Dr. Paronian the practice's '2025 Award of Excellence'). Administrative regulatory disclosure: on Nov. 12, 2026, the California State Board of Optometry issued a $1,300 administrative citation to Harout Khanjian (OPT 14869) for failing to meet 2022\u20132024 continuing education (CE) renewal requirements (unrelated to Medicare billing or prescribing).",
+      "title": "California Eye Center Optometry Cluster \u2014 Harout Khanjian, OD & Violeta Paronian, OD (Van Nuys / North Hollywood): #1 & #2 CA Optometry Part D Prescribers ($6.19M Combined; 473.4x & 322.3x CA Median)",
+      "summary": "In CY2024, two linked optometrists at California Eye Center Optometry \u2014 Harout Khanjian, OD (NPI 1467878249, Van Nuys) and Violeta Paronian, OD (NPI 1134777378, North Hollywood) \u2014 ranked #1 and #2 among all 3,279 California Medicare Part D optometrists, generating $6,193,842.76 in combined Part D drug costs (+77.6% YoY from $3,486,769.65 in CY2023) across 13,741 claims. Dr. Khanjian generated $3,685,074.62 (473.4x the CA Optometry median of $7,783.99; +31.9% YoY; 1,241 benes; $2,969.44/bene = 9.7x CA per-bene median), while Dr. Paronian surged +262.5% YoY from $692,113.50 to $2,508,768.14 (322.3x CA median; 1,029 benes; $2,438.06/bene). Both prescribers exhibited an identical four-drug branded dry-eye concentration totaling $4,478,334 (72.3% of combined spend): Xiidra ($1,815,725), Miebo ($1,158,768 \u2014 ranking #3 and #15 nationally among all U.S. clinicians including ophthalmologists), Restasis ($952,652), and Eysuvis ($551,189).",
+      "defamation_guardrail_status": "Statistical prescribing anomaly only; no accusation of fraud or wrongdoing. Zero OIG LEIE exclusions, zero HHS DAB ALJ decisions, zero DOJ/FCA actions, and zero prior investigative press. Minor unrelated CA Board of Optometry CE citation ($1,300, Nov. 12, 2026) transparently disclosed.",
+      "novelty_and_press_check": "Verified 0 matches in audit-dataset.json (402 cases, 486 entities), 0 matches in HHS OIG LEIE UPDATED.csv (84,317 rows), 0 HHS DAB decisions (site:hhs.gov), and 0 DOJ/FCA/investigative press reports.",
+      "metrics": {
+        "cy2024_combined_part_d_drug_cost_usd": 6193842.76,
+        "cy2023_combined_part_d_drug_cost_usd": 3486769.65,
+        "combined_yoy_change_pct": 77.6,
+        "khanjian_cy2024_drug_cost_usd": 3685074.62,
+        "khanjian_cy2023_drug_cost_usd": 2794656.15,
+        "khanjian_ca_optometry_total_multiple": 473.42,
+        "khanjian_cy2024_claims": 7796,
+        "khanjian_cy2024_beneficiaries": 1241,
+        "paronian_cy2024_drug_cost_usd": 2508768.14,
+        "paronian_cy2023_drug_cost_usd": 692113.5,
+        "paronian_yoy_change_pct": 262.5,
+        "paronian_ca_optometry_total_multiple": 322.3,
+        "paronian_cy2024_claims": 5945,
+        "paronian_cy2024_beneficiaries": 1029,
+        "ca_optometry_median_total_usd": 7783.99,
+        "ca_optometry_ranks": [
+          1,
+          2
+        ]
+      },
+      "cy2024_top_drugs": {
+        "harout_khanjian_1467878249": [
+          {
+            "brand_name": "Xiidra",
+            "generic_name": "Lifitegrast",
+            "total_drug_cost_usd": 1202302.84,
+            "total_claims": 1759,
+            "total_beneficiaries": 351,
+            "cost_per_claim_usd": 683.51
+          },
+          {
+            "brand_name": "Miebo",
+            "generic_name": "Perfluorohexyloctane/Pf",
+            "total_drug_cost_usd": 790525.04,
+            "total_claims": 1021,
+            "total_beneficiaries": 248,
+            "cost_per_claim_usd": 774.27
+          },
+          {
+            "brand_name": "Restasis",
+            "generic_name": "Cyclosporine",
+            "total_drug_cost_usd": 489542.33,
+            "total_claims": 747,
+            "total_beneficiaries": 158,
+            "cost_per_claim_usd": 655.34
+          },
+          {
+            "brand_name": "Vyzulta",
+            "generic_name": "Latanoprostene Bunod",
+            "total_drug_cost_usd": 247854.34,
+            "total_claims": 921,
+            "total_beneficiaries": 149,
+            "cost_per_claim_usd": 269.11
+          },
+          {
+            "brand_name": "Eysuvis",
+            "generic_name": "Loteprednol Etabonate",
+            "total_drug_cost_usd": 227348.54,
+            "total_claims": 461,
+            "total_beneficiaries": 187,
+            "cost_per_claim_usd": 493.16
+          },
+          {
+            "brand_name": "Cyclosporine",
+            "generic_name": "Cyclosporine",
+            "total_drug_cost_usd": 151145.18,
+            "total_claims": 472,
+            "total_beneficiaries": 132,
+            "cost_per_claim_usd": 320.22
+          }
+        ],
+        "violeta_paronian_1134777378": [
+          {
+            "brand_name": "Xiidra",
+            "generic_name": "Lifitegrast",
+            "total_drug_cost_usd": 613421.75,
+            "total_claims": 893,
+            "total_beneficiaries": 180,
+            "cost_per_claim_usd": 686.92
+          },
+          {
+            "brand_name": "Restasis",
+            "generic_name": "Cyclosporine",
+            "total_drug_cost_usd": 463109.72,
+            "total_claims": 719,
+            "total_beneficiaries": 149,
+            "cost_per_claim_usd": 644.1
+          },
+          {
+            "brand_name": "Miebo",
+            "generic_name": "Perfluorohexyloctane/Pf",
+            "total_drug_cost_usd": 368243.01,
+            "total_claims": 481,
+            "total_beneficiaries": 161,
+            "cost_per_claim_usd": 765.58
+          },
+          {
+            "brand_name": "Eysuvis",
+            "generic_name": "Loteprednol Etabonate",
+            "total_drug_cost_usd": 323839.92,
+            "total_claims": 654,
+            "total_beneficiaries": 242,
+            "cost_per_claim_usd": 495.17
+          },
+          {
+            "brand_name": "Cyclosporine",
+            "generic_name": "Cyclosporine",
+            "total_drug_cost_usd": 280617.54,
+            "total_claims": 963,
+            "total_beneficiaries": 179,
+            "cost_per_claim_usd": 291.4
+          },
+          {
+            "brand_name": "Vyzulta",
+            "generic_name": "Latanoprostene Bunod",
+            "total_drug_cost_usd": 125692.44,
+            "total_claims": 432,
+            "total_beneficiaries": 82,
+            "cost_per_claim_usd": 290.95
+          }
+        ]
+      },
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1467878249",
+        "https://data.cms.gov/data-api/v1/dataset/42888afe-3b85-4a61-a4ee-091f00bd62bc/data?filter[Prscrbr_NPI]=1467878249",
+        "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1467878249",
+        "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1134777378",
+        "https://data.cms.gov/data-api/v1/dataset/42888afe-3b85-4a61-a4ee-091f00bd62bc/data?filter[Prscrbr_NPI]=1134777378",
+        "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1134777378",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1467878249",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1134777378"
+      ]
+    },
+    {
+      "id": "w26-cms-06",
+      "program": "Medicare Part D (CY2024)",
+      "category": "part_d_ophthalmology_acthar_single_drug_surge",
+      "region": "Inland Empire (San Bernardino / Riverside County)",
+      "npi": "1265444541",
+      "entity_name": "Forrest Murphy, MD",
+      "entity_type_code": "I",
+      "specialty": "Ophthalmology",
+      "city": "Redlands",
+      "practice_address": "44139 MONTEREY AVE STE A, PALM DESERT, CA 92260",
+      "practice_phone": "760-469-5195",
+      "nppes_enumeration_date": "2006-08-13",
+      "nppes_sole_proprietor": "NO",
+      "nppes_status": "A",
+      "nppes_primary_taxonomy": "207W00000X - Ophthalmology",
+      "cms_revalidation_group_affiliations": [
+        {
+          "group_legal_business_name": "Retina Institute Of California Medical Group, A California Medical Par",
+          "group_pac_id": "4587760749",
+          "group_reassignments_and_pas": "80",
+          "due_date": "TBD"
+        }
+      ],
+      "verified_practice_affiliation_context": "NPPES v2.1 lists NPI 1265444541 as an Active Individual (NPI-1) Ophthalmologist (Sole Proprietor = NO; enumerated 2006-08-13). CMS Medicare Revalidation lists a single group affiliation: Retina Institute Of California Medical Group (dba Acuity Eye Group; Coachella Valley / Palm Desert / Redlands offices). CMS Part D CY2024 lists his city as Redlands while NPPES lists 44139 Monterey Ave Ste A, Palm Desert, CA 92260.",
+      "title": "Forrest Murphy, MD (Redlands / Palm Desert): Ophthalmologist's Part D Spend Explodes +2,106.7% YoY to $3.60M \u2014 $2.80M in Acthar Gel for Fewer Than 11 Beneficiaries",
+      "summary": "In CY2024, Redlands/Palm Desert ophthalmologist Forrest Murphy, MD (NPI 1265444541; Retina Institute Of California Medical Group / Acuity Eye Group) recorded a +2,106.7% YoY explosion in Medicare Part D drug costs, jumping from $163,153.35 in CY2023 to $3,600,286.50 in CY2024 (43.3x the CA Ophthalmology median of $83,175.01) across 4,499 claims and 1,142 beneficiaries ($3,152.62/beneficiary \u2014 9.0x the CA Ophthalmology per-beneficiary median of $350.22). Exactly 77.7% of his entire CY2024 Part D total came from a single ultra-high-cost drug \u2014 Acthar Gel (repository corticotropin injection): $2,796,644.13 across just 32 claims ($87,395.13/claim) for fewer than 11 beneficiaries (CMS privacy-suppressed <11, implying at least $279,664+ per Acthar beneficiary), ranking #4 among all California Acthar prescribers (and #2 among CA ophthalmologists behind previously reported Triet Nguyen, MD).",
+      "defamation_guardrail_status": "Statistical prescribing anomaly only; no accusation of fraud or wrongdoing. Zero OIG LEIE exclusions, zero HHS DAB ALJ decisions, zero DOJ/FCA actions, and zero prior investigative press.",
+      "novelty_and_press_check": "Verified 0 matches in audit-dataset.json (402 cases, 486 entities), 0 matches in HHS OIG LEIE UPDATED.csv (84,317 rows), 0 HHS DAB decisions (site:hhs.gov), and 0 DOJ/FCA/investigative press reports.",
+      "metrics": {
+        "cy2024_part_d_drug_cost_usd": 3600286.5,
+        "cy2023_part_d_drug_cost_usd": 163153.35,
+        "yoy_change_pct": 2106.7,
+        "cy2024_total_claims": 4499,
+        "cy2024_total_beneficiaries": 1142,
+        "cy2024_cost_per_beneficiary_usd": 3152.62,
+        "ca_ophthalmology_median_total_usd": 83175.01,
+        "ca_ophthalmology_total_multiple": 43.29,
+        "ca_ophthalmology_per_bene_multiple": 9.0,
+        "cy2024_acthar_drug_cost_usd": 2796644.13,
+        "cy2024_acthar_claims": 32,
+        "cy2024_acthar_cost_per_claim_usd": 87395.13,
+        "cy2024_acthar_beneficiaries": "<11 (CMS suppressed)",
+        "cy2024_acthar_share_pct": 77.7
+      },
+      "cy2024_top_drugs": [
+        {
+          "brand_name": "Acthar",
+          "generic_name": "Corticotropin",
+          "total_drug_cost_usd": 2796644.13,
+          "total_claims": 32,
+          "total_beneficiaries": "<11 (CMS suppressed)",
+          "cost_per_claim_usd": 87395.13
+        },
+        {
+          "brand_name": "Restasis",
+          "generic_name": "Cyclosporine",
+          "total_drug_cost_usd": 55032.21,
+          "total_claims": 79,
+          "total_beneficiaries": 43,
+          "cost_per_claim_usd": 696.61
+        },
+        {
+          "brand_name": "Prednisolone Acetate",
+          "generic_name": "Prednisolone Acetate",
+          "total_drug_cost_usd": 27310.97,
+          "total_claims": 849,
+          "total_beneficiaries": 604,
+          "cost_per_claim_usd": 32.17
+        },
+        {
+          "brand_name": "Rhopressa",
+          "generic_name": "Netarsudil Mesylate",
+          "total_drug_cost_usd": 23037.55,
+          "total_claims": 69,
+          "total_beneficiaries": 15,
+          "cost_per_claim_usd": 333.88
+        },
+        {
+          "brand_name": "Cyclosporine",
+          "generic_name": "Cyclosporine",
+          "total_drug_cost_usd": 21840.74,
+          "total_claims": 65,
+          "total_beneficiaries": 29,
+          "cost_per_claim_usd": 336.01
+        },
+        {
+          "brand_name": "Moxifloxacin",
+          "generic_name": "Moxifloxacin Hcl",
+          "total_drug_cost_usd": 13180.91,
+          "total_claims": 632,
+          "total_beneficiaries": 455,
+          "cost_per_claim_usd": 20.86
+        },
+        {
+          "brand_name": "Rocklatan",
+          "generic_name": "Netarsudil Mesylat/Latanoprost",
+          "total_drug_cost_usd": 11266.16,
+          "total_claims": 34,
+          "total_beneficiaries": "<11 (CMS suppressed)",
+          "cost_per_claim_usd": 331.36
+        },
+        {
+          "brand_name": "Ketorolac Tromethamine",
+          "generic_name": "Ketorolac Tromethamine",
+          "total_drug_cost_usd": 10598.99,
+          "total_claims": 669,
+          "total_beneficiaries": 470,
+          "cost_per_claim_usd": 15.84
+        }
+      ],
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1265444541",
+        "https://data.cms.gov/data-api/v1/dataset/42888afe-3b85-4a61-a4ee-091f00bd62bc/data?filter[Prscrbr_NPI]=1265444541",
+        "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1265444541",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1265444541",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1265444541"
+      ]
+    }
+  ]
+}

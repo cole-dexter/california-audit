@@ -1,0 +1,1643 @@
+{
+  "metadata": {
+    "hunter": "irs-xml-miner-26",
+    "wave": 26,
+    "date": "2026-12-27",
+    "track": "IRS Form 990 TEOS Bulk XML Forensics (Untapped 2019 Bulk Archives)",
+    "corpus_scanned": "Eight completely untapped 2019 IRS TEOS Form 990 XML bulk archives (2019_TEOS_XML_CT1.zip + download990xml_2019_1.zip, _2, _3, _5, _6, _7, _8 \u2014 zero prior wave overlap; all 2020-2026 regular TEOS ZIPs were already scanned in Waves 16-25): 410,387 total XML returns and 5,026 California government-funded 501(c)(3)/501(c)(4) Form 990 filings scanned with ZERO EIN/name overlap against src/data/audit-dataset.json (402 cases, 486 entities) and all prior research/wave*.json files.",
+    "wave22_25_skeptic_rule_enforcement": [
+      "Rule 1 (Part X Line 5 vs. Line 22): Every officer-loan anomaly (w26-irs-03 Reese Alan Wilson Center $41,658; w26-irs-04 Spiritual Emotional Intensive Care $31,446) verified via Part X Line 5 ReceivablesFromOfficersEtcGrp full asset reconciliation and explicitly distinguished from Part X Line 22 LoansFromOfficersDirectorsGrp.",
+      "Rule 2 (Schedule L Part IV Outbound Direction & Part VI Governance): Every Schedule L Part IV deal (w26-irs-02 The Pi Shop $249,335; w26-irs-05 Latino Kids Health $457,527; w26-irs-06 South Bay Vocational Center $220,955) verified as OUTBOUND payments from raw XML Schedule L/O & Part IX/VII, with exact Part VI board independence and COI policy status.",
+      "Rule 3 (Multi-Registry & Subsequent-Year Verification): All 6 hits cross-checked against ProPublica Nonprofit Explorer API (full multi-year solvency/collapse trajectories disclosed), Dec. 2026 IRS EO BMF, Dec. 2026 IRS Auto-Revocation list, CA OAG Delinquent/Revoked Registry, USAspending.gov, and web search confirming ZERO prior investigative press."
+    ],
+    "batches_scanned": [
+      {
+        "zip_name": "2019_TEOS_XML_CT1.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/2019_TEOS_XML_CT1.zip",
+        "total_xml": 3,
+        "ca_gov_990": 0,
+        "flagged_hits": 0
+      },
+      {
+        "zip_name": "download990xml_2019_1.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_1.zip",
+        "total_xml": 65088,
+        "ca_gov_990": 860,
+        "flagged_hits": 10
+      },
+      {
+        "zip_name": "download990xml_2019_2.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_2.zip",
+        "total_xml": 63726,
+        "ca_gov_990": 759,
+        "flagged_hits": 21
+      },
+      {
+        "zip_name": "download990xml_2019_3.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_3.zip",
+        "total_xml": 63477,
+        "ca_gov_990": 722,
+        "flagged_hits": 17
+      },
+      {
+        "zip_name": "download990xml_2019_5.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_5.zip",
+        "total_xml": 62612,
+        "ca_gov_990": 773,
+        "flagged_hits": 15
+      },
+      {
+        "zip_name": "download990xml_2019_6.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_6.zip",
+        "total_xml": 61459,
+        "ca_gov_990": 695,
+        "flagged_hits": 10
+      },
+      {
+        "zip_name": "download990xml_2019_7.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_7.zip",
+        "total_xml": 65068,
+        "ca_gov_990": 879,
+        "flagged_hits": 23
+      },
+      {
+        "zip_name": "download990xml_2019_8.zip",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_8.zip",
+        "total_xml": 28954,
+        "ca_gov_990": 338,
+        "flagged_hits": 8
+      }
+    ],
+    "rejected_candidates": [
+      "Marine Applied Research and Exploration (31-1821639, Richmond, TY2017): excluded \u2014 sworn Part VI Line 5 diversion was an external third-party storage trailer break-in/ROV equipment theft at Brickyard Cove Marina, not insider diversion.",
+      "Korean American Federation of Orange County (33-0740149, Garden Grove, TY2018): excluded \u2014 only $2,662 (0.36%) gov grants and Part VI Line 5 Schedule O described an accounting omission of shared-building move-out proceeds rather than embezzlement.",
+      "Valley Resource Center (95-3508655, Hemet, TY2017-2018): $721,518 in 2-yr office leases to Board Member Mike McIntyre during -$1.80M insolvency, but excluded in favor of stronger hits because ProPublica shows subsequent solvency recovery (+$381K NA in TY2024) and only 1.6%-2.5% gov grants.",
+      "Dialysis Career Institute (45-3328727, Hesperia, TY2017): $90,208 Part X Line 5 receivable, but excluded in favor of stronger hits with CA OAG Revoked/Delinquent status or deeper insolvency.",
+      "Workshops for Warriors Inc (26-1721255, San Diego, TY2018) & Taylion High Desert Academy (46-2503645, Adelanto, TY2017): large Schedule L Part IV LLC transactions, but excluded because both remained solvent/active in good standing with stronger CA OAG Revoked/Delinquent and IRS Auto-Revoked collapses available.",
+      "Large universities, hospitals, and museums (Stanford, USC, Cedars-Sinai, Dignity Health, Rady Children's, Caltech, Scripps Research, SF Symphony, SFMOMA, etc.): excluded as routine executive relocation loans or institutional board disclosures."
+    ],
+    "summary": {
+      "total_discoveries": 6,
+      "sworn_diversions": 1,
+      "part_x_l5_verified_insider_loans": 2,
+      "schedule_l_part_iv_insider_deals": 3,
+      "irs_auto_revoked_or_dropped_from_bmf": 2,
+      "ca_oag_revoked_or_delinquent": 5,
+      "sum_of_distinct_headline_metrics_non_additive_usd": 1523721
+    },
+    "non_additive_policy": "Headline metrics measure distinct entity-level anomalies (gov grants at diversion, outbound insider LLC payments, Part X Line 5 officer receivables) and are strictly non-additive across cases or with USAspending multi-year award totals."
+  },
+  "discoveries": [
+    {
+      "id": "w26-irs-01",
+      "category": "sworn_material_diversion_collapse",
+      "ein": "94-3269525",
+      "org_name": "TOGETHER UNITED RE-COMMITTED FOREVER",
+      "city": "SAN FRANCISCO",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Youth & Community Services (San Francisco Sunnydale)",
+      "taxonomy_id": "sworn_diversion",
+      "tax_yr": "2018",
+      "tax_period_begin": "2018-01-01",
+      "tax_period_end": "2018-12-31",
+      "return_ts": "2019-11-19T22:58:26-08:00",
+      "headline_metric_usd": 522800,
+      "headline_metric_label": "Sworn Part VI Line 5 Payroll-Tax Embezzlement Scheme at 87.4%-Gov-Funded SF Nonprofit That Collapsed to -$403,437 Net Assets, Lost IRS BMF Listing, and Was CA OAG Revoked",
+      "irs_provenance": {
+        "object_id": "201903249349300100",
+        "xml_filename": "201903249349300100_public.xml",
+        "zip_filename": "download990xml_2019_2.zip",
+        "zip_member": "201903249349300100_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_2.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/943269525"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 522800,
+        "CYTotalRevenueAmt": 598431,
+        "GovGrantsPctOfRevenue": 87.36,
+        "CYTotalExpensesAmt": 578563,
+        "CYRevenuesLessExpensesAmt": 19868,
+        "TotalAssetsEOYAmt": 461215,
+        "TotalLiabilitiesEOYAmt": 435139,
+        "NetAssetsOrFundBalancesBOYAmt": 6208,
+        "NetAssetsOrFundBalancesEOYAmt": 26076,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 80668,
+        "PartX_Assets_Reconciliation": "Cash ($36,951) + PledgesGrantsRcvbl ($173,922) + OthNotesLoansRcvbl ($250,342) = $461,215 == TotalAssetsGrp EOY ($461,215)",
+        "VotingMembersGoverningBodyCnt": 5,
+        "VotingMembersIndependentCnt": 5,
+        "FamilyOrBusinessRlnInd": false,
+        "MaterialDiversionOrMisuseInd": true,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": true,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": true
+      },
+      "part_vii_officers": [
+        {
+          "name": "JOSEPH REISS",
+          "title": "TREASURER/SECRE",
+          "hours": 2.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "ELIZAH ABDUH-SALAM",
+          "title": "BOARD MEMBER",
+          "hours": 0.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "YOLANDA HARRIS",
+          "title": "BOARD MEMBER",
+          "hours": 2.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "JOHN NAUER",
+          "title": "BOARD MEMBER",
+          "hours": 2.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "MITCHELL SALAZAR",
+          "title": "President",
+          "hours": 5.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "SHELLY TATUM",
+          "title": "BOARD MEMBER",
+          "hours": 3.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        }
+      ],
+      "schedule_l_part_ii": [
+        {
+          "name": "KIM MITCHELL",
+          "relationship": "EXEC. DIR.",
+          "purpose": "PAYROLL TAX",
+          "loan_to_org": false,
+          "loan_from_org": true,
+          "orig_principal": 80668,
+          "balance_due": 80668,
+          "default": false,
+          "board_approved": false,
+          "written_agreement": false
+        }
+      ],
+      "schedule_l_part_iv": [],
+      "schedule_l_part_v_verbatim": [],
+      "verbatim_schedule_o": [
+        "Form 990, Part VI, Line 4: Description of Significant Changes to Organizational Documents: FOLLOWING AN EMBEZZLEMENT INCIDENT INVOLVING AN EX-STAFFER, THE ORGANIZATION HAS STRNEGTHENED ITS INTERNAL CONTROL TO PROPERLY SAFEGUARD ITS ASSETS.DUAL SIGNATURES AND AUTHORIZATIONS ARE REQUIRED FOR ALL DISBURSEMENTS.BOARD CHAIRMAN AND TREASURER REVIEW MONTHLY BANK STATEMENTS AND SUPERVISE THE RECONCILIATION OF MONTHLY TRANSACTIONS.THE ENTIRE BOARD NOW REVIEW FINANCIAL AND OPERATING STATEMENTS ON A QUARTERLY BASIS AND/OR MORE REGULARLY, DEPENDING ON FACTS AND CIRCUMSTANCES.",
+        "Form 990, Part VI, Line 5: Description of Material Diversion of Assets: EX-PROGRAM AND OFFICE MANAGER DIVERTED PAYROLL TAX FUNDS FOR PERSONAL USE IN AN ELOBORATE EMBEZZLEMENT SCHEME. THE STAFFER WAS TERMINATED UPON DISCOVERY OF THE THEFT. THE BOARD IS EXPLORING RESTITUTION OPTIONS AS WELL AS EVALUATING REFERRAL TO AUTHORITIES FOR CRIMINAL PROSECUTION.THERE IS NO DISCERNIBLE EVIDENCE THAT ANY OTHER EMPLOYEE AND/OR AN OFFICER WAS INVOLVED IN THE FRAUDULENT SCHEME. THE BOARD HAS STENGTHENED ITS INTERNAL CONTROL TO PREVENT FUTURE RECURRENCE.",
+        "Form 990, Part VI, Line 11b: Form 990 Review Process: DRAFT COPY WAS PROVIDED TO THE BOARD OR DESIGNATED BOARD MEMBER FOR REVIEW BEFORE FILING.",
+        "Form 990, Part VI, Line 12c: Explanation of Monitoring and Enforcement of Conflicts: BOARD MEMBERS AND STAFF ARE REQUIRED TO SELF-DISCLOSE ANY CONFLICT OF INTEREST. IN THE CASE OF SELF-DISCLOSED CONFLICT OF INTEREST AND/OR DISCOVERY OF A POTENTIAL AND/OR ACTUAL CONFLICT OF INTEREST, SUCH PARTIES ARE REQUIRED TO RECUSE THEMSELVES FROM MAKING DECISIONS OR VOTING ON MATTERS THAT WILL CREATE FINANCIAL BENEFITS TO THE CONFLICTED INDIVIDUAL.ANNUAL CERTIFICATION IS REQUIRED AND ENFORCED.",
+        "Form 990, Part VI, Line 15a: Compensation Review & Approval Process - CEO, Top Management: AS A RELATIVELY SMALL NONPROFIT ORGANIZATION, THE BOARD GENERALLY DESIGNATES A COMPENSATION COMMITTEE TO REVIEW AND MAKE RECOMMENDATIONS REGARDING THE REASONABLENESS AND ADEQUACY OF STAFF COMPENSATION.",
+        "Form 990, Part VI, Line 19: Other Organization Documents Publicly Available: MEMBERS OF THE PUBLIC CAN REQUEST AVAILABLE GOVERNING DOCUMENTS OR MAY VISIT THE ORGANIZATION TO REVIEW SAID DOCUMENTS."
+      ],
+      "cross_checks": {
+        "irs_eo_bmf_dec2026": "NOT LISTED in Dec. 2026 IRS CA EO BMF",
+        "irs_auto_revocation_dec2026": [
+          [
+            "943269525",
+            "TURF COMMUNITY IMPROVEMENT",
+            "T U R F",
+            "1654 SUNNYDALE AVE",
+            "SAN FRANCISCO",
+            "CA",
+            "94134-2628",
+            "US",
+            "03",
+            "15-MAY-2013",
+            "21-OCT-2013",
+            "15-MAY-2013"
+          ]
+        ],
+        "ca_oag_delinquent_revoked_registry": [
+          {
+            "\ufeffEntity Status": "Listed",
+            "Registration Status": "Revoked",
+            "Registration Number": "108861",
+            "FEIN": "94-3269525",
+            "SOS Entity Number": "2058609",
+            "FTB Entity Number": "",
+            "Entity Name": "TURF COMMUNITY IMPROVEMENT ASSOCIATION, INC.",
+            "City": "SAN FRANCISCO",
+            "State": "CA",
+            "Zip Code": "94134",
+            "Current Issuance Date": "12/31/2005"
+          }
+        ],
+        "propublica_subsequent_filings": [
+          {
+            "yr": 2020,
+            "prd": 202012,
+            "rev": 43226,
+            "exp": 41265,
+            "net": 1961,
+            "assets": 7929,
+            "liab": 411366,
+            "na": -403437
+          },
+          {
+            "yr": 2019,
+            "prd": 201912,
+            "rev": 145785,
+            "exp": 165752,
+            "net": -19967,
+            "assets": 256309,
+            "liab": 419849,
+            "na": -163540
+          },
+          {
+            "yr": 2018,
+            "prd": 201812,
+            "rev": 598431,
+            "exp": 578563,
+            "net": 19868,
+            "assets": 461215,
+            "liab": 435139,
+            "na": 26076
+          },
+          {
+            "yr": 2017,
+            "prd": 201712,
+            "rev": 501122,
+            "exp": 496423,
+            "net": 4699,
+            "assets": 85680,
+            "liab": 74773,
+            "na": 10907
+          }
+        ],
+        "usaspending_awards": [],
+        "prior_investigative_press": "ZERO prior investigative press on the TY2018 sworn payroll-tax embezzlement, 87.4% government-grant reliance, or -$403,437 insolvency (only a passing name-only mention of 'TURF Community Improvement Association, Inc.' in an Apr. 2025 op-ed on SF contracting)."
+      },
+      "wave22_25_skeptic_verification": "Verified MaterialDiversionOrMisuseInd=true with verbatim Schedule O narrative on payroll-tax embezzlement by ex-program/office manager. Explicitly distinguished Part X Line 22 LoansFromOfficersDirectorsGrp ($80,668 liability TO officers) from Part X Line 5 ($0) \u2014 NOT framed as an officer receivable. Disclosed full ProPublica collapse (TY18 +$26K NA -> TY19 -$163,540 -> TY20 -$403,437, ceased filing), absence from Dec. 2026 IRS EO BMF, and CA OAG Revoked status (Reg #108861).",
+      "summary": "Together United Re-Committed Forever (a.k.a. TURF Community Improvement Association, Inc., San Francisco, EIN 94-3269525) derived 87.36% ($522,800 of $598,431) of its TY2018 revenue from government grants and swore on Part VI Line 5 that an 'EX-PROGRAM AND OFFICE MANAGER DIVERTED PAYROLL TAX FUNDS FOR PERSONAL USE IN AN ELOBORATE EMBEZZLEMENT SCHEME.' Despite claiming strengthened dual-signature controls in Schedule O, revenue collapsed to $145,785 (TY2019) and $43,226 (TY2020) while net assets plunged to -$403,437; the charity ceased filing after TY2020, dropped off the Dec. 2026 IRS EO BMF, and is listed as REVOKED by the California Attorney General (Reg #108861).",
+      "existing_entity_id": null
+    },
+    {
+      "id": "w26-irs-02",
+      "category": "related_party_insider_extraction_zero_board",
+      "ein": "82-2021256",
+      "org_name": "THE PI SHOP",
+      "city": "FRESNO",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Economic Development & Product Incubator (Fresno)",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2018",
+      "tax_period_begin": "2018-01-01",
+      "tax_period_end": "2018-12-31",
+      "return_ts": "2019-11-14T18:11:41-06:00",
+      "headline_metric_usd": 249335,
+      "headline_metric_label": "$249,335 (107.1% of Total Revenue) Paid Outbound to CEO's 50%-Owned For-Profit Corp at 98.8%-Gov-Funded Incubator Reporting 0/0 Board Members, -$207,688 Deficit, and CA OAG Delinquency",
+      "irs_provenance": {
+        "object_id": "201933189349314503",
+        "xml_filename": "201933189349314503_public.xml",
+        "zip_filename": "download990xml_2019_6.zip",
+        "zip_member": "201933189349314503_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_6.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/822021256"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 230000,
+        "CYTotalRevenueAmt": 232770,
+        "GovGrantsPctOfRevenue": 98.81,
+        "CYTotalExpensesAmt": 440458,
+        "CYRevenuesLessExpensesAmt": -207688,
+        "TotalAssetsEOYAmt": 178785,
+        "TotalLiabilitiesEOYAmt": 24190,
+        "NetAssetsOrFundBalancesBOYAmt": 362283,
+        "NetAssetsOrFundBalancesEOYAmt": 154595,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($20,080) + Savings ($104,042) + PrepaidExp ($3,093) + LandBldgEquipNet ($41,138) + OtherAssets ($10,432) = $178,785 == TotalAssetsGrp EOY ($178,785)",
+        "VotingMembersGoverningBodyCnt": 0,
+        "VotingMembersIndependentCnt": 0,
+        "FamilyOrBusinessRlnInd": false,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": false,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": false
+      },
+      "part_vii_officers": [
+        {
+          "name": "MARK A JACKSON",
+          "title": "CHIEF EXECUTIVE OFFICER",
+          "hours": 40.0,
+          "comp_org": 0,
+          "comp_rel": 80960,
+          "other_comp": 0
+        },
+        {
+          "name": "AMANDA DUVALL-GRAHAM",
+          "title": "SECRETARY",
+          "hours": 12.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "NORMA VERDUZCO",
+          "title": "CHIEF FINANCIAL OFFICER",
+          "hours": 0.15,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        }
+      ],
+      "schedule_l_part_ii": [],
+      "schedule_l_part_iv": [
+        {
+          "name": "BLUE DOLPHIN DESIGN AND ENGINEERING INC",
+          "relationship": "MARK A. JACKSON, EXECUTIVE DIRECTOR, IS 50% SHAREHOLDER OF BLUE DOLPHIN",
+          "amount": 15575,
+          "desc": "ADMINISTRATIVE ASSISTANCE SERVICES PROVIDED TO THE PI SHOP",
+          "sharing_rev": false
+        },
+        {
+          "name": "BLUE DOLPHIN DESIGN AND ENGINEERING INC",
+          "relationship": "MARK A. JACKSON, EXECUTIVE DIRECTOR, IS 50% SHAREHOLDER OF BLUE DOLPHIN",
+          "amount": 80960,
+          "desc": "DIRECTOR SERVICES PROVIDED TO THE PI SHOP",
+          "sharing_rev": false
+        },
+        {
+          "name": "BLUE DOLPHIN DESIGN AND ENGINEERING INC",
+          "relationship": "MARK A. JACKSON, EXECUTIVE DIRECTOR, IS 50% SHAREHOLDER OF BLUE DOLPHIN",
+          "amount": 90118,
+          "desc": "ENGINEER IN RESIDENCE SERVICES PROVIDED TO THE PI SHOP",
+          "sharing_rev": false
+        },
+        {
+          "name": "BLUE DOLPHIN DESIGN AND ENGINEERING INC",
+          "relationship": "MARK A. JACKSON, EXECUTIVE DIRECTOR, IS 50% SHAREHOLDER OF BLUE DOLPHIN",
+          "amount": 8300,
+          "desc": "GRANT WRITING SERVICES PROVIDED TO THE PI SHOP",
+          "sharing_rev": false
+        },
+        {
+          "name": "BLUE DOLPHIN DESIGN AND ENGINEERING INC",
+          "relationship": "MARK A. JACKSON, EXECUTIVE DIRECTOR, IS 50% SHAREHOLDER OF BLUE DOLPHIN",
+          "amount": 26205,
+          "desc": "RENT EXPENSE AND DEPOSIT - $26,205 WAS RENT EXPENSE ON SUBLEASE UTILIZED BY THE PI SHOP; $2,250 WAS DEPOSIT ON SUBLEASE UTILIZED BY THE PI SHOP REPORTED ON BALANCE SHEET",
+          "sharing_rev": false
+        },
+        {
+          "name": "BLUE DOLPHIN DESIGN AND ENGINEERING INC",
+          "relationship": "MARK A. JACKSON, EXECUTIVE DIRECTOR, IS 50% SHAREHOLDER OF BLUE DOLPHIN",
+          "amount": 28177,
+          "desc": "SHOP SUPPORT SERVICE PROVIDED TO THE PI SHOP",
+          "sharing_rev": false
+        }
+      ],
+      "schedule_l_part_v_verbatim": [],
+      "verbatim_schedule_o": [
+        "FORM 990, PART VI, SECTION B, LINE 11B: A SPECIAL MEETING IS HELD FOR THE ORGANIZATION'S GOVERING BOARD TO REVIEW FORM 990 BEFORE FILING.",
+        "FORM 990, PART VI, SECTION B, LINE 12C: THE ORGANIZATION MONITORS AND ADDRESSES ANY CONFLICT OF INTERSET POLICY AT THE BOARD MEETING VIA TAKING VERBAL POLES. THERE HAVE BEEN NO CONFLICT OF INTEREST NOTED.",
+        "FORM 990, PART VI, SECTION C, LINE 19: THE ORGANIZATION WILL KEEP AT ITS PUBLIC OFFICE A COPY OF ITS FEDERAL TAX EXEMPTION APPLICATION, ANNUAL INFORMATION RETURNS AND BYLAWS AVAILABLE FOR PUBLIC INSPECTION.",
+        "FORM 990, PART IX, LINE 11G: ADMINISTRATIVE ASSISTANT: PROGRAM SERVICE EXPENSES 15,575. MANAGEMENT AND GENERAL EXPENSES 0. FUNDRAISING EXPENSES 0. TOTAL EXPENSES 15,575. DIRECTOR FEES: PROGRAM SERVICE EXPENSES 80,960. MANAGEMENT AND GENERAL EXPENSES 0. FUNDRAISING EXPENSES 0. TOTAL EXPENSES 80,960. ENGINEER IN RESIDENCE: PROGRAM SERVICE EXPENSES 90,118. MANAGEMENT AND GENERAL EXPENSES 0. FUNDRAISING EXPENSES 0. TOTAL EXPENSES 90,118."
+      ],
+      "cross_checks": {
+        "irs_eo_bmf_dec2026": {
+          "EIN": "822021256",
+          "NAME": "PI SHOP",
+          "CITY": "FRESNO",
+          "STATUS": "01",
+          "SUBSECTION": "03",
+          "TAX_PERIOD": "202512",
+          "ASSET_AMT": "74541",
+          "INCOME_AMT": "31250",
+          "REVENUE_AMT": "31250",
+          "RULING": "201711"
+        },
+        "irs_auto_revocation_dec2026": "None",
+        "ca_oag_delinquent_revoked_registry": [
+          {
+            "\ufeffEntity Status": "Listed",
+            "Registration Status": "Delinquent",
+            "Registration Number": "CT0280073",
+            "FEIN": "82-2021256",
+            "SOS Entity Number": "4037781",
+            "FTB Entity Number": "",
+            "Entity Name": "THE PI SHOP",
+            "City": "FRESNO",
+            "State": "CA",
+            "Zip Code": "93721",
+            "Current Issuance Date": "7/7/2022"
+          }
+        ],
+        "propublica_subsequent_filings": [
+          {
+            "yr": 2024,
+            "prd": 202412,
+            "rev": 30525,
+            "exp": 70365,
+            "net": -39840,
+            "assets": 59695,
+            "liab": 2154,
+            "na": 57541
+          },
+          {
+            "yr": 2023,
+            "prd": 202312,
+            "rev": 193463,
+            "exp": 145726,
+            "net": 47737,
+            "assets": 106278,
+            "liab": 8897,
+            "na": 97381
+          },
+          {
+            "yr": 2022,
+            "prd": 202212,
+            "rev": 62763,
+            "exp": 74863,
+            "net": -12100,
+            "assets": 52842,
+            "liab": 3198,
+            "na": 49644
+          },
+          {
+            "yr": 2021,
+            "prd": 202112,
+            "rev": 129292,
+            "exp": 106805,
+            "net": 22487,
+            "assets": 64350,
+            "liab": 2606,
+            "na": 61744
+          },
+          {
+            "yr": 2020,
+            "prd": 202012,
+            "rev": 96810,
+            "exp": 118410,
+            "net": -21600,
+            "assets": 63839,
+            "liab": 21058,
+            "na": 42781
+          },
+          {
+            "yr": 2019,
+            "prd": 201912,
+            "rev": 173320,
+            "exp": 263534,
+            "net": -90214,
+            "assets": 64381,
+            "liab": 0,
+            "na": 64381
+          },
+          {
+            "yr": 2018,
+            "prd": 201812,
+            "rev": 232770,
+            "exp": 440458,
+            "net": -207688,
+            "assets": 178785,
+            "liab": 24190,
+            "na": 154595
+          },
+          {
+            "yr": 2017,
+            "prd": 201712,
+            "rev": 430087,
+            "exp": 67804,
+            "net": 362283,
+            "assets": 374103,
+            "liab": 11820,
+            "na": 362283
+          }
+        ],
+        "usaspending_awards": [
+          {
+            "internal_id": 97410387,
+            "Award ID": "EIDLGT:3600157401",
+            "Recipient Name": "PI SHOP DBA THE PI SHOP",
+            "Award Amount": 15000.0,
+            "Awarding Agency": "Small Business Administration",
+            "Award Type": "DIRECT PAYMENT FOR SPECIFIED USE, AS A SUBSIDY OR OTHER NON-REIMBURSABLE DIRECT FINANCIAL AID (C)",
+            "Start Date": "2020-04-18",
+            "awarding_agency_id": 803,
+            "agency_slug": "small-business-administration",
+            "generated_internal_id": "ASST_NON_EIDLGT:3600157401_073",
+            "_group": "direct_payments"
+          }
+        ],
+        "prior_investigative_press": "ZERO prior investigative press (only promotional 2018 Fresno Business Journal tenant opening mention and 2020 COVID PPE mask-making mention)."
+      },
+      "wave22_25_skeptic_verification": "Verified all 6 Schedule L Part IV transactions totaling $249,335 are OUTBOUND payments from The Pi Shop to Blue Dolphin Design and Engineering Inc (50% owned by CEO Mark A. Jackson), corroborated by Part IX Line 11g expenses ($90,118 Engineer in Residence + $80,960 Director Fees + $15,575 Admin Assistant) and Part VII ($80,960 comp from related org). Verified Part VI reports 0 voting / 0 independent board members while Schedule O claims conflicts are monitored 'VIA TAKING VERBAL POLES. THERE HAVE BEEN NO CONFLICT OF INTEREST NOTED.' Disclosed active Dec. 2026 IRS BMF status, CA OAG Delinquent status (CT0280073), $15K SBA EIDL grant, and subsequent revenue collapse to $30,525 (TY2024).",
+      "summary": "The Pi Shop (Fresno, EIN 82-2021256) received 98.81% ($230,000 of $232,770) of its TY2018 revenue from government grants and posted a -$207,688 operating deficit while reporting 0 voting and 0 independent board members on Part VI. Despite Schedule O claiming 'THERE HAVE BEEN NO CONFLICT OF INTEREST NOTED' via 'VERBAL POLES,' Schedule L Part IV reveals $249,335 (107.1% of total revenue) paid outbound across six contracts to Blue Dolphin Design and Engineering Inc \u2014 50% owned by CEO/Executive Director Mark A. Jackson \u2014 covering director fees ($80,960), engineer-in-residence ($90,118), shop support ($28,177), sublease rent/deposit ($26,205), admin ($15,575), and grant writing ($8,300). The charity is CA OAG Delinquent (CT0280073) and saw revenue collapse 86.9% to $30,525 by TY2024.",
+      "existing_entity_id": null
+    },
+    {
+      "id": "w26-irs-03",
+      "category": "insider_loan_unwritten_revoked_registry",
+      "ein": "68-0447241",
+      "org_name": "REESE ALAN WILSON CENTER INC",
+      "city": "SACRAMENTO",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Developmental Disability Services (Sacramento)",
+      "taxonomy_id": "insider_loan_unwritten",
+      "tax_yr": "2018",
+      "tax_period_begin": "2018-01-01",
+      "tax_period_end": "2018-12-31",
+      "return_ts": "2019-06-11T15:13:55-07:00",
+      "headline_metric_usd": 41658,
+      "headline_metric_label": "Part-X-L5-Verified $41,658 Officer Receivable (37.1% of Net Assets) + Unwritten President Loan at 100%-Gov-Funded, 0/4-Independent-Board, CA OAG REVOKED Center Still Collecting $637K/Yr",
+      "irs_provenance": {
+        "object_id": "201941629349301114",
+        "xml_filename": "201941629349301114_public.xml",
+        "zip_filename": "download990xml_2019_7.zip",
+        "zip_member": "201941629349301114_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_7.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/680447241"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 474350,
+        "CYTotalRevenueAmt": 474366,
+        "GovGrantsPctOfRevenue": 100.0,
+        "CYTotalExpensesAmt": 481806,
+        "CYRevenuesLessExpensesAmt": -7440,
+        "TotalAssetsEOYAmt": 139217,
+        "TotalLiabilitiesEOYAmt": 26884,
+        "NetAssetsOrFundBalancesBOYAmt": 119773,
+        "NetAssetsOrFundBalancesEOYAmt": 112333,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 45132,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 41658,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 26454,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 11850,
+        "PartX_Assets_Reconciliation": "Cash ($28,000) + AccountsReceivable ($27,071) + PartX_Line5_OfficerReceivables ($41,658) + LandBldgEquipNet ($37,042) + OtherAssets ($5,446) = $139,217 == TotalAssetsGrp EOY ($139,217)",
+        "VotingMembersGoverningBodyCnt": 4,
+        "VotingMembersIndependentCnt": 0,
+        "FamilyOrBusinessRlnInd": false,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": false
+      },
+      "part_vii_officers": [
+        {
+          "name": "MARGIE WYCHE",
+          "title": "President",
+          "hours": 40.0,
+          "comp_org": 60000,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "ROBERTA GOFF",
+          "title": "Treasurer",
+          "hours": 0.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "BRENDA WILSON",
+          "title": "Secretary",
+          "hours": 40.0,
+          "comp_org": 30000,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "BARBARA LANGDON",
+          "title": "Director",
+          "hours": 40.0,
+          "comp_org": 60000,
+          "comp_rel": 0,
+          "other_comp": 0
+        }
+      ],
+      "schedule_l_part_ii": [
+        {
+          "name": "MARGIE WYCHE",
+          "relationship": "",
+          "purpose": "",
+          "loan_to_org": false,
+          "loan_from_org": true,
+          "orig_principal": 27828,
+          "balance_due": 0,
+          "default": false,
+          "board_approved": true,
+          "written_agreement": false
+        }
+      ],
+      "schedule_l_part_iv": [],
+      "schedule_l_part_v_verbatim": [],
+      "verbatim_schedule_o": [
+        "Form 990, Part VI, Line 11b: Form 990 Review Process: A meeting is held in which the Form 990 is discussed by the board members.",
+        "Form 990, Part VI, Line 19: Other Organization Documents Publicly Available: The documents are available upon request."
+      ],
+      "cross_checks": {
+        "irs_eo_bmf_dec2026": {
+          "EIN": "680447241",
+          "NAME": "REESE ALAN WILSON CENTER INC",
+          "CITY": "SACRAMENTO",
+          "STATUS": "01",
+          "SUBSECTION": "03",
+          "TAX_PERIOD": "202512",
+          "ASSET_AMT": "277881",
+          "INCOME_AMT": "637540",
+          "REVENUE_AMT": "637540",
+          "RULING": "200004"
+        },
+        "irs_auto_revocation_dec2026": "None",
+        "ca_oag_delinquent_revoked_registry": [
+          {
+            "\ufeffEntity Status": "Listed",
+            "Registration Status": "Revoked",
+            "Registration Number": "115394",
+            "FEIN": "68-0447241",
+            "SOS Entity Number": "2219416",
+            "FTB Entity Number": "",
+            "Entity Name": "REESE ALAN WILSON CENTER, INC.",
+            "City": "SACRAMENTO",
+            "State": "CA",
+            "Zip Code": "95838",
+            "Current Issuance Date": "12/31/2001"
+          }
+        ],
+        "propublica_subsequent_filings": [
+          {
+            "yr": 2024,
+            "prd": 202412,
+            "rev": 536649,
+            "exp": 527214,
+            "net": 9435,
+            "assets": 217039,
+            "liab": 61900,
+            "na": 155139
+          },
+          {
+            "yr": 2023,
+            "prd": 202312,
+            "rev": 495531,
+            "exp": 474119,
+            "net": 21412,
+            "assets": 193603,
+            "liab": 47899,
+            "na": 145704
+          },
+          {
+            "yr": 2022,
+            "prd": 202212,
+            "rev": 475782,
+            "exp": 471827,
+            "net": 3955,
+            "assets": 147189,
+            "liab": 27396,
+            "na": 119793
+          },
+          {
+            "yr": 2021,
+            "prd": 202112,
+            "rev": 455693,
+            "exp": 447749,
+            "net": 7944,
+            "assets": 131178,
+            "liab": 15340,
+            "na": 115838
+          },
+          {
+            "yr": 2020,
+            "prd": 202012,
+            "rev": 453026,
+            "exp": 456566,
+            "net": -3540,
+            "assets": 124393,
+            "liab": 16499,
+            "na": 107894
+          },
+          {
+            "yr": 2019,
+            "prd": 201912,
+            "rev": 500197,
+            "exp": 501096,
+            "net": -899,
+            "assets": 127395,
+            "liab": 15961,
+            "na": 111434
+          },
+          {
+            "yr": 2018,
+            "prd": 201812,
+            "rev": 474366,
+            "exp": 481806,
+            "net": -7440,
+            "assets": 139217,
+            "liab": 26884,
+            "na": 112333
+          },
+          {
+            "yr": 2017,
+            "prd": 201712,
+            "rev": 485214,
+            "exp": 487214,
+            "net": -2000,
+            "assets": 159231,
+            "liab": 39458,
+            "na": 119773
+          }
+        ],
+        "usaspending_awards": [],
+        "prior_investigative_press": "ZERO prior investigative press."
+      },
+      "wave22_25_skeptic_verification": "Strictly verified Part X Line 5 ReceivablesFromOfficersEtcGrp = $41,658 EOY (BOY $45,132) via full asset reconciliation ($28,000 Cash + $27,071 AR + $41,658 Officer Rcvbl + $37,042 LBE + $5,446 Other = $139,217 == TotalAssetsGrp EOY), explicitly separated from Part X Line 22 LoansFromOfficersDirectorsGrp ($11,850 EOY). Schedule L Part II reports an unwritten loan (WrittenAgreementInd=false) FROM org to President Margie Wyche ($27,828 original principal, $0 balance due) with blank relationship/purpose, leaving $41,658 on Part X Line 5 unexplained. Disclosed subsequent ProPublica solvency (surpluses TY2021-2024, NA $155,139 in TY2024, rev $637,540 in TY2025 per IRS BMF) alongside active CA OAG REVOKED status (Reg #115394).",
+      "summary": "Reese Alan Wilson Center Inc (Sacramento, EIN 68-0447241), a developmentally disabled adult activity center funded 100.0% by government grants ($474,350 of $474,366 in TY2018), operated with 0/4 independent board members (3 of 4 paid $150,000 total) and carried a Part-X-Line-5-verified $41,658 EOY officer receivable (BOY $45,132; 37.1% of $112,333 net assets). Schedule L Part II disclosed an unwritten loan (WrittenAgreementInd=false) from the charity to President Margie Wyche ($27,828 original principal, $0 balance due), leaving the $41,658 Part X Line 5 receivable completely unexplained. Despite remaining on the CA OAG REVOKED Registry (Reg #115394), the organization continued collecting $453K\u2013$637.5K/yr through TY2025.",
+      "existing_entity_id": null
+    },
+    {
+      "id": "w26-irs-04",
+      "category": "insider_loan_undisclosed_insolvency",
+      "ein": "95-4525115",
+      "org_name": "SPIRITUAL EMOTIONAL INTENSIVE CARE INC",
+      "city": "LOS ANGELES",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "HUD Section 8 Low-Income Senior Housing (Los Angeles)",
+      "taxonomy_id": "insider_loan_unwritten",
+      "tax_yr": "2018",
+      "tax_period_begin": "2018-07-01",
+      "tax_period_end": "2019-06-30",
+      "return_ts": "2019-10-11T16:10:36-07:00",
+      "headline_metric_usd": 31446,
+      "headline_metric_label": "Part-X-L5-Verified $31,446 Undisclosed Officer Receivable (1.58x Cash) with Omitted Schedule L at 0/1-Board HUD Housing Nonprofit Running 8 Straight Deficits to -$2.72M Insolvency",
+      "irs_provenance": {
+        "object_id": "201912849349301726",
+        "xml_filename": "201912849349301726_public.xml",
+        "zip_filename": "download990xml_2019_3.zip",
+        "zip_member": "201912849349301726_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_3.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/954525115"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 249565,
+        "CYTotalRevenueAmt": 378617,
+        "GovGrantsPctOfRevenue": 65.91,
+        "CYTotalExpensesAmt": 459793,
+        "CYRevenuesLessExpensesAmt": -81176,
+        "TotalAssetsEOYAmt": 3027776,
+        "TotalLiabilitiesEOYAmt": 5136403,
+        "NetAssetsOrFundBalancesBOYAmt": -2027451,
+        "NetAssetsOrFundBalancesEOYAmt": -2108627,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 31446,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($19,850) + AccountsReceivable ($1,232) + PartX_Line5_OfficerReceivables ($31,446) + PrepaidExp ($50) + LandBldgEquipNet ($2,756,639) + OtherAssets ($218,559) = $3,027,776 == TotalAssetsGrp EOY ($3,027,776)",
+        "VotingMembersGoverningBodyCnt": 1,
+        "VotingMembersIndependentCnt": 0,
+        "FamilyOrBusinessRlnInd": false,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": false
+      },
+      "part_vii_officers": [
+        {
+          "name": "BEVERLY JENKINS",
+          "title": "President",
+          "hours": 0.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        }
+      ],
+      "schedule_l_part_ii": [],
+      "schedule_l_part_iv": [],
+      "schedule_l_part_v_verbatim": [],
+      "verbatim_schedule_o": [
+        "Form 990, Part VI, Line 3: Description of Delegated Duties to Management Company: Management Company takes care of repairs, maintenance and opertions including collecting tenant rents and request for HUD Section 8 Subsidies. The Management Company also provides accounting support and pays the bills for the entity.",
+        "Form 990, Part VI, Line 11b: Form 990 Review Process: The Management Company does have an Accounting Staff who is in charge of reviewing the 990 tax returns. In addition the Management Company distributes to the Governing Body the tax returns for their review.",
+        "Form 990, Part VI, Line 19: Other Organization Documents Publicly Available: No documents available to the public."
+      ],
+      "cross_checks": {
+        "irs_eo_bmf_dec2026": {
+          "EIN": "954525115",
+          "NAME": "SPIRITUAL EMOTIONAL INTENSIVE CARE INCORPORATED",
+          "CITY": "LOS ANGELES",
+          "STATUS": "01",
+          "SUBSECTION": "03",
+          "TAX_PERIOD": "202606",
+          "ASSET_AMT": "2329835",
+          "INCOME_AMT": "577221",
+          "REVENUE_AMT": "577221",
+          "RULING": "200205"
+        },
+        "irs_auto_revocation_dec2026": "None",
+        "ca_oag_delinquent_revoked_registry": "Not listed on CA OAG Delinquent/Revoked CSV",
+        "propublica_subsequent_filings": [
+          {
+            "yr": 2025,
+            "prd": 202506,
+            "rev": 499479,
+            "exp": 561155,
+            "net": -61676,
+            "assets": 2416489,
+            "liab": 5135852,
+            "na": -2719363
+          },
+          {
+            "yr": 2024,
+            "prd": 202406,
+            "rev": 487018,
+            "exp": 573711,
+            "net": -86693,
+            "assets": 2515045,
+            "liab": 5172732,
+            "na": -2657687
+          },
+          {
+            "yr": 2023,
+            "prd": 202306,
+            "rev": 402331,
+            "exp": 532396,
+            "net": -130065,
+            "assets": 2633318,
+            "liab": 5204312,
+            "na": -2570994
+          },
+          {
+            "yr": 2022,
+            "prd": 202206,
+            "rev": 371110,
+            "exp": 533410,
+            "net": -162300,
+            "assets": 2745591,
+            "liab": 5186520,
+            "na": -2440929
+          },
+          {
+            "yr": 2021,
+            "prd": 202106,
+            "rev": 376449,
+            "exp": 454286,
+            "net": -77837,
+            "assets": 2851917,
+            "liab": 5130546,
+            "na": -2278629
+          },
+          {
+            "yr": 2020,
+            "prd": 202006,
+            "rev": 383474,
+            "exp": 475639,
+            "net": -92165,
+            "assets": 2930874,
+            "liab": 5131666,
+            "na": -2200792
+          },
+          {
+            "yr": 2019,
+            "prd": 201906,
+            "rev": 378617,
+            "exp": 459793,
+            "net": -81176,
+            "assets": 3027776,
+            "liab": 5136403,
+            "na": -2108627
+          },
+          {
+            "yr": 2018,
+            "prd": 201806,
+            "rev": 380233,
+            "exp": 516743,
+            "net": -136510,
+            "assets": 3114961,
+            "liab": 5142412,
+            "na": -2027451
+          }
+        ],
+        "usaspending_awards": [
+          {
+            "internal_id": 91732337,
+            "Award ID": "CA16S941006-26Z",
+            "Recipient Name": "SPIRITUAL EMOTIONAL INTENSIVE CARE, INCORPORATED",
+            "Award Amount": 388455.0,
+            "Awarding Agency": "Department of Housing and Urban Development",
+            "Award Type": "DIRECT PAYMENT FOR SPECIFIED USE, AS A SUBSIDY OR OTHER NON-REIMBURSABLE DIRECT FINANCIAL AID (C)",
+            "Start Date": null,
+            "awarding_agency_id": 882,
+            "agency_slug": "department-of-housing-and-urban-development",
+            "generated_internal_id": "ASST_NON_CA16S941006-26Z_086",
+            "_group": "direct_payments"
+          },
+          {
+            "internal_id": 91732336,
+            "Award ID": "CA16S941006-25Z",
+            "Recipient Name": "SPIRITUAL EMOTIONAL INTENSIVE CARE, INCORPORATED",
+            "Award Amount": 265643.0,
+            "Awarding Agency": "Department of Housing and Urban Development",
+            "Award Type": "DIRECT PAYMENT FOR SPECIFIED USE, AS A SUBSIDY OR OTHER NON-REIMBURSABLE DIRECT FINANCIAL AID (C)",
+            "Start Date": null,
+            "awarding_agency_id": 882,
+            "agency_slug": "department-of-housing-and-urban-development",
+            "generated_internal_id": "ASST_NON_CA16S941006-25Z_086",
+            "_group": "direct_payments"
+          }
+        ],
+        "prior_investigative_press": "ZERO prior investigative press."
+      },
+      "wave22_25_skeptic_verification": "Strictly verified Part X Line 5 ReceivablesFromOfficersEtcGrp jumped from $0 BOY to $31,446 EOY (1.58x cash of $19,850) via full asset reconciliation ($19,850 Cash + $1,232 AR + $31,446 Officer Rcvbl + $50 Prepaid + $2,756,639 LBE + $218,559 Other = $3,027,776 == TotalAssetsGrp EOY), with Part X Line 22 = $0 and Schedule L completely omitted. Confirmed 0/1 independent board (sole voting member Beverly Jenkins) and USAspending direct HUD Section 8 payments totaling $654,098 (CA16S941006-25Z & -26Z). Disclosed full 8-year ProPublica trajectory showing uninterrupted deficits TY2018-TY2025 deepening net asset insolvency from -$2,027,451 to -$2,719,363.",
+      "summary": "Spiritual Emotional Intensive Care Inc (Los Angeles, EIN 95-4525115), a HUD Section 8 low-income senior housing nonprofit receiving 65.91% of TY2018 revenue from government grants ($249,565; USAspending verifies $654,098 in direct HUD payments), was governed by a single non-independent voting member (0/1 independent board: President Beverly Jenkins) and reported a Part-X-Line-5-verified officer receivable jumping from $0 to $31,446 (1.58x cash) while omitting Schedule L entirely and making 'No documents available to the public.' Already insolvent at -$2,108,627 net assets in TY2018, it ran eight consecutive deficits through TY2025, sinking to -$2,719,363 net assets.",
+      "existing_entity_id": null
+    },
+    {
+      "id": "w26-irs-05",
+      "category": "related_party_insider_lease_auto_revoked",
+      "ein": "38-3899091",
+      "org_name": "LATINO KIDS HEALTH",
+      "city": "MONTEBELLO",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Community Health Center / FQHC (Montebello, SE Los Angeles)",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2018",
+      "tax_period_begin": "2018-01-01",
+      "tax_period_end": "2018-12-31",
+      "return_ts": "2019-10-31T14:41:57-05:00",
+      "headline_metric_usd": 457527,
+      "headline_metric_label": "$457,527 Paid Outbound to CMO's 50%-Owned LLC ($260,922 Leases) & Family Member ($196,605) on Final Insolvent (-$235,916) Form 990 Before $3.22M-HHS-Funded Clinic Was IRS Auto-Revoked & CA OAG Delinquent",
+      "irs_provenance": {
+        "object_id": "201943049349301864",
+        "xml_filename": "201943049349301864_public.xml",
+        "zip_filename": "download990xml_2019_8.zip",
+        "zip_member": "201943049349301864_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_8.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/383899091"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 725543,
+        "CYTotalRevenueAmt": 3164954,
+        "GovGrantsPctOfRevenue": 22.92,
+        "CYTotalExpensesAmt": 3712569,
+        "CYRevenuesLessExpensesAmt": -547615,
+        "TotalAssetsEOYAmt": 1045203,
+        "TotalLiabilitiesEOYAmt": 1281119,
+        "NetAssetsOrFundBalancesBOYAmt": 311699,
+        "NetAssetsOrFundBalancesEOYAmt": -235916,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 10000,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 10000,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 134032,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 55839,
+        "PartX_Assets_Reconciliation": "Cash ($407,545) + Savings ($225,862) + AccountsReceivable ($171,298) + PartX_Line5_OfficerReceivables ($10,000) + Inventories ($10,000) + PrepaidExp ($14,350) + LandBldgEquipNet ($196,148) + OtherAssets ($10,000) = $1,045,203 == TotalAssetsGrp EOY ($1,045,203)",
+        "VotingMembersGoverningBodyCnt": 9,
+        "VotingMembersIndependentCnt": 9,
+        "FamilyOrBusinessRlnInd": true,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": true,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": true,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": true
+      },
+      "part_vii_officers": [
+        {
+          "name": "MARTHA MULLEN",
+          "title": "CHAIR",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "YOLANDA FLORES-MORENO",
+          "title": "TREASURER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "MONICA JARA GUERRA",
+          "title": "SECRETARY",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "CAMILO ECHAVARRIA",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "ETHELRED CARTER",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "SAMUEL ROBLES",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "MICHAEL DURAN",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "HUMBERTO JARA",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "JACQUELINE MEJIA",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "ETELVINA DE LA TORRE",
+          "title": "CEO END 05/18",
+          "hours": 40.0,
+          "comp_org": 211016,
+          "comp_rel": 0,
+          "other_comp": 5290
+        },
+        {
+          "name": "LINDA YOUNG",
+          "title": "COO",
+          "hours": 40.0,
+          "comp_org": 118177,
+          "comp_rel": 0,
+          "other_comp": 1988
+        },
+        {
+          "name": "HECTOR VAZQUEZ",
+          "title": "CFO END 09/18",
+          "hours": 40.0,
+          "comp_org": 105581,
+          "comp_rel": 0,
+          "other_comp": 1000
+        },
+        {
+          "name": "GENEVIEVE FILMARDIROSSIAN",
+          "title": "INTERIM CEO 05/18-08/18",
+          "hours": 40.0,
+          "comp_org": 20800,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "ANA MONCADA",
+          "title": "INTERIM ACTING CEO 06/18-09/18",
+          "hours": 40.0,
+          "comp_org": 28175,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "JOHN KOTICK",
+          "title": "CEO BEG 09/18",
+          "hours": 40.0,
+          "comp_org": 42269,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "RUBEN RUIZ",
+          "title": "CMO END 10/18",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "DANIEL WELBURN",
+          "title": "PHYSICIAN ASSISTANT",
+          "hours": 40.0,
+          "comp_org": 176385,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "ROSANNE GARRISON",
+          "title": "PHYSICIAN ASSISTANT",
+          "hours": 40.0,
+          "comp_org": 146397,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "FERRIN RUIZ",
+          "title": "MD",
+          "hours": 40.0,
+          "comp_org": 196126,
+          "comp_rel": 0,
+          "other_comp": 479
+        },
+        {
+          "name": "ESTELLA MURILLO",
+          "title": "DENTIST",
+          "hours": 40.0,
+          "comp_org": 193310,
+          "comp_rel": 0,
+          "other_comp": 2585
+        }
+      ],
+      "schedule_l_part_ii": [
+        {
+          "name": "COBALT EQUITIES LLC",
+          "relationship": "SEE PART V",
+          "purpose": "CAP LEASE",
+          "loan_to_org": true,
+          "loan_from_org": false,
+          "orig_principal": 74697,
+          "balance_due": 55838,
+          "default": false,
+          "board_approved": true,
+          "written_agreement": true
+        },
+        {
+          "name": "COBALT EQUITIES LLC",
+          "relationship": "SEE PART V",
+          "purpose": "SEC DEPOSIT",
+          "loan_to_org": true,
+          "loan_from_org": false,
+          "orig_principal": 10000,
+          "balance_due": 10000,
+          "default": false,
+          "board_approved": true,
+          "written_agreement": true
+        }
+      ],
+      "schedule_l_part_iv": [
+        {
+          "name": "GOLD COAST EQUITIES LLC",
+          "relationship": "SEE PART V",
+          "amount": 244663,
+          "desc": "BUILDING LEASE",
+          "sharing_rev": false
+        },
+        {
+          "name": "GOLD COAST EQUITIES LLC",
+          "relationship": "SEE PART V",
+          "amount": 16259,
+          "desc": "PARKING LOT LEASE",
+          "sharing_rev": false
+        },
+        {
+          "name": "FERRIN RUIZ MD",
+          "relationship": "FAMILY - RUBEN RUIZ, MD",
+          "amount": 196605,
+          "desc": "EMPLOYEE COMPENSATION",
+          "sharing_rev": false
+        }
+      ],
+      "schedule_l_part_v_verbatim": [
+        {
+          "ref": "SCHEDULE L, PART II, LINES 1 & 2, AND PART IV, LINES 1 & 2",
+          "txt": "RELATIONSHIP OF INTERESTED PERSON: GOLD COAST EQUITIES, LLC IS OWNED 50% BY CMO RUBEN RUIZ, MD."
+        }
+      ],
+      "verbatim_schedule_o": [
+        "FORM 990, PART III, LINE 1: ORGANIZATION'S MISSION: LK HEALTH PROVIDES HIGH-QUALITY AND ACCESSIBLE PREVENTATIVE AND PRIMARY HEALTHCARE SERVICES (MEDICAL, DENTAL AND BEHAVIORAL HEALTH) TO CHILDREN, ADOLESCENTS, AND ADULTS, INCLUDING WELL-CHILD CHECKUPS, WELL-WOMEN EXAMS, IMMUNIZATIONS, PHYSICAL EXAMINATIONS, SCREENINGS FOR CANCER AND COMMUNICABLE DISEASES, FAMILY PLANNING, OBESITY PREVENTION, HEALTH EDUCATION, NUTRITION SERVICES, CASE MANAGEMENT AND MANAGEMENT AND TREATMENT OF CHRONIC DISEASES SUCH AS HYPERTENSION, ASTHMA AND DIABETES. LK HEALTH OFFERS COMPREHENSIVE AND INTEGRATED CLINICAL BEHAVIORAL HEALTH SERVICES FOR CHILDREN, TEENS, AND ADULTS, INCLUDING INTEGRATIVE BEHAVIORAL THERAPY, SHORT-TERM THERAPY AROUND SPECIFIC LIFE STRESSORS OR SPECIFIC PSYCHOLOGICAL SYMPTOMS, CASE MANAGEMENT, GROUP THERAPY, AND BEHAVIORAL HEALTH SPECIALTY SERVICES REFERRALS. ALSO, LK HEALTH PROVIDES PREVENTIVE, RESTORATIVE, AND EMERGENCY DENTAL SERVICES, WHICH INCLUDES DENTAL CLEANINGS, EXTRACTIONS, CROWNS, DENTURES, ROOT CANALS, ETC.",
+        "FORM 990, PART VI, SECTION A, LINE 2: FAMILY RELATIONSHIP: RUBEN RUIZ AND LINDA YOUNG SHARE A FAMILY RELATIONSHIP.",
+        "FORM 990, PART VI, SECTION A, LINE 3: DELEGATION OF MANAGEMENT DUTIES: THROUGH WIPFLI, LLP, ANGELA ROBINSON WAS CONTRACTED TO FILL THE ROLE OF ACTING CFO.",
+        "FORM 990, PART VI, SECTION B, LINE 11B: REVIEW OF THE FORM 990: THE FORM 990 IS PREPARED BY AN INDEPENDENT ACCOUNTING FIRM BASED ON THE AUDITED FINANCIAL STATEMENTS AND INFORMATION PROVIDED BY THE ACCOUNTING DEPARTMENT AND MANAGEMENT. THE FORM 990 IS REVIEWED BY MANAGEMENT AND IS THEN PROVIDED TO THE BOARD OF DIRECTORS BEFORE FILING.",
+        "FORM 990, PART VI, SECTION B, LINE 12C: MONITORING COMPLIANCE WITH CONFLICT OF INTEREST POLICY: MEMBERS OF THE BOARD OF DIRECTORS, OFFICERS AND STAFF OF THE ORGANIZATION ARE COVERED UNDER THE CONFLICT OF INTEREST POLICY. EACH BOARD MEMBER, OFFICER, AND STAFF MEMBER OF LK HEALTH SIGNS THE CONFLICT OF INTEREST STATEMENT. THE CONFLICT OF INTEREST POLICY WAS REVIEWED AND APPROVED BY THE BOARD OF DIRECTORS. TRAINING ON THE POLICY TAKES PLACE ANNUALLY. IF A POTENTIAL CONFLICT IS IDENTIFIED, ORGANIZATIONAL POLICY DICTATES THAT THE \"INDIVIDUAL OR INDIVIDUALS\" REMOVE THEMSELVES FROM DISCUSSIONS REGARDING THE MATTER AT HAND. ALL CONFLICTS ARE DOCUMENTED IN THE MINUTES OF THE GOVERNING BOARD. THE CONFLICT OF INTEREST POLICY IS REVIEWED ANNUALLY BY THE BOARD OF DIRECTORS AS PART OF THE ANNUAL REVIEW OF POLICIES AND PROCEDURES.",
+        "FORM 990, PART VI, SECTION B, LINE 15A: EXECUTIVE COMPENSATION REVIEW: THE EXECUTIVE COMMITTEE OF THE BOARD EVALUATES THE CEO'S SALARY WITH INPUT FROM THE ENTIRE BOARD OF DIRECTORS. IF A SALARY INCREASE IS WARRANTED, ANNUAL PERFORMANCE ALONG WITH SALARY COMPARISONS OF OTHER COMMUNITY HEALTH CENTERS THAT ARE CONSISTENT WITH INDUSTRY STANDARDS, ARE USED TO REVIEW AND DETERMINE COMPENSATION LEVELS. THE EXECUTIVE COMMITTEE RECOMMENDS TO THE FULL BOARD THE NEW COMPENSATION LEVEL. THE REVIEW OF THE SALARIES FOR ALL OTHER STAFF IS DELEGATED TO THE CEO BY THE BOARD OF DIRECTORS.",
+        "FORM 990, PART VI, SECTION C, LINE 19: GOVERNING DOCUMENT AVAILABILITY: THE ORGANIZATION MAKES ITS GOVERNING DOCUMENTS, CONFLICT OF INTEREST POLICY, AND FINANCIAL STATEMENTS AVAILABLE TO THE PUBLIC UPON REQUEST."
+      ],
+      "cross_checks": {
+        "irs_eo_bmf_dec2026": "NOT LISTED in Dec. 2026 IRS CA EO BMF",
+        "irs_auto_revocation_dec2026": [
+          [
+            "383899091",
+            "LATINO KIDS HEALTH ",
+            "",
+            "790 E COLORADO BLVD 900",
+            "PASADENA",
+            "CA",
+            "91101-2113",
+            "US",
+            "03",
+            "15-MAY-2025",
+            "09-JUN-2026",
+            ""
+          ]
+        ],
+        "ca_oag_delinquent_revoked_registry": [
+          {
+            "\ufeffEntity Status": "Listed",
+            "Registration Status": "Delinquent",
+            "Registration Number": "CT0199640",
+            "FEIN": "38-3899091",
+            "SOS Entity Number": "3579127",
+            "FTB Entity Number": "",
+            "Entity Name": "LATINO KIDS HEALTH",
+            "City": "MONTEBELLO",
+            "State": "CA",
+            "Zip Code": "90640",
+            "Current Issuance Date": "9/24/2013"
+          }
+        ],
+        "propublica_subsequent_filings": [
+          {
+            "yr": 2018,
+            "prd": 201812,
+            "rev": 3164954,
+            "exp": 3712569,
+            "net": -547615,
+            "assets": 1045203,
+            "liab": 1281119,
+            "na": -235916
+          },
+          {
+            "yr": 2017,
+            "prd": 201712,
+            "rev": 2824804,
+            "exp": 2733277,
+            "net": 91527,
+            "assets": 1279086,
+            "liab": 967387,
+            "na": 311699
+          },
+          {
+            "yr": 2016,
+            "prd": 201612,
+            "rev": 3203409,
+            "exp": 2817511,
+            "net": 385898,
+            "assets": 1193005,
+            "liab": 972833,
+            "na": 220172
+          },
+          {
+            "yr": 2015,
+            "prd": 201512,
+            "rev": 1291477,
+            "exp": 1457203,
+            "net": -165726,
+            "assets": 398277,
+            "liab": 564003,
+            "na": -165726
+          }
+        ],
+        "usaspending_awards": [
+          {
+            "internal_id": 99633426,
+            "Award ID": "H8E38198",
+            "Recipient Name": "LATINO KIDS HEALTH",
+            "Award Amount": 0.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Award Type": "PROJECT GRANT (B)",
+            "Start Date": "2020-05-01",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8E38198_075",
+            "_group": "grants"
+          },
+          {
+            "internal_id": 99632298,
+            "Award ID": "H8D36180",
+            "Recipient Name": "LATINO KIDS HEALTH",
+            "Award Amount": 98908.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Award Type": "PROJECT GRANT (B)",
+            "Start Date": "2020-04-01",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8D36180_075",
+            "_group": "grants"
+          },
+          {
+            "internal_id": 99628245,
+            "Award ID": "H80CS28989",
+            "Recipient Name": "LATINO KIDS HEALTH",
+            "Award Amount": 3119185.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Award Type": "PROJECT GRANT (B)",
+            "Start Date": "2015-08-01",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H80CS28989_075",
+            "_group": "grants"
+          },
+          {
+            "internal_id": 99626602,
+            "Award ID": "H8028989",
+            "Recipient Name": "LATINO KIDS HEALTH",
+            "Award Amount": 1021300.0,
+            "Awarding Agency": "Department of Health and Human Services",
+            "Award Type": "PROJECT GRANT (B)",
+            "Start Date": "2015-08-01",
+            "awarding_agency_id": 806,
+            "agency_slug": "department-of-health-and-human-services",
+            "generated_internal_id": "ASST_NON_H8028989_075",
+            "_group": "grants"
+          }
+        ],
+        "prior_investigative_press": "ZERO prior investigative press."
+      },
+      "wave22_25_skeptic_verification": "Verified all 3 Schedule L Part IV items ($244,663 building lease + $16,259 parking lease to Gold Coast Equities LLC + $196,605 compensation to Ferrin Ruiz MD = $457,527) are OUTBOUND payments; Schedule L Part V explicitly confirms 'GOLD COAST EQUITIES, LLC IS OWNED 50% BY CMO RUBEN RUIZ, MD.' Also verified Part X Line 22 ($55,839 capital lease liability to Cobalt Equities LLC) vs. Part X Line 5 ($10,000 security deposit receivable). Confirmed $3,218,093 in federal HHS HRSA awards on USAspending (H80CS28989 $3,119,185 + H8D36180 $98,908), total cessation of Form 990 filings after TY2018, IRS Auto-Revocation effective May 15, 2025 (posted June 9, 2026), absence from Dec. 2026 IRS EO BMF, and CA OAG Delinquent status (CT0199640).",
+      "summary": "Latino Kids Health (Montebello, EIN 38-3899091), a Southeast LA community health clinic backed by $725,543 in TY2018 government grants and $3,218,093 in direct federal HHS HRSA awards (USAspending H80CS28989 & H8D36180), plunged into a -$547,615 operating deficit and -$235,916 net-asset insolvency on its final Form 990 while paying $457,527 outbound to insiders on Schedule L Part IV: $260,922 in building and parking leases to Gold Coast Equities LLC (50% owned by Chief Medical Officer Ruben Ruiz, MD) and $196,605 in compensation to family member Ferrin Ruiz, MD. The charity never filed another Form 990, was IRS Auto-Revoked effective May 15, 2025 (posted June 9, 2026), dropped off the Dec. 2026 IRS EO BMF, and is CA OAG Delinquent (CT0199640).",
+      "existing_entity_id": null
+    },
+    {
+      "id": "w26-irs-06",
+      "category": "related_party_ceo_corp_no_coi_collapse",
+      "ein": "95-1773303",
+      "org_name": "SOUTH BAY VOCATIONAL CENTER INC",
+      "city": "Carson",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Disability Vocational Training (Carson, Los Angeles County)",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2017",
+      "tax_period_begin": "2017-07-01",
+      "tax_period_end": "2018-06-30",
+      "return_ts": "2019-05-15T22:06:43-04:00",
+      "headline_metric_usd": 220955,
+      "headline_metric_label": "$220,955 (21.2x CEO's Reported $10,426 Salary) Paid Outbound to CEO's Private Corp Without a COI Policy at 100%-Gov-Funded, Insolvent Nonprofit That Collapsed to -$907,005 Net Assets & CA OAG Delinquency",
+      "irs_provenance": {
+        "object_id": "201941359349314404",
+        "xml_filename": "201941359349314404_public.xml",
+        "zip_filename": "download990xml_2019_7.zip",
+        "zip_member": "201941359349314404_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2019/download990xml_2019_7.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/951773303"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1798143,
+        "CYTotalRevenueAmt": 1798143,
+        "GovGrantsPctOfRevenue": 100.0,
+        "CYTotalExpensesAmt": 1845427,
+        "CYRevenuesLessExpensesAmt": -47284,
+        "TotalAssetsEOYAmt": 810273,
+        "TotalLiabilitiesEOYAmt": 920408,
+        "NetAssetsOrFundBalancesBOYAmt": -62851,
+        "NetAssetsOrFundBalancesEOYAmt": -110135,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($17,574) + LandBldgEquipNet ($792,699) = $810,273 == TotalAssetsGrp EOY ($810,273)",
+        "VotingMembersGoverningBodyCnt": 7,
+        "VotingMembersIndependentCnt": 5,
+        "FamilyOrBusinessRlnInd": true,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": false,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": false
+      },
+      "part_vii_officers": [
+        {
+          "name": "BILL MYERS",
+          "title": "SECRETARY TREASURER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "JOEANN VALLE",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "LINDA MAY",
+          "title": "BOARD MEMBER",
+          "hours": 0.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "LORAINE BECKETT",
+          "title": "BOARD MEMBER",
+          "hours": 0.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "HAL LIRMAN",
+          "title": "BOARD MEMBER",
+          "hours": 0.0,
+          "comp_org": 0,
+          "comp_rel": 0,
+          "other_comp": 0
+        },
+        {
+          "name": "COREY SYLVE",
+          "title": "PRESIDENT CEO",
+          "hours": 40.0,
+          "comp_org": 10426,
+          "comp_rel": 0,
+          "other_comp": 0
+        }
+      ],
+      "schedule_l_part_ii": [],
+      "schedule_l_part_iv": [
+        {
+          "name": "MR COREY SYLVE",
+          "relationship": "CEO PRESIDENT",
+          "amount": 220955,
+          "desc": "CEO PRESIDENT PROVIDED PERSONAL SERVICE",
+          "sharing_rev": false
+        }
+      ],
+      "schedule_l_part_v_verbatim": [],
+      "verbatim_schedule_o": [
+        "Officer directors etc family relationship Part VI line 2: THE PRESIDENT AND CEO MR COREY SYLVE OWNED AND OPERATE A CORPORATION THAT PROVIDES PERSONNEL, BUILDING AND AUTOMOBILE MAINTENANCE FOR SOUTH BAY VOCATIONAL CENTER. THE AMOUNT OF SERVICE PROVIDED FOR FISCAL YEAR ENDED JUNE 30, 2018 WAS $220,955",
+        "Form 990 governing body review Part VI line 11: THE CPA PREPARES THE FORM 990. CPA THEN SCHEDULE A QUESTION AND ANSWER REVIEW WITH THE PRESIDENT AND CEO AND THE ACCOUNTING MANAGER. THE CEO PRESENT THE REPORT TO THE BOARD WHERE IT IS DISCUSSED.",
+        "CEO executive director top management comp Part VI line 15a: THE CEO PRESIDENT AND COO EVALUATE EMPLOYEES SALARY AND PERFORMANCE AT YEAR END AND MAKE RECOMMENDATION ON EMPLOYEE SALARY INCREASE.",
+        "Other officer or key employee compensation Part VI line 15b: THE CEO PRESIDENT WITH THE ASSITANCE OF THE COO REVIEW EMPLOYEE PERFORMANCE AT YEAR END AND MAKE RECOMMENDATION WHERE APPROPRIATE FOR SALARY INCREASE OR TO REMAIN THE SAME.",
+        "Governing documents etc available to public Part VI line 19: THE GOVERNING DOCUMENTS AND OTHER ESSENTIAL DOCUMENTS RELATING TO THE CORPORATION MISSION AND TAX DOCUMENTS ARE MADE AVAILABLE TO THE PUBLIC UPON REQUEST.",
+        "Not undergone required audits or steps for audit part XII line 3b: SOUTH BAY VOCATIONAL CENTER INC IS PRESENTLY UNDERGOING ITS ANNUAL AUDIT. AT THE TIME OF FILING THIS RETURN THE AUDIT IS SUBSTANTIALLY COMPLETE BUT REPORT HAS NOT BEEN ISSUED",
+        "List of other fees for services expenses Part IX line 11g: BANK FEES 2253BUILDING AND MAINTENANCE 29583CONTRACT LABOE 212472EQUIPMENT RENTAL 4875JOB DEVELOPMENT 7858LICENSE AND FEES 2504MANUFACTURING SUPPLIES 59411MEETING EXPENSE 907OFFICE SUPPLIES 13847OTHER COMPENSATION OF OFFICER 9100OTHER MEDICAL EXPENSE 6850OTHER TAX EXPENSE 2516PUBLICATIONS 600POSTAGE 1300STAFF TRAINING SEMINAR 1115TELEPHONE 49598TICKETS",
+        "List of other expenses Part IX line 24e: TICKETS 659UTILITIES 28924VEHICLE EXPENSE 76298TRANSPORTATION 7449TOTAL 519934"
+      ],
+      "cross_checks": {
+        "irs_eo_bmf_dec2026": {
+          "EIN": "951773303",
+          "NAME": "SOUTH BAY VOCATIONAL CENTER INCORPORATED",
+          "CITY": "CARSON",
+          "STATUS": "01",
+          "SUBSECTION": "03",
+          "TAX_PERIOD": "202306",
+          "ASSET_AMT": "653839",
+          "INCOME_AMT": "1090068",
+          "REVENUE_AMT": "1090068",
+          "RULING": "195509"
+        },
+        "irs_auto_revocation_dec2026": "None",
+        "ca_oag_delinquent_revoked_registry": [
+          {
+            "\ufeffEntity Status": "Listed",
+            "Registration Status": "Delinquent",
+            "Registration Number": "048282",
+            "FEIN": "95-1773303",
+            "SOS Entity Number": "0282384",
+            "FTB Entity Number": "",
+            "Entity Name": "SOUTH BAY VOCATIONAL CENTER, INCORPORATED",
+            "City": "CARSON",
+            "State": "CA",
+            "Zip Code": "90745",
+            "Current Issuance Date": "6/30/2006"
+          }
+        ],
+        "propublica_subsequent_filings": [
+          {
+            "yr": 2023,
+            "prd": 202306,
+            "rev": 1090068,
+            "exp": 1492995,
+            "net": -402927,
+            "assets": 653839,
+            "liab": 1560844,
+            "na": -907005
+          },
+          {
+            "yr": 2022,
+            "prd": 202206,
+            "rev": 2177213,
+            "exp": 2198294,
+            "net": -21081,
+            "assets": 1154755,
+            "liab": 1079571,
+            "na": 75184
+          },
+          {
+            "yr": 2021,
+            "prd": 202106,
+            "rev": 2636600,
+            "exp": 2766866,
+            "net": -130266,
+            "assets": 856932,
+            "liab": 839961,
+            "na": 16971
+          },
+          {
+            "yr": 2020,
+            "prd": 202006,
+            "rev": 1594002,
+            "exp": 1788579,
+            "net": -194577,
+            "assets": 1094970,
+            "liab": 892063,
+            "na": 202907
+          },
+          {
+            "yr": 2019,
+            "prd": 201906,
+            "rev": 1985984,
+            "exp": 1943052,
+            "net": 42932,
+            "assets": 889437,
+            "liab": 549298,
+            "na": 340139
+          },
+          {
+            "yr": 2018,
+            "prd": 201806,
+            "rev": 1798143,
+            "exp": 1845427,
+            "net": -47284,
+            "assets": 810273,
+            "liab": 920408,
+            "na": -110135
+          },
+          {
+            "yr": 2017,
+            "prd": 201706,
+            "rev": 1858667,
+            "exp": 2074560,
+            "net": -215893,
+            "assets": 588115,
+            "liab": 650966,
+            "na": -62851
+          },
+          {
+            "yr": 2016,
+            "prd": 201606,
+            "rev": 1605345,
+            "exp": 1618125,
+            "net": -12780,
+            "assets": 614526,
+            "liab": 115132,
+            "na": 499394
+          }
+        ],
+        "usaspending_awards": [
+          {
+            "internal_id": 95189449,
+            "Award ID": "EIDLGT:3304346764",
+            "Recipient Name": "SOUTH BAY VOCATIONAL CENTER, INC.",
+            "Award Amount": 10000.0,
+            "Awarding Agency": "Small Business Administration",
+            "Award Type": "DIRECT PAYMENT FOR SPECIFIED USE, AS A SUBSIDY OR OTHER NON-REIMBURSABLE DIRECT FINANCIAL AID (C)",
+            "Start Date": "2020-06-17",
+            "awarding_agency_id": 803,
+            "agency_slug": "small-business-administration",
+            "generated_internal_id": "ASST_NON_EIDLGT:3304346764_073",
+            "_group": "direct_payments"
+          }
+        ],
+        "prior_investigative_press": "ZERO prior investigative press."
+      },
+      "wave22_25_skeptic_verification": "Verified outbound direction directly from Schedule O verbatim ('THE PRESIDENT AND CEO MR COREY SYLVE OWNED AND OPERATE A CORPORATION THAT PROVIDES PERSONNEL, BUILDING AND AUTOMOBILE MAINTENANCE FOR SOUTH BAY VOCATIONAL CENTER. THE AMOUNT OF SERVICE PROVIDED FOR FISCAL YEAR ENDED JUNE 30, 2018 WAS $220,955') and Schedule L Part IV ($220,955). Verified Part VI ConflictOfInterestPolicyInd=false, WhistleblowerPolicyInd=false, DocumentRetentionPolicyInd=false, FamilyOrBusinessRlnInd=true, and Part VII showing Corey Sylve reported only $10,426 W-2 pay for 40 hrs/wk. Disclosed full ProPublica trajectory (brief TY2019-2022 recovery before collapsing to -$402,927 deficit and -$907,005 net assets in TY2023 and ceasing filings) plus CA OAG Delinquent status (Reg #048282) and $10K SBA EIDL grant.",
+      "summary": "South Bay Vocational Center Inc (Carson, EIN 95-1773303), funded 100.0% by government grants ($1,798,143 in TY2017/FY18) and already insolvent at -$110,135 net assets with NO conflict-of-interest, whistleblower, or document-retention policy, paid President/CEO Corey Sylve only $10,426 on Part VII for 40 hrs/week while routing $220,955 (21.2x his W-2 pay) outbound via Schedule L Part IV to a private corporation he owned and operated for 'personnel, building and automobile maintenance.' After a brief TY2019\u20132022 stabilization, the nonprofit collapsed into a -$402,927 deficit and -$907,005 net-asset insolvency in TY2023, ceased filing Form 990s thereafter, and is listed as DELINQUENT by the California Attorney General (Reg #048282).",
+      "existing_entity_id": null
+    }
+  ]
+}

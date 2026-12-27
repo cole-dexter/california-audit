@@ -1,0 +1,341 @@
+{
+  "metadata": {
+    "wave": 26,
+    "auditor": "breakthrough-skeptic-26",
+    "generated_utc": "2026-12-27T07:43:00Z",
+    "audit_dataset_baseline": {
+      "path": "/home/antigravity/cole-dexter/california-audit/src/data/audit-dataset.json",
+      "cases": 402,
+      "entities": 486
+    },
+    "zero_overlap_audit": {
+      "dataset_case_overlaps": 0,
+      "dataset_ein_overlaps": 0,
+      "dataset_npi_overlaps": 0,
+      "dataset_uei_overlaps": 0,
+      "dataset_nested_entity_overlaps": 0,
+      "cross_wave26_file_overlaps": 0,
+      "existing_entity_directory_matches_for_reuse": 0,
+      "note": "All 24 candidates are 100% net-new against audit-dataset.json (402 cases, 486 entities) and across all 4 Wave 26 candidate files. Geographic substring 'coachella valley' appeared only in Palm Springs/HCD housing bond cases, not Coachella Valley USD."
+    },
+    "summary_counts": {
+      "total_evaluated": 24,
+      "CONFIRMED_UNREPORTED_BREAKTHROUGH": 7,
+      "CONFIRMED_WITH_CAVEAT": 17,
+      "REJECT": 0
+    },
+    "critical_integration_corrections": [
+      "w26-ca-06 (Inland Empire Conservation Corps, EIN 33-0619582): CRITICAL Wave 24 Rule \u2014 Live Dec. 2026 IRS EO BMF shows FILING_REQ_CD=02 (Form 990-N) and TAX_PERIOD=202312 (pre-dating the April 3, 2025 $88,425 CDFA payment). Because IRS Form 990-N eligibility uses a 3-year rolling average ('normally <= $50,000'), a single $88,425 payment in TY2025 does NOT prove unlawful 990-N filing. Strip the 990-N threshold violation claim from title/summary/statutory_eligibility_nuance and anchor strictly on CA OAG Revoked status (#088191, live Dec. 2026 snapshot) overlapping $88,425 CDFA General Fund cash ($98,938 award).",
+      "w26-cms-01 (Steven J. Waltrip, MD, NPI 1467423046): Fix prose conflict \u2014 live NPPES v2.1 primary taxonomy is '2081S0010X - Physical Medicine & Rehabilitation, Sports Medicine' (while CMS Part B specialty is 'Orthopedic Surgery'); remove incorrect phrase 'primary taxonomy Orthopedic Surgery' in verified_practice_affiliation_context.",
+      "w26-cms-04 (Allen Massihi, DPM, NPI 1780606764): Fix enumeration date typo in verified_practice_affiliation_context \u2014 live NPPES v2.1 confirms 2006-07-25 (not 2005-09-29)."
+    ]
+  },
+  "verdicts": [
+    {
+      "id": "w26-cms-01",
+      "source_file": "research/wave26_cms_allergy_sleep_hits.json",
+      "entity_name": "Steven J. Waltrip, MD",
+      "identifier": "NPI 1467423046",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Live CMS Part B CY2024 ($846,911.88; 373 benes; 95165 = $170,797.22 / 12,800 doses / 43 benes = 297.7 doses/bene) & CY2023 ($577,059.61) verified exact. Live NPPES v2.1 confirms Active Individual, SoleProp=YES, enumerated 2006-01-31, primary taxonomy 2081S0010X (PM&R, Sports Medicine). CMS Revalidation confirms single solo entity Steven J Waltrip Md Inc (1 reassignment). OIG LEIE=0, HHS DAB=0, DOJ/FCA=0, prior press=0.",
+      "mandatory_caveats": [
+        "Fix prose conflict: NPPES v2.1 primary taxonomy is 2081S0010X (PM&R, Sports Medicine) while CMS Part B specialty is Orthopedic Surgery; correct verified_practice_affiliation_context.",
+        "Disclose practice model: drstevenwaltrip.com explicitly markets an integrative/regenerative non-surgical orthopedic clinic offering 'Allergy testing, immunotherapy, GLP-1 for weight loss and other peptides' alongside joint injections.",
+        "Strictly uncharged statistical billing anomaly; no accusation of fraud or wrongdoing."
+      ]
+    },
+    {
+      "id": "w26-cms-02",
+      "source_file": "research/wave26_cms_allergy_sleep_hits.json",
+      "entity_name": "VN Sleep Center Inc",
+      "identifier": "NPI 1396524948",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Live CMS Part B CY2024 ($697,934.10; 640 benes; 95810 = $362,351.96 / 637 studies; 95811 = $335,582.14 / 564 studies) & CY2023 ($26,236.02; 27 benes) verified exact. Live NPPES v2.1 confirms Active Organization IDTF enumerated 2023-09-25, Authorized Official ROBERT ZOHRABYAN. OIG LEIE=0, HHS DAB=0, DOJ/FCA=0, prior press=0.",
+      "mandatory_caveats": [
+        "Partial-year baseline: +2,560.2% YoY surge compares a ~3-month partial first year (enumerated Sept. 25, 2023) against its first full calendar year (CY2024); anchor anomaly on reaching #2 statewide in CA for both 95810 & 95811 (1,201 attended overnight studies) in year one.",
+        "Strictly uncharged statistical billing anomaly; no accusation of fraud or wrongdoing."
+      ]
+    },
+    {
+      "id": "w26-cms-03",
+      "source_file": "research/wave26_cms_allergy_sleep_hits.json",
+      "entity_name": "Steven R. Sabo, MD",
+      "identifier": "NPI 1639162910",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Live CMS Part B CY2024 ($951,111.08; 181 benes; G0277 = $493,580.62 / 3,076 units / 23 benes = 133.74 units/bene; Q4197 = $98,345.84; 99183 = $63,186.63) & CY2023 ($571,272.10) verified exact. Live NPPES v2.1 confirms Family Medicine (207Q00000X), SoleProp=NO, enumerated 2005-08-23; CMS Revalidation confirms Spearman Md Inc (3 reassignments). Public listings confirm Central Coast Wound Care + Hyperbarics. OIG LEIE=0, HHS DAB=0, DOJ/FCA=0, prior press=0.",
+      "mandatory_caveats": [
+        "Disclose dedicated clinic context: Dr. Sabo practices at Central Coast Wound Care + Hyperbarics (Spearman Md Inc), explaining specialized HBOT (G0277) and wound-care skin substitute (Q4197) billing under a Family Practice taxonomy.",
+        "Strictly uncharged statistical billing anomaly; no accusation of fraud or wrongdoing."
+      ]
+    },
+    {
+      "id": "w26-cms-04",
+      "source_file": "research/wave26_cms_allergy_sleep_hits.json",
+      "entity_name": "Allen Massihi, DPM",
+      "identifier": "NPI 1780606764",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Live CMS Part D CY2024 ($2,565,928.27; 3,408 claims; 622 benes; Oxiconazole $644,154.72, Tavaborole $446,580.88, Diflorasone $335,575.96, Diclofenac Potassium $284,609.33, Lofena $215,688.41) & CY2023 ($2,829,108.54) verified exact. Live NPPES v2.1 confirms Active Individual Podiatrist (213ES0103X), SoleProp=NO, enumerated 2006-07-25; CMS Revalidation confirms Allen Massihi Podiatric Inc (1 reassignment). OIG LEIE=0, HHS DAB=0, DOJ/FCA=0, prior press=0.",
+      "mandatory_caveats": [
+        "Fix enumeration date typo in verified_practice_affiliation_context: live NPPES confirms 2006-07-25 (not 2005-09-29).",
+        "Strictly uncharged statistical prescribing anomaly (high-cost specialty-generic topicals/NSAIDs); no fraud or kickback alleged."
+      ]
+    },
+    {
+      "id": "w26-cms-05",
+      "source_file": "research/wave26_cms_allergy_sleep_hits.json",
+      "entity_name": "Harout Khanjian, OD & Violeta Paronian, OD (California Eye Center Optometry)",
+      "identifier": "NPIs 1467878249 & 1134777378",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Live CMS Part D CY2024 verified exact: Khanjian $3,685,074.62 (7,796 claims, 1,241 benes; CY2023 $2,794,656.15) + Paronian $2,508,768.14 (5,945 claims, 1,029 benes; CY2023 $692,113.50) = $6,193,842.76 combined. Identical top branded dry-eye cluster (Xiidra, Miebo, Restasis, Eysuvis) verified. Live CA Board of Optometry disciplinary page confirms Nov. 12, 2026 $1,300 administrative citation to Harout Khanjian (OPT 14869) for 2022-2024 CE renewal deficiency. OIG LEIE=0, HHS DAB=0, DOJ/FCA=0, prior press=0.",
+      "mandatory_caveats": [
+        "Explicitly separate unrelated CE citation: the Nov. 12, 2026 $1,300 CA Board of Optometry citation to Khanjian is solely for 2022-2024 continuing education renewal noncompliance and is unrelated to Medicare Part D prescribing.",
+        "Disclose high-volume multi-office practice context (Van Nuys / North Hollywood / Glendale) and strictly uncharged statistical prescribing anomaly framing."
+      ]
+    },
+    {
+      "id": "w26-cms-06",
+      "source_file": "research/wave26_cms_allergy_sleep_hits.json",
+      "entity_name": "Forrest Murphy, MD",
+      "identifier": "NPI 1265444541",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Live CMS Part D CY2024 ($3,600,286.50; 4,499 claims; 1,142 benes; Acthar $2,796,644.13 across 32 claims, Tot_Benes blank = <11 suppressed) & CY2023 ($163,153.35) verified exact (+2,106.7% YoY). Live NPPES v2.1 confirms Active Individual Ophthalmologist (207W00000X), SoleProp=NO, enumerated 2006-08-13; CMS Revalidation confirms Retina Institute Of California Medical Group (80 reassignments; dba Acuity Eye Group). OIG LEIE=0, HHS DAB=0, DOJ/FCA=0, prior press=0.",
+      "mandatory_caveats": [
+        "Disclose FDA-approved ophthalmic indication: Acthar Gel (repository corticotropin injection) IS FDA-approved for severe acute and chronic allergic and inflammatory processes involving the eye (e.g., uveitis, keratitis, iritis, optic neuritis), and Dr. Murphy practices within an 80-provider retinal/ophthalmology group (Retina Institute of California Medical Group / Acuity Eye Group).",
+        "Clarify <11 suppression math: CMS privacy-suppressed <11 beneficiaries means 1 to 10 patients, implying a floor of at least $279,664+ per beneficiary (assuming 10 beneficiaries).",
+        "Strictly uncharged statistical prescribing anomaly; no off-label misuse or fraud alleged."
+      ]
+    },
+    {
+      "id": "w26-irs-01",
+      "source_file": "research/wave26_irs_xml_hits.json",
+      "entity_name": "TOGETHER UNITED RE-COMMITTED FOREVER (TURF)",
+      "identifier": "EIN 94-3269525",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Raw 2019 XML (201903249349300100_public.xml) verified: Gov=$522,800 (87.36% of $598,431), MaterialDiversionOrMisuseInd=true with verbatim Schedule O payroll-tax embezzlement by ex-program/office manager, PartX_Line5=$0, PartX_Line22=$80,668. Live Dec. 2026 IRS EO BMF: ABSENT. CA OAG CSV: Revoked (#108861). ProPublica confirms collapse to -$403,437 NA in TY2020 and filing cessation. Zero investigative press on embezzlement/collapse (only passing name-only mention in Apr. 15, 2025 The Voice of San Francisco op-ed).",
+      "mandatory_caveats": [
+        "Do NOT frame $80,668 as an officer receivable: raw XML reports $80,668 on Part X Line 22 (LoansFromOfficersDirectorsGrp, liability) and $0 on Part X Line 5, despite Schedule L Part II checking loan_from_org=true for ED Kim Mitchell. Anchor strictly on sworn Part VI Line 5 payroll-tax embezzlement, 87.4% gov-grant reliance, and -$403,437 collapse / CA OAG Revoked status.",
+        "Disclose that an Apr. 15, 2025 The Voice of San Francisco op-ed included TURF in a name-only list of SF nonprofits, with zero reporting on the TY2018 embezzlement or insolvency."
+      ]
+    },
+    {
+      "id": "w26-irs-02",
+      "source_file": "research/wave26_irs_xml_hits.json",
+      "entity_name": "THE PI SHOP",
+      "identifier": "EIN 82-2021256",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "existing_entity_id": null,
+      "verification_evidence": "Raw 2019 XML (201933189349314503_public.xml) verified: Gov=$230,000 (98.81% of $232,770), deficit -$207,688, Board=0/0, Schedule L Part IV $249,335 (107.1% of revenue) paid OUTBOUND across 6 contracts to CEO Mark A. Jackson's 50%-owned Blue Dolphin Design and Engineering Inc, while Schedule O claimed 'VERBAL POLES. THERE HAVE BEEN NO CONFLICT OF INTEREST NOTED.' Live Dec. 2026 EO BMF: active (TAX_PERIOD=202512, REV=$31,250, FILING_REQ_CD=02). CA OAG CSV: Delinquent (CT0280073). Zero prior investigative press.",
+      "mandatory_caveats": [
+        "Disclose live Dec. 2026 active IRS BMF status (revenue shrunk 86.9% to $31,250 by TY2025) and frame CA OAG Delinquent (CT0280073) as live Dec. 2026 snapshot."
+      ]
+    },
+    {
+      "id": "w26-irs-03",
+      "source_file": "research/wave26_irs_xml_hits.json",
+      "entity_name": "REESE ALAN WILSON CENTER INC",
+      "identifier": "EIN 68-0447241",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Raw 2019 XML (201941629349301114_public.xml) verified: Gov=$474,350 (100.0% of $474,366), PartX_Line5=$45,132 BOY -> $41,658 EOY (separate from PartX_Line22=$11,850), Board=0/4, Schedule L Part II unwritten loan to President Margie Wyche ($27,828 orig, $0 bal, WrittenAgreementInd=false). Live Dec. 2026 EO BMF: active (TAX_PERIOD=202512, REV=$637,540, ASSET=$277,881). CA OAG CSV: Revoked (#115394). Philanthropy.org FY2025 confirms ongoing governance weakness (0/2 independent board, unaudited FS, 44% program spending) alongside operational surpluses. Zero prior press.",
+      "mandatory_caveats": [
+        "Disclose subsequent operational solvency: FY2021-FY2025 Form 990s show operational surpluses (5 of 6 recent years; FY2025 rev $637,540; $0 officer pay reported in FY2024-FY2025), while governance weakness persisted (0/2 independent board, unaudited FS, 44% program ratio) alongside live Dec. 2026 CA OAG Revoked status (#115394).",
+        "Frame CA OAG Revoked status as live Dec. 2026 snapshot without citing Current Issuance Date as revocation start date."
+      ]
+    },
+    {
+      "id": "w26-irs-04",
+      "source_file": "research/wave26_irs_xml_hits.json",
+      "entity_name": "SPIRITUAL EMOTIONAL INTENSIVE CARE INC",
+      "identifier": "EIN 95-4525115",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Raw 2019 XML (201912849349301726_public.xml) verified: Gov=$249,565 (65.91% of $378,617), PartX_Line5=$0 -> $31,446 (1.58x cash of $19,850), PartX_Line22=$0, Schedule L omitted, Board=0/1 (Beverly Jenkins), NA_EOY=-$2,108,627. Live Dec. 2026 EO BMF: active (TAX_PERIOD=202606, REV=$577,221, ASSET=$2,329,835). Not on CA OAG Delinquent/Revoked CSV. Zero prior press.",
+      "mandatory_caveats": [
+        "Disclose HUD Section 8 non-cash depreciation context: HUD low-income senior housing nonprofits (New Hope Senior Villas) commonly report negative net assets due to non-cash building depreciation against HUD capital advances/mortgages ($2.76M net LBE vs. $5.14M liabilities); anchor governance anomaly on 0/1 non-independent board, Part X Line 5 $31,446 officer receivable with omitted Schedule L, and 'No documents available to the public'."
+      ]
+    },
+    {
+      "id": "w26-irs-05",
+      "source_file": "research/wave26_irs_xml_hits.json",
+      "entity_name": "LATINO KIDS HEALTH",
+      "identifier": "EIN 38-3899091",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "existing_entity_id": null,
+      "verification_evidence": "Raw 2019 XML (201943049349301864_public.xml) verified: Gov=$725,543 (22.92% of $3,164,954), deficit -$547,615, NA_EOY=-$235,916, Schedule L Part IV $457,527 OUTBOUND ($260,922 leases to CMO Ruben Ruiz's 50%-owned Gold Coast Equities LLC + $196,605 comp to family member Ferrin Ruiz, MD). Live Dec. 2026 EO BMF: ABSENT. Live IRS Auto-Revocation confirmed (15-MAY-2025, posted 09-JUN-2026, unreinstated). CA OAG CSV: Delinquent (CT0199640). Zero prior press.",
+      "mandatory_caveats": [
+        "Keep USAspending $3.22M multi-year HHS HRSA awards strictly non-additive with TY2018 Schedule L Part IV $457,527 insider payments."
+      ]
+    },
+    {
+      "id": "w26-irs-06",
+      "source_file": "research/wave26_irs_xml_hits.json",
+      "entity_name": "SOUTH BAY VOCATIONAL CENTER INC",
+      "identifier": "EIN 95-1773303",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "existing_entity_id": null,
+      "verification_evidence": "Raw 2019 XML (201941359349314404_public.xml) verified: Gov=$1,798,143 (100.0% of revenue), NA_EOY=-$110,135, COI=false, Schedule L Part IV $220,955 OUTBOUND to CEO Corey Sylve's private maintenance/personnel corp (21.2x his $10,426 reported salary). Live Dec. 2026 EO BMF confirms last return TAX_PERIOD=202306 (REV=$1,090,068; ProPublica NA=-$907,005). CA OAG CSV: Delinquent (#048282). Zero prior press.",
+      "mandatory_caveats": [
+        "Frame CA OAG Delinquent status (#048282) as live Dec. 2026 snapshot without citing Current Issuance Date as delinquency start date."
+      ]
+    },
+    {
+      "id": "w26-ca-01",
+      "source_file": "research/wave26_ca_fiscal_local_hits.json",
+      "entity_name": "Electric & Gas Industries Association (EGIA)",
+      "identifier": "EIN 94-1625217",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Live IRS Auto-Revocation confirmed (15-MAY-2026, posted 11-AUG-2026, Code 06, reinstatement blank). Live Dec. 2026 IRS EO BMF: ABSENT, 0 alternate CA EINs for the 501(c)(6) association. CAEATFA Apr. 19, 2022 minutes confirm up-to-$2.8M CHEEF Universal Contractor Manager contract. Zero prior press.",
+      "mandatory_caveats": [
+        "CAEATFA consulting contracts do NOT statutorily require 501(c)(6) status; post-revocation payments are not per se unlawful.",
+        "All $62,839.43 in post-revocation cash (June 4 - July 16, 2026) occurred in the pre-posting gap BEFORE Aug. 11, 2026 IRS publication ($0.00 paid post-posting through Sept. 30, 2026).",
+        "Distinguish sister charity: separate 501(c)(3) EGIA Foundation (EIN 81-4541439, $113K rev) remains active on IRS EO BMF and is distinct from the revoked 501(c)(6) contractor (94-1625217)."
+      ]
+    },
+    {
+      "id": "w26-ca-02",
+      "source_file": "research/wave26_ca_fiscal_local_hits.json",
+      "entity_name": "Match2Hire",
+      "identifier": "EIN 82-2740858",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Live IRS Auto-Revocation confirmed (15-MAY-2020, posted 11-AUG-2020, Code 03, reinstatement blank). Live Dec. 2026 IRS EO BMF: ABSENT, 0 alternate CA EINs. Still self-describes as 'a registered nonprofit' on solanoimpactcare.org. Zero prior press.",
+      "mandatory_caveats": [
+        "Open FI$Cal shows $0.00 cash disbursed through Sept. 30, 2026; frame $96,500 strictly as an active ministerially approved milestone reimbursement grant award (May 2025 - May 2027), not yet cash paid.",
+        "CPUC Decision D.22-05-029 requires nonprofit tax documents plus good standing with IRS, CA SOS, 'or' CA DOJ; active CA SOS corporate status may explain how ministerial review missed the 2020 IRS revocation."
+      ]
+    },
+    {
+      "id": "w26-ca-03",
+      "source_file": "research/wave26_ca_fiscal_local_hits.json",
+      "entity_name": "Challenged Family Resource Center",
+      "identifier": "EIN 77-0321793",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Confirmed Revoked on CA OAG Delinquent/Revoked CSV (#084568). Live Dec. 2026 IRS EO BMF: active 501(c)(3) (TAX_PERIOD=202506, REV=$1,037,559, ASSET=$1,884,798). Zero prior press.",
+      "mandatory_caveats": [
+        "CA OAG 'Revoked' status reflects live Dec. 2026 registry snapshot; exact revocation start date is not published in the bulk CSV (do not assume FY24-FY26 payments post-dated revocation).",
+        "Maintains active federal IRS 501(c)(3) status and current Form 990 filings through FY2025."
+      ]
+    },
+    {
+      "id": "w26-ca-04",
+      "source_file": "research/wave26_ca_fiscal_local_hits.json",
+      "entity_name": "Police Executive Research Forum (PERF)",
+      "identifier": "EIN 52-1101422",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Confirmed Revoked on CA OAG Delinquent/Revoked CSV (#106466). Live Dec. 2026 IRS EO BMF (eo_dc.csv): active 501(c)(3) in Washington, DC (TAX_PERIOD=202512, REV=$11,280,880, ASSET=$22,497,108). Zero prior press.",
+      "mandatory_caveats": [
+        "LAPD, SFPD/SF Controller, and CalOES payments are fee-for-service membership dues, subscriptions, and consulting procurements\u2014not charitable grants\u2014and do not statutorily require CA OAG charitable registration.",
+        "CA OAG 'Revoked' status reflects live Dec. 2026 snapshot; PERF remains an active federal 501(c)(3) in good standing with the IRS."
+      ]
+    },
+    {
+      "id": "w26-ca-05",
+      "source_file": "research/wave26_ca_fiscal_local_hits.json",
+      "entity_name": "workABLE Career Trends",
+      "identifier": "EIN 84-4925824",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Confirmed Delinquent on CA OAG Delinquent/Revoked CSV (CT0272457). Live Dec. 2026 IRS EO BMF: active 501(c)(3) (TAX_PERIOD=202512, REV=$302,975, ASSET=$54,115). Zero prior press.",
+      "mandatory_caveats": [
+        "DOR Supported Employment / CRP reimbursements (9 CCR \u00a7 7330) are fee-for-service client-service payments open to both nonprofit and for-profit providers.",
+        "CA OAG 'Delinquent' status reflects live Dec. 2026 snapshot (delinquency start date not in bulk CSV); active federal IRS 501(c)(3)."
+      ]
+    },
+    {
+      "id": "w26-ca-06",
+      "source_file": "research/wave26_ca_fiscal_local_hits.json",
+      "entity_name": "Inland Empire Conservation Corps, Incorporated",
+      "identifier": "EIN 33-0619582",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Confirmed Revoked on CA OAG Delinquent/Revoked CSV (#088191). Live Dec. 2026 IRS EO BMF confirms active 501(c)(3) with FILING_REQ_CD=02 (Form 990-N) and TAX_PERIOD=202312 (ASSET=0, REV=0), previously auto-revoked and reinstated 15-MAY-2013. Zero prior press.",
+      "mandatory_caveats": [
+        "CRITICAL Wave 24 Rule \u2014 DO NOT IMPLY UNLAWFUL FORM 990-N FILING: Under IRS rules, Form 990-N eligibility is based on a 3-year rolling average ('normally <= $50,000'), so a single $88,425 payment on April 3, 2025 (TY2025) does NOT violate 990-N rules if TY2023-TY2024 receipts were small, and live Dec. 2026 EO BMF (TAX_PERIOD=202312) predates TY2025. Strip the 990-N violation claim and frame strictly around CA OAG Revoked status (#088191, live Dec. 2026 snapshot) overlapping $88,425 CDFA General Fund grant cash ($98,938 award).",
+        "Do NOT cite 12/31/1990 Current Issuance Date as revocation start date; exact revocation date is not in the bulk CSV."
+      ]
+    },
+    {
+      "id": "w26-fac-coachella-valley-usd-fy25-20-8m-restatement-qualified-cacfp-3-fed-findings",
+      "source_file": "research/wave26_fac_hits.json",
+      "entity_name": "Coachella Valley Unified School District",
+      "identifier": "2025-06-GSAFAC-0000408139 (EIN 33-0765218)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Live FAC PDF HTTP 200 (1.11 MB). Live FAC general.csv confirms FY2025 accepted 2026-03-31, $63,949,403 federal expended, Unmodified GAAP, mw=Yes, low_risk=No, 0 FY2026 audit yet. Desert Sun & news search confirms ZERO coverage of the March 2026 FY2025 Single Audit's $20.82M capital asset restatement or Qualified USDA CACFP opinion (prior coverage limited to March 2025 FCMAT report and Feb. 20, 2026 AD36 op-ed on general budget deficit).",
+      "mandatory_caveats": [
+        "Disclose prior fiscal-distress context: CVUSD's general budget deficit and March 2025 FCMAT report received prior public/legislative commentary (e.g., Feb. 2026 AD36 op-ed), whereas the March 2026 FY2025 Single Audit's $20.82M capital asset restatement and Qualified USDA CACFP opinion have zero press coverage.",
+        "Clarify opinion & QC scope: Unmodified GAAP opinion; federal known questioned costs were 'None reported' ($2,438,862 is CACFP expenditure subtotal under Qualified Opinion; $22,108,788 is total financial misstatement corrected via audit restatement/adjustments; Head Start $8,545 was an isolated unallowable payroll journal entry)."
+      ]
+    },
+    {
+      "id": "w26-fac-santa-clara-university-fy25-qualified-rd-3-mws-missing-equipment-100pct-effort-fail",
+      "source_file": "research/wave26_fac_hits.json",
+      "entity_name": "Santa Clara University",
+      "identifier": "2025-06-GSAFAC-0000410997 (EIN 94-1156617)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "existing_entity_id": null,
+      "verification_evidence": "Live FAC PDF HTTP 200 (1.13 MB). Live FAC general.csv confirms FY2025 accepted 2026-03-31, $76,805,237 federal expended, Unmodified GAAP, low_risk=Yes entering FY2025, 0 FY2026 audit yet. Zero press coverage (only SCU's own PDF).",
+      "mandatory_caveats": [
+        "Preserve existing caveats: Unmodified GAAP opinion, no unauthorized equipment use identified, and formal Known QC limited to $2,264 (Title IV over-award); $3,815,577 is the R&D Cluster total under Qualified Compliance Opinion."
+      ]
+    },
+    {
+      "id": "w26-fac-lone-pine-usd-fy24-dual-qualified-326k-known-qc-esser-elop-4-mws",
+      "source_file": "research/wave26_fac_hits.json",
+      "entity_name": "Lone Pine Unified School District",
+      "identifier": "2024-06-GSAFAC-0000366149 (EIN 95-6005448)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "existing_entity_id": null,
+      "verification_evidence": "Live FAC PDF HTTP 200 (3.80 MB). Live FAC general.csv confirms FY2024 accepted 2025-04-28, $971,557 federal expended, Unmodified GAAP, mw=Yes, low_risk=No, NO FY2025 Single Audit on file as of Dec. 2026. Zero press coverage (only a May 28, 2024 school board agenda PDF referencing earlier FY22-23 ESSER $76,440 QC).",
+      "mandatory_caveats": [
+        "Keep Federal Known QC ($142,790 ESSER III) and State Known QC ($183,449 100% ELOP penalty) explicitly separated."
+      ]
+    },
+    {
+      "id": "w26-fac-worker-education-resource-center-fy24-qualified-wioa-edd-6-findings-scope-limitations",
+      "source_file": "research/wave26_fac_hits.json",
+      "entity_name": "Worker Education & Resource Center, Inc.",
+      "identifier": "2024-06-GSAFAC-0000363407 (EIN 95-4888539)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "existing_entity_id": null,
+      "verification_evidence": "Live FAC PDF HTTP 200 (591 KB). Live FAC general.csv confirms FY2024 accepted 2025-03-28, $1,281,481 federal expended, Unmodified GAAP, low_risk=No, NO FY2025 Single Audit on file as of Dec. 2026. Zero press coverage.",
+      "mandatory_caveats": [
+        "Preserve nuance that formal known questionable costs are $13,245 (11 ineligible enrollees) while total questioned costs on undocumented stipends and $325,977 unmonitored subrecipient were 'not determinable' due to scope limitations."
+      ]
+    },
+    {
+      "id": "w26-fac-tule-river-indian-health-center-fy25-qualified-ihs-4-mws-4th-year-repeat-61k-qc",
+      "source_file": "research/wave26_fac_hits.json",
+      "entity_name": "Tule River Indian Health Center, Inc.",
+      "identifier": "2025-06-GSAFAC-0000418023 (EIN 94-1669142)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "existing_entity_id": null,
+      "verification_evidence": "Live FAC PDF HTTP 200 (1.67 MB). Live FAC general.csv confirms FY2025 accepted 2026-05-26, $9,698,784 federal expended, Unmodified GAAP, mw=Yes, low_risk=No, 0 FY2026 audit yet. Zero press coverage.",
+      "mandatory_caveats": [
+        "Preserve nuance that none of the 6 checked vendors were actually suspended/debarred; $60,729 is Known Procurement QC and $8,005,836 is the HHS ALN 93.441 Cluster under Qualified Compliance Opinion."
+      ]
+    },
+    {
+      "id": "w26-fac-enterprise-rancheria-fy25-dual-qualified-gaap-compliance-4yr-mws-25usc5310",
+      "source_file": "research/wave26_fac_hits.json",
+      "entity_name": "Enterprise Rancheria of Maidu Indians of California",
+      "identifier": "2025-12-GSAFAC-0000431853 (EIN 68-0338086)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "existing_entity_id": null,
+      "verification_evidence": "Live FAC PDF HTTP 200 (919 KB). Live FAC general.csv confirms FY2025 accepted 2026-09-30, $1,427,755 federal expended, Qualified GAAP for 4 consecutive years (FY2022-FY2025), mw=Yes for 6 consecutive years (FY2020-FY2025), low_risk=No, 0 FY2026 audit yet. Zero press coverage.",
+      "mandatory_caveats": [
+        "Distinguish structural GAAP omission (omitting component unit ERIHA and proprietary fund EDA from governmental-only statements) from severe operational Material Weaknesses (no entity-wide budget, untimely bank reconciliations, and statutory failure to safeguard advanced federal funds under 25 U.S.C. \u00a7 5310); $0 dollar questioned costs quantified."
+      ]
+    }
+  ]
+}
