@@ -1,0 +1,930 @@
+{
+  "metadata": {
+    "wave": 25,
+    "hunter": "cms-partd-vasc-25",
+    "generated_utc": "2026-12-27T00:50:47Z",
+    "scope": "Six previously unreported California Medicare CY2024 billing/prescribing anomalies across untapped CMS datasets: 3 Medicare Part D extreme single-drug / branded-generic / per-beneficiary prescribers ($21.58M CY2024 Part D drug cost) and 3 Medicare Part B vascular ultrasound twin-IDTF clusters and portable X-ray R0070 outliers ($7.68M CY2024 Part B paid).",
+    "audit_dataset_checked": "src/data/audit-dataset.json (390 cases \u2014 full-text NPI, entity name, authorized official, and address zero-overlap audit)",
+    "oig_leie_checked": "HHS OIG LEIE UPDATED.csv (84,317 records \u2014 0 NPI/entity matches)",
+    "total_cy2024_part_d_drug_cost_usd_across_3_hits": 21575940.99,
+    "total_cy2024_part_b_paid_usd_across_3_hits": 7676239.29,
+    "combined_cy2024_cms_exposure_usd_across_6_hits": 29252180.28
+  },
+  "california_peer_benchmarks_cy2024": {
+    "part_d_ca_nurse_practitioner": {
+      "count": 17506,
+      "median_drug_cost": 23143.83,
+      "median_cost_per_bene": 345.49
+    },
+    "part_d_ca_austedo_xr": {
+      "count": 170,
+      "median_drug_cost": 121992.36,
+      "max_drug_cost": 5143998.69,
+      "second_highest_ca": 803315.28
+    },
+    "part_d_ca_general_practice": {
+      "count": 975,
+      "median_drug_cost": 41619.93,
+      "median_cost_per_bene": 735.25
+    },
+    "part_d_ca_internal_medicine": {
+      "count": 16107,
+      "median_drug_cost": 78197.3,
+      "median_cost_per_bene": 570.6
+    },
+    "part_d_serostim": {
+      "us_count": 169,
+      "us_median_cost": 310842.79,
+      "ca_count": 63,
+      "ca_median_cost": 331950.16,
+      "us_top3": [
+        [
+          "1083761670",
+          "Honzel",
+          "CA",
+          3627262.52,
+          "14"
+        ],
+        [
+          "1275559106",
+          "Lee",
+          "FL",
+          3366219.65,
+          "16"
+        ],
+        [
+          "1780681361",
+          "Silebi",
+          "FL",
+          3259858.11,
+          "13"
+        ]
+      ]
+    },
+    "part_b_ca_idtf": {
+      "count": 236,
+      "median_paid": 115739.26,
+      "median_srvcs_per_bene": 1.88
+    },
+    "part_b_ca_portable_xray": {
+      "count": 45,
+      "median_paid": 154609.0,
+      "ca_r0070_providers": 44,
+      "ca_r0070_median_srvcs": 518.5,
+      "ca_aggregate_r0070_share_pct": 72.1
+    }
+  },
+  "discoveries": [
+    {
+      "id": "w25-cms-01",
+      "program": "Medicare Part D (CY2024)",
+      "category": "part_d_single_drug_national_outlier_np",
+      "region": "Los Angeles County",
+      "npi": "1063961324",
+      "entity_name": "Angie-Kolleen Tan, DNP, FNP-BC",
+      "entity_type_code": "I",
+      "specialty": "Nurse Practitioner",
+      "city": "Pacoima",
+      "practice_address": "9606 CHERRY HILL ST, PACOIMA, CA 91331",
+      "practice_phone": "323-620-7412",
+      "nppes_enumeration_date": "2016-09-28",
+      "nppes_sole_proprietor": "YES",
+      "nppes_primary_taxonomy": "363LP0808X - Nurse Practitioner, Psych/Mental Health",
+      "cms_revalidation_group_affiliations": [
+        {
+          "group_legal_business_name": "Karpus Medical Group Inc",
+          "group_pac_id": "3577604883",
+          "group_reassignments_and_pas": "9",
+          "due_date": "TBD"
+        },
+        {
+          "group_legal_business_name": "Summit Neurology Inc",
+          "group_pac_id": "1052766292",
+          "group_reassignments_and_pas": "18",
+          "due_date": "TBD"
+        }
+      ],
+      "verified_practice_affiliation_context": "NPPES v2.1 lists NPI 1063961324 as an Active Individual (NPI-1) Nurse Practitioner with Sole Proprietor = YES (enumerated 2016-09-28). CMS Medicare Revalidation (Dec 2026) shows two active group reassignments: Karpus Medical Group Inc (Woodland Hills; 9\u201310 providers led by psychiatrist Eugene Karpus, MD) and Summit Neurology Inc (18 providers). Public GAPNA speaker bio states she is a DNP/FNP-BC with psychiatric and long-term care experience managing approximately 40 facilities across Los Angeles and Ventura Counties \u2014 a multi-facility LTC/psychiatric caseload that contextualizes high neuropsychiatric volume, though her single-drug Austedo XR total still ranks #1 among all U.S. prescribers of any specialty.",
+      "title": "Angie-Kolleen Tan, NP (Pacoima / Woodland Hills): #1 U.S. Austedo XR Prescriber ($5.14M, 6.4x #2 in CA) \u2014 Total Part D Surges +117.5% YoY to $6.63M",
+      "summary": "In CY2024, Pacoima/Woodland Hills Nurse Practitioner Angie-Kolleen Tan (NPI 1063961324; Sole Proprietor = YES; reassigned to Karpus Medical Group Inc and Summit Neurology Inc, managing ~40 LA/Ventura LTC facilities) generated $6,625,842.90 in total Medicare Part D drug costs (+117.5% YoY from $3,046,936.72 in CY2023) across 4,734 claims and 532 beneficiaries ($12,454.59/beneficiary \u2014 36.0x the CA NP median of $345.49, and 286.3x the CA NP total-spend median of $23,143.83). A single drug family \u2014 Austedo XR ($5,143,998.69; 1,054 claims; 108 beneficiaries) plus Austedo ($545,805.78) \u2014 accounted for $5,689,804.47 (85.9% of total Part D spend), ranking #1 in the entire United States for Austedo XR (6.4x higher than the #2 prescriber in California at $803,315.28 and 42.2x the CA Austedo XR median of $121,992.36). Combined with Nuplazid ($671,822.92), just two ultra-high-cost neuropsychiatric drugs comprised 96.0% of her total Part D spending.",
+      "defamation_guardrail_status": "PASS \u2014 Strictly factual CMS Part D utilization outlier framed with full multi-facility LTC/psychiatric group affiliation disclosure; zero allegation of unlawful conduct.",
+      "novelty_and_press_check": {
+        "audit_dataset_overlap": false,
+        "oig_leie_excluded": false,
+        "prior_investigative_press_or_doj": false,
+        "notes": "Verified absent from src/data/audit-dataset.json (390 cases), HHS OIG LEIE (84,317 records), and DOJ/news searches."
+      },
+      "metrics": {
+        "cy2024_total_drug_cost_usd": 6625842.9,
+        "cy2023_total_drug_cost_usd": 3046936.72,
+        "yoy_change_pct": 117.5,
+        "cy2024_total_claims": 4734,
+        "cy2024_total_beneficiaries": 532,
+        "cy2024_cost_per_beneficiary_usd": 12454.59,
+        "cy2024_claims_per_beneficiary": 8.9,
+        "ca_peer_median_total_cost_usd": 23143.83,
+        "ca_peer_median_multiple_total_cost": 286.3,
+        "ca_peer_median_multiple_cost_per_bene": 36.0,
+        "ca_austedo_xr_median_usd": 121992.36,
+        "ca_austedo_xr_median_multiple": 42.2,
+        "us_rank_austedo_xr": 1,
+        "ca_rank_austedo_xr": 1,
+        "multiple_over_ca_number_2_austedo_xr": 6.4
+      },
+      "cy2024_top_drugs": [
+        {
+          "brand_name": "Austedo Xr",
+          "generic_name": "Deutetrabenazine",
+          "total_drug_cost_usd": 5143998.69,
+          "share_of_total_pct": 77.6,
+          "total_claims": 1054,
+          "total_beneficiaries": 108,
+          "cost_per_claim_usd": 4880.45,
+          "cost_per_beneficiary_usd": 47629.62
+        },
+        {
+          "brand_name": "Nuplazid",
+          "generic_name": "Pimavanserin Tartrate",
+          "total_drug_cost_usd": 671822.65,
+          "share_of_total_pct": 10.1,
+          "total_claims": 215,
+          "total_beneficiaries": 18,
+          "cost_per_claim_usd": 3124.76,
+          "cost_per_beneficiary_usd": 37323.48
+        },
+        {
+          "brand_name": "Austedo",
+          "generic_name": "Deutetrabenazine",
+          "total_drug_cost_usd": 545806.4,
+          "share_of_total_pct": 8.2,
+          "total_claims": 86,
+          "total_beneficiaries": 19,
+          "cost_per_claim_usd": 6346.59,
+          "cost_per_beneficiary_usd": 28726.65
+        },
+        {
+          "brand_name": "Invega Sustenna",
+          "generic_name": "Paliperidone Palmitate",
+          "total_drug_cost_usd": 80857.73,
+          "share_of_total_pct": 1.2,
+          "total_claims": 27,
+          "total_beneficiaries": null,
+          "cost_per_claim_usd": 2994.73,
+          "cost_per_beneficiary_usd": null
+        },
+        {
+          "brand_name": "Rexulti",
+          "generic_name": "Brexpiprazole",
+          "total_drug_cost_usd": 60580.15,
+          "share_of_total_pct": 0.9,
+          "total_claims": 50,
+          "total_beneficiaries": null,
+          "cost_per_claim_usd": 1211.6,
+          "cost_per_beneficiary_usd": null
+        },
+        {
+          "brand_name": "Uzedy",
+          "generic_name": "Risperidone",
+          "total_drug_cost_usd": 33708.83,
+          "share_of_total_pct": 0.5,
+          "total_claims": 13,
+          "total_beneficiaries": null,
+          "cost_per_claim_usd": 2592.99,
+          "cost_per_beneficiary_usd": null
+        }
+      ],
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1063961324",
+        "https://data.cms.gov/data-api/v1/dataset/42888afe-3b85-4a61-a4ee-091f00bd62bc/data?filter[Prscrbr_NPI]=1063961324",
+        "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1063961324",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1063961324",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1063961324"
+      ]
+    },
+    {
+      "id": "w25-cms-02",
+      "program": "Medicare Part D (CY2024)",
+      "category": "part_d_high_cost_branded_generic_solo_gp",
+      "region": "Los Angeles County",
+      "npi": "1598812596",
+      "entity_name": "Amable R. Aguiluz Jr., MD",
+      "entity_type_code": "I",
+      "specialty": "General Practice",
+      "city": "Hawaiian Gardens",
+      "practice_address": "21500 PIONEER BLVD SUITE 209, HAWAIIAN GARDENS, CA 90716",
+      "practice_phone": "562-402-4151",
+      "nppes_enumeration_date": "2007-01-04",
+      "nppes_sole_proprietor": "YES",
+      "nppes_primary_taxonomy": "208D00000X - General Practice",
+      "cms_revalidation_group_affiliations": [],
+      "verified_practice_affiliation_context": "NPPES v2.1 lists NPI 1598812596 as an Active Individual (NPI-1) General Practice physician with Sole Proprietor = YES (enumerated 2007-01-04). CMS Medicare Revalidation (Dec 2026) shows ZERO group reassignments ([]). Public practice directories list him as the solo practitioner operating Amable R. Aguiluz Jr. M.D. Inc DBA Hawaiian Gardens Walk-In Urgent Care at 21500 Pioneer Blvd, Hawaiian Gardens, CA.",
+      "title": "Amable R. Aguiluz Jr., MD (Solo GP, Hawaiian Gardens): $7.52M Part D (+41.5% YoY, 180.6x CA GP Median) Driven by $2.82M in $1,230\u2013$1,451/Claim Specialty-Priced Generics",
+      "summary": "In CY2024, Hawaiian Gardens solo General Practitioner Amable R. Aguiluz Jr., MD (NPI 1598812596; Sole Proprietor = YES; zero CMS group reassignments) generated $7,516,831.56 in Medicare Part D drug costs (+41.5% YoY from $5,313,170.87 in CY2023) across 24,499 claims and 988 beneficiaries \u2014 180.6x the California General Practice median ($41,619.93 across 975 CA GPs) and 10.3x the CA GP cost-per-beneficiary median ($735.25). His top three drugs \u2014 totaling $2,817,518.67 (37.5% of total spend) \u2014 are classic high-unit-cost specialty-priced generic formulations with low-cost therapeutic equivalents: Omeprazole-Sodium Bicarbonate ($1,229,906.03; 1,000 claims; $1,229.91/claim), Dihydroergotamine Mesylate ($872,110.97; 642 claims; $1,358.43/claim), and Chlorzoxazone ($715,501.67; 493 claims; $1,451.32/claim).",
+      "defamation_guardrail_status": "PASS \u2014 Strictly factual CMS Part D utilization and unit-cost statistical anomaly; zero allegation of fraud or unlawful conduct.",
+      "novelty_and_press_check": {
+        "audit_dataset_overlap": false,
+        "oig_leie_excluded": false,
+        "prior_investigative_press_or_doj": false,
+        "notes": "Verified absent from src/data/audit-dataset.json (390 cases), HHS OIG LEIE (84,317 records), and DOJ/news searches."
+      },
+      "metrics": {
+        "cy2024_total_drug_cost_usd": 7516831.56,
+        "cy2023_total_drug_cost_usd": 5313170.87,
+        "yoy_change_pct": 41.5,
+        "cy2024_total_claims": 24499,
+        "cy2024_total_beneficiaries": 988,
+        "cy2024_cost_per_beneficiary_usd": 7608.13,
+        "cy2024_claims_per_beneficiary": 24.8,
+        "ca_peer_median_total_cost_usd": 41619.93,
+        "ca_peer_median_multiple_total_cost": 180.6,
+        "ca_peer_median_multiple_cost_per_bene": 10.3,
+        "top_3_specialty_generic_total_usd": 2817518.2,
+        "top_3_share_pct": 37.5
+      },
+      "cy2024_top_drugs": [
+        {
+          "brand_name": "Omeprazole-Sodium Bicarbonate",
+          "generic_name": "Omeprazole/Sodium Bicarbonate",
+          "total_drug_cost_usd": 1229906.11,
+          "share_of_total_pct": 16.4,
+          "total_claims": 1000,
+          "total_beneficiaries": 162,
+          "cost_per_claim_usd": 1229.91,
+          "cost_per_beneficiary_usd": 7592.01
+        },
+        {
+          "brand_name": "Dihydroergotamine Mesylate",
+          "generic_name": "Dihydroergotamine Mesylate",
+          "total_drug_cost_usd": 872110.52,
+          "share_of_total_pct": 11.6,
+          "total_claims": 642,
+          "total_beneficiaries": 91,
+          "cost_per_claim_usd": 1358.43,
+          "cost_per_beneficiary_usd": 9583.63
+        },
+        {
+          "brand_name": "Chlorzoxazone",
+          "generic_name": "Chlorzoxazone",
+          "total_drug_cost_usd": 715501.57,
+          "share_of_total_pct": 9.5,
+          "total_claims": 493,
+          "total_beneficiaries": 69,
+          "cost_per_claim_usd": 1451.32,
+          "cost_per_beneficiary_usd": 10369.59
+        },
+        {
+          "brand_name": "Zileuton Er",
+          "generic_name": "Zileuton",
+          "total_drug_cost_usd": 683922.52,
+          "share_of_total_pct": 9.1,
+          "total_claims": 203,
+          "total_beneficiaries": 35,
+          "cost_per_claim_usd": 3369.08,
+          "cost_per_beneficiary_usd": 19540.64
+        },
+        {
+          "brand_name": "Diclofenac Potassium",
+          "generic_name": "Diclofenac Potassium",
+          "total_drug_cost_usd": 645935.23,
+          "share_of_total_pct": 8.6,
+          "total_claims": 302,
+          "total_beneficiaries": 62,
+          "cost_per_claim_usd": 2138.86,
+          "cost_per_beneficiary_usd": 10418.31
+        },
+        {
+          "brand_name": "Diclofenac Sodium",
+          "generic_name": "Diclofenac Sodium",
+          "total_drug_cost_usd": 334872.77,
+          "share_of_total_pct": 4.5,
+          "total_claims": 502,
+          "total_beneficiaries": 92,
+          "cost_per_claim_usd": 667.08,
+          "cost_per_beneficiary_usd": 3639.92
+        }
+      ],
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1598812596",
+        "https://data.cms.gov/data-api/v1/dataset/42888afe-3b85-4a61-a4ee-091f00bd62bc/data?filter[Prscrbr_NPI]=1598812596",
+        "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1598812596",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1598812596",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1598812596"
+      ]
+    },
+    {
+      "id": "w25-cms-03",
+      "program": "Medicare Part D (CY2024)",
+      "category": "part_d_extreme_per_bene_serostim_hgh_national_1",
+      "region": "Los Angeles County",
+      "npi": "1083761670",
+      "entity_name": "Mark R. Honzel, MD",
+      "entity_type_code": "I",
+      "specialty": "Internal Medicine",
+      "city": "Beverly Hills",
+      "practice_address": "8484 Wilshire Blvd Suite 200, Beverly Hills, CA 90211",
+      "practice_phone": "310-360-7690 (public directory)",
+      "nppes_enumeration_date": "NOT_RETURNED_IN_LIVE_NPPES_V2_1",
+      "nppes_sole_proprietor": "UNAVAILABLE_DEACTIVATED_NPI",
+      "nppes_primary_taxonomy": "207R00000X - Internal Medicine (per CMS Part D)",
+      "cms_revalidation_group_affiliations": [
+        {
+          "group_legal_business_name": "Mrh Medical Group Inc",
+          "group_pac_id": "42594228",
+          "group_reassignments_and_pas": "1",
+          "due_date": "TBD"
+        }
+      ],
+      "verified_practice_affiliation_context": "Live NPPES v2.1 API returns 0 records for NPI 1083761670 as of Dec 2026 (indicating post-CY2024 NPI deactivation, consistent with physician retirement at age ~70; zero OIG LEIE exclusion). CMS Medicare Revalidation (Dec 2026) still lists exactly ONE group reassignment: MRH Medical Group Inc (Group Reassignments and Physician Assistants = 1), his sole-physician professional corporation at 8484 Wilshire Blvd Suite 200, Beverly Hills, CA 90211 (also associated with New Visions Medical Group in public directories). His CY2024 Part D drug mix (Biktarvy $663K, Serostim $3.63M) indicates an HIV-focused internal medicine practice \u2014 Serostim (somatropin HGH) is FDA-approved for HIV-associated wasting \u2014 which contextualizes the drug class while leaving his #1 national Serostim spend and $259K/patient intensity extreme.",
+      "title": "Mark R. Honzel, MD (Solo Internist, Beverly Hills): #1 U.S. Serostim (HGH) Prescriber ($3.63M Across 14 Patients = $259K/Patient) \u2014 $7.43M Part D Across 111 Beneficiaries ($67K/Bene)",
+      "summary": "In CY2024, Beverly Hills solo Internal Medicine physician Mark R. Honzel, MD (NPI 1083761670; single-physician reassignment to MRH Medical Group Inc, reass=1; NPI deactivated in live NPPES v2.1 post-CY2024) generated $7,433,266.53 in Medicare Part D drug costs (+1.3% YoY from $7,336,339.81 in CY2023) across just 111 beneficiaries \u2014 averaging $66,966.37 per beneficiary (117.4x the CA Internal Medicine median of $570.60) and 64.74 claims per beneficiary (7,186 total claims). Nearly half of his total Part D spend \u2014 $3,627,262.52 (48.8%) \u2014 was concentrated in Serostim (somatropin / human growth hormone) across only 14 beneficiaries ($259,090.18 per beneficiary; 182 claims at $19,930.01/claim), making him the #1 Serostim prescriber in the entire United States (11.7x the U.S. median of $310,842.79 across 169 U.S. prescribers).",
+      "defamation_guardrail_status": "PASS \u2014 Strictly factual CMS Part D utilization outlier with explicit clinical context (HIV-focused internal medicine panel / FDA-approved Serostim indication) and post-CY2024 NPI deactivation disclosure; zero allegation of unlawful conduct.",
+      "novelty_and_press_check": {
+        "audit_dataset_overlap": false,
+        "oig_leie_excluded": false,
+        "prior_investigative_press_or_doj": false,
+        "notes": "Verified absent from src/data/audit-dataset.json (390 cases), HHS OIG LEIE (84,317 records), and DOJ/news searches."
+      },
+      "metrics": {
+        "cy2024_total_drug_cost_usd": 7433266.53,
+        "cy2023_total_drug_cost_usd": 7336339.81,
+        "yoy_change_pct": 1.3,
+        "cy2024_total_claims": 7186,
+        "cy2024_total_beneficiaries": 111,
+        "cy2024_cost_per_beneficiary_usd": 66966.37,
+        "cy2024_claims_per_beneficiary": 64.74,
+        "ca_peer_median_total_cost_usd": 78197.3,
+        "ca_peer_median_multiple_total_cost": 95.1,
+        "ca_peer_median_multiple_cost_per_bene": 117.4,
+        "us_rank_serostim": 1,
+        "us_serostim_median_usd": 310842.79,
+        "us_serostim_median_multiple": 11.7,
+        "serostim_cost_per_beneficiary_usd": 259090.18
+      },
+      "cy2024_top_drugs": [
+        {
+          "brand_name": "Serostim",
+          "generic_name": "Somatropin",
+          "total_drug_cost_usd": 3627262.52,
+          "share_of_total_pct": 48.8,
+          "total_claims": 182,
+          "total_beneficiaries": 14,
+          "cost_per_claim_usd": 19930.01,
+          "cost_per_beneficiary_usd": 259090.18
+        },
+        {
+          "brand_name": "Privigen",
+          "generic_name": "Immun Glob G(Igg)/Pro/Iga 0-50",
+          "total_drug_cost_usd": 734304.52,
+          "share_of_total_pct": 9.9,
+          "total_claims": 38,
+          "total_beneficiaries": null,
+          "cost_per_claim_usd": 19323.8,
+          "cost_per_beneficiary_usd": null
+        },
+        {
+          "brand_name": "Biktarvy",
+          "generic_name": "Bictegrav/Emtricit/Tenofov Ala",
+          "total_drug_cost_usd": 663040.33,
+          "share_of_total_pct": 8.9,
+          "total_claims": 169,
+          "total_beneficiaries": 15,
+          "cost_per_claim_usd": 3923.32,
+          "cost_per_beneficiary_usd": 44202.69
+        },
+        {
+          "brand_name": "Octagam",
+          "generic_name": "Immun Globg(Igg)/Malt/Iga Ov50",
+          "total_drug_cost_usd": 555071.96,
+          "share_of_total_pct": 7.5,
+          "total_claims": 11,
+          "total_beneficiaries": null,
+          "cost_per_claim_usd": 50461.09,
+          "cost_per_beneficiary_usd": null
+        },
+        {
+          "brand_name": "Gamunex-C",
+          "generic_name": "Immune Globul G/Gly/Iga Avg 46",
+          "total_drug_cost_usd": 257530.13,
+          "share_of_total_pct": 3.5,
+          "total_claims": 26,
+          "total_beneficiaries": null,
+          "cost_per_claim_usd": 9905.01,
+          "cost_per_beneficiary_usd": null
+        },
+        {
+          "brand_name": "Egrifta Sv",
+          "generic_name": "Tesamorelin Acetate",
+          "total_drug_cost_usd": 229310.71,
+          "share_of_total_pct": 3.1,
+          "total_claims": 32,
+          "total_beneficiaries": null,
+          "cost_per_claim_usd": 7165.96,
+          "cost_per_beneficiary_usd": null
+        }
+      ],
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/14d8e8a9-7e9b-4370-a044-bf97c46b4b44/data?filter[Prscrbr_NPI]=1083761670",
+        "https://data.cms.gov/data-api/v1/dataset/42888afe-3b85-4a61-a4ee-091f00bd62bc/data?filter[Prscrbr_NPI]=1083761670",
+        "https://data.cms.gov/data-api/v1/dataset/9552739e-3d05-4c1b-8eff-ecabf391e2e5/data?filter[Prscrbr_NPI]=1083761670",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1083761670",
+        "https://data.cms.gov/data-api/v1/dataset/20f51cff-4137-4f3a-b6b7-bfc9ad57983b/data?filter[Individual%20NPI]=1083761670"
+      ]
+    },
+    {
+      "id": "w25-cms-04",
+      "program": "Medicare Part B (CY2024)",
+      "category": "part_b_vascular_ultrasound_twin_idtf_cluster",
+      "region": "Los Angeles County (Inland Empire Border)",
+      "npi": "1821797630",
+      "secondary_cluster_npi": "1205524253",
+      "entity_name": "Lifescan Diagnostic Corp & Labtech Inc (Twin Claremont IDTF Cluster \u2014 Auth. Official Petros Patatanian)",
+      "entity_type_code": "O",
+      "specialty": "Independent Diagnostic Testing Facility (IDTF)",
+      "city": "Claremont",
+      "practice_address": "Lifescan: 3628 LYNOAK DR SUITE 105, CLAREMONT, CA 91711 (Mail: 2863 95TH ST STE 143-159, NAPERVILLE, IL 60564); Labtech: 3628 LYNOAK DR STE 107, CLAREMONT, CA 91711",
+      "practice_phone": "Lifescan: 213-298-9645; Labtech: 213-298-9645",
+      "nppes_enumeration_date": "Lifescan: 2023-03-01; Labtech: 2023-04-27 (57 days apart)",
+      "nppes_sole_proprietor": "N/A (NPI-2 Organizations)",
+      "nppes_primary_taxonomy": "261QR0200X - Clinic/Center, Radiology",
+      "cms_revalidation_group_affiliations": [],
+      "verified_practice_affiliation_context": "NPPES v2.1 lists BOTH Lifescan Diagnostic Corp (NPI 1821797630, enumerated 2023-03-01) and Labtech Inc (NPI 1205524253, enumerated 2023-04-27 \u2014 57 days later) as Active NPI-2 Independent Diagnostic Testing Facilities operating in Claremont, CA under the EXACT SAME Authorized Official: Petros Patatanian. Lifescan Diagnostic Corp's NPPES address lists a commercial mailbox suite in Naperville, IL (2863 95th St Ste 143-159) while CMS Part B records list Claremont, CA; Labtech Inc lists 3628 Lynoak Dr Ste 107, Claremont, CA.",
+      "title": "Lifescan Diagnostic Corp & Labtech Inc (Twin Claremont IDTFs, Same Official Petros Patatanian): $3.22M Combined Vascular Ultrasound (+15.8% YoY) at 14.5\u201314.7 Scans/Patient",
+      "summary": "In CY2024, two Claremont Independent Diagnostic Testing Facilities enumerated 57 days apart in spring 2023 under the identical NPPES Authorized Official (Petros Patatanian) \u2014 Lifescan Diagnostic Corp (NPI 1821797630; $1,642,799.38) and Labtech Inc (NPI 1205524253; $1,577,841.28, +25.0% YoY) \u2014 billed Medicare Part B a combined $3,220,640.66 (+15.8% YoY from $2,780,233.08 in CY2023), representing 27.8x the California IDTF median ($115,739.26 across 236 CA IDTFs). Both facilities exhibit near-identical mirror-image high-intensity vascular ultrasound panels: Lifescan billed 11,732 services across 796 beneficiaries (14.74 services/bene \u2014 7.8x CA IDTF median of 1.88) and Labtech billed 11,248 services across 776 beneficiaries (14.49 services/bene \u2014 7.7x CA IDTF median), ranking #4 and #5 in all of California for lower-extremity arterial duplex (93925) alongside massive abdominal/pelvic (93975), venous duplex (93970), and carotid/transcranial (93880/93886) duplex volumes.",
+      "defamation_guardrail_status": "PASS \u2014 Strictly factual CMS Part B and NPPES common-official cluster metrics; zero allegation of unlawful conduct.",
+      "novelty_and_press_check": {
+        "audit_dataset_overlap": false,
+        "oig_leie_excluded": false,
+        "prior_investigative_press_or_doj": false,
+        "notes": "Verified absent from src/data/audit-dataset.json (390 cases), HHS OIG LEIE (84,317 records), and DOJ/news searches."
+      },
+      "metrics": {
+        "combined_cy2024_part_b_paid_usd": 3220640.66,
+        "combined_cy2023_part_b_paid_usd": 2780233.08,
+        "combined_yoy_change_pct": 15.8,
+        "lifescan_cy2024_paid_usd": 1642799.38,
+        "lifescan_cy2023_paid_usd": 1517781.82,
+        "lifescan_services_per_bene": 14.74,
+        "labtech_cy2024_paid_usd": 1577841.28,
+        "labtech_cy2023_paid_usd": 1262451.26,
+        "labtech_yoy_pct": 25.0,
+        "labtech_services_per_bene": 14.49,
+        "ca_idtf_median_paid_usd": 115739.26,
+        "combined_ca_idtf_median_multiple": 27.8,
+        "ca_idtf_median_services_per_bene": 1.88,
+        "services_per_bene_multiple": 7.8
+      },
+      "cy2024_hcpcs_breakdown": {
+        "lifescan_1821797630": [
+          {
+            "hcpcs_code": "93975",
+            "description": "Complete ultrasound of abdomen and pelvis artery and vein blood flow",
+            "place_of_service": "O",
+            "total_services": 1434,
+            "total_beneficiaries": 788,
+            "services_per_beneficiary": 1.82,
+            "avg_medicare_payment_usd": 238.52,
+            "total_medicare_paid_usd": 342038.07,
+            "share_of_total_pct": 20.8
+          },
+          {
+            "hcpcs_code": "93925",
+            "description": "Ultrasound of leg arteries or artery grafts",
+            "place_of_service": "O",
+            "total_services": 1345,
+            "total_beneficiaries": 777,
+            "services_per_beneficiary": 1.73,
+            "avg_medicare_payment_usd": 211.12,
+            "total_medicare_paid_usd": 283958.49,
+            "share_of_total_pct": 17.3
+          },
+          {
+            "hcpcs_code": "93970",
+            "description": "Ultrasound study of arm or leg veins with compression and maneuvers",
+            "place_of_service": "O",
+            "total_services": 1379,
+            "total_beneficiaries": 778,
+            "services_per_beneficiary": 1.77,
+            "avg_medicare_payment_usd": 169.2,
+            "total_medicare_paid_usd": 233322.91,
+            "share_of_total_pct": 14.2
+          },
+          {
+            "hcpcs_code": "93880",
+            "description": "Ultrasound of both sides of head and neck blood flow",
+            "place_of_service": "O",
+            "total_services": 1170,
+            "total_beneficiaries": 733,
+            "services_per_beneficiary": 1.6,
+            "avg_medicare_payment_usd": 149.64,
+            "total_medicare_paid_usd": 175079.77,
+            "share_of_total_pct": 10.7
+          },
+          {
+            "hcpcs_code": "93886",
+            "description": "Complete ultrasound of within the brain blood flow",
+            "place_of_service": "O",
+            "total_services": 659,
+            "total_beneficiaries": 591,
+            "services_per_beneficiary": 1.12,
+            "avg_medicare_payment_usd": 238.49,
+            "total_medicare_paid_usd": 157165.93,
+            "share_of_total_pct": 9.6
+          },
+          {
+            "hcpcs_code": "76700",
+            "description": "Complete ultrasound scan of abdomen",
+            "place_of_service": "O",
+            "total_services": 1429,
+            "total_beneficiaries": 786,
+            "services_per_beneficiary": 1.82,
+            "avg_medicare_payment_usd": 103.77,
+            "total_medicare_paid_usd": 148294.1,
+            "share_of_total_pct": 9.0
+          }
+        ],
+        "labtech_1205524253": [
+          {
+            "hcpcs_code": "93975",
+            "description": "Complete ultrasound of abdomen and pelvis artery and vein blood flow",
+            "place_of_service": "O",
+            "total_services": 1413,
+            "total_beneficiaries": 772,
+            "services_per_beneficiary": 1.83,
+            "avg_medicare_payment_usd": 238.74,
+            "total_medicare_paid_usd": 337341.39,
+            "share_of_total_pct": 21.4
+          },
+          {
+            "hcpcs_code": "93925",
+            "description": "Ultrasound of leg arteries or artery grafts",
+            "place_of_service": "O",
+            "total_services": 1329,
+            "total_beneficiaries": 764,
+            "services_per_beneficiary": 1.74,
+            "avg_medicare_payment_usd": 212.48,
+            "total_medicare_paid_usd": 282386.53,
+            "share_of_total_pct": 17.9
+          },
+          {
+            "hcpcs_code": "93970",
+            "description": "Ultrasound study of arm or leg veins with compression and maneuvers",
+            "place_of_service": "O",
+            "total_services": 1289,
+            "total_beneficiaries": 744,
+            "services_per_beneficiary": 1.73,
+            "avg_medicare_payment_usd": 169.4,
+            "total_medicare_paid_usd": 218362.31,
+            "share_of_total_pct": 13.8
+          },
+          {
+            "hcpcs_code": "93886",
+            "description": "Complete ultrasound of within the brain blood flow",
+            "place_of_service": "O",
+            "total_services": 663,
+            "total_beneficiaries": 658,
+            "services_per_beneficiary": 1.01,
+            "avg_medicare_payment_usd": 241.37,
+            "total_medicare_paid_usd": 160027.33,
+            "share_of_total_pct": 10.1
+          },
+          {
+            "hcpcs_code": "76700",
+            "description": "Complete ultrasound scan of abdomen",
+            "place_of_service": "O",
+            "total_services": 1425,
+            "total_beneficiaries": 772,
+            "services_per_beneficiary": 1.85,
+            "avg_medicare_payment_usd": 103.66,
+            "total_medicare_paid_usd": 147716.46,
+            "share_of_total_pct": 9.4
+          },
+          {
+            "hcpcs_code": "76770",
+            "description": "Complete ultrasound scan behind abdominal cavity",
+            "place_of_service": "O",
+            "total_services": 1425,
+            "total_beneficiaries": 772,
+            "services_per_beneficiary": 1.85,
+            "avg_medicare_payment_usd": 96.72,
+            "total_medicare_paid_usd": 137820.33,
+            "share_of_total_pct": 8.7
+          }
+        ]
+      },
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1821797630",
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1205524253",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1821797630",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1205524253",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1821797630",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1205524253"
+      ]
+    },
+    {
+      "id": "w25-cms-05",
+      "program": "Medicare Part B (CY2024)",
+      "category": "part_b_vascular_ultrasound_same_address_twin_idtf",
+      "region": "Los Angeles County",
+      "npi": "1306190467",
+      "secondary_cluster_npi": "1649310707",
+      "entity_name": "DJ Diagnostic Services Inc & DVT Diagnostic Services Inc (Twin Canoga Park IDTFs \u2014 Auth. Official Davit Bakhchinyan)",
+      "entity_type_code": "O",
+      "specialty": "Independent Diagnostic Testing Facility (IDTF)",
+      "city": "Canoga Park",
+      "practice_address": "DJ: 7345 TOPANGA CANYON BLVD, CANOGA PARK, CA 91303; DVT: 7345 TOPANGA CANYON BLVD # 240, CANOGA PARK, CA 91303",
+      "practice_phone": "DJ: 818-945-2229; DVT: 818-534-8288",
+      "nppes_enumeration_date": "DVT: 2007-02-07; DJ: 2012-10-28",
+      "nppes_sole_proprietor": "N/A (NPI-2 Organizations)",
+      "nppes_primary_taxonomy": "335V00000X - Portable X-Ray and/or Other Portable Diagnostic Imaging Supplier",
+      "cms_revalidation_group_affiliations": [],
+      "verified_practice_affiliation_context": "NPPES v2.1 lists BOTH DJ Diagnostic Services Inc (NPI 1306190467, enumerated 2012-10-28) and DVT Diagnostic Services Inc (NPI 1649310707, enumerated 2007-02-07) as Active NPI-2 Independent Diagnostic Testing Facilities at the EXACT SAME Canoga Park commercial address (7345 Topanga Canyon Blvd, Suites 100/230 & 240) under the EXACT SAME Authorized Official (Davit Bakhchinyan, CEO/Owner, RDMS/RVT) and shared telephone number (818-534-8288). Public listings describe DJ Diagnostic Services as a mobile/on-site ultrasound provider serving physician offices, assisted living facilities, and homebound patients across Southern California and Nevada.",
+      "title": "DJ Diagnostic & DVT Diagnostic Services (Canoga Park Twin IDTFs, Same Address & Owner): #2 & #3 in CA for Arterial Duplex (93925) \u2014 $2.04M Combined Part B",
+      "summary": "In CY2024, two co-located Canoga Park Independent Diagnostic Testing Facilities operating at 7345 Topanga Canyon Blvd under the same CEO/Owner (Davit Bakhchinyan) \u2014 DJ Diagnostic Services Inc (NPI 1306190467; $1,148,876.45) and DVT Diagnostic Services Inc (NPI 1649310707; $891,425.95, +36.0% YoY) \u2014 billed Medicare Part B a combined $2,040,302.40 (17.6x the California IDTF median of $115,739.26) across 15,709 total services. Individually, DVT Diagnostic (#2 in CA) and DJ Diagnostic (#3 in CA) ranked back-to-back among all California providers for lower-extremity arterial duplex ultrasound (CPT 93925), billing a combined $714,148.94 across 3,472 studies, alongside $446,788.14 in venous duplex (93970; 2,853 studies) and $209,046.08 in physiological arterial studies (93922; 3,530 studies).",
+      "defamation_guardrail_status": "PASS \u2014 Strictly factual CMS Part B and NPPES co-located dual-NPI statistical analysis; zero allegation of unlawful conduct.",
+      "novelty_and_press_check": {
+        "audit_dataset_overlap": false,
+        "oig_leie_excluded": false,
+        "prior_investigative_press_or_doj": false,
+        "notes": "Verified absent from src/data/audit-dataset.json (390 cases), HHS OIG LEIE (84,317 records), and DOJ/news searches."
+      },
+      "metrics": {
+        "combined_cy2024_part_b_paid_usd": 2040302.4,
+        "combined_cy2023_part_b_paid_usd": 2048948.32,
+        "combined_yoy_change_pct": -0.4,
+        "dj_cy2024_paid_usd": 1148876.45,
+        "dj_cy2023_paid_usd": 1393716.45,
+        "dvt_cy2024_paid_usd": 891425.95,
+        "dvt_cy2023_paid_usd": 655231.87,
+        "dvt_yoy_pct": 36.0,
+        "ca_rank_93925_dvt": 2,
+        "ca_rank_93925_dj": 3,
+        "ca_idtf_median_paid_usd": 115739.26,
+        "combined_ca_idtf_median_multiple": 17.6
+      },
+      "cy2024_hcpcs_breakdown": {
+        "dj_1306190467": [
+          {
+            "hcpcs_code": "93925",
+            "description": "Ultrasound of leg arteries or artery grafts",
+            "place_of_service": "O",
+            "total_services": 1726,
+            "total_beneficiaries": 1283,
+            "services_per_beneficiary": 1.35,
+            "avg_medicare_payment_usd": 200.98,
+            "total_medicare_paid_usd": 346891.81,
+            "share_of_total_pct": 30.2
+          },
+          {
+            "hcpcs_code": "93970",
+            "description": "Ultrasound study of arm or leg veins with compression and maneuvers",
+            "place_of_service": "O",
+            "total_services": 1187,
+            "total_beneficiaries": 1066,
+            "services_per_beneficiary": 1.11,
+            "avg_medicare_payment_usd": 140.96,
+            "total_medicare_paid_usd": 167316.49,
+            "share_of_total_pct": 14.6
+          },
+          {
+            "hcpcs_code": "93922",
+            "description": "Ultrasound study of arm and leg arteries",
+            "place_of_service": "O",
+            "total_services": 1789,
+            "total_beneficiaries": 1248,
+            "services_per_beneficiary": 1.43,
+            "avg_medicare_payment_usd": 59.3,
+            "total_medicare_paid_usd": 106088.03,
+            "share_of_total_pct": 9.2
+          },
+          {
+            "hcpcs_code": "93975",
+            "description": "Complete ultrasound of abdomen and pelvis artery and vein blood flow",
+            "place_of_service": "O",
+            "total_services": 412,
+            "total_beneficiaries": 375,
+            "services_per_beneficiary": 1.1,
+            "avg_medicare_payment_usd": 239.02,
+            "total_medicare_paid_usd": 98475.38,
+            "share_of_total_pct": 8.6
+          },
+          {
+            "hcpcs_code": "93880",
+            "description": "Ultrasound of both sides of head and neck blood flow",
+            "place_of_service": "O",
+            "total_services": 688,
+            "total_beneficiaries": 670,
+            "services_per_beneficiary": 1.03,
+            "avg_medicare_payment_usd": 124.89,
+            "total_medicare_paid_usd": 85926.21,
+            "share_of_total_pct": 7.5
+          },
+          {
+            "hcpcs_code": "93306",
+            "description": "Ultrasound of heart with color-depicted blood flow, rate, direction and valve function",
+            "place_of_service": "O",
+            "total_services": 438,
+            "total_beneficiaries": 423,
+            "services_per_beneficiary": 1.04,
+            "avg_medicare_payment_usd": 163.46,
+            "total_medicare_paid_usd": 71594.22,
+            "share_of_total_pct": 6.2
+          }
+        ],
+        "dvt_1649310707": [
+          {
+            "hcpcs_code": "93925",
+            "description": "Ultrasound of leg arteries or artery grafts",
+            "place_of_service": "O",
+            "total_services": 1746,
+            "total_beneficiaries": 1694,
+            "services_per_beneficiary": 1.03,
+            "avg_medicare_payment_usd": 210.34,
+            "total_medicare_paid_usd": 367257.09,
+            "share_of_total_pct": 41.2
+          },
+          {
+            "hcpcs_code": "93970",
+            "description": "Ultrasound study of arm or leg veins with compression and maneuvers",
+            "place_of_service": "O",
+            "total_services": 1666,
+            "total_beneficiaries": 1611,
+            "services_per_beneficiary": 1.03,
+            "avg_medicare_payment_usd": 167.75,
+            "total_medicare_paid_usd": 279472.32,
+            "share_of_total_pct": 31.4
+          },
+          {
+            "hcpcs_code": "93922",
+            "description": "Ultrasound study of arm and leg arteries",
+            "place_of_service": "O",
+            "total_services": 1741,
+            "total_beneficiaries": 1680,
+            "services_per_beneficiary": 1.04,
+            "avg_medicare_payment_usd": 59.14,
+            "total_medicare_paid_usd": 102957.54,
+            "share_of_total_pct": 11.5
+          },
+          {
+            "hcpcs_code": "93975",
+            "description": "Complete ultrasound of abdomen and pelvis artery and vein blood flow",
+            "place_of_service": "O",
+            "total_services": 159,
+            "total_beneficiaries": 152,
+            "services_per_beneficiary": 1.05,
+            "avg_medicare_payment_usd": 237.94,
+            "total_medicare_paid_usd": 37832.21,
+            "share_of_total_pct": 4.2
+          },
+          {
+            "hcpcs_code": "93880",
+            "description": "Ultrasound of both sides of head and neck blood flow",
+            "place_of_service": "O",
+            "total_services": 134,
+            "total_beneficiaries": 132,
+            "services_per_beneficiary": 1.02,
+            "avg_medicare_payment_usd": 123.15,
+            "total_medicare_paid_usd": 16502.06,
+            "share_of_total_pct": 1.9
+          },
+          {
+            "hcpcs_code": "93306",
+            "description": "Ultrasound of heart with color-depicted blood flow, rate, direction and valve function",
+            "place_of_service": "O",
+            "total_services": 113,
+            "total_beneficiaries": 111,
+            "services_per_beneficiary": 1.02,
+            "avg_medicare_payment_usd": 135.33,
+            "total_medicare_paid_usd": 15291.95,
+            "share_of_total_pct": 1.7
+          }
+        ]
+      },
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1306190467",
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1649310707",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1306190467",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1649310707",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1306190467",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1649310707"
+      ]
+    },
+    {
+      "id": "w25-cms-06",
+      "program": "Medicare Part B (CY2024)",
+      "category": "part_b_portable_xray_r0070_single_patient_transport_outlier",
+      "region": "Orange County",
+      "npi": "1578637369",
+      "entity_name": "First Choice Mobile Radiology Service LLC",
+      "entity_type_code": "O",
+      "specialty": "Portable X-Ray Supplier",
+      "city": "Placentia",
+      "practice_address": "181 W ORANGETHORPE AVE STE B, PLACENTIA, CA 92870",
+      "practice_phone": "714-798-9886",
+      "nppes_enumeration_date": "2006-11-20",
+      "nppes_sole_proprietor": "N/A (NPI-2 Organization)",
+      "nppes_primary_taxonomy": "335V00000X - Portable X-Ray and/or Other Portable Diagnostic Imaging Supplier",
+      "cms_revalidation_group_affiliations": [],
+      "verified_practice_affiliation_context": "NPPES v2.1 lists NPI 1578637369 (First Choice Mobile Radiology Service LLC) as an Active NPI-2 Medicare-certified Portable X-Ray Supplier located at 181 W Orangethorpe Ave Ste B, Placentia, CA 92870 (enumerated 2006-11-20; Authorized Official: Kurt D. Stewart, President). It provides mobile X-ray and ultrasound services to nursing homes, assisted living facilities, and homebound residences across Southern California.",
+      "title": "First Choice Mobile Radiology Service LLC (Placentia): #1 in CA for Single-Patient Portable X-Ray Trips (R0070, $1.57M) \u2014 78.3% Single-Patient Trip Share Driving $2.42M (+16.4% YoY)",
+      "summary": "In CY2024, Placentia-based First Choice Mobile Radiology Service LLC (NPI 1578637369) received $2,415,296.23 in Medicare Part B payments (+16.4% YoY from $2,074,934.74 in CY2023) across 55,669 services and 9,761 beneficiaries \u2014 15.6x the California Portable X-Ray Supplier median ($154,609.00 across 45 CA suppliers). First Choice ranked #1 in California for HCPCS R0070 (portable X-ray transportation for a SINGLE patient per trip, paying $204.08/trip vs $83.01/patient for multi-patient facility trips under R0075), billing 7,670 R0070 trips ($1,565,271.88; 64.8% of total Part B revenue and 14.8x the CA R0070 median of 518.5) versus only 2,131 multi-patient R0075 trips \u2014 a 78.3% single-patient R0070 share, notably above the California aggregate (72.1%) and major California portable X-ray peers (Community Mobile Diagnostics 53.6%, Kan-Di-Ki 60.5%, Core Analytics 62.6%).",
+      "defamation_guardrail_status": "PASS \u2014 Strictly factual CMS Part B portable X-ray transport-code ratio outlier; notes homebound vs. SNF patient mix could affect R0070/R0075 ratios; zero allegation of unlawful conduct.",
+      "novelty_and_press_check": {
+        "audit_dataset_overlap": false,
+        "oig_leie_excluded": false,
+        "prior_investigative_press_or_doj": false,
+        "notes": "Verified absent from src/data/audit-dataset.json (390 cases), HHS OIG LEIE (84,317 records), and DOJ/news searches."
+      },
+      "metrics": {
+        "cy2024_part_b_paid_usd": 2415296.23,
+        "cy2023_part_b_paid_usd": 2074934.74,
+        "yoy_change_pct": 16.4,
+        "cy2024_total_services": 55669,
+        "cy2024_total_beneficiaries": 9761,
+        "cy2024_r0070_services": 7670,
+        "cy2024_r0070_paid_usd": 1565271.88,
+        "cy2024_r0075_services": 2131,
+        "cy2024_r0075_paid_usd": 176903.15,
+        "r0070_single_patient_trip_share_pct": 78.3,
+        "ca_aggregate_r0070_share_pct": 72.1,
+        "ca_rank_r0070": 1,
+        "ca_peer_median_paid_usd": 154609.0,
+        "ca_peer_median_multiple_paid": 15.6,
+        "ca_r0070_median_multiple": 14.8
+      },
+      "cy2024_hcpcs_breakdown": [
+        {
+          "hcpcs_code": "R0070",
+          "description": "Transportation of portable x-ray equipment and personnel to home or nursing home, per trip to facility or location, one patient seen",
+          "place_of_service": "O",
+          "total_services": 7670,
+          "total_beneficiaries": 4768,
+          "services_per_beneficiary": 1.61,
+          "avg_medicare_payment_usd": 204.08,
+          "total_medicare_paid_usd": 1565271.88,
+          "share_of_total_pct": 64.8
+        },
+        {
+          "hcpcs_code": "Q0092",
+          "description": "Set-up portable x-ray equipment",
+          "place_of_service": "O",
+          "total_services": 11732,
+          "total_beneficiaries": 5423,
+          "services_per_beneficiary": 2.16,
+          "avg_medicare_payment_usd": 23.16,
+          "total_medicare_paid_usd": 271707.1,
+          "share_of_total_pct": 11.2
+        },
+        {
+          "hcpcs_code": "R0075",
+          "description": "Transportation of portable x-ray equipment and personnel to home or nursing home, per trip to facility or location, more than one patient seen",
+          "place_of_service": "O",
+          "total_services": 2131,
+          "total_beneficiaries": 1447,
+          "services_per_beneficiary": 1.47,
+          "avg_medicare_payment_usd": 83.01,
+          "total_medicare_paid_usd": 176903.15,
+          "share_of_total_pct": 7.3
+        },
+        {
+          "hcpcs_code": "71045",
+          "description": "X-ray of chest, 1 view",
+          "place_of_service": "O",
+          "total_services": 12825,
+          "total_beneficiaries": 5351,
+          "services_per_beneficiary": 2.4,
+          "avg_medicare_payment_usd": 9.88,
+          "total_medicare_paid_usd": 126705.25,
+          "share_of_total_pct": 5.2
+        },
+        {
+          "hcpcs_code": "74018",
+          "description": "X-ray of abdomen, 1 view",
+          "place_of_service": "O",
+          "total_services": 4578,
+          "total_beneficiaries": 1719,
+          "services_per_beneficiary": 2.66,
+          "avg_medicare_payment_usd": 12.32,
+          "total_medicare_paid_usd": 56408.51,
+          "share_of_total_pct": 2.3
+        },
+        {
+          "hcpcs_code": "73502",
+          "description": "X-ray of hip, 2-3 views",
+          "place_of_service": "O",
+          "total_services": 2085,
+          "total_beneficiaries": 1241,
+          "services_per_beneficiary": 1.68,
+          "avg_medicare_payment_usd": 15.98,
+          "total_medicare_paid_usd": 33315.41,
+          "share_of_total_pct": 1.4
+        }
+      ],
+      "primary_api_urls": [
+        "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data?filter[Rndrng_NPI]=1578637369",
+        "https://data.cms.gov/data-api/v1/dataset/8ba584c6-a43a-4b0b-a35a-eb9a59e3a571/data?filter[Rndrng_NPI]=1578637369",
+        "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data?filter[Rndrng_NPI]=1578637369",
+        "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1578637369"
+      ]
+    }
+  ]
+}

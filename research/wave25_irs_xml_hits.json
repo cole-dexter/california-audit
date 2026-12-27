@@ -1,0 +1,855 @@
+{
+  "metadata": {
+    "hunter": "irs-xml-miner-25",
+    "wave": 25,
+    "date": "2026-12-27",
+    "track": "Wave 25 Miner 2 \u2014 Eight Completely Untapped 2020 IRS Form 990 TEOS Bulk XML Archives (Part-X-L5-Verified Unwritten/Undisclosed Insider Loans, Revoked Self-Dealing Nonprofits & Sworn Asset Diversions)",
+    "corpus_scanned": "Eight completely untapped 2020 IRS TEOS Form 990 XML bulk archives (download990xml_2020_1.zip through download990xml_2020_8.zip \u2014 zero prior wave overlap; all 2021-2026 TEOS ZIPs were already scanned in Waves 16-24): 475,354 total XML returns and 6,082 California government-funded 501(c)(3)/501(c)(4) Form 990 filings scanned with ZERO EIN/name overlap against src/data/audit-dataset.json (390 cases, 462 entities) and all prior research/wave*.json files.",
+    "wave22_24_skeptic_rule_enforcement": "MANDATORY Part X Balance-Sheet Direction Verification enforced programmatically across all 475,354 returns: every insider loan FROM a charity TO an officer/director was accepted ONLY when raw XML Form 990 Part X Line 5 (ReceivablesFromOfficersEtcGrp) mathematically reconciled to the exact dollar into TotalAssetsGrp EOY and confirmed a non-zero asset receivable (with Part X Line 22 LoansFromOfficersDirectorsGrp explicitly separated, e.g. Sunburst Projects' $42,383 Line 22 loan TO the charity). Every Schedule L Part IV deal was verified outbound via Part IX functional expense reconciliation and Schedule L Part V / Schedule O verbatim text. All 6 hits were cross-checked against Dec. 2026 IRS EO BMF, Dec. 8, 2026 IRS Auto-Revocation list, CA OAG Delinquent Registry, ProPublica multi-year API, USAspending.gov, and Google Search (zero_prior_press_coverage=true).",
+    "batches_scanned": [
+      {
+        "zip_name": "download990xml_2020_8.zip",
+        "total_xml": 25293,
+        "ca_gov_990": 267,
+        "hits_count": 2
+      },
+      {
+        "zip_name": "download990xml_2020_1.zip",
+        "total_xml": 65551,
+        "ca_gov_990": 925,
+        "hits_count": 11
+      },
+      {
+        "zip_name": "download990xml_2020_2.zip",
+        "total_xml": 63059,
+        "ca_gov_990": 837,
+        "hits_count": 10
+      },
+      {
+        "zip_name": "download990xml_2020_3.zip",
+        "total_xml": 63286,
+        "ca_gov_990": 673,
+        "hits_count": 9
+      },
+      {
+        "zip_name": "download990xml_2020_4.zip",
+        "total_xml": 66199,
+        "ca_gov_990": 912,
+        "hits_count": 15
+      },
+      {
+        "zip_name": "download990xml_2020_5.zip",
+        "total_xml": 64273,
+        "ca_gov_990": 865,
+        "hits_count": 6
+      },
+      {
+        "zip_name": "download990xml_2020_6.zip",
+        "total_xml": 63219,
+        "ca_gov_990": 734,
+        "hits_count": 3
+      },
+      {
+        "zip_name": "download990xml_2020_7.zip",
+        "total_xml": 64474,
+        "ca_gov_990": 869,
+        "hits_count": 13
+      }
+    ],
+    "rejected_candidates": [
+      "North East Medical Services (94-1722562, San Francisco, download990xml_2020_3.zip): Part VI Line 5 checked true, but Schedule O contained no diversion narrative (likely clerical/boilerplate omission).",
+      "FAME Assistance Corporation (95-4282097, Los Angeles, download990xml_2020_4.zip): Part IV excess-benefit checkbox flagged, but Schedule L Part I contained no dollar amount or disqualified-person details.",
+      "Alternative Family Services Inc (94-2427088, Santa Rosa, download990xml_2020_4.zip): Part X Line 5 = $180,109 without Schedule L, but strong governance (13/13 independent board, audited financials, $4.73M positive net assets) \u2014 excluded in favor of far stronger insolvent/revoked hits.",
+      "Lompoc Valley Community Healthcare Organization (77-0494140, Lompoc, download990xml_2020_3.zip): Schedule L Part IV $4.58M reflects dual-hatted directors serving public Lompoc Valley Medical Center (public hospital district affiliation, not personal enrichment).",
+      "Regional Centers (North LA County 23-7351340, Central Valley 94-2823126, Tri-Counties 95-2623230) and large universities/hospitals/museums (Stanford, USC, Cedars-Sinai, Salk, Pomona, SFMOMA, SVCF): excluded as statutory Lanterman Act boards or routine executive relocation/housing loans."
+    ],
+    "summary": "Programmatic bulk mining of 475,354 XML returns across 8 completely untapped 2020 IRS TEOS archives (6,082 CA government-funded 501(c)(3)/501(c)(4) Form 990s) surfaced 6 provable, 100% raw-XML-verified, dollar-exact Part-X-reconciled, previously unreported California nonprofit anomalies (all verified zero_prior_press_coverage=true and 0 EIN/name overlap with audit-dataset.json and all prior research waves): (1) Central Valley Resource Center ($94,150 Part-X-Line-5-verified officer receivable = 77.6% of total assets at an insolvent -$37,960, 94.6%-gov-funded nonprofit that omitted Schedule L entirely, had 0/4 independent directors, went dormant, and is Delinquent with CA OAG); (2) Ivie League Christian Preschool ($591,680 = 52.7% of revenue in outbound Schedule L Part IV payments\u2014100% of management fees and rent\u2014to family-connected Directors & Twin Consulting under a 0/4 independent unaudited board before collapsing into insolvency, CA OAG Delinquency, and May 2024 IRS auto-revocation); (3) New Earth Organization ($75,500 in Part-X-Line-5-verified unwritten, unapproved loans to Founder/President Harry & Yana Grammer\u2014$70,000 interest-free no-term startup loan to their insider-owned S-Corp Emergence Staffing + $5,500 personal corporate credit card use\u2014plus a $50,843 charter-school clawback settlement and later -$1.21M insolvency); (4) Friends of the Hollywood Cap Park ($354,894 in outbound Schedule L Part IV payments to Board Chair Alfred Fraijo Jr.'s law firm, Board VP Brian Folb's firm, and Director Betty Fraser's firm at a 98.8%-gov-funded, 8-year-insolvent nonprofit claiming 36/36 board independence before its June 2025 IRS auto-revocation and CA OAG Delinquency); (5) Friends of Jawbone Canyon ($320,418 = 32.1% of revenue in outbound contractor payments to President Randy Banis's Mohave Gold and Treasurer Chris Waldheim's J's Maintenance while both reported $0 Part VII comp, running a -$621,873 deficit with no audit); and (6) Sunburst Projects (sworn Part VI Line 5 diversion of $23,644\u2013$24,644 in donations by a former employee to another entity at a 77.8%-gov-funded, 3-year-insolvent -$82,466 charity with no whistleblower policy and $1,200 cash).",
+    "non_additive_policy": "Strictly non-additive: never sums unlike measures across filings or categories. Each headline_metric_usd represents a single-filing primary-record figure directly verified from raw IRS Form 990 XML."
+  },
+  "discoveries": [
+    {
+      "id": "w25-irs-01",
+      "category": "insider_loan_undisclosed_insolvency",
+      "ein": "77-0448258",
+      "org_name": "CENTRAL VALLEY RESOURCE CENTER",
+      "city": "VISALIA",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Community Services & Fiscal Agent (Central Valley)",
+      "taxonomy_id": "insider_loan_unwritten",
+      "tax_yr": "2019",
+      "tax_period_begin": "2019-01-01",
+      "tax_period_end": "2019-12-31",
+      "return_ts": "2020-08-19T11:58:22-07:00",
+      "headline_metric_usd": 94150,
+      "headline_metric_label": "Part-X-L5-Verified Undisclosed Officer Receivable (77.6% of Total Assets) at Insolvent (-$37,960), 94.6%-Gov-Funded Nonprofit with Omitted Schedule L and 0/4 Independent Board",
+      "irs_provenance": {
+        "object_id": "202042329349300244",
+        "xml_filename": "202042329349300244_public.xml",
+        "zip_filename": "download990xml_2020_7.zip",
+        "zip_member": "202042329349300244_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2020/download990xml_2020_7.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/770448258"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 265892,
+        "CYTotalRevenueAmt": 280960,
+        "GovGrantsPctOfRevenue": 94.64,
+        "CYTotalExpensesAmt": 363095,
+        "CYRevenuesLessExpensesAmt": -82135,
+        "TotalAssetsEOYAmt": 121388,
+        "TotalLiabilitiesEOYAmt": 159348,
+        "NetAssetsOrFundBalancesBOYAmt": 44175,
+        "NetAssetsOrFundBalancesEOYAmt": -37960,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 98807,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 94150,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "AccountsReceivable ($26,801) + ReceivablesFromOfficersEtcGrp ($94,150) + LandBldgEquip ($436) + OtherAssets ($1) = $121,388 == TotalAssetsGrp EOY",
+        "VotingMembersGoverningBodyCnt": 4,
+        "VotingMembersIndependentCnt": 0,
+        "FamilyOrBusinessRlnInd": false,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": false,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": false,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": false,
+        "CompensationProcessCEOInd": false
+      },
+      "part_vii_officers": [
+        {
+          "name": "ISRAEL LARA JR",
+          "title": "Executive Dir.",
+          "hours": 2.0,
+          "comp": 0
+        },
+        {
+          "name": "JOE VASQUEZ",
+          "title": "Vice President",
+          "hours": 2.0,
+          "comp": 0
+        },
+        {
+          "name": "JENNIE FENN",
+          "title": "President",
+          "hours": 2.0,
+          "comp": 0
+        },
+        {
+          "name": "ALICE YAMAMOTO",
+          "title": "Secretary",
+          "hours": 2.0,
+          "comp": 0
+        }
+      ],
+      "verbatim_schedule_o": [
+        "Form 990, Part VI, Line 11b: Form 990 Review Process: No review was or will be conducted.",
+        "Form 990, Part VI, Line 19: Other Organization Documents Publicly Available: No documents available to the public."
+      ],
+      "cross_checks": {
+        "propublica_multi_year": "14 filings on ProPublica (501(c)(3), ruling 2004-06-01): net assets plunged from $183,037 (TY2017) -> $44,175 (TY2018) -> -$37,960 insolvent (TY2019), after which the entity became a dormant shell with $0 revenue in TY2022-TY2024 ($136,385-$138,199 frozen assets). Meanwhile, a separate Parlier-based successor entity, Central Valley Resource Center Services Corp (EIN 84-2954462), obtained IRS exemption in Oct. 2019 and grew to $1.28M revenue by TY2025 (also with 0/3 independent board and unaudited financials).",
+        "usaspending_gov": "No direct federal awards under EIN 77-0448258 (primary funding is state/local pass-through grants); successor Central Valley Resource Center Services Corp (Parlier, CA) holds USDA grant CLSS00000085322 ($99,500, 2024-07-26 to 2026-07-26).",
+        "irs_eo_status": "Active in Dec. 2026 IRS EO BMF (subsection 03, status 01, latest tax_period 202512, revenue_amt $0, asset_amt $135,999); not auto-revoked.",
+        "ca_oag_charity_registry": "DELINQUENT on California Attorney General Registry of Charitable Trusts (Registration #105805, SOS #1935880, listed as Parlier, CA).",
+        "zero_prior_press_coverage": true,
+        "press_search_summary": "Google search for 'Central Valley Resource Center' Visalia/Parlier loan/audit/fraud/investigation returned only ProPublica and philanthropy.org 990 profiles \u2014 zero investigative journalism or regulatory enforcement coverage."
+      },
+      "finding_summary": "Central Valley Resource Center (Visalia/Parlier, EIN 77-0448258), a 94.64%-government-funded 501(c)(3) ($265,892 gov grants out of $280,960 revenue), carried a Part-X-Line-5-verified $94,150 officer receivable ($98,807 BOY; Part X Line 22 = $0) representing 77.56% of its total assets ($121,388) while running an -$82,135 deficit and plunging into -$37,960 insolvency in TY2019. Despite the $94,150 officer receivable, the organization checked Part IV Line 26 'false' and omitted Schedule L entirely\u2014disclosing neither the borrower's identity nor repayment terms or board approval. Governance controls were absent across the board: 0/4 (0%) independent directors, no COI, whistleblower, or document-retention policy, no financial audit, and Schedule O explicitly admitting 'No review was or will be conducted' and 'No documents available to the public.' Following TY2019, the charity went dormant ($0 revenue in TY2022\u2013TY2024 with ~$136K in frozen assets) and is currently Delinquent on the California OAG Registry of Charitable Trusts (#105805).",
+      "schedule_l_part_ii_loans": [],
+      "schedule_l_omission_note": "Form 990 Part IV Line 26 (LoanOutstandingInd) was checked 'false' and Schedule L was completely omitted despite reporting $98,807 BOY and $94,150 EOY in Part X Line 5 (ReceivablesFromOfficersEtcGrp) \u2014 an asset receivable owed BY an officer/director TO the charity (Part X Line 22 = $0 BOY/EOY)."
+    },
+    {
+      "id": "w25-irs-02",
+      "category": "related_party_self_dealing_revoked",
+      "ein": "95-4360233",
+      "org_name": "IVIE LEAGUE CHRISTIAN PRESCHOOL",
+      "city": "LOS ANGELES",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "State-Subsidized Preschool & Childcare (Los Angeles)",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2019",
+      "tax_period_begin": "2019-01-01",
+      "tax_period_end": "2019-12-31",
+      "return_ts": "2020-05-26T13:12:26-07:00",
+      "headline_metric_usd": 591680,
+      "headline_metric_label": "100%-Outbound Schedule L Part IV Payments to Family-Connected Directors & Twin Consulting Group (52.7% of Total Revenue; 100% of Management Fees & Rent) Prior to Insolvency & May 2024 IRS Auto-Revocation",
+      "irs_provenance": {
+        "object_id": "202041479349301459",
+        "xml_filename": "202041479349301459_public.xml",
+        "zip_filename": "download990xml_2020_7.zip",
+        "zip_member": "202041479349301459_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2020/download990xml_2020_7.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/954360233"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 870788,
+        "CYTotalRevenueAmt": 1122800,
+        "GovGrantsPctOfRevenue": 77.56,
+        "CYTotalExpensesAmt": 1109291,
+        "CYRevenuesLessExpensesAmt": 13509,
+        "TotalAssetsEOYAmt": 56647,
+        "TotalLiabilitiesEOYAmt": 1,
+        "NetAssetsOrFundBalancesBOYAmt": 43137,
+        "NetAssetsOrFundBalancesEOYAmt": 56646,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($36,669) + AccountsReceivable ($4,000) + LandBldgEquip ($15,978) = $56,647 == TotalAssetsGrp EOY",
+        "VotingMembersGoverningBodyCnt": 4,
+        "VotingMembersIndependentCnt": 0,
+        "FamilyOrBusinessRlnInd": true,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": false,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": false,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": true
+      },
+      "part_vii_officers": [
+        {
+          "name": "CHRISTOPHER MONTEILH",
+          "title": "DIRECTOR/TREAS",
+          "hours": 0.0,
+          "comp": 0
+        },
+        {
+          "name": "MERCEDES HORNSBY",
+          "title": "Director/Pres",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "LUCILLE REITZELL",
+          "title": "Director",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "PAMELA JACKSON",
+          "title": "Director/Sec",
+          "hours": 1.0,
+          "comp": 0
+        }
+      ],
+      "verbatim_schedule_o": [
+        "Form 990, Part VI, Line 2: Description of Business or Family Relationship of Officers, Directors, Et: DIRECTORS MERCEDES HORNSBY AND CHRISTOPHER MONTEILH HAVE A FAMILY RELATIONSHIP.",
+        "Form 990, Part VI, Line 3: Description of Delegated Duties to Management Company: THE ORGANIZATION HAS CONTRACTED MANAGEMENT SERVICES FROM TWIN CONSULTING GROUP WHICH DIRECTOR MERCEDES HORNSBY IS AFFILIATED WITH.",
+        "Form 990, Part VI, Line 11b: Form 990 Review Process: PRIOR TO FILING, THE FORM 990 IS REVIEWED BY DIRECTORS/OFFICERS WHO ARE KNOWLEDGEABLE ABOUT THE ORGANIZATION AND TAX FILING MATTERS.",
+        "Form 990, Part VI, Line 15a: Compensation Review & Approval Process - CEO, Top Management: COMPENSATION OF OFFICERS AND KEY EMPLOYEES IS REVIEWED ANNUALLY BY THE BOARD OF DIRECTORS.",
+        "Form 990, Part VI, Line 15b: Compensation Review and Approval Process for Officers and Key Employees: COMPENSATION OF OFFICERS AND KEY EMPLOYEES IS REVIEWED ANNUALLY BY THE BOARD OF DIRECTORS.",
+        "Form 990, Part VI, Line 19: Other Organization Documents Publicly Available: DOCUMENTS AVAILABLE UPON REQUEST"
+      ],
+      "cross_checks": {
+        "propublica_multi_year": "10 filings on ProPublica (501(c)(3), ruling 2001-01-01): after extracting $591,680 in TY2019, the preschool suffered a -$156,273 deficit in TY2020 (Rev $832,635 vs Exp $988,908) and plunged into -$99,627 insolvency (liabilities 597% of assets), then ceased filing Form 990.",
+        "usaspending_gov": "No direct federal awards (state-subsidized childcare/preschool grants via California Dept. of Education/Social Services).",
+        "irs_eo_status": "AUTO-REVOKED by the IRS effective May 15, 2024 (posted Aug. 12, 2024; NOT reinstated; absent from Dec. 2026 IRS EO BMF).",
+        "ca_oag_charity_registry": "DELINQUENT on California Attorney General Registry of Charitable Trusts (Registration #086680, SOS #1825546, Los Angeles, CA).",
+        "zero_prior_press_coverage": true,
+        "press_search_summary": "Google search for 'Ivie League Christian Preschool' 'Mercedes Hornsby' / 'Twin Consulting' / audit / fraud / revoked returned only 990 profiles and a 2003 civil docket \u2014 zero investigative journalism or regulatory enforcement coverage."
+      },
+      "finding_summary": "Ivie League Christian Preschool (Los Angeles, EIN 95-4360233), a 77.56%-government-funded childcare nonprofit ($870,788 gov grants out of $1,122,800 revenue), funneled $591,680 (52.70% of total revenue) in verified outbound Schedule L Part IV payments to family-connected insiders and Twin Consulting Group in TY2019\u2014including 100% of management fees ($359,350 to Director/President Mercedes Hornsby) and 100% of school building rent ($62,700 split between Shawn Ivie and Hornsby)\u2014while Hornsby and related Director/Treasurer Christopher Monteilh reported $0 Part VII compensation. The preschool operated with a 0/4 (0%) independent board, no COI policy, no whistleblower or document-retention policy, and no financial audit. The following year (TY2020) it collapsed into -$99,627 insolvency, stopped filing Form 990s, was auto-revoked by the IRS on May 15, 2024, and is Delinquent on the California OAG Registry of Charitable Trusts (#086680).",
+      "schedule_l_part_iv_transactions": [
+        {
+          "name": "MERCEDES HORNSBY",
+          "relationship": "DIRECTOR (Director/President; family relationship with Director/Treasurer Christopher Monteilh; affiliated with Twin Consulting Group per Sched O Line 3)",
+          "amount": 359350,
+          "direction": "Outbound \u2014 matches Part IX Line 11a FeesForServicesManagementGrp ($359,350) to the exact dollar",
+          "description": "TWIN CONS MGMT SVCS"
+        },
+        {
+          "name": "SHAWN IVIE",
+          "relationship": "EMPL/TWIN CO (Employee / Twin Consulting)",
+          "amount": 126857,
+          "direction": "Outbound \u2014 consulting/compensation payments through Twin Consulting",
+          "description": "EMPL/TWIN CONSULTING"
+        },
+        {
+          "name": "CHRISTOPHER MONTEILH",
+          "relationship": "DIRECTOR (Director/Treasurer; family relationship with Director/President Mercedes Hornsby)",
+          "amount": 42773,
+          "direction": "Outbound \u2014 consulting/compensation payments through Twin Consulting while reporting $0 Part VII officer comp",
+          "description": "EMPL/TWIN CONSULTING"
+        },
+        {
+          "name": "SHAWN IVIE",
+          "relationship": "EMPL/TWIN CO",
+          "amount": 35200,
+          "direction": "Outbound \u2014 combines with Mercedes Hornsby's $27,500 lease to match Part IX Line 16 OccupancyGrp ($62,700) to the exact dollar",
+          "description": "LEASING OF SCHOOL BLDG"
+        },
+        {
+          "name": "MERCEDES HORNSBY",
+          "relationship": "DIRECTOR (Director/President)",
+          "amount": 27500,
+          "direction": "Outbound \u2014 combines with Shawn Ivie's $35,200 lease to match Part IX Line 16 OccupancyGrp ($62,700) to the exact dollar",
+          "description": "LEASING OF SCHOOL BLDG"
+        }
+      ],
+      "part_iv_vs_part_ix_verification": "Part IX Line 11a FeesForServicesManagementGrp = $359,350 (100.0% paid to Director Mercedes Hornsby's Twin Consulting); Part IX Line 16 OccupancyGrp = $62,700 (100.0% paid to Shawn Ivie $35,200 + Mercedes Hornsby $27,500). Part IV Lines 28a/28b were also misreported as 'false' despite $591,680 on Schedule L Part IV."
+    },
+    {
+      "id": "w25-irs-03",
+      "category": "insider_loan_unwritten_self_dealing",
+      "ein": "33-0705045",
+      "org_name": "NEW EARTH ORGANIZATION",
+      "city": "CULVER CITY",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Juvenile Justice & Youth Reentry Services (Culver City)",
+      "taxonomy_id": "insider_loan_unwritten",
+      "tax_yr": "2018",
+      "tax_period_begin": "2018-01-01",
+      "tax_period_end": "2018-12-31",
+      "return_ts": "2020-11-03T14:50:12-06:00",
+      "headline_metric_usd": 75500,
+      "headline_metric_label": "Part-X-L5-Verified Unwritten, Unapproved Insider Loans ($70,000 Interest-Free No-Term Startup Loan to Management/Board-Owned S-Corp + $5,500 Personal Corporate Credit Card Use) at 56.4%-Gov-Funded Reentry Charity",
+      "irs_provenance": {
+        "object_id": "202043089349302084",
+        "xml_filename": "202043089349302084_public.xml",
+        "zip_filename": "download990xml_2020_7.zip",
+        "zip_member": "202043089349302084_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2020/download990xml_2020_7.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/330705045"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 2002065,
+        "CYTotalRevenueAmt": 3548004,
+        "GovGrantsPctOfRevenue": 56.43,
+        "CYTotalExpensesAmt": 2085169,
+        "CYRevenuesLessExpensesAmt": 1462835,
+        "TotalAssetsEOYAmt": 2874620,
+        "TotalLiabilitiesEOYAmt": 1497421,
+        "NetAssetsOrFundBalancesBOYAmt": -93000,
+        "NetAssetsOrFundBalancesEOYAmt": 1377199,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 75500,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($1,788,003) + PledgesAndGrants ($780,446) + AccountsReceivable ($250) + ReceivablesFromOfficersEtcGrp ($75,500) + PrepaidExpenses ($120,873) + LandBldgEquip ($72,418) + OtherAssets ($37,130) = $2,874,620 == TotalAssetsGrp EOY",
+        "VotingMembersGoverningBodyCnt": 7,
+        "VotingMembersIndependentCnt": 6,
+        "FamilyOrBusinessRlnInd": true,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": true,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": true,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": true
+      },
+      "part_vii_officers": [
+        {
+          "name": "HARRY L GRAMMER IV",
+          "title": "FOUNDER & PRESIDENT",
+          "hours": 40.0,
+          "comp": 70136
+        },
+        {
+          "name": "DR LAURA S ABRAMS",
+          "title": "SECRETARY",
+          "hours": 10.0,
+          "comp": 0
+        },
+        {
+          "name": "BRADFORD BANCROFT",
+          "title": "DIRECTOR",
+          "hours": 2.0,
+          "comp": 0
+        },
+        {
+          "name": "JENNIFER STEVENSON",
+          "title": "DIRECTOR",
+          "hours": 2.0,
+          "comp": 0
+        },
+        {
+          "name": "MARSHA WATKINS",
+          "title": "DIRECTOR",
+          "hours": 2.0,
+          "comp": 0
+        },
+        {
+          "name": "JAYSON MERCURIUS",
+          "title": "DIRECTOR",
+          "hours": 2.0,
+          "comp": 0
+        },
+        {
+          "name": "LASHONDRA MERCURIUS",
+          "title": "DIRECTOR",
+          "hours": 2.0,
+          "comp": 0
+        },
+        {
+          "name": "YANA GRAMMER",
+          "title": "EXECUTIVE VICE PRESIDENT",
+          "hours": 40.0,
+          "comp": 64369
+        }
+      ],
+      "verbatim_schedule_o": [
+        "FORM 990, PART VI, SECTION A, LINE 2: HARRY AND YANA GRAMMER ARE MARRIED. JAYSON AND LASHONDRA MERCURIUS ARE MARRIED.",
+        "FORM 990, PART VI, SECTION B, LINE 11B: A DRAFT OF THE FORM 990 IS CIRCULATED TO ALL MEMBERS OF THE BOARD OF DIRECTORS PRIOR TO FILING.",
+        "FORM 990, PART VI, SECTION B, LINE 12C: THE ORGANIZATION HAS ALL BOARD MEMBERS SIGN A CONFLICT OF INTEREST POLICY ANNUALLY.",
+        "FORM 990, PART VI, SECTION B, LINE 15: THE BOARD OF DIRECTORS REVIEWS COMPENSATION WEBSITES FOR SIMILAR NONPROFIT ORGANIZATIONS.",
+        "FORM 990, PART VI, SECTION C, LINE 19: DOCUMENTS AVAILABLE UPON WRITTEN REQUEST.",
+        "FORM 990, PART IX, LINE 11G: OUTSIDE CONTRACT SERVICES: PROGRAM SERVICE EXPENSES 228,978. MANAGEMENT AND GENERAL EXPENSES 9,679. FUNDRAISING EXPENSES 0. TOTAL EXPENSES 238,657. PAYROLL PROCESSING FEES: PROGRAM SERVICE EXPENSES 0. MANAGEMENT AND GENERAL EXPENSES 19,762. FUNDRAISING EXPENSES 0. TOTAL EXPENSES 19,762.",
+        "FORM 990, PART IX, LINE 24A - SETTLEMENT: JOHN MUIR CHARTER SCHOOLS GAVE NEW EARTH ORGANIZATION MONEY TO OPERATE THEIR CENTER BASED ON A PROJECTED AVERAGE DAILY ATTENDANCE. WHEN NEW EARTH WAS NOT ABLE TO MEET THE AVERAGE DAILY ATTENDANCE, JOHN MUIR CHARTER SCHOOLS DEMANDED REFUND OF SOME OF THE MONEY.",
+        "FORM 990, PART IX, LINE 24D - PENALTY & LATE FEES: THE PENALTY AND LATE FEES WERE MOSTLY DUE TO PAST DUE RENT ($14K), LOST SECURITY DEPOSIT ($11K), 2016 FORM 990 ($6K) AND 2017 FORM 941 ($2K) LATE FILING FEES.",
+        "FORM 990, PART XII, LINE 2C:: THE ORGANIZATION DID NOT CHANGE ITS OVERSIGHT PROCESS OR SELECTION PROCESS DURING THE TAX YEAR.",
+        "AMENDED FORM 990: DURING THE YEAR ENDED DECEMBER 31, 2018, THE ORGANIZATION ESTABLISHED AN S-CORPORATION, EMERGENCE STAFFING, INC. (EMERGENCE). INITIALLY, THE S-CORPORATION WAS OWNED BY MANAGEMENT PERSONNEL, MEMBERS OF THE BOARD OF DIRECTORS AND THEIR SON. THE ORGANIZATION LOANED EMERGENCE $70,000 TO COVER STARTUP COSTS DURING 2018. THE LOAN IS NON-INTEREST BEARING AND THERE IS NO STATED TERM FOR REPAYMENT. SUBSEQUENT DECEMBER 31, 2018, THE ORGANIZATION BECAME THE SOLE OWNER OF EMERGENCE."
+      ],
+      "cross_checks": {
+        "propublica_multi_year": "13 filings on ProPublica (501(c)(3), ruling 1997-01-01): after TY2018, the charity plunged into repeated deep insolvency \u2014 -$487,419 (TY2020), -$1,210,947 (TY2021), -$889,670 (TY2023) \u2014 before recovering slightly to $207,105 net assets in TY2024.",
+        "usaspending_gov": "No direct federal awards on USAspending.gov (funded primarily via Los Angeles County / California juvenile justice & charter-school government contracts).",
+        "irs_eo_status": "Active in Dec. 2026 IRS EO BMF (subsection 03, status 01, tax_period 202512, revenue_amt $2,101,980, asset_amt $2,448,508); not auto-revoked.",
+        "zero_prior_press_coverage": true,
+        "press_search_summary": "Google search for 'New Earth Organization' 'Harry Grammer' 'Emergence Staffing' / loan / audit / fraud / investigation returned zero investigative journalism or regulatory enforcement coverage."
+      },
+      "finding_summary": "New Earth Organization (Culver City, EIN 33-0705045), a 56.43%-government-funded juvenile-justice reentry charity ($2,002,065 gov grants out of $3,548,004 revenue), disclosed in an Amended TY2018 Form 990 two Part-X-Line-5-verified ($75,500 EOY; Part X Line 22 = $0) unwritten, board-unapproved loans from the charity to its top executives: (1) a $70,000 interest-free, no-repayment-term startup loan to Emergence Staffing Inc., an S-Corporation initially owned by Founder/President Harry Grammer, EVP Yana Grammer (his wife), board members, and their son; and (2) a $5,500 unwritten, unapproved loan to Harry and Yana Grammer for 'inadvertent personal use of corporate credit card.' The same return discloses a $50,843 charter-school clawback settlement demanded by John Muir Charter Schools over unmet ADA projections and $34,863 in late rent, lost security deposit, and IRS Form 990/941 late-filing penalties. ProPublica filings show the charity subsequently plunged into severe insolvency (-$487K in TY2020, -$1.21M in TY2021, and -$890K in TY2023).",
+      "amended_return": true,
+      "schedule_l_part_ii_loans": [
+        {
+          "person": "EMERGENCE STAFFING INC",
+          "relationship": "HARRY AND YANA GRAMMER, PRESIDENT & EXECUTIVE VP, OWN EMERGENCE STAFFING",
+          "purpose": "START-UP COSTS",
+          "loan_to_org_checkbox": false,
+          "loan_from_org_checkbox": true,
+          "part_x_balance_sheet_direction": "CONFIRMED ASSET RECEIVABLE OWED BY INSIDER-OWNED S-CORP TO CHARITY (Part X Line 5 = $75,500 EOY [$70,000 + $5,500], $0 BOY; Part X Line 22 = $0 BOY/EOY)",
+          "original_principal_amt": 70000,
+          "balance_due_amt": 70000,
+          "default_ind": false,
+          "board_approval_ind": false,
+          "written_agreement_ind": false
+        },
+        {
+          "person": "HARRY AND YANA GRAMMER",
+          "relationship": "PRESIDENT AND EXECUTIVE VICE PRESIDENT (married couple per Sched O Part VI Line 2)",
+          "purpose": "INADVERTENT PERSONAL USE OF CORPORATE CREDIT CARD",
+          "loan_to_org_checkbox": false,
+          "loan_from_org_checkbox": true,
+          "part_x_balance_sheet_direction": "CONFIRMED ASSET RECEIVABLE OWED BY OFFICERS TO CHARITY (Part X Line 5 = $75,500 EOY [$70,000 + $5,500], $0 BOY; Part X Line 22 = $0 BOY/EOY)",
+          "original_principal_amt": 5500,
+          "balance_due_amt": 5500,
+          "default_ind": false,
+          "board_approval_ind": false,
+          "written_agreement_ind": false
+        }
+      ],
+      "additional_xml_anomalies": {
+        "charter_school_clawback_settlement": "$50,843 Part IX Line 24a ('SETTLEMENT'): Schedule O discloses John Muir Charter Schools demanded a refund of operating funds after New Earth failed to meet projected Average Daily Attendance.",
+        "penalties_and_late_fees": "$34,863 Part IX Line 24d ('FEES'): Schedule O discloses past-due rent ($14K), lost security deposit ($11K), late 2016 Form 990 penalty ($6K), and late 2017 Form 941 payroll tax filing fee ($2K).",
+        "board_family_relationships": "Two married couples tied to governance/management per Schedule O Part VI Line 2: Harry & Yana Grammer (President & EVP) and Jayson & LaShondra Mercurius."
+      }
+    },
+    {
+      "id": "w25-irs-04",
+      "category": "related_party_self_dealing_revoked",
+      "ein": "26-4236328",
+      "org_name": "FRIENDS OF THE HOLLYWOOD CAP PARK",
+      "city": "HOLLYWOOD",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Public Infrastructure / Urban Park Advocacy (Los Angeles)",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2019",
+      "tax_period_begin": "2019-02-01",
+      "tax_period_end": "2020-01-31",
+      "return_ts": "2020-11-13T11:12:57-08:00",
+      "headline_metric_usd": 354894,
+      "headline_metric_label": "Outbound Schedule L Part IV Payments to Board Chair, Board VP & Director Firms ($255K Legal, $76K Rent, $24K Catering) at 98.8%-Gov-Funded, 8-Year Insolvent Nonprofit Later Auto-Revoked by IRS (June 2025)",
+      "irs_provenance": {
+        "object_id": "202043189349307179",
+        "xml_filename": "202043189349307179_public.xml",
+        "zip_filename": "download990xml_2020_8.zip",
+        "zip_member": "202043189349307179_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2020/download990xml_2020_8.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/264236328"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 1684000,
+        "CYTotalRevenueAmt": 1703747,
+        "GovGrantsPctOfRevenue": 98.84,
+        "CYTotalExpensesAmt": 1325168,
+        "CYRevenuesLessExpensesAmt": 378579,
+        "TotalAssetsEOYAmt": 93108,
+        "TotalLiabilitiesEOYAmt": 277336,
+        "NetAssetsOrFundBalancesBOYAmt": -562807,
+        "NetAssetsOrFundBalancesEOYAmt": -184228,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 206018,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($62,748) + Savings ($2,133) + PledgesAndGrants ($24,727) + AccountsReceivable ($3,500) = $93,108 == TotalAssetsGrp EOY",
+        "VotingMembersGoverningBodyCnt": 36,
+        "VotingMembersIndependentCnt": 36,
+        "FamilyOrBusinessRlnInd": false,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": false,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": false
+      },
+      "part_vii_officers": [
+        {
+          "name": "LAURIE L GOLDMAN",
+          "title": "PRESIDENT",
+          "hours": 60.0,
+          "comp": 160000
+        },
+        {
+          "name": "PHILIP AARONS",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "CHRISTOPHER BARTON",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "DAVID BASS",
+          "title": "BOARD MEMBER",
+          "hours": 3.0,
+          "comp": 0
+        },
+        {
+          "name": "JEFF BRIGGS",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "SCOTT CAMPBELL",
+          "title": "Treasurer",
+          "hours": 2.0,
+          "comp": 0
+        },
+        {
+          "name": "KYNDRA CASPER",
+          "title": "Secretary",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "TINA CHOI",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "TRACY CRISTIAN",
+          "title": "BOARD MEMBER",
+          "hours": 2.0,
+          "comp": 0
+        },
+        {
+          "name": "TETLO EMMEN",
+          "title": "BOARD MEMBER",
+          "hours": 3.0,
+          "comp": 0
+        },
+        {
+          "name": "JAMES FELDMAN",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp": 0
+        },
+        {
+          "name": "BRIAN FOLB",
+          "title": "Vice President",
+          "hours": 2.0,
+          "comp": 0
+        },
+        {
+          "name": "ALFRED FRAIJO JR",
+          "title": "Chair",
+          "hours": 2.0,
+          "comp": 0
+        },
+        {
+          "name": "BETTY FRASER",
+          "title": "BOARD MEMBER",
+          "hours": 3.0,
+          "comp": 0
+        },
+        {
+          "name": "DAVID GAJDA",
+          "title": "BOARD MEMBER",
+          "hours": 1.0,
+          "comp": 0
+        }
+      ],
+      "verbatim_schedule_o": [
+        "Form 990, Part VI, Line 11b: Form 990 Review Process: FORM EMAILED TO EXECUTIVE COMMITTEE FOR REVIEW, FOLLOWED BY AN EMAIL TO THE BOARD OF DIRECTORS.",
+        "Form 990, Part VI, Line 12c: Explanation of Monitoring and Enforcement of Conflicts: THE BOARD HAS A CONFLICT OF INTEREST POLICY AND REVIEWS ANNUALLY.",
+        "Form 990, Part VI, Line 19: Other Organization Documents Publicly Available: DOCUMENTS, POLICIES AND FINANCIAL STATEMENTS ARE DOWNLOADED TO GUIDE STAR ONCE TAX RETURNS ARE FILED.",
+        "SCHEDULE D - DONATED SERVICES: IN ACCORDANCE WITH US GAAP CONTRIBUTIONS OF SERVICES ARE RECOGNIZED IF THE SERVICES RECEIVED (a) CREATE OR ENHANCE NONFINANCIAL ASSETS OR (b) REQUIRE SPECIALIZED SKILLS THAT ARE PROVIDED BY INDIVIDUALS POSSESSING THOSE SKILLS, AND (c) THE SERVICES AND COSTS WOULD TYPICALLY NEED TO BE PURCHASED IF NOT PROVIDED BY DONATION. CONTRIBUTED SERVICES THAT DO NOT MEET THE CRITERIA ARE NOT RECOGNIZED.FHCP RECEIVES A SIGNIFICANT AMOUNT OF DONATED SERVICES FROM UNPAID PROFESSIONAL VOLUNTEERS WHO ASSIST IN CARRYING OUT THE ORGANIZATION'S PROGRAM SERVICES.THE DONATED SERVICES CONTRIBUTED ARE AS FOLLOWS: HOURSAARONS, PHILIP 20BARTON,CHRISTOPHER 20BASS, DAVID 150BRIGGS, JEFF 245CAMPBELL, SCOTT - TREAS. 1500CASPER, KYNDRA - SEC. 75CHOI, TINA 50CHRISTIAN, TRACY 50EMMEN, TETLO 256FELDMAN, JAMES 50FOLB, BRIAN - VP 500FRAIJO, ALFRED - CHAIR 2000GAJDA, DAVID 45GLENN, BRADLEY - VP 75GOODWIN, JOHN 150GREEN, DAVID 45HART, PHILIP 75KESSLER, FREDRIC W. 75LABELLE, TRICIA 20LAMBERT, LESLIE - VP 100LEXTON, LAUREN 350LITZ, JAMES W. 75MALAGON, JOSE 45MASSACHI, JACQUES 20POLIFRONIO, SUSAN 75ROMANO, SHARYN 225RYNDERS, SCOTT 45SAYLES,DANA 20SIXT, BRIAN 20SMITH, THADDEUS 450SRIVASTAVA, SAMIR 45GARY, TAGLYAN 75WARNER, TODD 175CHRISTI, VAN CLEVE 85 ------- TOTAL HOURS 7206NON-BOARDBARTOLO, CARMEN 7BESTOR, BARBARA 4CAMPBELL, DOUG 15DALE, JEAN 7DIAZ, AP 16FABIAN, MELISSA 7HAWKES, AMBER 4HAWTHORNE, CHRISTOPHER 4HIRSCH, PAUL 4JOHNSON, NICK 11KNOTT,ALEX 11LARREW, NANCY 10MCCOMB, MEG 7MOLLET, FREDERIQUE 7NORTH, NOELLE 7PIMONT, AMELLE 7QUIGLEY, KIMBERLY 7ROMAS, ROSA 6SCHWIMMER, MELISSA 7SIMMS, ELLA 7SULLIVAN, KATHLEEN 10DAKE WILSON RENEE 10 ------- TOTAL HOURS 175 TOTAL HOURS 7381 @$32.28 = $238,259"
+      ],
+      "cross_checks": {
+        "propublica_multi_year": "11 filings on ProPublica (501(c)(3), ruling 2009-05-01): CHRONICALLY INSOLVENT FOR 8 CONSECUTIVE YEARS \u2014 -$39,193 (TY2015) -> -$106,973 (TY2016) -> -$211,919 (TY2017) -> -$339,714 (TY2018) -> -$562,807 (TY2019) -> -$184,228 (TY2020) -> -$462,722 (TY2021) -> -$550,452 (TY2022), after which it stopped filing.",
+        "usaspending_gov": "No direct federal awards on USAspending.gov (funded via City of Los Angeles / CRA-LA / state park-planning government grants totaling $1,684,000 in TY2019).",
+        "irs_eo_status": "AUTO-REVOKED by the IRS effective June 15, 2025 (posted Sept. 9, 2025; NOT reinstated; absent from Dec. 2026 IRS EO BMF).",
+        "ca_oag_charity_registry": "DELINQUENT on California Attorney General Registry of Charitable Trusts (Registration #CT0179208, SOS #3140693, Hollywood, CA).",
+        "zero_prior_press_coverage": true,
+        "press_search_summary": "Google search for 'Friends of the Hollywood Cap Park' 'Alfred Fraijo' / 'Brian Folb' / revoked / audit / conflict / investigation returned only LA City Clerk planning documents \u2014 zero investigative journalism on its insider payments, 8-year insolvency, or June 2025 IRS revocation."
+      },
+      "finding_summary": "Friends of the Hollywood Cap Park (Hollywood, EIN 26-4236328), a 98.84%-government-funded freeway-park advocacy nonprofit ($1,684,000 gov grants out of $1,703,747 revenue), paid $354,894 (20.83% of total revenue) in verified outbound Schedule L Part IV transactions to firms led by three of its own board leaders in TY2019\u2014$255,000 for EIR legal services to Board Chair Alfred Fraijo Jr.'s firm (Sheppard Mullin), $76,220 for month-to-month office rent to Board VP Brian Folb's firm (Paramount Contractors & Developers), and $23,674 for gala catering to Director Betty Fraser's firm (Dish-Functional, Inc.)\u2014while paradoxically claiming 36/36 (100%) board independence and operating without audited financials, a whistleblower policy, a document-retention policy, or a CEO compensation review process. The charity remained insolvent for eight consecutive years (ending TY2022 at -$550,452 net assets), stopped filing Form 990s, was auto-revoked by the IRS on June 15, 2025, and is Delinquent on the California OAG Registry of Charitable Trusts (#CT0179208).",
+      "schedule_l_part_iv_transactions": [
+        {
+          "name": "ALFRED FRAIJO JR",
+          "relationship": "BOARD CHAIR (Partner at Sheppard Mullin Richter & Hampton LLP)",
+          "amount": 255000,
+          "direction": "Outbound \u2014 EIR legal services paid to Sheppard Mullin (within Part IX OtherExpenses 'EIR CONSULTANTS' = $810,264)",
+          "description": "EIR LEGAL SERVICES PROVIDED BY SHEPPARD MULLIN RICHTER & HAMPTON, LLP"
+        },
+        {
+          "name": "BRIAN FOLB",
+          "relationship": "BOARD VP (Principal at Paramount Contractors and Developers)",
+          "amount": 76220,
+          "direction": "Outbound \u2014 month-to-month office space rent paid to Paramount Contractors and Developers (Part IX OccupancyGrp = $64,480 current year)",
+          "description": "MONTH-TO-MONTH OFFICE SPACE RENT TO PARAMOUNT CONTRACTORS AND DEVELOPERS"
+        },
+        {
+          "name": "BETTY FRASER",
+          "relationship": "MEMBER OF THE BOARD (President of Dish-Functional, Inc.)",
+          "amount": 23674,
+          "direction": "Outbound \u2014 gala catering services paid to Dish-Functional, Inc.",
+          "description": "CATERING SERVICES FOR GALA 2019 10TH ANNIVERSARY"
+        }
+      ],
+      "schedule_l_part_v_verbatim": [
+        "SCH L, PART IV, BUSINESS TRANSACTIONS INVOLVING INTERESTED PERSONS:1 - INTERESTED PERSON(A) NAME OF PERSON: BRIAN FOLB(B) RELATIONSHIP BETWEEN INTERESTED PERSON AND ORGANIZATION: BRIAN FOLB IS A VICE PRESIDENT ON THE BOARD OF DIRECTORS.(C) AMOUNT OF TRANSACTION $76,220.(D) DESCRIPTION OF TRANSACTION: BRIAN FOLB IS A PRINCIPAL AT PARAMOUNT CONTRACTORS AND DEVELOPERS, WHICH RENTS OFFICE SPACE TO THE ORGANIZATION ON A MONTH-TO-MONTH BASIS.(E) SHARING OF ORGANIZATION REVENUES? = NO2 - INTERESTED PERSON(A) NAME OF PERSON: BETTY FRASER (B) RELATIONSHIP BETWEEN INTERESTED PERSON AND ORGANIZATION: BETTY FRASER IS A MEMBER OF THE BOARD OF DIRECTORS.(C) AMOUNT OF TRANSACTION $23,674.(D) DESCRIPTION OF TRANSACTION: BETTY FRASER IS THE PRESIDENT OF DISH-FUNCTIONAL, INC., WHICH PROVIDED CATERING SERVICES TO THE ORGANIZATION'S GALA 2019 10TH ANNIVERSARY: SUNDAY IN THE PARK WITH FRIENDS.(E) SHARING OF ORGANIZATION REVENUES? = NO3 - INTERESTED PERSON(A) NAME OF PERSON: ALFRED FRAIJO JR. (B) RELATIONSHIP BETWEEN INTERESTED PERSON AND ORGANIZATION: ALFRED FRAIJO JR. IS THE CHAIR OF THE BOARD OF DIRECTORS.(C) AMOUNT OF TRANSACTION $255,000.(D) DESCRIPTION OF TRANSACTION: ALFRED FRAIJO JR. IS A PARTNER AT SHEPPARD MULLIN RICHTER & HAMPTON, LLP. (SMRH), WHICH PROVIDED EIR LEGAL SERVICES TO THE ORGANIZATION. (E) SHARING OF ORGANIZATION REVENUES? = NO"
+      ],
+      "board_independence_contradiction": "Form 990 Part VI Lines 1a/1b claim 36/36 (100%) independent voting directors despite disclosing three sitting board leaders (Board Chair Alfred Fraijo Jr., Board VP Brian Folb, and Director Betty Fraser) as interested parties in $354,894 of Schedule L Part IV business transactions."
+    },
+    {
+      "id": "w25-irs-05",
+      "category": "related_party_self_dealing",
+      "ein": "77-0450674",
+      "org_name": "FRIENDS OF JAWBONE CANYON",
+      "city": "CALIFORNIA CITY",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "Public Lands & OHV Recreation Grants (Kern County / Mojave)",
+      "taxonomy_id": "related_party_self_dealing",
+      "tax_yr": "2019",
+      "tax_period_begin": "2019-01-01",
+      "tax_period_end": "2019-12-31",
+      "return_ts": "2020-05-27T15:36:09-07:00",
+      "headline_metric_usd": 320418,
+      "headline_metric_label": "Outbound Schedule L Part IV Contractor Payments to President's & Treasurer's Own Firms ($173K Mohave Gold + $147K J's Maintenance = 32.1% of Revenue) at 93.3%-Gov-Funded Unaudited Nonprofit Running -$622K Deficit",
+      "irs_provenance": {
+        "object_id": "202001489349301630",
+        "xml_filename": "202001489349301630_public.xml",
+        "zip_filename": "download990xml_2020_1.zip",
+        "zip_member": "202001489349301630_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2020/download990xml_2020_1.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/770450674"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 932499,
+        "CYTotalRevenueAmt": 999506,
+        "GovGrantsPctOfRevenue": 93.3,
+        "CYTotalExpensesAmt": 1621379,
+        "CYRevenuesLessExpensesAmt": -621873,
+        "TotalAssetsEOYAmt": 1889015,
+        "TotalLiabilitiesEOYAmt": 13300,
+        "NetAssetsOrFundBalancesBOYAmt": 2497588,
+        "NetAssetsOrFundBalancesEOYAmt": 1875715,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 0,
+        "PartX_Assets_Reconciliation": "Cash ($1,406,263) + AccountsReceivable ($27,780) + Inventories ($34,577) + PrepaidExpenses ($152) + LandBldgEquip ($333,685) + OtherAssets ($86,558) = $1,889,015 == TotalAssetsGrp EOY",
+        "VotingMembersGoverningBodyCnt": 5,
+        "VotingMembersIndependentCnt": 3,
+        "FamilyOrBusinessRlnInd": false,
+        "MaterialDiversionOrMisuseInd": false,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": true,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": false,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": false
+      },
+      "part_vii_officers": [
+        {
+          "name": "RANDY BANIS",
+          "title": "President",
+          "hours": 10.0,
+          "comp": 0
+        },
+        {
+          "name": "DOUG VARNER",
+          "title": "Vice President",
+          "hours": 10.0,
+          "comp": 0
+        },
+        {
+          "name": "CHRIS WALDHEIM",
+          "title": "Treasurer",
+          "hours": 10.0,
+          "comp": 0
+        },
+        {
+          "name": "DESARAE WALLING",
+          "title": "Secretary",
+          "hours": 10.0,
+          "comp": 0
+        },
+        {
+          "name": "LINDA WUCHERPFENNIG",
+          "title": "Director",
+          "hours": 10.0,
+          "comp": 0
+        }
+      ],
+      "verbatim_schedule_o": [
+        "Form 990, Part VI, Line 6: Explanation of Classes of Members or Shareholder: MEMBER VOTE ON POLICY THAT THE BOARD MEMBERS DEEM APPROPRIATE.",
+        "Form 990, Part VI, Line 7a: How Members or Shareholders Elect Governing Body: EACH MEMBER HAS ONE VOTE TO ELECT BOARD MEMBERS.",
+        "Form 990, Part VI, Line 7b: Describe Decisions of Governing Body Approval by Members or Shareholders: EACH VOTING MEMBER HAS THE RIGHT TO VOTE ON GOVERNING BODY DECISIONS THAT THE BOARD OF DIRECTORS BRINGS TO THE MEMBERSHIP.",
+        "Form 990, Part VI, Line 11b: Form 990 Review Process: THE BOARD OF DIRECTORS REVIEW FORM 990 AND SHARE WITH THE VOTING MEMBERS UPON WRITTEN REQUEST AT BOARD MEETINGS. NO REVIEW WAS CONDUCTED OR WILL BE CONDUCTED.",
+        "Form 990, Part VI, Line 12c: Explanation of Monitoring and Enforcement of Conflicts: THE BOARD MEMBERS ALL REVIEW THE CONFLICT OF INTEREST POLICY AND INITIAL THEY HAVE READ AND UNDERSTAND THE POLICY PRIOR TO TAKING A POSITION ON THE BOARD OF DIRECTORS WITH FRIENDS OF JAWBONE.",
+        "Form 990, Part VI, Line 19: Other Organization Documents Publicly Available: GOVERNING DOCUMENTS ARE AVAILABLE FOR REVIEW TO THE GENERAL PUBLIC UPON WRITTEN REQUEST AT ANY BOARD MEETING. DOCUMENTS AVAILABLE TO THE PUBLIC UPON WRITTEN REQUEST."
+      ],
+      "cross_checks": {
+        "propublica_multi_year": "14 filings on ProPublica (501(c)(3), ruling 1998-09-01): continues operating at $1.77M-$2.43M/yr revenue (TY2020-TY2024) with $2.10M net assets in TY2024; TY2019 saw a -$621,873 operating deficit (Rev $999,506 vs Exp $1,621,379).",
+        "usaspending_gov": "No direct federal awards matched on USAspending.gov (funded primarily via California State Parks OHMVR Division grants and BLM cooperative agreements).",
+        "irs_eo_status": "Active in Dec. 2026 IRS EO BMF (subsection 03, status 01, tax_period 202512, revenue_amt $1,723,931, asset_amt $1,793,452); not auto-revoked.",
+        "zero_prior_press_coverage": true,
+        "press_search_summary": "Google search for 'Friends of Jawbone' 'Randy Banis' / 'Mohave Gold' / 'Waldheim' / audit / conflict / investigation returned only OHV trail blogs and founder memorial pages \u2014 zero investigative journalism or audit coverage of its insider contracting."
+      },
+      "finding_summary": "Friends of Jawbone Canyon (California City, EIN 77-0450674), a 93.30%-government-funded Mojave Desert OHV/public-lands nonprofit ($932,499 gov grants out of $999,506 revenue), paid $320,418 (32.06% of total revenue) in verified outbound Schedule L Part IV contractor fees to private companies owned by its own President and Treasurer in TY2019\u2014$173,090 to President Randy Banis's Mohave Gold (GIS, design, project management) and $147,328 to Treasurer Chris Waldheim's J's Maintenance (leased employees)\u2014while both officers reported $0 Part VII compensation. That year the charity ran a -$621,873 operating deficit on a 5-member board (only 3/5 independent) with no audited financial statements, no executive compensation review process, and a self-contradictory Schedule O Line 11b stating 'NO REVIEW WAS CONDUCTED OR WILL BE CONDUCTED' of Form 990.",
+      "schedule_l_part_iv_transactions": [
+        {
+          "name": "MOHAVE GOLD",
+          "relationship": "CONTRACTOR \u2014 President Randy Banis is a principal in Mohave Gold (per Schedule L Part V); reports $0 Part VII officer comp",
+          "amount": 173090,
+          "direction": "Outbound \u2014 cartography, GIS, copywriting, design, programming, and project management services (within Part IX Management Fees $1,112,066 / GIS $84,942)",
+          "description": "CONTRACTED SERVICES (CARTOGRAPHY, GIS, DESIGN, PROJECT MANAGEMENT)"
+        },
+        {
+          "name": "JS MAINTENANCE",
+          "relationship": "CONTRACTOR \u2014 Treasurer Chris Waldheim is a principal in J's Maintenance (per Schedule L Part V); reports $0 Part VII officer comp",
+          "amount": 147328,
+          "direction": "Outbound \u2014 leased employee services (within Part IX Management Fees $1,112,066)",
+          "description": "CONTRACTED SERVICES (LEASED EMPLOYEE SERVICES)"
+        }
+      ],
+      "schedule_l_part_v_verbatim": [
+        "CHRIS WALDHEIM IS A PRINCIPLE IN J'S MAINTENANCE. J'S MAINTENANCE PROVIDE LEASED EMPLOYEE SERVICES.RANDY BANIS IS A PRINCIPLE IN MOHAVE GOLD. MOHAVE GOLD PROVIDES CARTOGRAPHY, GIS, COPYWRITING, DESIGN AND PROGRAMING, AND PROJECT MANAGEMENT SERVICES."
+      ],
+      "schedule_o_contradiction": "Part VI Line 11a is checked 'true', yet verbatim Schedule O Line 11b self-contradicts: 'THE BOARD OF DIRECTORS REVIEW FORM 990 AND SHARE WITH THE VOTING MEMBERS UPON WRITTEN REQUEST AT BOARD MEETINGS. NO REVIEW WAS CONDUCTED OR WILL BE CONDUCTED.'"
+    },
+    {
+      "id": "w25-irs-06",
+      "category": "sworn_asset_diversion",
+      "ein": "68-0239282",
+      "org_name": "Sunburst Projects",
+      "city": "Sacramento",
+      "state": "CA",
+      "subsection": "501(c)(3)",
+      "domain": "HIV/AIDS & Youth Social Services (Sacramento)",
+      "taxonomy_id": "sworn_asset_diversion",
+      "tax_yr": "2019",
+      "tax_period_begin": "2019-01-01",
+      "tax_period_end": "2019-12-31",
+      "return_ts": "2020-10-26T10:10:00-07:00",
+      "headline_metric_usd": 24644,
+      "headline_metric_label": "Sworn Part VI Line 5 Material Diversion of Assets ($23,644\u2013$24,644 Donations Diverted by Former Employee to Another Entity) at 77.8%-Gov-Funded, 3-Year Insolvent Nonprofit Without Whistleblower Policy",
+      "irs_provenance": {
+        "object_id": "202013009349300871",
+        "xml_filename": "202013009349300871_public.xml",
+        "zip_filename": "download990xml_2020_3.zip",
+        "zip_member": "202013009349300871_public.xml",
+        "zip_url": "https://apps.irs.gov/pub/epostcard/990/xml/2020/download990xml_2020_3.zip",
+        "propublica_url": "https://projects.propublica.org/nonprofits/organizations/680239282"
+      },
+      "exact_xml_fields": {
+        "GovernmentGrantsAmt": 638914,
+        "CYTotalRevenueAmt": 821042,
+        "GovGrantsPctOfRevenue": 77.82,
+        "CYTotalExpensesAmt": 898479,
+        "CYRevenuesLessExpensesAmt": -77437,
+        "TotalAssetsEOYAmt": 144849,
+        "TotalLiabilitiesEOYAmt": 227315,
+        "NetAssetsOrFundBalancesBOYAmt": -5029,
+        "NetAssetsOrFundBalancesEOYAmt": -82466,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_BOYAmt": 0,
+        "PartX_Line5_ReceivablesFromOfficersEtcGrp_EOYAmt": 0,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_BOYAmt": 53895,
+        "PartX_Line22_LoansFromOfficersDirectorsGrp_EOYAmt": 42383,
+        "PartX_Assets_Reconciliation": "Cash ($1,200) + PledgesAndGrants ($118,440) + AccountsReceivable ($7,521) + PrepaidExpenses ($9,730) + LandBldgEquip ($7,958) = $144,849 == TotalAssetsGrp EOY",
+        "VotingMembersGoverningBodyCnt": 4,
+        "VotingMembersIndependentCnt": 4,
+        "FamilyOrBusinessRlnInd": false,
+        "MaterialDiversionOrMisuseInd": true,
+        "ConflictOfInterestPolicyInd": true,
+        "WhistleblowerPolicyInd": false,
+        "DocumentRetentionPolicyInd": true,
+        "FSAuditedInd": true,
+        "Form990ProvidedToGvrnBodyInd": true,
+        "CompensationProcessCEOInd": true
+      },
+      "part_vii_officers": [
+        {
+          "name": "Geri Brooks DeLaRosa",
+          "title": "Executive Dir.",
+          "hours": 40.0,
+          "comp": 81000
+        },
+        {
+          "name": "Erik Olson President",
+          "title": "Director",
+          "hours": 0.5,
+          "comp": 0
+        },
+        {
+          "name": "Jake Bradley-Rowe Treasurer",
+          "title": "Director",
+          "hours": 0.5,
+          "comp": 0
+        },
+        {
+          "name": "Brett Anderson Secretary",
+          "title": "Director",
+          "hours": 0.5,
+          "comp": 0
+        },
+        {
+          "name": "Cindy Brown",
+          "title": "Director",
+          "hours": 0.5,
+          "comp": 0
+        }
+      ],
+      "verbatim_schedule_o": [
+        "Form 990, Part VI, Line 5: Description of Material Diversion of Assets: The Sunburst Projects Board of Directors has discovered evidence that indicates that certain donations intended for Sunburst Projects may have been diverted by a former employee to another entity. The Board of Directors terminated the employee in February 2020 for a variety of poor performance issues, including but limited to the alleged misappropriations. The estimated range of loss is between $23,644.24 and $24,644.24. The goal of the Board of Directors is to recoup the lost monies through a settlement process with the former employee.",
+        "Form 990, Part VI, Line 11b: Form 990 Review Process: The Executive Director and the Board of Directors review the 990 before it is filed. In addition, the Organization's tax preparer is available to answer questions from board members.",
+        "Form 990, Part VI, Line 12c: Explanation of Monitoring and Enforcement of Conflicts: EO to review conflict and see if necessitates to discuss with board approval.",
+        "Form 990, Part VI, Line 15a: Compensation Review & Approval Process - CEO, Top Management: Board of Directors have an Annual Review performance and salary standard comparables from Fair Pay for Northern California NonProfits - Compensation and Benefits Survey to determine and approve the compensation of ED. This process last occurred in 2018.",
+        "Form 990, Part VI, Line 15b: Compensation Review and Approval Process for Officers and Key Employees: Executive Director has an Annual Review performance and salary standard comparables from Fair Pay for Northern California NonProfits - Compensation and Benefits Survey to determine and approve the compensation of other officers and key employees. This process last occurred in 2018.",
+        "Form 990, Part VI, Line 19: Other Organization Documents Publicly Available: Sunburst Projects makes available to the public its governing documents and conflicts of interest policy upon request. The financial statements are made available on the organization's website."
+      ],
+      "cross_checks": {
+        "propublica_multi_year": "14 filings on ProPublica (501(c)(3), ruling 1995-03-01): 3 consecutive years of insolvency culminating in the diversion year \u2014 -$16,364 (TY2017) -> -$5,029 (TY2018) -> -$82,466 (TY2019, with only $1,200 cash on hand) \u2014 before expanding sharply to $2.70M revenue and $558,040 net assets by TY2024 ($3.28M revenue in TY2025 per BMF).",
+        "usaspending_gov": "No direct federal awards matched on USAspending.gov (funded primarily via Sacramento County / California Ryan White HIV/AIDS and social-service pass-through grants).",
+        "irs_eo_status": "Active in Dec. 2026 IRS EO BMF (subsection 03, status 01, tax_period 202512, revenue_amt $3,276,848, asset_amt $2,651,645); not auto-revoked.",
+        "zero_prior_press_coverage": true,
+        "press_search_summary": "Google search for 'Sunburst Projects' Sacramento diversion / embezzlement / misappropriation / 'former employee' / audit returned only ProPublica 990 profiles \u2014 zero news or regulatory coverage of the employee diversion."
+      },
+      "finding_summary": "Sunburst Projects (Sacramento, EIN 68-0239282), a 77.82%-government-funded HIV/AIDS and youth-services charity ($638,914 gov grants out of $821,042 revenue), swore on Form 990 Part VI Line 5 that a former employee diverted donations intended for the charity to another entity, with an estimated loss of $23,644.24 to $24,644.24 before the employee's February 2020 termination. The internal diversion struck while the charity had no whistleblower policy, held only $1,200 in cash, relied on a $42,383 cash-flow loan from its Executive Director (verified on Part X Line 22), and fell to its third consecutive year of insolvency (-$82,466 net assets) under a 4-member board averaging 0.5 hours per week.",
+      "schedule_l_part_ii_note": "Schedule L Part II reports a $42,383 loan FROM Executive Director Geri Brooks DeLaRosa TO Sunburst Projects for 'cash flows' (verified on Part X Line 22 LoansFromOfficersDirectorsGrp = $42,383 EOY / $53,895 BOY; Part X Line 5 = $0 BOY/EOY). Correctly classified as an insider loan TO the charity, NOT a loan from the charity.",
+      "sworn_diversion_narrative": "Form 990, Part VI, Line 5: 'The Sunburst Projects Board of Directors has discovered evidence that indicates that certain donations intended for Sunburst Projects may have been diverted by a former employee to another entity. The Board of Directors terminated the employee in February 2020 for a variety of poor performance issues, including but limited to the alleged misappropriations. The estimated range of loss is between $23,644.24 and $24,644.24. The goal of the Board of Directors is to recoup the lost monies through a settlement process with the former employee.'"
+    }
+  ]
+}

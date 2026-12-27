@@ -1,0 +1,492 @@
+{
+  "metadata": {
+    "wave": 25,
+    "hunter": "fac-cal-untapped-25",
+    "generated_at": "2026-12-27",
+    "mission": "Discover 6 significant, provable, previously UNREPORTED California FY2024-FY2026 Federal Audit Clearinghouse (FAC) Single Audit breakthroughs with ZERO overlap against all 390 existing cases and 462 entities in src/data/audit-dataset.json.",
+    "dedup_baseline": {
+      "audit_dataset_cases": 390,
+      "audit_dataset_entities": 462,
+      "overlap_count": 0
+    },
+    "sources_mined": [
+      "GSA Federal Audit Clearinghouse Full Public Dissemination CSVs (app.fac.gov/dissemination/public-data/gsa/full/{general,findings,findings_text}.csv) \u2014 complete scan of 7,779 public California FY2024-FY2026 Single Audits across 4,517 UEIs against 390 existing cases and 462 entities",
+      "GSA Federal Audit Clearinghouse Official Single Audit PDFs (app.fac.gov/dissemination/report/pdf/<report_id>) \u2014 18 California Single Audit PDFs downloaded and audited verbatim via pypdf",
+      "Google Web & News Search \u2014 novelty and zero-prior-press-coverage verification for all 6 final discoveries"
+    ],
+    "disqualified_candidates_audit_trail": [
+      "Scripps Health (2024-09-GSAFAC-0000371311 FY2024 & 2025-09-GSAFAC-0000408614 FY2025): PASSED OVER after checking subsequent FY2025 PDF \u2014 FY2024 FEMA PPE Known QC was $480,606 (not $5.97M total claim), and Scripps Health already refunded the entire $480,606 to Cal OES on Nov 11, 2025 (confirmed by Cal OES Jan 26, 2026); FY2025 Finding 2025-001 had $0 QC and no noncompliance.",
+      "FoodLink for Tulare County, Inc. (2024-12-GSAFAC-0000391381 FY2024 & 2025-12-GSAFAC-0000429305 FY2025): PASSED OVER after verbatim PDF check \u2014 $5,162,798 figure in FY2024 Finding 2024-001 was total federal awards received flagged solely for late FAC filing, and FY2025 Single Audit was completely clean (Unmodified, zero findings).",
+      "DAP Health (2025-06-GSAFAC-0000413606, FY2025): PASSED OVER after verbatim PDF check \u2014 $1,462,691 figure was population/expenditure, while actual Known QC was only $2,075 with Unmodified compliance opinions.",
+      "St. Vincent de Paul Village, Inc. (2025-12-GSAFAC-0000429475, FY2025): PASSED OVER after verbatim PDF check \u2014 $1,445,942 figure was population, while actual Known QC was only $41,729 + $630 with Unmodified compliance opinions and zero Material Weaknesses.",
+      "Golden West Humanitarian Foundation (2025-12-GSAFAC-0000431423, FY2025): PASSED OVER after verbatim PDF check \u2014 $2,389,325 figure was total federal expenditures under ALN 19.800, not questioned costs.",
+      "University Enterprises Corporation at CSUSB (2025-06-GSAFAC-0000409587, FY2025): PASSED OVER after verbatim PDF check \u2014 Unmodified compliance opinions, zero federal Material Weaknesses, and 'None' questioned costs on primary findings."
+    ]
+  },
+  "discoveries": [
+    {
+      "id": "w25-fac-valley-health-associates-fy24-medicaid-disclaimer-qualified-gaap-5-mws",
+      "rank": 1,
+      "track": "GSA FAC Single Audit \u2014 Dual Qualified GAAP & Disclaimer of Federal Compliance Opinion (Medicaid Narcotic Treatment)",
+      "category": "Healthcare / Drug Medi-Cal Opioid Treatment Breakdown (Disclaimer of Compliance Opinion, Qualified GAAP Opinion & 5 Material Weaknesses)",
+      "title": "Valley Health Associates (Salinas, Monterey County \u2014 FY2024 Single Audit, Filed 17 Months Late in Sept 2026): Disclaimer of Opinion on $1.04M Medicaid Narcotic Treatment Compliance, Qualified GAAP Opinion, and 5 Material Weaknesses",
+      "agency": "Valley Health Associates (Medicaid Outpatient & Narcotic Treatment Program / Medication Assisted Treatment \u2014 Pass-Through: County of Monterey)",
+      "region": "Central Valley Corridor",
+      "timeframe": "FY2024 (Year Ended June 30, 2024; Auditor Report August 31, 2026; FAC Accepted September 17, 2026 \u2014 17+ months past March 31, 2025 deadline; no FY2025 Single Audit filed as of Dec 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "critical",
+      "headline_metric": "Rare dual-modification audit failure on $1,044,641 in HHS Medicaid (ALN 93.778) Outpatient & Narcotic Treatment Program (MAT) funds passed through County of Monterey: (1) Disclaimer of Opinion on federal compliance because auditors could not obtain sufficient audit evidence for Activities Allowed/Unallowed, Allowable Costs, or Single Audit threshold tracking (Findings 2024-003 & 2024-004); (2) Qualified GAAP Opinion on financial statements because functional expenses were allocated by management's budgeted estimates with no contemporaneous time records, personnel activity reports, or original program budgets (2024-001); (3) 5 Material Weaknesses (2 financial statement, 3 federal) including unreviewed/unapproved journal entries (2024-002), complete lack of cumulative federal expenditure tracking (unaware it crossed $750K Single Audit threshold, 2024-004), and a 17-month late FAC filing (2024-005).",
+      "amount_low_usd": 1044641,
+      "amount_high_usd": 1044641,
+      "amount_basis": "$1,044,641 is the exact total FY2024 HHS Medicaid (ALN 93.778, pass-through County of Monterey) federal award expenditure subject to the Disclaimer of Opinion on federal compliance (Findings 2024-003 and 2024-004). Questioned costs are explicitly stated as 'unknown' by the auditor because contemporaneous time records, personnel activity reports, and verifiable cost-allocation records did not exist.",
+      "fac_metadata": {
+        "report_id": "2024-06-GSAFAC-0000426532",
+        "auditee_name": "Valley Health Associates",
+        "auditee_ein": "77-0297577",
+        "auditee_uei": "Q3FNCHYKYAL6",
+        "auditee_city": "Salinas",
+        "auditee_state": "CA",
+        "entity_type": "non-profit",
+        "audit_year": 2024,
+        "fy_end_date": "2024-06-30",
+        "auditor_firm": "McGilloway, Ray, Brown & Kaufman",
+        "auditor_report_date": "2026-08-31",
+        "fac_accepted_date": "2026-09-17",
+        "total_federal_expended_usd": 1044641,
+        "gaap_opinion": "Qualified",
+        "federal_compliance_opinion": "Disclaimer of Opinion (ALN 93.778 Grants to States for Medicaid)",
+        "going_concern": false,
+        "low_risk_auditee": false,
+        "subsequent_year_check": "Checked GSA FAC full general.csv through Dec 2026: NO FY2025 Single Audit has been filed yet (UEI Q3FNCHYKYAL6 has only FY2024 accepted 2026-09-17). All 5 Material Weaknesses remain unverified/unresolved.",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2024-001",
+          "scope": "Financial Statement \u2014 Material Weakness & Basis for Qualified GAAP Opinion",
+          "program": "Entity-wide Statement of Functional Expenses & Statement of Activities",
+          "known_questioned_costs_usd": 0,
+          "summary": "Allocated expenses among program services, G&A, and fundraising using budgeted estimates without contemporaneous time records, personnel activity reports, original program budgets, or verifiable documentation, preventing auditors from obtaining sufficient audit evidence and causing a Qualified GAAP Opinion."
+        },
+        {
+          "finding_id": "2024-002",
+          "scope": "Financial Statement \u2014 Material Weakness",
+          "program": "Entity-wide Journal Entries",
+          "known_questioned_costs_usd": 0,
+          "summary": "Internal controls over the journal entry process were not properly implemented; journal entries were not reviewed and approved by management."
+        },
+        {
+          "finding_id": "2024-003",
+          "scope": "Federal Award \u2014 Material Weakness & Basis for Disclaimer of Opinion",
+          "program": "HHS Grants to States for Medicaid (ALN 93.778) \u2014 Outpatient & Narcotic Treatment Program (MAT), pass-through County of Monterey",
+          "known_questioned_costs_usd": null,
+          "questioned_costs_note": "Unknown (auditor disclaimed opinion due to total absence of verifiable time/effort and cost-allocation records)",
+          "summary": "Failed to maintain contemporaneous time records, personnel activity reports, or verifiable documentation required under 2 CFR \u00a7200.405 and \u00a7200.430(i). Payroll and non-payroll allocations between federally funded Medicaid programs and other programs were based on management's budgeted estimates and assumptions after key accounting staff departed without transferring records."
+        },
+        {
+          "finding_id": "2024-004",
+          "scope": "Federal Award \u2014 Material Weakness & Basis for Disclaimer of Opinion",
+          "program": "HHS Grants to States for Medicaid (ALN 93.778) \u2014 SEFA / 2 CFR \u00a7200.501",
+          "known_questioned_costs_usd": 0,
+          "summary": "Maintained no process to track cumulative federal expenditures during FY2024; management was unaware it exceeded the $750,000 Single Audit threshold and did not compile the SEFA until after year-end."
+        },
+        {
+          "finding_id": "2024-005",
+          "scope": "Federal Award \u2014 Material Weakness & Noncompliance",
+          "program": "HHS Grants to States for Medicaid (ALN 93.778) \u2014 2 CFR \u00a7200.512 Data Collection Form",
+          "known_questioned_costs_usd": 0,
+          "summary": "Failed to complete and file the FY2024 Single Audit within nine months of year-end (due March 31, 2025; audit report dated August 31, 2026; FAC accepted September 17, 2026 \u2014 more than 17 months late)."
+        }
+      ],
+      "management_response_summary": "Management acknowledged the severity of all five findings, attributing the breakdown to departure of key accounting personnel without transferring federal award records, and stated it will work with knowledgeable staff to implement allocation policies, journal entry reviews, timely SEFA tracking, and timely FY2025 reporting.",
+      "framing_and_caveats": "No fraud is alleged and exact questioned costs are explicitly 'unknown' rather than quantified as a disallowance; the severity stems from a complete evidentiary collapse (rare Disclaimer of Compliance Opinion + Qualified GAAP Opinion + 5 Material Weaknesses) at a County of Monterey Drug Medi-Cal opioid/methadone treatment provider.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 390 cases and 462 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web search for 'Valley Health Associates' + Salinas + audit/disclaimer/Medicaid/material weakness returned only rehab directories and ProPublica Nonprofit Explorer \u2014 ZERO news articles or investigative reporting on the FY2024 Disclaimer of Opinion or Qualified GAAP Opinion."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000426532",
+        "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv"
+      ]
+    },
+    {
+      "id": "w25-fac-city-of-manteca-fy24-fy25-660k-slfrf-qc-cdbg-transit-failures",
+      "rank": 2,
+      "track": "GSA FAC Single Audit \u2014 Multi-Year Municipal Grant Breakdown (FY2024 $660K Known QC + Qualified Opinion & FY2025 5 Federal Findings)",
+      "category": "Municipal Federal Grant Oversight Breakdown ($660,387 SLFRF Questioned Costs, Qualified Opinion, Transit Double-Billing & Unreviewed HUD Navigation Center)",
+      "title": "City of Manteca (San Joaquin County \u2014 FY2024 & FY2025 Single Audits): $660,387 in Known SLFRF Water-Arrearage Questioned Costs & Qualified Opinion Followed by 5 FY2025 Federal Findings Across FTA Transit and HUD CDBG",
+      "agency": "City of Manteca (Finance, Public Works / Utilities, Transit, and CDBG / Navigation Center)",
+      "region": "Central Valley Corridor",
+      "timeframe": "FY2024\u2013FY2025 (FY2024 ended June 30, 2024, report May 22, 2025, FAC accepted Dec 18, 2025; FY2025 ended June 30, 2025, report Jan 13, 2026, FAC accepted Mar 30, 2026)",
+      "taxonomy_id": "improper_payments",
+      "severity": "high",
+      "headline_metric": "Two consecutive years of municipal Single Audit failures across $20.49M in FY2024\u2013FY2025 federal awards: (1) FY2024 Qualified Compliance Opinion on COVID-19 SLFRF (ALN 21.027, pass-through SWRCB) with $660,387 in KNOWN Questioned Costs (#SA2024-002) after one staff member manually entered water/wastewater customer arrearage credits and the City could not locate documentation showing how or when credits were calculated; (2) Persistent Financial Statement Material Weaknesses and Material Noncompliance in BOTH FY2024 and FY2025 (including unresolved finding 2024-002); (3) 5 FY2025 Federal Findings (#SA2025-001 to #SA2025-005): repeat FTA Transit Cluster (20.507/20.526) reporting/drawdown mismatches (Q3 $430K reported vs. $1.90M drawn; Q4 $1.94M reported vs. $745K drawn), $4,615 in Known QC for charging event-renter cleaning fees to FTA Transit after funds were already spent, and 3 HUD CDBG (14.218) failures \u2014 zero Citizen Participation Plan, zero FY2025 HUD/County reports filed because staff was 'unaware of the reporting requirements,' and starting Navigation Center work BEFORE obtaining mandatory 24 CFR \u00a758.22 HUD environmental clearance.",
+      "amount_low_usd": 665002,
+      "amount_high_usd": 665002,
+      "amount_basis": "Exact sum of auditor-verified Known Questioned Costs across the two consecutive Single Audits: $660,387 in FY2024 (#SA2024-002, SWRCB Extended Water and Wastewater Arrearage Payment Program under SLFRF ALN 21.027) + $4,615 in FY2025 (#SA2025-002, unallowable special event cleaning fees charged to FTA Transit Cluster ALN 20.507/20.526).",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000404509",
+        "prior_report_id": "2024-06-GSAFAC-0000376428",
+        "auditee_name": "City of Manteca",
+        "auditee_ein": "94-6000366",
+        "auditee_uei": "ULRXHTZPJND9",
+        "auditee_city": "Manteca",
+        "auditee_state": "CA",
+        "entity_type": "local",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "auditor_firm": "Maze & Associates",
+        "auditor_report_date": "2026-01-13",
+        "fac_accepted_date": "2026-03-30",
+        "total_federal_expended_usd": 12663644,
+        "prior_year_federal_expended_usd": 7829387,
+        "gaap_opinion": "Unmodified (FY2024 & FY2025; Financial Statement Material Weaknesses & Material Noncompliance in both years)",
+        "federal_compliance_opinion": "FY2024: Qualified (ALN 21.027 SLFRF), Unmodified (20.205, 20.507); FY2025: Unmodified (with 5 federal findings across 20.507/20.526 and 14.218)",
+        "going_concern": false,
+        "low_risk_auditee": false,
+        "subsequent_year_check": "Both FY2024 (accepted 2025-12-18) and FY2025 (accepted 2026-03-30) PDFs downloaded and verified verbatim: Financial Statement Material Weaknesses and Material Noncompliance (including 2024-002 in the Memorandum on Internal Control) persisted into FY2025, FTA Cash Management/Reporting (#SA2024-001) repeated as #SA2025-001, and 4 additional FY2025 federal findings emerged across FTA Transit and HUD CDBG.",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "SA2024-002",
+          "scope": "FY2024 Federal Award \u2014 Material Weakness, Material Noncompliance & Basis for Qualified Opinion",
+          "program": "Treasury COVID-19 SLFRF (ALN 21.027) \u2014 Extended Water & Wastewater Arrearage Payment Program, pass-through CA SWRCB (FAIN A-00216-01)",
+          "known_questioned_costs_usd": 660387,
+          "summary": "In a sample of 40 customer water/wastewater credits, City staff could not locate documentation showing the dates credits were calculated or how they were computed because adjustments were manually entered by one staff member who left. Auditors questioned the full $660,387 charged to the Arrearage Program."
+        },
+        {
+          "finding_id": "SA2025-001",
+          "scope": "FY2025 Federal Award \u2014 Significant Deficiency & Repeat Finding (repeat of SA2024-001)",
+          "program": "DOT COVID-19 Federal Transit Cluster (ALN 20.507, 20.526; FAIN CA-2022-083-00, 2020-206, 2020-212)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Repeat cash management and reporting breakdown: Federal Financial Reports mismatched drawdowns across Q1 ($515,988 reported vs. $110,408 drawn), Q3 ($430,210 reported vs. $1,898,135 drawn), and Q4 ($1,944,112 reported vs. $744,817 drawn), with drawdowns filed 4 months after Q1 and Q3 expenditures."
+        },
+        {
+          "finding_id": "SA2025-002",
+          "scope": "FY2025 Federal Award \u2014 Significant Deficiency & Known Questioned Costs",
+          "program": "DOT COVID-19 Federal Transit Cluster (ALN 20.507, 20.526)",
+          "known_questioned_costs_usd": 4615,
+          "summary": "Charged $4,615 in special event transit-center cleaning fees to federal transit grants even though fees were already covered by event rentals; City admitted it meant to deduct them from the final reimbursement request 'but all grant funds had already been spent.'"
+        },
+        {
+          "finding_id": "SA2025-003 & SA2025-004",
+          "scope": "FY2025 Federal Award \u2014 Noncompliance / Significant Deficiencies",
+          "program": "HUD CDBG Entitlement Grants (ALN 14.218, pass-through San Joaquin County; FAIN A-93-916; $331,659 FY25 expended)",
+          "known_questioned_costs_usd": 0,
+          "summary": "City lacked a required Citizen Participation Plan (#SA2025-003) and failed to submit ANY quarterly progress, annual EEO (HUD/EE-04), or semi-annual MBE reports during FY2025 (#SA2025-004) because staff stated they were 'unaware of the reporting requirements of the grant agreement.'"
+        },
+        {
+          "finding_id": "SA2025-005",
+          "scope": "FY2025 Federal Award \u2014 Noncompliance (24 CFR \u00a758.22 Environmental Review)",
+          "program": "HUD CDBG Entitlement Grants (ALN 14.218, pass-through San Joaquin County)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Relocated its homeless Navigation Center to a new site and began project work BEFORE completing the mandatory 24 CFR \u00a758.22 HUD environmental review certification (not obtained until November 16, 2025)."
+        }
+      ],
+      "management_response_summary": "City referenced separately prepared Corrective Action Plans for all findings; in #SA2025-003 and #SA2025-004 staff acknowledged being unaware of CDBG grant agreement requirements, and in #SA2025-002 acknowledged intending to deduct unallowable cleaning fees after all grant funds were already exhausted.",
+      "framing_and_caveats": "FY2025 compliance opinions returned to Unmodified (down from FY2024's Qualified opinion on SLFRF 21.027), and the FY2024 $660,387 QC stemmed from missing calculation/date documentation rather than proven misappropriation of customer credits; however, Financial Statement Material Weaknesses/Material Noncompliance persisted across both years and 5 federal findings hit Transit and CDBG in FY2025.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 390 cases and 462 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web search for 'City of Manteca' + '660,387' / 'single audit' / 'arrearage' / 'Navigation Center' + 'environmental review' returned ZERO press or investigative coverage of these Single Audit findings."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000376428",
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000404509"
+      ]
+    },
+    {
+      "id": "w25-fac-county-of-ventura-fy25-qualified-health-center-4-mws-elc-sefa-debarment",
+      "rank": 3,
+      "track": "GSA FAC Single Audit \u2014 Major California County ($270.4M Federal Portfolio) Qualified Opinion & 4 Material Weaknesses",
+      "category": "County Federal Grant Oversight Breakdown (Qualified Compliance Opinion on FQHC Health Centers, 100% Debarment-Check Failures & $408K ELC SEFA Overstatement)",
+      "title": "County of Ventura (FY2025 Single Audit, $270.36M Federal Portfolio): Qualified Compliance Opinion on HHS Health Center Cluster, 4 Material Weaknesses Including 100% Vendor Debarment-Check Failures on WIC & CDC ELC, and $408,471 ELC SEFA Overstatement",
+      "agency": "County of Ventura (Health Care Agency / Ambulatory Care, Public Health / WIC, County Executive Office / CDBG, Auditor-Controller)",
+      "region": "Inland Empire & Border / Rural Regions",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Auditor Report Dec 30, 2025 / Single Audit March 2026; FAC Accepted March 30, 2026)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "high",
+      "headline_metric": "Qualified Compliance Opinion and 9 federal audit findings (4 Material Weaknesses, 3 unresolved repeat findings from FY2024) on a $270,363,300 FY2025 federal portfolio: (1) Qualified Opinion & Material Weakness on HHS Health Center Program Cluster (ALN 93.224, $2.11M direct Healthcare for the Homeless grant) for misapplying sliding fee discounts to patient charges and skipping supervisory review (2025-006); (2) Repeat Material Weakness on USDA WIC (ALN 10.557, $4.55M) where 3 of 3 tested contracts ($184,840) omitted mandatory 2 CFR 200 Appendix II provisions, lacked SAM suspension/debarment checks, and 1 of 3 lacked a copy of the approved contract (2025-001, repeat of 2024-002 Not Implemented); (3) Dual Material Weaknesses on CDC COVID-19 ELC (ALN 93.323, $4.14M) \u2014 $408,471 SEFA overstatement of prior-year expenditures (2025-007) and 100% (3 of 3) failure to verify vendor suspension/debarment prior to contracting (2025-009); plus repeat CDBG (14.218) unreviewed FFATA/PR29 reporting (2025-003) and Davis-Bacon certified payroll failures (2025-004).",
+      "amount_low_usd": 408471,
+      "amount_high_usd": 2111360,
+      "amount_basis": "Low bound ($408,471) is the exact auditor-verified SEFA overstatement in CDC COVID-19 ELC (ALN 93.323, Finding 2025-007, Material Weakness) where prior-year FY2024 expenditures were erroneously reported on the FY2025 SEFA. High bound ($2,111,360) is the exact FY2025 federal expenditure of the Health Center Program Cluster (ALN 93.224, H80CS00247) that received the Qualified Compliance Opinion (Finding 2025-006). Note: $0 questioned costs were identified in FY2025.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000412091",
+        "prior_report_id": "2024-06-GSAFAC-0000367933",
+        "auditee_name": "COUNTY OF VENTURA",
+        "auditee_ein": "95-6000944",
+        "auditee_uei": "HG2JKZYYTUT3",
+        "auditee_city": "Ventura",
+        "auditee_state": "CA",
+        "entity_type": "local",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "auditor_firm": "Eide Bailly LLP",
+        "auditor_report_date": "2025-12-30",
+        "fac_accepted_date": "2026-03-30",
+        "total_federal_expended_usd": 270363300,
+        "gaap_opinion": "Unmodified",
+        "federal_compliance_opinion": "Qualified on Health Center Program Cluster (ALN 93.224); Unmodified on all other major programs",
+        "going_concern": false,
+        "low_risk_auditee": false,
+        "subsequent_year_check": "FY2025 (accepted 2026-03-30) is the latest Single Audit on FAC. Verified Summary Schedule of Prior Audit Findings (p. 315): FY2024's FEMA Public Assistance finding (2024-005, $474,776 QC) was marked 'Implemented' in FY2025 (hence NOT claimed as open), while 4 prior findings (2024-002, 2024-003, 2024-007, 2024-008) remained Not Implemented / Partially Implemented and repeated in FY2025.",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-006",
+          "scope": "Federal Award \u2014 Material Weakness, Material Noncompliance & Basis for Qualified Opinion",
+          "program": "HHS Health Center Program Cluster (ALN 93.224; Award 5 H80CS00247-22-00; $2,111,360 FY25 expended)",
+          "known_questioned_costs_usd": 0,
+          "summary": "In a sample of 60 of 3,748 participants, County failed to properly adjust patient charges under its sliding fee discount schedule (42 USC 254b(k)(3)(F)) for 3 patients and performed no supervisory review of sliding fee discounts for 2 patients."
+        },
+        {
+          "finding_id": "2025-001",
+          "scope": "Federal Award \u2014 Material Weakness & Repeat Finding (repeat of 2024-002 Not Implemented)",
+          "program": "USDA WIC (ALN 10.557, pass-through CDPH; Award 22-10307; $4,553,367 FY25 expended)",
+          "known_questioned_costs_usd": 0,
+          "summary": "For 3 of 3 tested procurement contracts ($184,840), County omitted required 2 CFR 200 Appendix II provisions, had ZERO evidence of vendor suspension/debarment checks prior to contracting, and for 1 of 3 could not produce a copy of the approved contract."
+        },
+        {
+          "finding_id": "2025-007",
+          "scope": "Federal Award \u2014 Material Weakness",
+          "program": "HHS/CDC COVID-19 Epidemiology and Laboratory Capacity for Infectious Disease (ELC) (ALN 93.323, pass-through CDPH; Award COVID-19ELC114; $4,139,555 FY25 expended)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Initially overstated FY2025 SEFA expenditures by $408,471 by including expenditures incurred prior to June 30, 2024 that belonged on the FY2024 SEFA (corrected during audit)."
+        },
+        {
+          "finding_id": "2025-009",
+          "scope": "Federal Award \u2014 Material Weakness & Noncompliance",
+          "program": "HHS/CDC COVID-19 ELC (ALN 93.323, pass-through CDPH)",
+          "known_questioned_costs_usd": 0,
+          "summary": "For 3 of 3 tested contracts (out of 12), County had ZERO evidence it verified vendors were not suspended or debarred before contract execution."
+        },
+        {
+          "finding_id": "2025-002, 2025-003, 2025-004, 2025-005, 2025-008",
+          "scope": "Federal Award \u2014 5 Significant Deficiencies (2 Repeat from FY2024)",
+          "program": "WIC (10.557), CDBG Entitlement (14.218), CDBG State/HCD (14.228), CDC ELC (93.323)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Unapproved WIC timecard (2025-002, repeat of 2024-003); unreviewed CDBG PR29 and 3/3 FFATA reports (2025-003, repeat of 2024-007/2024-008); CDBG Davis-Bacon certified payroll oversight gap (2025-004); unreviewed CDBG State reports (2025-005) and ELC quarterly progress report (2025-008)."
+        }
+      ],
+      "management_response_summary": "County management concurred with all 9 FY2025 findings and issued a separate Corrective Action Plan through the Auditor-Controller's Office.",
+      "framing_and_caveats": "Zero questioned costs were identified in FY2025, GAAP opinion was Unmodified, and FY2024's FEMA $474,776 questioned-cost finding (2024-005) was marked Implemented in FY2025. The case reflects systemic countywide internal-control breakdowns across public health and HUD programs (Qualified Opinion + 4 Material Weaknesses + 3 unresolved repeats) on a $270.36M federal portfolio.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 390 cases and 462 entities in src/data/audit-dataset.json (prior dataset mentions of 'Ventura' refer only to Ventura Blvd in Tarzana and Simi Valley hospice clusters).",
+        "web_search_result": "Google web search for 'County of Ventura' + 'single audit' + '2025' + 'qualified opinion'/'sliding fee'/'408,471' returned ZERO news articles or investigative coverage."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000412091",
+        "https://app.fac.gov/dissemination/report/pdf/2024-06-GSAFAC-0000367933"
+      ]
+    },
+    {
+      "id": "w25-fac-our-lady-of-guadalupe-fy25-285k-hud-diversion-qualified-opinion",
+      "rank": 4,
+      "track": "GSA FAC Single Audit \u2014 HUD-Assisted Housing Unauthorized Diversion of $285,552 & Qualified Opinion",
+      "category": "HUD Subsidized Housing Regulatory Violation ($285,552 Unauthorized Operating-Fund Diversion & Qualified Compliance Opinion)",
+      "title": "Our Lady of Guadalupe Housing (Fountain Valley, Orange County \u2014 FY2025 Single Audit, $7.06M HUD Portfolio): Qualified Compliance Opinion, Material Financial-Statement Noncompliance & $285,552 Unauthorized Diversion of HUD Operating Funds",
+      "agency": "Our Lady of Guadalupe (HUD Project Nos. CA16T861008 & 143-11140; Managing Agent: WSH Management)",
+      "region": "Orange County",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Auditor Report October 30, 2025; FAC Accepted February 27, 2026)",
+      "taxonomy_id": "improper_payments",
+      "severity": "high",
+      "headline_metric": "Qualified Compliance Opinion and Noncompliance Material to the Financial Statements on a $7,062,393 HUD-assisted senior housing portfolio (Section 8 HAP ALN 14.195, Section 207/223(f) Mortgage Insurance ALN 14.155, Resident Service Coordinator ALN 14.191): Finding 2025-02 identifies $285,552 in KNOWN Questioned Costs where the Project diverted HUD-restricted operating funds to pay non-Project predevelopment expenses for a planned 29-unit expansion in violation of the HUD Regulatory Agreement \u2014 and management formally disputed the violation, stating it intends to repay the Operating Account only if/when a future HUD Section 241(a) supplemental loan is approved. Also failed to record prior-year proposed audit adjustments due to accounting staff turnover (Finding 2025-01).",
+      "amount_low_usd": 285552,
+      "amount_high_usd": 285552,
+      "amount_basis": "$285,552 is the exact auditor-verified Known Questioned Cost (Finding 2025-02, Basis for Qualified Opinion) representing HUD-restricted project operating funds disbursed for prohibited non-Project predevelopment costs.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000397496",
+        "auditee_name": "Our Lady of Guadalupe",
+        "auditee_ein": "94-3453210",
+        "auditee_ein_note": "FAC general.csv lists auditee_ein 943453210; PDF p. 38 lists Employer Identification Number 95-4345526 (managing agent WSH Management TIN 33-0907545).",
+        "auditee_uei": "M9KXZ5EVV626",
+        "auditee_city": "Fountain Valley",
+        "auditee_state": "CA",
+        "entity_type": "non-profit",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "auditor_firm": "Holthouse Carlin & Van Trigt LLP",
+        "auditor_report_date": "2025-10-30",
+        "fac_accepted_date": "2026-02-27",
+        "total_federal_expended_usd": 7062393,
+        "gaap_opinion": "Unmodified (with Noncompliance Material to Financial Statements noted)",
+        "federal_compliance_opinion": "Qualified",
+        "going_concern": false,
+        "low_risk_auditee": true,
+        "subsequent_year_check": "FY2025 (accepted 2026-02-27) is the latest Single Audit on FAC (FY2024 had zero findings). The $285,552 operating-account diversion remains unrepaid pending a hoped-for future HUD Section 241(a) supplemental loan.",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "2025-02",
+          "scope": "Federal Award \u2014 Significant Deficiency, Material Noncompliance & Basis for Qualified Opinion",
+          "program": "HUD Section 8 HAP (ALN 14.195), Section 207/223(f) Mortgage Insurance (ALN 14.155), Resident Service Coordinator (ALN 14.191)",
+          "known_questioned_costs_usd": 285552,
+          "summary": "Used $285,552 of HUD-restricted Project operating funds to pay non-Project predevelopment costs for an expansion/new construction of 29 additional units, violating the HUD Regulatory Agreement which restricts project funds solely to the operation, maintenance, and benefit of the existing HUD-insured property."
+        },
+        {
+          "finding_id": "2025-01",
+          "scope": "Financial Statement \u2014 Significant Deficiency & HUD Chapter 2 Noncompliance",
+          "program": "HUD Project Nos. CA16T861008 and 143-11140",
+          "known_questioned_costs_usd": 0,
+          "summary": "Failed to record proposed audit adjustments from previous years in the financial records due to accounting staff turnover."
+        }
+      ],
+      "management_response_summary": "For 2025-01, management acknowledged the error and agreed to record proposed adjustments. For 2025-02 ($285,552), management pushed back, citing legal counsel's advice and a HUD Concept Meeting Proposal as grounds to use available operating cash for 29-unit predevelopment while seeking a future HUD Section 241(a) supplemental loan to repay the Operating Account.",
+      "framing_and_caveats": "No theft or personal enrichment is alleged; the funds went toward predevelopment of a planned 29-unit affordable housing expansion on the same parcel, and the property scored 94 on HUD's REAC/NSPIRE inspection. However, auditors rejected management's legal interpretation, issued a Qualified Compliance Opinion + Material Financial-Statement Noncompliance, and questioned the full $285,552.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 390 cases and 462 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web search for 'Our Lady of Guadalupe' + 'Fountain Valley' + '285,552'/predevelopment/HUD audit returned ZERO press or investigative coverage."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000397496"
+      ]
+    },
+    {
+      "id": "w25-fac-city-of-concord-fy25-ira-forestry-qualified-92k-qc-37pct",
+      "rank": 5,
+      "track": "GSA FAC Single Audit \u2014 Municipal IRA Urban Forestry Grant Qualified Opinion (37.1% of Grant Questioned)",
+      "category": "Municipal Federal Grant Overbilling (Qualified Opinion, 2 Material Weaknesses & 37.1% of IRA Urban Forestry Expenditures Questioned)",
+      "title": "City of Concord (Contra Costa County \u2014 FY2025 Single Audit, $9.20M Federal Portfolio): Qualified Compliance Opinion & 2 Material Weaknesses on USDA IRA Urban Forestry Grant \u2014 $92,209 (37.1% of Program Spend) Questioned for Unsupported Payroll & Front-Loaded Indirect Costs",
+      "agency": "City of Concord (Public Works Department & Finance Department \u2014 Pass-Through: The Trust for Public Land)",
+      "region": "Alameda County & East Bay / Oakland",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Auditor Report Dec 29, 2025; FAC Accepted March 31, 2026)",
+      "taxonomy_id": "improper_payments",
+      "severity": "high",
+      "headline_metric": "Qualified Compliance Opinion and 2 Material Weaknesses on the City of Concord's USDA Inflation Reduction Act Urban & Community Forestry Program grant (ALN 10.727, FAIN 24-CA-11132544-011, pass-through The Trust for Public Land): auditors questioned $92,209 out of $248,335 in total FY2025 grant expenditures \u2014 37.1% of the entire program's spending. In #SA2025-001 ($69,121 Known QC), Public Works bypassed Finance review to submit reimbursement requests (one tested timecard showed 3 hours worked vs. 5 hours billed) and Finance booked an $85,762 journal entry ($69,121 payroll/benefits) that subsequent investigation found was NOT supported by employee timesheets. In #SA2025-002 ($23,088 Known QC), staff front-loaded and billed 100% of the entire $29,800 indirect-cost budget on the very first reimbursement request before incurring the direct costs (only $6,712 was allowable at 3.1% of $218,535 direct costs).",
+      "amount_low_usd": 92209,
+      "amount_high_usd": 92209,
+      "amount_basis": "Exact sum of auditor-verified Known Questioned Costs on ALN 10.727: $69,121 (#SA2025-001, unsupported payroll and benefits added to grant expenditures without timesheet support) + $23,088 (#SA2025-002, excess indirect costs billed above the 3.1% direct-cost ratio).",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000404410",
+        "auditee_name": "City of Concord",
+        "auditee_ein": "94-6000315",
+        "auditee_uei": "R18EUE4LETK7",
+        "auditee_city": "Concord",
+        "auditee_state": "CA",
+        "entity_type": "local",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "auditor_firm": "Maze & Associates",
+        "auditor_report_date": "2025-12-29",
+        "fac_accepted_date": "2026-03-31",
+        "total_federal_expended_usd": 9195778,
+        "gaap_opinion": "Unmodified",
+        "federal_compliance_opinion": "Qualified on USDA IRA Urban & Community Forestry Program (ALN 10.727); Unmodified on Highway Planning & Construction (ALN 20.205)",
+        "going_concern": false,
+        "low_risk_auditee": false,
+        "subsequent_year_check": "FY2025 (accepted 2026-03-31) is the latest Single Audit on FAC. As of report issuance, City staff remained in discussions with pass-through grantor The Trust for Public Land on whether to return the questioned funds or offset future reimbursements.",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "SA2025-001",
+          "scope": "Federal Award \u2014 Material Weakness & Basis for Qualified Opinion",
+          "program": "USDA Inflation Reduction Act Urban & Community Forestry Program (ALN 10.727; FAIN 24-CA-11132544-011; pass-through The Trust for Public Land; $248,335 FY25 expended)",
+          "known_questioned_costs_usd": 69121,
+          "summary": "Public Works submitted reimbursement requests bypassing Finance review due to department turnover (one sampled employee worked 3 hours on timecard vs. 5 hours billed). Finance recorded an $85,762 journal entry ($69,121 payroll/benefits) to match the reimbursement request, then discovered employee timesheets did not support the $69,121 payroll/benefit charges."
+        },
+        {
+          "finding_id": "SA2025-002",
+          "scope": "Federal Award \u2014 Material Weakness & Basis for Qualified Opinion",
+          "program": "USDA Inflation Reduction Act Urban & Community Forestry Program (ALN 10.727)",
+          "known_questioned_costs_usd": 23088,
+          "summary": "Billed 100% of the entire $29,800 budgeted indirect costs on the very first reimbursement request before incurring direct costs; based on $218,535 in FY2025 direct costs (3.1% rate = $6,712 allowable), $23,088 was billed in excess of allowable indirect costs."
+        }
+      ],
+      "management_response_summary": "City referenced its separately prepared Corrective Action Plan and confirmed it is in discussions with The Trust for Public Land to resolve the $92,209 via repayment or credit against future reimbursement requests.",
+      "framing_and_caveats": "Financial statements and the City's Highway Planning & Construction program (20.205) received Unmodified opinions with no financial statement findings; the Qualified Opinion and 37.1% questioned-cost rate are concentrated entirely in the $248,335 USDA IRA Urban Forestry grant.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 390 cases and 462 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web search for 'City of Concord' + '69,121'/'92,209'/'Urban & Community Forestry' returned only the raw municipal PDF on cityofconcord.org \u2014 ZERO press or investigative coverage."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000404410",
+        "https://www.cityofconcord.org/DocumentCenter/View/15233/2025-Single-Audit"
+      ]
+    },
+    {
+      "id": "w25-fac-san-diego-christian-college-fy25-going-concern-composite-minus-1-qualified-restatement",
+      "rank": 6,
+      "track": "GSA FAC Single Audit \u2014 3rd Consecutive Genuine Going Concern Warning, -1.0 ED Composite Score & Qualified Title IV Opinion",
+      "category": "Higher Education Insolvency & Title IV Compliance Collapse (3rd Consecutive Going Concern, -1.0 Composite Score, $562K Restatement & Qualified SFA Opinion)",
+      "title": "San Diego Christian College (Santee, San Diego County \u2014 FY2025 Single Audit): 3rd Consecutive Going Concern Warning (-$3.85M Unrestricted Deficit), -1.0 Federal Composite Score, $562,186 FY2024 Restatement, $705K Insider Loan Forgiveness & Qualified Title IV Opinion (80% Late R2T4 Refunds, 84.2% Exit-Counseling Failure)",
+      "agency": "San Diego Christian College (U.S. Department of Education Title IV Student Financial Assistance Cluster)",
+      "region": "San Diego County & City",
+      "timeframe": "FY2025 (Year Ended June 30, 2025; Auditor Report March 30, 2026; FAC Accepted March 31, 2026; 3rd consecutive Going Concern FY2023\u2013FY2025)",
+      "taxonomy_id": "unverified_spending",
+      "severity": "critical",
+      "headline_metric": "Genuine 3rd consecutive Going Concern paragraph ('Substantial Doubt About the College's Ability to Continue as a Going Concern', FY2023\u2013FY2025) paired with a Qualified Compliance Opinion and 4 Material Weaknesses (1 FS repeat + 3 Federal) on $1,491,506 in Title IV Student Financial Assistance: (1) Unrestricted net asset deficit deepened to -$3,854,109 as of June 30, 2025, driving the College's U.S. Dept. of Education Financial Responsibility Composite Score down to -1.0 (minimum passing score is 1.5; Finding 2025-001 MW/Material Noncompliance), requiring a $606,000 irrevocable Letter of Credit and Heightened Cash Monitoring (HCM2 in 2023\u20132024 after WSCUC moved to withdraw accreditation, HCM1 from Dec 2024); (2) Repeat FY2024 Financial Statement Restatement (FS Finding 2025-001, repeat of 2024-002; Note 10) slashing previously overstated FY2024 Accounts Receivable by $562,186 ($1.25M -> $687K); (3) 80% error rate (4 of 5 students due refunds) on Return of Title IV (R2T4) refunds paid up to 117 days late (Finding 2025-002 MW); (4) 84.2% error rate (16 of 19 sampled borrowers) on missing/late Federal Direct Loan exit counseling (Finding 2025-003 MW); (5) Emergency insider rescue: $25,000 trustee loan in Dec 2025 unpaid past its Feb 2026 due date, plus $705,000 in board-member/former-COO private loans & accrued interest forgiven in Feb\u2013Mar 2026.",
+      "amount_low_usd": 562186,
+      "amount_high_usd": 3854109,
+      "amount_basis": "Low bound ($562,186) is the exact FY2024 Accounts Receivable overstatement corrected in the Note 10 restatement (FS Finding 2025-001, repeat of 2024-002). High bound ($3,854,109) is the exact unrestricted net asset deficit as of June 30, 2025 (Note 12, Going Concern) driving the -1.0 ED Composite Score and $606,000 Letter of Credit on $1,491,506 in FY2025 Title IV federal aid.",
+      "fac_metadata": {
+        "report_id": "2025-06-GSAFAC-0000412785",
+        "prior_report_ids": [
+          "2024-06-GSAFAC-0000363190",
+          "2023-06-GSAFAC-0000027765"
+        ],
+        "auditee_name": "San Diego Christian College",
+        "auditee_ein": "95-2668328",
+        "auditee_uei": "LZV4HLFF3843",
+        "auditee_city": "Santee",
+        "auditee_state": "CA",
+        "entity_type": "higher-ed",
+        "audit_year": 2025,
+        "fy_end_date": "2025-06-30",
+        "auditor_firm": "Weworski & Associates",
+        "auditor_report_date": "2026-03-30",
+        "fac_accepted_date": "2026-03-31",
+        "total_federal_expended_usd": 1491506,
+        "gaap_opinion": "Unmodified with Genuine Going Concern Emphasis-of-Matter Paragraph & Emphasis-of-Matter for Prior-Year Restatement",
+        "federal_compliance_opinion": "Qualified on Student Financial Assistance Cluster (ALNs 84.007, 84.033, 84.038, 84.063, 84.268)",
+        "going_concern": true,
+        "going_concern_verified_verbatim": "Yes \u2014 Independent Auditors' Report p. 4 ('Substantial Doubt About the College's Ability to Continue as a Going Concern') and Note 12 ('net assets (deficits) without donor restriction total ($3,854,109) as of June 30, 2025. Given these financial conditions, management is aware of significant doubts regarding the College's ability to continue as a going concern within one year'). 3rd consecutive year (FY2023, FY2024, FY2025).",
+        "low_risk_auditee": false,
+        "subsequent_year_check": "FY2025 (accepted 2026-03-31) is the latest Single Audit on FAC; Note 14 Subsequent Events (evaluated through March 30, 2026) documents an unpaid Dec 2025 $25,000 trustee loan past its Feb 2026 maturity and Feb\u2013Mar 2026 forgiveness of $565,000 principal + $140,000 accrued interest ($705,000 total) in insider loans from a board member and former COO.",
+        "existing_entity_id": null
+      },
+      "verified_findings": [
+        {
+          "finding_id": "FS 2025-001",
+          "scope": "Financial Statement \u2014 Material Weakness & Repeat Finding (repeat of 2024-002)",
+          "program": "Entity-wide Financial Statements (Note 10 Restatement)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Restated FY2024 financial statements after discovering Accounts Receivable was overstated by $562,186 ($1,248,887 previously stated vs. $686,701 restated), deepening FY2024 total net asset deficit from -$1,912,674 to -$2,474,860."
+        },
+        {
+          "finding_id": "2025-001",
+          "scope": "Federal Award \u2014 Material Weakness, Material Noncompliance & Basis for Qualified Opinion",
+          "program": "ED Student Financial Assistance Cluster (ALNs 84.007, 84.033, 84.038, 84.063, 84.268; $1,491,506 FY25 expended)",
+          "known_questioned_costs_usd": 0,
+          "summary": "Failed U.S. Dept. of Education financial responsibility standard (34 CFR \u00a7668.172) with a calculated Composite Score of -1.0 (minimum required 1.5), requiring a $606,000 irrevocable Letter of Credit and Heightened Cash Monitoring."
+        },
+        {
+          "finding_id": "2025-002",
+          "scope": "Federal Award \u2014 Material Weakness, Material Noncompliance & Basis for Qualified Opinion",
+          "program": "ED Student Financial Assistance Cluster (R2T4 \u2014 34 CFR \u00a7668.22)",
+          "known_questioned_costs_usd": 0,
+          "summary": "80% error rate (4 of 5 withdrawn students due refunds): paid 6 Title IV refunds totaling $8,633 between 18 and 117 days late (including 3 Direct Loan refunds returned 96, 109, and 117 days late on Dec 12, 2025)."
+        },
+        {
+          "finding_id": "2025-003",
+          "scope": "Federal Award \u2014 Material Weakness, Material Noncompliance & Basis for Qualified Opinion",
+          "program": "ED Student Financial Assistance Cluster (FDLP Exit Counseling \u2014 34 CFR \u00a7685.304(b))",
+          "known_questioned_costs_usd": 0,
+          "summary": "84.2% error rate in a statistically valid sample (16 of 19 borrowers): failed to provide required Federal Direct Loan exit counseling within 30 days of withdrawal or graduation."
+        }
+      ],
+      "management_response_summary": "The College concurred with all findings and outlined corrective action plans; Note 12 cites donor fundraising, academic restructuring, vendor debt settlements, and expense controls, while Note 14 shows $705,000 in insider debt forgiveness in Feb\u2013Mar 2026.",
+      "framing_and_caveats": "No federal questioned costs were assessed (late R2T4 refunds totaling $8,633 were eventually returned by Dec 2025) and GAAP opinion remained Unmodified despite the Going Concern paragraph and FY2024 restatement. However, the combination of 3 consecutive Going Concern warnings, a -1.0 ED Composite Score, a $562K AR restatement, $705K emergency insider debt forgiveness, and 80%\u201384.2% Title IV compliance error rates represents severe institutional distress.",
+      "novelty_verification": {
+        "dataset_overlap": "ZERO overlap across all 390 cases and 462 entities in src/data/audit-dataset.json.",
+        "web_search_result": "Google web search for 'San Diego Christian College' + 'composite score'/'going concern' '2025'/'84.2%'/'exit counseling' returned only ProPublica Nonprofit Explorer and historical 2020-2021 ED composite score spreadsheets \u2014 ZERO press or investigative coverage of the FY2025 Single Audit findings."
+      },
+      "provenance_urls": [
+        "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000412785",
+        "https://projects.propublica.org/nonprofits/organizations/952668328"
+      ]
+    }
+  ]
+}

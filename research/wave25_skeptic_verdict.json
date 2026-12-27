@@ -1,0 +1,307 @@
+{
+  "metadata": {
+    "wave": 25,
+    "verifier": "breakthrough-skeptic-25",
+    "verified_utc": "2026-12-27T01:05:30Z",
+    "audit_dataset_checked": "/home/antigravity/cole-dexter/california-audit/src/data/audit-dataset.json (390 cases, 462 entities)",
+    "zero_overlap_result": "PASS \u2014 0 case/EIN/NPI/UEI/nested-entity overlaps across all 24 Wave 25 hits against audit-dataset.json and across the 4 Wave 25 files.",
+    "reusable_entity_ids_in_entity_directory": {
+      "County of Ventura": null,
+      "City of Concord": null,
+      "City of Manteca": null,
+      "RTI International": null,
+      "note": "None of the 24 Wave 25 target entities currently exist in entity_directory (prior 'ventura county' text mentions refer only to Simi Valley post-acute border clusters, FEMA Cat Z, and CERL-20 pension context). All 24 hits require new entity_id entries."
+    },
+    "summary_counts": {
+      "total_evaluated": 24,
+      "CONFIRMED_UNREPORTED_BREAKTHROUGH": 6,
+      "CONFIRMED_WITH_CAVEAT": 18,
+      "REJECT": 0
+    },
+    "major_adversarial_catches": [
+      "w25-cms-02 (Amable R. Aguiluz Jr., MD, NPI 1598812596): Miner framed Dr. Aguiluz as an un-sanctioned solo practitioner with zero enforcement. Adversarial search uncovered two 2026 HHS Departmental Appeals Board ALJ decisions \u2014 Amable Aguiluz, Jr., M.D., DAB CR6964 (Aug. 21, 2026) and St. Joseph Healthcare Agency, Inc., DAB CR6879 (Apr. 20, 2026) \u2014 proving CMS revoked Dr. Aguiluz's Medicare enrollment and billing privileges effective Dec. 15, 2024 under 42 CFR \u00a7 424.535(a)(19) (undue-risk affiliation as Medical Director of revoked Forever In Peace Hospice Care, Inc.), imposed a 10-year reenrollment bar, and placed him on the CMS Preclusion List. His CY2024 $7.52M Part D specialty-generic outlier remains previously unreported and is upgraded/corrected to CONFIRMED_WITH_CAVEAT with mandatory citation of DAB CR6964/CR6879.",
+      "w25-fac-06 (San Diego Christian College, UEI LZV4HLFF3843): Adversarial press search uncovered extensive 2017\u20132019 local investigative coverage (inewsource, KPBS, CBS8, Times of San Diego) of SDCC's earlier FY2014 failing composite score (0.1), 2018 FTB suspension, and 2019 WSCUC probation. However, ZERO press has reported the newly accepted FY2025 Single Audit (4th consecutive Going Concern FY2022\u2013FY2025 per live FAC general.csv, -$3.85M unrestricted deficit, -1.0 Composite Score, $562,186 FY2024 AR restatement, $705K Feb\u2013Mar 2026 insider loan forgiveness, 80% late R2T4 refunds, 84.2% exit-counseling failures). Rated CONFIRMED_WITH_CAVEAT with mandatory historical-press disclosure.",
+      "w25-ca-01 (RTI International, EIN 56-0686338): Mandatory statutory distinction verified \u2014 CDPH ($6.15M) and HCAI ($900K) disbursements are fee-for-service external consulting/research procurement contracts, NOT charitable solicitations or 501(c)(3)-exclusive grants, and RTI remains an active $1.40B NC 501(c)(3).",
+      "w25-ca-05 & w25-ca-06 (Academy for Early Learning & Wild Things Learning Center): Mandatory 7 CFR \u00a7 226.2 statutory distinction verified \u2014 CACFP allows qualifying for-profit childcare centers, so IRS revocation/off-BMF status alone does not make CDSS payments automatically unlawful; must be framed strictly as nonprofit regulatory/tax-exemption vetting and transparency gaps."
+    ]
+  },
+  "verdicts": [
+    {
+      "id": "w25-cms-01",
+      "source_file": "wave25_cms_partd_vasc_hits.json",
+      "entity": "Angie-Kolleen Tan, DNP, FNP-BC (NPI 1063961324)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified live via CMS Part D CY2024 ($6,625,842.90; 4,734 claims; 532 benes) & CY2023 ($3,046,936.72; +117.5% YoY), NPPES v2.1 (Active, SoleProp=YES), CMS Revalidation (Karpus Medical Group Inc 9; Summit Neurology Inc 18), HHS OIG LEIE (0 matches across 84,316 rows), and Google Search (0 DOJ/FCA/press).",
+      "mandatory_caveats": [
+        "Prominently disclose multi-facility LTC/psychiatric caseload (~40 LA/Ventura facilities via Karpus Medical Group Inc & Summit Neurology Inc) that contextualizes high neuropsychiatric prescribing volume.",
+        "Frame strictly as an uncharged CMS Part D statistical utilization outlier with zero allegation of fraud or unlawful conduct."
+      ]
+    },
+    {
+      "id": "w25-cms-02",
+      "source_file": "wave25_cms_partd_vasc_hits.json",
+      "entity": "Amable R. Aguiluz Jr., MD (NPI 1598812596)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified live via CMS Part D CY2024 ($7,516,831.56; 24,499 claims; 988 benes) & CY2023 ($5,313,170.87; +41.5% YoY), NPPES v2.1 (Active, SoleProp=YES), CMS Revalidation ([]), HHS OIG LEIE (0 matches). ADVERSARIAL CATCH: Verified via HHS DAB CR6879 (Apr. 20, 2026) and Snell & Wilmer summary of DAB CR6964 (Aug. 21, 2026) that CMS revoked Dr. Aguiluz's Medicare enrollment effective Dec. 15, 2024 under 42 CFR \u00a7 424.535(a)(19) (hospice affiliation with revoked Forever In Peace Hospice Care, Inc.), imposed a 10-year reenrollment bar, and placed him on the CMS Preclusion List.",
+      "mandatory_caveats": [
+        "CRITICAL CORRECTION: Do NOT describe Dr. Aguiluz as an active/un-sanctioned Medicare prescriber. Explicitly cite Amable Aguiluz, Jr., M.D., DAB CR6964 (Aug. 21, 2026) and St. Joseph Healthcare Agency, Inc., DAB CR6879 (Apr. 20, 2026) documenting CMS's Dec. 15, 2024 administrative revocation under 42 CFR \u00a7 424.535(a)(19), 10-year reenrollment bar, and CMS Preclusion List placement (which followed his CY2024 $7.52M Part D prescribing outlier).",
+        "Clarify that the Dec. 2024 revocation was an administrative enrollment action tied to hospice medical-director affiliation \u2014 not a criminal conviction, False Claims Act judgment, or OIG LEIE exclusion \u2014 and that the CY2024 $7.52M Part D specialty-generic outlier itself has zero prior press coverage."
+      ]
+    },
+    {
+      "id": "w25-cms-03",
+      "source_file": "wave25_cms_partd_vasc_hits.json",
+      "entity": "Mark R. Honzel, MD (NPI 1083761670)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified live via CMS Part D CY2024 ($7,433,266.53; 7,186 claims; 111 benes) & CY2023 ($7,336,339.81), NPPES v2.1 (0 records = post-CY2024 deactivation), CMS Revalidation (Mrh Medical Group Inc, reass=1), HHS OIG LEIE (0 matches). Public directories confirm 44+ years of practice in Internal Medicine / Addiction Medicine; unrelated 1995 NY/CA license discipline occurred 30+ years ago with zero recent DOJ/FCA/Board enforcement tied to Part D prescribing.",
+      "mandatory_caveats": [
+        "Explicitly disclose his HIV-focused internal-medicine/addiction-medicine panel (Biktarvy $663K, Egrifta SV $229K) and that Serostim (somatropin) is FDA-approved for HIV-associated wasting.",
+        "Note that post-CY2024 NPPES deactivation is consistent with retirement after 44+ years in practice, with zero OIG LEIE exclusion and zero DOJ/FCA charges.",
+        "Frame strictly as an uncharged statistical outlier."
+      ]
+    },
+    {
+      "id": "w25-cms-04",
+      "source_file": "wave25_cms_partd_vasc_hits.json",
+      "entity": "Lifescan Diagnostic Corp (1821797630) & Labtech Inc (1205524253)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified live via CMS Part B CY2024 ($1,642,799.38 + $1,577,841.28 = $3,220,640.66; +15.8% YoY) & CY2023 ($1,517,781.82 + $1,262,451.26 = $2,780,233.08), NPPES v2.1 (both Authorized Official PETROS PATATANIAN; enumerated 2023-03-01 & 2023-04-27), HHS OIG LEIE (0 matches for CA entities; SC 'Labtech Diagnostic, LLC' NPI 1386915700 is unrelated), 0 DOJ/press.",
+      "mandatory_caveats": [
+        "Maintain strictly factual, uncharged CMS Part B & NPPES common-official statistical-cluster framing."
+      ]
+    },
+    {
+      "id": "w25-cms-05",
+      "source_file": "wave25_cms_partd_vasc_hits.json",
+      "entity": "DJ Diagnostic Services Inc (1306190467) & DVT Diagnostic Services Inc (1649310707)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified live via CMS Part B CY2024 ($1,148,876.45 + $891,425.95 = $2,040,302.40) & CY2023 ($1,393,716.45 + $655,231.87 = $2,048,948.32), NPPES v2.1 (both co-located at 7345 Topanga Canyon Blvd, Canoga Park under Authorized Official DAVIT BAKHCHINYAN), HHS OIG LEIE (0 matches), 0 DOJ/press.",
+      "mandatory_caveats": [
+        "Maintain strictly factual, uncharged CMS Part B & NPPES co-located dual-NPI statistical-cluster framing."
+      ]
+    },
+    {
+      "id": "w25-cms-06",
+      "source_file": "wave25_cms_partd_vasc_hits.json",
+      "entity": "First Choice Mobile Radiology Service LLC (NPI 1578637369)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified live via CMS Part B CY2024 ($2,415,296.23; 55,669 services; 9,761 benes; +16.4% YoY) & CY2023 ($2,074,934.74), NPPES v2.1 (Active, Authorized Official KURT STEWART, enum 2006-11-20), HHS OIG LEIE (0 matches), 0 DOJ/press.",
+      "mandatory_caveats": [
+        "Explicitly disclose that a higher R0070 single-patient transport share (78.3% vs. 72.1% CA aggregate) can legitimately reflect a larger share of homebound single-residence visits versus multi-patient SNF trips.",
+        "Frame strictly as an uncharged statistical billing-ratio outlier."
+      ]
+    },
+    {
+      "id": "w25-irs-01",
+      "source_file": "wave25_irs_xml_hits.json",
+      "entity": "Central Valley Resource Center (EIN 77-0448258)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified directly in raw 2020 IRS TEOS XML (download990xml_2020_7.zip -> 202042329349300244_public.xml): PartX_L5 ReceivablesFromOfficersEtcGrp = $94,150 EOY / $98,807 BOY, PartX_L22 = $0, TotalAssets = $121,388, LoanOutstandingInd = false (Schedule L omitted). Verified ProPublica ($0 rev in TY2024), Dec. 2026 IRS EO BMF (active, $0 rev), and CA OAG Registry (#105805 Delinquent). 0 prior press.",
+      "mandatory_caveats": []
+    },
+    {
+      "id": "w25-irs-02",
+      "source_file": "wave25_irs_xml_hits.json",
+      "entity": "Ivie League Christian Preschool (EIN 95-4360233)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified raw 2020 IRS TEOS XML (202041479349301459_public.xml; TotalAssets=$56,647, PartX_L5=$0, PartX_L22=$0), ProPublica (TY2019 rev $1,122,800; TY2020 insolvency -$99,627), Dec. 8, 2026 IRS Auto-Revocation list (revoked 15-MAY-2024, unreinstated, absent from Dec. 2026 BMF), CA OAG Registry (#086680 Delinquent), and Google Search (0 prior press).",
+      "mandatory_caveats": []
+    },
+    {
+      "id": "w25-irs-03",
+      "source_file": "wave25_irs_xml_hits.json",
+      "entity": "New Earth Organization (EIN 33-0705045)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified raw Amended TY2018 IRS TEOS XML (202043089349302084_public.xml): PartX_L5 ReceivablesFromOfficersEtcGrp = $75,500 EOY, PartX_L22 = $0, TotalAssets = $2,874,620, LoanOutstandingInd = 1. Verified ProPublica multi-year trajectory (TY2024 rev $4,850,616, net assets recovered to +$207,105) and Dec. 2026 IRS EO BMF (active). 0 prior press.",
+      "mandatory_caveats": [
+        "Disclose that per Schedule O, New Earth Organization became sole owner of Emergence Staffing Inc. after Dec. 31, 2018.",
+        "Disclose subsequent financial recovery: after deep TY2020\u2013TY2023 insolvency (-$1.21M in TY2021), the charity remained an active 501(c)(3) and recovered to positive $207,105 net assets on $4.85M revenue in TY2024."
+      ]
+    },
+    {
+      "id": "w25-irs-04",
+      "source_file": "wave25_irs_xml_hits.json",
+      "entity": "Friends of the Hollywood Cap Park (EIN 26-4236328)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified raw 2020 IRS TEOS XML (download990xml_2020_8.zip -> 202043189349307179_public.xml: GovGrants=$1,684,000, TotalRev=$1,703,747, Voting=36, Indep=36, NetEOY=-$184,228), ProPublica (insolvent through TY2022 -$550,452), Dec. 8, 2026 IRS Auto-Revocation list (revoked 15-JUN-2025, unreinstated, absent from Dec. 2026 BMF), and CA OAG Registry (#CT0179208 Delinquent). Google Search confirms LA civic/planning coverage of the park proposal, but ZERO prior press on the $354,894 Schedule L insider payments, 36/36 board-independence contradiction, 8-year insolvency, or June 2025 IRS revocation.",
+      "mandatory_caveats": [
+        "Distinguish routine LA civic press about the Hollywood Central Park concept from these unreported governance/tax findings ($354,894 Schedule L Part IV payments, 36/36 claimed board independence, 8-year insolvency, June 2025 IRS auto-revocation).",
+        "Note that Sheppard Mullin, Paramount Contractors, and Dish-Functional provided disclosed legal, rent, and catering services (no allegation of fictitious services)."
+      ]
+    },
+    {
+      "id": "w25-irs-05",
+      "source_file": "wave25_irs_xml_hits.json",
+      "entity": "Friends of Jawbone Canyon (EIN 77-0450674)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified ProPublica (TY2019 rev $999,506, exp $1,621,379, net assets $1,875,715; TY2024 rev $2,085,750, net assets $2,099,828) and Dec. 2026 IRS EO BMF (active, 202512 rev $1,723,931). 0 prior press.",
+      "mandatory_caveats": [
+        "Disclose that the charity remained solvent ($1.88M net assets in TY2019; $2.10M in TY2024) and active in Dec. 2026 IRS BMF \u2014 the finding is an insider-contracting ($320,418 = 32.1% of revenue to President/Treasurer firms while reporting $0 Part VII comp) and unaudited-governance/Schedule-O-contradiction anomaly, not insolvency or revocation."
+      ]
+    },
+    {
+      "id": "w25-irs-06",
+      "source_file": "wave25_irs_xml_hits.json",
+      "entity": "Sunburst Projects (EIN 68-0239282)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified directly in raw 2020 IRS TEOS XML (download990xml_2020_3.zip -> 202013009349300871_public.xml): PartVI_L5 MaterialDiversionOrMisuseInd = true, PartX_L5 = $0, PartX_L22 LoansFromOfficersDirectorsGrp = $42,383 EOY / $53,895 BOY (correctly classified as loan TO charity, NOT from charity), TotalAssets = $144,849. Verified ProPublica (recovered to +$558,040 net assets on $2.70M rev in TY2024) and Dec. 2026 IRS EO BMF (active, $3.28M rev). 0 prior press.",
+      "mandatory_caveats": [
+        "Explicitly preserve the Part X Line 22 distinction: the $42,383 balance was a cash-flow loan FROM the Executive Director TO the charity, NOT an insider loan from the charity.",
+        "Disclose that the Board self-detected the former employee's $23,644\u2013$24,644 donation diversion, terminated the employee in Feb. 2020, pursued recoupment, and subsequently recovered to $558,040 positive net assets by TY2024."
+      ]
+    },
+    {
+      "id": "w25-ca-01",
+      "source_file": "wave25_ca_fiscal_local_hits.json",
+      "entity": "Research Triangle Institute / RTI International (EIN 56-0686338)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified verbatim in Dec. 26, 2026 CA OAG Delinquent/Revoked CSV (Listed,Revoked,122260,56-0686338,2115119,RESEARCH TRIANGLE INSTITUTE,NC) and ProPublica FY2024 Form 990 ($1,403,482,013 revenue, active NC 501(c)(3)). 0 prior press on CA OAG revocation vs. CDPH/HCAI payments.",
+      "mandatory_caveats": [
+        "CRITICAL STATUTORY DISTINCTION: CDPH ($6.15M) and HCAI ($900K) disbursements are fee-for-service external consulting/research procurement contracts ('Consult & Prof Svcs Extern'), NOT charitable solicitations or 501(c)(3)-exclusive grants; CA OAG charity registration revocation under Gov. Code \u00a7 12585 does NOT automatically render state procurement contracts unlawful.",
+        "RTI International remains an active $1.40B federal 501(c)(3) domiciled in North Carolina.",
+        "CA OAG 'Revoked' reflects the live Dec. 26, 2026 registry snapshot; bulk CSV does not publish the historical revocation start date."
+      ]
+    },
+    {
+      "id": "w25-ca-02",
+      "source_file": "wave25_ca_fiscal_local_hits.json",
+      "entity": "Friends of Watts Towers Arts Center (EIN 95-3863633)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified live via LA City Controller Checkbook API (pggv-e4fn): exact 18 rows totaling $786,000.00 (2017-09-13 to 2026-10-19; $393,000.00 in FY24\u2013FY27). Verified IRS Auto-Revocation CSV (revoked 15-MAY-2015, reinstated 15-JUN-2015), ABSENT from Dec. 2026 IRS EO BMF, and independently confirmed 0 Form 990s on ProPublica, GuideStar, and Candid. 0 prior press.",
+      "mandatory_caveats": [
+        "Disclose that the entity acts as the City-partnered municipal support group for the Watts Towers Day of the Drum & Simon Rodia Jazz Festivals under direct festival-production service contracts (which do not categorically require 501(c)(3) status, unlike LA DCA's competitive Cultural Grants Program).",
+        "Note the June 15, 2015 IRS reinstatement entry in the revocation CSV alongside its subsequent complete absence from the Dec. 2026 IRS EO BMF and 0 public Form 990 filings since 2003."
+      ]
+    },
+    {
+      "id": "w25-ca-03",
+      "source_file": "wave25_ca_fiscal_local_hits.json",
+      "entity": "3C Capital Fund, Inc. (EIN 81-3147737)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified verbatim in Dec. 26, 2026 CA OAG Delinquent CSV (Listed,Delinquent,CT0272432,81-3147737,3906618,3C CAPITAL FUND INC,BAKERSFIELD) and Dec. 2026 IRS EO BMF (active 501(c)(3), 202512 rev $298,132). 0 prior press.",
+      "mandatory_caveats": [
+        "CA OAG 'Delinquent' reflects the live Dec. 26, 2026 registry snapshot; exact delinquency start date is not published in the bulk CSV.",
+        "Remains an active federal 501(c)(3) in the Dec. 2026 IRS EO BMF."
+      ]
+    },
+    {
+      "id": "w25-ca-04",
+      "source_file": "wave25_ca_fiscal_local_hits.json",
+      "entity": "Target Eight Advisory Council (EIN 94-1733955)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified verbatim in Dec. 26, 2026 CA OAG Delinquent CSV (Listed,Delinquent,016793,94-1733955,0538976,TARGET EIGHT ADVISORY COUNCIL,ORANGE COVE), CauseIQ, and Dec. 2026 IRS EO BMF (active 501(c)(3), 202506 rev $3,738,775). Independently verified Orange Cove Dec. 11, 2026 Special City Council Meeting agenda (Res. 2026-43, $2,022,651 CDE CSPP subcontract with 5% city fee / 95% cap + Item 5 transfer effective July 1, 2027) via mytownview.com. 0 prior press.",
+      "mandatory_caveats": [
+        "Orange Cove's Dec. 11, 2026 special meeting materials have no published roll-call vote/minutes yet, and permanent transfer of the $2,022,651 CSPP contract requires CDE approval (pending/proposed, not yet disbursed).",
+        "CA OAG 'Delinquent' reflects the live Dec. 26, 2026 snapshot; entity remains an active federal 501(c)(3)."
+      ]
+    },
+    {
+      "id": "w25-ca-05",
+      "source_file": "wave25_ca_fiscal_local_hits.json",
+      "entity": "Academy for Early Learning, Inc. (EIN 95-4260557)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified verbatim in Dec. 26, 2026 CA OAG Revoked CSV (Listed,Revoked,077503,95-4260557,1477849,ACADEMY FOR EARLY LEARNING INC,INGLEWOOD), IRS Auto-Revocation CSV (revoked/reinstated 15-DEC-2016), ABSENT from Dec. 2026 IRS EO BMF, and ProPublica (last Form 990 FY2019, rev $461,683, insolvent -$238,575). 0 prior press.",
+      "mandatory_caveats": [
+        "Under federal CACFP regulations (7 CFR \u00a7 226.2), qualifying for-profit childcare centers may participate, so loss of 501(c)(3)/BMF status alone does NOT automatically render CDSS payments unlawful \u2014 frame strictly as a dual CA OAG Revocation + off-BMF nonprofit regulatory/transparency vetting gap.",
+        "CA OAG 'Revoked' reflects the live Dec. 26, 2026 snapshot."
+      ]
+    },
+    {
+      "id": "w25-ca-06",
+      "source_file": "wave25_ca_fiscal_local_hits.json",
+      "entity": "Wild Things Learning Center DBA Where the Wild Things Play (EIN 93-4779245)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified verbatim in Dec. 8, 2026 IRS Auto-Revocation CSV (934779245|WILD THINGS LEARNING CENTER|WHERE THE WILD THINGS PLAY|MARIPOSA|CA|03|15-MAY-2026|11-AUG-2026| \u2014 strictly unreinstated), ABSENT from Dec. 2026 IRS EO BMF, and independently verified active commercial sale listings ($450K business / $850K business + real estate at 4975 12th St, Mariposa) on Serhant, Douglas Elliman, and Yosemite Realty. 0 prior press.",
+      "mandatory_caveats": [
+        "Under 7 CFR \u00a7 226.2, qualifying for-profit childcare centers may participate in CACFP, so IRS auto-revocation does NOT automatically render CDSS disbursements unlawful \u2014 frame strictly as a nonprofit-status vetting, post-revocation disbursement, and charitable-asset-conversion transparency gap.",
+        "Preserve the distinction between the $12,977.96 disbursed between May 15, 2026 (retroactive revocation) and Aug. 11, 2026 (IRS public posting) vs. the $4,352.12 disbursed Sept. 4, 2026 strictly after public posting."
+      ]
+    },
+    {
+      "id": "w25-fac-valley-health-associates-fy24-medicaid-disclaimer-qualified-gaap-5-mws",
+      "source_file": "wave25_fac_hits.json",
+      "entity": "Valley Health Associates (UEI Q3FNCHYKYAL6, 2024-06-GSAFAC-0000426532)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified live HTTP 200 on FAC PDF (1,732,406 bytes) and live GSA FAC general.csv (audit_year=2024, accepted 2026-09-17, total_amount_expended=$1,044,641, 0 FY25/FY26 cures). 0 prior press.",
+      "mandatory_caveats": [
+        "Preserve 'unknown' questioned-costs framing (no fraud alleged; severity is the rare dual Qualified GAAP + Disclaimer of Federal Compliance Opinion + 5 Material Weaknesses)."
+      ]
+    },
+    {
+      "id": "w25-fac-city-of-manteca-fy24-fy25-660k-slfrf-qc-cdbg-transit-failures",
+      "source_file": "wave25_fac_hits.json",
+      "entity": "City of Manteca (UEI ULRXHTZPJND9, 2025-06-GSAFAC-0000404509 & 2024-06-GSAFAC-0000376428)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps; no existing entity_id in entity_directory)",
+      "live_verification": "Verified live HTTP 200 on both FAC PDFs (FY25 7,969,616 bytes; FY24 8,344,910 bytes) and live GSA FAC general.csv (FY24 $7,829,387 accepted 2025-12-18; FY25 $12,663,644 accepted 2026-03-30; 0 FY26 cures). 0 prior press.",
+      "mandatory_caveats": [
+        "Disclose that FY2025 federal compliance opinions returned to Unmodified (down from FY2024's Qualified opinion on SLFRF 21.027) and that the $660,387 FY2024 SLFRF questioned costs stemmed from missing calculation/date documentation after staff departure rather than proven misappropriation."
+      ]
+    },
+    {
+      "id": "w25-fac-county-of-ventura-fy25-qualified-health-center-4-mws-elc-sefa-debarment",
+      "source_file": "wave25_fac_hits.json",
+      "entity": "County of Ventura (UEI HG2JKZYYTUT3, 2025-06-GSAFAC-0000412091)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps; no existing County of Ventura entity_id in entity_directory)",
+      "live_verification": "Verified live HTTP 200 on FAC PDF (11,476,368 bytes) and live GSA FAC general.csv (FY25 $270,363,300 accepted 2026-03-30; 0 FY26 cures). 0 prior press.",
+      "mandatory_caveats": [
+        "Disclose $0 known questioned costs in FY2025, Unmodified GAAP opinion, that the $408,471 CDC ELC SEFA overstatement was corrected during the audit, and that FY2024's $474,776 FEMA QC (2024-005) was marked Implemented in FY2025."
+      ]
+    },
+    {
+      "id": "w25-fac-our-lady-of-guadalupe-fy25-285k-hud-diversion-qualified-opinion",
+      "source_file": "wave25_fac_hits.json",
+      "entity": "Our Lady of Guadalupe (UEI M9KXZ5EVV626, 2025-06-GSAFAC-0000397496)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified live HTTP 200 on FAC PDF (344,200 bytes) and live GSA FAC general.csv (FY25 $7,062,393 accepted 2026-02-27; 0 FY26 cures). 0 prior press.",
+      "mandatory_caveats": [
+        "Disclose that no theft or personal enrichment is alleged \u2014 the $285,552 HUD-restricted operating funds went toward predevelopment of a planned 29-unit affordable housing expansion on the same parcel, and management disputed the finding pending a hoped-for HUD Section 241(a) loan.",
+        "Preserve dual-EIN note (94-3453210 in FAC general.csv vs. 95-4345526 on PDF p. 38)."
+      ]
+    },
+    {
+      "id": "w25-fac-city-of-concord-fy25-ira-forestry-qualified-92k-qc-37pct",
+      "source_file": "wave25_fac_hits.json",
+      "entity": "City of Concord (UEI R18EUE4LETK7, 2025-06-GSAFAC-0000404410)",
+      "verdict": "CONFIRMED_UNREPORTED_BREAKTHROUGH",
+      "overlap_check": "PASS (0 overlaps; no existing City of Concord entity_id in entity_directory)",
+      "live_verification": "Verified live HTTP 200 on FAC PDF (4,557,895 bytes) and live GSA FAC general.csv (FY25 $9,195,778 accepted 2026-03-31; 0 FY26 cures). 0 prior press.",
+      "mandatory_caveats": [
+        "Note that GAAP and Highway Planning (20.205) opinions were Unmodified; the Qualified Opinion and $92,209 (37.1%) questioned-cost rate apply specifically to the $248,335 USDA IRA Urban Forestry grant (10.727)."
+      ]
+    },
+    {
+      "id": "w25-fac-san-diego-christian-college-fy25-going-concern-composite-minus-1-qualified-restatement",
+      "source_file": "wave25_fac_hits.json",
+      "entity": "San Diego Christian College (UEI LZV4HLFF3843, 2025-06-GSAFAC-0000412785)",
+      "verdict": "CONFIRMED_WITH_CAVEAT",
+      "overlap_check": "PASS (0 overlaps)",
+      "live_verification": "Verified live HTTP 200 on FAC PDF (4,087,081 bytes) and live GSA FAC general.csv confirming is_going_concern_included='Yes' for FOUR consecutive years (FY2022\u2013FY2025), FY25 $1,491,506 accepted 2026-03-31, 0 FY26 cures. ADVERSARIAL PRESS CHECK: inewsource, KPBS, CBS8, and Times of San Diego reported SDCC's earlier 2017\u20132019 financial distress (FY2014 0.1 composite score, 2018 FTB suspension, 2019 WSCUC probation), but ZERO press has reported the newly accepted FY2025 Single Audit findings.",
+      "mandatory_caveats": [
+        "HISTORICAL PRESS DISCLOSURE: Explicitly note that local outlets (inewsource, KPBS, CBS8) previously covered SDCC's 2017\u20132019 financial distress and accreditation probation, while these newly accepted FY2025 Single Audit findings (4th consecutive Going Concern FY2022\u2013FY2025, -$3.85M unrestricted deficit, -1.0 ED Composite Score, $562,186 FY2024 AR restatement, $705K Feb\u2013Mar 2026 insider debt forgiveness, 80% late R2T4 refunds, and 84.2% exit-counseling failures) are unreported.",
+        "Disclose $0 assessed federal questioned costs (late R2T4 refunds of $8,633 were eventually returned by Dec. 2025) and Unmodified GAAP opinion with Going Concern emphasis-of-matter."
+      ]
+    }
+  ]
+}

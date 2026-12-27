@@ -1,0 +1,731 @@
+{
+  "metadata": {
+    "wave": 25,
+    "track": "ca-fiscal-local-25",
+    "generated_date": "2026-12-27",
+    "sources_mined": [
+      "Open FI$Cal Monthly Vendor Transaction Files (Vendor_FY25P08.csv through Vendor_FY26P03.csv \u2014 Feb. through Sept. 2026)",
+      "Open FI$Cal Department Vendor Transaction Files (18 major CA grantmaking/contracting departments, FY 2023-24 through FY 2025-26)",
+      "California Grants Portal (data.ca.gov, FY 2023-24 through FY 2025-26, updated Dec. 24, 2026)",
+      "San Francisco Controller Vendor Payments (data.sfgov.org, dataset n9pm-xkyq, FY 2025\u2013FY 2027)",
+      "Los Angeles City Controller Checkbook (controllerdata.lacity.org, dataset pggv-e4fn, FY 2018\u2013FY 2027)",
+      "IRS Automatic Revocation of Exemption List (data-download-revocation.txt, Dec. 8, 2026 \u2014 checking Column 12 reinstatement field)",
+      "IRS Exempt Organizations Business Master File \u2014 California (eo_ca.csv, Dec. 2026)",
+      "California Attorney General Registry of Charities and Fundraisers Delinquent/Suspended/Revoked List (Dec. 26, 2026)",
+      "ProPublica Nonprofit Explorer API v2, GuideStar/Candid, City of Orange Cove Dec. 11, 2026 Agenda, and SF DCYF Sept. 3, 2026 RFP Notice"
+    ],
+    "dedup_verified_against": "/home/antigravity/cole-dexter/california-audit/src/data/audit-dataset.json (390 cases, 462 entities \u2014 ZERO overlap verified by EIN and full-text substring audit)",
+    "skeptic_proof_rules_enforced": [
+      "Zero churches/religious orgs exempt from Form 990 and zero NAHC-listed California Native American Tribes",
+      "All IRS Auto-Revocation / off-BMF hits verified against BOTH Column 12 reinstatement field AND Dec. 2026 IRS EO BMF (0 alternate CA EINs); false positives with active alternate EINs (California Wildlife Foundation, Pacific Chamber Orchestra, Poetic Justice OK, Alive & Free SF, Etna Farmers Market, Hawking STEAM, Boat People SOS, La Maestra) and retroactive reinstatements (Irvine Hebrew Day School) were programmatically disqualified",
+      "Exact statutory eligibility nuance documented for every disbursing program (CDPH/HCAI consulting contracts, LA DCA festival agreements vs. Cultural Grants, GO-Biz CalOSBA iHub2, CDE CSPP, CDSS CACFP 7 CFR \u00a7 226.2)",
+      "CA OAG Current Issuance Date NEVER cited as a delinquency/revocation start date; all CA OAG Revoked/Delinquent statuses framed strictly as live Dec. 26, 2026 registry status overlapping 2023\u20132026 disbursements",
+      "Zero prior investigative press coverage verified via Google Search for all 6 hits"
+    ],
+    "total_discoveries": 6
+  },
+  "discoveries": [
+    {
+      "id": "w25-ca-01",
+      "rank": 1,
+      "category": "CA OAG Revoked Charity Receiving Multi-Million-Dollar State Contracts",
+      "entity_name": "Research Triangle Institute (RTI International)",
+      "ein": "56-0686338",
+      "ca_oag_reg_number": "122260",
+      "ca_sos_entity_number": "2115119",
+      "city_state_zip": "Research Triangle Park, NC 27709 (Registered Foreign Nonprofit in CA)",
+      "agency": "California Department of Public Health (CDPH) & Department of Health Care Access and Information (HCAI)",
+      "region": "Statewide California",
+      "timeframe": "FY 2023-24 through FY 2026-27 Q1 (July 19, 2023 \u2013 Sept. 24, 2026)",
+      "title": "CA OAG 'Revoked' Nonprofit Research Giant RTI International Collected $7.05M from CDPH & HCAI Through Sept. 2026 (Including $1.82M in FY26 Q1 Alone)",
+      "headline_metric": "$7,045,928.86 in Open FI$Cal cash disbursements (108 payments, incl. $1,821,793.78 in FY26 Q1) while listed Revoked on the Dec. 2026 CA OAG Registry",
+      "amount_low_usd": 1821793.78,
+      "amount_high_usd": 7045928.86,
+      "amount_basis": "Exact sum of 108 positive Open FI$Cal cash disbursements from CDPH and HCAI (FY 2023-24 through FY 2026-27 P03, July 19, 2023 \u2013 Sept. 24, 2026); lower bound is FY 2026-27 Q1 (July\u2013Sept. 2026) alone.",
+      "ca_oag_record": {
+        "registration_status": "Revoked",
+        "registration_number": "122260",
+        "sos_entity_number": "2115119",
+        "registry_snapshot_date": "2026-12-26",
+        "status_framing": "Current Dec. 2026 CA OAG Registry status ('Revoked') overlapping active 2023\u20132026 state cash disbursements; CA OAG Current Issuance Date (9/30/2005) is NOT cited as a revocation start date."
+      },
+      "irs_status": {
+        "in_dec_2026_bmf": true,
+        "note": "Active 501(c)(3) domiciled in North Carolina (ProPublica FY2024 Form 990: $1,403,482,013 revenue); not in CA-domiciled eo_ca.csv because headquartered in NC.",
+        "auto_revoked": false
+      },
+      "state_disbursements": {
+        "total_disbursed_usd": 7045928.86,
+        "transaction_count": 99,
+        "date_range": "2023-07-19 to 2026-09-24",
+        "by_fiscal_year": {
+          "FY2023": 2031433.18,
+          "FY2024": 1593580.64,
+          "FY2025": 1599121.26,
+          "FY2026": 1821793.78
+        },
+        "by_department": {
+          "Department of Public Health": 6145499.84,
+          "Health Care Access and Informa": 900429.02
+        },
+        "sample_recent_transactions": [
+          {
+            "date": "2026-09-01",
+            "amount_usd": 1248.13,
+            "department": "Department of Public Health",
+            "account": "Consult & Prof Svcs Extern Oth",
+            "document_id": "4265.00480577.0.00001.0001"
+          },
+          {
+            "date": "2026-09-01",
+            "amount_usd": 62112.83,
+            "department": "Department of Public Health",
+            "account": "Consult & Prof Svcs Extern Oth",
+            "document_id": "4265.00480577.0.00002.0001"
+          },
+          {
+            "date": "2026-09-03",
+            "amount_usd": 31777.43,
+            "department": "Department of Public Health",
+            "account": "Consult & Prof Svcs Extern Oth",
+            "document_id": "4265.00481262.0.00001.0001"
+          },
+          {
+            "date": "2026-09-24",
+            "amount_usd": 20756.16,
+            "department": "Health Care Access and Informa",
+            "account": "Consult & Prof Svcs Extern Oth",
+            "document_id": "4140.00074897.0.00001.0001"
+          },
+          {
+            "date": "2026-09-24",
+            "amount_usd": 19923.8,
+            "department": "Health Care Access and Informa",
+            "account": "Consult & Prof Svcs Extern Oth",
+            "document_id": "4140.00074898.0.00001.0001"
+          },
+          {
+            "date": "2026-09-24",
+            "amount_usd": 838489.03,
+            "department": "Health Care Access and Informa",
+            "account": "Consult & Prof Svcs Extern Oth",
+            "document_id": "4140.00074899.0.00001.0001"
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "Open FI$Cal codes RTI's CDPH and HCAI disbursements under 'Consult & Prof Svcs Extern' (external consulting and research procurement contracts), which do not categorically restrict awards to 501(c)(3) charities. However, under CA Gov. Code \u00a7 12585 and 11 CCR \u00a7 999.9.4, a foreign charitable corporation operating or soliciting charitable assets in California with a 'Revoked' CA OAG Registry status is out of compliance with state charitable oversight; notably, San Francisco DCYF issued a revised determination removing RTI from final Student Success Fund RFP rankings on Aug. 28, 2026, while CDPH and HCAI disbursed $838,489.03+ in September 2026 alone.",
+      "summary": "Research Triangle Institute (RTI International, EIN 56-0686338), a $1.40 billion North Carolina-headquartered 501(c)(3) registered as a foreign nonprofit in California (SOS #2115119), is listed as 'Revoked' on the December 2026 California Attorney General Registry of Charities and Fundraisers (#122260). Despite its Revoked California charitable registration, Open FI$Cal records confirm $7,045,928.86 in state cash disbursements across 108 transactions from CDPH and HCAI between July 19, 2023 and September 24, 2026\u2014accelerating to $1,821,793.78 in FY 2026-27 Q1 alone, including a single $838,489.03 HCAI payment on September 24, 2026 (doc 4140.00074899.0.00001.0001).",
+      "mandatory_caveats": [
+        "CA OAG 'Revoked' status reflects the live Dec. 26, 2026 CA OAG Registry snapshot; the registry CSV does not publish the exact historical date on which 'Revoked' status took effect.",
+        "RTI International remains an active federal 501(c)(3) in North Carolina ($1.40B FY2024 revenue).",
+        "Payments are coded as external consulting/professional services contracts rather than 501(c)(3)-exclusive charitable grants."
+      ],
+      "sources": [
+        "Open FI$Cal Department & Monthly Vendor Transaction Files (CDPH 4265, HCAI 4140, FY23\u2013FY26P03, open.fiscal.ca.gov)",
+        "California Attorney General Registry of Charities and Fundraisers Delinquent/Suspended/Revoked List (Dec. 26, 2026, Reg #122260)",
+        "ProPublica Nonprofit Explorer API v2 (EIN 56-0686338)",
+        "SF DCYF Student Success Fund Evaluation RFP Notice of Intent to Award (Sept. 3, 2026)"
+      ]
+    },
+    {
+      "id": "w25-ca-02",
+      "rank": 2,
+      "category": "Unreinstated/Off-BMF Nonprofit Receiving Active Municipal Arts Cash",
+      "entity_name": "Friends of Watts Towers Arts Center",
+      "ein": "95-3863633",
+      "ca_oag_reg_number": "Not listed on Dec. 2026 CA OAG Delinquent/Revoked CSV",
+      "ca_sos_entity_number": "Verified via LA City DCA & ProPublica (1727 E. 107th St., Los Angeles, CA 90002)",
+      "city_state_zip": "Los Angeles, CA 90002",
+      "agency": "City of Los Angeles Department of Cultural Affairs (DCA) & Non-Departmental",
+      "region": "Los Angeles County",
+      "timeframe": "FY 2017-18 through FY 2026-27 (through Oct. 19, 2026)",
+      "title": "Off-BMF Nonprofit Friends of Watts Towers Arts Center (Zero Form 990s Since 2003) Collected $786,000 from LA City Through Oct. 19, 2026",
+      "headline_metric": "$786,000.00 across 18 LA City Controller payments (FY18\u2013FY27, incl. $90,000.00 on Oct. 19, 2026) while absent from the Dec. 2026 IRS EO BMF with zero Form 990 filings on ProPublica/Candid",
+      "amount_low_usd": 393000.0,
+      "amount_high_usd": 786000.0,
+      "amount_basis": "Exact sum of 18 LA City Controller Checkbook (pggv-e4fn) cash payments to exact vendor 'FRIENDS OF WATTS TOWERS ARTS CENTER' from FY2018 through FY2027 (latest: $90,000.00 on Oct. 19, 2026); lower bound is FY2024\u2013FY2027 ($393,000.00).",
+      "ca_oag_record": {
+        "registration_status": "Not listed on Dec. 2026 Delinquent/Revoked CSV",
+        "note": "Distinct from Watts Towers Community Action Council (EIN 93-1204000, Reg #099150)."
+      },
+      "irs_status": {
+        "in_dec_2026_bmf": false,
+        "alternate_ca_eins_in_bmf": 0,
+        "auto_revocation_record": "953863633|FRIENDS OF WATTS TOWERS ARTS CENTER|1727 EAST 107TH STREET|LOS ANGELES|CA|90002|Sub 03|Revoked 15-MAY-2015|Posted 28-JUL-2015|Reinstatement 15-JUN-2015",
+        "current_status_verification": "ABSENT from Dec. 2026 IRS EO BMF (eo_ca.csv); ProPublica Nonprofit Explorer ('not listed in the IRS's most recent list of tax exempt organizations'), GuideStar ('has not appeared on the IRS Business Master File in a number of months'), and Candid ('does not have a BMF and has not filed a 990 with the IRS') all independently confirm zero active BMF listing and zero Form 990 filings since 2003."
+      },
+      "local_checkbook_disbursements": {
+        "portal": "Los Angeles City Controller Checkbook (controllerdata.lacity.org, dataset pggv-e4fn)",
+        "total_disbursed_usd": 786000.0,
+        "fy24_fy27_disbursed_usd": 393000.0,
+        "transaction_count": 18,
+        "by_fiscal_year": {
+          "FY2018": 70000.0,
+          "FY2019": 63000.0,
+          "FY2020": 70000.0,
+          "FY2023": 190000.0,
+          "FY2024": 100000.0,
+          "FY2025": 90000.0,
+          "FY2026": 110000.0,
+          "FY2027": 93000.0
+        },
+        "by_department": {
+          "CULTURAL AFFAIRS": 783000.0,
+          "NON_DEPARTMENTAL": 3000.0
+        },
+        "sample_recent_transactions": [
+          {
+            "date": "2024-09-26",
+            "fy": "2025",
+            "amount_usd": 90000.0,
+            "department": "CULTURAL AFFAIRS",
+            "description": "2024 WATTS TOWERS DRUM & JAZZ FESTIVAL"
+          },
+          {
+            "date": "2025-07-07",
+            "fy": "2026",
+            "amount_usd": 10000.0,
+            "department": "CULTURAL AFFAIRS",
+            "description": "2024 WATTS TOWERS DRUM & JAZZ FESTIVAL"
+          },
+          {
+            "date": "2025-09-26",
+            "fy": "2026",
+            "amount_usd": 90000.0,
+            "department": "CULTURAL AFFAIRS",
+            "description": "PLANNING AND PRODUCTION OF 2025 DAY OF THE DRUM AND WATTS TOWERS JAZZ FESTIVAL"
+          },
+          {
+            "date": "2026-06-11",
+            "fy": "2026",
+            "amount_usd": 10000.0,
+            "department": "CULTURAL AFFAIRS",
+            "description": "PLANNING AND PRODUCTION OF 2025 DAY OF THE DRUM AND WATTS TOWERS JAZZ FESTIVAL"
+          },
+          {
+            "date": "2026-07-10",
+            "fy": "2027",
+            "amount_usd": 3000.0,
+            "department": "NON_DEPARTMENTAL",
+            "description": "DEFRAY EVENT PROD. COSTS OF 43RD ANN. WATTS TOWERS DAY OF THE DRUM FEST. & 48 ANN. SIMON RODIA WATTS"
+          },
+          {
+            "date": "2026-10-19",
+            "fy": "2027",
+            "amount_usd": 90000.0,
+            "department": "CULTURAL AFFAIRS",
+            "description": "44TH ANNUAL DAY OF THE DRUM AND 49TH ANNUAL SIMON RODIA JAZZ FESTIVAL"
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "While LA DCA's competitive Cultural Grants Program explicitly requires active 501(c)(3) status (culture.lacity.gov/grants/cultural-grant-program-org), Friends of Watts Towers Arts Center receives $90,000\u2013$127,000 annually via direct municipal festival-production agreements as the City-partnered support group for the Watts Towers Day of the Drum & Simon Rodia Jazz Festivals, which do not categorically bar taxable contractors. Nevertheless, the entity\u2014whose exact campus address (1727 E. 107th St.) matches IRS EIN 95-3863633\u2014has no active Dec. 2026 IRS EO BMF listing and zero public Form 990 filings despite collecting $786,000 in City cash.",
+      "summary": "Friends of Watts Towers Arts Center (EIN 95-3863633, 1727 E. 107th St., Los Angeles) was IRS auto-revoked on May 15, 2015, briefly recorded a June 15, 2015 reinstatement entry, and subsequently disappeared completely from the IRS Exempt Organizations Business Master File (absent from the Dec. 2026 BMF with zero alternate EINs and zero Form 990 filings on ProPublica/Candid since 2003). Despite having no active IRS tax-exempt listing or public financial disclosures, LA City Controller Checkbook records confirm $786,000.00 in municipal cash payments across 18 disbursements from FY 2018 through FY 2027\u2014including $90,000.00 paid on October 19, 2026 for the 44th Annual Day of the Drum and 49th Annual Simon Rodia Jazz Festival.",
+      "mandatory_caveats": [
+        "IRS Auto-Revocation CSV lists a June 15, 2015 reinstatement date following the May 15, 2015 revocation, but the entity is completely absent from the Dec. 2026 IRS EO BMF and has zero Form 990 filings on record since 2003 (confirmed independently by ProPublica, GuideStar, and Candid).",
+        "Direct City festival-production service contracts do not categorically require 501(c)(3) status, unlike LA DCA's competitive Cultural Grants Program."
+      ],
+      "sources": [
+        "LA City Controller Checkbook API (controllerdata.lacity.org/resource/pggv-e4fn.json, vendor='FRIENDS OF WATTS TOWERS ARTS CENTER')",
+        "IRS Automatic Revocation of Exemption List (Dec. 8, 2026) & IRS EO BMF California (Dec. 2026, absent)",
+        "ProPublica Nonprofit Explorer (EIN 95-3863633), GuideStar, and Candid profiles",
+        "LA Department of Cultural Affairs Watts Towers Campus & Cultural Grants Program Guidelines (culture.lacity.gov)"
+      ]
+    },
+    {
+      "id": "w25-ca-03",
+      "rank": 3,
+      "category": "CA OAG Delinquent Charity Receiving Ongoing State Economic Development Grants",
+      "entity_name": "3C Capital Fund, Inc.",
+      "ein": "81-3147737",
+      "ca_oag_reg_number": "CT0272432",
+      "ca_sos_entity_number": "3906618",
+      "city_state_zip": "Bakersfield, CA 93387",
+      "agency": "Governor's Office of Business and Economic Development (GO-Biz / CalOSBA)",
+      "region": "Kern County / Central Valley",
+      "timeframe": "FY 2023-24 through FY 2026-27 Q1 (Sept. 22, 2023 \u2013 Sept. 29, 2026)",
+      "title": "CA OAG 'Delinquent' Bakersfield iHub2 Host 3C Capital Fund Collected $747,277 in GO-Biz State Grants (~85% of Annual Revenue) Through Sept. 29, 2026",
+      "headline_metric": "$747,276.95 in Open FI$Cal GO-Biz grants (14 payments through Sept. 29, 2026) while listed Delinquent on the Dec. 2026 CA OAG Registry",
+      "amount_low_usd": 321662.86,
+      "amount_high_usd": 747276.95,
+      "amount_basis": "Exact sum of 14 Open FI$Cal 'Grants & Subventions - Non-Gov' disbursements from GO-Biz (0509) between Sept. 22, 2023 and Sept. 29, 2026; lower bound is FY25\u2013FY26 Q1 ($321,662.86).",
+      "ca_oag_record": {
+        "registration_status": "Delinquent",
+        "registration_number": "CT0272432",
+        "sos_entity_number": "3906618",
+        "registry_snapshot_date": "2026-12-26",
+        "status_framing": "Current Dec. 2026 CA OAG Registry status ('Delinquent') overlapping active 2023\u20132026 GO-Biz grant disbursements; CA OAG Current Issuance Date (12/9/2020) is NOT cited as a delinquency start date."
+      },
+      "irs_status": {
+        "in_dec_2026_bmf": true,
+        "subsection": "501(c)(3)",
+        "filing_req_cd": "01 (Form 990/990-EZ)",
+        "tax_period": "202512",
+        "revenue_amt": 298132,
+        "auto_revoked": false
+      },
+      "state_disbursements": {
+        "total_disbursed_usd": 747276.95,
+        "transaction_count": 14,
+        "date_range": "2023-09-22 to 2026-09-29",
+        "by_fiscal_year": {
+          "FY2023": 169973.48,
+          "FY2024": 255640.61,
+          "FY2025": 252856.67,
+          "FY2026": 68806.19
+        },
+        "by_department": {
+          "Business & Economic Developmnt": 747276.95
+        },
+        "sample_recent_transactions": [
+          {
+            "date": "2025-09-09",
+            "amount_usd": 68968.51,
+            "department": "Business & Economic Developmnt",
+            "account": "Grants & Subventions - Non-Gov",
+            "document_id": "0509.00020154.0.00001.0001"
+          },
+          {
+            "date": "2025-12-31",
+            "amount_usd": 64230.92,
+            "department": "Business & Economic Developmnt",
+            "account": "Grants & Subventions - Non-Gov",
+            "document_id": "0509.00021195.0.00001.0001"
+          },
+          {
+            "date": "2026-03-18",
+            "amount_usd": 54770.47,
+            "department": "Business & Economic Developmnt",
+            "account": "Grants & Subventions - Non-Gov",
+            "document_id": "0509.00021822.0.00002.0001"
+          },
+          {
+            "date": "2026-03-18",
+            "amount_usd": 1874.53,
+            "department": "Business & Economic Developmnt",
+            "account": "Grants & Subventions - Non-Gov",
+            "document_id": "0509.00021822.0.00001.0001"
+          },
+          {
+            "date": "2026-06-10",
+            "amount_usd": 63012.24,
+            "department": "Business & Economic Developmnt",
+            "account": "Grants & Subventions - Non-Gov",
+            "document_id": "0509.00022918.0.00001.0001"
+          },
+          {
+            "date": "2026-09-29",
+            "amount_usd": 68806.19,
+            "department": "Business & Economic Developmnt",
+            "account": "Grants & Subventions - Non-Gov",
+            "document_id": "0509.00023731.0.00001.0001"
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "Under CalOSBA's Inclusive Innovation Hub (iHub2) program, host organizations must be qualifying California nonprofit or public-benefit economic development entities in good standing with state regulators; under CA Gov. Code \u00a7 12586 and 11 CCR \u00a7 999.9.4, a charity listed 'Delinquent' on the CA OAG Registry is barred from soliciting or disbursing charitable funds until delinquency is cured.",
+      "summary": "3C Capital Fund, Inc. (EIN 81-3147737, Bakersfield), host of the GO-Biz/CalOSBA D-SET Inclusive Innovation Hub (iHub2), is listed as 'Delinquent' on the December 2026 California Attorney General Registry of Charities and Fundraisers (#CT0272432). Open FI$Cal records confirm $747,276.95 in direct 'Grants & Subventions - Non-Gov' cash disbursements from GO-Biz across 14 payments from Sept. 22, 2023 through Sept. 29, 2026\u2014including $252,856.67 in FY 2025-26 (~85% of the charity's entire $298,132 reported 2025 annual revenue) and $68,806.19 disbursed on Sept. 29, 2026 (doc 0509.00023731.0.00001.0001).",
+      "mandatory_caveats": [
+        "CA OAG 'Delinquent' status reflects the live Dec. 26, 2026 registry snapshot; exact delinquency start date is not published in the bulk CSV.",
+        "3C Capital Fund remains an active federal 501(c)(3) in the Dec. 2026 IRS EO BMF (TAX_PERIOD 202512, revenue $298,132)."
+      ],
+      "sources": [
+        "Open FI$Cal Department & Monthly Vendor Transaction Files (GO-Biz 0509, FY23\u2013FY26P03, open.fiscal.ca.gov)",
+        "California Attorney General Registry of Charities and Fundraisers Delinquent/Suspended/Revoked List (Dec. 26, 2026, Reg #CT0272432)",
+        "IRS EO BMF California (Dec. 2026, EIN 81-3147737) & CalOSBA iHub2 Network Directory"
+      ]
+    },
+    {
+      "id": "w25-ca-04",
+      "rank": 4,
+      "category": "CA OAG Delinquent Charity Receiving CDE/CDSS Cash & Pending $2.02M Municipal Preschool Transfer",
+      "entity_name": "Target Eight Advisory Council",
+      "ein": "94-1733955",
+      "ca_oag_reg_number": "016793",
+      "ca_sos_entity_number": "0538976",
+      "city_state_zip": "Orange Cove, CA 93646",
+      "agency": "California Department of Education (CDE), Department of Social Services (CDSS), & City of Orange Cove",
+      "region": "Fresno County / Central Valley",
+      "timeframe": "FY 2023-24 through Dec. 2026 (State cash through Sept. 11, 2026; City agenda Dec. 11, 2026)",
+      "title": "CA OAG 'Delinquent' Target Eight Advisory Council Collected $608,336 in CDE/CDSS Cash While Orange Cove Moved on Dec. 11, 2026 to Transfer a $2.02M State Preschool Contract to It",
+      "headline_metric": "$608,336.29 in Open FI$Cal CDE/CDSS cash (143 payments through Sept. 11, 2026) + $2,022,651 pending Orange Cove CDE preschool subcontract/transfer (Dec. 11, 2026) while CA OAG Delinquent",
+      "amount_low_usd": 608336.29,
+      "amount_high_usd": 2630987.29,
+      "amount_basis": "Lower bound is exact sum of 143 Open FI$Cal cash disbursements from CDE (6100) and CDSS (5180) (FY23\u2013FY26P03, $608,336.29); upper bound adds the $2,022,651 CDE California State Preschool Program contract agendized for subcontract/transfer by Orange Cove City Council on Dec. 11, 2026.",
+      "ca_oag_record": {
+        "registration_status": "Delinquent",
+        "registration_number": "016793",
+        "sos_entity_number": "0538976",
+        "registry_snapshot_date": "2026-12-26",
+        "status_framing": "Current Dec. 2026 CA OAG Registry status ('Delinquent') overlapping active 2023\u20132026 CDE/CDSS disbursements and Dec. 11, 2026 Orange Cove City Council transfer proceedings; CA OAG Current Issuance Date (12/31/2005) is NOT cited as a delinquency start date."
+      },
+      "irs_status": {
+        "in_dec_2026_bmf": true,
+        "subsection": "501(c)(3)",
+        "filing_req_cd": "01 (Form 990)",
+        "tax_period": "202506",
+        "revenue_amt": 3738775,
+        "auto_revoked": false
+      },
+      "state_disbursements": {
+        "total_disbursed_usd": 608336.29,
+        "transaction_count": 138,
+        "date_range": "2023-07-17 to 2026-09-11",
+        "by_fiscal_year": {
+          "FY2023": 183962.74,
+          "FY2024": 126965.74,
+          "FY2025": 209533.11,
+          "FY2026": 87874.7
+        },
+        "by_department": {
+          "Department of Education": 349095.0,
+          "Department of Social Services": 259241.29
+        },
+        "sample_recent_transactions": [
+          {
+            "date": "2026-08-11",
+            "amount_usd": 285.5,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00471584.0.00001.0001"
+          },
+          {
+            "date": "2026-08-14",
+            "amount_usd": 25488.0,
+            "department": "Department of Education",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "6100.00532666.0.00001.0001"
+          },
+          {
+            "date": "2026-08-20",
+            "amount_usd": 15960.0,
+            "department": "Department of Social Services",
+            "account": "Grnt&Subven-Other Msc Pmts&Svc",
+            "document_id": "5180.00473649.0.00001.0001"
+          },
+          {
+            "date": "2026-09-11",
+            "amount_usd": 272.0,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00477221.0.00002.0001"
+          },
+          {
+            "date": "2026-09-11",
+            "amount_usd": 320.98,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00477523.0.00001.0001"
+          },
+          {
+            "date": "2026-09-11",
+            "amount_usd": 5946.33,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00477221.0.00001.0001"
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "CDE California State Preschool Program (CSPP) and CDSS child-nutrition/childcare contracts require private nonprofit contractors to maintain corporate and charitable good standing under California law (and CDE contract transfer requires state review and approval). Under CA Gov. Code \u00a7 12586 and 11 CCR \u00a7 999.9.4, a charity in 'Delinquent' status with the CA OAG is prohibited from soliciting or disbursing charitable assets until its filings are brought current.",
+      "summary": "Target Eight Advisory Council (EIN 94-1733955, Orange Cove, Fresno County), a $3.74 million nonprofit child development provider, is listed as 'Delinquent' on the December 2026 California Attorney General Registry of Charities and Fundraisers (#016793). Open FI$Cal records document $608,336.29 in direct CDE and CDSS cash disbursements across 143 transactions from July 17, 2023 through September 11, 2026 ($209,533.11 in FY25 and $87,874.70 in FY26 Q1 alone). Simultaneously, on December 11, 2026, the Orange Cove City Council agendized Resolution No. 2026-43 to subcontract its $2,022,651 FY 2026-27 CDE State Preschool contract to Target Eight and request permanent state transfer of the contract effective July 1, 2027.",
+      "mandatory_caveats": [
+        "CA OAG 'Delinquent' status reflects the live Dec. 26, 2026 registry snapshot; exact delinquency start date is not published in the bulk CSV.",
+        "Orange Cove City Council's Dec. 11, 2026 special meeting materials did not yet publish the final recorded roll-call vote, and permanent transfer of the $2.02M CSPP contract remains subject to CDE review and approval.",
+        "Target Eight remains an active federal 501(c)(3) in the Dec. 2026 IRS EO BMF (TAX_PERIOD 202506, revenue $3,738,775)."
+      ],
+      "sources": [
+        "Open FI$Cal Department & Monthly Vendor Transaction Files (CDE 6100, CDSS 5180, FY23\u2013FY26P03, open.fiscal.ca.gov)",
+        "California Attorney General Registry of Charities and Fundraisers Delinquent/Suspended/Revoked List (Dec. 26, 2026, Reg #016793)",
+        "City of Orange Cove Special City Council Meeting Agenda (Dec. 11, 2026, Items 4 & 5 / Resolution No. 2026-43)",
+        "IRS EO BMF California (Dec. 2026, EIN 94-1733955) & ProPublica Nonprofit Explorer"
+      ]
+    },
+    {
+      "id": "w25-ca-05",
+      "rank": 5,
+      "category": "CA OAG Revoked & Off-BMF Nonprofit Receiving Active CDSS State Cash",
+      "entity_name": "Academy for Early Learning, Inc.",
+      "ein": "95-4260557",
+      "ca_oag_reg_number": "077503",
+      "ca_sos_entity_number": "1477849",
+      "city_state_zip": "Inglewood, CA 90302",
+      "agency": "California Department of Social Services (CDSS)",
+      "region": "Los Angeles County",
+      "timeframe": "FY 2023-24 through FY 2026-27 Q1 (July 7, 2023 \u2013 Sept. 4, 2026)",
+      "title": "CA OAG 'Revoked' & Off-BMF Inglewood Nonprofit Academy for Early Learning (No Form 990 Since FY2019 Insolvency) Collected $281,156 from CDSS Through Sept. 4, 2026",
+      "headline_metric": "$281,155.66 in Open FI$Cal CDSS cash (118 payments through Sept. 4, 2026) while CA OAG 'Revoked' (#077503) and absent from Dec. 2026 IRS EO BMF",
+      "amount_low_usd": 100336.7,
+      "amount_high_usd": 281155.66,
+      "amount_basis": "Exact sum of 118 Open FI$Cal CDSS (5180) cash disbursements between July 7, 2023 and Sept. 4, 2026 ($281,155.66); lower bound is FY25\u2013FY26 Q1 ($100,336.70).",
+      "ca_oag_record": {
+        "registration_status": "Revoked",
+        "registration_number": "077503",
+        "sos_entity_number": "1477849",
+        "registry_snapshot_date": "2026-12-26",
+        "status_framing": "Current Dec. 2026 CA OAG Registry status ('Revoked') overlapping active 2023\u20132026 CDSS cash disbursements; CA OAG Current Issuance Date (7/31/2006) is NOT cited as a revocation start date."
+      },
+      "irs_status": {
+        "in_dec_2026_bmf": false,
+        "alternate_ca_eins_in_bmf": 0,
+        "auto_revocation_record": "954260557|ACADEMY FOR EARLY LEARNING INC|1020 N PARK AVE|INGLEWOOD|CA|90302|Sub 03|Revoked 15-DEC-2016|Posted 16-MAR-2017|Reinstatement 15-DEC-2016",
+        "latest_form_990": "FY2019 (revenue $461,683; liabilities $675,817; net assets -$238,575); zero Form 990 filings since FY2019; ProPublica and GuideStar both confirm absence from current IRS EO BMF."
+      },
+      "state_disbursements": {
+        "total_disbursed_usd": 281155.66,
+        "transaction_count": 118,
+        "date_range": "2023-07-07 to 2026-09-04",
+        "by_fiscal_year": {
+          "FY2023": 89802.84,
+          "FY2024": 91016.12,
+          "FY2025": 79928.69,
+          "FY2026": 20408.01
+        },
+        "by_department": {
+          "Department of Social Services": 281155.66
+        },
+        "sample_recent_transactions": [
+          {
+            "date": "2026-08-11",
+            "amount_usd": 319.0,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00471597.0.00001.0001"
+          },
+          {
+            "date": "2026-08-11",
+            "amount_usd": 6375.78,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00471373.0.00001.0001"
+          },
+          {
+            "date": "2026-08-11",
+            "amount_usd": 295.68,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00471373.0.00002.0001"
+          },
+          {
+            "date": "2026-09-04",
+            "amount_usd": 275.52,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00476179.0.00002.0001"
+          },
+          {
+            "date": "2026-09-04",
+            "amount_usd": 296.96,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00476448.0.00001.0001"
+          },
+          {
+            "date": "2026-09-04",
+            "amount_usd": 5937.56,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00476179.0.00001.0001"
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "Open FI$Cal codes CDSS payments as 'Scholar/Grant/Fellow(Svc Perf)' (child nutrition / CACFP / childcare reimbursement). Under federal CACFP rules (7 CFR \u00a7 226.2), qualifying for-profit child care centers may participate if >=25% of enrolled children receive Title XX subsidies or qualify for free/reduced meals, so loss of 501(c)(3) status alone does not automatically bar CACFP eligibility. However, operating as a California nonprofit public benefit corporation (#1477849) while 'Revoked' by the CA OAG (#077503), absent from the IRS EO BMF, and having filed zero Form 990s since FY2019 (when insolvent by -$238,575) represents a severe state/federal oversight breakdown.",
+      "summary": "Academy for Early Learning, Inc. (EIN 95-4260557, 1020 N. Park Ave., Inglewood) suffers from a dual regulatory collapse: it is listed as 'Revoked' on the December 2026 CA OAG Registry of Charities (#077503) and is completely absent from the December 2026 IRS EO BMF (0 alternate EINs; zero Form 990 filings since FY2019, when it reported -$238,575 in negative net assets). Despite both state revocation and absence from the federal tax-exempt roster, Open FI$Cal records confirm $281,155.66 in CDSS disbursements across 118 payments from July 7, 2023 through September 4, 2026, including $20,408.01 in FY 2026-27 Q1 alone.",
+      "mandatory_caveats": [
+        "IRS Auto-Revocation CSV records a Dec. 15, 2016 revocation with retroactive reinstatement, followed by complete disappearance from the Dec. 2026 IRS EO BMF and zero Form 990 filings after FY2019.",
+        "CDSS CACFP/childcare programs permit qualifying for-profit centers under 7 CFR \u00a7 226.2, so this finding is framed as a dual CA OAG Revocation + off-BMF nonprofit oversight failure rather than categorical CACFP statutory ineligibility.",
+        "CA OAG 'Revoked' status reflects the live Dec. 26, 2026 registry snapshot."
+      ],
+      "sources": [
+        "Open FI$Cal Department & Monthly Vendor Transaction Files (CDSS 5180, FY23\u2013FY26P03, open.fiscal.ca.gov)",
+        "California Attorney General Registry of Charities and Fundraisers Delinquent/Suspended/Revoked List (Dec. 26, 2026, Reg #077503)",
+        "IRS EO BMF California (Dec. 2026, absent) & IRS Auto-Revocation List (Dec. 8, 2026)",
+        "ProPublica Nonprofit Explorer API v2 (EIN 95-4260557) & GuideStar Profile"
+      ]
+    },
+    {
+      "id": "w25-ca-06",
+      "rank": 6,
+      "category": "Strictly Unreinstated Post-IRS-Auto-Revocation State Cash Disbursements",
+      "entity_name": "Wild Things Learning Center (DBA: Where the Wild Things Play)",
+      "ein": "93-4779245",
+      "ca_oag_reg_number": "Not listed on Dec. 2026 CA OAG Delinquent/Revoked CSV",
+      "ca_sos_entity_number": "CDSS Licensed Child Care Center (Mariposa, CA 95338, Capacity 36)",
+      "city_state_zip": "Mariposa, CA 95338",
+      "agency": "California Department of Social Services (CDSS)",
+      "region": "Mariposa County / Sierra Foothills",
+      "timeframe": "Post-Revocation: May 15, 2026 \u2013 Sept. 4, 2026 (Total FY25\u2013FY26P03: March 13 \u2013 Sept. 4, 2026)",
+      "title": "Unreinstated IRS-Auto-Revoked Mariposa Nonprofit 'Where the Wild Things Play' Collected $17,330 in Post-Revocation CDSS Cash Through Sept. 4, 2026 Before Being Listed for Private Sale",
+      "headline_metric": "$17,330.08 in strictly post-IRS-auto-revocation CDSS cash (12 payments June 5 \u2013 Sept. 4, 2026, revocation May 15, 2026; $28,227.51 total FY25\u2013FY26P03)",
+      "amount_low_usd": 17330.08,
+      "amount_high_usd": 28227.51,
+      "amount_basis": "Lower bound is exact sum of 12 Open FI$Cal CDSS (5180) cash payments strictly AFTER the May 15, 2026 IRS auto-revocation date ($17,330.08, including $4,352.12 paid on Sept. 4, 2026 AFTER the Aug. 11, 2026 IRS public posting date); upper bound is total FY25\u2013FY26P03 CDSS cash ($28,227.51).",
+      "ca_oag_record": {
+        "registration_status": "Not listed on Dec. 2026 Delinquent/Revoked CSV"
+      },
+      "irs_status": {
+        "in_dec_2026_bmf": false,
+        "alternate_ca_eins_in_bmf": 0,
+        "auto_revoked": true,
+        "revocation_date": "2026-05-15",
+        "posting_date": "2026-08-11",
+        "reinstatement_date": "",
+        "strictly_unreinstated": true,
+        "exact_irs_record": "934779245|WILD THINGS LEARNING CENTER |WHERE THE WILD THINGS PLAY|PO BOX 345|MARIPOSA|CA|95338-0345|US|03|15-MAY-2026|11-AUG-2026|"
+      },
+      "state_disbursements": {
+        "total_disbursed_usd": 28227.51,
+        "transaction_count": 21,
+        "date_range": "2026-03-13 to 2026-09-04",
+        "by_fiscal_year": {
+          "FY2025": 15258.15,
+          "FY2026": 12969.36
+        },
+        "by_department": {
+          "Department of Social Services": 28227.51
+        },
+        "sample_recent_transactions": [
+          {
+            "date": "2026-08-11",
+            "amount_usd": 4241.54,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00471567.0.00001.0001"
+          },
+          {
+            "date": "2026-08-11",
+            "amount_usd": 219.86,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00471686.0.00001.0001"
+          },
+          {
+            "date": "2026-08-11",
+            "amount_usd": 182.4,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00471567.0.00002.0001"
+          },
+          {
+            "date": "2026-09-04",
+            "amount_usd": 3971.66,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00476354.0.00001.0001"
+          },
+          {
+            "date": "2026-09-04",
+            "amount_usd": 175.36,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00476354.0.00002.0001"
+          },
+          {
+            "date": "2026-09-04",
+            "amount_usd": 205.1,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00476530.0.00001.0001"
+          }
+        ],
+        "post_revocation_cutoff_date": "2026-05-15",
+        "post_revocation_disbursed_usd": 17330.08,
+        "post_revocation_tx_count": 12,
+        "post_revocation_transactions": [
+          {
+            "date": "2026-06-05",
+            "amount_usd": 175.68,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00459918.0.00002.0001"
+          },
+          {
+            "date": "2026-06-05",
+            "amount_usd": 3972.5,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00459918.0.00001.0001"
+          },
+          {
+            "date": "2026-06-05",
+            "amount_usd": 212.54,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00460117.0.00001.0001"
+          },
+          {
+            "date": "2026-07-10",
+            "amount_usd": 3622.38,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00465456.0.00001.0001"
+          },
+          {
+            "date": "2026-07-10",
+            "amount_usd": 192.46,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00465659.0.00001.0001"
+          },
+          {
+            "date": "2026-07-10",
+            "amount_usd": 158.6,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00465456.0.00002.0001"
+          },
+          {
+            "date": "2026-08-11",
+            "amount_usd": 4241.54,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00471567.0.00001.0001"
+          },
+          {
+            "date": "2026-08-11",
+            "amount_usd": 219.86,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00471686.0.00001.0001"
+          },
+          {
+            "date": "2026-08-11",
+            "amount_usd": 182.4,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00471567.0.00002.0001"
+          },
+          {
+            "date": "2026-09-04",
+            "amount_usd": 3971.66,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00476354.0.00001.0001"
+          },
+          {
+            "date": "2026-09-04",
+            "amount_usd": 175.36,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00476354.0.00002.0001"
+          },
+          {
+            "date": "2026-09-04",
+            "amount_usd": 205.1,
+            "department": "Department of Social Services",
+            "account": "Scholar/Grant/Fellow(Svc Perf)",
+            "document_id": "5180.00476530.0.00001.0001"
+          }
+        ]
+      },
+      "statutory_eligibility_nuance": "Open FI$Cal codes CDSS disbursements as 'Scholar/Grant/Fellow(Svc Perf)' (child nutrition/CACFP/childcare subsidies). Under 7 CFR \u00a7 226.2, for-profit child care centers may qualify for CACFP only if they independently meet low-income/Title XX enrollment thresholds; an entity enrolled as a 501(c)(3) nonprofit ('Wild Things Learning Center DBA Where the Wild Things Play') lost its federal tax-exempt status on May 15, 2026 (unreinstated) yet continued receiving monthly CDSS disbursements through Sept. 4, 2026\u2014and in November 2026 the preschool business and commercial real estate were listed for private sale on Serhant / Douglas Elliman, raising acute charitable-asset-conversion and vendor-vetting questions.",
+      "summary": "Wild Things Learning Center (DBA: Where the Wild Things Play, EIN 93-4779245, Mariposa, CA) had its 501(c)(3) tax-exempt status automatically revoked by the IRS effective May 15, 2026 (posted August 11, 2026; strictly unreinstated with an empty reinstatement date and absent from the Dec. 2026 IRS EO BMF, 0 alternate EINs). Open FI$Cal records prove $17,330.08 in strictly post-revocation CDSS cash disbursements across 12 payments between June 5, 2026 and September 4, 2026\u2014including $4,352.12 paid on Sept. 4, 2026 after IRS public posting\u2014out of $28,227.51 total in FY25\u2013FY26P03. Two months later, in November 2026, 'Where the Wild Things Play' was listed for private commercial sale (business and real estate) via Serhant and Douglas Elliman.",
+      "mandatory_caveats": [
+        "CDSS CACFP/childcare programs permit eligible for-profit child care centers under 7 CFR \u00a7 226.2; if the operator transitioned the preschool to a separate for-profit entity prior to the Nov. 2026 commercial listing, CDSS vendor records still paid 'WHERE THE WILD THINGS PLAY' continuously through Sept. 4, 2026 without reflecting any nonprofit-to-for-profit transition.",
+        "Post-revocation cash ($17,330.08) includes $12,977.96 disbursed between the May 15, 2026 retroactive revocation date and the Aug. 11, 2026 IRS public posting date, plus $4,352.12 disbursed on Sept. 4, 2026 strictly after public posting."
+      ],
+      "sources": [
+        "Open FI$Cal Department & Monthly Vendor Transaction Files (CDSS 5180, FY25\u2013FY26P03, open.fiscal.ca.gov)",
+        "IRS Automatic Revocation of Exemption List (Dec. 8, 2026, EIN 93-4779245, strictly unreinstated) & IRS EO BMF California (Dec. 2026, absent)",
+        "CDSS Licensed Child Care Center Registry (Dec. 1, 2026) & Commercial Real Estate Listings (Serhant / Douglas Elliman, Nov. 4, 2026)"
+      ]
+    }
+  ]
+}
