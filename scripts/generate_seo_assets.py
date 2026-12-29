@@ -26,7 +26,7 @@ ROUTES = [
     ("/cases", "0.95", "weekly", "Cases & Ledger — 426 Audited Cases Comparison, Era/Domain/Taxonomy Filters & Sortable CSV Master Ledger"),
     ("/regions", "0.9", "weekly", "Regions & Timeline — 8-Region Interactive California Audit Map & 357-Milestone Chronology (1999–2026)"),
     ("/politics", "0.9", "weekly", "Politicians & Power — 135 Court-Verified Legal/FPPC Cases, Lobbying, 2026 Election & PACs, 12 Vendors, 40-Node Network & 534 Entities"),
-    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,740 Verified Primary Source URLs"),
+    ("/oversight", "0.85", "weekly", "Oversight & Sources — State Auditor High-Risk List, Reforms Tracker & 1,743 Verified Primary Source URLs"),
 ]
 
 

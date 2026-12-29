@@ -26,11 +26,12 @@
         "entity_name": "Nicole Castillo (PA-C, Harbor Wound Care P.C.)",
         "identifier": "NPI 1245934967",
         "verdict": "CONFIRMED_WITH_CAVEAT",
-        "live_verification": "CMS Part B CY2024 total ($22,612,938.04, 176 benes), visible lines ($8,638,628.10), <11-bene suppressed gap ($13,974,309.94), and CY2023 visible ($54,775.34) all verified to $0.00 variance via live CMS Data APIs. OIG LEIE=0, DOJ/FCA/press=0. CMS Revalidation confirms Harbor Wound Care P.C. (Org NPI 1427922392, Colton/Banning/Pomona).",
+        "live_verification": "CMS Part B CY2024 total ($22,612,938.04, 176 benes), visible lines ($8,638,628.10), <11-bene suppressed gap ($13,974,309.94), and CY2023 visible ($54,775.34) all verified to $0.00 variance via live CMS Data APIs. OIG LEIE=0, DOJ/FCA/press=0. CMS Revalidation confirms Harbor Wound Care P.C. (Org NPI 1427922392, Colton/Banning/Pomona). Independent 2026-12-26 recheck of matched CY2023 and CY2024 provider-level rows yields 5.25x; existing CY2023 visible service sum is a separate measure.",
         "mandatory_caveats": [
           "Frame strictly as an uncharged statistical billing-concentration outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud or unlawful conduct).",
           "Disclose CMS Revalidation affiliation with multi-provider group Harbor Wound Care P.C. (Org NPI 1427922392).",
-          "Fix minor internal text contradiction in verified_practice_affiliation_context: live NPPES confirms Sole Proprietor = YES (not NO)."
+          "Fix minor internal text contradiction in verified_practice_affiliation_context: live NPPES confirms Sole Proprietor = YES (not NO).",
+          "Use matched calendar-year by-Provider Tot_Mdcr_Pymt_Amt rows for the same NPI, not visible service-row denominators. Current affiliation lookup is dated context. No visible category rows do not establish zero payments."
         ]
       },
       {
@@ -38,10 +39,11 @@
         "entity_name": "Jamison Feramisco, MD, PhD (San Diego Dermatology Partners APC)",
         "identifier": "NPI 1043410871",
         "verdict": "CONFIRMED_WITH_CAVEAT",
-        "live_verification": "CMS Part B CY2024 total ($20,534,191.69, 2,736 benes), visible lines ($19,905,808.09), suppressed gap ($628,383.60), and CY2023 visible ($6,091,514.86) verified to $0.00 variance. NPPES Sole Proprietor=NO. OIG LEIE=0, DOJ/FCA/press=0.",
+        "live_verification": "CMS Part B CY2024 total ($20,534,191.69, 2,736 benes), visible lines ($19,905,808.09), suppressed gap ($628,383.60), and CY2023 visible ($6,091,514.86) verified to $0.00 variance. NPPES Sole Proprietor=NO. OIG LEIE=0, DOJ/FCA/press=0. Independent 2026-12-26 recheck of matched CY2023 and CY2024 provider-level rows yields 2.98x; existing CY2023 visible service sum is a separate measure.",
         "mandatory_caveats": [
           "Frame strictly as an uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud).",
-          "Disclose multi-location dermatology/wound-care practice leadership (San Diego Dermatology Partners APC, Org NPI 1396304986)."
+          "Disclose multi-location dermatology/wound-care practice leadership (San Diego Dermatology Partners APC, Org NPI 1396304986).",
+          "Use matched calendar-year by-Provider Tot_Mdcr_Pymt_Amt rows for the same NPI, not visible service-row denominators. Current affiliation lookup is dated context. No visible category rows do not establish zero payments."
         ]
       },
       {
@@ -49,10 +51,11 @@
         "entity_name": "Khosrow Mehrany, MD (Khosrow Mehrany MD Inc.)",
         "identifier": "NPI 1235123142",
         "verdict": "CONFIRMED_WITH_CAVEAT",
-        "live_verification": "CMS Part B CY2024 total ($16,857,998.52, 1,001 benes), visible lines ($16,838,898.10; $16,017,922.46 Q4164 across 60 benes), suppressed gap ($19,100.42), and CY2023 visible ($7,653,641.10) verified to $0.00 variance. OIG LEIE=0, DOJ/FCA/press=0.",
+        "live_verification": "CMS Part B CY2024 total ($16,857,998.52, 1,001 benes), visible lines ($16,838,898.10; $16,017,922.46 Q4164 across 60 benes), suppressed gap ($19,100.42), and CY2023 visible ($7,653,641.10) verified to $0.00 variance. OIG LEIE=0, DOJ/FCA/press=0. Independent 2026-12-26 recheck of matched CY2023 and CY2024 provider-level rows yields 1.87x; existing CY2023 visible service sum is a separate measure.",
         "mandatory_caveats": [
           "Frame strictly as an uncharged single-code (Q4164 Helicoll) statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud).",
-          "Disclose board-certified Mohs surgeon / Khosrow Mehrany MD Inc. (Modesto & San Jose) clinical context."
+          "Disclose board-certified Mohs surgeon / Khosrow Mehrany MD Inc. (Modesto & San Jose) clinical context.",
+          "Use matched calendar-year by-Provider Tot_Mdcr_Pymt_Amt rows for the same NPI, not visible service-row denominators. Current affiliation lookup is dated context. No visible category rows do not establish zero payments."
         ]
       },
       {
@@ -60,10 +63,11 @@
         "entity_name": "Hardeep Mundh, FNP (Mundh NP & Garretson MD Medical Corp / Feather River Health Solutions)",
         "identifier": "NPI 1982186508",
         "verdict": "CONFIRMED_WITH_CAVEAT",
-        "live_verification": "CMS Part B CY2024 total ($12,884,793.01, 914 benes), visible lines ($7,259,739.20), suppressed gap ($5,625,053.81), and CY2023 visible ($67,515.69) verified to $0.00 variance. OIG LEIE=0, DOJ/FCA/press=0. CMS Revalidation confirms Mundh NP & Garretson MD Medical Corp (Org NPI 1013596683).",
+        "live_verification": "CMS Part B CY2024 total ($12,884,793.01, 914 benes), visible lines ($7,259,739.20), suppressed gap ($5,625,053.81), and CY2023 visible ($67,515.69) verified to $0.00 variance. OIG LEIE=0, DOJ/FCA/press=0. CMS Revalidation confirms Mundh NP & Garretson MD Medical Corp (Org NPI 1013596683). Independent 2026-12-26 recheck of matched CY2023 and CY2024 provider-level rows yields 187.58x; existing CY2023 visible service sum is a separate measure.",
         "mandatory_caveats": [
           "Frame strictly as an uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud).",
-          "Disclose rural multi-clinician medical corporation affiliation (Mundh NP & Garretson MD Medical Corp., Org NPI 1013596683)."
+          "Disclose rural multi-clinician medical corporation affiliation (Mundh NP & Garretson MD Medical Corp., Org NPI 1013596683).",
+          "Use matched calendar-year by-Provider Tot_Mdcr_Pymt_Amt rows for the same NPI, not visible service-row denominators. Current affiliation lookup is dated context. No visible category rows do not establish zero payments."
         ]
       },
       {
@@ -71,10 +75,11 @@
         "entity_name": "Jenelyn Almonte, NP-C (Goldencrest Primary Care / Precision Mobile MD Inc.)",
         "identifier": "NPI 1194211151",
         "verdict": "CONFIRMED_WITH_CAVEAT",
-        "live_verification": "CMS Part B CY2024 total ($12,088,521.35, 257 benes), visible lines ($8,197,756.64), suppressed gap ($3,890,764.71), and CY2023 visible ($20,959.34) verified to $0.00 variance. OIG LEIE=0, DOJ/FCA/press=0.",
+        "live_verification": "CMS Part B CY2024 total ($12,088,521.35, 257 benes), visible lines ($8,197,756.64), suppressed gap ($3,890,764.71), and CY2023 visible ($20,959.34) verified to $0.00 variance. OIG LEIE=0, DOJ/FCA/press=0. Independent 2026-12-26 recheck of matched CY2023 and CY2024 provider-level rows yields 567.30x; existing CY2023 visible service sum is a separate measure.",
         "mandatory_caveats": [
           "Frame strictly as an uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud).",
-          "Disclose practice-owner affiliations (Goldencrest Primary Care Org NPI 1437025004 & Precision Mobile MD Inc. Org NPI 1527963585)."
+          "Disclose practice-owner affiliations (Goldencrest Primary Care Org NPI 1437025004 & Precision Mobile MD Inc. Org NPI 1527963585).",
+          "Use matched calendar-year by-Provider Tot_Mdcr_Pymt_Amt rows for the same NPI, not visible service-row denominators. Current affiliation lookup is dated context. No visible category rows do not establish zero payments."
         ]
       },
       {
@@ -82,10 +87,11 @@
         "entity_name": "David Portier, MD (Pacific Inpatient Medical Group)",
         "identifier": "NPI 1417118639",
         "verdict": "CONFIRMED_WITH_CAVEAT",
-        "live_verification": "CMS Part B CY2024 total ($3,869,179.81, 4,054 benes), visible lines ($3,865,212.76; $2,861,849.43 RPM), suppressed gap ($3,967.05), and CY2023 visible ($1,832,758.25) verified to $0.00 variance. OIG LEIE=0, DOJ/FCA/press=0.",
+        "live_verification": "CMS Part B CY2024 total ($3,869,179.81, 4,054 benes), visible lines ($3,865,212.76; $2,861,849.43 RPM), suppressed gap ($3,967.05), and CY2023 visible ($1,832,758.25) verified to $0.00 variance. OIG LEIE=0, DOJ/FCA/press=0. Independent 2026-12-26 recheck of matched CY2023 and CY2024 provider-level rows yields 2.11x; existing CY2023 visible service sum is a separate measure.",
         "mandatory_caveats": [
           "Frame strictly as an uncharged single-NPI RPM billing-concentration outlier (0 OIG LEIE exclusions, 0 DOJ/FCA actions, no allegation of fraud).",
-          "Disclose Senior Medical Director of Post-Acute Care Services role at Pacific Inpatient Medical Group (multi-facility SNF/post-acute RPM context)."
+          "Disclose Senior Medical Director of Post-Acute Care Services role at Pacific Inpatient Medical Group (multi-facility SNF/post-acute RPM context).",
+          "Use matched calendar-year by-Provider Tot_Mdcr_Pymt_Amt rows for the same NPI, not visible service-row denominators. Current affiliation lookup is dated context. No visible category rows do not establish zero payments."
         ]
       }
     ],
@@ -191,10 +197,10 @@
         "entity_name": "Del Norte Senior Center, Inc.",
         "identifier": "EIN 94-2321066 (CT 024706)",
         "verdict": "CONFIRMED_WITH_CAVEAT",
-        "live_verification": "Live Dec. 2026 IRS CA EO BMF confirms active 501(c)(3) with current Form 990 through TAX_PRD=202506. FY2024 Single Audit material weakness was CURED in FY2025 (zero findings). Sole active compliance flag is current Dec. 2026 CA OAG Delinquent status overlapping FY25-26 CSD disbursements ($583,454.62).",
+        "live_verification": "Live Dec. 2026 IRS CA EO BMF confirms active 501(c)(3) with latest recorded return period TAX_PRD=202506. FY2024 Single Audit material weakness was CURED in FY2025 (zero findings). Sole active compliance flag is current Dec. 2026 CA OAG Delinquent status overlapping FY25-26 CSD disbursements ($583,454.62).",
         "mandatory_caveats": [
           "Must explicitly disclose that the FY2024 Single Audit material weakness was CURED in FY2025 with zero findings.",
-          "Must disclose active IRS 501(c)(3) status with current Form 990 filings (through TAX_PRD 202506).",
+          "Must disclose active IRS 501(c)(3) status with latest recorded return period TAX_PRD=202506.",
           "Frame CA OAG Delinquent status strictly as current Dec. 2026 registry status overlapping active FY25-26 disbursements (never backdate delinquency start)."
         ]
       },
@@ -203,9 +209,9 @@
         "entity_name": "Scott Valley Indian Community",
         "identifier": "EIN 85-3218128 (CT0289103)",
         "verdict": "CONFIRMED_WITH_CAVEAT",
-        "live_verification": "Live Dec. 2026 IRS CA EO BMF confirms active 501(c)(3) AND proves it FILED its TY2025 Form 990 (TAX_PRD=202512, FILING_REQ=01), explaining Veridonate's $6.6M revenue figure\u2014ProPublica simply lacks digitized PDFs yet. Current Dec. 2026 CA OAG Delinquent status overlaps $857,500 in Feb-April 2026 CNRA General Fund grants.",
+        "live_verification": "Live Dec. 2026 IRS CA EO BMF confirms active 501(c)(3), latest recorded return tax period 202512, FILING_REQ_CD=01 (990 or 990-EZ filing requirement), and revenue field $6,556,984. These fields do not identify the exact form filed, filing date, or California compliance; no specific return located. Current Dec. 2026 CA OAG Delinquent status is not backdated.",
         "mandatory_caveats": [
-          "MUST REMOVE any implication of IRS 990 non-filing: live Dec. 2026 IRS EO BMF proves TY2025 Form 990 was filed (TAX_PRD=202512); ProPublica simply has not digitized it yet.",
+          "MUST REMOVE any implication of IRS 990 non-filing: live Dec. 2026 IRS EO BMF records latest return tax period 202512; the specific form and filing date remain unverified.",
           "Frame CA OAG Delinquent status strictly as current Dec. 2026 registry status (never backdate delinquency prior to Feb-April 2026 disbursements).",
           "Include statutory tribal-eligibility caveat: CNRA ancestral land acquisition / tribal stewardship grants may qualify tribal community entities independently of CA OAG charitable solicitation status."
         ]

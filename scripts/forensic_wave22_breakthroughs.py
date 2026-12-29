@@ -49,7 +49,7 @@ Mandatory Skeptic Caveats Enforced Programmatically (Board #357):
      - Del Norte Senior Center (94-2321066): FY24 Single Audit MW was CURED in FY25 (0 findings),
        active IRS 501(c)(3) (TAX_PRD=202506), CA OAG Delinquent is current Dec. 2026 status only.
      - Scott Valley Indian Community (85-3218128): REMOVE any 990 non-filing implication (live
-       Dec. 2026 IRS EO BMF proves TY2025 Form 990 filed, TAX_PRD=202512); note current Dec. 2026
+       Dec. 2026 IRS EO BMF records latest return period TAX_PRD=202512; exact form unverified); note current Dec. 2026
        CA OAG status + tribal/CNRA eligibility caveat.
      - Ready to Work (81-4884512): all $483,348.14 FI$Cal cash was strictly PRE-revocation
        (preceded 2026-05-15 auto-revocation; anomaly is 3-year 990 non-filing lapse).
@@ -74,6 +74,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -122,12 +123,35 @@ def _assert_hygiene_clean(obj: Any, label: str) -> None:
         )
 
 
+def matched_provider_total_multiple(discovery: dict[str, Any]) -> float:
+    """Compare only same-NPI, same-measure provider-level rows for 2023 and 2024."""
+    rows = discovery["matched_provider_rows"]
+    if set(rows) != {"2023", "2024"}:
+        raise ValueError("Both calendar-year provider rows are required")
+    npi = discovery["npi"]
+    if any(row.get("Rndrng_NPI") != npi for row in rows.values()):
+        raise ValueError("Provider NPI mismatch")
+    prior, current = (Decimal(rows[year]["Tot_Mdcr_Pymt_Amt"]) for year in ("2023", "2024"))
+    metrics = discovery["metrics"]
+    if prior <= 0 or current < 0:
+        raise ValueError("No positive prior provider-level denominator")
+    if prior != Decimal(str(metrics["cy2023_total_part_b_paid_usd"])) or current != Decimal(str(metrics["cy2024_total_part_b_paid_usd"])):
+        raise ValueError("Provider total does not match source row")
+    return float((current / prior).quantize(Decimal("0.01")))
+
+
 def compute_track1_cms_partb_wound_and_rpm(
     cms_data: dict[str, Any], verdicts_by_id: dict[str, dict[str, Any]]
 ) -> dict[str, Any]:
     """Track 1: Live CMS Medicare Part B CY2024 Q4xxx Wound Grafts (5) & #1 CA RPM Outlier (1)."""
     by_id = {d["id"]: d for d in cms_data["discoveries"]}
     assert len(by_id) == 6
+    comparison = cms_data["metadata"]["part_b_growth_correction"]
+    assert comparison["payment_field"] == "Tot_Mdcr_Pymt_Amt"
+    assert comparison["dataset_versions"] == {
+        "2023": "8ba584c6-a43a-4b0b-a35a-eb9a59e3a571",
+        "2024": "4d0b2df0-1e99-4db7-a574-a571d99217f1",
+    }
 
     castillo = by_id["w22-cms-01"]
     feramisco = by_id["w22-cms-02"]
@@ -185,11 +209,12 @@ def compute_track1_cms_partb_wound_and_rpm(
         "oig_leie_exclusions_count": 0,
         "doj_or_fca_charges_count": 0,
         "combined_cy2024_part_b_usd": combined_part_b,
+        "growth_comparison": comparison,
         "combined_cy2024_visible_q4_and_rpm_usd": combined_target,
         "framing_caveat": (
             "All six clinicians document verifiable statistical billing outliers in official CMS Medicare "
             "Part B CY2022–CY2024 public datasets with full NPPES & CMS Revalidation group/clinic "
-            "affiliation disclosure. All 6 have 0 HHS OIG LEIE exclusions and 0 DOJ/FCA criminal or "
+            "affiliation disclosure as of December 2026 (not historical billing affiliation). Ratios compare same-NPI by-Provider total payments; visible service sums are partial and absent visible codes do not imply zero underlying payments. All 6 have 0 HHS OIG LEIE exclusions and 0 DOJ/FCA criminal or "
             "civil charges; no allegation of fraud or unlawful conduct is made."
         ),
         "practitioners": [
@@ -206,7 +231,8 @@ def compute_track1_cms_partb_wound_and_rpm(
                 "cy2024_visible_q4_usd": 8_495_087.24,
                 "cy2024_suppressed_lt11_gap_usd": 13_974_309.94,
                 "cy2023_visible_part_b_usd": 54_775.34,
-                "yoy_multiple": 412.83,
+                "cy2023_part_b_usd": castillo["metrics"]["cy2023_total_part_b_paid_usd"],
+                "yoy_multiple": matched_provider_total_multiple(castillo),
                 "caveat_note": "Uncharged statistical billing-concentration outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Live NPPES confirms Sole Proprietor = YES (enumerated 2023-03-28); CMS Revalidation links Castillo to Harbor Wound Care P.C. (Org NPI 1427922392).",
                 "verdict": "CONFIRMED_WITH_CAVEAT",
             },
@@ -223,7 +249,8 @@ def compute_track1_cms_partb_wound_and_rpm(
                 "cy2024_visible_q4_usd": 16_429_711.96,
                 "cy2024_suppressed_lt11_gap_usd": 628_383.60,
                 "cy2023_visible_part_b_usd": 6_091_514.86,
-                "yoy_multiple": 3.37,
+                "cy2023_part_b_usd": feramisco["metrics"]["cy2023_total_part_b_paid_usd"],
+                "yoy_multiple": matched_provider_total_multiple(feramisco),
                 "caveat_note": "Uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Discloses multi-location dermatology/wound-care practice leadership at San Diego Dermatology Partners APC (Org NPI 1396304986); NPPES Sole Proprietor = NO.",
                 "verdict": "CONFIRMED_WITH_CAVEAT",
             },
@@ -240,7 +267,8 @@ def compute_track1_cms_partb_wound_and_rpm(
                 "cy2024_visible_q4_usd": 16_017_922.46,
                 "cy2024_suppressed_lt11_gap_usd": 19_100.42,
                 "cy2023_visible_part_b_usd": 7_653_641.10,
-                "yoy_multiple": 2.20,
+                "cy2023_part_b_usd": mehrany["metrics"]["cy2023_total_part_b_paid_usd"],
+                "yoy_multiple": matched_provider_total_multiple(mehrany),
                 "caveat_note": "Uncharged single-code (Q4164 Helicoll: $16.02M across 60 benes = $266,965/bene; 95.0% of Part B) statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Board-certified Mohs surgeon operating Khosrow Mehrany MD Inc. (Modesto & San Jose).",
                 "verdict": "CONFIRMED_WITH_CAVEAT",
             },
@@ -257,7 +285,8 @@ def compute_track1_cms_partb_wound_and_rpm(
                 "cy2024_visible_q4_usd": 7_133_070.84,
                 "cy2024_suppressed_lt11_gap_usd": 5_625_053.81,
                 "cy2023_visible_part_b_usd": 67_515.69,
-                "yoy_multiple": 190.84,
+                "cy2023_part_b_usd": mundh["metrics"]["cy2023_total_part_b_paid_usd"],
+                "yoy_multiple": matched_provider_total_multiple(mundh),
                 "caveat_note": "Uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Co-owner/Authorized Official of 6-clinician rural medical group Mundh NP & Garretson MD Medical Corp. (Org NPI 1013596683, DBA Feather River Health Solutions, Live Oak).",
                 "verdict": "CONFIRMED_WITH_CAVEAT",
             },
@@ -274,7 +303,8 @@ def compute_track1_cms_partb_wound_and_rpm(
                 "cy2024_visible_q4_usd": 7_972_819.65,
                 "cy2024_suppressed_lt11_gap_usd": 3_890_764.71,
                 "cy2023_visible_part_b_usd": 20_959.34,
-                "yoy_multiple": 576.76,
+                "cy2023_part_b_usd": almonte["metrics"]["cy2023_total_part_b_paid_usd"],
+                "yoy_multiple": matched_provider_total_multiple(almonte),
                 "caveat_note": "Uncharged statistical billing outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges). Practice Owner/Authorized Official of Goldencrest Primary Care (Org NPI 1437025004) and Precision Mobile MD Inc. (Org NPI 1527963585).",
                 "verdict": "CONFIRMED_WITH_CAVEAT",
             },
@@ -292,7 +322,8 @@ def compute_track1_cms_partb_wound_and_rpm(
                 "cy2024_rpm_services": 67725,
                 "cy2024_suppressed_lt11_gap_usd": 3_967.05,
                 "cy2023_visible_part_b_usd": 1_832_758.25,
-                "yoy_multiple": 2.11,
+                "cy2023_part_b_usd": portier["metrics"]["cy2023_total_part_b_paid_usd"],
+                "yoy_multiple": matched_provider_total_multiple(portier),
                 "caveat_note": "Uncharged #1 California single-NPI RPM (99453–99458) billing-concentration outlier (0 OIG LEIE exclusions, 0 DOJ/FCA charges; 127.2x CA RPM median of $22,492.62). Senior Medical Director of Post-Acute Care Services at Pacific Inpatient Medical Group (multi-facility SNF/post-acute context).",
                 "verdict": "CONFIRMED_WITH_CAVEAT",
             },
@@ -524,7 +555,7 @@ def compute_track3_ca_portals(
                 "fy22_26_fiscal_cash_usd": 3_295_735.66,
                 "mandatory_caveat": (
                     "FY2024 Single Audit material weakness was CURED in FY2025 (zero findings). Active IRS "
-                    "501(c)(3) with current Form 990 filings (TAX_PRD=202506). CA OAG Delinquent is strictly "
+                    "501(c)(3) with latest recorded return period TAX_PRD=202506 (specific form unverified). CA OAG Delinquent is strictly "
                     "current Dec. 2026 registry status overlapping FY25-26 CSD disbursements (delinquency start "
                     "date not backdated)."
                 ),
@@ -535,11 +566,12 @@ def compute_track3_ca_portals(
                 "entity_name": "Scott Valley Indian Community",
                 "ein": "85-3218128",
                 "ca_oag_ct_number": "CT0289103",
+                "irs_bmf_verification": by_id["w22-fiscal-scott-valley-indian-community-oag-delinquent-cnra-947k"]["irs_bmf_verification"],
                 "fy25_26_fiscal_cash_usd": 857_500.0,
                 "fy24_26_fiscal_cash_usd": 946_500.0,
                 "mandatory_caveat": (
-                    "Live Dec. 2026 IRS EO BMF proves active 501(c)(3) status AND that TY2025 Form 990 WAS filed "
-                    "(TAX_PRD=202512; ProPublica simply has not digitized it yet). CA OAG Delinquent is strictly "
+                    "Live Dec. 2026 IRS EO BMF records active 501(c)(3) status and the latest return tax period "
+                    "(TAX_PRD=202512); specific form and filing date are unverified. CA OAG Delinquent is strictly "
                     "current Dec. 2026 registry status; CNRA ancestral land acquisition/tribal stewardship grants "
                     "may qualify tribal community entities independently of CA OAG charitable solicitation status."
                 ),
@@ -688,22 +720,22 @@ def build_wave22_headline_discoveries() -> list[dict[str, Any]]:
             "id": "fd-wave22-cms-partb-q4-wound-grafts-and-rpm-outliers",
             "module": "hidden_blindspots",
             "kicker": "Wave 22 · CMS Medicare Part B CY2024 Q4xxx Skin Substitutes & #1 CA RPM Outlier (6 NPIs)",
-            "stat_display": "$88.85M CY24 Part B (6 NPIs) · $23.5M Suppressed (<11 Benes) · #1 CA RPM ($2.86M)",
-            "title": "CMS Part B CY2024 Outliers: 5 California Q4xxx Wound-Graft Clinicians ($84.98M; Up to 577x YoY) & #1 California Remote Patient Monitoring Biller ($2.86M) With Full Group Affiliations",
+            "stat_display": "$88.85M CY24 Part B (6 NPIs) · $23.5M Provider-minus-visible gap (3 NPIs) · #1 CA RPM ($2.86M)",
+            "title": "CMS Part B CY2024 Outliers: 5 California Q4xxx Wound-Graft Clinicians ($84.98M; Up to 567.30x provider-total ratio) & #1 California Remote Patient Monitoring Biller ($2.86M) With Full Group Affiliations",
             "summary": (
                 "Live mining of CMS Medicare Part B CY2022–CY2024 APIs, NPPES v2.1, CMS Medicare Revalidation, and "
                 "HHS OIG LEIE (0 exclusions, 0 DOJ/FCA charges) surfaced 6 unreported uncharged statistical billing "
-                "outliers with full clinic/group context: (1) Pomona PA Nicole Castillo (Harbor Wound Care P.C., "
-                "Org NPI 1427922392; NPPES Sole Proprietor = YES) surged 412.8x YoY to $22.61M across 176 benes "
-                "($13.97M in <11-bene suppressed lines); (2) San Diego dermatologist Dr. Jamison Feramisco (San Diego "
-                "Dermatology Partners APC, Org NPI 1396304986) surged 5.17x in Q4xxx to $16.43M ($20.53M total); "
+                "outliers with clinic/group lookup context as of December 2026 (not historical affiliations): (1) Pomona PA Nicole Castillo (Harbor Wound Care P.C., "
+                "Org NPI 1427922392; NPPES Sole Proprietor = YES) recorded a 5.25x provider-total ratio to $22.61M across 176 benes "
+                "($13.97M provider-minus-visible gap); (2) San Diego dermatologist Dr. Jamison Feramisco (San Diego "
+                "Dermatology Partners APC, Org NPI 1396304986) recorded 5.17x the published CY2023 Q4xxx service-row sum to $16.43M ($20.53M total); "
                 "(3) Modesto Mohs surgeon Dr. Khosrow Mehrany (Khosrow Mehrany MD Inc.) billed $16.02M (95.0% of "
                 "$16.86M) in single code Q4164 Helicoll across 60 benes; (4) Live Oak FNP Hardeep Mundh (Mundh NP & "
-                "Garretson MD Medical Corp. / Feather River Health Solutions, Org NPI 1013596683) surged 190.8x to "
-                "$12.88M ($5.63M suppressed); (5) San Bernardino NP-C Jenelyn Almonte (Goldencrest Primary Care & "
-                "Precision Mobile MD Inc.) surged 576.8x to $12.09M ($3.89M suppressed); and (6) Daly City hospitalist "
+                "Garretson MD Medical Corp. / Feather River Health Solutions, Org NPI 1013596683) recorded a 187.58x provider-total ratio to "
+                "$12.88M ($5.63M provider-minus-visible gap); (5) San Bernardino NP-C Jenelyn Almonte (Goldencrest Primary Care & "
+                "Precision Mobile MD Inc.) recorded a 567.30x provider-total ratio to $12.09M ($3.89M provider-minus-visible gap); and (6) Daly City hospitalist "
                 "Dr. David Portier (Senior Medical Director, Pacific Inpatient Medical Group) ranked #1 in California "
-                "for RPM (99453–99458) at $2.86M (67,725 services; 127.2x CA median). Strictly non-additive; no fraud alleged."
+                "for RPM (99453–99458) at $2.86M (67,725 services; 127.2x CA median). Strictly non-additive; no fraud alleged. Provider-total ratios use matched CMS by-Provider rows; visible category ratios are affected by suppression."
             ),
             "ethics_tag": "Strictly Non-Additive · 0 OIG LEIE Exclusions · 0 DOJ/FCA Charges (Group Context Disclosed)",
             "source_url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners",
@@ -756,8 +788,8 @@ def build_wave22_headline_discoveries() -> list[dict[str, Any]]:
                 "(81-4884512) drew $483,348.14 in strictly PRE-revocation CWDB cash during a 3-year 990 lapse preceding "
                 "May 15, 2026 revocation; (5) Del Norte Senior Center (94-2321066, $3.30M CSD / $583K FY25-26) cured its "
                 "FY24 Single Audit MW in FY25 (0 findings) and is IRS-active (TAX_PRD=202506) with current Dec. 2026 OAG "
-                "Delinquency; and (6) Scott Valley Indian Community (85-3218128, $946.5K CNRA) filed TY2025 Form 990 "
-                "(live EO BMF TAX_PRD=202512) with current Dec. 2026 OAG Delinquency and tribal/CNRA eligibility caveat."
+                "Delinquency; and (6) Scott Valley Indian Community (85-3218128, $946.5K CNRA) has latest recorded return period "
+                "(live EO BMF TAX_PRD=202512; specific form unverified) with current Dec. 2026 OAG Delinquency and tribal/CNRA eligibility caveat."
             ),
             "ethics_tag": "Strictly Non-Additive · Live Open FI$Cal, CA Grants Portal, IRS EO BMF & CA OAG Verified",
             "source_url": "https://open.fiscal.ca.gov/dept_vendor_transaction.html",
@@ -798,10 +830,10 @@ def build_wave22_headline_discoveries() -> list[dict[str, Any]]:
 def build_wave22_cases() -> list[dict[str, Any]]:
     """Build 12 skeptic-approved Wave 22 audited cases (strictly improper_payments or unverified_spending; 0 confirmed_fraud)."""
     cases: list[dict[str, Any]] = [
-        # 1. CMS Track A: 3 Extreme YoY Q4xxx & <11-Beneficiary Suppression Surge Outliers (Castillo, Mundh, Almonte)
+        # 1. CMS Track A: 3 Provider-Total Growth and Service-Row Coverage Outliers (Castillo, Mundh, Almonte)
         {
             "id": "w22-cms-partb-q4-skin-substitute-suppression-surge-castillo-mundh-almonte-2023-2024",
-            "title": "CMS Part B CY2024 Q4xxx Skin-Substitute & <11-Bene Suppression Surge (3 CA Clinicians): Castillo ($22.61M, Harbor Wound Care), Mundh ($12.88M, Feather River) & Almonte ($12.09M, Goldencrest)",
+            "title": "CMS Part B CY2024 Q4xxx Skin-Substitute & Published Service-Row Coverage (3 CA Clinicians): Castillo ($22.61M, Harbor Wound Care), Mundh ($12.88M, Feather River) & Almonte ($12.09M, Goldencrest)",
             "short_title": "Castillo, Mundh & Almonte: $47.59M CY24 Part B Outliers",
             "domain": "Healthcare & Public Benefits",
             "taxonomy_id": "unverified_spending",
@@ -809,9 +841,9 @@ def build_wave22_cases() -> list[dict[str, Any]]:
             "agency": "CMS Medicare Part B (CY2022–CY2024) — Harbor Wound Care PC, Feather River Health Solutions & Goldencrest Primary Care",
             "amount_low_usd": 23_490_128,
             "amount_high_usd": 47_586_252,
-            "amount_display": "$47.59M CY24 Part B ($23.49M Suppressed)",
+            "amount_display": "$47.59M CY24 Part B ($23.49M provider-minus-visible gap)",
             "amount_basis": (
-                "Low bound = combined CY2024 CMS <11-beneficiary suppressed service-line gap across the 3 NPIs "
+                "Low bound = combined CY2024 CMS provider-total minus published service-row sum across the 3 NPIs "
                 "($13,974,309.94 Castillo + $5,625,053.81 Mundh + $3,890,764.71 Almonte = $23,490,128.46); "
                 "High bound = combined CY2024 Medicare Part B payments across the 3 NPIs ($22,612,938.04 + "
                 "$12,884,793.01 + $12,088,521.35 = $47,586,252.40). Strictly non-additive across practitioners."
@@ -828,7 +860,7 @@ def build_wave22_cases() -> list[dict[str, Any]]:
             "overlap_note": (
                 "Strictly non-additive uncharged statistical billing-concentration outliers from official CMS Part B "
                 "CY2022–CY2024 APIs (0 HHS OIG LEIE exclusions, 0 DOJ/FCA charges, no allegation of fraud or unlawful "
-                "conduct). Full NPPES & CMS Revalidation group affiliations disclosed: Nicole Castillo, PA-C -> Harbor "
+                "conduct). December 2026 NPPES & CMS Revalidation lookup affiliations (not contemporaneous billing relationships): Nicole Castillo, PA-C -> Harbor "
                 "Wound Care P.C. (Org NPI 1427922392; NPPES Sole Proprietor = YES); Hardeep Mundh, FNP -> Mundh NP & "
                 "Garretson MD Medical Corp. / Feather River Health Solutions (Org NPI 1013596683); Jenelyn Almonte, "
                 "NP-C -> Goldencrest Primary Care (Org NPI 1437025004) & Precision Mobile MD Inc. (Org NPI 1527963585)."
@@ -836,42 +868,42 @@ def build_wave22_cases() -> list[dict[str, Any]]:
             "summary": (
                 "Live cross-referencing of CMS Medicare Part B CY2022–CY2024 Data APIs, NPPES v2.1, CMS Revalidation, "
                 "and HHS OIG LEIE (0 exclusions, 0 DOJ/FCA actions) identifies three previously unreported California "
-                "mid-level clinicians who recorded extreme single-NPI YoY surges in CY2024 skin-substitute billing with "
-                "32%–62% of total Medicare payments sitting in CMS <11-beneficiary suppressed lines: (1) Pomona PA-C "
+                "clinicians with increased total CY2024 Medicare Part B provider payments and high visible skin-substitute billing, with "
+                "32%–62% of provider-level payments not represented in published service-row sums: (1) Pomona PA-C "
                 "Nicole Castillo (NPI 1245934967; enumerated March 28, 2023 with NPPES Sole Proprietor = YES; listed "
-                "in CMS Revalidation within 29-provider Harbor Wound Care P.C., Org NPI 1427922392) surged 412.83x YoY "
-                "from $54,775.34 visible in CY2023 to $22,612,938.04 across 176 beneficiaries ($128,482.60/bene; "
-                "$8.50M visible Q4238/Q4191 + $13,974,309.94 suppressed gap); (2) rural Live Oak FNP Hardeep Mundh "
+                "in CMS Revalidation within 29-provider Harbor Wound Care P.C., Org NPI 1427922392) recorded 5.25x total provider-level Part B payments, "
+                "from $4,304,239.24 in CY2023 (NPI enumerated March 28) to $22,612,938.04 across 176 beneficiaries ($128,482.60/bene; "
+                "$8.50M visible Q4238/Q4191 + $13,974,309.94 provider-minus-visible gap); (2) rural Live Oak FNP Hardeep Mundh "
                 "(NPI 1982186508; co-owner/Authorized Official of 6-clinician Mundh NP & Garretson MD Medical Corp., "
-                "Org NPI 1013596683, DBA Feather River Health Solutions) surged 190.84x YoY from $67,515.69 to "
-                "$12,884,793.01 across 914 beneficiaries ($7.13M visible Q4303/Q4239/Q4205 + $5,625,053.81 suppressed); "
+                "Org NPI 1013596683, DBA Feather River Health Solutions) recorded 187.58x total provider-level payments from $68,688.59 in CY2023 to "
+                "$12,884,793.01 across 914 beneficiaries ($7.13M visible Q4303/Q4239/Q4205 + $5,625,053.81 provider-minus-visible gap); "
                 "and (3) San Bernardino NP-C Jenelyn Almonte (NPI 1194211151; Practice Owner of Goldencrest Primary Care "
-                "Org NPI 1437025004 & Precision Mobile MD Inc. Org NPI 1527963585) surged 576.76x YoY from $20,959.34 "
+                "Org NPI 1437025004 & Precision Mobile MD Inc. Org NPI 1527963585) recorded 567.30x total provider-level payments from $21,308.77 in CY2023 "
                 "to $12,088,521.35 across 257 beneficiaries ($7.97M visible Q4294/Q4205/Q4250/Q4161 + $3,890,764.71 "
-                "suppressed). Documented strictly as uncharged statistical billing-concentration outliers."
+                "not represented in published service rows). CY2023 visible-service sums for the three NPIs were $54,775.34, $67,515.69 and $20,959.34, respectively; no visible Q4xxx rows does not establish zero payments. Affiliations are December 2026 lookup context, not historical billing relationships. Documented strictly as uncharged statistical billing-concentration outliers."
             ),
             "where_money_went": [
                 {
                     "entity": "Nicole Castillo, PA-C (Harbor Wound Care P.C., NPI 1245934967 / 1427922392)",
                     "role": "Physician Assistant Affiliated with Harbor Wound Care P.C. (Sole Proprietor = YES; 0 OIG/DOJ)",
-                    "amount_note": "$22,612,938.04 CY24 Part B (412.8x YoY; 176 benes; $8.50M visible Q4xxx + $13.97M <11-bene suppressed gap).",
+                    "amount_note": "$22,612,938.04 CY24 Part B (5.25x provider-total ratio; 176 benes; $8.50M visible Q4xxx + $13.97M provider-minus-visible gap).",
                     "entity_type": "Healthcare Provider",
                 },
                 {
                     "entity": "Hardeep Mundh, FNP (Mundh NP & Garretson MD Medical Corp. / Feather River Health Solutions, NPI 1982186508)",
                     "role": "FNP Co-Owner of 6-Clinician Rural Medical Corp. (0 OIG Exclusions / 0 DOJ Charges)",
-                    "amount_note": "$12,884,793.01 CY24 Part B (190.8x YoY; 914 benes; $7.13M visible Q4xxx + $5.63M <11-bene suppressed gap).",
+                    "amount_note": "$12,884,793.01 CY24 Part B (187.58x provider-total ratio; 914 benes; $7.13M visible Q4xxx + $5.63M provider-minus-visible gap).",
                     "entity_type": "Healthcare Provider",
                 },
                 {
                     "entity": "Jenelyn Almonte, NP-C (Goldencrest Primary Care / Precision Mobile MD Inc., NPI 1194211151)",
                     "role": "NP Practice Owner (Org NPIs 1437025004 & 1527963585; 0 OIG Exclusions / 0 DOJ Charges)",
-                    "amount_note": "$12,088,521.35 CY24 Part B (576.8x YoY; 257 benes; $7.97M visible Q4xxx + $3.89M <11-bene suppressed gap).",
+                    "amount_note": "$12,088,521.35 CY24 Part B (567.30x provider-total ratio; 257 benes; $7.97M visible Q4xxx + $3.89M provider-minus-visible gap).",
                     "entity_type": "Healthcare Provider",
                 },
             ],
             "oversight_findings": [
-                "Live CMS Part B CY2024/CY2023 Data APIs verified all totals, visible lines, and <11-beneficiary suppressed gaps to $0.00 variance.",
+                "Matched CY2023/2024 by-Provider rows using NPI and Tot_Mdcr_Pymt_Amt (CMS API docs and exact row citations in Wave 22 research fixture); the published service-row sums and provider-minus-visible gaps are separate measures.",
                 "Live HHS OIG LEIE check confirmed 0 exclusions and 0 DOJ/FCA actions across all 3 clinicians.",
                 "CMS Medicare Revalidation and NPPES v2.1 disclosed full multi-provider group/practice-owner affiliations and confirmed Castillo Sole Proprietor = YES.",
             ],
@@ -921,8 +953,7 @@ def build_wave22_cases() -> list[dict[str, Any]]:
             "private_insurer_excluded_note": None,
             "overlap_note": (
                 "Strictly non-additive uncharged statistical billing outliers from official CMS Part B CY2022–CY2024 "
-                "APIs (0 HHS OIG LEIE exclusions, 0 DOJ/FCA charges, no allegation of fraud). Full practice/group "
-                "affiliations disclosed: Dr. Jamison Feramisco -> San Diego Dermatology Partners APC (Org NPI "
+                "APIs (0 HHS OIG LEIE exclusions, 0 DOJ/FCA charges, no allegation of fraud). December 2026 practice/group lookup context (not contemporaneous billing relationships): Dr. Jamison Feramisco -> San Diego Dermatology Partners APC (Org NPI "
                 "1396304986); Dr. Khosrow Mehrany -> Khosrow Mehrany MD Inc. (Modesto & San Jose Mohs surgeon); "
                 "Dr. David Portier -> Senior Medical Director of Post-Acute Care Services at Pacific Inpatient "
                 "Medical Group (multi-facility SNF/post-acute RPM context)."
@@ -932,29 +963,29 @@ def build_wave22_cases() -> list[dict[str, Any]]:
                 "California physician statistical billing-concentration outliers (0 OIG LEIE exclusions, 0 DOJ/FCA "
                 "charges): (1) San Diego dermatologist Dr. Jamison Feramisco, MD, PhD (NPI 1043410871; Practice "
                 "Administrator of multi-location San Diego Dermatology Partners APC, Org NPI 1396304986; NPPES Sole "
-                "Proprietor = NO) rose 3.37x YoY from $6.09M to $20,534,191.69 across 2,736 beneficiaries, with "
-                "visible Q4xxx skin substitutes jumping 5.17x to $16,429,711.96 ($14.08M Q4205 across 82 benes); "
+                "Proprietor = NO) recorded 2.98x total provider-level payments from $6,882,789.76 in CY2023 to $20,534,191.69 across 2,736 beneficiaries, with "
+                "published Q4xxx service-row payments 5.17x the CY2023 visible sum to $16,429,711.96 ($14.08M Q4205 across 82 benes); "
                 "(2) Modesto/San Jose board-certified Mohs surgeon Dr. Khosrow Mehrany, MD (NPI 1235123142; Khosrow "
-                "Mehrany MD Inc.) doubled YoY from $7.65M to $16,857,998.52, with 95.0% ($16,017,922.46) concentrated "
+                "Mehrany MD Inc.) recorded 1.87x total provider-level payments from $9,011,148.28 in CY2023 to $16,857,998.52, with 95.0% ($16,017,922.46) concentrated "
                 "in a single skin-substitute code (Q4164 Helicoll) across 60 beneficiaries ($266,965/bene; 9.6x CA "
                 "Q4164 median); and (3) Daly City hospitalist Dr. David Portier, MD (NPI 1417118639; Senior Medical "
                 "Director of Post-Acute Care Services at Pacific Inpatient Medical Group) ranked #1 in California among "
                 "989 RPM providers with $2,861,849.43 in Remote Patient Monitoring (99454/99457/99458; 67,725 services "
                 "across 3,869+ beneficiaries; 127.2x CA RPM median) within $3,869,179.81 total Part B, reflecting "
-                "single-NPI concentration of multi-facility post-acute/SNF RPM billing. Framed strictly as uncharged "
+                "single-NPI concentration of RPM billing. Provider-total CY2023 payments were $1,836,768.52 (2.11x provider-total ratio). Category ratios are published service-row comparisons only, subject to suppression. Current affiliations are December 2026 lookup context. Framed strictly as uncharged "
                 "statistical billing outliers."
             ),
             "where_money_went": [
                 {
                     "entity": "Jamison Feramisco, MD, PhD (San Diego Dermatology Partners APC, NPI 1043410871 / 1396304986)",
                     "role": "Dermatologist & Multi-Location Practice Administrator (0 OIG Exclusions / 0 DOJ Charges)",
-                    "amount_note": "$20,534,191.69 CY24 Part B (3.37x YoY; $16.43M visible Q4xxx = 5.17x YoY; 2,736 benes).",
+                    "amount_note": "$20,534,191.69 CY24 Part B (2.98x provider-total ratio; $16.43M visible Q4xxx = 5.17x CY2023 visible-service sum; 2,736 benes).",
                     "entity_type": "Healthcare Provider",
                 },
                 {
                     "entity": "Khosrow Mehrany, MD (Khosrow Mehrany MD Inc., NPI 1235123142)",
                     "role": "Board-Certified Mohs Surgeon (Modesto & San Jose; 0 OIG Exclusions / 0 DOJ Charges)",
-                    "amount_note": "$16,857,998.52 CY24 Part B (2.20x YoY; $16.02M = 95.0% in single code Q4164 Helicoll across 60 benes).",
+                    "amount_note": "$16,857,998.52 CY24 Part B (1.87x provider-total ratio; $16.02M = 95.0% in single code Q4164 Helicoll across 60 benes).",
                     "entity_type": "Healthcare Provider",
                 },
                 {
@@ -965,7 +996,7 @@ def build_wave22_cases() -> list[dict[str, Any]]:
                 },
             ],
             "oversight_findings": [
-                "Live CMS Part B CY2024/CY2023 Data APIs verified every dollar and peer benchmark to $0.00 variance.",
+                "Matched CY2023/2024 by-Provider rows using NPI and Tot_Mdcr_Pymt_Amt (CMS API docs and exact row citations in Wave 22 research fixture); category comparisons describe visible service rows only.",
                 "Live HHS OIG LEIE check confirmed 0 exclusions and 0 DOJ/FCA actions across all 3 physicians.",
                 "Multi-location dermatology, Mohs surgical, and multi-facility SNF/post-acute RPM practice contexts disclosed.",
             ],
@@ -1408,7 +1439,7 @@ def build_wave22_cases() -> list[dict[str, Any]]:
         # 8. CA Portals Track D: Del Norte Senior Center & Scott Valley Indian Community (Current Dec 2026 CA OAG Delinquent)
         {
             "id": "w22-ca-portals-del-norte-senior-center-and-scott-valley-oag-delinquent-2022-2026",
-            "title": "Current Dec. 2026 CA OAG-Delinquent State Payees: Del Norte Senior Center ($3.30M CSD; FY24 MW Cured in FY25) & Scott Valley Indian Community ($946.5K CNRA; TY25 990 Filed)",
+            "title": "Current Dec. 2026 CA OAG-Delinquent State Payees: Del Norte Senior Center ($3.30M CSD; FY24 MW Cured in FY25) & Scott Valley Indian Community ($946.5K CNRA; Latest Return Period 202512)",
             "short_title": "Del Norte Senior Ctr ($3.30M) & Scott Valley ($947K) OAG",
             "domain": "Fraud & Improper Payments",
             "taxonomy_id": "unverified_spending",
@@ -1435,9 +1466,9 @@ def build_wave22_cases() -> list[dict[str, Any]]:
             "overlap_note": (
                 "Strictly non-additive. Mandatory #357 caveats: (1) Del Norte Senior Center (EIN 94-2321066, CT 024706) "
                 "CURED its FY2024 Single Audit material weakness in FY2025 with zero findings and maintains active IRS "
-                "501(c)(3) status with current Form 990s (TAX_PRD=202506); (2) Scott Valley Indian Community (EIN "
-                "85-3218128, CT0289103) is an active IRS 501(c)(3) that DID file its TY2025 Form 990 (live Dec. 2026 "
-                "IRS EO BMF confirms TAX_PRD=202512; ProPublica simply has not digitized it yet), and CNRA ancestral "
+                "501(c)(3) status with latest recorded return period TAX_PRD=202506; (2) Scott Valley Indian Community (EIN "
+                "85-3218128, CT0289103) is an active IRS 501(c)(3) whose latest recorded return period is December 2025 (live Dec. 2026 "
+                "IRS EO BMF confirms TAX_PRD=202512; the specific form and filing date remain unverified), and CNRA ancestral "
                 "land/tribal stewardship grants may qualify tribal community entities independently of CA OAG charitable "
                 "solicitation status; (3) CA OAG Delinquent is strictly current Dec. 2026 status (never backdated)."
             ),
@@ -1448,11 +1479,11 @@ def build_wave22_cases() -> list[dict[str, Any]]:
                 "City, EIN 94-2321066, CT 024706; distinct legal entity from County of Del Norte) collected $3,295,735.66 "
                 "across 372 CSD LIHEAP/CSBG transactions (FY22–FY26, incl. $583,454.62 in FY25–26 through June 12, 2026). "
                 "Notably, its FY2024 Single Audit material weakness was CURED in FY2025 with zero findings and its IRS "
-                "501(c)(3) and Form 990 filings (TAX_PRD=202506) are current, leaving current Dec. 2026 CA OAG "
+                "501(c)(3) and latest recorded return period TAX_PRD=202506 is documented, leaving current Dec. 2026 CA OAG "
                 "Delinquency as its sole active compliance flag; and (2) Scott Valley Indian Community (Woodland/Fort "
                 "Jones, EIN 85-3218128, CT0289103) received $946,500.00 in CNRA General Fund grants ($857,500.00 in "
-                "Feb.–Apr. 2026). Live Dec. 2026 IRS EO BMF proves Scott Valley Indian Community filed its TY2025 Form "
-                "990 (TAX_PRD=202512; ProPublica simply lacks digitized PDFs yet), and CNRA tribal stewardship grants "
+                "Feb.–Apr. 2026). Live Dec. 2026 IRS EO BMF records Scott Valley Indian Community’s latest return tax "
+                "period as TAX_PRD=202512 (specific form and filing date unverified), and CNRA tribal stewardship grants "
                 "may qualify tribal community entities independently of CA OAG charitable solicitation status."
             ),
             "where_money_went": [
@@ -1464,13 +1495,13 @@ def build_wave22_cases() -> list[dict[str, Any]]:
                 },
                 {
                     "entity": "Scott Valley Indian Community (EIN 85-3218128 / CT0289103)",
-                    "role": "Active IRS 501(c)(3) (TY2025 Form 990 Filed; Current Dec. 2026 CA OAG Delinquent)",
+                    "role": "Active IRS 501(c)(3) (Latest Return Period 202512; Current Dec. 2026 CA OAG Delinquent)",
                     "amount_note": "$946,500.00 CNRA General Fund grants ($857,500 Feb.–Apr. 2026); tribal/CNRA eligibility caveat noted.",
                     "entity_type": "Nonprofit",
                 },
             ],
             "oversight_findings": [
-                "Live Dec. 2026 IRS EO BMF confirmed active 501(c)(3) status and current 990s for both organizations (Del Norte TAX_PRD=202506; Scott Valley TAX_PRD=202512).",
+                "Live Dec. 2026 IRS EO BMF confirmed active 501(c)(3) status and latest recorded return periods for both organizations (Del Norte TAX_PRD=202506; Scott Valley TAX_PRD=202512). Source: https://www.irs.gov/pub/irs-soi/eo_ca.csv; field definitions: https://www.irs.gov/pub/irs-soi/eo-info.pdf.",
                 "Verified Del Norte Senior Center cured its FY2024 Single Audit material weakness in FY2025 (0 findings).",
                 "CA OAG Delinquent status framed strictly as current Dec. 2026 registry status without backdating delinquency start dates.",
             ],
@@ -1817,7 +1848,7 @@ def build_wave22_entities() -> list[dict[str, Any]]:
             "name": "Nicole Castillo, PA-C (Harbor Wound Care P.C. — NPI 1245934967)",
             "type": "Healthcare Provider",
             "role": "Pomona Physician Assistant in Harbor Wound Care P.C. (Sole Proprietor = YES; 0 OIG/DOJ)",
-            "exposure_spend_note": "$22.61M CY24 Part B (412.8x YoY; 176 benes; $8.50M visible Q4xxx + $13.97M <11-bene suppressed gap); uncharged statistical outlier.",
+            "exposure_spend_note": "$22.61M CY24 Part B (5.25x provider-total ratio; 176 benes; $8.50M visible Q4xxx + $13.97M provider-minus-visible gap); uncharged statistical outlier.",
             "political_activity_note": None,
             "case_ids": ["w22-cms-partb-q4-skin-substitute-suppression-surge-castillo-mundh-almonte-2023-2024"],
             "corruption_ids": [],
@@ -1827,7 +1858,7 @@ def build_wave22_entities() -> list[dict[str, Any]]:
             "name": "Hardeep Mundh, FNP (Feather River) & Jenelyn Almonte, NP-C (Goldencrest)",
             "type": "Healthcare Provider",
             "role": "NP Medical Corp. / Practice Owners (Org NPIs 1013596683, 1437025004 & 1527963585; 0 OIG/DOJ)",
-            "exposure_spend_note": "$12.88M (Mundh, 190.8x YoY, $5.63M suppressed) & $12.09M (Almonte, 576.8x YoY, $3.89M suppressed) CY24 Part B; uncharged statistical outliers.",
+            "exposure_spend_note": "$12.88M (Mundh, 187.58x provider-total ratio, $5.63M provider-minus-visible gap) & $12.09M (Almonte, 567.30x provider-total ratio, $3.89M provider-minus-visible gap) CY24 Part B; uncharged statistical outliers.",
             "political_activity_note": None,
             "case_ids": ["w22-cms-partb-q4-skin-substitute-suppression-surge-castillo-mundh-almonte-2023-2024"],
             "corruption_ids": [],
@@ -1837,7 +1868,7 @@ def build_wave22_entities() -> list[dict[str, Any]]:
             "name": "Jamison Feramisco, MD (SD Dermatology) & Khosrow Mehrany, MD (Mohs)",
             "type": "Healthcare Provider",
             "role": "Dermatology & Mohs Surgery Practice Leaders (0 OIG LEIE Exclusions / 0 DOJ Charges)",
-            "exposure_spend_note": "$20.53M (Feramisco; $16.43M Q4xxx, 5.17x YoY) & $16.86M (Mehrany; $16.02M = 95% Q4164 Helicoll / 60 benes) CY24 Part B; uncharged statistical outliers.",
+            "exposure_spend_note": "$20.53M (Feramisco; $16.43M visible Q4xxx, 5.17x CY2023 visible-service sum) & $16.86M (Mehrany; $16.02M = 95% Q4164 Helicoll / 60 benes) CY24 Part B; uncharged statistical outliers.",
             "political_activity_note": None,
             "case_ids": ["w22-cms-partb-dermatology-q4-and-rpm-outliers-feramisco-mehrany-portier-2023-2024"],
             "corruption_ids": [],
@@ -1948,8 +1979,8 @@ def build_wave22_entities() -> list[dict[str, Any]]:
             "id": "ent-w22-scott-valley-indian-community",
             "name": "Scott Valley Indian Community (EIN 85-3218128 / CT0289103)",
             "type": "Nonprofit",
-            "role": "Active IRS 501(c)(3) Tribal Community Entity (TY2025 990 Filed; Current Dec. 2026 OAG Delinquent)",
-            "exposure_spend_note": "$946.5K CNRA General Fund grants ($857.5K Feb.–Apr. 2026); live IRS EO BMF proves TY25 990 filed (TAX_PRD=202512); tribal/CNRA caveat.",
+            "role": "Active IRS 501(c)(3) Tribal Community Entity (Latest Return Period 202512; Current Dec. 2026 OAG Delinquent)",
+            "exposure_spend_note": "$946.5K CNRA General Fund grants ($857.5K Feb.–Apr. 2026); live IRS EO BMF records latest return period (TAX_PRD=202512; form unverified); tribal/CNRA caveat.",
             "political_activity_note": None,
             "case_ids": ["w22-ca-portals-del-norte-senior-center-and-scott-valley-oag-delinquent-2022-2026"],
             "corruption_ids": [],
@@ -2225,7 +2256,7 @@ def build_wave22_forensics() -> dict[str, Any]:
                 "Two rejected IRS 990 Schedule L Part II candidates (proven Part X balance-sheet direction inversions) are STRICTLY EXCLUDED from all Wave 22 outputs, cases, entities, and timeline events.",
                 "CMS Part B Q4 wound grafts & RPM (6 NPIs): uncharged statistical billing-outlier framing (0 OIG LEIE exclusions, 0 DOJ/FCA charges), full group/clinic affiliation disclosure for all 6, and Castillo Sole Proprietor = YES fix enforced.",
                 "IRS 990 XMLs (4 approved): Congregational Homes framed as external cyber-incident victimhood ($498,465 gross / $250K insurance / $248,465 net, police/FBI & MFA, zero insider wrongdoing); Bradshaw notes sustained surpluses, active COI, no above-market rent alleged; ASSE notes 4/5 indep. board, annual COI approval, standard foreign exchange recruiters; Serve the People notes 11/11 indep. board, signed COI, no above-market rent alleged.",
-                "CA Portals (6 approved): Tamien Nation framed strictly as 501(c)(3)/990 transparency gap (NAHC-listed tribe eligible as a tribe independent of 501(c)(3)); Shuvah Beverlywood (93-3659000) corrected to retroactive 2026-05-15 reinstatement (2026-08 is reinstatement), CSNSGP church automatic-exemption caveat added for 46-5755882, 8853 W. Pico consecutive FYs noted, unreinstated non-church revocations (85-3854763 & 86-2328852) retained; Self Determination Initiative notes $862,139 are Grants Portal commitments ($0 FI$Cal cash verified yet); Del Norte Senior Center notes FY24 MW cured in FY25 (0 findings) & active IRS 501(c)(3) (TAX_PRD=202506); Scott Valley proves TY2025 990 filed (TAX_PRD=202512) + tribal/CNRA caveat; Ready to Work notes all $483,348.14 cash was strictly pre-revocation during 3-yr 990 lapse.",
+                "CA Portals (6 approved): Tamien Nation framed strictly as 501(c)(3)/990 transparency gap (NAHC-listed tribe eligible as a tribe independent of 501(c)(3)); Shuvah Beverlywood (93-3659000) corrected to retroactive 2026-05-15 reinstatement (2026-08 is reinstatement), CSNSGP church automatic-exemption caveat added for 46-5755882, 8853 W. Pico consecutive FYs noted, unreinstated non-church revocations (85-3854763 & 86-2328852) retained; Self Determination Initiative notes $862,139 are Grants Portal commitments ($0 FI$Cal cash verified yet); Del Norte Senior Center notes FY24 MW cured in FY25 (0 findings) & active IRS 501(c)(3) (TAX_PRD=202506); Scott Valley latest return period (TAX_PRD=202512; specific form unverified) + tribal/CNRA caveat; Ready to Work notes all $483,348.14 cash was strictly pre-revocation during 3-yr 990 lapse.",
                 "FAC Single Audits (6 approved): Montebello (hotel-only GAAP qualification, $0 federal QC), South Gate ($47,299 known vs. $431,400 projected QC, Unmodified compliance), Baldwin Park USD (Governmental Activities-only Disclaimer, $0 federal QC), County of Del Norte ($24.76M is SEFA total not QC, $0 federal QC, ERP rollout), County of Mono ($657,152 known QC) & LYRIC ($219,656 known QC) scope caveats preserved.",
             ],
         },
