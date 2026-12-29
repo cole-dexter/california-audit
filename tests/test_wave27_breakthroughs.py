@@ -1,6 +1,6 @@
 """Regression tests for Wave 27 skeptic-approved original unreported breakthroughs:
 exact totals (426 cases, 135 corruption, 534 entities, 357 timeline events, 78 statement
-checks, 138 forensic discoveries, 123 featured, 25 Python scripts, 1,740 unique sources),
+checks, 138 forensic discoveries, 123 featured, 25 Python scripts, 1,743 unique sources),
 all mandatory wave27_skeptic_verdict.json caveats and corrections across all 24 approved
 hits (incl. w27-cms-05 #1 and #3 nationwide by cost correction & The Marsh strict Part X
 Line 22 framing), non-additive policy across all 4 tracks, 0 Wave 27 cases tagged
@@ -47,7 +47,7 @@ class Wave27BreakthroughsTests(unittest.TestCase):
             self.src_dataset["forensic_lab"]["summary"]["scripts"],
         )
         self.assertEqual(st["unique_sources"], len(self.src_dataset["all_sources"]))
-        self.assertEqual(st["unique_sources"], 1740)
+        self.assertEqual(st["unique_sources"], 1743)
         # FY 2026-27 DOF baseline untouched
         dof = self.src_dataset["budget_context"]["enacted_2026_27_dof"]
         self.assertAlmostEqual(dof["state_total_millions"], 351709.8, places=1)

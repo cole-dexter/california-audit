@@ -41,7 +41,7 @@
 | `oversight_and_reforms.oversight_bodies` | 7 | State & federal oversight institutions |
 | `oversight_and_reforms.reforms_tracker` | 11 | Enacted, in-progress & proposed accountability reforms |
 | `statement_checks` | 78 | Wave 14 + Wave 15 verbatim public claims vs. primary audit/court/IRS-990/SEC/FPPC records (NGOs, agencies, public officials, transit, bonds, utilities & contractors) |
-| `all_sources` | 1740 | Recursively harvested, deduplicated source URLs (`https://`) |
+| `all_sources` | 1743 | Recursively harvested, deduplicated source URLs (`https://`) |
 
 ---
 
@@ -63,7 +63,7 @@ interface AuditDataset {
   oversight_and_reforms: OversightAndReforms;
   forensic_lab: ForensicLab;            // 25 forensic modules (138 module findings, 123 featured)
   statement_checks: StatementCheck[];   // 78 verbatim claim vs. primary-record cross-checks
-  all_sources: SourceRecord[];          // 1740 unique source URLs
+  all_sources: SourceRecord[];          // 1743 unique source URLs
 }
 ```
 
@@ -1132,8 +1132,8 @@ Entity types: `Ambulance Service Provider` (1), `Bipartisan Lobbying & Public Af
 
 ---
 
-## 14. `all_sources` (1740 Deduplicated Primary Sources)
+## 14. `all_sources` (1743 Deduplicated Primary Sources)
 
 Fields: `{ id, title, publisher, date, report_id, url, category }`
-Category distribution: `Budget & Oversight` (19), `Forensic Lab` (211), `Fraud & Improper Payments` (624), `Politics & Corruption` (157), `Regional & County Audits` (53), `Waste & Cost Overruns` (676).
+Category distribution: `Budget & Oversight` (19), `Forensic Lab` (214), `Fraud & Improper Payments` (624), `Politics & Corruption` (157), `Regional & County Audits` (53), `Waste & Cost Overruns` (676).
 Recursively harvested from all Phase 1–7 dossiers (including inline URLs); every URL is validated (`https://` or `http://`) with clean RFC 3986 encoding (zero unencoded apostrophes or spaces, zero `file://`).
